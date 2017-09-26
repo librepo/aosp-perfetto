@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2df44acd_ae61f277",
+        "filename": "build/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-26T16:01:27Z",
+      "side": 1,
+      "message": "nit: sort please",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6a950a2_a0fca88c",
+        "filename": "build/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-26T16:01:27Z",
+      "side": 1,
+      "message": "TODO arm64?",
+      "range": {
+        "startLine": 58,
+        "startChar": 22,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88443bde_3f309d4f",
+        "filename": "build/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-26T16:01:27Z",
+      "side": 1,
+      "message": "Which platforms are we targeting at this point? Maybe just Linux \u0026 Android to keep things simple?",
+      "range": {
+        "startLine": 138,
+        "startChar": 6,
+        "endLine": 138,
+        "endChar": 12
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5c0a03f_3b966f2d",
+        "filename": "build/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-26T16:01:27Z",
+      "side": 1,
+      "message": "Dumb question: why not use gclient or another existing tool for this?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1a42b3_219c913f",
+        "filename": "build/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-26T16:01:27Z",
+      "side": 1,
+      "message": "Fuchsia? :) I assume it\u0027s ok to rely on these.",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15d57048_f61d0917",
+        "filename": "build/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-26T16:01:27Z",
+      "side": 1,
+      "message": "nit: os.sep",
+      "range": {
+        "startLine": 88,
+        "startChar": 30,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76c51b24_3fbb35b0",
+        "filename": "build/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-26T16:01:27Z",
+      "side": 1,
+      "message": "Super-nit: sha1 is deprecated :)",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 23
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f38e817c_1cff391b",
+        "filename": "build/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-26T16:01:27Z",
+      "side": 1,
+      "message": "indent -\u003d 2",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 4
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce67848_038ea15b",
+        "filename": "build/ninja",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-26T16:01:27Z",
+      "side": 1,
+      "message": "typo: run-buildtools-binary.sh (rename the script too)",
+      "range": {
+        "startLine": 17,
+        "startChar": 43,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a50001_0921cb97",
+        "filename": "build/run-builtools-binary.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-26T16:01:27Z",
+      "side": 1,
+      "message": "I guess this always needs to be sourced? Let\u0027s add a guard:\n\nif [[ -n \"$BASH_VERSION\" \u0026\u0026 \"${BASH_SOURCE:-$0}\" \u003d\u003d \"$0\" ]]; then\n  echo \"ERROR: run-buildtools-binary.sh must be sourced\"\n  exit 1\nfi",
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63158c85_d8b2c6ba",
+        "filename": "build/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-26T16:01:27Z",
+      "side": 1,
+      "message": "I guess we don\u0027t have this or cp.py yet?",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49d21d47_cb113bde",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-26T16:01:27Z",
+      "side": 1,
+      "message": "Could we put these into some other build file? This one will get unwieldy pretty quickly if we also add libraries here.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 10
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
