@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29c6315f_15962a27",
+        "filename": "build/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-26T17:31:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df44acd_ae61f277",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6a950a2_a0fca88c",
         "filename": "build/BUILD.gn",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-26T16:01:27Z",
       "side": 1,
       "message": "TODO arm64?",
+      "range": {
+        "startLine": 58,
+        "startChar": 22,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c0347b4_3fe2e0b6",
+        "filename": "build/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-26T17:31:09Z",
+      "side": 1,
+      "message": "No I think we just don\u0027t need anything special for arm64, the deault sysroot values should be okay (I took this from skia).\nThe problem here is that you want to specify min armv7a and neon, that are not default in the toolchain",
+      "parentUuid": "e6a950a2_a0fca88c",
       "range": {
         "startLine": 58,
         "startChar": 22,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5b8ef8ca_a5710ea0",
+        "filename": "build/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-26T17:31:09Z",
+      "side": 1,
+      "message": "This is purely self-interest to be able to build on my laptop without a VM :P Say Mac this is best-effort for the moment.",
+      "parentUuid": "88443bde_3f309d4f",
+      "range": {
+        "startLine": 138,
+        "startChar": 6,
+        "endLine": 138,
+        "endChar": 12
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5c0a03f_3b966f2d",
         "filename": "build/install-build-deps",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2017-09-26T16:01:27Z",
       "side": 1,
       "message": "Dumb question: why not use gclient or another existing tool for this?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503ba934_38ed2b72",
+        "filename": "build/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-26T17:31:09Z",
+      "side": 1,
+      "message": "to avoid having to depend on too many things (also gclient doesn\u0027t support extracting zip archives) and having to deal with depot tools auth.\nIs quite convenient for things like Travis CI",
+      "parentUuid": "a5c0a03f_3b966f2d",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2b7d450a_d2e394cf",
+        "filename": "build/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-26T17:31:09Z",
+      "side": 1,
+      "message": "Yeah I didn\u0027t find any other snapshot of ninja and was too lazy to setup a gcs bucket. If this breaks will figure out something",
+      "parentUuid": "cb1a42b3_219c913f",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15d57048_f61d0917",
         "filename": "build/install-build-deps",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2017-09-26T16:01:27Z",
       "side": 1,
       "message": "nit: os.sep",
+      "range": {
+        "startLine": 88,
+        "startChar": 30,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c14748a1_cf8ff327",
+        "filename": "build/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-26T17:31:09Z",
+      "side": 1,
+      "message": "won\u0027t make a difference but even theoretically we want a / here.\nThis comes from the paths in PREBUILTS",
+      "parentUuid": "15d57048_f61d0917",
       "range": {
         "startLine": 88,
         "startChar": 30,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e7fbf295_24c309b7",
+        "filename": "build/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-26T17:31:09Z",
+      "side": 1,
+      "message": "It\u0027s what git uses :)",
+      "parentUuid": "76c51b24_3fbb35b0",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 23
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f38e817c_1cff391b",
         "filename": "build/install-build-deps",
         "patchSetId": 1
@@ -174,6 +342,30 @@
       "writtenOn": "2017-09-26T16:01:27Z",
       "side": 1,
       "message": "indent -\u003d 2",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 4
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ab456dd_eb00c4a2",
+        "filename": "build/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-26T17:31:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f38e817c_1cff391b",
       "range": {
         "startLine": 104,
         "startChar": 3,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "2e573ff6_672230ea",
+        "filename": "build/ninja",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-26T17:31:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dce67848_038ea15b",
+      "range": {
+        "startLine": 17,
+        "startChar": 43,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9a50001_0921cb97",
         "filename": "build/run-builtools-binary.sh",
         "patchSetId": 1
@@ -220,6 +436,24 @@
       "writtenOn": "2017-09-26T16:01:27Z",
       "side": 1,
       "message": "I guess this always needs to be sourced? Let\u0027s add a guard:\n\nif [[ -n \"$BASH_VERSION\" \u0026\u0026 \"${BASH_SOURCE:-$0}\" \u003d\u003d \"$0\" ]]; then\n  echo \"ERROR: run-buildtools-binary.sh must be sourced\"\n  exit 1\nfi",
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0da42e2_23352c42",
+        "filename": "build/run-builtools-binary.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-26T17:31:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a50001_0921cb97",
       "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "4c0a0704_b18074f1",
+        "filename": "build/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-26T17:31:09Z",
+      "side": 1,
+      "message": "Ah fair point. Moved to just ar, we don\u0027t need the wrappers.\nDropped cp for the moment, not sure we need it, will add if we do.",
+      "parentUuid": "63158c85_d8b2c6ba",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49d21d47_cb113bde",
         "filename": "buildtools/BUILD.gn",
         "patchSetId": 1
@@ -260,6 +518,30 @@
       "writtenOn": "2017-09-26T16:01:27Z",
       "side": 1,
       "message": "Could we put these into some other build file? This one will get unwieldy pretty quickly if we also add libraries here.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 10
+      },
+      "revId": "53db7261268802648d7f6125ae6242db17e7a60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc01cd3_5111d4bb",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-26T17:31:09Z",
+      "side": 1,
+      "message": "Hmm not easily. I cannot make these .gni as GN doen\u0027t like defining targets in gni (it\u0027s mostly for templates). The only alternative would be creating separate BUILD.gn files. but there can be only one build.gn fil per folder, so I would have to make some awkward nested dir layout then like\n/protobuf/BUILD.gn\n/protobu/protobuf\n\nLet\u0027s leave them as they are for the moment and revisit if we need more.\nI dont\u0027 think we\u0027re going to need that much more other than gtedt and protobuf",
+      "parentUuid": "49d21d47_cb113bde",
       "range": {
         "startLine": 127,
         "startChar": 0,
