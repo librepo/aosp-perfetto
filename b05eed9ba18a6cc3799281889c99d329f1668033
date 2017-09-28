@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b9c775e_7aa0445f",
+        "filename": "build/build_all_configs.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-28T17:38:55Z",
+      "side": 1,
+      "message": "\u0027%d\u0027 % multiprocessing.cpu_count() so this doesn\u0027t blow up on travis :)",
+      "range": {
+        "startLine": 88,
+        "startChar": 44,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "b05eed9ba18a6cc3799281889c99d329f1668033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
