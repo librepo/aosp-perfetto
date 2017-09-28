@@ -25,5 +25,6 @@ group("tests") {
   testonly = true
   deps = [
     "//libtracing:libtracing_unittests",
+    "//sysstatd:sysstatd_unittests",
   ]
 }
