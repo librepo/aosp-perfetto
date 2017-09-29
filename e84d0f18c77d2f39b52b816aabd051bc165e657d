@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27adb9aa_f2730ba0",
+        "filename": "build/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T13:24:00Z",
+      "side": 1,
+      "message": "Please update the CI config too.",
+      "range": {
+        "startLine": 192,
+        "startChar": 28,
+        "endLine": 192,
+        "endChar": 35
+      },
+      "revId": "e84d0f18c77d2f39b52b816aabd051bc165e657d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d757faef_80dd6567",
+        "filename": "build/run_android_emulator",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T13:24:00Z",
+      "side": 1,
+      "message": "nit: Let\u0027s use print(\"foo\") or print \"foo\" consistently.",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 8
+      },
+      "revId": "e84d0f18c77d2f39b52b816aabd051bc165e657d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
