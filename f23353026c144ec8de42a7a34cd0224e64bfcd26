@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f1075f1_4ba9c9ca",
+        "filename": "libtracing/base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "We need to be careful about this to make sure this works with Chrome etc. In particular DISALLOW_COPY_AND_ASSIGN looks problematic since it has to be there for the class definition. How about we drop that one in favor of \u003ddelete?",
+      "range": {
+        "startLine": 20,
+        "startChar": 66,
+        "endLine": 20,
+        "endChar": 79
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33e643c5_743767fe",
+        "filename": "libtracing/base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "Could this be a template?",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72bf6f4d_93e0e3a4",
+        "filename": "libtracing/base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "if (!__builtin_expect(!!(x), true))",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 9
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88e3b536_73e97ca7",
+        "filename": "libtracing/build_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "s/defined/define/    (or s/to defined/defining/)",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ee3e48_3ca235a2",
+        "filename": "libtracing/build_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "Is the \"desktop\" part relevant? I\u0027d just drop it.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03811c55_6109ab9d",
+        "filename": "libtracing/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "Also return false?",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 10
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ed7318_6080f84f",
+        "filename": "libtracing/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "perror() instead of failing silently?",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 10
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a82d172_4add6b7c",
+        "filename": "libtracing/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "Not sure at which level it fails but could DCHECK(fds) too",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 14
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aef480b5_1d165422",
+        "filename": "libtracing/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "Is this a public header? I assume not, but if it is let\u0027s put it in an \u0027include\u0027 directory.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87357c20_eeb573da",
+        "filename": "libtracing/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "enum class?",
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "605ce2e0_249ed466",
+        "filename": "libtracing/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "Any reason not to make these std::strings? IMO we should only use const char* for exceptional cases where it makes a difference.",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b439f450_4c9cfdaa",
+        "filename": "libtracing/unix_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "typo: abstract",
+      "range": {
+        "startLine": 29,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60758f4a_7c7e3639",
+        "filename": "libtracing/unix_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-09-29T15:00:55Z",
+      "side": 1,
+      "message": "typo: other",
+      "range": {
+        "startLine": 201,
+        "startChar": 11,
+        "endLine": 201,
+        "endChar": 15
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
