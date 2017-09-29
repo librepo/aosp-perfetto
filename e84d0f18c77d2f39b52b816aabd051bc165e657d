@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa3687df_09435d54",
+        "filename": "build/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-29T13:39:16Z",
+      "side": 1,
+      "message": "Haven\u0027t landed yet, but updated the CL https://android-review.googlesource.com/c/platform/external/perfetto/+/496410",
+      "parentUuid": "27adb9aa_f2730ba0",
+      "range": {
+        "startLine": 192,
+        "startChar": 28,
+        "endLine": 192,
+        "endChar": 35
+      },
+      "revId": "e84d0f18c77d2f39b52b816aabd051bc165e657d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d757faef_80dd6567",
         "filename": "build/run_android_emulator",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e84d0f18c77d2f39b52b816aabd051bc165e657d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69146d30_c32f3322",
+        "filename": "build/run_android_emulator",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-09-29T13:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d757faef_80dd6567",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 8
+      },
+      "revId": "e84d0f18c77d2f39b52b816aabd051bc165e657d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
