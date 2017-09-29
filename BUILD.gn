@@ -26,5 +26,6 @@ group("tests") {
   deps = [
     "//libtracing:libtracing_unittests",
     "//libtracing:sanitizers_unittests",
+    "//sysstatd:sysstatd_unittests",
   ]
 }
