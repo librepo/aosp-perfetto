@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc83bc84_efd3c08c",
+        "filename": "sysstatd/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-03T17:42:03Z",
+      "side": 1,
+      "message": "Based on our discussions yesterday this might make more sense as a standalone \"ftrace parser\" (or more generic system statistics) library instead of an actual daemon. Primiano WDYT?",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "fce852e1763361710102f5caa3797b5f6689d48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
