@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "43a2096f_d2b34871",
+        "filename": "infra/git_mirror_bot/.gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-03T17:43:39Z",
+      "side": 1,
+      "message": "ah good point, yes.\nI relied on the bot having a different mount point, but makes sense for local testin",
+      "parentUuid": "bb4ca626_fa22f3a8",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 10
+      },
+      "revId": "bf852825e8bff87d49d51aec6b63719456ba168b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5363c371_a36cd17f",
         "filename": "infra/git_mirror_bot/Makefile",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f23abba7_fc91abe1",
+        "filename": "infra/git_mirror_bot/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-03T17:43:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5363c371_a36cd17f",
+      "range": {
+        "startLine": 45,
+        "startChar": 83,
+        "endLine": 45,
+        "endChar": 107
+      },
+      "revId": "bf852825e8bff87d49d51aec6b63719456ba168b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc73e514_290012f9",
         "filename": "infra/perfetto-ci.appspot.com/static/index.html",
         "patchSetId": 10
@@ -59,6 +107,30 @@
       "writtenOn": "2017-10-03T17:39:00Z",
       "side": 1,
       "message": "Hooray for table-based layout :)",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 10
+      },
+      "revId": "bf852825e8bff87d49d51aec6b63719456ba168b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80fddd73_1e68154a",
+        "filename": "infra/perfetto-ci.appspot.com/static/index.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-03T17:43:39Z",
+      "side": 1,
+      "message": "table layout is the best layout :P",
+      "parentUuid": "fc73e514_290012f9",
       "range": {
         "startLine": 58,
         "startChar": 5,
