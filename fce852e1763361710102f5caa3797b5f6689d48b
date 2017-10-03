@@ -22,6 +22,30 @@
       "revId": "fce852e1763361710102f5caa3797b5f6689d48b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0002dbe_03e9e3cb",
+        "filename": "sysstatd/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-03T18:07:00Z",
+      "side": 1,
+      "message": "Yup I was thinking precisely the same.\nHector is on vacation this week, so let\u0027s plan to come up with a doc by the end of this week. My feeling is that the lib-ftrace-parser (or whatever name) will be more important than all the rest.",
+      "parentUuid": "fc83bc84_efd3c08c",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "fce852e1763361710102f5caa3797b5f6689d48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
