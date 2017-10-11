@@ -17,6 +17,7 @@ group("all") {
   deps = [
     ":tests",
     "//buildtools:protobuf_lite",
+    "//format_parser:format_parser",
   ]
   deps += [ "//buildtools:protoc($host_toolchain)" ]
 }
@@ -26,5 +27,6 @@ group("tests") {
   deps = [
     "//libtracing:libtracing_unittests",
     "//libtracing:sanitizers_unittests",
+    "//format_parser:format_parser_unittests",
   ]
 }
