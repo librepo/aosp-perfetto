@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c4de263_e15d2248",
+        "filename": "buildtools/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-11T22:32:43Z",
+      "side": 1,
+      "message": "nit: keep lines sorted",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "f523020eff080386167d4f04f6bf6645b62e053b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f62468_7b353af1",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-11T22:32:43Z",
+      "side": 1,
+      "message": "nit: keep lines sorted.",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 46
+      },
+      "revId": "f523020eff080386167d4f04f6bf6645b62e053b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b33665_b7183892",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-11T22:32:43Z",
+      "side": 1,
+      "message": "The Android.bp build file in /external/google-benchmark seem to define HAVE_POSIX_REGEX instead.\nI have no idea what change, but if it works I\u0027d stick with what the Android tree does",
+      "range": {
+        "startLine": 433,
+        "startChar": 15,
+        "endLine": 433,
+        "endChar": 29
+      },
+      "revId": "f523020eff080386167d4f04f6bf6645b62e053b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1c2528_84c72ae6",
+        "filename": "libtracing/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-11T22:32:43Z",
+      "side": 1,
+      "message": "Ah realized only now that I screwed up this nit myself.\nI think the suggested pattern is to always to full qualified paths (i.e. //buildtools:benchmark instead of ../buildtools:benchmark).\n\nIf you have a chance fix also mine up in lines 18-20, otherwise don\u0027t matter, I\u0027ll fix them in another pass",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "f523020eff080386167d4f04f6bf6645b62e053b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
