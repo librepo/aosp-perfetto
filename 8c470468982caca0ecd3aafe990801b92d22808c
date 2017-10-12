@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85f65517_1fca3d80",
+        "filename": "libtracing/hello_world_benchmark.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-12T09:48:09Z",
+      "side": 1,
+      "message": "ah this should be just #include \"benchmark/benchmark.h\"\n\nSorry realized only now\nBut I see why you had to do this.\nYou have to do the following in buildtools/BUILD.gn, essentially the same we do for googletest_config:\n\n- Create a config that contains just the include path, like:\nconfig(\"googlebenchmark_config\") {\n include_dirs \u003d [\n    \"benchmark/include\",\n  ]\n}\n\n- remove the include_dirs from source_set(\"benchmark\") and instead do:\n public_configs \u003d [ \":googlebenchmark_config\" ]\n all_dependent_configs \u003d [ \":googlebenchmark_config\" ]\n\nEssentially that will make it so everything that depends on the \"benchmark\" target will also inherit the -Ibuiltools/benchmark flag in the cmdline path (including \"benchmark\" code itself).",
+      "range": {
+        "startLine": 1,
+        "startChar": 10,
+        "endLine": 1,
+        "endChar": 60
+      },
+      "revId": "8c470468982caca0ecd3aafe990801b92d22808c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
