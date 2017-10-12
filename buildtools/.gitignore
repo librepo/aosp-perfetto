@@ -1,4 +1,5 @@
 android_sdk/
+benchmark/
 emulator_images/
 googletest/
 libcxx/
