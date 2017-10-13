@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "433e4e79_277f8feb",
+        "filename": "testdata/test_proto_gen.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-13T17:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6831248_bbc07944",
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81d6dd09_a8c28c60",
         "filename": "testdata/test_proto_gen.py",
         "patchSetId": 13
@@ -30,6 +48,30 @@
       "writtenOn": "2017-10-13T16:27:35Z",
       "side": 1,
       "message": "I think you are just reinventing subprocess.check_call here :)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c7adf8c_d06a9957",
+        "filename": "testdata/test_proto_gen.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-13T17:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81d6dd09_a8c28c60",
       "range": {
         "startLine": 7,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "c81727b9_793aff61",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-13T17:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4a5ec4e_b296629b",
+      "range": {
+        "startLine": 42,
+        "startChar": 57,
+        "endLine": 42,
+        "endChar": 58
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a52767be_20b0b4ce",
         "filename": "tools/ftrace_proto_gen/format_parser.cc",
         "patchSetId": 13
@@ -76,6 +142,30 @@
       "writtenOn": "2017-10-13T16:27:35Z",
       "side": 1,
       "message": "no need for this, sscanf will nul terminate",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b47da1bd_8f7c1f11",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-13T17:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a52767be_20b0b4ce",
       "range": {
         "startLine": 44,
         "startChar": 2,
@@ -134,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "008414f6_9ed1ccbb",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-13T17:51:08Z",
+      "side": 1,
+      "message": "Done. I wanted to generate as many fields as possible to check for collisions/weird names issues etc, I changed this to ignore the field for now although this function probably needs more work in any case.",
+      "parentUuid": "acc4ff0f_8259e0ad",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b364d9c5_ac8c29f1",
         "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
         "patchSetId": 13
@@ -174,6 +288,30 @@
     },
     {
       "key": {
+        "uuid": "76c31fcc_61ce32cc",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-13T17:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234f1b96_73ceddbe",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "638d66d6_e9f70af1",
         "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
         "patchSetId": 13
@@ -197,6 +335,30 @@
     },
     {
       "key": {
+        "uuid": "e5de81ad_fb74045c",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-13T17:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "638d66d6_e9f70af1",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a285f6b_07e41846",
         "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
         "patchSetId": 13
@@ -208,6 +370,30 @@
       "writtenOn": "2017-10-13T16:27:35Z",
       "side": 1,
       "message": "same here\n\nstruct FtraceEventProto {\n  struct Field {\n  }\n}",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6bc4c52_c6ae741c",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-13T17:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a285f6b_07e41846",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -254,6 +440,30 @@
       "writtenOn": "2017-10-13T16:27:35Z",
       "side": 1,
       "message": "fprintf(stderr, \"Could not parse %s\\n\", input_path);\nso we can see which file fails on travis or when running this on batches of hundred files",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c46d8cf3_11795fea",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-13T17:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80e22a74_9a27e116",
       "range": {
         "startLine": 53,
         "startChar": 4,
