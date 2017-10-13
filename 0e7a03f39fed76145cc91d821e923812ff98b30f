@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6831248_bbc07944",
+        "filename": "testdata/test_proto_gen.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:27:35Z",
+      "side": 1,
+      "message": "add copyright header",
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81d6dd09_a8c28c60",
+        "filename": "testdata/test_proto_gen.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:27:35Z",
+      "side": 1,
+      "message": "I think you are just reinventing subprocess.check_call here :)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a5ec4e_b296629b",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:27:35Z",
+      "side": 1,
+      "message": "output args should always be passed by pointer (just for doc purposes).\nIn other words, args should be either const\u0026 (input only) or *",
+      "range": {
+        "startLine": 42,
+        "startChar": 57,
+        "endLine": 42,
+        "endChar": 58
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a52767be_20b0b4ce",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:27:35Z",
+      "side": 1,
+      "message": "no need for this, sscanf will nul terminate",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a453cbb5_cfa643ff",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:27:35Z",
+      "side": 1,
+      "message": "Imho there are a bit too many indirection layers which end up with more plumbing code then actual code.\nI\u0027d probably do:\n\n1. Have a loop here where you iterate over lines\n2. put the logic inside here, something like:\n\nuint32_t id \u003d 0;\nchar* name \u003d nullptr;\nfor (char* line \u003d strtok(s, \"\\n\"); line; line \u003d strtok(nullptr, \"\\n\")) {\n  if (sscanf(line, \"ID: %d\", \u0026id) \u003d\u003d 1)\n    continue;\n  if (sscanf(line, \"name: %s\", name) \u003d\u003d 1)\n    continue;\n  if (strcmp(\"format:\", line) \u003d\u003d 0)\n    continue;\n  if (sscanf(line, \"\\tfield:%127[^;];\\toffset: %d;\\tsize: %d;\\tsigned: %d;\\n%n\")\u003d\u003d ...) {\n    ...\n    continue;\n  }\n  if  (strncmp(line, \"print fmt:\", 10)\n    continue;\n  fprintf(stderr, \"Cannot parse line: \\\"%s\\\"\\n\", line);\n}",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc4ff0f_8259e0ad",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:27:35Z",
+      "side": 1,
+      "message": "shouldn\u0027t we ignore these fields?",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b364d9c5_ac8c29f1",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:27:35Z",
+      "side": 1,
+      "message": "I\u0027d probably call this ftrace_event_format.h/cc, as this really models a C++ version of a parsed ftrace event",
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "234f1b96_73ceddbe",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:27:35Z",
+      "side": 1,
+      "message": "I\u0027d probably nest these to make clear which one is the root struct somethig like:\n\nstruct FtraceEventFormat {\n  struct Field {\n    ...\n  }\n  std::string name;\n  ...\n}",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "638d66d6_e9f70af1",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:27:35Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a285f6b_07e41846",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:27:35Z",
+      "side": 1,
+      "message": "same here\n\nstruct FtraceEventProto {\n  struct Field {\n  }\n}",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d90dd39_1207e422",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:27:35Z",
+      "side": 1,
+      "message": "Don\u0027t use large allocations on the stack, that will likely overflow for big files.\nI\u0027d do this:\n\nint fd \u003d open(argv[1], O_RDONLY);\nif (fd \u003c 0) { \n fprintf(stderr, \"Failed to open %s\\n\", argv[1]);\n  return 1;\n}\n\noff_t fsize \u003d lseek(fd, 0, SEEK_END);\nstd::unique_ptr\u003cchar[]\u003e buf(new char[fsize + 1]);\n\ndo {\n  lseek(fd, 0, SEEK_START);\n  ssize_t rsize \u003d read(fd, buf.get(), fsize);\n} while(rsize \u003c 0 \u0026\u0026 errno \u003d EINTR)\n\nCHECK(rsize \u003d\u003d fsize);\nbuf[rsize] \u003d \u0027\\0\u0027;\nclose(fd);",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80e22a74_9a27e116",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:27:35Z",
+      "side": 1,
+      "message": "fprintf(stderr, \"Could not parse %s\\n\", input_path);\nso we can see which file fails on travis or when running this on batches of hundred files",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "0e7a03f39fed76145cc91d821e923812ff98b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
