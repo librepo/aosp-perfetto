@@ -16,6 +16,24 @@
       "revId": "6f3c07b7976a78113bd3143f28d54c60ba69e556",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1330f37_dd3f4e77",
+        "filename": "build/run_android_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-13T17:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffc98746_ba94bfe1",
+      "revId": "6f3c07b7976a78113bd3143f28d54c60ba69e556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
