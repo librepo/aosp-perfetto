@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffc98746_ba94bfe1",
+        "filename": "build/run_android_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T16:53:44Z",
+      "side": 1,
+      "message": "nit two \\n\\n between top-level functions",
+      "revId": "6f3c07b7976a78113bd3143f28d54c60ba69e556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
