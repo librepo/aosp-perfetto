@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35571f46_d6e15f90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-13T18:09:44Z",
+      "side": 1,
+      "message": "Chromium is @ 3.3.0, android is @ 3.0.0 beta\nso we should be good I think",
+      "parentUuid": "eb4325ed_1ab674ef",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cb76e6d_d1130872",
         "filename": "testdata/test_proto_gen.py",
         "patchSetId": 14
