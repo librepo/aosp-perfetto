@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "eb4325ed_1ab674ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Metacomment: I hope we can rely on proto3 but many folks are still stuck with proto2.",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0cb76e6d_d1130872",
+        "filename": "testdata/test_proto_gen.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Copyright?",
+      "range": {
+        "startLine": 1,
+        "startChar": 5,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4cb7458_1d3cbe06",
+        "filename": "testdata/test_proto_gen.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "nit: two blank lines between top-level definitions please.",
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67df8eee_b584f1da",
+        "filename": "testdata/test_proto_gen.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Did you mean to join this with some path?",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "125e9723_3ea5eaa2",
         "filename": "tools/ftrace_proto_gen/BUILD.gn",
         "patchSetId": 14
@@ -42,6 +128,121 @@
         "startChar": 12,
         "endLine": 38,
         "endChar": 32
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831081ab_d0744899",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Let\u0027s avoid non-const reference arguments.\n\nhttps://google.github.io/styleguide/cppguide.html#Reference_Arguments",
+      "range": {
+        "startLine": 42,
+        "startChar": 51,
+        "endLine": 42,
+        "endChar": 57
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76153d76_3c66efc5",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Could we make this a named constant here and elsewhere -- or probably a named macro so that it\u0027s easier to stringify?",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9873a9b_7515b1e0",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Line length?",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 16
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2730f35_fbd3c69b",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Can we use \"git cl format\"? The whitespace doesn\u0027t look correct here.",
+      "range": {
+        "startLine": 123,
+        "startChar": 17,
+        "endLine": 123,
+        "endChar": 18
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31a8d85_9fcb1516",
+        "filename": "tools/ftrace_proto_gen/format_parser.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Do we have a better name than \"format\"? It sounds very, ahem, generic :)",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 47
       },
       "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -119,6 +320,138 @@
     },
     {
       "key": {
+        "uuid": "bc117a46_11ce57ee",
+        "filename": "tools/ftrace_proto_gen/format_parser_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "It feels a little brittle to use literal tabs here, but maybe it\u0027s fine?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58f008c8_cdc1d852",
+        "filename": "tools/ftrace_proto_gen/format_parser_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "nit: Looks like these could be EXPECT_TRUE since if one fails we can still test the other.",
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ce185a8_50d9b4d1",
+        "filename": "tools/ftrace_proto_gen/format_parser_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Appreciate the enthusiasm :)",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d958ed2_c6671181",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "git cl format here too",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 42
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b19697_c0fe23d5",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Stray whitespace",
+      "range": {
+        "startLine": 74,
+        "startChar": 32,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4350247f_9bad9bf2",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Idle thought: should we hash the names to generate this for future compat? Or is there an advantage to using small ints for ids?",
+      "range": {
+        "startLine": 86,
+        "startChar": 58,
+        "endLine": 86,
+        "endChar": 59
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3792311_c1258b7a",
         "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
         "patchSetId": 14
@@ -182,6 +515,201 @@
         "startChar": 2,
         "endLine": 32,
         "endChar": 5
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef8f78f_d1c08098",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "nit: union if we want to be fancy",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b775f5e6_9de66f7e",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "nit: GetName...",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 31
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "707e656f_84f92b31",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "C89 called and asked us to use constexpr const int kMaxBufLen instead :)",
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60ac36f_a8b57ec5",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Not needed?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a2da645_1b7c1e0e",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aab0dc53_4e220760",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "stderr",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 10
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c526d156_53246b05",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 2
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dc24f5c_52d1c426",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "Maybe print something here too",
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a53af4da_988547d5",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-13T17:52:58Z",
+      "side": 1,
+      "message": "fclose(fout)",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 12
       },
       "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
