@@ -601,6 +601,30 @@
     },
     {
       "key": {
+        "uuid": "305e1be1_0f2a98bf",
+        "filename": "tools/ftrace_proto_gen/format_parser_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-17T17:39:44Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to keep tabs in string literals.",
+      "parentUuid": "b08db8f5_1c08dd51",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58f008c8_cdc1d852",
         "filename": "tools/ftrace_proto_gen/format_parser_unittest.cc",
         "patchSetId": 14

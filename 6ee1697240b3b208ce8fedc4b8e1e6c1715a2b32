@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e89efdd8_bc3335d3",
+        "filename": "testdata/test_proto_gen.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-17T17:39:44Z",
+      "side": 1,
+      "message": "you have stray spaces before newlines.\nMy editor is different and strips them out automatically. Maybe in vim you just need to so something like\n\n:wxsaw^xx→→↓→[low-kick]",
+      "range": {
+        "startLine": 3,
+        "startChar": 1,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe1c7332_42efd3ba",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-17T17:39:44Z",
+      "side": 1,
+      "message": "I\u0027d probably keep it simple and just:\n\nconstexpr size_t kMaxFieldLength \u003d 127;\n#define FIELD_FMT \"126\"  // Set this to kMaxFieldLength - 1\n\nbut not a huge deal",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01cbf93e_3eae540b",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-17T17:39:44Z",
+      "side": 1,
+      "message": "See my previous comment on this\nhttps://android-review.googlesource.com/c/platform/external/perfetto/+/508375/13/tools/ftrace_proto_gen/format_parser.cc#121",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 17
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ade316_81965d36",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-17T17:39:44Z",
+      "side": 1,
+      "message": "I have to admit I couldn\u0027t get this.",
+      "range": {
+        "startLine": 136,
+        "startChar": 20,
+        "endLine": 136,
+        "endChar": 32
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51bb7566_4481b60b",
+        "filename": "tools/ftrace_proto_gen/format_parser.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-17T17:39:44Z",
+      "side": 1,
+      "message": "looks like you don\u0027t need this include here and can just forward declare FtraceEvent below.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 51
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d23a00_9e367664",
+        "filename": "tools/ftrace_proto_gen/format_parser_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-17T17:39:44Z",
+      "side": 1,
+      "message": "This might cause problems in future with internal go/lmblc, which mentions among the various things:\n\n...method names called \"HarmfulBackdoor\" or \"uglyHack\"...",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a117b7e1_bf933e6a",
+        "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-17T17:39:44Z",
+      "side": 1,
+      "message": "Maybe a 1-2 line comment giving an example on how the input and output look like would help here.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 63
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
