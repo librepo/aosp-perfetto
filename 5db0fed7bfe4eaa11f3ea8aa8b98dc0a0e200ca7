@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d171032_b1263707",
+        "filename": "build/run_android_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-17T15:33:04Z",
+      "side": 1,
+      "message": "I\u0027d have probably done here simply:\n\n-----\nfor attempt in xrange(5):\n  time.sleep(2 ** attempt)\n  try:\n   if GetProp(\u0027sys.boot_completed\u0027) \u003d\u003d \u00271\u0027:\n      return\n  except CalledProcessError:\n    pass  # Just retry on error\n  assert false, \u0027Timeout while waiting for boot completion\u0027\n-----\n\nOr if you really want to use your wrapper, I\u0027d put the wrapper on GetProp (as it\u0027s safe to retry that) but still keep the logic here, e.g.:\n\n-----\nfor attempt in xrange(5):\n  time.sleep(2 ** attempt)\n  if GetProp(\u0027sys.boot_completed\u0027) \u003d\u003d \u00271\u0027:\n      return\n  assert false, \u0027Timeout while waiting for boot completion\u0027\n-----\n\nI find the current one a bit hard to read, because the code says \n\nGetProp(\u0027sys.boot_completed\u0027) \u003d\u003d \u00271\u0027\nwhich suggests that if sys.boot_completed \u003d\u003d 0 we return (False) anyways, which is not what we want. Maybe the decorator changes the behavior here, but if that\u0027s the case that really overkill and IMHO hard to reason about.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "5db0fed7bfe4eaa11f3ea8aa8b98dc0a0e200ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9997ee28_b481eac9",
+        "filename": "build/run_android_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-17T15:33:04Z",
+      "side": 1,
+      "message": "Imho \"Block\" is a bit ambiguous and raises some unnecessary questions (like, \"wait, block what?\").\nI\u0027d just call this WaitForBootCompletion or similar.",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 22
+      },
+      "revId": "5db0fed7bfe4eaa11f3ea8aa8b98dc0a0e200ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
