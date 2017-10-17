@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dd496ad_36bf6766",
+        "filename": "testdata/test_proto_gen.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-17T17:39:04Z",
+      "side": 1,
+      "message": "Just me nitting about whitespace again :)",
+      "range": {
+        "startLine": 3,
+        "startChar": 1,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "0d4f4b944b8f9bdfee1ee1d450f78f91240a66e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "072b0609_17788ef5",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-17T17:39:04Z",
+      "side": 1,
+      "message": "Should this be text rather than binary?",
+      "range": {
+        "startLine": 57,
+        "startChar": 60,
+        "endLine": 57,
+        "endChar": 66
+      },
+      "revId": "0d4f4b944b8f9bdfee1ee1d450f78f91240a66e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

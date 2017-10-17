@@ -319,6 +319,30 @@
     },
     {
       "key": {
+        "uuid": "d97f0f50_b356aaaf",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-17T17:39:04Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll take this over repeating the literal number in many places.",
+      "parentUuid": "21d33928_7e717696",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9873a9b_7515b1e0",
         "filename": "tools/ftrace_proto_gen/format_parser.cc",
         "patchSetId": 14
@@ -541,6 +565,30 @@
       "side": 1,
       "message": "I think I can\u0027t use the escape chars with C++ raw strings :(\nI can switch to the classic:\nchar *my_string \u003d\n  \"\\tLine 1\\n\"\n  \"\\tLine 2\\n\";\n\nWhat do you think?",
       "parentUuid": "bc117a46_11ce57ee",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "680c6374_907a8328",
+        "filename": "tools/ftrace_proto_gen/format_parser_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-17T17:39:04Z",
+      "side": 1,
+      "message": "Ah, got it, let\u0027s stick to the current way then.",
+      "parentUuid": "b08db8f5_1c08dd51",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -776,6 +824,30 @@
     },
     {
       "key": {
+        "uuid": "b8c4d67f_5af3edb1",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-17T17:39:04Z",
+      "side": 1,
+      "message": "I see, thanks for digging into this. The main advantage of hashing would be that the numbering is stable even if new fields are added. An alternative would be that we keep some registry of fields so we know which have been added/removed. I think we can punt this for now but we should revisit it at some point so maybe leave a TODO? Maybe there\u0027s a way to read a previously generated .proto and use it to seed id generation...",
+      "parentUuid": "0688c507_9612d783",
+      "range": {
+        "startLine": 86,
+        "startChar": 58,
+        "endLine": 86,
+        "endChar": 59
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3792311_c1258b7a",
         "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
         "patchSetId": 14
@@ -905,6 +977,30 @@
       "side": 1,
       "message": "Think I\u0027m being dense, what did you mean here specifically?",
       "parentUuid": "5ef8f78f_d1c08098",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "286f526cf7b2e0117b53cb1a1d57dae440389f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c9394d_0b9f5c81",
+        "filename": "tools/ftrace_proto_gen/ftrace_gen.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-17T17:39:04Z",
+      "side": 1,
+      "message": "Oh, just this:\n\nstruct ProtoField {\n  std::string type\n  union {\n    std::string name;\n    int number;\n  }\n};\n\nUnions typically cause some cumbersome edge cases so feel free to keep as is if you want.",
+      "parentUuid": "c4ab0c8b_312dc2b5",
       "range": {
         "startLine": 39,
         "startChar": 2,
