@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d94020f_adf03f6f",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T14:10:47Z",
+      "side": 1,
+      "message": "Hmm, I think the issue is that strtok below mutates the buffer (so I need a char * not a const char *) I wasn\u0027t sure this was possible with std::string, c_str() gives a const char * so I don\u0027t think I can use that without horrible casts",
+      "parentUuid": "3bb81fd9_fa5db864",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7bbdab72_7b31d030",
         "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
         "patchSetId": 21
@@ -45,6 +69,30 @@
       "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab7adbfa_ad2e7ca9",
+        "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T14:10:47Z",
+      "side": 1,
+      "message": "oops, thanks! :) Done.",
+      "parentUuid": "7bbdab72_7b31d030",
+      "range": {
+        "startLine": 43,
+        "startChar": 40,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
