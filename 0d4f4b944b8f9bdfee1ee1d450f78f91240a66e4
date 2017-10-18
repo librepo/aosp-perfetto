@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de413f20_eaf65438",
+        "filename": "testdata/test_proto_gen.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T13:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dd496ad_36bf6766",
+      "range": {
+        "startLine": 3,
+        "startChar": 1,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "0d4f4b944b8f9bdfee1ee1d450f78f91240a66e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "072b0609_17788ef5",
         "filename": "tools/ftrace_proto_gen/main.cc",
         "patchSetId": 19
@@ -45,6 +69,30 @@
       "revId": "0d4f4b944b8f9bdfee1ee1d450f78f91240a66e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "116d68e4_04a4edd5",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T13:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "072b0609_17788ef5",
+      "range": {
+        "startLine": 57,
+        "startChar": 60,
+        "endLine": 57,
+        "endChar": 66
+      },
+      "revId": "0d4f4b944b8f9bdfee1ee1d450f78f91240a66e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

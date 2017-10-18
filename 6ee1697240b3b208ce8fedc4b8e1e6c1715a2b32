@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10b09479_e7dca8b8",
+        "filename": "testdata/test_proto_gen.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T13:25:09Z",
+      "side": 1,
+      "message": "Yeah I used to have something that removed them on save, not sure what I did to it :(",
+      "parentUuid": "e89efdd8_bc3335d3",
+      "range": {
+        "startLine": 3,
+        "startChar": 1,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe1c7332_42efd3ba",
         "filename": "tools/ftrace_proto_gen/format_parser.cc",
         "patchSetId": 18
@@ -45,6 +69,30 @@
       "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25db0308_af34f3e0",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T13:25:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe1c7332_42efd3ba",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aa5fa343_c1a17a32",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T13:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01cbf93e_3eae540b",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 17
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3ade316_81965d36",
         "filename": "tools/ftrace_proto_gen/format_parser.cc",
         "patchSetId": 18
@@ -91,6 +163,30 @@
       "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28cce168_b6b169c5",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T13:25:09Z",
+      "side": 1,
+      "message": "So we used to check for lines beginning with tabs: while (s[0] \u003d\u003d \u0027\\t\u0027) but if you write scanf(\"foo:%d; bar:%d;\\n\", ...) if turns out that \u0027\\n\u0027 at the end matches all whitespace including tabs and newliens until the next non-whitespace char... So I used \u0027p\u0027 to stop matching when we hit the p from \u0027print fmt:\u0027. In any case this is all gone now.",
+      "parentUuid": "b3ade316_81965d36",
+      "range": {
+        "startLine": 136,
+        "startChar": 20,
+        "endLine": 136,
+        "endChar": 32
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,54 @@
     },
     {
       "key": {
+        "uuid": "6ea6f442_204a78f4",
+        "filename": "tools/ftrace_proto_gen/format_parser.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T13:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51bb7566_4481b60b",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 51
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5749ed6c_37059616",
+        "filename": "tools/ftrace_proto_gen/format_parser.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T13:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51bb7566_4481b60b",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 51
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d23a00_9e367664",
         "filename": "tools/ftrace_proto_gen/format_parser_unittest.cc",
         "patchSetId": 18
@@ -140,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "3c8af015_57e6d332",
+        "filename": "tools/ftrace_proto_gen/format_parser_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T13:25:09Z",
+      "side": 1,
+      "message": "s/HalfAssed/Basic",
+      "parentUuid": "66d23a00_9e367664",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a117b7e1_bf933e6a",
         "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
         "patchSetId": 18
@@ -160,6 +328,30 @@
       "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d93daf_ef266e21",
+        "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T13:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a117b7e1_bf933e6a",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 63
+      },
+      "revId": "6ee1697240b3b208ce8fedc4b8e1e6c1715a2b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
