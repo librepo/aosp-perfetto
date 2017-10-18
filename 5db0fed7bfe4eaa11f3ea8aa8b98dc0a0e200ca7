@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8ca96a28_900db941",
+        "filename": "build/run_android_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T15:17:13Z",
+      "side": 1,
+      "message": "I just copied this from telemetry_mini, I would simplify... but I\u0027m sure in about 10min we\u0027ll discover another flake and want to add some more retry logic.\n\nThe decorator does change the behaviour which I agree is kind of confusing but what we want is wait until GetProp(\u0027sys.boot_completed\u0027) \u003d\u003d \u00271\u0027 retrying with a backoff and ignoring a subset of exceptions, which is a pretty complicated thing to want in anycase.",
+      "parentUuid": "1d171032_b1263707",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "5db0fed7bfe4eaa11f3ea8aa8b98dc0a0e200ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9997ee28_b481eac9",
         "filename": "build/run_android_test",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "5db0fed7bfe4eaa11f3ea8aa8b98dc0a0e200ca7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd99b78_b0a97684",
+        "filename": "build/run_android_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-18T15:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9997ee28_b481eac9",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 22
+      },
+      "revId": "5db0fed7bfe4eaa11f3ea8aa8b98dc0a0e200ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
