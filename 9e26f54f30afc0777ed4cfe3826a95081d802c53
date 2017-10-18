@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "32bdce52_fbf68ebc",
+        "filename": "BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-18T14:13:56Z",
+      "side": 1,
+      "message": "Just FYI, in GN this (target name equal to the folder) is the default and has implicit syntax. In other words\n\n//foo/bar is a shorthand for //foo/bar:bar\n\nHaving said this, I actually prefer the explicit version as you did here, I find it less magical.",
+      "range": {
+        "startLine": 20,
+        "startChar": 29,
+        "endLine": 20,
+        "endChar": 46
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b30797c9_ce6c77cd",
+        "filename": "testdata/test_proto_gen.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-18T14:13:56Z",
+      "side": 1,
+      "message": "s/format/ftrace/? Or maybe the comment above is the one that is wrong.\nWhatever, just keep these consistent :)",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 8
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a707c74a_7439f103",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-18T14:13:56Z",
+      "side": 1,
+      "message": "nit: I think the preference is to include good old C headers (i.e. non-cpp) explicitly, without using the cFoo convention. in other words:\n\n#include \u003cstring.h\u003e\n\\n\n#include \u003cmemory\u003e\n#include \u003cvector\u003e",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bb81fd9_fa5db864",
         "filename": "tools/ftrace_proto_gen/format_parser.cc",
         "patchSetId": 21
@@ -42,6 +111,98 @@
         "startChar": 7,
         "endLine": 35,
         "endChar": 17
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41d76875_3fe72d98",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-18T14:13:56Z",
+      "side": 1,
+      "message": "I think that just \nstd::unique_ptr\u003cchar\u003e input_copy(strdup(input.c_str());\nwill just do it, without having to do math or worrying about null terminators",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da801246_fd1684ea",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-18T14:13:56Z",
+      "side": 1,
+      "message": "don\u0027t think you need std:: prefix for c-style stuff in string.h (I didn\u0027t even know that there was a std:: version of it).\nI think in chrome I see people just using the one in the global namespace",
+      "range": {
+        "startLine": 49,
+        "startChar": 20,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c55930_94695961",
+        "filename": "tools/ftrace_proto_gen/format_parser.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-18T14:13:56Z",
+      "side": 1,
+      "message": "I\u0027d just call this \"is_signed\" (took me a bit to figure out what signed_as_int meant), and then instead of having the bool in line 76 just call:\n field{type_and_name, offset, size, is_signed \u003d\u003d 1};",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 21
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0bdd974_9a35e054",
+        "filename": "tools/ftrace_proto_gen/format_parser.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-18T14:13:56Z",
+      "side": 1,
+      "message": "not sure you need this anymore (I guess you added because at some point you needed size_t)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
       },
       "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -93,6 +254,115 @@
       "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cd4ebbe_b4610c69",
+        "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-18T14:13:56Z",
+      "side": 1,
+      "message": "Not sure we really need this.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 21
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a76be595_25c9f8b2",
+        "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-18T14:13:56Z",
+      "side": 1,
+      "message": "maybe \"Autogenerated by \" \u003c\u003c __FILE__ \u003c\u003c \", do not edit.\"",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 24
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6672eed9_d8852856",
+        "filename": "tools/ftrace_proto_gen/ion_alloc_buffer_end.format",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-18T14:13:56Z",
+      "side": 1,
+      "message": "Remove this file? doesn\u0027t seem used? if you need an example put it into a README.md",
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "789f6ab5_feb193d3",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-18T14:13:56Z",
+      "side": 1,
+      "message": "\"Usage ./%s ...\", argv[0]\nis more rename-friendly",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "852ee221_da3466a0",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-18T14:13:56Z",
+      "side": 1,
+      "message": "return 1; or include unistd.h up (I think clang on mac complains if you don\u0027t include stdlib and try to use exit)\n\nEven more fun, IIRC exit() itself is not a standard thing, the standardized one is _exit (And of course they have different semantic w.r.t. running or not at-exit destructor).",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "9e26f54f30afc0777ed4cfe3826a95081d802c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
