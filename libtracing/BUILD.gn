@@ -12,23 +12,52 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+config("libtracing_config") {
+  include_dirs = [ "include" ]
+}
+
+source_set("libtracing") {
+  all_dependent_configs = [ ":libtracing_config" ]
+  sources = [
+    "src/core/service_impl.cc",
+    "src/unix_transport/unix_producer_proxy.cc",
+    "src/unix_transport/unix_service_connection.cc",
+    "src/unix_transport/unix_service_host_impl.cc",
+    "src/unix_transport/unix_service_proxy_for_producer.cc",
+    "src/unix_transport/unix_shared_memory.cc",
+    "src/unix_transport/unix_socket.cc",
+  ]
+}
+
+executable("unix_test") {
+  testonly = true
+  sources = [
+    "src/test/test_task_runner.cc",
+    "src/test/unix_test.cc",
+  ]
+  deps += [
+    ":libtracing",
+    "//buildtools:gmock",
+    "//buildtools:gtest",
+  ]
+}
+
 executable("libtracing_unittests") {
   testonly = true
   deps += [
+    ":libtracing",
     "//buildtools:gmock",
     "//buildtools:gtest",
     "//buildtools:gtest_main",
   ]
   sources = [
-    "hello_world_unittest.cc",
+    "src/unix_transport/unix_socket_unittest.cc",
   ]
 }
 
 executable("libtracing_benchmarks") {
   testonly = true
-  deps += [
-    "//buildtools:benchmark",
-  ]
+  deps += [ "//buildtools:benchmark" ]
   sources = [
     "hello_world_benchmark.cc",
   ]
