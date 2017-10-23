@@ -30,6 +30,7 @@ group("tests") {
     "//libtracing:libtracing_benchmarks",
     "//libtracing:libtracing_unittests",
     "//libtracing:sanitizers_unittests",
+    "//protozero:protozero_unittests",
     "//tools/ftrace_proto_gen:ftrace_proto_gen_unittests",
   ]
 }
