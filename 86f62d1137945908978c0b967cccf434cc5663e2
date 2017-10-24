@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d3438f46_c2ec44e2",
+        "filename": "protozero/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T15:33:53Z",
+      "side": 1,
+      "message": "Good point, added a dedicated protozero_library.gni with its own template. It just invokes the current one with the right variables and passes through the rest.",
+      "parentUuid": "962bb609_2bb1746f",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c0ab23e_773e337e",
         "filename": "protozero/include/protozero/proto_field_descriptor.h",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-24T14:18:08Z",
       "side": 1,
       "message": "Keep as is if you want, but I\u0027m always leaning toward enum classes for new code. std::underlying_type helps with casts if necessary although it\u0027s C++14.",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e65eaa69_c7eae6b4",
+        "filename": "protozero/include/protozero/proto_field_descriptor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T15:33:53Z",
+      "side": 1,
+      "message": "This one in particular is IMHO better to leave as it matches the names that the official protobuf library.\n\nMore in general the problem I had with enum class though is that it requires explicit casts to go back and forth with the underlying type, which is IMHO too much trouble for very little benefit if there is a need of casting them (see proto_utils.h/cc as an example).",
+      "parentUuid": "3c0ab23e_773e337e",
       "range": {
         "startLine": 27,
         "startChar": 7,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "04d7ce27_8095076b",
+        "filename": "protozero/src/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T15:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5be62aec_7037f8fa",
+      "range": {
+        "startLine": 259,
+        "startChar": 31,
+        "endLine": 259,
+        "endChar": 39
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbebe9cf_e2b2a393",
         "filename": "protozero/src/protoc_plugin/protozero_generator.cc",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b97bf7d2_c0e6acb1",
+        "filename": "protozero/src/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T15:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbebe9cf_e2b2a393",
+      "range": {
+        "startLine": 260,
+        "startChar": 63,
+        "endLine": 260,
+        "endChar": 70
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "372f1787_8772cfa4",
+        "filename": "protozero/src/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T15:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54b9511c_3d9e0d20",
+      "range": {
+        "startLine": 261,
+        "startChar": 53,
+        "endLine": 261,
+        "endChar": 57
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96c26e5a_2f8c8a63",
         "filename": "protozero/src/protoc_plugin/protozero_generator.cc",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb9bacff_e341320d",
+        "filename": "protozero/src/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T15:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96c26e5a_2f8c8a63",
+      "range": {
+        "startLine": 267,
+        "startChar": 58,
+        "endLine": 267,
+        "endChar": 65
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "c9d423c1_add4f1ac",
+        "filename": "protozero/src/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T15:33:53Z",
+      "side": 1,
+      "message": "Nope, modern compilers with -Weverything actually shout here if I try to do that.\nI think the new sexy thing is to list all items explicitly.",
+      "parentUuid": "0a168fda_6da13aaa",
+      "range": {
+        "startLine": 423,
+        "startChar": 6,
+        "endLine": 423,
+        "endChar": 10
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b4a24ba_6068d717",
         "filename": "protozero/src/test/example_proto/library_internals/galaxies.proto",
         "patchSetId": 8
@@ -174,6 +342,30 @@
       "writtenOn": "2017-10-24T14:18:08Z",
       "side": 1,
       "message": "TODO: Make this list complete",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3abfbcf3_cc93556a",
+        "filename": "protozero/src/test/example_proto/library_internals/galaxies.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T15:33:53Z",
+      "side": 1,
+      "message": "lol",
+      "parentUuid": "3b4a24ba_6068d717",
       "range": {
         "startLine": 27,
         "startChar": 2,
