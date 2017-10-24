@@ -125,6 +125,29 @@
       "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec1608bd_9fba1980",
+        "filename": "protozero/src/scattered_stream_writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:36:36Z",
+      "side": 1,
+      "message": "Idle though: some restrict/noalias constraints here might help too, but let\u0027s revisit that.",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
