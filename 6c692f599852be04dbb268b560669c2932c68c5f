@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1878f99b_638b123a",
+        "filename": "protozero/include/protozero/contiguous_memory_range.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:20:17Z",
+      "side": 1,
+      "message": "Shall we initialize these to nullptr?",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5de607b_61d4ce46",
+        "filename": "protozero/include/protozero/contiguous_memory_range.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:20:17Z",
+      "side": 1,
+      "message": "(D)CHECK(end \u003e\u003d begin)?",
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a068a642_5bf3eabb",
+        "filename": "protozero/include/protozero/scattered_stream_writer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:20:17Z",
+      "side": 1,
+      "message": "Let\u0027s also mention |size| has to be smaller than the chunk size.",
+      "range": {
+        "startLine": 56,
+        "startChar": 56,
+        "endLine": 56,
+        "endChar": 62
+      },
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a2c5f2_b82ff58d",
+        "filename": "protozero/include/protozero/scattered_stream_writer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:20:17Z",
+      "side": 1,
+      "message": "typo: contiguous",
+      "range": {
+        "startLine": 60,
+        "startChar": 44,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53581bf3_f157aee7",
+        "filename": "protozero/src/proto_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:20:17Z",
+      "side": 1,
+      "message": "aside: Are we testing for anything else than this? In general I don\u0027t think we should care much about anything else than LE.",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9e8a3e0_b32102b9",
+        "filename": "protozero/src/scattered_stream_writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:20:17Z",
+      "side": 1,
+      "message": "premature optimization: Could we inline this? I suspect it gets called a lot",
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
