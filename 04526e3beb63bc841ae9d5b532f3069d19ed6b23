@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e351e1ed_9ca80e22",
+        "filename": "protozero/include/protozero/protozero_message.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:43:00Z",
+      "side": 1,
+      "message": "typo: designed",
+      "range": {
+        "startLine": 35,
+        "startChar": 33,
+        "endLine": 35,
+        "endChar": 40
+      },
+      "revId": "04526e3beb63bc841ae9d5b532f3069d19ed6b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06973d49_183fee0c",
+        "filename": "protozero/include/protozero/protozero_message.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:43:00Z",
+      "side": 1,
+      "message": "Maybe add a pointer to adjusting the size of nested_messages_arena_ if this changes?",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "04526e3beb63bc841ae9d5b532f3069d19ed6b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92dd1c84_611118e4",
+        "filename": "protozero/include/protozero/protozero_message.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:43:00Z",
+      "side": 1,
+      "message": "This is a v2 thought, but if we always reserved enough padding to hold a simple field we could avoid the intermediate buffering here. Let\u0027s profile first though :)",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 18
+      },
+      "revId": "04526e3beb63bc841ae9d5b532f3069d19ed6b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b4c002a_5b7bb186",
+        "filename": "protozero/src/protozero_message.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:43:00Z",
+      "side": 1,
+      "message": "Aha, this answers my earlier question :)",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 10
+      },
+      "revId": "04526e3beb63bc841ae9d5b532f3069d19ed6b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "711dba01_34198551",
+        "filename": "protozero/src/protozero_message.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:43:00Z",
+      "side": 1,
+      "message": "Another idle though: in the case of a very looong message we might want to flush the intermediate pages while keeping the size field alive. Maybe that could work with some kind of refcounting for ContiguousMemoryRange. Anyway for now let\u0027s keep everything in memory.",
+      "range": {
+        "startLine": 126,
+        "startChar": 9,
+        "endLine": 126,
+        "endChar": 15
+      },
+      "revId": "04526e3beb63bc841ae9d5b532f3069d19ed6b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "588667f5_da198d23",
+        "filename": "protozero/src/protozero_message_handle.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T11:43:00Z",
+      "side": 1,
+      "message": "super-nit: arg could just be an rvalue ref but current code works too.",
+      "range": {
+        "startLine": 62,
+        "startChar": 38,
+        "endLine": 62,
+        "endChar": 64
+      },
+      "revId": "04526e3beb63bc841ae9d5b532f3069d19ed6b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
