@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3280dd99_1749e237",
+        "filename": "tools/extract_formats.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-24T14:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab96e190_b6ff38f0",
+      "revId": "851559c3abe526d9185aaf7e904ade1eb0595fff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18c8a891_bf83fdf9",
         "filename": "tools/extract_formats.py",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "851559c3abe526d9185aaf7e904ade1eb0595fff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62668645_dd4cda77",
+        "filename": "tools/extract_formats.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-24T14:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c8a891_bf83fdf9",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "851559c3abe526d9185aaf7e904ade1eb0595fff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "b8065a05_234399e2",
+        "filename": "tools/extract_formats.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-24T14:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "110d928a_13987086",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "851559c3abe526d9185aaf7e904ade1eb0595fff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78fd03fd_b8a1b71c",
         "filename": "tools/extract_formats.py",
         "patchSetId": 3
@@ -85,6 +151,30 @@
       "revId": "851559c3abe526d9185aaf7e904ade1eb0595fff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ef9bf97_69ee0552",
+        "filename": "tools/extract_formats.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-24T14:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78fd03fd_b8a1b71c",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "851559c3abe526d9185aaf7e904ade1eb0595fff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "b2e0a260_2f933d33",
+        "filename": "tools/extract_formats.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-24T14:42:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4c3c812f_d6416c6f",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 49
+      },
+      "revId": "851559c3abe526d9185aaf7e904ade1eb0595fff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5145d4e_00e8a968",
         "filename": "tools/extract_formats.py",
         "patchSetId": 3
@@ -122,6 +236,30 @@
       "writtenOn": "2017-10-23T11:38:20Z",
       "side": 1,
       "message": "This made me realize: don\u0027t we need also the root events/format file, which describes the generic per-event stuff (pid and tid)?\nI guess offsets in that can change as well, although I think more rarely. BUt I think we should still dynamically learn the offsets even for them",
+      "range": {
+        "startLine": 80,
+        "startChar": 46,
+        "endLine": 80,
+        "endChar": 57
+      },
+      "revId": "851559c3abe526d9185aaf7e904ade1eb0595fff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c089510_11f4c32e",
+        "filename": "tools/extract_formats.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-24T14:42:50Z",
+      "side": 1,
+      "message": "Is there a file for that I can\u0027t seem to find it? :S\nI did add code to pull header_page and hader_event which might come in handy",
+      "parentUuid": "f5145d4e_00e8a968",
       "range": {
         "startLine": 80,
         "startChar": 46,
@@ -154,6 +292,30 @@
       "revId": "851559c3abe526d9185aaf7e904ade1eb0595fff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ceeeafa_99a7c482",
+        "filename": "tools/extract_formats.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-24T14:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5864ca38_45356747",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "851559c3abe526d9185aaf7e904ade1eb0595fff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
