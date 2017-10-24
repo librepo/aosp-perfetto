@@ -16,6 +16,47 @@
       "revId": "74e5de57736d3e0ee44fb0cee8283b5c7ff0173d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65fef37b_3d8a7c9a",
+        "filename": "protos/print.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T16:35:07Z",
+      "side": 1,
+      "message": "name sgtm. maybe just put them under a protos/ftrace folder?",
+      "parentUuid": "4e492b93_6c04ec24",
+      "revId": "74e5de57736d3e0ee44fb0cee8283b5c7ff0173d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c70fcde_1e69f20b",
+        "filename": "protos/sched_switch.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T16:35:07Z",
+      "side": 1,
+      "message": "how about prev_comm and next_comm (strings)?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "74e5de57736d3e0ee44fb0cee8283b5c7ff0173d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
