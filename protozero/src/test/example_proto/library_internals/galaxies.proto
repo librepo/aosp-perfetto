@@ -14,14 +14,15 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
+syntax = "proto2";
+option optimize_for = LITE_RUNTIME;
 
-namespace perfetto {
-namespace {
+package foo.bar;
 
-TEST(PerfettoTest, HelloWorld) {
-  ASSERT_TRUE(true);
+import public "upper_import.proto";
+
+enum Galaxy {
+  MILKY_WAY = 1;
+  ANDROMEDA = 2;
+  SUNFLOWER = 3;
 }
-
-}  // namespace
-}  // namespace perfetto
