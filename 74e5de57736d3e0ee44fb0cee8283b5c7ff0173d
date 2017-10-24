@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e492b93_6c04ec24",
+        "filename": "protos/print.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-24T16:08:30Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the naming scheme for these files should be?\n\nShould we just use the name field from the format files? Of the files we\u0027ve collected so far the this field seems to be unique.",
+      "revId": "74e5de57736d3e0ee44fb0cee8283b5c7ff0173d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
