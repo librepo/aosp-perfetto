@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "962bb609_2bb1746f",
+        "filename": "protozero/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T14:18:08Z",
+      "side": 1,
+      "message": "Is there a way to turn these into a config so every pbzero target doesn\u0027t have to copy this?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c0ab23e_773e337e",
+        "filename": "protozero/include/protozero/proto_field_descriptor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T14:18:08Z",
+      "side": 1,
+      "message": "Keep as is if you want, but I\u0027m always leaning toward enum classes for new code. std::underlying_type helps with casts if necessary although it\u0027s C++14.",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5be62aec_7037f8fa",
+        "filename": "protozero/src/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T14:18:08Z",
+      "side": 1,
+      "message": "typo: contain",
+      "range": {
+        "startLine": 259,
+        "startChar": 31,
+        "endLine": 259,
+        "endChar": 39
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbebe9cf_e2b2a393",
+        "filename": "protozero/src/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T14:18:08Z",
+      "side": 1,
+      "message": "s/process/processes/",
+      "range": {
+        "startLine": 260,
+        "startChar": 63,
+        "endLine": 260,
+        "endChar": 70
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b9511c_3d9e0d20",
+        "filename": "protozero/src/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T14:18:08Z",
+      "side": 1,
+      "message": "s/path/path is/",
+      "range": {
+        "startLine": 261,
+        "startChar": 53,
+        "endLine": 261,
+        "endChar": 57
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96c26e5a_2f8c8a63",
+        "filename": "protozero/src/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T14:18:08Z",
+      "side": 1,
+      "message": "typo: refers",
+      "range": {
+        "startLine": 267,
+        "startChar": 58,
+        "endLine": 267,
+        "endChar": 65
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a168fda_6da13aaa",
+        "filename": "protozero/src/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T14:18:08Z",
+      "side": 1,
+      "message": "default:",
+      "range": {
+        "startLine": 423,
+        "startChar": 6,
+        "endLine": 423,
+        "endChar": 10
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4a24ba_6068d717",
+        "filename": "protozero/src/test/example_proto/library_internals/galaxies.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-24T14:18:08Z",
+      "side": 1,
+      "message": "TODO: Make this list complete",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "86f62d1137945908978c0b967cccf434cc5663e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
