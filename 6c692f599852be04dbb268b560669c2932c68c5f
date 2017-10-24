@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0bf8809d_d3dfedbc",
+        "filename": "protozero/include/protozero/contiguous_memory_range.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T12:28:57Z",
+      "side": 1,
+      "message": "Unfortunately I can\u0027t because this is used by ProtoZeroMessage and addinig initializers will make this non-trivially constructible anymore.\nAdded a comment to make this explicit",
+      "parentUuid": "1878f99b_638b123a",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5de607b_61d4ce46",
         "filename": "protozero/include/protozero/contiguous_memory_range.h",
         "patchSetId": 7
@@ -36,6 +60,24 @@
       "writtenOn": "2017-10-24T11:20:17Z",
       "side": 1,
       "message": "(D)CHECK(end \u003e\u003d begin)?",
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a19b90d8_ae31df12",
+        "filename": "protozero/include/protozero/contiguous_memory_range.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T12:28:57Z",
+      "side": 1,
+      "message": "Done (assert, as this is a public header)",
+      "parentUuid": "c5de607b_61d4ce46",
       "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -88,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "1c57fb0f_ba6e6838",
+        "filename": "protozero/include/protozero/scattered_stream_writer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T12:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a2c5f2_b82ff58d",
+      "range": {
+        "startLine": 60,
+        "startChar": 44,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53581bf3_f157aee7",
         "filename": "protozero/src/proto_utils.cc",
         "patchSetId": 7
@@ -99,6 +165,30 @@
       "writtenOn": "2017-10-24T11:20:17Z",
       "side": 1,
       "message": "aside: Are we testing for anything else than this? In general I don\u0027t think we should care much about anything else than LE.",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ee85b6_122298b1",
+        "filename": "protozero/src/proto_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T12:28:57Z",
+      "side": 1,
+      "message": "You are right, I removed the swaps below and just put an error. I realized only in Part 2 that there is another piece of code in  ProtoZeroMessage where we have this and we just #error here.\nI talked with bionic folks and they re-assured me Android doesn\u0027t support BE.",
+      "parentUuid": "53581bf3_f157aee7",
       "range": {
         "startLine": 31,
         "startChar": 22,
@@ -128,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "fe77f96b_ef70959c",
+        "filename": "protozero/src/scattered_stream_writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T12:28:57Z",
+      "side": 1,
+      "message": "Yeah I don\u0027t know why I didn\u0027t do that in the first place.",
+      "parentUuid": "f9e8a3e0_b32102b9",
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec1608bd_9fba1980",
         "filename": "protozero/src/scattered_stream_writer.cc",
         "patchSetId": 7
@@ -139,6 +247,30 @@
       "writtenOn": "2017-10-24T11:36:36Z",
       "side": 1,
       "message": "Idle though: some restrict/noalias constraints here might help too, but let\u0027s revisit that.",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "6c692f599852be04dbb268b560669c2932c68c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c01c092e_09323312",
+        "filename": "protozero/src/scattered_stream_writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-24T12:28:57Z",
+      "side": 1,
+      "message": "true. added todo.",
+      "parentUuid": "ec1608bd_9fba1980",
       "range": {
         "startLine": 56,
         "startChar": 7,
