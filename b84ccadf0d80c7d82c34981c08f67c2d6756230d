@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b66726c_e59f0fc2",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "I just added cpp_common/base.h for this stuff",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82054807_aec7c1fd",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "nit: const char kTraceEventPath[] ([] vs *)\nhere and below",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01872e41_a7de2347",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "Fine for the moment but add a\nTODO: Do not hardcode this path. b/68242551",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f73a6645_fc9313b4",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "neat!\nMaybe call this ConstStrlen.\nAlso in case it shouldn\u0027t work after switchign to [], try:\n\nconstexpr size_t ConstStrlen(const char str[]) {\n  return (str[0] \u003d\u003d 0) ? 0 : ConstStrlen(\u0026str[1]) + 1;\n}",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74af2f42_8591cf35",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "Maybe ReadAndAdvance ?",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd9850c9_7838b471",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "this cast should be unnecessary, memcpy takes a void* not char*",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6fe2874_87b74bb3",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "note to self, introduce ScopeFd in cpp_common so we don\u0027t have to deal with close() here.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 32
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee4be52c_e416bba0",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "wrap in HANDLE_EINTR (from cpp_common/base.h)",
+      "range": {
+        "startLine": 85,
+        "startChar": 6,
+        "endLine": 85,
+        "endChar": 11
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f333a7_36d92137",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "here and below I\u0027d just DCHECK and not printf all the time",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 3
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b195891c_e832cdd8",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "I\u0027d just\n\nchar path[PATH_MAX];\nsprintf(path, \"%s/enable\", kTraceEventPath);\n\nto avoid useless back and forth from std::strings",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 69
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6cb5b42_dae4eddb",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "static constexpr \nconst is implied by constexpr\nand static is for subtle reasons I never remember",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 17
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aecb482_d6b817af",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "Looks a bit too complex for what it does, I\u0027d just:\n\nchar path[PATH_MAX];\nsnprintf(path, PATH_MAX, \"/sys/kernel/debug/tracing/per_cpu/cpu%d/trace_pipe_raw\", cpu)\n\nDon\u0027t think minimizing bytes on the stack is a compelling need :)",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 42
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d96c82be_849f7b5a",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "Yeah I think we should have a class (one per cpu) that handles reading on a given raw pipe.",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 32
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7362652b_496386ac",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "wrap in HANDLE_EINTR",
+      "range": {
+        "startLine": 150,
+        "startChar": 22,
+        "endLine": 150,
+        "endChar": 27
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11e64317_7beacb12",
+        "filename": "libftrace/ftrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-25T12:08:57Z",
+      "side": 1,
+      "message": "I guess what you want here is sysconf(_SC_NPROCESSORS_CONF)",
+      "range": {
+        "startLine": 163,
+        "startChar": 9,
+        "endLine": 163,
+        "endChar": 12
+      },
+      "revId": "b84ccadf0d80c7d82c34981c08f67c2d6756230d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
