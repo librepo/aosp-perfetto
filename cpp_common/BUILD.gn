@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-executable("libtracing_unittests") {
+executable("base_unittests") {
   testonly = true
   deps += [
     "//buildtools:gmock",
@@ -20,16 +20,6 @@ executable("libtracing_unittests") {
     "//buildtools:gtest_main",
   ]
   sources = [
-    "hello_world_unittest.cc",
-  ]
-}
-
-executable("libtracing_benchmarks") {
-  testonly = true
-  deps += [
-    "//buildtools:benchmark",
-  ]
-  sources = [
-    "hello_world_benchmark.cc",
+    "base_unittest.cc",
   ]
 }
