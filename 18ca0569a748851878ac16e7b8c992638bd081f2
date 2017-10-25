@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08efe164_d0b40b9f",
+        "filename": "tracing/include/tracing/core/data_source_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "Let\u0027s add a short explainer here what this class does (same for DataSourceDescriptor).",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beef77f7_9a8f3c65",
+        "filename": "tracing/include/tracing/core/producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "Ditto about class comment.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "813f5402_18e2001a",
+        "filename": "tracing/include/tracing/core/producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "I think these basic interface methods also deserve a doc comment each -- who calls them and when, etc.",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1f19dc_999c1cf6",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "Overall thought: we should think which parts of the API are meant to be thread-safe and which aren\u0027t. At least un/registering producers probably should be?",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60cac9cc_472c2ac9",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "reflow",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "185c9a35_4a51278a",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "typo: returning",
+      "range": {
+        "startLine": 47,
+        "startChar": 50,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f79552_5293befc",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "nit: \u003d default;",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bceb2a0_86c455b5",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "\u003d default",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d4655a_894048a0",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "ProducerEndpoint",
+      "range": {
+        "startLine": 73,
+        "startChar": 48,
+        "endLine": 73,
+        "endChar": 65
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65819fbb_50766a78",
+        "filename": "tracing/include/tracing/core/shared_memory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "Let\u0027s explain what this does.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 3
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fc1e227_83ee0f1b",
+        "filename": "tracing/include/tracing/core/shared_memory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "Ditto about \u003d default, will stop now :)",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f247bf5d_058ae4df",
+        "filename": "tracing/include/tracing/core/shared_memory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "nit: Do we ever name virtual functions with hacker_style?",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d25bed_ed881245",
+        "filename": "tracing/src/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "nit: Can\u0027t resist pointing out that this could be a lambda too :) Up to you.",
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "239fc0c4_f3aae120",
+        "filename": "tracing/src/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-25T17:56:27Z",
+      "side": 1,
+      "message": "Ehm let\u0027s remove this before release :)",
+      "range": {
+        "startLine": 132,
+        "startChar": 48,
+        "endLine": 132,
+        "endChar": 49
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
