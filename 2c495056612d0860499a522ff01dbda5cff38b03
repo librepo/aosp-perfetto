@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48a4e998_52237866",
+        "filename": "libftrace/test/explorer.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-26T15:05:55Z",
+      "side": 1,
+      "message": "add a:\ncd $(dirname $0)",
+      "revId": "2c495056612d0860499a522ff01dbda5cff38b03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da36942d_67240dfe",
+        "filename": "libftrace/test/explorer.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-26T15:05:55Z",
+      "side": 1,
+      "message": "so this one can be just $0",
+      "range": {
+        "startLine": 17,
+        "startChar": 47,
+        "endLine": 17,
+        "endChar": 75
+      },
+      "revId": "2c495056612d0860499a522ff01dbda5cff38b03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c54cb9e_dddc4191",
+        "filename": "tools/pull_ftrace_format_files.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-26T15:05:55Z",
+      "side": 1,
+      "message": "Just .strip() should do what you want here I think",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 48
+      },
+      "revId": "2c495056612d0860499a522ff01dbda5cff38b03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
