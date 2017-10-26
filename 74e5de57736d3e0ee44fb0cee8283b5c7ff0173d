@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "31a3f387_3f79a69a",
+        "filename": "protos/print.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-26T10:27:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65fef37b_3d8a7c9a",
+      "revId": "74e5de57736d3e0ee44fb0cee8283b5c7ff0173d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c70fcde_1e69f20b",
         "filename": "protos/sched_switch.proto",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2017-10-24T16:35:07Z",
       "side": 1,
       "message": "how about prev_comm and next_comm (strings)?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "74e5de57736d3e0ee44fb0cee8283b5c7ff0173d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99ecff3b_7714caba",
+        "filename": "protos/sched_switch.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-10-26T10:27:57Z",
+      "side": 1,
+      "message": "Oops, yeah that was busted, updated this CL to fix up the generator.",
+      "parentUuid": "7c70fcde_1e69f20b",
       "range": {
         "startLine": 9,
         "startChar": 0,
