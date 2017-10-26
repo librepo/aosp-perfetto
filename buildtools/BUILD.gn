@@ -91,13 +91,15 @@ config("protobuf_gen_config") {
   include_dirs = [ "protobuf/src" ]
   cflags = [
     "-Wno-deprecated",
-    "-Wno-unknown-warning-option",
     "-Wno-disabled-macro-expansion",
+    "-Wno-int-to-void-pointer-cast",
     "-Wno-missing-variable-declarations",
     "-Wno-old-style-cast",
-    "-Wno-sign-conversion",
-    "-Wno-int-to-void-pointer-cast",
+    "-Wno-shorten-64-to-32",
     "-Wno-sign-compare",
+    "-Wno-sign-conversion",
+    "-Wno-undef",
+    "-Wno-unknown-warning-option",
     "-Wno-zero-as-null-pointer-constant",
   ]
   if (is_clang) {
