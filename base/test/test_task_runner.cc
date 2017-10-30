@@ -26,11 +26,9 @@
 namespace perfetto {
 namespace base {
 
-TestTaskRunner::TestTaskRunner() {
-  FD_ZERO(&fd_set_);
-}
+TestTaskRunner::TestTaskRunner() = default;
 
-TestTaskRunner::~TestTaskRunner() {}
+TestTaskRunner::~TestTaskRunner() = default;
 
 void TestTaskRunner::Run() {
   while (RunUntilIdle()) {
@@ -44,9 +42,25 @@ bool TestTaskRunner::RunUntilIdle() {
     closure();
   }
 
-  int res = RunFileDescriptorWatches(1);
+  int res = RunFileDescriptorWatches(1000);
   if (res < 0)
     return false;
+  return true;
+}
+
+std::function<void()> TestTaskRunner::GetCheckpointClosure(
+    const std::string& checkpoint) {
+  PERFETTO_DCHECK(checkpoints_.count(checkpoint) == 0);
+  auto checkpoint_iter = checkpoints_.emplace(checkpoint, false);
+  return [checkpoint_iter] { checkpoint_iter.first->second = true; };
+}
+
+bool TestTaskRunner::RunUntilCheckpoint(const std::string& checkpoint) {
+  PERFETTO_DCHECK(checkpoints_.count(checkpoint) == 1);
+  while (!checkpoints_[checkpoint]) {
+    if (!RunUntilIdle())
+      return false;
+  }
   return true;
 }
 
@@ -54,16 +68,22 @@ bool TestTaskRunner::RunFileDescriptorWatches(int timeout_ms) {
   struct timeval timeout;
   timeout.tv_usec = (timeout_ms % 1000) * 1000L;
   timeout.tv_sec = static_cast<time_t>(timeout_ms / 1000);
-  int res = select(FD_SETSIZE, &fd_set_, nullptr, nullptr, &timeout);
+  int max_fd = 0;
+  fd_set fds = {};
+  for (const auto& it : watched_fds_) {
+    FD_SET(it.first, &fds);
+    max_fd = std::max(max_fd, it.first);
+  }
+  int res = select(max_fd + 1, &fds, nullptr, nullptr, &timeout);
+
   if (res < 0) {
     perror("select() failed");
     return false;
   }
   if (res == 0)
     return true;  // timeout
-
-  for (int fd = 0; fd < FD_SETSIZE; ++fd) {
-    if (!FD_ISSET(fd, &fd_set_))
+  for (int fd = 0; fd <= max_fd; ++fd) {
+    if (!FD_ISSET(fd, &fds))
       continue;
     auto fd_and_callback = watched_fds_.find(fd);
     PERFETTO_DCHECK(fd_and_callback != watched_fds_.end());
@@ -79,17 +99,15 @@ void TestTaskRunner::PostTask(std::function<void()> closure) {
 
 void TestTaskRunner::AddFileDescriptorWatch(int fd,
                                             std::function<void()> callback) {
-  PERFETTO_DCHECK(fd > 0);
+  PERFETTO_DCHECK(fd >= 0);
   PERFETTO_DCHECK(watched_fds_.count(fd) == 0);
   watched_fds_.emplace(fd, std::move(callback));
-  FD_SET(fd, &fd_set_);
 }
 
 void TestTaskRunner::RemoveFileDescriptorWatch(int fd) {
-  PERFETTO_DCHECK(fd > 0);
+  PERFETTO_DCHECK(fd >= 0);
   PERFETTO_DCHECK(watched_fds_.count(fd) == 1);
   watched_fds_.erase(fd);
-  FD_CLR(fd, &fd_set_);
 }
 
 }  // namespace base

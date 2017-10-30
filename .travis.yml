@@ -122,6 +122,7 @@ script:
   - |
     if [[ "$CFG" != android-* ]]; then
       out/dist/base_unittests
+      out/dist/protorpc_unittests
       out/dist/protozero_unittests
       out/dist/tracing_unittests
       out/dist/tracing_benchmarks
@@ -129,6 +130,7 @@ script:
       TARGET_ARCH=$(echo $CFG | cut -d- -f3)
       build/run_android_emulator $TARGET_ARCH --pid /tmp/emulator.pid -v &
       build/run_android_test out/dist base_unittests
+      build/run_android_test out/dist protorpc_unittests
       build/run_android_test out/dist protozero_unittests
       build/run_android_test out/dist tracing_unittests
       build/run_android_test out/dist tracing_benchmarks
