@@ -14,14 +14,22 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
+#ifndef PROTORPC_INCLUDE_PROTORPC_SERVICE_H_
+#define PROTORPC_INCLUDE_PROTORPC_SERVICE_H_
 
 namespace perfetto {
-namespace {
+namespace protorpc {
 
-TEST(PerfettoTest, HelloWorld) {
-  ASSERT_TRUE(true);
-}
+class ServiceDescriptor;
 
-}  // namespace
+// TODO do we need this class at all?
+class Service {
+ public:
+  virtual ~Service() = default;
+  virtual const ServiceDescriptor& GetDescriptor() = 0;
+};
+
+}  // namespace protorpc
 }  // namespace perfetto
+
+#endif  // PROTORPC_INCLUDE_PROTORPC_SERVICE_H_
