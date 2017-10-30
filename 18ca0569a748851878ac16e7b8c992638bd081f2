@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "595cf3ea_9ca05b4c",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-30T11:53:40Z",
+      "side": 1,
+      "message": "Sure, fair enough. We\u0027ll need to figure out something before starting to embed this into Chrome since things there are pretty thread-happy. Wanna drop a TODO somewhere?",
+      "parentUuid": "ecb08f4b_e9911dde",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60cac9cc_472c2ac9",
         "filename": "tracing/include/tracing/core/service.h",
         "patchSetId": 6
@@ -566,6 +590,30 @@
     },
     {
       "key": {
+        "uuid": "04d99b39_f984310b",
+        "filename": "tracing/include/tracing/core/shared_memory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-30T11:53:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28bc4e36_3713ad0a",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51d25bed_ed881245",
         "filename": "tracing/src/core/service_impl.cc",
         "patchSetId": 6
@@ -595,6 +643,24 @@
       "side": 1,
       "message": "Yup but that requires to pre-cache the variables to then pass them to the capture list.\nWhich would mae the equivalent lambda boilerplate longer than this bind, i.e.:\n\nauto* producer \u003d endpoint-\u003eproducer();\nauto* shared_memory \u003d endpoint-\u003eshared_memory();\ntask_runner_-\u003ePostTask([producer, id, shared_memory_id] { producer-\u003eOnConnect(id, shared_memory});\n\n4 lines vs 2 :)",
       "parentUuid": "51d25bed_ed881245",
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff9dea1_fecfe867",
+        "filename": "tracing/src/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-30T11:53:40Z",
+      "side": 1,
+      "message": "Yeah realized that later with the other std::bind instances. Let\u0027s keep it as is.",
+      "parentUuid": "b72deb9f_741dd3e8",
       "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true

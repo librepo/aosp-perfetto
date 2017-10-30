@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22365484_b585b38c",
+        "filename": "tracing/include/tracing/core/producer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-30T11:53:40Z",
+      "side": 1,
+      "message": "typo: acknowledges",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "6d532e26e37959aa4b5800d8b0a9779cc6232562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b3dc683_536aa97a",
+        "filename": "tracing/include/tracing/core/producer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-30T11:53:40Z",
+      "side": 1,
+      "message": "typo: happens",
+      "range": {
+        "startLine": 61,
+        "startChar": 72,
+        "endLine": 61,
+        "endChar": 78
+      },
+      "revId": "6d532e26e37959aa4b5800d8b0a9779cc6232562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9d0df9_3f713051",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-30T11:53:40Z",
+      "side": 1,
+      "message": "Was thinking about this too -- the data source ids will need to be namespaced to producers anyway so there\u0027s no chance of collisions. Saves one round trip.",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "6d532e26e37959aa4b5800d8b0a9779cc6232562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6685af74_ac4e6647",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-10-30T11:53:40Z",
+      "side": 1,
+      "message": "Happy to leave this to later but I still haven\u0027t fully grogged yet how the Producer knows that it can start writing to a page again after the Service has consumed it? I think we need another notification going the opposite way.\n\nAlso, given our discussion last week we might want to make these take a (page_start, page_count) range instead?",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "6d532e26e37959aa4b5800d8b0a9779cc6232562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
