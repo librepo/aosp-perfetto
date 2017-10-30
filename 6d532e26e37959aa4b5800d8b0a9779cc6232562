@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3876fc9b_5308b98f",
+        "filename": "tracing/include/tracing/core/producer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T12:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22365484_b585b38c",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "6d532e26e37959aa4b5800d8b0a9779cc6232562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b3dc683_536aa97a",
         "filename": "tracing/include/tracing/core/producer.h",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "6d532e26e37959aa4b5800d8b0a9779cc6232562",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a900b54a_c23c1089",
+        "filename": "tracing/include/tracing/core/producer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T12:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b3dc683_536aa97a",
+      "range": {
+        "startLine": 61,
+        "startChar": 72,
+        "endLine": 61,
+        "endChar": 78
+      },
+      "revId": "6d532e26e37959aa4b5800d8b0a9779cc6232562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
