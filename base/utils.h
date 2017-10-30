@@ -20,6 +20,12 @@
 #include <errno.h>
 #include <stddef.h>
 
+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+#define ASSUME_LITTLE_ENDIAN(x) (x)
+#else
+#error Unimplemented for big endian archs.
+#endif
+
 #define PERFETTO_EINTR(x)                                   \
   ({                                                        \
     decltype(x) eintr_wrapper_result;                       \
