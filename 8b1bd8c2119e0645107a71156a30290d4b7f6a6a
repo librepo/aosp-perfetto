@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7ca9ab54_aaa77b0c",
+        "filename": "base/scoped_file_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T12:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7b26744_2a9f54d5",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "8b1bd8c2119e0645107a71156a30290d4b7f6a6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "025e4315_ae740c74",
         "filename": "base/utils_unittest.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-30T11:34:59Z",
       "side": 1,
       "message": "https://memegen.googleplex.com/5785346340290560\n\nIs this really needed though?",
+      "range": {
+        "startLine": 66,
+        "startChar": 49,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "8b1bd8c2119e0645107a71156a30290d4b7f6a6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93aaa0de_a711ce67",
+        "filename": "base/utils_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T12:59:40Z",
+      "side": 1,
+      "message": "oops was a leftover from a previous meta-test. removed.",
+      "parentUuid": "025e4315_ae740c74",
       "range": {
         "startLine": 66,
         "startChar": 49,
