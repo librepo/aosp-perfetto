@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "76b52ed7_4d8d56a9",
+        "filename": "tracing/include/tracing/core/data_source_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08efe164_d0b40b9f",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beef77f7_9a8f3c65",
         "filename": "tracing/include/tracing/core/producer.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447acfcd_5f058581",
+        "filename": "tracing/include/tracing/core/producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beef77f7_9a8f3c65",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2ae2664d_3ce6eea0",
+        "filename": "tracing/include/tracing/core/producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "813f5402_18e2001a",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a1f19dc_999c1cf6",
         "filename": "tracing/include/tracing/core/service.h",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2017-10-25T17:56:27Z",
       "side": 1,
       "message": "Overall thought: we should think which parts of the API are meant to be thread-safe and which aren\u0027t. At least un/registering producers probably should be?",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecb08f4b_e9911dde",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "for the moment I\u0027m assuming that everything happens on the same thread (Will add some thread checkers on the next CLs).\nWe might need to revisit this decision later though, but now might be a bit premature.",
+      "parentUuid": "9a1f19dc_999c1cf6",
       "range": {
         "startLine": 1,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6e6b63c6_19bc625c",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60cac9cc_472c2ac9",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "185c9a35_4a51278a",
         "filename": "tracing/include/tracing/core/service.h",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d99158b1_d2b18c3a",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "185c9a35_4a51278a",
+      "range": {
+        "startLine": 47,
+        "startChar": 50,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "dd23593c_d130ad12",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50f79552_5293befc",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bceb2a0_86c455b5",
         "filename": "tracing/include/tracing/core/service.h",
         "patchSetId": 6
@@ -183,6 +351,30 @@
       "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "312b0be5_d7eef6a8",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bceb2a0_86c455b5",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "aeec2652_b33bb995",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0d4655a_894048a0",
+      "range": {
+        "startLine": 73,
+        "startChar": 48,
+        "endLine": 73,
+        "endChar": 65
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65819fbb_50766a78",
         "filename": "tracing/include/tracing/core/shared_memory.h",
         "patchSetId": 6
@@ -229,6 +445,30 @@
       "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "494fd943_b5b913b2",
+        "filename": "tracing/include/tracing/core/shared_memory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65819fbb_50766a78",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 3
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "19e83713_635f00c8",
+        "filename": "tracing/include/tracing/core/shared_memory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc1e227_83ee0f1b",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f247bf5d_058ae4df",
         "filename": "tracing/include/tracing/core/shared_memory.h",
         "patchSetId": 6
@@ -266,6 +530,30 @@
       "writtenOn": "2017-10-25T17:56:27Z",
       "side": 1,
       "message": "nit: Do we ever name virtual functions with hacker_style?",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28bc4e36_3713ad0a",
+        "filename": "tracing/include/tracing/core/shared_memory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "It seems so if we intend them to be trivial accessors.\n\nSee:\nhttps://cs.chromium.org/search/?q\u003dvirtual%5C+int%5C+%5Ba-z0-9_%5D%2B%5Cb+case:yes\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "parentUuid": "f247bf5d_058ae4df",
       "range": {
         "startLine": 41,
         "startChar": 16,
@@ -295,6 +583,24 @@
     },
     {
       "key": {
+        "uuid": "b72deb9f_741dd3e8",
+        "filename": "tracing/src/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "Yup but that requires to pre-cache the variables to then pass them to the capture list.\nWhich would mae the equivalent lambda boilerplate longer than this bind, i.e.:\n\nauto* producer \u003d endpoint-\u003eproducer();\nauto* shared_memory \u003d endpoint-\u003eshared_memory();\ntask_runner_-\u003ePostTask([producer, id, shared_memory_id] { producer-\u003eOnConnect(id, shared_memory});\n\n4 lines vs 2 :)",
+      "parentUuid": "51d25bed_ed881245",
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "239fc0c4_f3aae120",
         "filename": "tracing/src/core/service_impl.cc",
         "patchSetId": 6
@@ -315,6 +621,30 @@
       "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f16d0c25_cd753a8c",
+        "filename": "tracing/src/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-10-30T09:21:03Z",
+      "side": 1,
+      "message": "This is my rubber duck for security review :P",
+      "parentUuid": "239fc0c4_f3aae120",
+      "range": {
+        "startLine": 132,
+        "startChar": 48,
+        "endLine": 132,
+        "endChar": 49
+      },
+      "revId": "18ca0569a748851878ac16e7b8c992638bd081f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
