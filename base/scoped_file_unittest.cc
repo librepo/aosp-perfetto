@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "cpp_common/base.h"
+#include "base/scoped_file.h"
 
 #include <fcntl.h>
 #include <unistd.h>
@@ -22,19 +22,32 @@
 #include "gtest/gtest.h"
 
 namespace perfetto {
+namespace base {
 namespace {
 
-TEST(ScopedFD, CloseOutOfScope) {
+TEST(ScopedDir, CloseOutOfScope) {
+  DIR* dir_handle = opendir(".");
+  ASSERT_NE(nullptr, dir_handle);
+  int dir_handle_fd = dirfd(dir_handle);
+  ASSERT_GE(dir_handle_fd, 0);
+  {
+    ScopedDir scoped_dir(dir_handle);
+    ASSERT_EQ(dir_handle, scoped_dir.get());
+  }
+  ASSERT_NE(0, close(dir_handle_fd));  // Should fail when closing twice.
+}
+
+TEST(ScopedFile, CloseOutOfScope) {
   int raw_fd = open("/dev/null", O_RDONLY);
   ASSERT_GE(raw_fd, 0);
   {
     ScopedFile scoped_file(raw_fd);
-    ASSERT_GE(scoped_file.get(), 0);
+    ASSERT_EQ(raw_fd, scoped_file.get());
   }
-  ASSERT_NE(0, close(raw_fd));  // close() should fail if the fd is closed.
+  ASSERT_NE(0, close(raw_fd));  // Should fail when closing twice.
 }
 
-TEST(ScopedFD, Reset) {
+TEST(ScopedFile, Reset) {
   int raw_fd1 = open("/dev/null", O_RDONLY);
   int raw_fd2 = open("/dev/zero", O_RDONLY);
   ASSERT_GE(raw_fd1, 0);
@@ -44,7 +57,7 @@ TEST(ScopedFD, Reset) {
     ASSERT_EQ(raw_fd1, scoped_file.get());
     scoped_file.reset(raw_fd2);
     ASSERT_EQ(raw_fd2, scoped_file.get());
-    ASSERT_NE(0, close(raw_fd1));  // close() should fail if the fd is closed.
+    ASSERT_NE(0, close(raw_fd1));  // Should fail when closing twice.
     scoped_file.reset();
     ASSERT_NE(0, close(raw_fd2));
     scoped_file.reset(open("/dev/null", O_RDONLY));
@@ -52,7 +65,7 @@ TEST(ScopedFD, Reset) {
   }
 }
 
-TEST(ScopedFD, MoveCtor) {
+TEST(ScopedFile, MoveCtor) {
   int raw_fd1 = open("/dev/null", O_RDONLY);
   int raw_fd2 = open("/dev/zero", O_RDONLY);
   ASSERT_GE(raw_fd1, 0);
@@ -66,11 +79,11 @@ TEST(ScopedFD, MoveCtor) {
     scoped_file1.reset(raw_fd2);
     ASSERT_EQ(raw_fd2, scoped_file1.get());
   }
-  ASSERT_NE(0, close(raw_fd1));  // close() should fail if the fd is closed.
+  ASSERT_NE(0, close(raw_fd1));  // Should fail when closing twice.
   ASSERT_NE(0, close(raw_fd2));
 }
 
-TEST(ScopedFD, MoveAssignment) {
+TEST(ScopedFile, MoveAssignment) {
   int raw_fd1 = open("/dev/null", O_RDONLY);
   int raw_fd2 = open("/dev/zero", O_RDONLY);
   ASSERT_GE(raw_fd1, 0);
@@ -93,7 +106,7 @@ TEST(ScopedFD, MoveAssignment) {
 // File descriptors are capabilities and hence can be security critical. A
 // failed close() suggests the memory ownership of the file is wrong and we
 // might have leaked a capability.
-TEST(ScopedFD, CloseFailureIsFatal) {
+TEST(ScopedFile, CloseFailureIsFatal) {
   int raw_fd = open("/dev/null", O_RDONLY);
   ASSERT_DEATH(
       {
@@ -104,4 +117,5 @@ TEST(ScopedFD, CloseFailureIsFatal) {
 }
 
 }  // namespace
+}  // namespace base
 }  // namespace perfetto
