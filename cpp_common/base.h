@@ -71,6 +71,12 @@
   } while (0)
 #endif  // DCHECK_IS_ON()
 
+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+#define BYTE_SWAP_TO_LE32(x) (x)
+#else
+#error Unimplemented for big endian archs.
+#endif
+
 namespace perfetto {
 
 template <typename T, size_t N>
@@ -95,6 +101,8 @@ class ScopedResource {
     return *this;
   }
   T get() const { return t_; }
+  T operator*() const { return t_; }
+  explicit operator bool() const { return t_ != InvalidValue; }
   void reset(T r = InvalidValue) {
     if (t_ != InvalidValue) {
       int res = CloseFunction(t_);
