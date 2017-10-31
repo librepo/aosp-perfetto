@@ -18,6 +18,7 @@
 
 #include "ftrace_reader/ftrace_controller.h"
 #include "ftrace_reader/ftrace_cpu_reader.h"
+#include "ftrace_reader/ftrace_reader.h"
 
 int main(int argc, const char** argv) {
   if (argc > 1)
@@ -41,5 +42,5 @@ int main(int argc, const char** argv) {
     ftrace_controller.DisableEvent(argv[i]);
   }
 
-  return perfetto::SomePublicApi();
+  return 0;;
 }

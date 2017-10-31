@@ -17,9 +17,30 @@
 #ifndef FTRACE_READER_FTRACE_CPU_READER_H_
 #define FTRACE_READER_FTRACE_CPU_READER_H_
 
+#include "base/scoped_file.h"
+
 namespace perfetto {
 
-int SomePublicApi();
+struct FtraceRegion {
+  char* start;
+  char* end;
+};
+
+class FtraceCpuReader {
+ public:
+  FtraceCpuReader(int fd);
+
+  void Read(FtraceRegion region);
+  int GetFileDescriptor();
+
+ private:
+  static void ParsePage(const char* ptr, FtraceRegion region);
+
+  FtraceCpuReader(const FtraceCpuReader&) = delete;
+  FtraceCpuReader& operator=(const FtraceCpuReader&) = delete;
+
+  base::ScopedFile fd_;
+};
 
 } // namespace perfetto
 
