@@ -15,14 +15,61 @@
  */
 
 #include "ftrace_reader/ftrace_cpu_reader.h"
+
+#include <stdint.h>
+
 #include "gtest/gtest.h"
+#include "base/utils.h"
 
 namespace perfetto {
-namespace {
 
-TEST(LibFtrace, SomePublicApi) {
-  EXPECT_EQ(42, SomePublicApi());
+namespace {
+const size_t kPageSize = 4096;
+
+std::unique_ptr<char[]> MakeBuffer(size_t size) {
+  return std::unique_ptr<char[]>(new char[size]);
 }
 
-}  // namespace
+class BinaryWriter {
+ public:
+  BinaryWriter(char* ptr, size_t size) : ptr_(ptr), size_(size) {
+  }
+
+  template <typename T>
+  void Write(T t) {
+    memcpy(ptr_, &t, sizeof(T));
+    ptr_ += sizeof(T);
+    PERFETTO_CHECK(ptr_ < ptr_ + size_);
+  }
+
+ private:
+  char* ptr_;
+  size_t size_;
+};
+
+} // namespace
+
+class FtraceCpuReaderTest : public ::testing::Test {
+ public:
+  FtraceCpuReaderTest() {
+  }
+
+  virtual ~FtraceCpuReaderTest() {
+  }
+
+ private:
+  FtraceCpuReaderTest(const FtraceCpuReaderTest&) = delete;
+  FtraceCpuReaderTest& operator=(const FtraceCpuReaderTest&) = delete;
+};
+
+TEST_F(FtraceCpuReaderTest, ParseEmpty) {
+  std::unique_ptr<char[]> in_page = MakeBuffer(kPageSize);
+  std::unique_ptr<char[]> out_page = MakeBuffer(kPageSize);
+  BinaryWriter writer(out_page.get(), kPageSize);
+  writer.Write<uint64_t>(4);
+
+  FtraceRegion region{out_page.get(), out_page.get() + kPageSize};
+  FtraceCpuReader::ParsePage(in_page.get(), region);
+}
+
 }  // namespace perfetto
