@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c426e794_8a3d8c72",
+        "filename": "libtracing/base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-02T11:24:27Z",
+      "side": 1,
+      "message": "Fixed this some CL ago by creating our own perfetto::base namespace.\nTUrned out that protobuf public headers redefine CHECK \u0026 co.",
+      "parentUuid": "2f1075f1_4ba9c9ca",
+      "range": {
+        "startLine": 20,
+        "startChar": 66,
+        "endLine": 20,
+        "endChar": 79
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33e643c5_743767fe",
         "filename": "libtracing/base.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a4001adc_e9bf0407",
+        "filename": "libtracing/base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-02T11:24:27Z",
+      "side": 1,
+      "message": "I tried to think about this but all my attempts ended up in something very awkward on the caller side, something like HandleEintr\u003cfunction,argument1_typoe,argument2_type\u003e(arg1, arg2), which is way worse than this macro",
+      "parentUuid": "33e643c5_743767fe",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72bf6f4d_93e0e3a4",
         "filename": "libtracing/base.h",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-09-29T15:00:55Z",
       "side": 1,
       "message": "if (!__builtin_expect(!!(x), true))",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 9
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bca80924_11131f3b",
+        "filename": "libtracing/base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-02T11:24:27Z",
+      "side": 1,
+      "message": "fixed some CL ago.",
+      "parentUuid": "72bf6f4d_93e0e3a4",
       "range": {
         "startLine": 67,
         "startChar": 8,
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "3f800baa_afb71372",
+        "filename": "libtracing/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-02T11:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03811c55_6109ab9d",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 10
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19ed7318_6080f84f",
         "filename": "libtracing/unix_socket.cc",
         "patchSetId": 2
@@ -151,6 +247,30 @@
       "writtenOn": "2017-09-29T15:00:55Z",
       "side": 1,
       "message": "perror() instead of failing silently?",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 10
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e96a16_8a726f34",
+        "filename": "libtracing/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-02T11:24:27Z",
+      "side": 1,
+      "message": "Done, both added a DPLOG + last_error()",
+      "parentUuid": "19ed7318_6080f84f",
       "range": {
         "startLine": 123,
         "startChar": 4,
@@ -186,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "0d2870e5_6efe968c",
+        "filename": "libtracing/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-02T11:24:27Z",
+      "side": 1,
+      "message": "I changed this to be just one FD, we don\u0027t need more.",
+      "parentUuid": "1a82d172_4add6b7c",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 14
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aef480b5_1d165422",
         "filename": "libtracing/unix_socket.h",
         "patchSetId": 2
@@ -197,6 +341,30 @@
       "writtenOn": "2017-09-29T15:00:55Z",
       "side": 1,
       "message": "Is this a public header? I assume not, but if it is let\u0027s put it in an \u0027include\u0027 directory.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b7b1905_41e40d61",
+        "filename": "libtracing/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-02T11:24:27Z",
+      "side": 1,
+      "message": "No, moved to src.",
+      "parentUuid": "aef480b5_1d165422",
       "range": {
         "startLine": 1,
         "startChar": 2,
@@ -226,6 +394,24 @@
     },
     {
       "key": {
+        "uuid": "824c0e06_8c218365",
+        "filename": "libtracing/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-02T11:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87357c20_eeb573da",
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "605ce2e0_249ed466",
         "filename": "libtracing/unix_socket.h",
         "patchSetId": 2
@@ -246,6 +432,30 @@
       "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d02a5eb_e77556a8",
+        "filename": "libtracing/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-02T11:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "605ce2e0_249ed466",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +482,30 @@
     },
     {
       "key": {
+        "uuid": "af31f75d_7a125647",
+        "filename": "libtracing/unix_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-02T11:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b439f450_4c9cfdaa",
+      "range": {
+        "startLine": 29,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60758f4a_7c7e3639",
         "filename": "libtracing/unix_socket_unittest.cc",
         "patchSetId": 2
@@ -292,6 +526,30 @@
       "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa067967_90a77d44",
+        "filename": "libtracing/unix_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-02T11:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60758f4a_7c7e3639",
+      "range": {
+        "startLine": 201,
+        "startChar": 11,
+        "endLine": 201,
+        "endChar": 15
+      },
+      "revId": "f23353026c144ec8de42a7a34cd0224e64bfcd26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
