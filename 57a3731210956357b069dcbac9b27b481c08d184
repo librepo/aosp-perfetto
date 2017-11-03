@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d03419e3_d3c1412f",
+        "filename": ".travis.yml",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "I think these will not work in Travis.\nSkip these right now. File a bug against me, I\u0027ll figure out some testing strategy to get some kernel coverage via qemu.",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 50
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6c9d87_0e24ec28",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "I think this is missing some Enable/DisableTracing methods :)",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b8d3f6f_94ba941d",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "let\u0027s just make all of these  3 const std::string\u0026",
+      "range": {
+        "startLine": 38,
+        "startChar": 19,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18929371_2e7dec1f",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "should this return a bool to tell whether the category exists at all or there way any error (dunno, like failing cause you are not root or such)?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2ef75c0_7d98bd28",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "this and stdio don\u0027t seem used?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e7cd13a_5899085e",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "use the bool operator of ScopedFile, just\nif (!fd)",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77833cc3_40095ad9",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "are you doing this twice? I think is a copy/paste leftover.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 52
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "140c6cb6_63d15580",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "Here i\u0027d do:\n\nconst ssize_t str_len \u003d strlen(str);\nssize_t written \u003d write(..., str_len)\n// This should either fail or write fully.\nDCHECK(written \u003d\u003d str_len || written \u003d\u003d -1);\nreturn written \u003d\u003d str_len;",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f237292_762e6ec8",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "ditto, use if(!fd)",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd2e66bc_11674285",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "I\u0027d be stronger here and just cause a catastrophic crash if something doesn\u0027t behave like we expect.\nIt is fine to make assumptions like this, but better to give strong signals if we fail.\nSo here I\u0027d really do:\nPERFETTO_PCHECK(fd)",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b702d19_3c86ed1c",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "Same here, I\u0027d PCHECK if this fails.",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e6d4c0_fd044cd6",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "shouldn\u0027t you use the WriteToFile above?",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 69
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a66097f_a56d4043",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-03T13:27:22Z",
+      "side": 1,
+      "message": "just return this instead and make this a bool. same below",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "57a3731210956357b069dcbac9b27b481c08d184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
