@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b275af19_3f7e16a7",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_reader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T16:30:42Z",
+      "side": 1,
+      "message": "what does this do?",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "ac4eb8f57ff860a65b249fce29e4b25c05374504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
