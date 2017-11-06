@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "136782a3_895bec3c",
+        "filename": "ftrace_reader/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T14:48:53Z",
+      "side": 1,
+      "message": "+unistd.h for sleep if it fails. otherwise don\u0027t bother, it\u0027s temporary code anyways.",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "b0409e3c6ae633118fedabda99eb08ea2254ac5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f985aee_36c403a7",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T14:48:53Z",
+      "side": 1,
+      "message": "wrap in PERFETTO_EINTR",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "b0409e3c6ae633118fedabda99eb08ea2254ac5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d5d224d_26ab19fd",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T14:48:53Z",
+      "side": 1,
+      "message": "+PERFETTO_EINTR",
+      "range": {
+        "startLine": 68,
+        "startChar": 18,
+        "endLine": 68,
+        "endChar": 22
+      },
+      "revId": "b0409e3c6ae633118fedabda99eb08ea2254ac5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e9c78e_d8053661",
+        "filename": "ftrace_reader/src/ftrace_controller_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T14:48:53Z",
+      "side": 1,
+      "message": "I\u0027d remove this. It\u0027s not fully true that you need root.\nYou need whatever account has access to the debugfs.\nwe might able to do that by sudo chmod before the test.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "b0409e3c6ae633118fedabda99eb08ea2254ac5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

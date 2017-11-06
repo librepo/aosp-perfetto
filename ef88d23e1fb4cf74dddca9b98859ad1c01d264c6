@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4d72b772_449e1eb2",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T14:48:53Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "5be39c4b_3534ceba",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba06144b_12970f93",
         "filename": "ftrace_reader/main.cc",
         "patchSetId": 5
