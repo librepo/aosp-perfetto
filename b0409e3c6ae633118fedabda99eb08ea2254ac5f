@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d5789533_58e76b55",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-06T15:04:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f985aee_36c403a7",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "b0409e3c6ae633118fedabda99eb08ea2254ac5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d5d224d_26ab19fd",
         "filename": "ftrace_reader/src/ftrace_controller.cc",
         "patchSetId": 8
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "f56d186c_07ef60ec",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-06T15:04:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d5d224d_26ab19fd",
+      "range": {
+        "startLine": 68,
+        "startChar": 18,
+        "endLine": 68,
+        "endChar": 22
+      },
+      "revId": "b0409e3c6ae633118fedabda99eb08ea2254ac5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14e9c78e_d8053661",
         "filename": "ftrace_reader/src/ftrace_controller_integrationtest.cc",
         "patchSetId": 8
@@ -91,6 +139,30 @@
       "revId": "b0409e3c6ae633118fedabda99eb08ea2254ac5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "536750bc_0b2597a6",
+        "filename": "ftrace_reader/src/ftrace_controller_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-06T15:04:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14e9c78e_d8053661",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "b0409e3c6ae633118fedabda99eb08ea2254ac5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
