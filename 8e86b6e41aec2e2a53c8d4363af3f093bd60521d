@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cc6faa00_e63c2b1e",
+        "filename": "base/test/test_task_runner.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Ah very good point (flaky tests beacuse of shceduling, sounds like like somebody is talking from experience here :P).\n\nI reworked this a bit.\nI turned RunFdWatches into QueueFDWatches (they just append to the task queue) and switched to polling on RunOneTask. This should guarantee relative ordering between fd watches and previously queued tasks.",
+      "parentUuid": "176c8c85_d73590dc",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "831c2888_829a0688",
         "filename": "base/test/test_task_runner.cc",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-06T04:51:54Z",
       "side": 1,
       "message": "PERFETTO_LOG(ERROR) \u003c\u003c ... ? (or at least fprintf(stderr))",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29003253_ac0ef004",
+        "filename": "base/test/test_task_runner.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "gone with fprintf(stderr).\nI deliberately didn\u0027t add PERFETTO_LOG (only DLOG) to avoid we end up spamming logs on production builds. But this is a test and is probably the only case where we want to do so.",
+      "parentUuid": "831c2888_829a0688",
       "range": {
         "startLine": 64,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b562e718_ee7f18af",
+        "filename": "base/test/test_task_runner.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "hmm no that is on purpose. that is to prevent that somebody adds two checkpoints with the same name, which could lead to flakiness.\nInstead by keeping the saturated checkpoints around I can DCHECK for that.",
+      "parentUuid": "a81ef22f_64324606",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 44
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "365fca89_cf227d34",
         "filename": "base/test/test_task_runner.h",
         "patchSetId": 12
@@ -82,6 +154,30 @@
       "writtenOn": "2017-11-06T04:51:54Z",
       "side": 1,
       "message": "nit: std::chrono::milliseconds as the second type if we wanna be fancy.",
+      "range": {
+        "startLine": 42,
+        "startChar": 61,
+        "endLine": 42,
+        "endChar": 71
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f67f45_6f689c45",
+        "filename": "base/test/test_task_runner.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Hmm I looked into that but it would then require the caller to do something like:\nRunUntilCheckpoint(checkpoint, std::chrono::milliseconds{1000}) which is IMHO overly verbose for no good reason.\nIt\u0027s way better in C++14 with the literals as one then could say just 1000ms, but until then this seems too much unnecessary boilerplate for the caller.",
+      "parentUuid": "365fca89_cf227d34",
       "range": {
         "startLine": 42,
         "startChar": 61,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "71dfc16d_8b813379",
+        "filename": "base/test/test_task_runner.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a47161b_c38e5e0d",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71d627b4_30c634d7",
         "filename": "ipc/src/unix_socket.cc",
         "patchSetId": 12
@@ -137,6 +257,30 @@
       "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0442c51d_e8e85d3b",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71d627b4_30c634d7",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 8
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "a88f4cda_f6548061",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf751cce_bfc3d177",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a7438f7_554ef67e",
         "filename": "ipc/src/unix_socket.cc",
         "patchSetId": 12
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "6844fd34_76dfb9ed",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a7438f7_554ef67e",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53575ab5_10257f4f",
         "filename": "ipc/src/unix_socket.cc",
         "patchSetId": 12
@@ -197,6 +389,30 @@
       "writtenOn": "2017-11-06T04:51:54Z",
       "side": 1,
       "message": "MakeSockAddr doesn\u0027t update errno, does it?",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 23
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5168a7c2_f046e19e",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "now it does :)",
+      "parentUuid": "53575ab5_10257f4f",
       "range": {
         "startLine": 129,
         "startChar": 18,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "0e8d1bce_f70899b9",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92a3e3e_7d36dcca",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a5ac100_51e16881",
         "filename": "ipc/src/unix_socket.cc",
         "patchSetId": 12
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "e6acafe5_fb04ee24",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a5ac100_51e16881",
+      "range": {
+        "startLine": 200,
+        "startChar": 21,
+        "endLine": 200,
+        "endChar": 29
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15da028d_94f93774",
         "filename": "ipc/src/unix_socket.cc",
         "patchSetId": 12
@@ -266,6 +530,30 @@
       "writtenOn": "2017-11-06T04:51:54Z",
       "side": 1,
       "message": "Update last_error_?",
+      "range": {
+        "startLine": 230,
+        "startChar": 8,
+        "endLine": 230,
+        "endChar": 14
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29ab63f0_1cec3b87",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "This is not really an error, just means we got a spurious OnEvent and we should do nothing here.",
+      "parentUuid": "15da028d_94f93774",
       "range": {
         "startLine": 230,
         "startChar": 8,
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "0e6197e1_c63faf36",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91e8f7e9_3b83bb0f",
+      "range": {
+        "startLine": 368,
+        "startChar": 23,
+        "endLine": 368,
+        "endChar": 24
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aebded9d_b3a58429",
         "filename": "ipc/src/unix_socket.h",
         "patchSetId": 12
@@ -312,6 +624,30 @@
       "writtenOn": "2017-11-06T04:51:54Z",
       "side": 1,
       "message": "nit: Can\u0027t really do that over an actual network :)",
+      "range": {
+        "startLine": 38,
+        "startChar": 38,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5118fcbf_19d65b28",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Fair point!",
+      "parentUuid": "aebded9d_b3a58429",
       "range": {
         "startLine": 38,
         "startChar": 38,
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "31795639_0bbc6ecd",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0c05586_de967c5e",
+      "range": {
+        "startLine": 91,
+        "startChar": 15,
+        "endLine": 91,
+        "endChar": 24
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "542a966b_ec9f8a46",
         "filename": "ipc/src/unix_socket.h",
         "patchSetId": 12
@@ -370,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "27d7f342_798ccf18",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "542a966b_ec9f8a46",
+      "range": {
+        "startLine": 97,
+        "startChar": 41,
+        "endLine": 97,
+        "endChar": 48
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51510372_94bce27d",
         "filename": "ipc/src/unix_socket.h",
         "patchSetId": 12
@@ -381,6 +765,30 @@
       "writtenOn": "2017-11-06T04:51:54Z",
       "side": 1,
       "message": "typo: successful",
+      "range": {
+        "startLine": 105,
+        "startChar": 31,
+        "endLine": 105,
+        "endChar": 41
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b0d88fb_3587638c",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Err, suCessful sucessfulL. I\u0027m trying all the possible variants, one must be correct, no? :P\nDone.",
+      "parentUuid": "51510372_94bce27d",
       "range": {
         "startLine": 105,
         "startChar": 31,
@@ -416,6 +824,30 @@
     },
     {
       "key": {
+        "uuid": "8a6e8e12_a38d759c",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a40eb325_7a657376",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 31
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53252f2d_2cc2ea68",
         "filename": "ipc/src/unix_socket.h",
         "patchSetId": 12
@@ -439,6 +871,30 @@
     },
     {
       "key": {
+        "uuid": "369f647f_0ddaac0d",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "I like this a lot. This avoids the need of KNotInitialized state and also avoid to think about cases that shouldn\u0027t happen but could happen by following the code flow.\nDone.",
+      "parentUuid": "53252f2d_2cc2ea68",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 13
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c9a25ba_90690b4f",
         "filename": "ipc/src/unix_socket.h",
         "patchSetId": 12
@@ -450,6 +906,30 @@
       "writtenOn": "2017-11-06T04:51:54Z",
       "side": 1,
       "message": "nit: not sure what the name |wired_fd| means here -- it\u0027s the fd to send, right? |sent_fd|? Could it be a ScopedFile?",
+      "range": {
+        "startLine": 138,
+        "startChar": 45,
+        "endLine": 138,
+        "endChar": 53
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd188df_b8c4f288",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "I borrowed the name from chrome but I also had no idea what it meant. Done with wired_fd.\n\n\u003e Could it be a ScopedFile?\nNot on the send, that would force the caller to close the FD, which is not what it might want.It might want to keep it around for itself.\nWe also don\u0027t keep it around (send really sends a copy of it) so if the caller closes it immediately after the send it\u0027s okay for us.",
+      "parentUuid": "3c9a25ba_90690b4f",
       "range": {
         "startLine": 138,
         "startChar": 45,
@@ -508,6 +988,54 @@
     },
     {
       "key": {
+        "uuid": "62e52715_adcba007",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "Done, but you have no idea how many lines that previously fit on 80 cols have been offered in sacrifice for this nit :P",
+      "parentUuid": "23f3aef7_67d10422",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 147,
+        "endChar": 13
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3e4a40d_a83009a7",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "This is for consistency with other UNIX api (memcpy \u0026 co) who typically take a void* when they want a byte buffer.\nFrom a C++ lawyercat viewpoint, IIRC, void* is the only thing that guarantees a safe cast from any other pointer type.\n\nSpecific example, say that you have a uint32_t and you Send(\u0026theint32, sizeof(uint32_t))\nCasting an int to void* is okay, casting a int to any pointer type is undefined behavior until C++17 (See type aliasing rules in [1]). uint32_t is only an example and the same would happen with a non-pod type.\nIn theory if you want to get chars out of something (pod or class) you should always memcpy.\nChrome\u0027s base/bit_cast.h has a nice description of it:\nhttps://cs.chromium.org/chromium/src/base/bit_cast.h?rcl\u003dba34b467c42fc695784a2507025030bb55e81312\u0026l\u003d29\n\nIn practice I am quite confident that the world will break if compiler break the casting to/from char*, despite of what C++ rules say.\n\n[1] http://en.cppreference.com/w/cpp/language/reinterpret_cast#Type_aliasing",
+      "parentUuid": "8c074ffa_e447184c",
+      "range": {
+        "startLine": 147,
+        "startChar": 14,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0ab2935_ded099e8",
         "filename": "ipc/src/unix_socket.h",
         "patchSetId": 12
@@ -519,6 +1047,30 @@
       "writtenOn": "2017-11-06T04:51:54Z",
       "side": 1,
       "message": "This is fine for now. I think we soon want to have a generally useful weakptr for things like this. Replicating Chrome\u0027s WeakPtr/WeakPtrFactory is actually pretty straightforward with std stuff -- let me dig up a recent patch where I did that.",
+      "range": {
+        "startLine": 163,
+        "startChar": 69,
+        "endLine": 163,
+        "endChar": 79
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a288c8a2_120032a9",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "I even started doing that (porting chrome\u0027s weakptr). But then I looked at it complexity and wondered: do we really want to maintain our own weakptr? That is quite a bit of complexity, having to reason about observers and so on.\nThis looks pretty simple to me, even if we have to replicate it.",
+      "parentUuid": "f0ab2935_ded099e8",
       "range": {
         "startLine": 163,
         "startChar": 69,
@@ -554,6 +1106,30 @@
     },
     {
       "key": {
+        "uuid": "0bf0cf0d_69e66f15",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "this guarantees is that if this goes out of scope first (realistically, if I did forgot the manual clear in in ~UnixSocket) we still invalidate the weak pointer, which is the thing that will nuke the callbacks.",
+      "parentUuid": "4af5f63e_a1e5bc01",
+      "range": {
+        "startLine": 168,
+        "startChar": 17,
+        "endLine": 168,
+        "endChar": 21
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "479d569f_5a8ef60a",
         "filename": "ipc/src/unix_socket_unittest.cc",
         "patchSetId": 12
@@ -565,6 +1141,30 @@
       "writtenOn": "2017-11-06T04:51:54Z",
       "side": 1,
       "message": "Not sure how much effort we want to put into testing utilities but I was thinking we could make this a little more strongly typed:\n\n  auto failure_checkpoint \u003d task_runner_.GetCheckpointClosure(\"failure\")\n  ...\n  .WillOnce(Invoke( ... { failure_checkpoint(); } ))\n  ...\n  task_runner_.RunUntilCheckpoint(failure_checkpoint);\n\nUp to you -- current way is already pretty handy.",
+      "range": {
+        "startLine": 81,
+        "startChar": 15,
+        "endLine": 81,
+        "endChar": 33
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55853da2_597d8962",
+        "filename": "ipc/src/unix_socket_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-06T11:19:32Z",
+      "side": 1,
+      "message": "So I tried doing this after your comment but then backtracked.\nI tried doing something like:\n\nclass Checkpoint {\n public:\n  void MarkDone();\n private:\n  std::string name;\n  std::function\u003cvoid()\u003e closure;\n}\n\nAnd then doing\nCheckpoint CreateCheckpoint(string name);\nvoid RunUntilCheckpoint(checkpoint);\n\nI backtracked because this was creating some very subtle side effects because was keeping around two copies of the closure (one in the Invoke() where it was used) and the 2nd one passed in RunUntilCheckpoint. If the closure has bound move-only things like a unique_ptr, that will be moved to the latter Checkpoint object, causing a failure in the former (that is the only thing that requires the closure, RunUntil really just needs the name).\nSo in order to do this properly I should create a Checkpoint that wraps the closure and a CheckpointHandle that wraps only the string.\nBut this now feels lot of boilerplate and complexity for something that can be just this simple.\nSimplicity wins.",
+      "parentUuid": "479d569f_5a8ef60a",
       "range": {
         "startLine": 81,
         "startChar": 15,
