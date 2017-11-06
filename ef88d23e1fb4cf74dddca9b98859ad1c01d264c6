@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5be39c4b_3534ceba",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:59:26Z",
+      "side": 1,
+      "message": "Should we standardize on std::string everywhere unless there\u0027s a good reason not to?",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba06144b_12970f93",
+        "filename": "ftrace_reader/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:59:26Z",
+      "side": 1,
+      "message": "Does this check make sense with the new functionality? Also missing a return EXIT_FAILURE here.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01f732a4_79fe7e2d",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:59:26Z",
+      "side": 1,
+      "message": "Is it expected that two out three of these don\u0027t end in \u0027/\u0027?",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e0bb48c_064b216f",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:59:26Z",
+      "side": 1,
+      "message": "I think we can do \"if (!fd) ...\" (below too)",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1384d28_bf07d076",
+        "filename": "ftrace_reader/src/ftrace_controller_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:59:26Z",
+      "side": 1,
+      "message": "nit: FAIL();",
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8f57ff1_24a43ce0",
+        "filename": "ftrace_reader/src/ftrace_controller_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:59:26Z",
+      "side": 1,
+      "message": "Should we sleep here too?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
