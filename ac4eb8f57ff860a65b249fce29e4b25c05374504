@@ -22,6 +22,30 @@
       "revId": "ac4eb8f57ff860a65b249fce29e4b25c05374504",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7b61c2c_6cd91ab7",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_reader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-06T17:03:47Z",
+      "side": 1,
+      "message": "It\u0027s the root the all the ftrace_reader apis. It reads all the of the files and builds the configuration the FtraceCpuReaders need. It manages the construction and lifecycle of the FtraceCpuReader\u0027s.\n\nI think those things should be separate from things the FtraceController does. FtraceController is purely utility methods over the tracing debugfs files: users of ftrace_reader shouldn\u0027t have to use FtraceController to enable/disable tracing (and probably we\u0027ll find we want to use ftrace_reader when someone else is controlling what is traced). To me it seems like the cleanest to ensure that we keep the separation is to put FtraceController in its own class.",
+      "parentUuid": "b275af19_3f7e16a7",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "ac4eb8f57ff860a65b249fce29e4b25c05374504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
