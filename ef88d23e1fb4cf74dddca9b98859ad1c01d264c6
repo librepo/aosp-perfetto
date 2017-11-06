@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a11eed1_26e452b4",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-06T11:47:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5be39c4b_3534ceba",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba06144b_12970f93",
         "filename": "ftrace_reader/main.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "04a520d5_a2c87deb",
+        "filename": "ftrace_reader/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-06T11:47:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba06144b_12970f93",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01f732a4_79fe7e2d",
         "filename": "ftrace_reader/src/ftrace_controller.cc",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-06T04:59:26Z",
       "side": 1,
       "message": "Is it expected that two out three of these don\u0027t end in \u0027/\u0027?",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ca9e8a8_17f53fdc",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-06T11:47:07Z",
+      "side": 1,
+      "message": "yes, I was ending the directories in \u0027/\u0027 and the files without, I agree it\u0027s not super clear though :( I going to move all the path handling to it\u0027s own class and then things should be cleaner.",
+      "parentUuid": "01f732a4_79fe7e2d",
       "range": {
         "startLine": 43,
         "startChar": 11,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d20f3dc6_be4113c2",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-06T11:47:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e0bb48c_064b216f",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1384d28_bf07d076",
         "filename": "ftrace_reader/src/ftrace_controller_integrationtest.cc",
         "patchSetId": 5
@@ -105,6 +201,24 @@
       "writtenOn": "2017-11-06T04:59:26Z",
       "side": 1,
       "message": "nit: FAIL();",
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea2bf57_87999700",
+        "filename": "ftrace_reader/src/ftrace_controller_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-06T11:47:07Z",
+      "side": 1,
+      "message": "I can\u0027t use FAIL here since the method is non-void, I changed this to be:\nADD_FAILURE() \u003c\u003c \"Could not read trace output\";\ninstead, does that seem okay?",
+      "parentUuid": "b1384d28_bf07d076",
       "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -131,6 +245,30 @@
       "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ecf710d_0bd6b742",
+        "filename": "ftrace_reader/src/ftrace_controller_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-06T11:47:07Z",
+      "side": 1,
+      "message": "Yes! Nice catch, thanks :)",
+      "parentUuid": "a8f57ff1_24a43ce0",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "ef88d23e1fb4cf74dddca9b98859ad1c01d264c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
