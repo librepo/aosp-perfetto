@@ -1,0 +1,579 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "176c8c85_d73590dc",
+        "filename": "base/test/test_task_runner.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "Should this be RunOneTask? It feels like this could lead to flakiness down the road if we run things up to the checkpoint + whatever happens to be queued.",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831c2888_829a0688",
+        "filename": "base/test/test_task_runner.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "PERFETTO_LOG(ERROR) \u003c\u003c ... ? (or at least fprintf(stderr))",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a81ef22f_64324606",
+        "filename": "base/test/test_task_runner.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "Also erase the checkpoint? (or maybe in RunUntilCheckPoint)",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 44
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365fca89_cf227d34",
+        "filename": "base/test/test_task_runner.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "nit: std::chrono::milliseconds as the second type if we wanna be fancy.",
+      "range": {
+        "startLine": 42,
+        "startChar": 61,
+        "endLine": 42,
+        "endChar": 71
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a47161b_c38e5e0d",
+        "filename": "base/test/test_task_runner.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "nit: Update comment",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d627b4_30c634d7",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "Dupe include",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 8
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf751cce_bfc3d177",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "uber-nit: CBufLenType",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a7438f7_554ef67e",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "sizeof(*addr) to be slightly safer",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53575ab5_10257f4f",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "MakeSockAddr doesn\u0027t update errno, does it?",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 23
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e92a3e3e_7d36dcca",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a5ac100_51e16881",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "s/Spurious/spurious/",
+      "range": {
+        "startLine": 200,
+        "startChar": 21,
+        "endLine": 200,
+        "endChar": 29
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15da028d_94f93774",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "Update last_error_?",
+      "range": {
+        "startLine": 230,
+        "startChar": 8,
+        "endLine": 230,
+        "endChar": 14
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e8f7e9_3b83bb0f",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "wire_fds \u0026\u0026 i \u003c wire_fds_len",
+      "range": {
+        "startLine": 368,
+        "startChar": 23,
+        "endLine": 368,
+        "endChar": 24
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aebded9d_b3a58429",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "nit: Can\u0027t really do that over an actual network :)",
+      "range": {
+        "startLine": 38,
+        "startChar": 38,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c05586_de967c5e",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "typo: successful",
+      "range": {
+        "startLine": 91,
+        "startChar": 15,
+        "endLine": 91,
+        "endChar": 24
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "542a966b_ec9f8a46",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "s/ignored/ignore/",
+      "range": {
+        "startLine": 97,
+        "startChar": 41,
+        "endLine": 97,
+        "endChar": 48
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51510372_94bce27d",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "typo: successful",
+      "range": {
+        "startLine": 105,
+        "startChar": 31,
+        "endLine": 105,
+        "endChar": 41
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a40eb325_7a657376",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "s/after the object//",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 31
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53252f2d_2cc2ea68",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "Idle thought: should Listen and Connect be static constructors instead? Right now there\u0027s nothing preventing you from calling Listen on, say, the socket you got from OnNewIncomingConnection.",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 13
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c9a25ba_90690b4f",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "nit: not sure what the name |wired_fd| means here -- it\u0027s the fd to send, right? |sent_fd|? Could it be a ScopedFile?",
+      "range": {
+        "startLine": 138,
+        "startChar": 45,
+        "endLine": 138,
+        "endChar": 53
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f3aef7_67d10422",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "uber-nit: Gonna vote for \"Receive\" since we can use full words now unlike in the 70s :)",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 147,
+        "endChar": 13
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c074ffa_e447184c",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "Any reason why |msg| isn\u0027t a char* when sending/receiving since the interface is otherwise byte-oriented?",
+      "range": {
+        "startLine": 147,
+        "startChar": 14,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ab2935_ded099e8",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "This is fine for now. I think we soon want to have a generally useful weakptr for things like this. Replicating Chrome\u0027s WeakPtr/WeakPtrFactory is actually pretty straightforward with std stuff -- let me dig up a recent patch where I did that.",
+      "range": {
+        "startLine": 163,
+        "startChar": 69,
+        "endLine": 163,
+        "endChar": 79
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af5f63e_a1e5bc01",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "Not really necessary to clear the reference in the destructor I think?",
+      "range": {
+        "startLine": 168,
+        "startChar": 17,
+        "endLine": 168,
+        "endChar": 21
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "479d569f_5a8ef60a",
+        "filename": "ipc/src/unix_socket_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-06T04:51:54Z",
+      "side": 1,
+      "message": "Not sure how much effort we want to put into testing utilities but I was thinking we could make this a little more strongly typed:\n\n  auto failure_checkpoint \u003d task_runner_.GetCheckpointClosure(\"failure\")\n  ...\n  .WillOnce(Invoke( ... { failure_checkpoint(); } ))\n  ...\n  task_runner_.RunUntilCheckpoint(failure_checkpoint);\n\nUp to you -- current way is already pretty handy.",
+      "range": {
+        "startLine": 81,
+        "startChar": 15,
+        "endLine": 81,
+        "endChar": 33
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
