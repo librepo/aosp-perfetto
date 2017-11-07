@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6eec8478_9eb39660",
+        "filename": "protos/ftrace/print.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-07T18:45:30Z",
+      "side": 1,
+      "message": "at some point we should also figure out a package name (but not in this cl)",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "45c061413c5668ad724d28df0fd69359585f051d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb6410bd_60c05721",
+        "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-07T18:45:30Z",
+      "side": 1,
+      "message": "If this is about preventing silly expansions might be a bit cleaner and less error-prone to do:\nstd::string result(s.size(), \u0027\\0\u0027); which will zero-initialize it with the same capacity.\nOr if you want:\nstd::string result;\nresult.reserve(s.size())",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "45c061413c5668ad724d28df0fd69359585f051d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "575c66a0_cde69049",
+        "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-07T18:45:30Z",
+      "side": 1,
+      "message": "don\u0027t think you need |j| here, you can just do:\nresult.append(j)\nor push_back(c)\nor +\u003d c\nor insert(result.end, c)\n\nYou see when it comes to useless stuff c++ has 4 different answers. But ToCamelCase, that you have to write it yourself. \u003c/rant\u003e",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 8
+      },
+      "revId": "45c061413c5668ad724d28df0fd69359585f051d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
