@@ -32,6 +32,8 @@ TEST(FtracePaths, Paths) {
   EXPECT_EQ("/tracing/available_events", paths.available_events());
   EXPECT_EQ("/tracing/events/FOO/BAR/enable", paths.Enable("FOO", "BAR"));
   EXPECT_EQ("/tracing/events/FOO/BAR/format", paths.Format("FOO", "BAR"));
+  EXPECT_EQ("/tracing/per_cpu/0/trace_pipe_raw", paths.TracePipeRaw(0));
+  EXPECT_EQ("/tracing/per_cpu/123/trace_pipe_raw", paths.TracePipeRaw(123));
 }
 
 TEST(FtracePaths, HandlesDifferentRoots) {
