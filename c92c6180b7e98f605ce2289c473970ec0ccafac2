@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d185bfce_62aaf9fb",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-07T16:58:43Z",
+      "side": 1,
+      "message": "you can add \u003d nullptr and avoid the one below",
+      "range": {
+        "startLine": 69,
+        "startChar": 64,
+        "endLine": 69,
+        "endChar": 65
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa7c269_a0327cd9",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-07T16:58:43Z",
+      "side": 1,
+      "message": "never been a huge fan of mutable. The all c++ const correctness is half broken myth. *\nI\u0027d just remove the final const from GetCpuReader.\n\n\n* see https://www.chromium.org/developers/coding-style/cpp-dos-and-donts#TOC-Classes-of-const-in-correctness\nand\nhttps://groups.google.com/a/chromium.org/forum/#!topic/platform-architecture-dev/C2Szi07dyQo",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91441de6_8929fad2",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-07T16:58:43Z",
+      "side": 1,
+      "message": "so excited. I think is the first time we use pbzero for realz.\nYou are so brave. I am so happy you are the one trying this out and not me :P",
+      "range": {
+        "startLine": 23,
+        "startChar": 30,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76bac8a6_50047bf8",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-07T16:58:43Z",
+      "side": 1,
+      "message": "just checking, I guess in future at this point we are going to actually lazy-init the table or something similar?",
+      "range": {
+        "startLine": 85,
+        "startChar": 6,
+        "endLine": 85,
+        "endChar": 41
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb87b67_59344f4a",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-07T16:58:43Z",
+      "side": 1,
+      "message": "just return nullptr. The client will do the equivalent of CHECK if is not too careful anyways.",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 39
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e1d12e6_77f53263",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-07T16:58:43Z",
+      "side": 1,
+      "message": "Use ScopedFile.\nScopedFile fd(open(TracePipeRawPath(cpu).c_str(), O_RDONLY));\nif (!fd)\n  return nullptr;\n.... std::move(fd)",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 21
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aa76ce5_fd997ff9",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-07T16:58:43Z",
+      "side": 1,
+      "message": "might be nice and easy to cache this. i.e.\nstatic size_t num_cpus \u003d open(TracePipeRawPath(cpu).c_str(), O_RDONLY)\nreturn num_cpus;\n\nc++11 guarantees that num_cpus will be lazily initialized the first time you hit this. Even guarantees that the initialization is thread safe (in case two paths hit this at the same time) but we don\u0027t really care about that.",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 39
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda71354_5d15444c",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-07T16:58:43Z",
+      "side": 1,
+      "message": "think to ScopedFile precisely as you do with unique_ptr.\nYou don\u0027t want anybody to do a new X outside of a unique_ptr and then wrap it afterwards (or maybe in really rare cases).\nScopedFile is move only, like unique ptr.\nJust take a ScopedFile here  and std::move it to put in fd_, i.e.\n\nFtraceCpuReader(..., ScopedFile fd) : fd_(std::move(fd)) {}",
+      "range": {
+        "startLine": 27,
+        "startChar": 36,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
