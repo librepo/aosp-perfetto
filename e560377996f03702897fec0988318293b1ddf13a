@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "217c221f_de950f4c",
+        "filename": "ftrace_reader/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-07T19:18:14Z",
+      "side": 1,
+      "message": "right this is worrying a bit. protobuf_full is quite big in terms of binary.\nany idea what is causing this requirement?\nIsn\u0027t protobuf_lite enough?",
+      "range": {
+        "startLine": 58,
+        "startChar": 34,
+        "endLine": 58,
+        "endChar": 76
+      },
+      "revId": "e560377996f03702897fec0988318293b1ddf13a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
