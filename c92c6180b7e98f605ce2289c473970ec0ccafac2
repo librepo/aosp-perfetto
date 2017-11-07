@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f973aba6_012016d6",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-07T17:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d185bfce_62aaf9fb",
+      "range": {
+        "startLine": 69,
+        "startChar": 64,
+        "endLine": 69,
+        "endChar": 65
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aa7c269_a0327cd9",
         "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5878067_9b2f8061",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-07T17:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aa7c269_a0327cd9",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fe0883cc_089d1a4e",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-07T17:22:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91441de6_8929fad2",
+      "range": {
+        "startLine": 23,
+        "startChar": 30,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76bac8a6_50047bf8",
         "filename": "ftrace_reader/src/ftrace_controller.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5870f79_e928cdd0",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-07T17:22:05Z",
+      "side": 1,
+      "message": "yes I think so, it will probably call the FtraceToProtoTranslationTable::Create(path_to_events_directory) method we mentioned in the bainstorm.",
+      "parentUuid": "76bac8a6_50047bf8",
+      "range": {
+        "startLine": 85,
+        "startChar": 6,
+        "endLine": 85,
+        "endChar": 41
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ad00a38c_a837bf54",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-07T17:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eb87b67_59344f4a",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 39
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e1d12e6_77f53263",
         "filename": "ftrace_reader/src/ftrace_controller.cc",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc9f79ea_8d60220e",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-07T17:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e1d12e6_77f53263",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 21
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "51dcfdfc_e613cebb",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-07T17:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aa76ce5_fd997ff9",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 39
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fda71354_5d15444c",
         "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
         "patchSetId": 2
@@ -183,6 +351,30 @@
       "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbba531f_e95fa61e",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-07T17:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda71354_5d15444c",
+      "range": {
+        "startLine": 27,
+        "startChar": 36,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "c92c6180b7e98f605ce2289c473970ec0ccafac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
