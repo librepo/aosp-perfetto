@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76f5e171_aeaf02ac",
+        "filename": "protozero/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-07T11:40:24Z",
+      "side": 0,
+      "message": "I think we shouldn\u0027t need this, it seems to build without.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 30
+      },
+      "revId": "1552b29dfd7a22866f6eb8428449b03f0f5b593e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

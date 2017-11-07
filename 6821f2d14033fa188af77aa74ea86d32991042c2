@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1baf2c43_ed14f5ba",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-07T11:40:24Z",
+      "side": 1,
+      "message": "I couldn\u0027t seem to include gtest_prod in ftrace_reader:ftrace_reader_unittests (even when adding the config to the target), creating this target and adding to deps seemed to work though. Not sure if this is the right thing to do.",
+      "revId": "6821f2d14033fa188af77aa74ea86d32991042c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6870bc2e_de200758",
+        "filename": "ftrace_reader/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-07T11:40:24Z",
+      "side": 1,
+      "message": "Got a couple of missing includes from the autogen\u0027ed proto (.pb.h) headers.\nShould I add those files to protolite?",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "6821f2d14033fa188af77aa74ea86d32991042c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c8667a4_08f72269",
+        "filename": "protos/ftrace/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-07T11:40:24Z",
+      "side": 1,
+      "message": "This is a lie (understandably) the auto gen\u0027ed pbzero.h and pb.h headers include the headers for nested fields, so we\u0027re going to end up pulling in 100s of headers we never use unless we can think of a hack to get around this. If we can\u0027t I\u0027ll remove this comment.",
+      "revId": "6821f2d14033fa188af77aa74ea86d32991042c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
