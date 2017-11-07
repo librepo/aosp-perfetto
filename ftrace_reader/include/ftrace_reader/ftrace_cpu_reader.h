@@ -17,9 +17,36 @@
 #ifndef FTRACE_READER_FTRACE_CPU_READER_H_
 #define FTRACE_READER_FTRACE_CPU_READER_H_
 
+#include <stdint.h>
+
+#include "base/scoped_file.h"
+#include "ftrace_event_bundle.pbzero.h"
+#include "gtest/gtest_prod.h"
+
 namespace perfetto {
 
-int SomePublicApi();
+class FtraceCpuReader {
+ public:
+  FtraceCpuReader(size_t cpu, int fd);
+
+  void Read(pbzero::FtraceEventBundle*);
+
+  int GetFileDescriptor();
+
+  FtraceCpuReader(FtraceCpuReader&&) = default;
+
+ private:
+  friend class FtraceCpuReaderTest;
+  FRIEND_TEST(FtraceCpuReaderTest, ParseEmpty);
+
+  static void ParsePage(size_t cpu, const uint8_t*, pbzero::FtraceEventBundle*);
+
+  FtraceCpuReader(const FtraceCpuReader&) = delete;
+  FtraceCpuReader& operator=(const FtraceCpuReader&) = delete;
+
+  size_t cpu_;
+  base::ScopedFile fd_;
+};
 
 } // namespace perfetto
 

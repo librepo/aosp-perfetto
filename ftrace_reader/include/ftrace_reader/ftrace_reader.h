@@ -17,9 +17,12 @@
 #ifndef FTRACE_READER_FTRACE_READER_H_
 #define FTRACE_READER_FTRACE_READER_H_
 
+#include <map>
 #include <memory>
 
 #include "ftrace_reader/ftrace_controller.h"
+
+#include "ftrace_reader/ftrace_cpu_reader.h"
 
 namespace perfetto {
 
@@ -42,14 +45,24 @@ class FtraceReader {
  public:
   FtraceReader();
   ~FtraceReader();
-  FtraceController* GetController();
+
+  FtraceController* GetController() const;
+
+  // Returns a cached FtraceCpuReader for |cpu|.
+  // FtraceCpuReaders are constructed lazily.
+  const FtraceCpuReader* GetCpuReader(size_t cpu) const;
+
+  // Returns the number of CPUs.
+  // This will match the number of tracing/per_cpu/cpuXX directories.
+  size_t NumberOfCpus() const;
 
  private:
   FtraceReader(const FtraceReader&) = delete;
   FtraceReader& operator=(const FtraceReader&) = delete;
 
   std::unique_ptr<FtracePaths> paths_;
-  FtraceController controller_;
+  mutable FtraceController controller_;
+  mutable std::map<size_t, FtraceCpuReader> readers_;
 };
 
 }  // namespace perfetto

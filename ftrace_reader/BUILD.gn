@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import("//protozero/protozero_library.gni")
+
 config("ftrace_reader_config") {
   include_dirs = [ "include" ]
 }
@@ -54,7 +56,17 @@ executable("ftrace_reader_demo") {
 
 source_set("ftrace_reader") {
   all_dependent_configs = [ ":ftrace_reader_config" ]
-  deps += [ "//protozero" ]
+  deps += [
+    "//base",
+    "//buildtools:gtest_prod",
+
+    # Hmm, should I need this?
+    "//buildtools:protobuf_full",
+    "//protozero",
+  ]
+  public_deps = [
+    "//protos/ftrace",
+  ]
   sources = [
     "include/ftrace_reader/ftrace_controller.h",
     "include/ftrace_reader/ftrace_cpu_reader.h",

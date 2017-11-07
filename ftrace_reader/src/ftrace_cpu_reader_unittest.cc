@@ -20,9 +20,5 @@
 namespace perfetto {
 namespace {
 
-TEST(LibFtrace, SomePublicApi) {
-  EXPECT_EQ(42, SomePublicApi());
-}
-
 }  // namespace
 }  // namespace perfetto

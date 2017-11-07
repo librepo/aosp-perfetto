@@ -52,6 +52,10 @@ class FtracePaths {
     return root_ + "events/" + group + "/" + name + "/format";
   }
 
+  std::string TracePipeRaw(size_t cpu) const {
+    return root_ + "per_cpu/" + std::to_string(cpu) + "/trace_pipe_raw";
+  }
+
   FtracePaths(FtracePaths&&) = default;
 
  private:
