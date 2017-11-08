@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b59a5d84_88b58d38",
+        "filename": "ipc/include/ipc/async_result.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T19:01:30Z",
+      "side": 1,
+      "message": "ah very good point. done.",
+      "parentUuid": "507c6d7b_25301297",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "e894df007e990384efce7b4cf31dcb73016f6992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11c05cc4_6b3b2ff2",
         "filename": "ipc/include/ipc/deferred.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-08T18:30:58Z",
       "side": 1,
       "message": "but this doesn\u0027t swap, it\u0027s a move assignment.  Perhaps a different name?",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 11
+      },
+      "revId": "e894df007e990384efce7b4cf31dcb73016f6992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bff28c3_6e573d18",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T19:01:30Z",
+      "side": 1,
+      "message": "Oops, definitely. Done.",
+      "parentUuid": "11c05cc4_6b3b2ff2",
       "range": {
         "startLine": 88,
         "startChar": 7,
