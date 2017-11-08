@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "b87ad2d0_3d09cb48",
+        "filename": "base/test/test_task_runner.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T16:34:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b8a0eef2_fa6a1358",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 44
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "365fca89_cf227d34",
         "filename": "base/test/test_task_runner.h",
         "patchSetId": 12
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "Fair enough. In google3 it\u0027s pretty common to do something like \"using std::chrono::milliseconds\" to cut down in boilerplate, but I\u0027ll let you make the call here.",
       "parentUuid": "82f67f45_6f689c45",
+      "range": {
+        "startLine": 42,
+        "startChar": 61,
+        "endLine": 42,
+        "endChar": 71
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0f15ce6_cc7a9843",
+        "filename": "base/test/test_task_runner.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T16:34:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81dd4be5_1be4d026",
       "range": {
         "startLine": 42,
         "startChar": 61,
@@ -1406,6 +1454,30 @@
       "side": 1,
       "message": "Hmm, not sure I follow. After ~WeakRef no-one can even look at |sock| anymore (unless they read freed memory), so there\u0027s no way clearing it here will have any effect?",
       "parentUuid": "0bf0cf0d_69e66f15",
+      "range": {
+        "startLine": 168,
+        "startChar": 17,
+        "endLine": 168,
+        "endChar": 21
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c129d95b_6905dd29",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T16:34:28Z",
+      "side": 1,
+      "message": "Ah yes you are right. If the WeakRef is alive, it means that other objects have a shared_ptr refcounting it. When this gets destroyed it means that nobody else can possibly be refcounting ever again the wrapper, so nobody can see the sock pointer.done",
+      "parentUuid": "f85050ee_da0826ac",
       "range": {
         "startLine": 168,
         "startChar": 17,

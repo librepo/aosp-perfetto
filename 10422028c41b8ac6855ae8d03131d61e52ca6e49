@@ -22,6 +22,30 @@
       "revId": "10422028c41b8ac6855ae8d03131d61e52ca6e49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54024e41_059e05cf",
+        "filename": "base/test/test_task_runner.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T16:34:28Z",
+      "side": 1,
+      "message": "yeah makes sense that the callback is in a tail return. done.",
+      "parentUuid": "b719ae3d_4de455a6",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 27
+      },
+      "revId": "10422028c41b8ac6855ae8d03131d61e52ca6e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
