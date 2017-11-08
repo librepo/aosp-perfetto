@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "707b342f_274e065d",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T21:00:36Z",
+      "side": 1,
+      "message": "Yeah I know, what I really wanted to do here is just leave documentation around. Something of the form \"If we\u0027ll ever want to support big endian, these are the places we need to rewrite\". There is a very little chance we\u0027ll do that ever (Android has dropped completely the support for big endian).\nI just felt it was not even worth the complexity of the extra lines required to do the temporary fake-copy.",
+      "parentUuid": "e80e5baf_41ccdf37",
+      "range": {
+        "startLine": 114,
+        "startChar": 17,
+        "endLine": 114,
+        "endChar": 35
+      },
+      "revId": "a525e87f4a4383f6a6582daf3bdc272d41419ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc3498ac_bcf8b3c5",
         "filename": "ipc/src/buffered_frame_deserializer.cc",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-08T19:38:45Z",
       "side": 1,
       "message": "Can we trust the thing sending us payload_size?\n\nIf no, lets make sure consumed_size + kHeaderSize + payload_size doesn\u0027t overflow otherwise the check below might get missed.",
+      "range": {
+        "startLine": 115,
+        "startChar": 49,
+        "endLine": 115,
+        "endChar": 61
+      },
+      "revId": "a525e87f4a4383f6a6582daf3bdc272d41419ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65a8bc22_01c1f4b7",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T21:00:36Z",
+      "side": 1,
+      "message": "\u003e Can we trust the thing sending us payload_size?\nDefinitely not\n\n\u003e If no, lets make sure consumed_size + kHeaderSize + payload_size doesn\u0027t overflow otherwise the check below might get missed\n\nAh this is an excellent point, well spotted.\nIn this case wouldn\u0027t have caused anything other than failing to parse the next header, but added a saturation anyways.",
+      "parentUuid": "dc3498ac_bcf8b3c5",
       "range": {
         "startLine": 115,
         "startChar": 49,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c5338015_6482f24c",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T21:00:36Z",
+      "side": 1,
+      "message": "Yeah I thought to you when I wrote this memmove in the first place. I remember we had that conversation a while ago. ;-) \nBut honestly I\u0027m trying to keep this code as simple as I can, bugs here can be quite expensive.\nThis memmove realistically should be never hit, because I\u0027m quite sure that for the case of a non-networking socket the kernel will almost always just move the buffers over without any arbitrary fragmentation (unless we go out of the recv buffer, in which case that will be truncated at the last page).",
+      "parentUuid": "76af9a0e_99e595c4",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 13
+      },
+      "revId": "a525e87f4a4383f6a6582daf3bdc272d41419ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5f7890a_279b2413",
         "filename": "ipc/src/buffered_frame_deserializer.h",
         "patchSetId": 11
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4f50601c_c2018048",
+        "filename": "ipc/src/buffered_frame_deserializer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T21:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5f7890a_279b2413",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "a525e87f4a4383f6a6582daf3bdc272d41419ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18d8a506_ea5d0c39",
         "filename": "ipc/src/buffered_frame_deserializer_unittest.cc",
         "patchSetId": 11
@@ -105,6 +201,30 @@
       "writtenOn": "2017-11-08T19:38:45Z",
       "side": 1,
       "message": "Do we have a test to exercise support for large frames? Particularly the code to release the extra memory in the buffer and make sure a subsequent frame works?",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "a525e87f4a4383f6a6582daf3bdc272d41419ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36a9958c_52286c35",
+        "filename": "ipc/src/buffered_frame_deserializer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T21:00:36Z",
+      "side": 1,
+      "message": "Yup, I was worried about the same bug.\nSee the very last TEST, FillCapacity.",
+      "parentUuid": "18d8a506_ea5d0c39",
       "range": {
         "startLine": 1,
         "startChar": 2,
