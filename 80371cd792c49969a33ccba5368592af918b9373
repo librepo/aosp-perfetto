@@ -22,6 +22,30 @@
       "revId": "80371cd792c49969a33ccba5368592af918b9373",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e31a38a1_eb64998d",
+        "filename": "base/weak_ptr.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T16:26:29Z",
+      "side": 1,
+      "message": "Ah wait this is not intended at all to be used on \u003e1 thread (see the very first line of the comment).\nIf we need weakptr in a multithreaded scenario I think we  should just use std::weak_ptr and std::shared_ptr that have the right atomic lock guarantees.\nThe other alternative as you say is to create a task runner like chrome\u0027s that has the magic dereferencing, but that is too mnuch complexity to import, and I\u0027m not sure we\u0027ll ever want to support those cases.\n\nI think the thing this is really missing is a ThreadChecker to prevent that we start using in the scenario you say.\nI\u0027ll introduce that in some next CL.",
+      "parentUuid": "f2306f06_ea3bba84",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 4
+      },
+      "revId": "80371cd792c49969a33ccba5368592af918b9373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
