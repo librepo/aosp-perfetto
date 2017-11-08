@@ -70,6 +70,30 @@
       "revId": "80371cd792c49969a33ccba5368592af918b9373",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c459c693_fdfd0bbb",
+        "filename": "base/weak_ptr.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T18:04:27Z",
+      "side": 1,
+      "message": "Even better, added the ThreadChecker ;)",
+      "parentUuid": "2474bdb4_1c3f9bc4",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 4
+      },
+      "revId": "80371cd792c49969a33ccba5368592af918b9373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
