@@ -22,6 +22,30 @@
       "revId": "e560377996f03702897fec0988318293b1ddf13a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb10eb5_7914ca6f",
+        "filename": "ftrace_reader/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-08T10:53:33Z",
+      "side": 1,
+      "message": "I figured it out: we have to put the: \"option optimize_for \u003d LITE_RUNTIME;\"\nline in each proto to get it to compile with protolite.",
+      "parentUuid": "217c221f_de950f4c",
+      "range": {
+        "startLine": 58,
+        "startChar": 34,
+        "endLine": 58,
+        "endChar": 76
+      },
+      "revId": "e560377996f03702897fec0988318293b1ddf13a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
