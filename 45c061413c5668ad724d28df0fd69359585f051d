@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f44404c1_81d18d7f",
+        "filename": "protos/ftrace/print.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-08T11:19:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6eec8478_9eb39660",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "45c061413c5668ad724d28df0fd69359585f051d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb6410bd_60c05721",
         "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "352af0c1_fb4d07b4",
+        "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-08T11:19:55Z",
+      "side": 1,
+      "message": "Oops, foiled by autosubmit, I\u0027ve addressed this comment in the next patch in the sequence.",
+      "parentUuid": "cb6410bd_60c05721",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "45c061413c5668ad724d28df0fd69359585f051d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "575c66a0_cde69049",
         "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-07T18:45:30Z",
       "side": 1,
       "message": "don\u0027t think you need |j| here, you can just do:\nresult.append(j)\nor push_back(c)\nor +\u003d c\nor insert(result.end, c)\n\nYou see when it comes to useless stuff c++ has 4 different answers. But ToCamelCase, that you have to write it yourself. \u003c/rant\u003e",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 8
+      },
+      "revId": "45c061413c5668ad724d28df0fd69359585f051d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d38ab4b4_2428baed",
+        "filename": "tools/ftrace_proto_gen/ftrace_to_proto.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-08T11:19:55Z",
+      "side": 1,
+      "message": ":( :( :(\n\nOops, foiled by autosubmit, I\u0027ve addressed this comment in the next patch in the sequence.",
+      "parentUuid": "575c66a0_cde69049",
       "range": {
         "startLine": 50,
         "startChar": 4,
