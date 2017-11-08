@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fb91094_cb139fd3",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T18:45:06Z",
+      "side": 1,
+      "message": "I can never make a sense out of c++ streams.\nI have to admit that after some stackoverflow-ing this is the version that convinces me a bit the most:\n\nstd::ifstream t(\"file.txt\");\nstd::string str;\n\nt.seekg(0, std::ios::end);   \nstr.reserve(t.tellg());\nt.seekg(0, std::ios::beg);\n\nstr.assign((std::istreambuf_iterator\u003cchar\u003e(t)),\n            std::istreambuf_iterator\u003cchar\u003e());\n\n\nat least seems to be smart with reallocations.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "01b2474b8682d312639d166c01495e78fc9a9c5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bac36875_56157995",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T18:45:06Z",
+      "side": 1,
+      "message": ".back() \u003d\u003d \u0027/\u0027\n\n(Such modern API has been introduced only in C++11. It took 20 years to realize than people want this. Maybe in C++30 we\u0027ll even have .startswith() and endswith(), who knows)",
+      "range": {
+        "startLine": 50,
+        "startChar": 29,
+        "endLine": 50,
+        "endChar": 56
+      },
+      "revId": "01b2474b8682d312639d166c01495e78fc9a9c5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b93febb7_82fbe3e8",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T18:45:06Z",
+      "side": 1,
+      "message": "I think these CHECKs should just be DLOG+return nullptr;",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "01b2474b8682d312639d166c01495e78fc9a9c5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc0bef95_0bdd98c3",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T18:45:06Z",
+      "side": 1,
+      "message": "evt or event would have been a bit nicer to read :)",
+      "range": {
+        "startLine": 90,
+        "startChar": 38,
+        "endLine": 90,
+        "endChar": 39
+      },
+      "revId": "01b2474b8682d312639d166c01495e78fc9a9c5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2f5d2b6_0018965b",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T18:45:06Z",
+      "side": 1,
+      "message": "add a comment to explain what the key is. not immediately obvious",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "01b2474b8682d312639d166c01495e78fc9a9c5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3202a4d_5919ff5c",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T18:45:06Z",
+      "side": 1,
+      "message": "nit: kDevices",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "01b2474b8682d312639d166c01495e78fc9a9c5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68f5a23f_5756e42f",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-08T18:45:06Z",
+      "side": 1,
+      "message": "I keep learning  new gtest magic every time I review one of your cls :)",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "01b2474b8682d312639d166c01495e78fc9a9c5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
