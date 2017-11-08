@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf09f239_b56ed80e",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-08T19:21:19Z",
+      "side": 1,
+      "message": "explicit?",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "e4b84d60f0cfaf227858c31a4efa148924796eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6398513_dff2feec",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-08T19:21:19Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 10
+      },
+      "revId": "e4b84d60f0cfaf227858c31a4efa148924796eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "627e48a8_f2ce135a",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-08T19:21:19Z",
+      "side": 1,
+      "message": "What will use this?",
+      "range": {
+        "startLine": 90,
+        "startChar": 15,
+        "endLine": 90,
+        "endChar": 25
+      },
+      "revId": "e4b84d60f0cfaf227858c31a4efa148924796eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
