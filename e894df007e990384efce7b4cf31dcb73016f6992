@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "507c6d7b_25301297",
+        "filename": "ipc/include/ipc/async_result.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-08T18:30:58Z",
+      "side": 1,
+      "message": "This is fine but most C++ programmers will be used to the pattern where things like this have a bool conversion so you can write:\n\nif (result) {\n  result-\u003e...\n}",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "e894df007e990384efce7b4cf31dcb73016f6992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c05cc4_6b3b2ff2",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-08T18:30:58Z",
+      "side": 1,
+      "message": "but this doesn\u0027t swap, it\u0027s a move assignment.  Perhaps a different name?",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 11
+      },
+      "revId": "e894df007e990384efce7b4cf31dcb73016f6992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
