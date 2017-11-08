@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e80e5baf_41ccdf37",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-08T19:38:45Z",
+      "side": 1,
+      "message": "This feels odd to me because this pattern can\u0027t actually convert little endian -\u003e big endian if you decided to support that.\n\nPerhaps:\n\nuint32_t payload_size \u003d base::CopyFromLittleEndianUnaligned\u003cuint32_t\u003e(rd_ptr);\n\nOn a little endian machine that does nothing interesting, but on a big endian machine it can swap the byte order.",
+      "range": {
+        "startLine": 114,
+        "startChar": 17,
+        "endLine": 114,
+        "endChar": 35
+      },
+      "revId": "a525e87f4a4383f6a6582daf3bdc272d41419ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc3498ac_bcf8b3c5",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-08T19:38:45Z",
+      "side": 1,
+      "message": "Can we trust the thing sending us payload_size?\n\nIf no, lets make sure consumed_size + kHeaderSize + payload_size doesn\u0027t overflow otherwise the check below might get missed.",
+      "range": {
+        "startLine": 115,
+        "startChar": 49,
+        "endLine": 115,
+        "endChar": 61
+      },
+      "revId": "a525e87f4a4383f6a6582daf3bdc272d41419ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76af9a0e_99e595c4",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-08T19:38:45Z",
+      "side": 1,
+      "message": "This is almost certainly fine but have you come across the mmap tricks that let you have a continuous ring buffer?\n\nhttps://fgiesen.wordpress.com/2012/07/21/the-magic-ring-buffer/",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 13
+      },
+      "revId": "a525e87f4a4383f6a6582daf3bdc272d41419ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5f7890a_279b2413",
+        "filename": "ipc/src/buffered_frame_deserializer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-08T19:38:45Z",
+      "side": 1,
+      "message": "Lets document the meaning of|recv_size|",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "a525e87f4a4383f6a6582daf3bdc272d41419ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d8a506_ea5d0c39",
+        "filename": "ipc/src/buffered_frame_deserializer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-08T19:38:45Z",
+      "side": 1,
+      "message": "Do we have a test to exercise support for large frames? Particularly the code to release the extra memory in the buffer and make sure a subsequent frame works?",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "a525e87f4a4383f6a6582daf3bdc272d41419ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
