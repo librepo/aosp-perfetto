@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2306f06_ea3bba84",
+        "filename": "base/weak_ptr.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-08T16:20:25Z",
+      "side": 1,
+      "message": "Returning a naked pointer seems dangerous.  Consider two threads.\nThread A owns the factory.\nThread B is accessing the weak_ptr:\n\nif (some_weak_ptr) \n  weak_ptr-\u003eSomeMethod();\n\nIf thread A\u0027s WeakPtrFactory gets destructed after thread B has run the if will will have a UAF.\n\nPerhaps these three methods should return a shared_ptr\u003cT\u003e?\n\nThe next problem I imagine with that is the destructor of T getting run on a random thread.\n\nSolutions include:\n\n1.  Making ~WeakPtrFactory block (ok as long as the shared_ptr\u003cT\u003e isn\u0027t held for long.\n2. Posting a task to destruct T on a specific thread\n3. Disallowing cross thread usage.",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 4
+      },
+      "revId": "80371cd792c49969a33ccba5368592af918b9373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
