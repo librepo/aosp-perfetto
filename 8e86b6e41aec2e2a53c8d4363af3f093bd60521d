@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "b8a0eef2_fa6a1358",
+        "filename": "base/test/test_task_runner.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "Ah makes sense if that\u0027s the contract.",
+      "parentUuid": "b562e718_ee7f18af",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 44
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "365fca89_cf227d34",
         "filename": "base/test/test_task_runner.h",
         "patchSetId": 12
@@ -187,6 +211,30 @@
       "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81dd4be5_1be4d026",
+        "filename": "base/test/test_task_runner.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "Fair enough. In google3 it\u0027s pretty common to do something like \"using std::chrono::milliseconds\" to cut down in boilerplate, but I\u0027ll let you make the call here.",
+      "parentUuid": "82f67f45_6f689c45",
+      "range": {
+        "startLine": 42,
+        "startChar": 61,
+        "endLine": 42,
+        "endChar": 71
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -425,6 +473,30 @@
     },
     {
       "key": {
+        "uuid": "430953d0_7287c25b",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5168a7c2_f046e19e",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 23
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e92a3e3e_7d36dcca",
         "filename": "ipc/src/unix_socket.cc",
         "patchSetId": 12
@@ -566,6 +638,30 @@
     },
     {
       "key": {
+        "uuid": "0ab5ee83_f419da7c",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29ab63f0_1cec3b87",
+      "range": {
+        "startLine": 230,
+        "startChar": 8,
+        "endLine": 230,
+        "endChar": 14
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91e8f7e9_3b83bb0f",
         "filename": "ipc/src/unix_socket.cc",
         "patchSetId": 12
@@ -657,6 +753,30 @@
       "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fd758cd_9c8b6bda",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5118fcbf_19d65b28",
+      "range": {
+        "startLine": 38,
+        "startChar": 38,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -801,6 +921,30 @@
     },
     {
       "key": {
+        "uuid": "9c1dd7fb_d47eab88",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "Gonna add a presubmit :)",
+      "parentUuid": "0b0d88fb_3587638c",
+      "range": {
+        "startLine": 105,
+        "startChar": 31,
+        "endLine": 105,
+        "endChar": 41
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a40eb325_7a657376",
         "filename": "ipc/src/unix_socket.h",
         "patchSetId": 12
@@ -895,6 +1039,30 @@
     },
     {
       "key": {
+        "uuid": "6153fb66_cbe4f84a",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "369f647f_0ddaac0d",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 13
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c9a25ba_90690b4f",
         "filename": "ipc/src/unix_socket.h",
         "patchSetId": 12
@@ -939,6 +1107,30 @@
       "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e60b3d6b_e5a412b2",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "Oh yeah, makes sense -- we\u0027re really more like copying than moving the fd.",
+      "parentUuid": "5dd188df_b8c4f288",
+      "range": {
+        "startLine": 138,
+        "startChar": 45,
+        "endLine": 138,
+        "endChar": 53
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -1036,6 +1228,54 @@
     },
     {
       "key": {
+        "uuid": "963467ab_1645f14f",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "It\u0027s the cost of progress, man.",
+      "parentUuid": "62e52715_adcba007",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 147,
+        "endChar": 13
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54f56cb7_00648562",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "Hmm never thought about it that way. Interesting that they only changed this in 17. In any case, void* lgtm.",
+      "parentUuid": "a3e4a40d_a83009a7",
+      "range": {
+        "startLine": 147,
+        "startChar": 14,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0ab2935_ded099e8",
         "filename": "ipc/src/unix_socket.h",
         "patchSetId": 12
@@ -1083,6 +1323,30 @@
     },
     {
       "key": {
+        "uuid": "22e751a3_2ab74d2d",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "Given the follow-up patch looks like you decided we want a WeakPtr after all and I agree :)",
+      "parentUuid": "a288c8a2_120032a9",
+      "range": {
+        "startLine": 163,
+        "startChar": 69,
+        "endLine": 163,
+        "endChar": 79
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4af5f63e_a1e5bc01",
         "filename": "ipc/src/unix_socket.h",
         "patchSetId": 12
@@ -1118,6 +1382,30 @@
       "side": 1,
       "message": "this guarantees is that if this goes out of scope first (realistically, if I did forgot the manual clear in in ~UnixSocket) we still invalidate the weak pointer, which is the thing that will nuke the callbacks.",
       "parentUuid": "4af5f63e_a1e5bc01",
+      "range": {
+        "startLine": 168,
+        "startChar": 17,
+        "endLine": 168,
+        "endChar": 21
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f85050ee_da0826ac",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "Hmm, not sure I follow. After ~WeakRef no-one can even look at |sock| anymore (unless they read freed memory), so there\u0027s no way clearing it here will have any effect?",
+      "parentUuid": "0bf0cf0d_69e66f15",
       "range": {
         "startLine": 168,
         "startChar": 17,
@@ -1174,6 +1462,30 @@
       "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7df62e7f_a9086935",
+        "filename": "ipc/src/unix_socket_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-08T15:51:29Z",
+      "side": 1,
+      "message": "Fair enough, thanks for giving it a shot.",
+      "parentUuid": "55853da2_597d8962",
+      "range": {
+        "startLine": 81,
+        "startChar": 15,
+        "endLine": 81,
+        "endChar": 33
+      },
+      "revId": "8e86b6e41aec2e2a53c8d4363af3f093bd60521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
