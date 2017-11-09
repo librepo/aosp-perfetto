@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99f2406c_415af22d",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T18:24:47Z",
+      "side": 1,
+      "message": "MoveAsBase is gone?",
+      "range": {
+        "startLine": 100,
+        "startChar": 30,
+        "endLine": 100,
+        "endChar": 40
+      },
+      "revId": "5595dd86976105bf1d62d6ede2c34fbedd7e8414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f73b1e9c_5c602f85",
+        "filename": "ipc/include/ipc/service_descriptor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T18:24:47Z",
+      "side": 1,
+      "message": "std::function? (Depending on what we decide above)",
+      "range": {
+        "startLine": 55,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "5595dd86976105bf1d62d6ede2c34fbedd7e8414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c08914c1_40dff89e",
+        "filename": "ipc/src/host_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T18:24:47Z",
+      "side": 1,
+      "message": "Do we need a separate client id or should we just use new_conn.get()?",
+      "range": {
+        "startLine": 74,
+        "startChar": 15,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "5595dd86976105bf1d62d6ede2c34fbedd7e8414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb94329e_c69cc26f",
+        "filename": "ipc/src/host_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T18:24:47Z",
+      "side": 1,
+      "message": "Thinking about forward compatibility: I wonder if we should put a ipc protocol version field somewhere here, or perhaps require new clients to send an \"Upgrade\" message to indicate they speak a newer protocol? An \"Upgrade\" would mean that we can\u0027t change the basic framing of the stream. Maybe we\u0027ll just add a separate socket in case we need to change things drastically :P",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 26
+      },
+      "revId": "5595dd86976105bf1d62d6ede2c34fbedd7e8414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d94a06e_345e2edc",
+        "filename": "ipc/src/host_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T18:24:47Z",
+      "side": 1,
+      "message": "Feels like we shouldn\u0027t set success \u003d true if this fails",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 22
+      },
+      "revId": "5595dd86976105bf1d62d6ede2c34fbedd7e8414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf0c735a_6f26e074",
+        "filename": "ipc/src/host_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T18:24:47Z",
+      "side": 1,
+      "message": "Is it worth adding logging here to save some gray hairs when debugging later? (Same for client side)",
+      "range": {
+        "startLine": 204,
+        "startChar": 16,
+        "endLine": 204,
+        "endChar": 20
+      },
+      "revId": "5595dd86976105bf1d62d6ede2c34fbedd7e8414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
