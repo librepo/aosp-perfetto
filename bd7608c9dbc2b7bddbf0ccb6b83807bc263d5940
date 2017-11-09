@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "6b51939c_4e3d7938",
+        "filename": "ipc/include/ipc/async_result.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T00:03:44Z",
+      "side": 1,
+      "message": "\u003e Dumb question: could we use std::optional for this? \nThat would e more a std::pair\u003cstd::optional, bool\u003e which is quite awkward to use with its .first and .second.\n\n\u003e  I\u0027m not really sure why the client needs to know about has_more at this point.\nIt does. has_more is really an eof. when you make a request on a streaming method, as a client, you want to know whether the reply you received is the last one, or more callbacks will follow.\n\nOn the server side, you want to tell whether you are going to keep posting on that callback or it is done. \nIt\u0027s the equivalent of gRPC\u0027s WritesDone()",
+      "parentUuid": "a9baa245_9bce25b5",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bf3f66a_97c36a05",
         "filename": "ipc/include/ipc/async_result.h",
         "patchSetId": 11
@@ -59,6 +83,30 @@
       "writtenOn": "2017-11-08T21:56:17Z",
       "side": 1,
       "message": "std::make_unique?\n\n(Also I kind of prefer Create() but that\u0027s a bikeshed)",
+      "range": {
+        "startLine": 35,
+        "startChar": 53,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5a09a00_93ffa82e",
+        "filename": "ipc/include/ipc/async_result.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T00:03:44Z",
+      "side": 1,
+      "message": "\u003e std::make_unique?\nwe\u0027ll have to wait for c++14 for that :)\n(also had a discussion with hector, I am not a huge fan of make_unique unless it is enforceable with a presubmit. Being in an inconsistent state is bad for codesearching).\n\n\u003e (Also I kind of prefer Create() but that\u0027s a bikeshed)\nDone. (another 80col line has been sacrificed)",
+      "parentUuid": "3bf3f66a_97c36a05",
       "range": {
         "startLine": 35,
         "startChar": 53,
@@ -88,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "bac2aea9_3a6cd6c5",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T00:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dac938e_da25fd5e",
+      "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dec12e60_1095fa2c",
         "filename": "ipc/include/ipc/deferred.h",
         "patchSetId": 11
@@ -99,6 +165,30 @@
       "writtenOn": "2017-11-08T21:56:17Z",
       "side": 1,
       "message": "Is \"embedder\" the right term to use here? Embedder of what?",
+      "range": {
+        "startLine": 35,
+        "startChar": 43,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d1ff44_39666b0a",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T00:03:44Z",
+      "side": 1,
+      "message": "switched to \"user code\".\nclient would be overloaded here.",
+      "parentUuid": "dec12e60_1095fa2c",
       "range": {
         "startLine": 35,
         "startChar": 43,
@@ -134,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "80c26aa4_77f40639",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T00:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "660a17fe_5317d625",
+      "range": {
+        "startLine": 63,
+        "startChar": 30,
+        "endLine": 63,
+        "endChar": 43
+      },
+      "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b282eb15_116499f5",
         "filename": "ipc/include/ipc/deferred.h",
         "patchSetId": 11
@@ -145,6 +259,30 @@
       "writtenOn": "2017-11-08T21:56:17Z",
       "side": 1,
       "message": "I\u0027d expect something that says \"move\" in the name to return an rvalue reference. How about something like TakeAsBase?",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 14
+      },
+      "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76b9fd70_8577c3b2",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T00:03:44Z",
+      "side": 1,
+      "message": "I think I found the proper solution. Instead of creating a MoveAsBase method here, the right thing to do is to create a metod that takes a rvalue ref in the Base class.\nSo now we can do just DeferredBase(std::move(specialized)) (see change in the test)",
+      "parentUuid": "b282eb15_116499f5",
       "range": {
         "startLine": 90,
         "startChar": 2,
