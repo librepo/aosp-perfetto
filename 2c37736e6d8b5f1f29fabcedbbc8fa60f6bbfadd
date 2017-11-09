@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b60f8950_8c00b494",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_cpu_reader.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T21:03:31Z",
+      "side": 1,
+      "message": "I think is fine to keep here. also it\u0027s a template so you can\u0027t really put in the .cc file and use it in the test (% splitting into a generic type-erase one, but is not worth it because then wouldn\u0027t be inline-able anymore)",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 54
+      },
+      "revId": "2c37736e6d8b5f1f29fabcedbbc8fa60f6bbfadd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb142f35_71ddf447",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T21:03:31Z",
+      "side": 1,
+      "message": "if this returns a bool all these should be return false (maybe with a dlog)",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 16
+      },
+      "revId": "2c37736e6d8b5f1f29fabcedbbc8fa60f6bbfadd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48482887_831a07ea",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T21:03:31Z",
+      "side": 1,
+      "message": "can this be another struct like the others?\nif you make it attribute(packed) 8+8+32 should work fine.",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 23
+      },
+      "revId": "2c37736e6d8b5f1f29fabcedbbc8fa60f6bbfadd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
