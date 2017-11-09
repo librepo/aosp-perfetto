@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df7f799b_4d596fbf",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T01:33:15Z",
+      "side": 1,
+      "message": "CHECK(max_capacity \u003e kPageSize) too?",
+      "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9fbd912_aee11df5",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T01:33:15Z",
+      "side": 1,
+      "message": "nit: Little endian :)",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 11
+      },
+      "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e46bf7c_48c4d541",
+        "filename": "ipc/src/buffered_frame_deserializer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T01:33:15Z",
+      "side": 1,
+      "message": "nit: Let\u0027s make this example little-endian too.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d17c2b_af82938d",
+        "filename": "ipc/src/buffered_frame_deserializer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T01:33:15Z",
+      "side": 1,
+      "message": "Let\u0027s go with Receive here too :)",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 41
+      },
+      "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80b55dca_67260322",
+        "filename": "ipc/src/buffered_frame_deserializer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T01:33:15Z",
+      "side": 1,
+      "message": "PopNextFrame",
+      "range": {
+        "startLine": 60,
+        "startChar": 42,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b743aa9_131a69e2",
+        "filename": "ipc/src/buffered_frame_deserializer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T01:33:15Z",
+      "side": 1,
+      "message": "nit: I would prefer a struct with named fields over this since .first/.second isn\u0027t very readable.\n\nRandom though: we could return an object with a Commit() method so that you basically can\u0027t get the call sequence wrong.",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
