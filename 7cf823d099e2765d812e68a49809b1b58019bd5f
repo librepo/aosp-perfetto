@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7629c57_dc7b7cb5",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T15:52:58Z",
+      "side": 1,
+      "message": "No MoveAsBase anymore.",
+      "range": {
+        "startLine": 101,
+        "startChar": 65,
+        "endLine": 101,
+        "endChar": 75
+      },
+      "revId": "7cf823d099e2765d812e68a49809b1b58019bd5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f76b2c3_a0a14296",
+        "filename": "ipc/src/deferred_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T15:52:58Z",
+      "side": 1,
+      "message": "Wondering if this should fail a DCHECK?",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "7cf823d099e2765d812e68a49809b1b58019bd5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

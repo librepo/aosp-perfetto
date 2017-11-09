@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bb805b1a_ad1117a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T15:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2bcd620_dfb4b178",
+      "range": {
+        "startLine": 13,
+        "startChar": 13,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9baa245_9bce25b5",
         "filename": "ipc/include/ipc/async_result.h",
         "patchSetId": 11
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "324db665_01daa077",
+        "filename": "ipc/include/ipc/async_result.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T15:52:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b51939c_4e3d7938",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf3f66a_97c36a05",
         "filename": "ipc/include/ipc/async_result.h",
         "patchSetId": 11
@@ -116,6 +164,30 @@
       "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5548fe9_d7e39ec8",
+        "filename": "ipc/include/ipc/async_result.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T15:52:58Z",
+      "side": 1,
+      "message": "I have an idea: let\u0027s switch to 132 col lines!",
+      "parentUuid": "b5a09a00_93ffa82e",
+      "range": {
+        "startLine": 35,
+        "startChar": 53,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -198,6 +270,30 @@
       "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df8c17f9_6f161da9",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T15:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d1ff44_39666b0a",
+      "range": {
+        "startLine": 35,
+        "startChar": 43,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -292,6 +388,30 @@
       "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6360e6e_d6aef601",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-09T15:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b9fd70_8577c3b2",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 14
+      },
+      "revId": "bd7608c9dbc2b7bddbf0ccb6b83807bc263d5940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
