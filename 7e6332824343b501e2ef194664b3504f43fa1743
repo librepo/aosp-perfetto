@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c737eb8_4caf5991",
+        "filename": "ftrace_reader/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T21:15:11Z",
+      "side": 1,
+      "message": "I am so glad they introduced streams in c++. I always felt printf were too hard to understand :P\n(I will never stop complaining about strings in c++)\nP.S: This is fine, was just trolling.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "7e6332824343b501e2ef194664b3504f43fa1743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b801a61_9330d74a",
+        "filename": "ftrace_reader/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T21:15:11Z",
+      "side": 1,
+      "message": "Not going to make a difference here, but just for the future:\nlist is a bit more predictable for insertions. or if you never need to remove_front, even just std::forward_list (a SLL).",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 13
+      },
+      "revId": "7e6332824343b501e2ef194664b3504f43fa1743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3632483e_36f71ba5",
+        "filename": "ftrace_reader/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T21:15:11Z",
+      "side": 1,
+      "message": "for the future, there is no assumption on the fact the buffer is cleared. but might be good for debug here. although in debug cases, I feel 0xFF is a better marker:\n- you can tell the difference between a zero-initialized field and a non-initialized one.\n- if you have an unchecked string bug (i.e. missing null terminator) this won\u0027t give a nul-terminator for free, hiding the bug. 0 will.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 32
+      },
+      "revId": "7e6332824343b501e2ef194664b3504f43fa1743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef7c2d2_9956d4f9",
+        "filename": "ftrace_reader/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T21:15:11Z",
+      "side": 1,
+      "message": "if you\u0027ll need this in production this can be sped up by finding the boundaries and passing to memcpy. but for the moment I think this is fine.",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 56
+      },
+      "revId": "7e6332824343b501e2ef194664b3504f43fa1743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
