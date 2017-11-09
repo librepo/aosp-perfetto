@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26de3dc6_55b78f91",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_cpu_reader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "I\u0027d make this non-const.\nIt\u0027s not just to avoid the mutable below, is that this is not idempotent.\nI expect const method to be callable several times without any side effects, which is not the case here, because this will drain (I think, didn\u0027t look at the .cc file yet)  the ftrace buffer.",
+      "range": {
+        "startLine": 40,
+        "startChar": 54,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6183630_bf25be9c",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "Nah, the world will fall if this value changes (but keep in mind that this is not always true on iOS). I think you can just remove the todo.\nYou can have HUGEPAGES on Linux, but they are mostly handled transparently and all the api i know about still reason in terms of 4k pages.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f566e3_e24b8678",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "ScopedFile has already the logic to know about -1 in its bool operator.\nJust do: if (!fd_)",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e87ba9eb_fb716e3c",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "fine for the moment, but add a TODO here.\nI think doing one read() per page might be just too many syscalls.\nAt some point we might want turn this into kPageSize * something.",
+      "range": {
+        "startLine": 62,
+        "startChar": 54,
+        "endLine": 62,
+        "endChar": 63
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39dd07ba_1a4977d4",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "Hmm I wonder if this method should be a bool and her we should return false.\nNot sure we can dcheck or anything at this point, but maybe the caller should.",
+      "range": {
+        "startLine": 63,
+        "startChar": 12,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "367dbc45_0137c66d",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "I\u0027d remove this, or if you want to be pedantic turn into a \nPERFETTO_CHECK(bytes \u003c\u003d kPageSize);\n\nI mean if the kernel for whatever reason decides to return 1024 bytes, as long as the page header is consistent, we should still be able to parse.\nI\u0027d pass the read size to ParsePage (See other comments there)",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86770c65_32f7999d",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "Add a TODO for me.\nWe should do something similar to this:\nhttps://android-review.googlesource.com/c/platform/external/perfetto/+/529019/17/ipc/src/buffered_frame_deserializer.cc#61\n\nto guard against overflows.\nI should move that to something like base::GuardedBuffer",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 65
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4477b01a_3f112255",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "this is a bit redundant given the comment above :)",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 9
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74913c86_084df141",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "pass the |size| here (the read size)",
+      "range": {
+        "startLine": 90,
+        "startChar": 50,
+        "endLine": 90,
+        "endChar": 51
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f05c0d15_0058ea47",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "Hmm all these ReadAndAdvance seem a bit too tricky to get right with bounds checking.\nI\u0027d do the following, have structs that you can overlay and use them, with one bound check per struct. Concrete example:\n\nstruct __attribute__ ((packed)) PageHeader {\n  uint64_t timestamp;\n  uint64_t length : 27;\n  ...\n}\n\nPageHeader ph;\nif (!ReadAndAdvance(\u0026ptr, end, \u0026ph))\n  return;\n\nand similarly below with Timestamp, or Event.\n\nOtherwise, right now there are too many ways to exploit this.",
+      "range": {
+        "startLine": 95,
+        "startChar": 23,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347286d4_1ac365a5",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "Ah it took me a bit to figure out why you did here 64 * 2 and not 128 :)\nthis makes sense, but in these cases to make it more explicit I do:\nsizeof(uint64_t) * 2",
+      "range": {
+        "startLine": 97,
+        "startChar": 44,
+        "endLine": 97,
+        "endChar": 47
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5af4f6e_d38076dc",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "PERFETTO_DLOG\nI know that it\u0027s temporary, but it\u0027s nice to get the habit to do that by default so we don\u0027t accidentally leave printf(s) around",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 122,
+        "endChar": 15
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "279e6c7d_4900b07c",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T11:05:44Z",
+      "side": 1,
+      "message": "s/Where //.\nalso add period at the end.",
+      "range": {
+        "startLine": 143,
+        "startChar": 11,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "010dcfd9574cded40b5c186365bb29a702626ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
