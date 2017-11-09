@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e30e500_dc672bfe",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T18:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7629c57_dc7b7cb5",
+      "range": {
+        "startLine": 101,
+        "startChar": 65,
+        "endLine": 101,
+        "endChar": 75
+      },
+      "revId": "7cf823d099e2765d812e68a49809b1b58019bd5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f76b2c3_a0a14296",
         "filename": "ipc/src/deferred_unittest.cc",
         "patchSetId": 14
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-09T15:52:58Z",
       "side": 1,
       "message": "Wondering if this should fail a DCHECK?",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "7cf823d099e2765d812e68a49809b1b58019bd5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e178b0_d999fb17",
+        "filename": "ipc/src/deferred_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T18:47:54Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "0f76b2c3_a0a14296",
       "range": {
         "startLine": 43,
         "startChar": 7,
