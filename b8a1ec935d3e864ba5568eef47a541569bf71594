@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87363b0a_886abb8e",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T18:36:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e955f5bf_31c5a001",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "b8a1ec935d3e864ba5568eef47a541569bf71594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb1b9b13_11482def",
         "filename": "ipc/src/buffered_frame_deserializer.cc",
         "patchSetId": 17
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-09T16:20:36Z",
       "side": 1,
       "message": "As a general comment here I find it a little confusing there\u0027s both consumed_size and rd_ptr which define the point in the buffer we\u0027re reading and we update them independenly. Is there a way to use just one source of truth?",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "b8a1ec935d3e864ba5568eef47a541569bf71594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deaa895e_e8dd3c10",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T18:36:52Z",
+      "side": 1,
+      "message": "Hmm they are not always the same. There is a point below (line 123) where rd_ptr advances to read the header size, but if the full payload is not there, the data of the header is not consumed.",
+      "parentUuid": "bb1b9b13_11482def",
       "range": {
         "startLine": 108,
         "startChar": 9,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9aa05102_7323b995",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T18:36:52Z",
+      "side": 1,
+      "message": "good point. done and added test.",
+      "parentUuid": "9e072749_bd9f90e4",
+      "range": {
+        "startLine": 116,
+        "startChar": 37,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "b8a1ec935d3e864ba5568eef47a541569bf71594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eb3eed5_3713dafb",
         "filename": "ipc/src/buffered_frame_deserializer.cc",
         "patchSetId": 17
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "5b547c53_33f17331",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T18:36:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb3eed5_3713dafb",
+      "range": {
+        "startLine": 145,
+        "startChar": 16,
+        "endLine": 145,
+        "endChar": 22
+      },
+      "revId": "b8a1ec935d3e864ba5568eef47a541569bf71594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07c684bd_02cc1e12",
         "filename": "ipc/src/buffered_frame_deserializer.h",
         "patchSetId": 17
@@ -114,6 +210,30 @@
       "revId": "b8a1ec935d3e864ba5568eef47a541569bf71594",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52fbf10c_6cf0e085",
+        "filename": "ipc/src/buffered_frame_deserializer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T18:36:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07c684bd_02cc1e12",
+      "range": {
+        "startLine": 113,
+        "startChar": 24,
+        "endLine": 113,
+        "endChar": 27
+      },
+      "revId": "b8a1ec935d3e864ba5568eef47a541569bf71594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
