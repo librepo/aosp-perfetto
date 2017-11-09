@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec615fd1_fb3ab396",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T19:26:34Z",
+      "side": 1,
+      "message": "right, reworded.",
+      "parentUuid": "99f2406c_415af22d",
+      "range": {
+        "startLine": 100,
+        "startChar": 30,
+        "endLine": 100,
+        "endChar": 40
+      },
+      "revId": "5595dd86976105bf1d62d6ede2c34fbedd7e8414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f73b1e9c_5c602f85",
         "filename": "ipc/include/ipc/service_descriptor.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-09T18:24:47Z",
       "side": 1,
       "message": "std::function? (Depending on what we decide above)",
+      "range": {
+        "startLine": 55,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "5595dd86976105bf1d62d6ede2c34fbedd7e8414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba3f621f_59762958",
+        "filename": "ipc/include/ipc/service_descriptor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T19:26:34Z",
+      "side": 1,
+      "message": "see reply there, I\u0027d stick with function pointers for sake of debugability.",
+      "parentUuid": "f73b1e9c_5c602f85",
       "range": {
         "startLine": 55,
         "startChar": 10,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4d294aae_d19fd0ef",
+        "filename": "ipc/src/host_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T19:26:34Z",
+      "side": 1,
+      "message": "\u003e Do we need a separate client id or should we just use new_conn.get()?\nI almost did that before writing this. But then realized that addresses can be recycled (if you free and realloc immediately after). that would cause some high-headache bugs if we don\u0027t destroy immediately the client.\nI think a separate client_id removes the problem of having to remember to never outlive the socket.",
+      "parentUuid": "c08914c1_40dff89e",
+      "range": {
+        "startLine": 74,
+        "startChar": 15,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "5595dd86976105bf1d62d6ede2c34fbedd7e8414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb94329e_c69cc26f",
         "filename": "ipc/src/host_impl.cc",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2017-11-09T18:24:47Z",
       "side": 1,
       "message": "Thinking about forward compatibility: I wonder if we should put a ipc protocol version field somewhere here, or perhaps require new clients to send an \"Upgrade\" message to indicate they speak a newer protocol? An \"Upgrade\" would mean that we can\u0027t change the basic framing of the stream. Maybe we\u0027ll just add a separate socket in case we need to change things drastically :P",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 26
+      },
+      "revId": "5595dd86976105bf1d62d6ede2c34fbedd7e8414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d728248_8548d6cb",
+        "filename": "ipc/src/host_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T19:26:34Z",
+      "side": 1,
+      "message": "\u003e Thinking about forward compatibility: I wonder if we should put a ipc protocol version field somewhere here\nI think the way to handle that in rpc/proto is to change the field id of the msg_bind_service.\nIn that case the old servers won\u0027t recognize the message and reply with an error.",
+      "parentUuid": "bb94329e_c69cc26f",
       "range": {
         "startLine": 121,
         "startChar": 15,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f36df4ea_4c8ea855",
+        "filename": "ipc/src/host_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T19:26:34Z",
+      "side": 1,
+      "message": "fair enough. done.",
+      "parentUuid": "3d94a06e_345e2edc",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 22
+      },
+      "revId": "5595dd86976105bf1d62d6ede2c34fbedd7e8414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf0c735a_6f26e074",
         "filename": "ipc/src/host_impl.cc",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2017-11-09T18:24:47Z",
       "side": 1,
       "message": "Is it worth adding logging here to save some gray hairs when debugging later? (Same for client side)",
+      "range": {
+        "startLine": 204,
+        "startChar": 16,
+        "endLine": 204,
+        "endChar": 20
+      },
+      "revId": "5595dd86976105bf1d62d6ede2c34fbedd7e8414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba55006b_0c89a857",
+        "filename": "ipc/src/host_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T19:26:34Z",
+      "side": 1,
+      "message": "good point, added a CHECK to both.",
+      "parentUuid": "cf0c735a_6f26e074",
       "range": {
         "startLine": 204,
         "startChar": 16,
