@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5add7b52_8bef26e6",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T15:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df7f799b_4d596fbf",
+      "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9fbd912_aee11df5",
         "filename": "ipc/src/buffered_frame_deserializer.cc",
         "patchSetId": 16
@@ -39,6 +57,30 @@
       "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d30218_795f60dd",
+        "filename": "ipc/src/buffered_frame_deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T15:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fbd912_aee11df5",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 11
+      },
+      "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "1058739b_3397a6bf",
+        "filename": "ipc/src/buffered_frame_deserializer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T15:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e46bf7c_48c4d541",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35d17c2b_af82938d",
         "filename": "ipc/src/buffered_frame_deserializer.h",
         "patchSetId": 16
@@ -85,6 +151,30 @@
       "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f5570e_79c3a4ec",
+        "filename": "ipc/src/buffered_frame_deserializer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T15:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d17c2b_af82938d",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 41
+      },
+      "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "769f9b6c_035b6de1",
+        "filename": "ipc/src/buffered_frame_deserializer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T15:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80b55dca_67260322",
+      "range": {
+        "startLine": 60,
+        "startChar": 42,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b743aa9_131a69e2",
         "filename": "ipc/src/buffered_frame_deserializer.h",
         "patchSetId": 16
@@ -122,6 +236,30 @@
       "writtenOn": "2017-11-09T01:33:15Z",
       "side": 1,
       "message": "nit: I would prefer a struct with named fields over this since .first/.second isn\u0027t very readable.\n\nRandom though: we could return an object with a Commit() method so that you basically can\u0027t get the call sequence wrong.",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "01d03c98068da4eecf3210fd6933f8fb4df903e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bde256b_2778d790",
+        "filename": "ipc/src/buffered_frame_deserializer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-09T15:14:23Z",
+      "side": 1,
+      "message": "\u003e nit: I would prefer a struct with named fields over this since .first/.second isn\u0027t very readable.\n\nyup me too.\n\n\u003e Random though: we could return an object with a Commit() method so that you basically can\u0027t get the call sequence wrong.\nHmm honestly a bit too much complexity for something that we are going to use only in two places (host and client impl code)",
+      "parentUuid": "0b743aa9_131a69e2",
       "range": {
         "startLine": 83,
         "startChar": 2,
