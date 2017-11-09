@@ -59,6 +59,9 @@ class FtraceToProtoTranslationTable {
       std::string path_to_event_dir);
   ~FtraceToProtoTranslationTable();
 
+  const Event* GetEventByName(std::string name) const;
+  size_t largest_id() const { return largest_id_; }
+
  private:
   FtraceToProtoTranslationTable(std::map<size_t, Event> events,
                                 std::vector<Field> common_fields);
@@ -67,7 +70,9 @@ class FtraceToProtoTranslationTable {
       const FtraceToProtoTranslationTable&) = delete;
 
   std::map<size_t, Event> events_;
+  std::map<std::string, Event*> name_to_event_;
   std::vector<Field> common_fields_;
+  size_t largest_id_;
 };
 
 }  // namespace perfetto
