@@ -18,6 +18,7 @@
 #define FTRACE_READER_FTRACE_CPU_READER_H_
 
 #include <stdint.h>
+#include <memory>
 
 #include "base/scoped_file.h"
 #include "ftrace_event_bundle.pbzero.h"
@@ -36,17 +37,23 @@ class FtraceCpuReader {
   ~FtraceCpuReader();
   FtraceCpuReader(FtraceCpuReader&&);
 
-  void Read(const Config&, pbzero::FtraceEventBundle*);
+  bool Read(const Config&, pbzero::FtraceEventBundle*);
 
   int GetFileDescriptor();
 
  private:
+  static bool ParsePage(size_t cpu,
+                        const uint8_t* ptr,
+                        size_t ptr_size,
+                        pbzero::FtraceEventBundle*);
+  uint8_t* GetBuffer();
   FtraceCpuReader(const FtraceCpuReader&) = delete;
   FtraceCpuReader& operator=(const FtraceCpuReader&) = delete;
 
   const FtraceToProtoTranslationTable* table_;
   const size_t cpu_;
   base::ScopedFile fd_;
+  std::unique_ptr<uint8_t[]> buffer_;
 };
 
 } // namespace perfetto
