@@ -33,4 +33,31 @@ void FtraceCpuReader::Read(const Config&, pbzero::FtraceEventBundle*) {}
 FtraceCpuReader::~FtraceCpuReader() = default;
 FtraceCpuReader::FtraceCpuReader(FtraceCpuReader&&) = default;
 
+FtraceCpuReader::Config FtraceCpuReader::CreateConfig(
+    const std::set<std::string>& event_names) {
+  std::vector<bool> enabled;
+  enabled.resize(table_->LargestId(), false);
+  for (const std::string& name : event_names) {
+    const FtraceToProtoTranslationTable::Event* event =
+        table_->GetEventByName(name);
+    if (!event)
+      continue;
+    enabled[event->ftrace_event_id - 1] = true;
+  }
+  return Config(std::move(enabled));
+}
+
+FtraceCpuReader::Config::~Config() = default;
+FtraceCpuReader::Config::Config(Config&&) = default;
+
+FtraceCpuReader::Config::Config(std::vector<bool> enabled)
+    : enabled_(enabled){};
+
+bool FtraceCpuReader::Config::IsEnabled(size_t ftrace_event_id) const {
+  // FtraceEventIds are 1-indexed.
+  size_t n = ftrace_event_id - 1;
+  PERFETTO_DCHECK(n < enabled_.size());
+  return enabled_[n];
+}
+
 }  // namespace perfetto

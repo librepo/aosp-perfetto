@@ -18,8 +18,40 @@
 #include "ftrace_to_proto_translation_table.h"
 #include "gtest/gtest.h"
 
+#include <map>
+#include <vector>
+
 namespace perfetto {
 namespace {
+
+TEST(FtraceCpuReader, Config) {
+  using Table = FtraceToProtoTranslationTable;
+  using Event = FtraceToProtoTranslationTable::Event;
+  using Field = FtraceToProtoTranslationTable::Field;
+
+  Event foo_event;
+  foo_event.name = "foo";
+  foo_event.ftrace_event_id = 100;
+
+  Event bar_event;
+  bar_event.name = "bar";
+  bar_event.ftrace_event_id = 101;
+
+  std::vector<Event> events;
+  events.push_back(foo_event);
+  events.push_back(bar_event);
+
+  std::vector<Field> common_fields;
+  Table table(events, std::move(common_fields));
+  FtraceCpuReader reader(&table, 42, base::ScopedFile());
+
+  std::set<std::string> enabled;
+  enabled.insert("foo");
+
+  FtraceCpuReader::Config config = reader.CreateConfig(enabled);
+  EXPECT_TRUE(config.IsEnabled(100));
+  EXPECT_FALSE(config.IsEnabled(101));
+}
 
 TEST(FtraceCpuReader, ParseEmpty) {
   std::string path = "ftrace_reader/test/data/android_seed_N2F62_3.10.49/";

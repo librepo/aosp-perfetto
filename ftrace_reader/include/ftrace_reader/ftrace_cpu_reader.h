@@ -19,6 +19,10 @@
 
 #include <stdint.h>
 
+#include <set>
+#include <string>
+#include <vector>
+
 #include "base/scoped_file.h"
 #include "ftrace_event_bundle.pbzero.h"
 
@@ -28,7 +32,26 @@ class FtraceToProtoTranslationTable;
 
 class FtraceCpuReader {
  public:
-  class Config {};
+  class Config {
+   public:
+    Config(Config&&);
+    ~Config();
+
+    // TODO(hjd): Make private.
+    bool IsEnabled(size_t ftrace_event_id) const;
+
+   private:
+    friend class FtraceCpuReader;
+    Config(std::vector<bool> enabled);
+    Config(const Config&) = delete;
+    Config& operator=(const Config&) = delete;
+
+    // Vector representing whether or not an ftrace event is enabled.
+    // Entry i is true iff ftrace event with id i+1 is enabled.
+    // Ftrace event id's are almost contiguous, over the course of ~500
+    // events there will 1-2 gaps.
+    std::vector<bool> enabled_;
+  };
 
   FtraceCpuReader(const FtraceToProtoTranslationTable*,
                   size_t cpu,
@@ -39,6 +62,8 @@ class FtraceCpuReader {
   void Read(const Config&, pbzero::FtraceEventBundle*);
 
   int GetFileDescriptor();
+
+  Config CreateConfig(const std::set<std::string>& event_names);
 
  private:
   FtraceCpuReader(const FtraceCpuReader&) = delete;

@@ -102,9 +102,12 @@ int main(int argc, const char** argv) {
   ftrace->ClearTrace();
   ftrace->WriteTraceMarker("Hello, world!");
 
+  std::set<std::string> event_names;
+
   for (int i = 1; i < argc; i++) {
     printf("Enabling: %s\n", argv[i]);
     ftrace->EnableEvent(argv[i]);
+    event_names.insert(argv[i]);
   }
 
   // Sleep for one second so we get some events
@@ -115,7 +118,9 @@ int main(int argc, const char** argv) {
   pbzero::FtraceEventBundle message;
   message.Reset(&stream_writer);
   perfetto::FtraceCpuReader* reader = ftrace->GetCpuReader(0);
-  reader->Read(perfetto::FtraceCpuReader::Config(), &message);
+
+  perfetto::FtraceCpuReader::Config config = reader->CreateConfig(event_names);
+  reader->Read(config, &message);
 
   for (int i = 1; i < argc; i++) {
     printf("Disable: %s\n", argv[i]);

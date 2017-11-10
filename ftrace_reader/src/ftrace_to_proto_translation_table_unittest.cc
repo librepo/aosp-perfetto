@@ -47,6 +47,7 @@ INSTANTIATE_TEST_CASE_P(ByDevice, AllTranslationTableTest, ValuesIn(kDevices));
 TEST(TranslationTable, Seed) {
   std::string path = "ftrace_reader/test/data/android_seed_N2F62_3.10.49/";
   auto table = FtraceToProtoTranslationTable::Create(path);
+  EXPECT_EQ(table->LargestId(), 744);
   auto sched_switch_event = table->events().at(68);
   EXPECT_EQ(sched_switch_event.name, "sched_switch");
   EXPECT_EQ(sched_switch_event.group, "sched");
