@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0c2c9fbe_fc85cdf0",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_cpu_reader.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-10T11:40:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b60f8950_8c00b494",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 54
+      },
+      "revId": "2c37736e6d8b5f1f29fabcedbbc8fa60f6bbfadd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb142f35_71ddf447",
         "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "739f5067_7c89a0f2",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-10T11:40:53Z",
+      "side": 1,
+      "message": "I changed this one, I didn\u0027t change the others though: there things I need to implement so they should crash noisily now so I don\u0027t forget.",
+      "parentUuid": "bb142f35_71ddf447",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 16
+      },
+      "revId": "2c37736e6d8b5f1f29fabcedbbc8fa60f6bbfadd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48482887_831a07ea",
         "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-09T21:03:31Z",
       "side": 1,
       "message": "can this be another struct like the others?\nif you make it attribute(packed) 8+8+32 should work fine.",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 23
+      },
+      "revId": "2c37736e6d8b5f1f29fabcedbbc8fa60f6bbfadd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aded1df_bee94c93",
+        "filename": "ftrace_reader/src/ftrace_cpu_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-10T11:40:53Z",
+      "side": 1,
+      "message": "these read the \u0027common_\u0027 fields which can change dynamically so unless we want a separate struct for each unique set of common_ fields we see I think we need to read them more dynamically.",
+      "parentUuid": "48482887_831a07ea",
       "range": {
         "startLine": 166,
         "startChar": 8,
