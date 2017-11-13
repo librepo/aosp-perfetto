@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e476a7f_bb332cba",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-13T10:41:12Z",
+      "side": 1,
+      "message": "Should we delete the other constructors?",
+      "range": {
+        "startLine": 103,
+        "startChar": 11,
+        "endLine": 103,
+        "endChar": 19
+      },
+      "revId": "a0a9f6467da7c8b7a248c444c57c39a4326d7f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd6c1f24_e54fec67",
+        "filename": "ipc/include/ipc/service_descriptor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-13T10:41:12Z",
+      "side": 1,
+      "message": "dispatches",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 78
+      },
+      "revId": "a0a9f6467da7c8b7a248c444c57c39a4326d7f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd012d61_ea2937a0",
+        "filename": "ipc/src/host_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-13T10:41:12Z",
+      "side": 1,
+      "message": "why {} instead of ()?",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "a0a9f6467da7c8b7a248c444c57c39a4326d7f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "132a746b_4a08bd6f",
+        "filename": "ipc/src/host_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-13T10:41:12Z",
+      "side": 1,
+      "message": "I don\u0027t know what type Frame::kMsgBindService is but I\u0027m wondering if a switch would be useful here.",
+      "range": {
+        "startLine": 105,
+        "startChar": 37,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "a0a9f6467da7c8b7a248c444c57c39a4326d7f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f47003e_be5bd493",
+        "filename": "ipc/src/host_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1247221
+      },
+      "writtenOn": "2017-11-13T10:41:12Z",
+      "side": 1,
+      "message": "Why omit the parameter names?",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "a0a9f6467da7c8b7a248c444c57c39a4326d7f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
