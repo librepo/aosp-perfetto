@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dddbfead_bc937efe",
+        "filename": "ipc/include/ipc/deferred.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-13T14:54:21Z",
+      "side": 1,
+      "message": "So, Deferred needs to be copy-constructible and moveable, because there is no move-only std::function support in c++11.\nThe only ctor to delete here is the default one, but that happens by default IIRC by having the explicit one here.",
+      "parentUuid": "8e476a7f_bb332cba",
+      "range": {
+        "startLine": 103,
+        "startChar": 11,
+        "endLine": 103,
+        "endChar": 19
+      },
+      "revId": "a0a9f6467da7c8b7a248c444c57c39a4326d7f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd6c1f24_e54fec67",
         "filename": "ipc/include/ipc/service_descriptor.h",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3300826a_975ec0ca",
+        "filename": "ipc/include/ipc/service_descriptor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-13T14:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd6c1f24_e54fec67",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 78
+      },
+      "revId": "a0a9f6467da7c8b7a248c444c57c39a4326d7f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd012d61_ea2937a0",
         "filename": "ipc/src/host_impl.cc",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-13T10:41:12Z",
       "side": 1,
       "message": "why {} instead of ()?",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "a0a9f6467da7c8b7a248c444c57c39a4326d7f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1a949ae_8f940c91",
+        "filename": "ipc/src/host_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-13T14:54:21Z",
+      "side": 1,
+      "message": "ah this is a leftover, before I added the explicit ctor to ExposedService, when it was just a pure struct (I felt that is too dangerous in terms of leaving things uninitialized, but then forgot to update this). Fixed.",
+      "parentUuid": "bd012d61_ea2937a0",
       "range": {
         "startLine": 64,
         "startChar": 17,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "cffe4aa9_8b23f193",
+        "filename": "ipc/src/host_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-13T14:54:21Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t know what type Frame::kMsgBindService is\nhttps://cs.corp.google.com/android/external/perfetto/ipc/src/wire_protocol.proto\n\n\u003e a switch would be useful here.\nI think is just a stylistic thing but I feel switches are really useful only when one wants to make sure that all cases are covered. In that case, compilers are quite good at warning if a new enum case is introduced and is not handled.\nInstead, in the cases where I want to handle only few cases (like here), I think they just introduce too much syntax clutter which doesn\u0027t have any particular benefit.",
+      "parentUuid": "132a746b_4a08bd6f",
+      "range": {
+        "startLine": 105,
+        "startChar": 37,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "a0a9f6467da7c8b7a248c444c57c39a4326d7f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f47003e_be5bd493",
         "filename": "ipc/src/host_impl.h",
         "patchSetId": 7
@@ -105,6 +201,30 @@
       "writtenOn": "2017-11-13T10:41:12Z",
       "side": 1,
       "message": "Why omit the parameter names?",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "a0a9f6467da7c8b7a248c444c57c39a4326d7f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0653202_290c6884",
+        "filename": "ipc/src/host_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-13T14:54:21Z",
+      "side": 1,
+      "message": "Because they wouldn\u0027t add anything more interesting. I usually add them only when they can be ambiguous. In this case, for instance, this is just initializing the three fields below.",
+      "parentUuid": "5f47003e_be5bd493",
       "range": {
         "startLine": 61,
         "startChar": 19,
