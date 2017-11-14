@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "27285fcc_3b0da7ef",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-14T12:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01e694bb_8bdfc278",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 1
+      },
+      "revId": "28a5be95fcf93f7bedbfb212803c710d92a07a7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf669008_401a328e",
         "filename": "ftrace_reader/BUILD.gn",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-13T17:43:03Z",
       "side": 1,
       "message": "see https://cs.corp.google.com/android/external/perfetto/protozero/BUILD.gn?type\u003dcs\u0026q\u003dgoogletest_prod_config+file:%5Eexternal/perfetto/+package:%5Eandroid$\u0026l\u003d23, I think here you just need the existing:\n\nconfigs +\u003d [ \"//buildtools:googletest_prod_config\" ]",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "28a5be95fcf93f7bedbfb212803c710d92a07a7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d9439b_7b1d55df",
+        "filename": "ftrace_reader/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-14T12:24:06Z",
+      "side": 1,
+      "message": "ah, you have to put it in all_dependent_configs apparently",
+      "parentUuid": "cf669008_401a328e",
       "range": {
         "startLine": 61,
         "startChar": 5,
