@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "770cd4fc_b954dce6",
+        "filename": "protos/ftrace/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-14T14:33:10Z",
+      "side": 1,
+      "message": "add a similar comment about the full vs lite here, ourselves from the future will be thankful for that :)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "a1ec924aaae768958ee562f4b85206d8788d61f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f4f5a9_01972b6b",
+        "filename": "protos/ftrace/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-14T14:33:10Z",
+      "side": 1,
+      "message": "just add a TODO that this will need to be revisited to support subdirectories in the protos/ folder",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 55
+      },
+      "revId": "a1ec924aaae768958ee562f4b85206d8788d61f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5c83bc2_9c75b606",
+        "filename": "protos/ftrace/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-14T14:33:10Z",
+      "side": 1,
+      "message": "+protos (ftrace_full_protos)",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "a1ec924aaae768958ee562f4b85206d8788d61f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41c136f_24c721ad",
+        "filename": "protos/ftrace/all_protos.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-14T14:33:10Z",
+      "side": 1,
+      "message": "nit: add copyright headers.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "a1ec924aaae768958ee562f4b85206d8788d61f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63cfd6a0_f7f69f99",
+        "filename": "protos/ftrace/all_protos.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-14T14:33:10Z",
+      "side": 1,
+      "message": "use a more specific name, like ftrace_protos.\nvariables defined in .gni files will have global scope whenever the all_protos.gni is included (Recursively or not). all_protos might cause us headaches in future.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 10
+      },
+      "revId": "a1ec924aaae768958ee562f4b85206d8788d61f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
