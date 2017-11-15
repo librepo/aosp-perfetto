@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b886df8_1a09b90e",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "nah don\u0027t bother. it\u0027s a const thingy that doesn\u0027t mutate the state.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aec7dc5_141de276",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "+const here.",
+      "range": {
+        "startLine": 44,
+        "startChar": 39,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f993b683_f0d1d752",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "add a comment to explain what this is.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de5bea5_ff1ddfa5",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "I think this should be \n\nvirtual MessageHandle\u003cpbzero::FtraceEventBundle\u003e GetBundleForCpu(int) \u003d 0;\nvirtual void OnBundleComplete(int, MessageHandle\u003cpbzero::FtraceEventBundle\u003e) \u003d 0;",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 64
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a4c3931_5cd82040",
+        "filename": "ftrace_reader/include/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "This should take a TaskRunner*",
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2698fc48_8c65ce1c",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "Either in this on next CLs, add a threadchecker everywhere, so we don\u0027t accidentally do smart thread things.\nIf in the next CL, just add a todo: add threadchecker for the moment at the top of this file.",
+      "range": {
+        "startLine": 150,
+        "startChar": 45,
+        "endLine": 150,
+        "endChar": 56
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9125f8_a121d637",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "very minor thing, givem that at returns a reference, it\u0027s slightly cleaner IMHO to do:\n\nsize_t\u0026 count \u003d enabled_count_.at(...)\nif (count)\n ... count++\n\nrather than taking a pointer from the reference.\n(but otherwise doens\u0027t have any functional difference, just the opportunity for some more compiler optimizations)",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 9
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1906d16_07e492cf",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 185,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 15
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1efeefa1_0cd20ef0",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "be consistent about braces around single line statements, the if above on line 188 doesn\u0027t have one, this does. Google\u0027s C++ code style, IIRC, says both are fine as long as consistent.\nI\u0027m personally for not having braces, as they just introduce extra lines -\u003e extra scrolling -\u003e less readability, but not too strong about that.\nSo, TL;DR, pick a choice and be consistent with that :)",
+      "range": {
+        "startLine": 195,
+        "startChar": 57,
+        "endLine": 195,
+        "endChar": 58
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a1ab23_4d7eec7d",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "std::move also here.\nIsn\u0027t going to make a great difference, but again, just consistency since you std::move(d) above when creating it..",
+      "range": {
+        "startLine": 202,
+        "startChar": 23,
+        "endLine": 202,
+        "endChar": 38
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e21a8384_cc1ce4f2",
+        "filename": "ftrace_reader/src/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "ditto about braces",
+      "range": {
+        "startLine": 205,
+        "startChar": 23,
+        "endLine": 205,
+        "endChar": 25
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "928ee014_2b04d294",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "add also a shrink_to_fit() call after the resize()",
+      "range": {
+        "startLine": 118,
+        "startChar": 10,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e893ba98_4c81d189",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "I think that zero initialization is the default, so you don\u0027t really need the , {} part here",
+      "range": {
+        "startLine": 118,
+        "startChar": 32,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c07eedf_c7b3ea21",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "const Event\u0026 as well?",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6f064b_4a0d3ad7",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "plz add a comment explaining what |events| and |common_fields| are and where they come from.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 65
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78efd81f_6f0f1187",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-15T14:13:57Z",
+      "side": 1,
+      "message": "As discussed offline I\u0027d make this a const(), and initialize in the c++ file using a method in the anonymous namespace.\nAlso remember to call vector.shrink_to_fit() when you are done filling it, that might save extra bytes.",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 20
+      },
+      "revId": "3864a2cd091a3169ea08d84068bdd46cdf21d574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
