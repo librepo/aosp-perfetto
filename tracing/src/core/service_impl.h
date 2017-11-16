@@ -67,13 +67,11 @@ class ServiceImpl : public Service {
     SharedMemory* shared_memory() const { return shared_memory_.get(); }
 
     // Service::ProducerEndpoint implementation.
-    ProducerID GetID() const override;
     void RegisterDataSource(const DataSourceDescriptor&,
                             RegisterDataSourceCallback) override;
     void UnregisterDataSource(DataSourceID) override;
 
-    void NotifyPageAcquired(uint32_t page) override;
-    void NotifyPageReleased(uint32_t page) override;
+    void DrainSharedBuffer(const std::vector<uint32_t>& changed_pages) override;
 
    private:
     ProducerEndpointImpl(const ProducerEndpointImpl&) = delete;
