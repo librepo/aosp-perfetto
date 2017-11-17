@@ -58,9 +58,6 @@ class Service {
    public:
     virtual ~ProducerEndpoint() = default;
 
-    // The same ID that is passed the producer via Producer::OnConnect().
-    virtual ProducerID GetID() const = 0;
-
     // Called by the Producer to (un)register data sources. The Services returns
     // asynchronousy the ID for the data source.
     // TODO(primiano): thinking twice there is no reason why the service choses
@@ -70,12 +67,10 @@ class Service {
                                     RegisterDataSourceCallback) = 0;
     virtual void UnregisterDataSource(DataSourceID) = 0;
 
-    // Called by the Producer to signal acquisition and release of shared memory
-    // pages from the shared memory buffer shared between Service and Producer.
-    // A page is acquired before the Producer starts writing into that and
-    // released once full.
-    virtual void NotifyPageAcquired(uint32_t page) = 0;
-    virtual void NotifyPageReleased(uint32_t page) = 0;
+    // Called by the Producer to signal release of pages from the shared memory
+    // buffer shared between Service and Producer.
+    virtual void DrainSharedBuffer(
+        const std::vector<uint32_t>& changed_pages) = 0;
   };  // class ProducerEndpoint.
 
   // Implemented in src/core/service_impl.cc .
@@ -92,6 +87,24 @@ class Service {
   // To disconnect just destroy the returned ProducerEndpoint object. It is safe
   // to destroy the Producer once the Producer::OnDisconnect() has been invoked.
   virtual std::unique_ptr<ProducerEndpoint> ConnectProducer(Producer*) = 0;
+
+ public:  // Testing-only
+  class ObserverForTesting {
+   public:
+    virtual ~ObserverForTesting() {}
+    virtual void OnProducerConnected(ProducerID) {}
+    virtual void OnProducerDisconnected(ProducerID) {}
+    virtual void OnDataSourceRegistered(ProducerID, DataSourceID) {}
+    virtual void OnDataSourceUnregistered(ProducerID, DataSourceID) {}
+    virtual void OnDataSourceInstanceCreated(ProducerID,
+                                             DataSourceID,
+                                             DataSourceInstanceID) {}
+    virtual void OnDataSourceInstanceDestroyed(ProducerID,
+                                               DataSourceID,
+                                               DataSourceInstanceID) {}
+  };
+
+  virtual void set_observer_for_testing(ObserverForTesting*) = 0;
 };
 
 }  // namespace perfetto
