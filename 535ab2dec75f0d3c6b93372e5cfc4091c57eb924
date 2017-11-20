@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afeb1b98_f0710647",
+        "filename": "tracing/include/tracing/ipc/service_ipc_host.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:31:20Z",
+      "side": 1,
+      "message": "Could this just be on the impl? After all we should be testing that instead of this abstract interface?",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecfeb76c_92e54a5e",
+        "filename": "tracing/src/core/service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:31:20Z",
+      "side": 1,
+      "message": "Could we keep the endpoint alive until we\u0027ve told the producer it has disconnected?",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 99,
+        "endChar": 9
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d73b590_192203d1",
+        "filename": "tracing/src/ipc/data_source_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:31:20Z",
+      "side": 1,
+      "message": "s/structs/protos/",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e5b416_0c2b0ef9",
+        "filename": "tracing/src/ipc/data_source_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:31:20Z",
+      "side": 1,
+      "message": "typo: enable",
+      "range": {
+        "startLine": 28,
+        "startChar": 43,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec271c75_337e461c",
+        "filename": "tracing/src/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:31:20Z",
+      "side": 1,
+      "message": "typo: ipc_response",
+      "range": {
+        "startLine": 123,
+        "startChar": 37,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68f67efa_dc8987bf",
+        "filename": "tracing/src/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:31:20Z",
+      "side": 1,
+      "message": "premature optimization nit: std::move(changed_pages)",
+      "range": {
+        "startLine": 174,
+        "startChar": 55,
+        "endLine": 174,
+        "endChar": 68
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea6ab14_4f94c708",
+        "filename": "tracing/src/ipc/service/service_ipc_host_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:31:20Z",
+      "side": 1,
+      "message": "As an alternative consider passing on producer_socket_name to CreateInstance",
+      "range": {
+        "startLine": 43,
+        "startChar": 46,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
