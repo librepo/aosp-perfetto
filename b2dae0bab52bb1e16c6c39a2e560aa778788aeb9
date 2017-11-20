@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac37e76d_53bf73b5",
+        "filename": "ipc/include/ipc/client_info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T11:30:03Z",
+      "side": 1,
+      "message": "If client_id_ \u003d\u003d other.client_id_, then the uids should match too, right? Let\u0027s DCHECK for that?",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "b2dae0bab52bb1e16c6c39a2e560aa778788aeb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cae0ad1_6e36a0c6",
+        "filename": "ipc/include/ipc/service.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T11:30:03Z",
+      "side": 1,
+      "message": "What\u0027s an invalid ClientInfo? I suggest adding a valid() getter or an operator bool().",
+      "range": {
+        "startLine": 40,
+        "startChar": 68,
+        "endLine": 40,
+        "endChar": 75
+      },
+      "revId": "b2dae0bab52bb1e16c6c39a2e560aa778788aeb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d227b018_8b67a9c7",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T11:30:03Z",
+      "side": 1,
+      "message": "DCHECK that this is being called in a sensible state (e.g., not on a listening socket).",
+      "range": {
+        "startLine": 163,
+        "startChar": 25,
+        "endLine": 163,
+        "endChar": 31
+      },
+      "revId": "b2dae0bab52bb1e16c6c39a2e560aa778788aeb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
