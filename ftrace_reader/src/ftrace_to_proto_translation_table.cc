@@ -111,10 +111,13 @@ FtraceToProtoTranslationTable::Create(std::string path_to_root) {
     for (FtraceEvent::Field ftrace_field : ftrace_event.fields) {
       event.fields.push_back(Field{ftrace_field.offset, ftrace_field.size});
     }
-  }
 
-  if (events.size() == 0) {
-    return nullptr;
+    if (common_fields.empty()) {
+      for (const FtraceEvent::Field& ftrace_field :
+           ftrace_event.common_fields) {
+        common_fields.push_back(Field{ftrace_field.offset, ftrace_field.size});
+      }
+    }
   }
 
   auto table = std::unique_ptr<FtraceToProtoTranslationTable>(
