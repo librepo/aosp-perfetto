@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f24bb9da_2cbacbb7",
+        "filename": "tracing/include/tracing/ipc/service_ipc_host.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T13:06:22Z",
+      "side": 1,
+      "message": "ah fair point, the test should just downcast this",
+      "parentUuid": "afeb1b98_f0710647",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecfeb76c_92e54a5e",
         "filename": "tracing/src/core/service_impl.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-20T12:31:20Z",
       "side": 1,
       "message": "Could we keep the endpoint alive until we\u0027ve told the producer it has disconnected?",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 99,
+        "endChar": 9
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "726e1825_5e0ec9fd",
+        "filename": "tracing/src/core/service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T13:06:22Z",
+      "side": 1,
+      "message": "Oops this comment was just referred to the PostTask, calling the OnDisconnect is fine.\n\n\u003e Could we keep the endpoint alive until we\u0027ve told the producer it has disconnected?\nSo the problem is really on the producer side, not on this.\nThe pattern I used here is the following: when connecting to the service you get back a unique_ptr\u003cProducerEndpoint\u003e. The reason for giving the ownership is to put a delimiting scope  to the lifetime of the callbacks invoked on the Producer. Essentially I want to avoid the situation where the Producer (that owns the ProducerEndpoint) is destroyed and we call some methods on them, causing a UAF.\nSo the intended final lifetime model is:\n(client code : implements Producer interface) -\u003e owns ProducerEndpoint -\u003e calls back on Producer*.\nSo by destroying ProducerEndpoint in its dtor, Producer is guaranteed that no other callbacks will happen.\n\nThis is all good, until I forgot that PostTask commented out, that was violating all this.",
+      "parentUuid": "ecfeb76c_92e54a5e",
       "range": {
         "startLine": 99,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "495605ba_2e7afb50",
+        "filename": "tracing/src/ipc/data_source_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T13:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d73b590_192203d1",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54e5b416_0c2b0ef9",
         "filename": "tracing/src/ipc/data_source_descriptor.proto",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45cd01e6_2b8e604c",
+        "filename": "tracing/src/ipc/data_source_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T13:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54e5b416_0c2b0ef9",
+      "range": {
+        "startLine": 28,
+        "startChar": 43,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5f54b808_38dc8038",
+        "filename": "tracing/src/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T13:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec271c75_337e461c",
+      "range": {
+        "startLine": 123,
+        "startChar": 37,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68f67efa_dc8987bf",
         "filename": "tracing/src/ipc/service/producer_ipc_service.cc",
         "patchSetId": 5
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "dac97feb_89299fac",
+        "filename": "tracing/src/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T13:06:22Z",
+      "side": 1,
+      "message": "Hmm right now it takes a const vector\u0026, that can\u0027t be std::moved (and is actually faster).\nIf we\u0027ll need to own the vector on the other side will switch this to move the vector itself.",
+      "parentUuid": "68f67efa_dc8987bf",
+      "range": {
+        "startLine": 174,
+        "startChar": 55,
+        "endLine": 174,
+        "endChar": 68
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ea6ab14_4f94c708",
         "filename": "tracing/src/ipc/service/service_ipc_host_impl.cc",
         "patchSetId": 5
@@ -151,6 +295,30 @@
       "writtenOn": "2017-11-20T12:31:20Z",
       "side": 1,
       "message": "As an alternative consider passing on producer_socket_name to CreateInstance",
+      "range": {
+        "startLine": 43,
+        "startChar": 46,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "535ab2dec75f0d3c6b93372e5cfc4091c57eb924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9af8fc_711077a9",
+        "filename": "tracing/src/ipc/service/service_ipc_host_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T13:06:22Z",
+      "side": 1,
+      "message": "I need a way to raise a failure.",
+      "parentUuid": "8ea6ab14_4f94c708",
       "range": {
         "startLine": 43,
         "startChar": 46,
