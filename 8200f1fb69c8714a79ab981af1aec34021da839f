@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe99b37d_e85fb6bf",
+        "filename": "tracing/include/tracing/ipc/producer_ipc_client.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T14:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03a26645_140b9819",
+      "range": {
+        "startLine": 38,
+        "startChar": 57,
+        "endLine": 38,
+        "endChar": 64
+      },
+      "revId": "8200f1fb69c8714a79ab981af1aec34021da839f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0635f43_1e833b14",
         "filename": "tracing/src/ipc/producer/producer_ipc_client_impl.cc",
         "patchSetId": 5
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "ae565bda_0257c6f1",
+        "filename": "tracing/src/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T14:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0635f43_1e833b14",
+      "revId": "8200f1fb69c8714a79ab981af1aec34021da839f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da59453e_fc708785",
         "filename": "tracing/src/ipc/producer/producer_ipc_client_impl.cc",
         "patchSetId": 5
@@ -53,6 +95,30 @@
       "writtenOn": "2017-11-20T12:44:12Z",
       "side": 1,
       "message": "nit: add braces",
+      "range": {
+        "startLine": 143,
+        "startChar": 41,
+        "endLine": 143,
+        "endChar": 42
+      },
+      "revId": "8200f1fb69c8714a79ab981af1aec34021da839f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2caec31d_87c8cc5d",
+        "filename": "tracing/src/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T14:45:40Z",
+      "side": 1,
+      "message": "Ah TIL clang-format doesn\u0027t add braces when splitting a single line if. Done.",
+      "parentUuid": "da59453e_fc708785",
       "range": {
         "startLine": 143,
         "startChar": 41,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "9b5cade9_52aaafcf",
+        "filename": "tracing/src/ipc/producer/producer_ipc_client_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T14:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b29fdf_03b6b4db",
+      "range": {
+        "startLine": 75,
+        "startChar": 67,
+        "endLine": 75,
+        "endChar": 75
+      },
+      "revId": "8200f1fb69c8714a79ab981af1aec34021da839f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d463f3ec_4d6fcc58",
         "filename": "tracing/src/test/ipc_test.cc",
         "patchSetId": 5
@@ -108,6 +198,54 @@
       "revId": "8200f1fb69c8714a79ab981af1aec34021da839f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc4115d_0e3a5c8e",
+        "filename": "tracing/src/test/ipc_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T14:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d463f3ec_4d6fcc58",
+      "range": {
+        "startLine": 104,
+        "startChar": 23,
+        "endLine": 104,
+        "endChar": 34
+      },
+      "revId": "8200f1fb69c8714a79ab981af1aec34021da839f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e718e1d_cd37314f",
+        "filename": "tracing/src/test/ipc_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T14:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d463f3ec_4d6fcc58",
+      "range": {
+        "startLine": 104,
+        "startChar": 23,
+        "endLine": 104,
+        "endChar": 34
+      },
+      "revId": "8200f1fb69c8714a79ab981af1aec34021da839f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
