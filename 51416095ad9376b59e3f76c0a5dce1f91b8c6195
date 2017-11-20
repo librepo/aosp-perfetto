@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "420ccbd9_21c24b40",
+        "filename": "tracing/src/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T14:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a5021a_fad7515e",
+      "range": {
+        "startLine": 34,
+        "startChar": 68,
+        "endLine": 34,
+        "endChar": 70
+      },
+      "revId": "51416095ad9376b59e3f76c0a5dce1f91b8c6195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "370f8a61_d2717e03",
         "filename": "tracing/src/ipc/posix_shared_memory.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "02d58a74_43861c94",
+        "filename": "tracing/src/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T14:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "370f8a61_d2717e03",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "51416095ad9376b59e3f76c0a5dce1f91b8c6195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f754d50_62fb7e4d",
         "filename": "tracing/src/ipc/posix_shared_memory.cc",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-20T12:52:33Z",
       "side": 1,
       "message": "This isn\u0027t thread-safe but maybe that\u0027s fine. Could either use mkstemp or add gettid().",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "51416095ad9376b59e3f76c0a5dce1f91b8c6195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7a9d7ae_cf410fa5",
+        "filename": "tracing/src/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T14:57:36Z",
+      "side": 1,
+      "message": "went for mkstemp, but will work on this very soon for memfd_create",
+      "parentUuid": "7f754d50_62fb7e4d",
       "range": {
         "startLine": 38,
         "startChar": 2,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bda6b129_11dfc913",
+        "filename": "tracing/src/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T14:57:36Z",
+      "side": 1,
+      "message": "Turned all these into CHECKs. There is no sense tyring to handle them really.",
+      "parentUuid": "038c2d10_d0781a0b",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "51416095ad9376b59e3f76c0a5dce1f91b8c6195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3793b230_8342da14",
         "filename": "tracing/src/ipc/posix_shared_memory.cc",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "51416095ad9376b59e3f76c0a5dce1f91b8c6195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "460c9028_5187261d",
+        "filename": "tracing/src/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T14:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3793b230_8342da14",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "51416095ad9376b59e3f76c0a5dce1f91b8c6195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
