@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "65cc0e1b_4e9cd762",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-20T17:07:39Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "parentUuid": "775ee580_3899929d",
+      "range": {
+        "startLine": 115,
+        "startChar": 22,
+        "endLine": 115,
+        "endChar": 33
+      },
+      "revId": "716beb31a755e24477ab1e16cb7e74f4e7406500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5fdd9b2_b973aebd",
         "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-20T16:21:35Z",
       "side": 1,
       "message": "const ...Field\u0026 or you get a free complimentary copy of ftrace_field from beloved C++",
+      "range": {
+        "startLine": 116,
+        "startChar": 11,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "716beb31a755e24477ab1e16cb7e74f4e7406500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfec0e51_b10676f5",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-20T17:07:39Z",
+      "side": 1,
+      "message": "Thanks, nice catch :)",
+      "parentUuid": "b5fdd9b2_b973aebd",
       "range": {
         "startLine": 116,
         "startChar": 11,
