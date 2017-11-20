@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "775ee580_3899929d",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T16:21:35Z",
+      "side": 1,
+      "message": ".empty() (missed that in some previous review I guess).",
+      "range": {
+        "startLine": 115,
+        "startChar": 22,
+        "endLine": 115,
+        "endChar": 33
+      },
+      "revId": "716beb31a755e24477ab1e16cb7e74f4e7406500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5fdd9b2_b973aebd",
+        "filename": "ftrace_reader/src/ftrace_to_proto_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T16:21:35Z",
+      "side": 1,
+      "message": "const ...Field\u0026 or you get a free complimentary copy of ftrace_field from beloved C++",
+      "range": {
+        "startLine": 116,
+        "startChar": 11,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "716beb31a755e24477ab1e16cb7e74f4e7406500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
