@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ecc2b2b9_ccd1502b",
+        "filename": "ipc/include/ipc/client_info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T12:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac37e76d_53bf73b5",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "b2dae0bab52bb1e16c6c39a2e560aa778788aeb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cae0ad1_6e36a0c6",
         "filename": "ipc/include/ipc/service.h",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7b4b3d5a_0b87c5b9",
+        "filename": "ipc/include/ipc/service.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T12:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cae0ad1_6e36a0c6",
+      "range": {
+        "startLine": 40,
+        "startChar": 68,
+        "endLine": 40,
+        "endChar": 75
+      },
+      "revId": "b2dae0bab52bb1e16c6c39a2e560aa778788aeb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d227b018_8b67a9c7",
         "filename": "ipc/src/unix_socket.h",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-20T11:30:03Z",
       "side": 1,
       "message": "DCHECK that this is being called in a sensible state (e.g., not on a listening socket).",
+      "range": {
+        "startLine": 163,
+        "startChar": 25,
+        "endLine": 163,
+        "endChar": 31
+      },
+      "revId": "b2dae0bab52bb1e16c6c39a2e560aa778788aeb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f382d7a_8b19a60c",
+        "filename": "ipc/src/unix_socket.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-20T12:48:26Z",
+      "side": 1,
+      "message": "Done. \nFun fact: Initially I just added a DCHECK(is_connected()). But then a tests in the ipc_unittests started failing for good reasons: the IPC layer wants to see this value soon after the client disconnects, for the case when we are processing a message in the task queue but the client has gone in the meantime. Added a test to cover this case.",
+      "parentUuid": "d227b018_8b67a9c7",
       "range": {
         "startLine": 163,
         "startChar": 25,
