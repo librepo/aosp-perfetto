@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5a5021a_fad7515e",
+        "filename": "tracing/src/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:52:33Z",
+      "side": 1,
+      "message": "typo: it",
+      "range": {
+        "startLine": 34,
+        "startChar": 68,
+        "endLine": 34,
+        "endChar": 70
+      },
+      "revId": "51416095ad9376b59e3f76c0a5dce1f91b8c6195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "370f8a61_d2717e03",
+        "filename": "tracing/src/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:52:33Z",
+      "side": 1,
+      "message": "typo: wrapper",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "51416095ad9376b59e3f76c0a5dce1f91b8c6195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f754d50_62fb7e4d",
+        "filename": "tracing/src/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:52:33Z",
+      "side": 1,
+      "message": "This isn\u0027t thread-safe but maybe that\u0027s fine. Could either use mkstemp or add gettid().",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "51416095ad9376b59e3f76c0a5dce1f91b8c6195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038c2d10_d0781a0b",
+        "filename": "tracing/src/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:52:33Z",
+      "side": 1,
+      "message": "Log something here?",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "51416095ad9376b59e3f76c0a5dce1f91b8c6195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3793b230_8342da14",
+        "filename": "tracing/src/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:52:33Z",
+      "side": 1,
+      "message": "Similarly here",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "51416095ad9376b59e3f76c0a5dce1f91b8c6195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a07815_dfc543d2",
+        "filename": "tracing/src/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-20T12:52:33Z",
+      "side": 1,
+      "message": "And here. Helps when we have to find that weird OEM bug here :)",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 18
+      },
+      "revId": "51416095ad9376b59e3f76c0a5dce1f91b8c6195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
