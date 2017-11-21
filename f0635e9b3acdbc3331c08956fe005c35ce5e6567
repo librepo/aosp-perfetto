@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01c0e322_e58bd5f8",
+        "filename": "ipc/include/ipc/client.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-21T14:35:42Z",
+      "side": 1,
+      "message": "This seems pretty easy to get wrong timing-wise. Should we set a limit that you can only send one fd over a single connection? (I *think* that would work for our use case.)",
+      "range": {
+        "startLine": 59,
+        "startChar": 54,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "f0635e9b3acdbc3331c08956fe005c35ce5e6567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3847f431_03184e87",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-21T14:35:42Z",
+      "side": 1,
+      "message": "nit: extra space in \"memory buffer\"",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 18
+      },
+      "revId": "f0635e9b3acdbc3331c08956fe005c35ce5e6567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
