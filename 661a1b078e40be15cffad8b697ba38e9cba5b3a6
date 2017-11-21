@@ -22,6 +22,30 @@
       "revId": "661a1b078e40be15cffad8b697ba38e9cba5b3a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f297496c_abc4e740",
+        "filename": "ipc/src/unix_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-21T16:08:40Z",
+      "side": 1,
+      "message": "Oh missed that :P",
+      "parentUuid": "6cc11233_cc63d51f",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 34
+      },
+      "revId": "661a1b078e40be15cffad8b697ba38e9cba5b3a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
