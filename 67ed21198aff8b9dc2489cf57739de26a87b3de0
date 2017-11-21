@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed8356d1_15250a57",
+        "filename": "base/task_runner_posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-21T10:05:23Z",
+      "side": 1,
+      "message": "shouldn\u0027t this really be just a std::condition_variable ? I think will simplify a bit the code around WaekeUp (see comment below) and will also avoid wasting one FD per task-runner",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "67ed21198aff8b9dc2489cf57739de26a87b3de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0727c57_1fb2e9a2",
+        "filename": "base/task_runner_posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-21T10:05:23Z",
+      "side": 1,
+      "message": "Hmm I wonder if this can be a problem with tests, if we end up doing something on the same thread but outside of a task (e.g run until idle -\u003e post -\u003e run again).\nHowever, if we go for a condition_variable there is no need for this WakeUp() alltogether and this becomes just a condition_variable::notify_one(). I wouldn\u0027t bother checking wither we are within Run or not, in that case. Once you take the lock, the cost of the notify should be minimal (I think under the hoods pthread_cond_signal() is just an increment).",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "67ed21198aff8b9dc2489cf57739de26a87b3de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb950fca_4b5e7b85",
+        "filename": "base/task_runner_posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-21T10:05:23Z",
+      "side": 1,
+      "message": "+ _ms",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 18
+      },
+      "revId": "67ed21198aff8b9dc2489cf57739de26a87b3de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef37b80f_39ebb0de",
+        "filename": "base/task_runner_posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-21T10:05:23Z",
+      "side": 1,
+      "message": "I\u0027d probably brutally PERFETTO_CHECK at this point",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "67ed21198aff8b9dc2489cf57739de26a87b3de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dbe6815_9872c8a1",
+        "filename": "base/task_runner_posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-21T10:05:23Z",
+      "side": 1,
+      "message": "I think we might want also POLLHUP here, to detect socket disconnection. I suspect some tests would fail right now with just this.",
+      "range": {
+        "startLine": 147,
+        "startChar": 33,
+        "endLine": 147,
+        "endChar": 39
+      },
+      "revId": "67ed21198aff8b9dc2489cf57739de26a87b3de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d95a5153_4b8931c2",
+        "filename": "base/task_runner_posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-21T10:05:23Z",
+      "side": 1,
+      "message": "Can you make this its own function?Not a huge deal but makes crash reports and stack traces nicer to read. And this is going to be always there most of the times in crash reports  :)",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 7
+      },
+      "revId": "67ed21198aff8b9dc2489cf57739de26a87b3de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06f0d945_c097c622",
+        "filename": "base/task_runner_posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-21T10:05:23Z",
+      "side": 1,
+      "message": "Add a PERFETTO_DCHECK(watch_tasks_.count(fd)) ?",
+      "range": {
+        "startLine": 213,
+        "startChar": 3,
+        "endLine": 213,
+        "endChar": 27
+      },
+      "revId": "67ed21198aff8b9dc2489cf57739de26a87b3de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bac52f1d_b0ca1d19",
+        "filename": "base/task_runner_posix.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-21T10:05:23Z",
+      "side": 1,
+      "message": "+Ms (TimeDurationMs) ?",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "67ed21198aff8b9dc2489cf57739de26a87b3de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "435e67c4_c65efaae",
+        "filename": "base/task_runner_posix.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-21T10:05:23Z",
+      "side": 1,
+      "message": "Wow I finally saw a valid use of std::multimap after all these years :)",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 15
+      },
+      "revId": "67ed21198aff8b9dc2489cf57739de26a87b3de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4039a4_5998d5c1",
+        "filename": "base/task_runner_posix.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-21T10:05:23Z",
+      "side": 1,
+      "message": "add a comment? No immediately trivial what we are done doing by just looking at this.\nEdit after reviewing the rest, I think this is just quit_ :)",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "67ed21198aff8b9dc2489cf57739de26a87b3de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
