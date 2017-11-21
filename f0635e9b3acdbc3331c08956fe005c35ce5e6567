@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "55fef24b_f8dc7b12",
+        "filename": "ipc/include/ipc/client.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-21T19:37:32Z",
+      "side": 1,
+      "message": "Done, added a dcheck DCHECK if you try to overwrite a valid file without having taken it first.\nIn release will jsut close the older one  + fixed docs.",
+      "parentUuid": "01c0e322_e58bd5f8",
+      "range": {
+        "startLine": 59,
+        "startChar": 54,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "f0635e9b3acdbc3331c08956fe005c35ce5e6567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3847f431_03184e87",
         "filename": "tracing/include/tracing/core/service.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "f0635e9b3acdbc3331c08956fe005c35ce5e6567",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53763cb_31568f53",
+        "filename": "tracing/include/tracing/core/service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-21T19:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3847f431_03184e87",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 18
+      },
+      "revId": "f0635e9b3acdbc3331c08956fe005c35ce5e6567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
