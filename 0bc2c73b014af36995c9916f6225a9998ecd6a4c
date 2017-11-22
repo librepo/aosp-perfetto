@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7fd52a5_97cd5664",
+        "filename": "base/test/test_task_runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-22T17:57:58Z",
+      "side": 1,
+      "message": "I guess the for loop is redundant at this point? Or is it there just to keep the compiler happy about noreturn (fine in this case)?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "0bc2c73b014af36995c9916f6225a9998ecd6a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
