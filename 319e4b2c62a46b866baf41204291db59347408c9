@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c066f8e1_97c73347",
+        "filename": "base/unix_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-22T17:48:12Z",
+      "side": 1,
+      "message": "IIRC in chrome we always go for the old style foo.h rather than cfoo.\nalso I think abs() is in stdlib.h",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "319e4b2c62a46b866baf41204291db59347408c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
