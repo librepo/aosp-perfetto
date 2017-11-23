@@ -22,6 +22,30 @@
       "revId": "0bc2c73b014af36995c9916f6225a9998ecd6a4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b6357fc_522ec684",
+        "filename": "base/test/test_task_runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-23T18:19:15Z",
+      "side": 1,
+      "message": "It\u0027s still needed because UnixTaskRunner::Run() can return if someone calls Quit().",
+      "parentUuid": "b7fd52a5_97cd5664",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "0bc2c73b014af36995c9916f6225a9998ecd6a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
