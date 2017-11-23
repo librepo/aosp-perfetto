@@ -16,6 +16,24 @@
       "revId": "240db3a3bd6f1727cfe46dd07b7f3ea24873d8ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0b65315_c7f89cf2",
+        "filename": "protozero/src/protozero_message_handle.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-23T15:01:16Z",
+      "side": 1,
+      "message": "Good point, I did that before but then realized it was not useful.\nProtoZeroMessage::Finalize() internally calls handle-\u003ereset_message() so should be fine",
+      "parentUuid": "08a26842_e99c17b4",
+      "revId": "240db3a3bd6f1727cfe46dd07b7f3ea24873d8ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
