@@ -24,6 +24,10 @@ namespace perfetto {
 using ProducerID = uint64_t;
 using DataSourceID = uint64_t;
 using DataSourceInstanceID = uint64_t;
+using WriterID = uint16_t;
+
+// Keep this in sync with SharedMemoryABI::ChunkHeader::target_buffer.
+static constexpr unsigned kMaxTraceBuffers = 1 << 6;
 
 }  // namespace perfetto
 
