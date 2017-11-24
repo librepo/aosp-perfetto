@@ -293,7 +293,12 @@ class SharedMemoryABI {
     struct Identifier {
       // A sequence identifies a linear stream of TracePacket produced by the
       // same data source.
-      uint16_t writer_id;
+      unsigned writer_id : 10;  // kMaxWriterID relies on the size of this.
+
+      // Hints the Service on which logging buffer partition the chunk should
+      // be moved into. This is  reflecting the DataSourConfig.target_buffer
+      // received at registration time.
+      unsigned target_buffer : 4;  // kMaxBufferID relies on the size of this.
 
       // chunk_id is a monotonic counter of the chunk within its own
       // sequence. The tuple (writer_id, chunk_id) allows to figure
@@ -307,6 +312,8 @@ class SharedMemoryABI {
     std::atomic<Identifier> identifier;
     std::atomic<PacketsState> packets;
   };
+  static constexpr size_t kMaxWriterID = (1 << 10) - 1;
+  static constexpr size_t kMaxBufferID = (1 << 4) - 1;
 
   class Chunk {
    public:
