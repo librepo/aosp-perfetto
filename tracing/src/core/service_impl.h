@@ -18,10 +18,13 @@
 #define TRACING_SRC_CORE_SERVICE_IMPL_H_
 
 #include <functional>
+#include <list>
 #include <map>
 #include <memory>
+#include <set>
 
 #include "tracing/core/basic_types.h"
+#include "tracing/core/data_source_descriptor.h"
 #include "tracing/core/service.h"
 #include "tracing/core/shared_memory_abi.h"
 
@@ -59,7 +62,8 @@ class ServiceImpl : public Service {
     void NotifySharedMemoryUpdate(
         const std::vector<uint32_t>& changed_pages) override;
 
-    std::unique_ptr<TraceWriter> CreateTraceWriter() override;
+    std::unique_ptr<TraceWriter> CreateTraceWriter(
+        size_t target_buffer) override;
 
     SharedMemory* shared_memory() const override;
 
@@ -76,6 +80,27 @@ class ServiceImpl : public Service {
     DataSourceID last_data_source_id_ = 0;
   };
 
+  // The implementation behind the service endpoint exposed to each consumer.
+  class ConsumerEndpointImpl : public Service::ConsumerEndpoint {
+   public:
+    ConsumerEndpointImpl(ServiceImpl*, base::TaskRunner*, Consumer*);
+    ~ConsumerEndpointImpl() override;
+
+    Consumer* consumer() const { return consumer_; }
+
+    // Service::ConsumerEndpoint implementation.
+    void StartTracing(const TraceConfig&) override;
+    void StopTracing() override;
+
+   private:
+    ConsumerEndpointImpl(const ConsumerEndpointImpl&) = delete;
+    ConsumerEndpointImpl& operator=(const ConsumerEndpointImpl&) = delete;
+
+    ServiceImpl* const service_;
+    base::TaskRunner* const task_runner_;
+    Consumer* consumer_;
+  };
+
   explicit ServiceImpl(std::unique_ptr<SharedMemory::Factory>,
                        base::TaskRunner*);
   ~ServiceImpl() override;
@@ -83,11 +108,22 @@ class ServiceImpl : public Service {
   // Called by the ProducerEndpointImpl dtor.
   void DisconnectProducer(ProducerID);
 
+  // Called by the ConsumerEndpointImpl dtor.
+  void DisconnectConsumer(ConsumerEndpointImpl*);
+
+  // Called by the ConsumerEndpointImpl.
+  void StartTracing(ConsumerEndpointImpl*,
+                    const ConsumerEndpoint::TraceConfig& cfg);
+  void StopTracing(ConsumerEndpointImpl*);
+
   // Service implementation.
   std::unique_ptr<Service::ProducerEndpoint> ConnectProducer(
       Producer*,
       size_t shared_buffer_page_size_bytes,
       size_t shared_buffer_size_hint_bytes = 0) override;
+
+  std::unique_ptr<Service::ConsumerEndpoint> ConnectConsumer(
+      Consumer*) override;
 
   void set_observer_for_testing(ObserverForTesting*) override;
 
@@ -96,14 +132,73 @@ class ServiceImpl : public Service {
   ProducerEndpointImpl* GetProducer(ProducerID) const;
 
  private:
+  struct RegisteredDataSource {
+    DataSourceDescriptor descriptor;
+    ProducerID producer_id;
+  };
+
+  class LogBuffer {
+   public:
+    LogBuffer();
+    ~LogBuffer();
+
+    void Create(size_t size, size_t page_size);
+    void Reset();
+
+    size_t size() const { return size_in_4k_multiples_ * 4096ul; }
+    size_t page_size() const { return page_size_in_4k_multiples_ * 4096ul; }
+    size_t num_pages() const {
+      return size_in_4k_multiples_ / page_size_in_4k_multiples_;
+    }
+    explicit operator bool() const { return !!data_; }
+
+    uint8_t* get_page(size_t page) {
+      PERFETTO_DCHECK(page < num_pages());
+      PERFETTO_DCHECK(*this);
+      return &data_[page * page_size()];
+    }
+
+    uint8_t* get_next_page() {
+      size_t cur = cur_page_;
+      cur_page_ = cur_page_ == num_pages() - 1 ? 0 : cur_page_ + 1;
+      return get_page(cur);
+    }
+
+   private:
+    uint8_t* data_ = nullptr;
+    uint16_t size_in_4k_multiples_ = 0;
+    uint16_t page_size_in_4k_multiples_ = 0;
+    uint16_t cur_page_ = 0;  // Write pointer in the ring buffer.
+  };
+
+  struct TracingSession {
+    // List of data source instances that have been enabled on the various
+    // producers for this tracing session.
+    std::multimap<ProducerID, DataSourceInstanceID> data_source_instances;
+
+    // Point to objects owned by the parent's |trace_buffers_|.
+    std::vector<size_t> trace_buffers;
+  };
+
   ServiceImpl(const ServiceImpl&) = delete;
   ServiceImpl& operator=(const ServiceImpl&) = delete;
 
   std::unique_ptr<SharedMemory::Factory> shm_factory_;
   base::TaskRunner* const task_runner_;
-  ProducerID last_producer_id_ = 0;
-  std::map<ProducerID, ProducerEndpointImpl*> producers_;
   ObserverForTesting* observer_ = nullptr;
+  ProducerID last_producer_id_ = 0;
+  DataSourceInstanceID last_data_source_instance_id_ = 0;
+  std::map<ProducerID, ProducerEndpointImpl*> producers_;
+  std::set<ConsumerEndpointImpl*> consumers_;
+  std::map<ConsumerEndpointImpl*, TracingSession> tracing_sessions_;
+  std::multimap<std::string, RegisteredDataSource> data_sources_;
+
+  // This vector maintain a stable index of log buffers for the various
+  // |tracing_sessions_|. This is to keep a ID -> buffer table that we can query
+  // while draining the Producer's shared memory buffers, avoiding expensive
+  // lookups. The index of the buffers in this array matches the |target_buffer|
+  // field in the SharedMemoryABI::ChunkHeader.
+  LogBuffer trace_buffers_[kMaxTraceBuffers] = {};
 };
 
 }  // namespace perfetto
