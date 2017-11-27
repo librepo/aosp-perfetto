@@ -22,6 +22,7 @@
 #include "proto_translation_table.h"
 
 #include "protos/ftrace/ftrace_event.pbzero.h"
+#include "protos/ftrace/ftrace_event_bundle.pbzero.h"
 #include "protos/ftrace/print.pbzero.h"
 
 namespace perfetto {
@@ -29,7 +30,7 @@ namespace perfetto {
 namespace {
 
 using BundleHandle =
-    protozero::ProtoZeroMessageHandle<pbzero::FtraceEventBundle>;
+    protozero::ProtoZeroMessageHandle<protos::pbzero::FtraceEventBundle>;
 
 const std::vector<bool> BuildEnabledVector(const ProtoTranslationTable& table,
                                            const std::set<std::string>& names) {
@@ -129,7 +130,7 @@ bool CpuReader::ParsePage(size_t cpu,
                           const uint8_t* ptr,
                           size_t size,
                           const EventFilter* filter,
-                          pbzero::FtraceEventBundle* bundle) {
+                          protos::pbzero::FtraceEventBundle* bundle) {
   const uint8_t* const start_of_page = ptr;
   const uint8_t* const end_of_page = ptr + size;
   bundle->set_cpu(cpu);
@@ -208,12 +209,12 @@ bool CpuReader::ParsePage(size_t cpu,
 
         PERFETTO_DLOG("Event type=%d pid=%d", ftrace_event_id, pid);
 
-        pbzero::FtraceEvent* event = bundle->add_event();
+        protos::pbzero::FtraceEvent* event = bundle->add_event();
         event->set_pid(pid);
 
         // TODO(hjd): Replace this handrolled code with generic parsing code.
         if (ftrace_event_id == 5) {
-          pbzero::PrintFtraceEvent* print_event = event->set_print();
+          protos::pbzero::PrintFtraceEvent* print_event = event->set_print();
           // Trace Marker Parser
           uint64_t ip;
           if (!ReadAndAdvance<uint64_t>(&ptr, end, &ip))

@@ -19,8 +19,6 @@
 
 #include <sstream>
 
-#include "protos/ftrace/ftrace_event_bundle.pbzero.h"
-
 namespace perfetto {
 namespace {
 
