@@ -26,6 +26,10 @@ source_set("base") {
     "weak_ptr.h",
   ]
 
+  if (is_debug) {
+    sources += [ "debug_crash_stack_trace.cc" ]
+  }
+
   if (target_os == "android") {
     sources += [
       "android_task_runner.cc",
