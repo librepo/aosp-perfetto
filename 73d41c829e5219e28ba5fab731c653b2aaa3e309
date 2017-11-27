@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "3c866840_6b1b1d80",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T21:44:32Z",
+      "side": 1,
+      "message": "\u003e Hmm, I don\u0027t think it\u0027s completely safe to do that. If the store to quit_ gets reordered with the call to ALooper_wake() then we might miss it here and end up polling forever.\n\nAh good point, right.\n\n\n\u003e FWIW the speed of this method only matters for the perfetto daemon itself (and even there I\u0027m not completely sure we\u0027re going to use this exact loop -- we could have another one that never exits). When we\u0027re embedded into other apps the main loop will live in the framework\n\nSG. Maybe this could have a const supports_quit_ bool that is set on the ctor, and we could look at that first before taking the mutex.",
+      "parentUuid": "c28ba56b_0bc55706",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2dffb53_93a8267a",
         "filename": "base/android_task_runner.cc",
         "patchSetId": 2
@@ -754,6 +778,30 @@
     },
     {
       "key": {
+        "uuid": "5d125720_41085550",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T21:44:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5618162_bdfa1bb5",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 45
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40ec8fbb_2b6f0f38",
         "filename": "base/android_task_runner.h",
         "patchSetId": 2
@@ -801,6 +849,30 @@
     },
     {
       "key": {
+        "uuid": "2e8de6dd_9a0a1b22",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T21:44:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f55ace1_bfdebc69",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 11
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0511b0a_cf82ca23",
         "filename": "base/android_task_runner.h",
         "patchSetId": 2
@@ -836,6 +908,30 @@
       "side": 1,
       "message": "Thanks for the reminder -- added a note here.",
       "parentUuid": "a0511b0a_cf82ca23",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 12
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb07d0fe_9f30ca70",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T21:44:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11776eeb_e1eb4f8e",
       "range": {
         "startLine": 103,
         "startChar": 7,
