@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d220d70f_d72b20d2",
+        "filename": "build/proto_library.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-11-27T15:38:35Z",
+      "side": 1,
+      "message": "Maybe we can put testonly \u003d true in the buildtools:protobuf_full or something?",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 39
+      },
+      "revId": "654e5e2a51cb5fb5190c184c3cade1fbe9189eef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
