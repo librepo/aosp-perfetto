@@ -1,0 +1,441 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efec56b2_510dec57",
+        "filename": "base/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "is_android",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f5c213_dce7d819",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "ScopedFile has an explicit bool operator, just CHECK(timerfd_create), sae below",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf4417f_65a285f5",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "maybe a premature optimization:\nwhat I\u0027d do here is make quit_ a std::atomic_bool. Still use it under the lock_ (let\u0027s not be adventurous :) )  but have a speculative fastpath here to prevent acquiring the lock for every task. In essence what I\u0027d do here is:\n\nRun {\n quit_.store(false);   // I don\u0027t even care about the memory order here, this is not a fastpath. the default seq_cst (release+acquire) is fine, or even relaxed would be.\n\nwhile (true) {\n   if (quit_.load(std::memory_order_relaxed)) {\n    std::lock_guard(...);\n    if (quit_.load(std::memory_order_relaxed))  // this is not really relaxed anymore because of the lock above.\n       break;\n   }\n ALooper...\n}\n\n}",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2dffb53_93a8267a",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "Can Quit() be called from any thread?\nif so, what prevents the race on lock_ itself? (i.e. you might arrive here soon after the dtor has been executed and lock_ is no more)",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bf4f3d6_ba372b81",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "same question about thread safety.",
+      "range": {
+        "startLine": 68,
+        "startChar": 24,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d911d32f_f82a2ff7",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "call it \"ignored\" or zero initialize it.\nI just worry that somebody in the future will make a use of |count| and don\u0027t realize that in case of EAGAIN it is left uninitialized",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0769366d_287790d6",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 16
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4309254_dfca21f4",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "I think there is a missing  std::lock_guard\u003cstd::mutex\u003e lock(lock_) here",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 5
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c448db15_52379eaf",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "put the GetTime() here, so won\u0027t be done uselessly in a release build. it seems that |now| is not used elsewhere in this function",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 25
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4a3c66f_89c190ab",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "can this callback happen after we destryed the ATR? Or tearing down the looper_ guarantees that all the posted events will be dropped? If that\u0027s the case plz add a comment",
+      "range": {
+        "startLine": 187,
+        "startChar": 22,
+        "endLine": 187,
+        "endChar": 24
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a797e4bb_106b6470",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "I think this should be just a CHECK. if this fails random stuff will hang or not work, so we want to know to figure out abou the failure asap",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 18
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1f5a301_da8e58c9",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "nit: add braces",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 16
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3027432b_7c0c5c94",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "Is the explicit needed here? (I feel I am about to discover some new C++ subtlety)",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7868ad3_ec9ba410",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "+explicit \nThat will make it work for the cases of being \"contextually converted to bool\"  (if, for, while, and a bunch of other stuff) but won\u0027t auto-cast it to bool into other cases where it\u0027s going to be usually a bug (overload inference is the most common i can think about)",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e57fb1ef_3cbace3c",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "I\u0027d probably use time_t here, mostly to avoid casting errors when putting this into tv_sec.\nIIRC time_t is guaranteed to be at least an int, but could be also an int64_t",
+      "range": {
+        "startLine": 70,
+        "startChar": 26,
+        "endLine": 70,
+        "endChar": 29
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41537bf0_987d2a39",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "this looks a bit redundant, given that you have an if above",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 45
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ec8fbb_2b6f0f38",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "I usually make pod fields either default initialized  or const (as in: ALooper* const looper_).\nI really don\u0027t care about const correctness, but for me is just pure documentation. is a way to say \"I did not forget to initialize looper_, this is initialized in the ctor\".\n\n(Caveat: this \"const\" game doesn\u0027t work if you want to make a class moveable, because const fields prevent moving)",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 11
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0511b0a_cf82ca23",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "just FYI, but in chrome folks found deque to be a bit memory hungry: it allocates blocks of 4k at a time. On the other side, compared to std::list pretty much never hits the heap, as opposite to std::list which, I believe, has a malloc for each element.\nHaving said this, I think deque might be fine in this case. I think we realistically will have only one of these, and avoiding heap allocs is quite nice for a task runner. \n\n* https://chromium.googlesource.com/chromium/src/+/master/base/containers/README.md#deque",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 12
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8506fc60_c5571c79",
+        "filename": "base/task_runner_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-11-27T11:49:03Z",
+      "side": 1,
+      "message": "wow, neat",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
