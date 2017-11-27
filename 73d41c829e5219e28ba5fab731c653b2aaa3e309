@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e6f3b3c_5c267948",
+        "filename": "base/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efec56b2_510dec57",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84f5c213_dce7d819",
         "filename": "base/android_task_runner.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d71ba10_e814e441",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Thanks, forgot about that.",
+      "parentUuid": "84f5c213_dce7d819",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c28ba56b_0bc55706",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t think it\u0027s completely safe to do that. If the store to quit_ gets reordered with the call to ALooper_wake() then we might miss it here and end up polling forever.\n\nFWIW the speed of this method only matters for the perfetto daemon itself (and even there I\u0027m not completely sure we\u0027re going to use this exact loop -- we could have another one that never exits). When we\u0027re embedded into other apps the main loop will live in the framework.",
+      "parentUuid": "7cf4417f_65a285f5",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2dffb53_93a8267a",
         "filename": "base/android_task_runner.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5795768_860620ca",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Yes, Quit() can be called from any thread (added a comment). This goes back to my top-level reply that the caller needs to ensure the lifetime of the task runner if its shared across threads (same as Chromium where that happens through scoped_refptr).",
+      "parentUuid": "f2dffb53_93a8267a",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4699c19e_6ec3436b",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3bf4f3d6_ba372b81",
+      "range": {
+        "startLine": 68,
+        "startChar": 24,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d911d32f_f82a2ff7",
         "filename": "base/android_task_runner.cc",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e959a9d_20240034",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d911d32f_f82a2ff7",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "8334487b_fb7c5dfe",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0769366d_287790d6",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 16
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4309254_dfca21f4",
         "filename": "base/android_task_runner.cc",
         "patchSetId": 2
@@ -183,6 +351,30 @@
       "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57de327b_6e2c55eb",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Ooh, good catch! Still I hope tsan would have eventually told us this :)",
+      "parentUuid": "f4309254_dfca21f4",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 5
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "adc527eb_dc59422f",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c448db15_52379eaf",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 25
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4a3c66f_89c190ab",
         "filename": "base/android_task_runner.cc",
         "patchSetId": 2
@@ -229,6 +445,30 @@
       "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2814fc1e_7c435986",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Hmm, looks like ALooper documentation is a little vague about this -- the calling code must ensure an extra call to the callback isn\u0027t a problem. I strongly suspect if we unregister everything on the main thread as we do then this won\u0027t be an issue, but let me add some defensive code in the destructor just in case.",
+      "parentUuid": "e4a3c66f_89c190ab",
+      "range": {
+        "startLine": 187,
+        "startChar": 22,
+        "endLine": 187,
+        "endChar": 24
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "2ad1df52_e9930483",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a797e4bb_106b6470",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 18
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1f5a301_da8e58c9",
         "filename": "base/android_task_runner.cc",
         "patchSetId": 2
@@ -275,6 +539,30 @@
       "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0803f38_77b5d7b5",
+        "filename": "base/android_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1f5a301_da8e58c9",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 16
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "e26e299a_cc6897c9",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Ah, no, just a leftover from when this took an ALooper* as a parameter.",
+      "parentUuid": "3027432b_7c0c5c94",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7868ad3_ec9ba410",
         "filename": "base/android_task_runner.h",
         "patchSetId": 2
@@ -321,6 +633,30 @@
       "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1685927b_d3682e8f",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Good catch, done.",
+      "parentUuid": "a7868ad3_ec9ba410",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "c5ea0b62_0aaa05ef",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e57fb1ef_3cbace3c",
+      "range": {
+        "startLine": 70,
+        "startChar": 26,
+        "endLine": 70,
+        "endChar": 29
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41537bf0_987d2a39",
         "filename": "base/android_task_runner.h",
         "patchSetId": 2
@@ -367,6 +727,30 @@
       "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5618162_bdfa1bb5",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Just a check for bad initial conditions, i.e., having more than 1s worth of nanoseconds. Made this a little more obvious.",
+      "parentUuid": "41537bf0_987d2a39",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 45
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -393,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "7f55ace1_bfdebc69",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Agreed, let\u0027s go for const and relax it if we end up needing to move this.",
+      "parentUuid": "40ec8fbb_2b6f0f38",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 11
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0511b0a_cf82ca23",
         "filename": "base/android_task_runner.h",
         "patchSetId": 2
@@ -416,6 +824,30 @@
     },
     {
       "key": {
+        "uuid": "11776eeb_e1eb4f8e",
+        "filename": "base/android_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "Thanks for the reminder -- added a note here.",
+      "parentUuid": "a0511b0a_cf82ca23",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 12
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8506fc60_c5571c79",
         "filename": "base/task_runner_unittest.cc",
         "patchSetId": 2
@@ -436,6 +868,30 @@
       "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34b81864_9a0f6a84",
+        "filename": "base/task_runner_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-11-27T13:56:45Z",
+      "side": 1,
+      "message": "And/or scary :)",
+      "parentUuid": "8506fc60_c5571c79",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "73d41c829e5219e28ba5fab731c653b2aaa3e309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
