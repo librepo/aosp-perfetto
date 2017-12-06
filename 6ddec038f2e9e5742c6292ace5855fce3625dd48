@@ -45,6 +45,30 @@
       "revId": "6ddec038f2e9e5742c6292ace5855fce3625dd48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbecb37c_5e9910d5",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-06T11:55:16Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll send another patch for that.",
+      "parentUuid": "30522b3a_1b23e4a6",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 37
+      },
+      "revId": "6ddec038f2e9e5742c6292ace5855fce3625dd48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
