@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acaab4de_7ab55f94",
+        "filename": "Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-06T21:35:20Z",
+      "side": 1,
+      "message": "for some reason the symbol table on some treehugger bots seems screwed. \nSmells like the goma cache is somehow corrupt.\nMaybe just try to statically link libprotoc here?",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 31
+      },
+      "revId": "4252d3fee54417d564aac666c115997550672ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
