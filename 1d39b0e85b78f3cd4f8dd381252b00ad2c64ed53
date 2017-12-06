@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c40a371_8bd81815",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-06T14:25:39Z",
+      "side": 1,
+      "message": "micro-nit: I think that the |notation| is just for fields and variables, to disambiguate variables from comment words. parentheses are usually enough to avoid confusions on functions.",
+      "range": {
+        "startLine": 45,
+        "startChar": 51,
+        "endLine": 45,
+        "endChar": 62
+      },
+      "revId": "1d39b0e85b78f3cd4f8dd381252b00ad2c64ed53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1633a3_fbccbe4a",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-06T14:25:39Z",
+      "side": 1,
+      "message": "+explicit",
+      "revId": "1d39b0e85b78f3cd4f8dd381252b00ad2c64ed53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d781a20_586bbc0e",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-06T14:25:39Z",
+      "side": 1,
+      "message": "nit: get used to always () after new. In general doesn\u0027t make a difference, but it does if you have a struct of pods (or just a pod)",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "1d39b0e85b78f3cd4f8dd381252b00ad2c64ed53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17443e23_6a7d8d44",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-06T14:25:39Z",
+      "side": 1,
+      "message": "memset(buffer.get(), 0xfa, kPageSize)",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 21
+      },
+      "revId": "1d39b0e85b78f3cd4f8dd381252b00ad2c64ed53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8bd9e5b_40acbe86",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-06T14:25:39Z",
+      "side": 1,
+      "message": "I think you could also add here a\nPERFETTO_CHECK(text.size() \u003e\u003d (ptr - text.data()) + 8)",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "1d39b0e85b78f3cd4f8dd381252b00ad2c64ed53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
