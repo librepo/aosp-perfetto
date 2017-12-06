@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfcd787a_f85b962c",
+        "filename": "protos/ftrace/ftrace_event.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-06T16:08:14Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment here documenting the units and timebase.",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "76bf3969f597642f06bba50859428a2a9e8ca9b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
