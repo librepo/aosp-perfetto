@@ -22,6 +22,30 @@
       "revId": "9b846c9ff3b649f9a33d4eace708862090365778",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34a53860_e30c6eb7",
+        "filename": "Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-06T18:41:22Z",
+      "side": 1,
+      "message": "Yeah, the current dir is implicit as far as I can tell.",
+      "parentUuid": "b3cd82a9_fae7a025",
+      "range": {
+        "startLine": 19,
+        "startChar": 24,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "9b846c9ff3b649f9a33d4eace708862090365778",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
