@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c1dabaf_037484a6",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-06T11:17:07Z",
+      "side": 1,
+      "message": "lol :)",
+      "range": {
+        "startLine": 114,
+        "startChar": 19,
+        "endLine": 114,
+        "endChar": 36
+      },
+      "revId": "6ddec038f2e9e5742c6292ace5855fce3625dd48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30522b3a_1b23e4a6",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-06T11:17:07Z",
+      "side": 1,
+      "message": "ah right, we should probably remove both from here and from our top-level build.gn",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 37
+      },
+      "revId": "6ddec038f2e9e5742c6292ace5855fce3625dd48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
