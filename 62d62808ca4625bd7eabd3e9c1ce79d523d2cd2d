@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1c4b368_8538f61e",
+        "filename": "include/perfetto/tracing/core/consumer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-07T16:05:12Z",
+      "side": 1,
+      "message": "TODO document.",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "62d62808ca4625bd7eabd3e9c1ce79d523d2cd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dafa7ea4_3f69b686",
+        "filename": "include/perfetto/tracing/core/trace_packet.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-07T16:05:12Z",
+      "side": 1,
+      "message": "Could DCHECK here to be nice (or maybe even CHECK) but I guess the deref will crash immediately anyway...",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 10
+      },
+      "revId": "62d62808ca4625bd7eabd3e9c1ce79d523d2cd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a816f5_a32fe68a",
+        "filename": "src/tracing/core/chunked_protobuf_input_stream.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-07T16:05:12Z",
+      "side": 1,
+      "message": "It feels slightly dangerous at there\u0027s two ways to indicate EOF: cur_chunk_ points to end() or cur_chunk_ points to the last chunk and pos_in_cur_chunk_ is at the end of that chunk. Could we normalize this to just the former?",
+      "range": {
+        "startLine": 36,
+        "startChar": 37,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "62d62808ca4625bd7eabd3e9c1ce79d523d2cd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad923eb0_b779a070",
+        "filename": "src/tracing/core/chunked_protobuf_input_stream.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-07T16:05:12Z",
+      "side": 1,
+      "message": "Should this check happen after we increment the position below? Let\u0027s say I have a chunk of 10 bytes and I skip 10 bytes (starting at zero) -- this would leave pos_in_cur_chunk_ \u003d 10 which is out of bounds.",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 7
+      },
+      "revId": "62d62808ca4625bd7eabd3e9c1ce79d523d2cd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31d7e3d1_ab97d9f0",
+        "filename": "src/tracing/core/chunked_protobuf_input_stream.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-07T16:05:12Z",
+      "side": 1,
+      "message": "Maybe have a Validate() that dchecks that pos_in_cur_chunk_ looks sane and call it every time we change the stream state?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "62d62808ca4625bd7eabd3e9c1ce79d523d2cd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dc765a9_c9f7208a",
+        "filename": "src/tracing/core/chunked_protobuf_input_stream_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-07T16:05:12Z",
+      "side": 1,
+      "message": "Wait, am I missing something or should this be the size of the array?\n\n(Also should we used a sized int since we\u0027re dealing with bytes?)",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "62d62808ca4625bd7eabd3e9c1ce79d523d2cd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7049ec31_79f0d237",
+        "filename": "src/tracing/core/chunked_protobuf_input_stream_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-07T16:05:12Z",
+      "side": 1,
+      "message": "I see, this is using the same array as the data and sizes. Clever but a little confusing I think :)",
+      "range": {
+        "startLine": 86,
+        "startChar": 32,
+        "endLine": 86,
+        "endChar": 37
+      },
+      "revId": "62d62808ca4625bd7eabd3e9c1ce79d523d2cd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
