@@ -22,6 +22,30 @@
       "revId": "5c87a757962af0dbdcc1ec7dd3325014b110affd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6698ac98_ba0ca34c",
+        "filename": "src/ftrace_reader/ftrace_procfs_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-07T16:25:30Z",
+      "side": 1,
+      "message": "Yes, although I should probably turn off tracing afterwards. I\u0027ll do that in a follow up.",
+      "parentUuid": "a8f2202c_0fdf693e",
+      "range": {
+        "startLine": 36,
+        "startChar": 10,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "5c87a757962af0dbdcc1ec7dd3325014b110affd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
