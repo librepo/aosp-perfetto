@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "53b4c919_8962a003",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T18:38:35Z",
+      "side": 1,
+      "message": "it shouln\u0027t. Either the setsockopt succeeds, in which case shoudln\u0027t clobber errno, or we CHECK",
+      "parentUuid": "87aaa920_c65e95af",
+      "range": {
+        "startLine": 314,
+        "startChar": 4,
+        "endLine": 314,
+        "endChar": 17
+      },
+      "revId": "17e1492d9b2cc2a668236060f9cc94c7423d123c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8394e00c_8b00dfc4",
         "filename": "src/ipc/unix_socket.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "17e1492d9b2cc2a668236060f9cc94c7423d123c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d18fff_fb98d9db",
+        "filename": "src/ipc/unix_socket.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T18:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8394e00c_8b00dfc4",
+      "range": {
+        "startLine": 143,
+        "startChar": 17,
+        "endLine": 143,
+        "endChar": 25
+      },
+      "revId": "17e1492d9b2cc2a668236060f9cc94c7423d123c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
