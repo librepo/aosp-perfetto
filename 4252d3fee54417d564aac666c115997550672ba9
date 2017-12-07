@@ -22,6 +22,30 @@
       "revId": "4252d3fee54417d564aac666c115997550672ba9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25cd4b39_9520a806",
+        "filename": "Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-07T11:17:04Z",
+      "side": 1,
+      "message": "Yeah this is really weird! They only have a shared variant of libprotoc unfortunately. And yeah, the build works perfectly locally :P\n\nI managed to repro this exact failure locally if I replace libprotoc with libprotobuf-cpp-full, i.e., the protobuf library instead of the protobuf compiler library. But there are other Android modules using libprotoc successfully.\n\nI wonder if there\u0027s any way to pull the files on the bot. Let me snoop around...",
+      "parentUuid": "acaab4de_7ab55f94",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 31
+      },
+      "revId": "4252d3fee54417d564aac666c115997550672ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
