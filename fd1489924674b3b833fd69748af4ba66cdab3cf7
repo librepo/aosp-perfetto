@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "886816cd_156f8bed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T17:22:31Z",
+      "side": 1,
+      "message": "nit: I think the pattern is Bug: xxx,yyy",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a3e3833_9c560abd",
+        "filename": "src/ftrace_reader/event_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T17:22:31Z",
+      "side": 1,
+      "message": "wrap in perfetto::ftrace_whatever namespace",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb2028c_b45f0613",
+        "filename": "src/ftrace_reader/event_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T17:22:31Z",
+      "side": 1,
+      "message": "Add a TODO / bug: in the long run we should make this a linker-initialized array, so that we don\u0027t wast time, code and memory initializing this. vector push_Back is quite greedy in terms of binary, so in the long run this might be a binary hog.\nFor now is fine, we can live with this.\nA proper solution might require some constexpr magic that right now don\u0027t we have the time for .",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f60a4c_9c228de7",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T17:22:31Z",
+      "side": 1,
+      "message": "wrap into a namespace",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa19757_016fa2ca",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T17:22:31Z",
+      "side": 1,
+      "message": "I\u0027d make all these uint32_t. We are going to have quite a few of these int he long run, their size might add up.",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47f1e326_6bf6d76e",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T17:22:31Z",
+      "side": 1,
+      "message": "small nit: maybe move this up, together with the other \"ftrace_X\" fields?",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d5e38e6_de14dc2d",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T17:22:31Z",
+      "side": 1,
+      "message": "are these always going to be compile-time string? If so it would save quite a lot of memory having just a const char* here. But only if we end up putting literals in.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1e0bcff_81c61ccd",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T17:22:31Z",
+      "side": 1,
+      "message": "add a comment to this? All the rest is quite straighforward but this is a bit a tricky one (IIUC this is the id in the oneof parent message)",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59150646_46cfa45c",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T17:22:31Z",
+      "side": 1,
+      "message": "add a comment",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 40
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da2791a7_2be459b5",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T17:22:31Z",
+      "side": 1,
+      "message": "i think this is redundant now?",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 53
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de565cdf_205ee4d1",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T17:22:31Z",
+      "side": 1,
+      "message": "std::move also the events?",
+      "range": {
+        "startLine": 91,
+        "startChar": 32,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
