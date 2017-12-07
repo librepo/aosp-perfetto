@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8f2202c_0fdf693e",
+        "filename": "src/ftrace_reader/ftrace_procfs_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-07T14:21:36Z",
+      "side": 1,
+      "message": "just checking: is this intentional?",
+      "range": {
+        "startLine": 36,
+        "startChar": 10,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "5c87a757962af0dbdcc1ec7dd3325014b110affd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
