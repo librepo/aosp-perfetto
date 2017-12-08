@@ -25,12 +25,18 @@ source_set("base") {
     "thread_checker.cc",
     "unix_task_runner.cc",
   ]
-  if (is_android) {
-    sources += [ "android_task_runner.cc" ]
-    libs = [ "android" ]
-  }
   if (is_debug) {
     deps += [ ":debug_crash_stack_trace" ]
+  }
+}
+
+if (is_android) {
+  source_set("android_task_runner") {
+    sources = [
+      "android_task_runner.cc",
+      "android_task_runner.h",
+    ]
+    libs = [ "android" ]
   }
 }
 
@@ -52,6 +58,9 @@ source_set("test_support") {
     ":base",
     "../../gn:default_deps",
   ]
+  if (is_android) {
+    public_deps += [ ":android_task_runner" ]
+  }
   sources = [
     "test/test_task_runner.cc",
     "test/test_task_runner.h",
