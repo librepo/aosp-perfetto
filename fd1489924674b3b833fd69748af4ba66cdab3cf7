@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "0f8a28c7_4b4ee17d",
+        "filename": "src/ftrace_reader/event_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-08T12:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a3e3833_9c560abd",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bb2028c_b45f0613",
         "filename": "src/ftrace_reader/event_info.cc",
         "patchSetId": 1
@@ -68,6 +92,30 @@
       "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "388768d2_20df437f",
+        "filename": "src/ftrace_reader/event_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-08T12:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bb2028c_b45f0613",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "f15f6304_60959b1f",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-08T12:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f60a4c_9c228de7",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfa19757_016fa2ca",
         "filename": "src/ftrace_reader/event_info.h",
         "patchSetId": 1
@@ -105,6 +177,30 @@
       "writtenOn": "2017-12-07T17:22:31Z",
       "side": 1,
       "message": "I\u0027d make all these uint32_t. We are going to have quite a few of these int he long run, their size might add up.",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f9f488f_01d6a5b0",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-08T12:28:52Z",
+      "side": 1,
+      "message": "Hmm, we actually only need 12 bits (since page size is 4096 bytes and an event has to be smaller than a page). Maybe we should use uint16?",
+      "parentUuid": "dfa19757_016fa2ca",
       "range": {
         "startLine": 36,
         "startChar": 3,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "f9c7478b_57c25f5e",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-08T12:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47f1e326_6bf6d76e",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d5e38e6_de14dc2d",
         "filename": "src/ftrace_reader/event_info.h",
         "patchSetId": 1
@@ -160,6 +280,30 @@
       "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b1c21a2_3dd73e2d",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-08T12:28:52Z",
+      "side": 1,
+      "message": "I think so yes. The only case where they might not be is if want to discover new events/fields at runtime. For now I have changed to const char*.",
+      "parentUuid": "6d5e38e6_de14dc2d",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "8b91d09b_8968f601",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-08T12:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1e0bcff_81c61ccd",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59150646_46cfa45c",
         "filename": "src/ftrace_reader/event_info.h",
         "patchSetId": 1
@@ -206,6 +374,30 @@
       "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0a70df0_4369f0bf",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-08T12:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59150646_46cfa45c",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 40
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "93bbb8c6_42784536",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-08T12:28:52Z",
+      "side": 1,
+      "message": "Thanks, done :)",
+      "parentUuid": "da2791a7_2be459b5",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 53
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de565cdf_205ee4d1",
         "filename": "src/ftrace_reader/proto_translation_table.cc",
         "patchSetId": 1
@@ -252,6 +468,30 @@
       "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22851ae1_2c1a7eb2",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-08T12:28:52Z",
+      "side": 1,
+      "message": "this args is const\u0026 and we end up copying all the elements in anycase I think (since we need to rearrange the memory layout for O(1) access) so I\u0027m not sure if it makes a difference. But done anyway.",
+      "parentUuid": "de565cdf_205ee4d1",
+      "range": {
+        "startLine": 91,
+        "startChar": 32,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "fd1489924674b3b833fd69748af4ba66cdab3cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
