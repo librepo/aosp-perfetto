@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a97d2e3_51c2bacd",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-09T00:35:41Z",
+      "side": 1,
+      "message": "I think here you need also a\n-Wno-maybe-uninitialized\nfor gcc.\n\nSee https://travis-ci.org/catapult-project/perfetto/jobs/313608915\n\nOr honestly we should probably give up and just remove the -Werror completely like Chrome does (but only on the .cc files, not on the configs, because that would propagate up in our .cc files)\n\nMaybe let\u0027 see if this -Wno-maybe-uninitialized is enough for now. If not, at the next strike, we add a -\u003d //gn/standalone:warnings",
+      "range": {
+        "startLine": 167,
+        "startChar": 48,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "d56d2ec84c22fa69efbc98ad082ba8a974247579",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
