@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6a937944_52b360cf",
+        "filename": "include/perfetto/tracing/core/data_source_config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:10:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7cfaaaf_92498db0",
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a772a45_49bb4c6e",
         "filename": "protos/tracing_service/consumer_port.proto",
         "patchSetId": 10
@@ -30,6 +48,30 @@
       "writtenOn": "2017-12-11T18:58:40Z",
       "side": 1,
       "message": "Did you mean to leave this here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79df1d50_34b4b271",
+        "filename": "protos/tracing_service/consumer_port.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:10:46Z",
+      "side": 1,
+      "message": "Added a TODO to make it more explicit",
+      "parentUuid": "4a772a45_49bb4c6e",
       "range": {
         "startLine": 28,
         "startChar": 9,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "154305a7_26e12f4f",
+        "filename": "protos/tracing_service/consumer_port.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:10:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5385cd7_62ed1310",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a772a84_1c1c99f6",
         "filename": "protos/tracing_service/consumer_port.proto",
         "patchSetId": 10
@@ -76,6 +142,30 @@
       "writtenOn": "2017-12-11T18:58:40Z",
       "side": 1,
       "message": "Is it worth [default \u003d true] to make this a little less error-prone? Or maybe the semantic should be that if we have no data_source_names then everything gets disabled?",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf53812_555f32b4",
+        "filename": "protos/tracing_service/consumer_port.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:10:46Z",
+      "side": 1,
+      "message": "Yeah you are right this makes very little sense. Removed and by default will always disable all.",
+      "parentUuid": "2a772a84_1c1c99f6",
       "range": {
         "startLine": 60,
         "startChar": 31,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "2a66c90a_6de48a34",
+        "filename": "protos/tracing_service/consumer_port.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:10:46Z",
+      "side": 1,
+      "message": "Yeah let\u0027s see how the WestWorld integration evolves, but I agree that pushing chunks to the consumer should be easily doable.",
+      "parentUuid": "5e6280f0_4bb0030c",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c20762ca_cb95f8e4",
         "filename": "protos/tracing_service/data_source_config.proto",
         "patchSetId": 10
@@ -122,6 +236,30 @@
       "writtenOn": "2017-12-11T18:58:40Z",
       "side": 1,
       "message": "Not sure if we have that anywhere yet but we should specify/require this format for the data source names.",
+      "range": {
+        "startLine": 27,
+        "startChar": 37,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47c75268_40df6b99",
+        "filename": "protos/tracing_service/data_source_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:10:46Z",
+      "side": 1,
+      "message": "Yeah honestly right now I have no idea. I think once we sort out the UID trusted mapping we will be able to have clearer ideas on this.",
+      "parentUuid": "c20762ca_cb95f8e4",
       "range": {
         "startLine": 27,
         "startChar": 37,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "1556385c_d658fffe",
+        "filename": "protos/tracing_service/data_source_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:10:46Z",
+      "side": 1,
+      "message": "I couldn\u0027t come up with a reasonable way to avoid maps lookups for each page in the service, which is a bit undesirable.",
+      "parentUuid": "50291199_92cab7d5",
+      "range": {
+        "startLine": 33,
+        "startChar": 56,
+        "endLine": 33,
+        "endChar": 64
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7148a777_1c9864f8",
         "filename": "protos/tracing_service/trace_config.proto",
         "patchSetId": 10
@@ -177,6 +339,30 @@
       "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5efdbc42_6bf18002",
+        "filename": "protos/tracing_service/trace_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:10:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7148a777_1c9864f8",
+      "range": {
+        "startLine": 37,
+        "startChar": 35,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "5d11e0ae_405418f5",
+        "filename": "protos/tracing_service/trace_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:10:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2b25383_ef5a4f71",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "669a8cdd_ec50985c",
         "filename": "protos/tracing_service/trace_config.proto",
         "patchSetId": 10
@@ -223,6 +433,30 @@
       "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2be6033_03c4b4fe",
+        "filename": "protos/tracing_service/trace_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:10:46Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "669a8cdd_ec50985c",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
