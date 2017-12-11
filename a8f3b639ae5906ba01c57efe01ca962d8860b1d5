@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7cfaaaf_92498db0",
+        "filename": "include/perfetto/tracing/core/data_source_config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-11T18:58:40Z",
+      "side": 1,
+      "message": "Looks like there\u0027s an extra blank line at the start of these gen\u0027d files.",
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a772a45_49bb4c6e",
+        "filename": "protos/tracing_service/consumer_port.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-11T18:58:40Z",
+      "side": 1,
+      "message": "Did you mean to leave this here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5385cd7_62ed1310",
+        "filename": "protos/tracing_service/consumer_port.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-11T18:58:40Z",
+      "side": 1,
+      "message": "This could use a little more documentation about the expected flow. For instance can I StopTracing and then ReadBuffers? How do I know I\u0027ve read all the buffers? Can I make two calls to ReadBuffers if the first hasn\u0027t replied yet?",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a772a84_1c1c99f6",
+        "filename": "protos/tracing_service/consumer_port.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-11T18:58:40Z",
+      "side": 1,
+      "message": "Is it worth [default \u003d true] to make this a little less error-prone? Or maybe the semantic should be that if we have no data_source_names then everything gets disabled?",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6280f0_4bb0030c",
+        "filename": "protos/tracing_service/consumer_port.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-11T18:58:40Z",
+      "side": 1,
+      "message": "It seems like adding chunk support would be easy enough that we should just do it. In general it feels like the consumer is going to be running on more powerful hardware so moving the problem there seems reasonable. In any case happy to leave this as a TODO for now.",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c20762ca_cb95f8e4",
+        "filename": "protos/tracing_service/data_source_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-11T18:58:40Z",
+      "side": 1,
+      "message": "Not sure if we have that anywhere yet but we should specify/require this format for the data source names.",
+      "range": {
+        "startLine": 27,
+        "startChar": 37,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50291199_92cab7d5",
+        "filename": "protos/tracing_service/data_source_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-11T18:58:40Z",
+      "side": 1,
+      "message": "Is there a way to avoid sending it to the producer in the first place? Maybe not worth it.",
+      "range": {
+        "startLine": 33,
+        "startChar": 56,
+        "endLine": 33,
+        "endChar": 64
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7148a777_1c9864f8",
+        "filename": "protos/tracing_service/trace_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-11T18:58:40Z",
+      "side": 1,
+      "message": "typo: sporadically",
+      "range": {
+        "startLine": 37,
+        "startChar": 35,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2b25383_ef5a4f71",
+        "filename": "protos/tracing_service/trace_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-11T18:58:40Z",
+      "side": 1,
+      "message": "typo: multiple",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "669a8cdd_ec50985c",
+        "filename": "protos/tracing_service/trace_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-11T18:58:40Z",
+      "side": 1,
+      "message": "s/which/whose/ name matches\n\nNot clear what name this means -- process name? Does it need to be an exact match?",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "a8f3b639ae5906ba01c57efe01ca962d8860b1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
