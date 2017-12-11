@@ -73,6 +73,29 @@
       "revId": "1c3c9634e130ccd112c97028ba17195f4d689eee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1730f4d7_8b976d58",
+        "filename": "project.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T19:03:50Z",
+      "side": 1,
+      "message": "I think there is no need to restrict these",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 35
+      },
+      "revId": "1c3c9634e130ccd112c97028ba17195f4d689eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
