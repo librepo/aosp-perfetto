@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e2466309_a845eb74",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:18:45Z",
+      "side": 1,
+      "message": "Reworded as \"add a test\". I think should be fine, but want to test it properly.",
+      "parentUuid": "29176782_05a1d4b5",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "560443bb649dfd19e826198ba87905649682b39c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60bfbaee_1fd0a96f",
         "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "30a73d9c_28eafb22",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60bfbaee_1fd0a96f",
+      "range": {
+        "startLine": 111,
+        "startChar": 55,
+        "endLine": 111,
+        "endChar": 63
+      },
+      "revId": "560443bb649dfd19e826198ba87905649682b39c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d63fec6c_ee738f34",
         "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-11T18:28:58Z",
       "side": 1,
       "message": "Is it worth trying to keep this buffer around? Perhaps a TODO?",
+      "range": {
+        "startLine": 124,
+        "startChar": 27,
+        "endLine": 124,
+        "endChar": 40
+      },
+      "revId": "560443bb649dfd19e826198ba87905649682b39c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "693c711a_689782b0",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:18:45Z",
+      "side": 1,
+      "message": "Yeah added a todo (there is a matching one somewhere else). I have to figure out something here to keep the log buffer refcounted safely as long as we read and stream responses.",
+      "parentUuid": "d63fec6c_ee738f34",
       "range": {
         "startLine": 124,
         "startChar": 27,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c92d8d21_118ba957",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:18:45Z",
+      "side": 1,
+      "message": "copy/paste euforia. Yeah this has no reply really.",
+      "parentUuid": "737a44be_b622afd5",
+      "range": {
+        "startLine": 146,
+        "startChar": 55,
+        "endLine": 146,
+        "endChar": 63
+      },
+      "revId": "560443bb649dfd19e826198ba87905649682b39c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7c00a0f_2c3febae",
         "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.h",
         "patchSetId": 6
@@ -105,6 +201,30 @@
       "writtenOn": "2017-12-11T18:28:58Z",
       "side": 1,
       "message": "nit: Let\u0027s have names on TODOs (.cc file too).",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "560443bb649dfd19e826198ba87905649682b39c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63bd98e1_c319c6b1",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-11T23:18:45Z",
+      "side": 1,
+      "message": "I almost risked to sacrifice an extra line for this ! Done.",
+      "parentUuid": "a7c00a0f_2c3febae",
       "range": {
         "startLine": 74,
         "startChar": 5,
