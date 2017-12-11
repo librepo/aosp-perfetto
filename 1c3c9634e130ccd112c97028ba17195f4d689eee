@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ad502f6_5d66116a",
+        "filename": "project.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2017-12-11T18:56:26Z",
+      "side": 1,
+      "message": "Can this be restricted to a smaller subset, or is this intentional?",
+      "range": {
+        "startLine": 6,
+        "startChar": 20,
+        "endLine": 6,
+        "endChar": 21
+      },
+      "revId": "1c3c9634e130ccd112c97028ba17195f4d689eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1c5c419_e4ab3ab6",
+        "filename": "project.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2017-12-11T18:56:26Z",
+      "side": 1,
+      "message": "Redundant.  Android Maintainers already have -2..+2 here.  If the goal is to disallow them to vote +2 you need exclusive access.",
+      "revId": "1c3c9634e130ccd112c97028ba17195f4d689eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfe0244_70bb099a",
+        "filename": "project.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2017-12-11T18:56:26Z",
+      "side": 1,
+      "message": "The ticket didn\u0027t ask for this.",
+      "revId": "1c3c9634e130ccd112c97028ba17195f4d689eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7062032e_9d4500dd",
+        "filename": "project.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2017-12-11T18:56:26Z",
+      "side": 1,
+      "message": "Unless TreeHugger is not enabled for the branch, this is not needed.",
+      "revId": "1c3c9634e130ccd112c97028ba17195f4d689eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
