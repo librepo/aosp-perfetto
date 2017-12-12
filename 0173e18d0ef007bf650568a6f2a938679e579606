@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "ee238bc5_1c90f960",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T12:32:04Z",
+      "side": 1,
+      "message": "Do you need this? I think it is already checked on line 226.",
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0eaa7b8a_84b1f02f",
         "filename": "tools/gen_android_bp",
         "patchSetId": 9
@@ -64,6 +81,92 @@
         "startChar": 23,
         "endLine": 101,
         "endChar": 27
+      },
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "949e07a0_308e363d",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T12:32:04Z",
+      "side": 1,
+      "message": "I can\u0027t quite tell but maybe it would be easier to use argparse to parse this rather than doing it by hand.",
+      "range": {
+        "startLine": 309,
+        "startChar": 14,
+        "endLine": 309,
+        "endChar": 17
+      },
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb1aede_d2447b35",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T12:32:04Z",
+      "side": 1,
+      "message": "micro-nit: _, plugin \u003d os.path.split(args[i]) is one less character and a tiny bit more readable.",
+      "range": {
+        "startLine": 316,
+        "startChar": 12,
+        "endLine": 316,
+        "endChar": 47
+      },
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "300669ea_2c806e81",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T12:32:04Z",
+      "side": 1,
+      "message": "micro-nit: dito here",
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "407bbb3b_d7e7df64",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T12:32:04Z",
+      "side": 1,
+      "message": "nit: I think strictly you don\u0027t need the False since target.get(\u0027testonly\u0027) returns None is \u0027testonly\u0027 is missing.",
+      "range": {
+        "startLine": 378,
+        "startChar": 36,
+        "endLine": 378,
+        "endChar": 41
       },
       "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
