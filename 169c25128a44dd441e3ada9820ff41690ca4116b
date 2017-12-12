@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5567f045_11defebe",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-12T14:33:23Z",
+      "side": 1,
+      "message": "I think you don\u0027t need this and theis should have the same behavior of the one below (% |end| here being @ start+16)",
+      "range": {
+        "startLine": 275,
+        "startChar": 6,
+        "endLine": 278,
+        "endChar": 23
+      },
+      "revId": "169c25128a44dd441e3ada9820ff41690ca4116b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9c254d2_1f0d19ba",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-12T14:33:23Z",
+      "side": 1,
+      "message": "ReadVarInt is IMHO a misleading name as it sounds it expects the source data to be a varint.\nSomething like ReadIntAndEncodeAsVarInt? or just ReadIntoVarInt? or something in between?",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 24
+      },
+      "revId": "169c25128a44dd441e3ada9820ff41690ca4116b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1478135_ac0360c8",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-12T14:33:23Z",
+      "side": 1,
+      "message": "swap these two so the output argument (|out|) is last",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 40
+      },
+      "revId": "169c25128a44dd441e3ada9820ff41690ca4116b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f5ebca4_8631b0b2",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-12T14:33:23Z",
+      "side": 1,
+      "message": "Is this not doing any bound check? does the caller have them?",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 10
+      },
+      "revId": "169c25128a44dd441e3ada9820ff41690ca4116b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d469e576_eaa8da2f",
+        "filename": "src/ftrace_reader/event_info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-12T14:33:23Z",
+      "side": 1,
+      "message": "Mostly name bikeshedding, but when I saw \"consuming\" strategy I though it was something about draining vs keeping the ftrace buffer intact. Maybe TranslationStrategy / CastStrategy / TypeConversion ?\nAlso add a comment to specify which half is the proto and which half is the ftrace type",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "169c25128a44dd441e3ada9820ff41690ca4116b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "766add0b_dbcb76fc",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-12T14:33:23Z",
+      "side": 1,
+      "message": "I\u0027d probably call this something like |fields_end|",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "169c25128a44dd441e3ada9820ff41690ca4116b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189c0072_c6efe984",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-12T14:33:23Z",
+      "side": 1,
+      "message": "just add a comment to make clear in which case we can end up here",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 32
+      },
+      "revId": "169c25128a44dd441e3ada9820ff41690ca4116b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0aeff0a_ea4440d5",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-12T14:33:23Z",
+      "side": 1,
+      "message": "and this |common_fields_end|",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 25
+      },
+      "revId": "169c25128a44dd441e3ada9820ff41690ca4116b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
