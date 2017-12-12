@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b1138763_882e700a",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-12T18:37:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5a19b09_971373d4",
+      "range": {
+        "startLine": 16,
+        "startChar": 59,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee238bc5_1c90f960",
         "filename": "tools/gen_android_bp",
         "patchSetId": 9
@@ -39,6 +63,24 @@
       "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a909a98c_42cc6f07",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-12T18:37:36Z",
+      "side": 1,
+      "message": "Ah, left-over from an earlier refactor -- thanks!",
+      "parentUuid": "ee238bc5_1c90f960",
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "506f162e_07937ba7",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-12T18:37:36Z",
+      "side": 1,
+      "message": "Ah, somehow I got that mixed with not needing the entire full library. Let me drop this comment.",
+      "parentUuid": "0eaa7b8a_84b1f02f",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 73
+      },
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2be6a7d_b25b06de",
         "filename": "tools/gen_android_bp",
         "patchSetId": 9
@@ -85,6 +151,30 @@
       "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2b3d327_355aa8c2",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-12T18:37:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2be6a7d_b25b06de",
+      "range": {
+        "startLine": 101,
+        "startChar": 23,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "540412a9_a1687b3d",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-12T18:37:36Z",
+      "side": 1,
+      "message": "I was idly wondering that while writing this and you convinced me to try it. It\u0027s much nicer now, thanks!",
+      "parentUuid": "949e07a0_308e363d",
+      "range": {
+        "startLine": 309,
+        "startChar": 14,
+        "endLine": 309,
+        "endChar": 17
+      },
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcb1aede_d2447b35",
         "filename": "tools/gen_android_bp",
         "patchSetId": 9
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "c3caa14e_430de28e",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-12T18:37:36Z",
+      "side": 1,
+      "message": "Great idea, done.",
+      "parentUuid": "fcb1aede_d2447b35",
+      "range": {
+        "startLine": 316,
+        "startChar": 12,
+        "endLine": 316,
+        "endChar": 47
+      },
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "300669ea_2c806e81",
         "filename": "tools/gen_android_bp",
         "patchSetId": 9
@@ -148,6 +286,24 @@
       "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dadf3cb_724c4aec",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-12T18:37:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "300669ea_2c806e81",
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "0b8b9105_1e387cbf",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-12T18:37:36Z",
+      "side": 1,
+      "message": "Hmm, my python is getting rusty :)",
+      "parentUuid": "407bbb3b_d7e7df64",
+      "range": {
+        "startLine": 378,
+        "startChar": 36,
+        "endLine": 378,
+        "endChar": 41
+      },
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4986f9a_13cc140d",
         "filename": "tools/gen_android_bp",
         "patchSetId": 9
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "636b9a8a_912f4380",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-12T18:37:36Z",
+      "side": 1,
+      "message": "D\u0027oh, that\u0027s nicer, thanks.",
+      "parentUuid": "b4986f9a_13cc140d",
+      "range": {
+        "startLine": 463,
+        "startChar": 13,
+        "endLine": 463,
+        "endChar": 14
+      },
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b15792c7_431e9127",
         "filename": "tools/gen_android_bp",
         "patchSetId": 9
@@ -217,6 +421,30 @@
       "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb548f4_08e67a52",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-12T18:37:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b15792c7_431e9127",
+      "range": {
+        "startLine": 481,
+        "startChar": 48,
+        "endLine": 481,
+        "endChar": 49
+      },
+      "revId": "0173e18d0ef007bf650568a6f2a938679e579606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
