@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ab59f925_76de94a5",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T15:19:36Z",
+      "side": 1,
+      "message": "discussed offline",
+      "parentUuid": "394a0696_fcb54b40",
+      "range": {
+        "startLine": 282,
+        "startChar": 5,
+        "endLine": 288,
+        "endChar": 14
+      },
+      "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a2234c2_694bc89c",
         "filename": "src/ftrace_reader/cpu_reader.cc",
         "patchSetId": 3
@@ -92,6 +116,30 @@
       "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00cbab71_1f1d6a14",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T15:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a2234c2_694bc89c",
+      "range": {
+        "startLine": 297,
+        "startChar": 1,
+        "endLine": 297,
+        "endChar": 21
+      },
+      "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
