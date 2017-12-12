@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f8812f8_049ad3e9",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T15:05:35Z",
+      "side": 1,
+      "message": "Handled in a follow up I\u0027ll upload shortly, I\u0027ll leave this for now to save on rebases.",
+      "parentUuid": "226c2e95_41116910",
+      "range": {
+        "startLine": 232,
+        "startChar": 11,
+        "endLine": 232,
+        "endChar": 32
+      },
+      "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "394a0696_fcb54b40",
         "filename": "src/ftrace_reader/cpu_reader.cc",
         "patchSetId": 3
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "347d590e_a02b2e96",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T15:05:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2e665b0_c371f370",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 50
+      },
+      "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0114a18_05faaa12",
         "filename": "src/ftrace_reader/cpu_reader.h",
         "patchSetId": 3
@@ -114,6 +162,30 @@
       "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e96e796d_5cf1a0c6",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T15:05:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0114a18_05faaa12",
+      "range": {
+        "startLine": 98,
+        "startChar": 25,
+        "endLine": 99,
+        "endChar": 59
+      },
+      "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +235,54 @@
     },
     {
       "key": {
+        "uuid": "67d59ea5_c26ae3f5",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T15:05:35Z",
+      "side": 1,
+      "message": "I think I\u0027ve leave it as it, I think I\u0027m more likely to footgun myself if I template the methods separately.",
+      "parentUuid": "2eae17be_1315ad0c",
+      "range": {
+        "startLine": 73,
+        "startChar": 28,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92184595_a5c71adf",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T15:05:35Z",
+      "side": 1,
+      "message": "Thanks, done!",
+      "parentUuid": "2642d1b5_74be5062",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3eef1fd2_a2f3fc99",
         "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
         "patchSetId": 3
@@ -183,6 +303,30 @@
       "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8b80e9d_1ac2db44",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T15:05:35Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "3eef1fd2_a2f3fc99",
+      "range": {
+        "startLine": 179,
+        "startChar": 18,
+        "endLine": 179,
+        "endChar": 21
+      },
+      "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "0abce950_320679db",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T15:05:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b00d324_8f7d17d0",
+      "range": {
+        "startLine": 183,
+        "startChar": 29,
+        "endLine": 183,
+        "endChar": 39
+      },
+      "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "896b4c6e_081cfca7",
         "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
         "patchSetId": 3
@@ -229,6 +397,30 @@
       "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fc7ae8d_653a4fcf",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-12T15:05:35Z",
+      "side": 1,
+      "message": "Done :P",
+      "parentUuid": "896b4c6e_081cfca7",
+      "range": {
+        "startLine": 224,
+        "startChar": 18,
+        "endLine": 224,
+        "endChar": 19
+      },
+      "revId": "cf4876d73ffff06f77a844ae27324de3e1569d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
