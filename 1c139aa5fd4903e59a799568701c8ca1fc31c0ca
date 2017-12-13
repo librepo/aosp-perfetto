@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4c03db1_72f26f76",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-13T15:24:01Z",
+      "side": 1,
+      "message": "I\u0027d create this under os.path.join(repo_root(), \u0027out\u0027, \u0027tmp.gen_android_bp\u0027)\nChrome has a bunch of scripts that run at build time that depend on the output directory to be precisely two levels down in out/xxx. I can see that we might end up doing the same at some point.",
+      "range": {
+        "startLine": 470,
+        "startChar": 4,
+        "endLine": 470,
+        "endChar": 28
+      },
+      "revId": "1c139aa5fd4903e59a799568701c8ca1fc31c0ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
