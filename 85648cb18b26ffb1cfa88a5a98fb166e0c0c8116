@@ -355,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "c7dab31f_f6ae7606",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-13T18:14:17Z",
+      "side": 1,
+      "message": "Just tried, no dice, I think in that case field will equal 1 past the end of |fields| which is equal to fields.end()?",
+      "parentUuid": "f22281fb_06e84dfc",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f80768a_44067c65",
         "filename": "src/ftrace_reader/proto_translation_table.h",
         "patchSetId": 3
