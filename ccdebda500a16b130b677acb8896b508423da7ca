@@ -22,6 +22,30 @@
       "revId": "ccdebda500a16b130b677acb8896b508423da7ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "010b2ca4_d83c4e26",
+        "filename": "src/traced/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-13T13:47:03Z",
+      "side": 1,
+      "message": "Oops, copy-paste error, removed.",
+      "parentUuid": "bf86fe26_9df687b8",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "ccdebda500a16b130b677acb8896b508423da7ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
