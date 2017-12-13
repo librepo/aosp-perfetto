@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "f22281fb_06e84dfc",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-13T18:02:27Z",
+      "side": 1,
+      "message": "Ahh I see. Maybe if |fields| was a precisely N sized array (call reserve() ahead of time do doesn\u0027t have extra capacity) and you remove the very last element that would have got stuck?",
+      "parentUuid": "4a8a9f65_c6d8bfde",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f80768a_44067c65",
         "filename": "src/ftrace_reader/proto_translation_table.h",
         "patchSetId": 3
