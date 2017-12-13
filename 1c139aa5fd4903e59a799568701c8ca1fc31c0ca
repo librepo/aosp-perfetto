@@ -22,6 +22,30 @@
       "revId": "1c139aa5fd4903e59a799568701c8ca1fc31c0ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "807e4f22_109e06cf",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-13T19:22:57Z",
+      "side": 1,
+      "message": "Ahh, good point, that\u0027s likely to blow up at some point. Fixed.",
+      "parentUuid": "f4c03db1_72f26f76",
+      "range": {
+        "startLine": 470,
+        "startChar": 4,
+        "endLine": 470,
+        "endChar": 28
+      },
+      "revId": "1c139aa5fd4903e59a799568701c8ca1fc31c0ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
