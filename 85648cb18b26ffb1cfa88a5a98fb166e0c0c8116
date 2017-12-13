@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6a947a27_c5cca26d",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-13T13:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0327d722_8151b745",
+      "range": {
+        "startLine": 249,
+        "startChar": 6,
+        "endLine": 249,
+        "endChar": 24
+      },
+      "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f25c46f1_e49a4aba",
         "filename": "src/ftrace_reader/cpu_reader.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e4f7c6_a78f3f62",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-13T13:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f25c46f1_e49a4aba",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 17
+      },
+      "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f9f20dfb_863d9d5b",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-13T13:42:07Z",
+      "side": 1,
+      "message": "no worries, thanks! :)",
+      "parentUuid": "455b5f65_e2ed331a",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4ba12c5_571017e3",
         "filename": "src/ftrace_reader/event_info_unittest.cc",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0650474f_51e3011d",
+        "filename": "src/ftrace_reader/event_info_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-13T13:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4ba12c5_571017e3",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ab0d9b2b_bf1b7887",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-13T13:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3b78785_b79ace61",
+      "range": {
+        "startLine": 66,
+        "startChar": 21,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35b22e98_8c876f1a",
         "filename": "src/ftrace_reader/proto_translation_table.cc",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "d2b97c84_d6bbbd4c",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-13T13:42:07Z",
+      "side": 1,
+      "message": "Added comments here and above.",
+      "parentUuid": "35b22e98_8c876f1a",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a01f9336_6f756b6e",
         "filename": "src/ftrace_reader/proto_translation_table.cc",
         "patchSetId": 3
@@ -151,6 +295,30 @@
       "writtenOn": "2017-12-13T12:20:38Z",
       "side": 1,
       "message": "I think here you are missing a field \u003d (field \u003d fields-\u003eerase(...)), otherwise you\u0027ll get stuck into this loop.\nAlso add a test (that hopefully would have hanged here) to check the case of fields not found.",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a8a9f65_c6d8bfde",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-13T13:42:07Z",
+      "side": 1,
+      "message": "Nice spot! I actually had a test for the field not found case already but it passed :(\nAlthough field is technically invalid after erase(field) in practice we don\u0027t realloc the vector but we do shuffle all the elements down one leaving field pointing at the correct element... I beefed up the test a bit but it still wouldn\u0027t have caught this, I\u0027m not sure how to test this better.",
+      "parentUuid": "a01f9336_6f756b6e",
       "range": {
         "startLine": 88,
         "startChar": 6,
@@ -183,6 +351,30 @@
       "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a28d7fd_12f73075",
+        "filename": "src/ftrace_reader/proto_translation_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-13T13:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f80768a_44067c65",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "85648cb18b26ffb1cfa88a5a98fb166e0c0c8116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
