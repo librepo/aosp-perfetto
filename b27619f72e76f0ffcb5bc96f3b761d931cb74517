@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e8cb368_ed9286a2",
+        "filename": "Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-12-14T22:21:43Z",
+      "side": 1,
+      "message": "These should just be genrule, not cc_genrule (which is when you need to have object files as inputs).\n\nReally the .proto files should just be added to your source list -- we\u0027ll automatically call aprotoc as necessary.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "b27619f72e76f0ffcb5bc96f3b761d931cb74517",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b80a45b_89da7485",
+        "filename": "Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-12-14T22:21:43Z",
+      "side": 1,
+      "message": "If you\u0027re going to be using aprotoc manually, you also need to specify a depfile:\n\n  cmd: \".... --dependency_out\u003d$(depfile)\",\n  depfile: true,",
+      "range": {
+        "startLine": 26,
+        "startChar": 142,
+        "endLine": 26,
+        "endChar": 144
+      },
+      "revId": "b27619f72e76f0ffcb5bc96f3b761d931cb74517",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
