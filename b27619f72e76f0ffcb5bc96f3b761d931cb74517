@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b373ad5_a0024d7c",
+        "filename": "Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-15T10:55:49Z",
+      "side": 1,
+      "message": "Sorry, the Android.bp documentation didn\u0027t make the distinction clear. I\u0027ll land a patch to switch to genrules.\n\nI originally tried to use the .proto files directly but ran into this problem: https://b.corp.google.com/issues/70704330",
+      "parentUuid": "0e8cb368_ed9286a2",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "b27619f72e76f0ffcb5bc96f3b761d931cb74517",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b80a45b_89da7485",
         "filename": "Android.bp",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-14T22:21:43Z",
       "side": 1,
       "message": "If you\u0027re going to be using aprotoc manually, you also need to specify a depfile:\n\n  cmd: \".... --dependency_out\u003d$(depfile)\",\n  depfile: true,",
+      "range": {
+        "startLine": 26,
+        "startChar": 142,
+        "endLine": 26,
+        "endChar": 144
+      },
+      "revId": "b27619f72e76f0ffcb5bc96f3b761d931cb74517",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c35c3c00_534492eb",
+        "filename": "Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-15T10:55:49Z",
+      "side": 1,
+      "message": "Ah thanks, let me fix that too.",
+      "parentUuid": "0b80a45b_89da7485",
       "range": {
         "startLine": 26,
         "startChar": 142,
