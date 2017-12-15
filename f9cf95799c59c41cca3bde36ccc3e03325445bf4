@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9e4af70b_3aa52800",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-15T12:28:38Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "cd03d30b_a0f41873",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "f9cf95799c59c41cca3bde36ccc3e03325445bf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7731def_18772327",
         "filename": "src/ftrace_reader/proto_translation_table.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-15T11:50:56Z",
       "side": 1,
       "message": "maybe add a comment explaining why we don\u0027t care about the actual \\d+ part (e.g., 16)?",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "f9cf95799c59c41cca3bde36ccc3e03325445bf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "686551b1_e6b70c3c",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-15T12:28:38Z",
+      "side": 1,
+      "message": "Done, thanks! :)",
+      "parentUuid": "d7731def_18772327",
       "range": {
         "startLine": 118,
         "startChar": 2,
