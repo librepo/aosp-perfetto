@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91ddef89_e1055f7b",
+        "filename": "include/perfetto/protozero/protozero_message.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-15T11:53:16Z",
+      "side": 1,
+      "message": "Does this and size_ have different types on purpose?",
+      "range": {
+        "startLine": 185,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 10
+      },
+      "revId": "ffe27abe5ad6350f650a4b9647ec25c72b8d8132",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d79636b_c1494334",
+        "filename": "include/perfetto/protozero/protozero_message.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-15T11:53:16Z",
+      "side": 1,
+      "message": "Just checking: this is supposed to be uint8_t?",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 9
+      },
+      "revId": "ffe27abe5ad6350f650a4b9647ec25c72b8d8132",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
