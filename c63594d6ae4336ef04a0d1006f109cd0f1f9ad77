@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcfe1722_c51b51db",
+        "filename": "src/traced/traced.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-15T17:31:47Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "c63594d6ae4336ef04a0d1006f109cd0f1f9ad77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
