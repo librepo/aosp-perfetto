@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dbf6002_b4f9b94e",
+        "filename": "src/tracing/core/id_allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-18T17:19:02Z",
+      "side": 1,
+      "message": "Think this correct but I found it a bit confusing. All the adjustments for the 1 indexed vector are quite painful, for example the loop is [0, max_) so num iterations\u003dmax_ but the valid Ids are [1, max_-1] \u003d\u003d [1, max_) so num spaces \u003d max_-1 so I think we check the first bit twice when all ids are taken. So the loop should be: IdType i \u003d 1; i \u003c max_; i++\n\nIt might be simpler to have the vector be zero based then:\nlast_id_ \u003d last_id_ \u003c max_ - 1 ? last_id_ + 1 : 1;\nBecomes:\nlast_id_ \u003d (last_id_ + 1) % max_;\nOn the other hand you have to +1 when returning in Allocate and -1 when Freeing which is almost as bad so up to you in the end.",
+      "revId": "2883b07ab6b88b3680637a96c2f0a306840542a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18f413d7_c949a186",
+        "filename": "src/tracing/core/id_allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-18T17:19:02Z",
+      "side": 1,
+      "message": "id \u003d\u003d 0 ||",
+      "revId": "2883b07ab6b88b3680637a96c2f0a306840542a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
