@@ -1,0 +1,464 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bcd4deb_e5f2dfdc",
+        "filename": "src/tracing/core/shared_memory_arbiter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "I\u0027m wondering if this lock is hiding some races in the Try* functions. Anyway let\u0027s revisit this.",
+      "range": {
+        "startLine": 50,
+        "startChar": 37,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b89c270_7f539a22",
+        "filename": "src/tracing/core/shared_memory_arbiter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "Eventually we might want to replace this with something smarter than a linear scan of the pages. Not really sure how contented this is going to be...",
+      "range": {
+        "startLine": 56,
+        "startChar": 40,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec20636e_fad041ee",
+        "filename": "src/tracing/core/shared_memory_arbiter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "I think this should be loaded before GetFreeChunks to make sure we\u0027re not seeing an old target buffer for a new page layout.",
+      "range": {
+        "startLine": 75,
+        "startChar": 66,
+        "endLine": 75,
+        "endChar": 70
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae0e344b_05a307fb",
+        "filename": "src/tracing/core/shared_memory_arbiter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "typo: chunks",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 98,
+        "endChar": 16
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30786f3d_272145a4",
+        "filename": "src/tracing/core/shared_memory_arbiter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "DCHECK GetChunkState() \u003d\u003d written?",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8547b51_ce5234f3",
+        "filename": "src/tracing/core/shared_memory_arbiter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "nit: This is redundant with checking if pages_to_notify_ is/was empty.",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 31
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fa6f93b_2e9568de",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "Idly wondering if this should be called ProducerSharedMemoryArbiter?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cbbeb07_629a16a9",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "Not sure what this refers to?",
+      "range": {
+        "startLine": 46,
+        "startChar": 38,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce69a1d0_92fa0219",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "Param is a vector of page indices?",
+      "range": {
+        "startLine": 49,
+        "startChar": 53,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bffc101_bd42e12a",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "typo: pages",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b07a8ea1_e8a187cb",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "Let\u0027s document the guarantees (always guaranteed to return a valid chunk?)",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e4bed6b_e8d43742",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "s/reorder//",
+      "range": {
+        "startLine": 72,
+        "startChar": 20,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6b33a2_523bef15",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "typo: instead",
+      "range": {
+        "startLine": 74,
+        "startChar": 21,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ce6905_7e4e2be4",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "Feels like this comment should be elsewhere? (When failing to get a chunk I presume?)",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 9
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25057487_9e5e7f91",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "std::make_unique",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 23
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2522c4e6_6a644aa3",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "I\u0027m wondering if for readability we should add a separate flag for starting_new_trace_packet_ instead of repurposing this?",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e3b8412_d0088588",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "s/to to/to/",
+      "range": {
+        "startLine": 79,
+        "startChar": 32,
+        "endLine": 79,
+        "endChar": 34
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43482583_76833561",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "typo: cur_chunk_",
+      "range": {
+        "startLine": 94,
+        "startChar": 32,
+        "endLine": 94,
+        "endChar": 41
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "533f97ab_ebc163c0",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 96,
+        "startChar": 31,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece4a2bf_2d313639",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:24:38Z",
+      "side": 1,
+      "message": "This is named a little confusingly if the current TracePacket in fact started from a previous chunk but spilled over to the current one. Not sure what would be a better name however...cur_buffer_start_?",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 28
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
