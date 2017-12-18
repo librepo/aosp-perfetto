@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "a297fb7d_c6545e4a",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "uber-nit: missing connector (unless you purposefully wanted to avoid ending a line with \\)",
+      "range": {
+        "startLine": 68,
+        "startChar": 56,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2babe260_11d79482",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Not really critical, but feels like memory usage / overhead should be mentioned below somehow too since making all the buffers bigger will fix all the items.",
+      "range": {
+        "startLine": 94,
+        "startChar": 45,
+        "endLine": 94,
+        "endChar": 53
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "638b908c_9cd7786a",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "typo: Producer",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba33d75_6cd7d79b",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "typo: choose",
+      "range": {
+        "startLine": 104,
+        "startChar": 37,
+        "endLine": 104,
+        "endChar": 42
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b5d6c2_ad3e142d",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "divider \u003d\u003e divisor",
+      "range": {
+        "startLine": 106,
+        "startChar": 62,
+        "endLine": 106,
+        "endChar": 69
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0392471_275afe84",
         "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
         "patchSetId": 13
@@ -42,6 +157,98 @@
         "startChar": 52,
         "endLine": 114,
         "endChar": 62
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d6cb74d_4a266ee3",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "typo: interleaved",
+      "range": {
+        "startLine": 114,
+        "startChar": 52,
+        "endLine": 114,
+        "endChar": 62
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33bf6c6e_2da5ee3f",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "typo: s/spawn across/span/",
+      "range": {
+        "startLine": 131,
+        "startChar": 21,
+        "endLine": 131,
+        "endChar": 26
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646e13ac_27ac7ded",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "typo: Chunk\u0027s (or just Chunk)",
+      "range": {
+        "startLine": 133,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 26
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a11329_1b6a56b5",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Maybe more like a nightmare :)",
+      "range": {
+        "startLine": 139,
+        "startChar": 65,
+        "endLine": 139,
+        "endChar": 70
       },
       "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -93,6 +300,121 @@
       "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77391926_5156c6d8",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "typo: TracePacket",
+      "range": {
+        "startLine": 149,
+        "startChar": 10,
+        "endLine": 149,
+        "endChar": 22
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a062f1d_147bd860",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "nit: kChunkWritten (below too)",
+      "range": {
+        "startLine": 168,
+        "startChar": 41,
+        "endLine": 168,
+        "endChar": 54
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd572bb6_1763180f",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "How much would we lose by making this align8? Thinking about SIMD streaming -- probably not really worth it in the end.",
+      "range": {
+        "startLine": 196,
+        "startChar": 7,
+        "endLine": 196,
+        "endChar": 13
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6362f911_d51ccac7",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "typo: rationale",
+      "range": {
+        "startLine": 204,
+        "startChar": 11,
+        "endLine": 204,
+        "endChar": 19
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c51bb3a3_12827b42",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "I don\u0027t think we mentioned alignment of the chunk offsets anywhere before this -- are they always tightly packed in the above configurations or are there gaps? Would be good to be explicit about it.",
+      "range": {
+        "startLine": 207,
+        "startChar": 72,
+        "endLine": 207,
+        "endChar": 76
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
@@ -190,6 +512,121 @@
     },
     {
       "key": {
+        "uuid": "5b82501e_15adb4a8",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "s/seq number/chunk id/ to keep terminology consistent.",
+      "range": {
+        "startLine": 226,
+        "startChar": 22,
+        "endLine": 226,
+        "endChar": 28
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4701e577_631ffc18",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Maybe something like kPageHeaderChunkShift etc. to make these a little more obvious?",
+      "range": {
+        "startLine": 245,
+        "startChar": 28,
+        "endLine": 245,
+        "endChar": 39
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd16a682_6869e77c",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Size or offset or both?",
+      "range": {
+        "startLine": 247,
+        "startChar": 28,
+        "endLine": 247,
+        "endChar": 43
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ada59ea8_b54cee74",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Drop a static assert somewhere?",
+      "range": {
+        "startLine": 252,
+        "startChar": 23,
+        "endLine": 252,
+        "endChar": 37
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960d10e9_554dbdfb",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Does this need to be atomic? If it\u0027s always read/written together |layout| then it doesn\u0027t seem like it needs to be.",
+      "range": {
+        "startLine": 273,
+        "startChar": 26,
+        "endLine": 273,
+        "endChar": 39
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b904b91c_98345315",
         "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
         "patchSetId": 13
@@ -237,6 +674,121 @@
     },
     {
       "key": {
+        "uuid": "2aaef74b_cad19bbe",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "typo: glued",
+      "range": {
+        "startLine": 306,
+        "startChar": 44,
+        "endLine": 306,
+        "endChar": 49
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb120592_b2f3765e",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Maybe that code is yet to come but we only ever write to this atomically and never read from it -- turn into a regular field?",
+      "range": {
+        "startLine": 318,
+        "startChar": 28,
+        "endLine": 318,
+        "endChar": 38
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba7735f1_b6d215c3",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "nit: packets_state?",
+      "range": {
+        "startLine": 319,
+        "startChar": 30,
+        "endLine": 319,
+        "endChar": 37
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4e8f1e2_92fe5d6e",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Comment seems out of date.",
+      "range": {
+        "startLine": 346,
+        "startChar": 7,
+        "endLine": 346,
+        "endChar": 14
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3235b698_ffd28d29",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "I\u0027d call this IncrementPacketCount because it involves atomics (same for set_flag below).",
+      "range": {
+        "startLine": 355,
+        "startChar": 9,
+        "endLine": 355,
+        "endChar": 31
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ba6ba89_c9674dee",
         "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
         "patchSetId": 13
@@ -277,6 +829,52 @@
         "startChar": 9,
         "endLine": 362,
         "endChar": 17
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1c7baf_befdcff7",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 374,
+        "startChar": 23,
+        "endLine": 374,
+        "endChar": 24
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a259237e_0892114e",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "uber-nit: \"Returns an invalid chunk\"",
+      "range": {
+        "startLine": 442,
+        "startChar": 16,
+        "endLine": 442,
+        "endChar": 24
       },
       "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -331,6 +929,29 @@
     },
     {
       "key": {
+        "uuid": "e0685b7f_5d9a29bf",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "GetChunkForReadingUnChecked?",
+      "range": {
+        "startLine": 470,
+        "startChar": 8,
+        "endLine": 470,
+        "endChar": 25
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d190305_4d738934",
         "filename": "src/tracing/core/shared_memory_abi.cc",
         "patchSetId": 13
@@ -372,6 +993,23 @@
         "endLine": 29,
         "endChar": 62
       },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f004539_dfc7cc5d",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "I assume this didn\u0027t work as a constexpr?",
       "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -425,6 +1063,121 @@
     },
     {
       "key": {
+        "uuid": "905bf3a5_83c0f02e",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "typo: without",
+      "range": {
+        "startLine": 68,
+        "startChar": 65,
+        "endLine": 68,
+        "endChar": 72
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561ad23f_c658cea3",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Seems like a DCHECK would be enough for these plus the ones below?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 16
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d75949_5e7b7c8a",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Call page_start() to get a DCHECK for the index.",
+      "range": {
+        "startLine": 108,
+        "startChar": 24,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee1415f3_cf55b4d5",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Can we DCHECK the chunk is acquired for reading?",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 14
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f268b3b_725f89e4",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Drop?",
+      "range": {
+        "startLine": 207,
+        "startChar": 27,
+        "endLine": 207,
+        "endChar": 42
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ec616a6_a1d92935",
         "filename": "src/tracing/core/shared_memory_abi.cc",
         "patchSetId": 13
@@ -469,6 +1222,98 @@
       "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5572cc23_6cc0e8ff",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "typo: transition",
+      "range": {
+        "startLine": 242,
+        "startChar": 65,
+        "endLine": 242,
+        "endChar": 76
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a5f757d_161f787e",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Not sure what this is referring to? Removing the divisions?",
+      "range": {
+        "startLine": 338,
+        "startChar": 48,
+        "endLine": 338,
+        "endChar": 59
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b2149f9_7707f478",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "Could also DCHECK that chunk_idx makes sense given the page\u0027s layout.",
+      "range": {
+        "startLine": 346,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 17
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc8b5f1b_aeea4630",
+        "filename": "src/tracing/core/shared_memory_abi_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T20:23:53Z",
+      "side": 1,
+      "message": "I\u0027d turn most of these ASSERTs into EXPECTs so the test doesn\u0027t halt on the first failure.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
