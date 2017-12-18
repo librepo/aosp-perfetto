@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9f6ff03_8cd96eac",
+        "filename": "src/tracing/core/id_allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:32:01Z",
+      "side": 1,
+      "message": "I hereby reserve the right to have a noogler project to rewrite this as an O(1) slab allocator :)",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "7d465e7e236733d060fa525b52013418b90889a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fea3452b_6eb5f414",
+        "filename": "src/tracing/core/id_allocator_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T21:32:01Z",
+      "side": 1,
+      "message": "ASSERT \u003d\u003e EXPECT",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "7d465e7e236733d060fa525b52013418b90889a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
