@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0575905_3ab1e387",
+        "filename": "include/perfetto/tracing/core/service.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:15:14Z",
+      "side": 1,
+      "message": "nit: linearization \u003d\u003e sequencing?",
+      "range": {
+        "startLine": 87,
+        "startChar": 67,
+        "endLine": 87,
+        "endChar": 80
+      },
+      "revId": "be05328385fd745c9c1447dc53964d3521746594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4151439d_6e3ccae1",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:15:14Z",
+      "side": 1,
+      "message": "Might be a good opportunity to drop some thread checkers to the other functions.",
+      "range": {
+        "startLine": 207,
+        "startChar": 10,
+        "endLine": 207,
+        "endChar": 16
+      },
+      "revId": "be05328385fd745c9c1447dc53964d3521746594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e368b2_39152534",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:15:14Z",
+      "side": 1,
+      "message": "Wondering if we should rename this to OnPagesComplete?",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "be05328385fd745c9c1447dc53964d3521746594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d508e8_6be38d4f",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:15:14Z",
+      "side": 1,
+      "message": "typo: stitching",
+      "range": {
+        "startLine": 113,
+        "startChar": 67,
+        "endLine": 113,
+        "endChar": 75
+      },
+      "revId": "be05328385fd745c9c1447dc53964d3521746594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "162cec1a_f44f2958",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:15:14Z",
+      "side": 1,
+      "message": "s/Producer/Consumer/",
+      "range": {
+        "startLine": 113,
+        "startChar": 46,
+        "endLine": 113,
+        "endChar": 54
+      },
+      "revId": "be05328385fd745c9c1447dc53964d3521746594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d67084e_f186f4e6",
+        "filename": "src/tracing/ipc/service/service_ipc_host_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:15:14Z",
+      "side": 1,
+      "message": "This seems a little tricksy -- why not just { Shutdown(); return false; } ?",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "be05328385fd745c9c1447dc53964d3521746594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
