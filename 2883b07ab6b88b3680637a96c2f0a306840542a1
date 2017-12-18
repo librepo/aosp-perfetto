@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "20173c67_c4e19d51",
+        "filename": "src/tracing/core/id_allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-18T18:38:31Z",
+      "side": 1,
+      "message": "Hmm I tried but that turned out to be even more confusing and buggy, so I went back :/\nI changed a bit the variable names to hopefully make it a bit clearer.",
+      "parentUuid": "7dbf6002_b4f9b94e",
+      "revId": "2883b07ab6b88b3680637a96c2f0a306840542a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18f413d7_c949a186",
         "filename": "src/tracing/core/id_allocator.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "2883b07ab6b88b3680637a96c2f0a306840542a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "044739b6_66f2480a",
+        "filename": "src/tracing/core/id_allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-18T18:38:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18f413d7_c949a186",
+      "revId": "2883b07ab6b88b3680637a96c2f0a306840542a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
