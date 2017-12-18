@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "def1fd50_07cba102",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:02:26Z",
+      "side": 1,
+      "message": "I think this is consistent with my earlier comment that this probably shouldn\u0027t be an atomic field.",
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9eb14aa_d106db5d",
+        "filename": "src/base/debug_crash_stack_trace.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:02:26Z",
+      "side": 1,
+      "message": "I hope we don\u0027t keep doubling this at this rate :)",
+      "range": {
+        "startLine": 118,
+        "startChar": 28,
+        "endLine": 118,
+        "endChar": 30
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "358bae67_980eec99",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:02:26Z",
+      "side": 1,
+      "message": "TODO: Return failure condition?",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad0a96dc_83debc40",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:02:26Z",
+      "side": 1,
+      "message": "Agreed -- should probably also factor this into ReadPages, ReadChunksInPage and ReadTracePacketsInChunk.",
+      "range": {
+        "startLine": 198,
+        "startChar": 42,
+        "endLine": 198,
+        "endChar": 51
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53155588_cb3ca47c",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:02:26Z",
+      "side": 1,
+      "message": "typo: bookkeep",
+      "range": {
+        "startLine": 199,
+        "startChar": 17,
+        "endLine": 199,
+        "endChar": 24
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454f3e47_54ec63f6",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:02:26Z",
+      "side": 1,
+      "message": "I guess this is only shared because we can\u0027t move it into the lambda?",
+      "range": {
+        "startLine": 223,
+        "startChar": 13,
+        "endLine": 223,
+        "endChar": 23
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31c5b1c_9beede9b",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:02:26Z",
+      "side": 1,
+      "message": "typo: stitching",
+      "range": {
+        "startLine": 230,
+        "startChar": 18,
+        "endLine": 230,
+        "endChar": 26
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d965a559_b0bd3387",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:02:26Z",
+      "side": 1,
+      "message": "false /*has_more*/",
+      "range": {
+        "startLine": 259,
+        "startChar": 73,
+        "endLine": 259,
+        "endChar": 78
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "400b3f27_75ff5c67",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:02:26Z",
+      "side": 1,
+      "message": "s/A/a/",
+      "range": {
+        "startLine": 292,
+        "startChar": 59,
+        "endLine": 292,
+        "endChar": 60
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bf26680_593efe2a",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:02:26Z",
+      "side": 1,
+      "message": "TODO: Make this configurable",
+      "range": {
+        "startLine": 147,
+        "startChar": 28,
+        "endLine": 147,
+        "endChar": 43
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9218e3a2_fa5b4794",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-18T22:02:26Z",
+      "side": 1,
+      "message": "s/read/reason/",
+      "range": {
+        "startLine": 203,
+        "startChar": 55,
+        "endLine": 203,
+        "endChar": 59
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
