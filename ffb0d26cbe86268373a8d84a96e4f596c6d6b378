@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "a0392471_275afe84",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-18T17:42:47Z",
+      "side": 1,
+      "message": "nit: typo: interleaved",
+      "range": {
+        "startLine": 114,
+        "startChar": 52,
+        "endLine": 114,
+        "endChar": 62
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c273e2f7_5e9243c9",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-18T17:42:47Z",
+      "side": 1,
+      "message": "nit: typo: TracePacket",
+      "range": {
+        "startLine": 149,
+        "startChar": 10,
+        "endLine": 149,
+        "endChar": 22
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0280597_ddd00685",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-18T17:42:47Z",
+      "side": 1,
+      "message": "Reserved as in escape hatch for in case we ever need to change this?",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 20
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f724c547_550baa60",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-18T17:42:47Z",
+      "side": 1,
+      "message": "uber-nit: extra space",
+      "range": {
+        "startLine": 220,
+        "startChar": 51,
+        "endLine": 220,
+        "endChar": 52
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b904b91c_98345315",
         "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
         "patchSetId": 13
@@ -18,6 +110,121 @@
         "startChar": 44,
         "endLine": 306,
         "endChar": 49
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba6ba89_c9674dee",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-18T17:42:47Z",
+      "side": 1,
+      "message": "I can\u0027t work out where this flags get unset, maybe the trace writer does it?",
+      "range": {
+        "startLine": 362,
+        "startChar": 9,
+        "endLine": 362,
+        "endChar": 17
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "519d63fa_6c3adf20",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-18T17:42:47Z",
+      "side": 1,
+      "message": "nit: typo: all",
+      "range": {
+        "startLine": 461,
+        "startChar": 51,
+        "endLine": 461,
+        "endChar": 54
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d190305_4d738934",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-18T17:42:47Z",
+      "side": 1,
+      "message": "nit: DCHECK(divider !\u003d 0)",
+      "range": {
+        "startLine": 29,
+        "startChar": 55,
+        "endLine": 29,
+        "endChar": 62
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75adaa03_84e36b7d",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-18T17:42:47Z",
+      "side": 1,
+      "message": "nit: typo: without",
+      "range": {
+        "startLine": 68,
+        "startChar": 65,
+        "endLine": 68,
+        "endChar": 72
+      },
+      "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec616a6_a1d92935",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-18T17:42:47Z",
+      "side": 1,
+      "message": "nit: typo: transition",
+      "range": {
+        "startLine": 242,
+        "startChar": 65,
+        "endLine": 242,
+        "endChar": 76
       },
       "revId": "ffb0d26cbe86268373a8d84a96e4f596c6d6b378",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
