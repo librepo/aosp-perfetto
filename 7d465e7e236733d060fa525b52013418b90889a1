@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a3ab59f_b0d9cd38",
+        "filename": "src/tracing/core/id_allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-18T23:00:05Z",
+      "side": 1,
+      "message": "Hah! Yeah honestly this could be way improved using __builtin_clz and similar. Not fully sure it\u0027s worth the effort though, this is not a fastpath.",
+      "parentUuid": "d9f6ff03_8cd96eac",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "7d465e7e236733d060fa525b52013418b90889a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fea3452b_6eb5f414",
         "filename": "src/tracing/core/id_allocator_unittest.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-18T21:32:01Z",
       "side": 1,
       "message": "ASSERT \u003d\u003e EXPECT",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "7d465e7e236733d060fa525b52013418b90889a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5360c9af_12e7b43b",
+        "filename": "src/tracing/core/id_allocator_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-18T23:00:05Z",
+      "side": 1,
+      "message": "uh. Done, although I just use ASSERT_* in tests. I just find the output easier to read rather than having to read all the failing asserts. Usually after the first one fails, the rest is a cascading effect of less relevant failures.",
+      "parentUuid": "fea3452b_6eb5f414",
       "range": {
         "startLine": 33,
         "startChar": 6,
