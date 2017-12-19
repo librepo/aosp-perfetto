@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ef91052_72b5bee0",
+        "filename": "include/perfetto/ftrace_reader/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T16:25:52Z",
+      "side": 1,
+      "message": "I think this is superfluos and the one you want to move instead is the one in src/ftrace_reader/BUILD.gn, were gtest_prod_config is just a dep and should be instead a public_deps.\nAt the end of the day, that is the one we depend from the outside",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "fde8420cb9a6dadfc5b34fadeabf43967577d163",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
