@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "905c286b_2fae6470",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-19T14:02:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17573489_f05f1d29",
+      "range": {
+        "startLine": 739,
+        "startChar": 4,
+        "endLine": 739,
+        "endChar": 35
+      },
+      "revId": "d2bab1a90dd16095f772fc570eecd5601b37d68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80b7a1f8_2f2b65e3",
         "filename": "src/tracing/BUILD.gn",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "d2bab1a90dd16095f772fc570eecd5601b37d68d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da2d1813_7c12760e",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2017-12-19T14:02:59Z",
+      "side": 1,
+      "message": "Good point, let\u0027s leave it as is.",
+      "parentUuid": "80b7a1f8_2f2b65e3",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "d2bab1a90dd16095f772fc570eecd5601b37d68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
