@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a30a39e_b9075387",
+        "filename": "src/tracing/core/shared_memory_arbiter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Well the most interesting races are between Producer and Service, which this lock doesn\u0027t help with.\nBut yeah, I think once we have this rolled into chrome (that has a better crash reporting story) we should try and see if it\u0027s feasible to remove this lock to unveil more races between several producers here.",
+      "parentUuid": "2bcd4deb_e5f2dfdc",
+      "range": {
+        "startLine": 50,
+        "startChar": 37,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b89c270_7f539a22",
         "filename": "src/tracing/core/shared_memory_arbiter.cc",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-18T21:24:38Z",
       "side": 1,
       "message": "Eventually we might want to replace this with something smarter than a linear scan of the pages. Not really sure how contented this is going to be...",
+      "range": {
+        "startLine": 56,
+        "startChar": 40,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c42f354_7a2a7c38",
+        "filename": "src/tracing/core/shared_memory_arbiter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Yeah. I think something with a bitmap to find free chunks for each target buffer or similar.added a todo",
+      "parentUuid": "5b89c270_7f539a22",
       "range": {
         "startLine": 56,
         "startChar": 40,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1722099a_6be385a3",
+        "filename": "src/tracing/core/shared_memory_arbiter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "This is just a speculation. If we end up reading a stable target_buffer, the TryAcquireChunkForWriting() below will fail (That\u0027s why we re-pass the tbuffer in input).\nAdded a comment to explain that, so we don\u0027t use tbuf for other purposes.",
+      "parentUuid": "ec20636e_fad041ee",
+      "range": {
+        "startLine": 75,
+        "startChar": 66,
+        "endLine": 75,
+        "endChar": 70
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae0e344b_05a307fb",
         "filename": "src/tracing/core/shared_memory_arbiter.cc",
         "patchSetId": 11
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b54c7313_cb9e54bb",
+        "filename": "src/tracing/core/shared_memory_arbiter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae0e344b_05a307fb",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 98,
+        "endChar": 16
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30786f3d_272145a4",
         "filename": "src/tracing/core/shared_memory_arbiter.cc",
         "patchSetId": 11
@@ -105,6 +201,30 @@
       "writtenOn": "2017-12-18T21:24:38Z",
       "side": 1,
       "message": "DCHECK GetChunkState() \u003d\u003d written?",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3108ded5_20ffe2fa",
+        "filename": "src/tracing/core/shared_memory_arbiter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "ReleaseChunkAsComplete does that dcheck",
+      "parentUuid": "30786f3d_272145a4",
       "range": {
         "startLine": 112,
         "startChar": 1,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "11f62acb_0ee9850d",
+        "filename": "src/tracing/core/shared_memory_arbiter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "ah true. fixed.",
+      "parentUuid": "d8547b51_ce5234f3",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 31
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fa6f93b_2e9568de",
         "filename": "src/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 11
@@ -151,6 +295,30 @@
       "writtenOn": "2017-12-18T21:24:38Z",
       "side": 1,
       "message": "Idly wondering if this should be called ProducerSharedMemoryArbiter?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97682ef7_9820d729",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Hah lol, if you scroll up some patcheset ago this was called precisely ProducerSMA (great minds think alike :P). I mostly renamed because:\n- the name was getting too uncomfortably long.\n- I use this also on the service, still to access the SMB shared between Service and Producer. It was a bit weird to see the Service including a class called ProducerX, although it was technically and conceptually correct. I figured out the right name would have been ServiceProducerSMA, but that was getting tooooo long.",
+      "parentUuid": "4fa6f93b_2e9568de",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "e2bd5f46_e68c6803",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "me neither. Whatever it was it\u0027s clearly no more :)",
+      "parentUuid": "2cbbeb07_629a16a9",
+      "range": {
+        "startLine": 46,
+        "startChar": 38,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce69a1d0_92fa0219",
         "filename": "src/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 11
@@ -197,6 +389,30 @@
       "writtenOn": "2017-12-18T21:24:38Z",
       "side": 1,
       "message": "Param is a vector of page indices?",
+      "range": {
+        "startLine": 49,
+        "startChar": 53,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebc97a32_adf164d5",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "yup added a comment inline in the arg",
+      "parentUuid": "ce69a1d0_92fa0219",
       "range": {
         "startLine": 49,
         "startChar": 53,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "37f97727_dde8d88f",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bffc101_bd42e12a",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b07a8ea1_e8a187cb",
         "filename": "src/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 11
@@ -252,6 +492,30 @@
       "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4eb9cf8_65c250a8",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Done\n\n\u003e always guaranteed to return a valid chunk?)\nyes",
+      "parentUuid": "b07a8ea1_e8a187cb",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "1b7e3fa1_d5c495b4",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e4bed6b_e8d43742",
+      "range": {
+        "startLine": 72,
+        "startChar": 20,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c6b33a2_523bef15",
         "filename": "src/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 11
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "7b7e595c_d08c7feb",
+        "filename": "src/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c6b33a2_523bef15",
+      "range": {
+        "startLine": 74,
+        "startChar": 21,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5ce6905_7e4e2be4",
         "filename": "src/tracing/core/trace_writer_impl.cc",
         "patchSetId": 11
@@ -312,6 +624,30 @@
       "writtenOn": "2017-12-18T21:24:38Z",
       "side": 1,
       "message": "Feels like this comment should be elsewhere? (When failing to get a chunk I presume?)",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 9
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb616db_303d0f3d",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Hmm no this is for the case of running out of TraceWriterID(s), e.g. trying to create \u003e 1024 writers. reworded comment.",
+      "parentUuid": "d5ce6905_7e4e2be4",
       "range": {
         "startLine": 50,
         "startChar": 5,
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "c229d5a3_8284a1e6",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "that requires C++14.",
+      "parentUuid": "25057487_9e5e7f91",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 23
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2522c4e6_6a644aa3",
         "filename": "src/tracing/core/trace_writer_impl.cc",
         "patchSetId": 11
@@ -358,6 +718,30 @@
       "writtenOn": "2017-12-18T21:24:38Z",
       "side": 1,
       "message": "I\u0027m wondering if for readability we should add a separate flag for starting_new_trace_packet_ instead of repurposing this?",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd0bed7d_577b9895",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Hmm but this is really the same flag, at best we can rename and change the bool state.\nThe only way we can realize if we are fragmenting is if we receive a GetNewBuffer() call when this variable is togled on line 87 (e.g., outside of this function).\nI tried that a while ago, but IMHO the code GetNewBuffer() reads more clearly with is_fragmenting rather than a negative equivalent (e.g. !is_starting...), and GetNewBuffer() function is more complex than this one (so unless we can come up with a name that works for both, I prefer a name that is slightly more awkward here, but less in GetNewBuffer()).",
+      "parentUuid": "2522c4e6_6a644aa3",
       "range": {
         "startLine": 68,
         "startChar": 2,
@@ -393,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "a223e5db_ac945633",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e3b8412_d0088588",
+      "range": {
+        "startLine": 79,
+        "startChar": 32,
+        "endLine": 79,
+        "endChar": 34
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43482583_76833561",
         "filename": "src/tracing/core/trace_writer_impl.h",
         "patchSetId": 11
@@ -413,6 +821,30 @@
       "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6012de7_95432409",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43482583_76833561",
+      "range": {
+        "startLine": 94,
+        "startChar": 32,
+        "endLine": 94,
+        "endChar": 41
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -459,6 +891,54 @@
       "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174757be_927ba0ce",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Right, I think that |cur_fragment_start_| is a bit better, given that the other variable is also called |fragmenting_packet_|",
+      "parentUuid": "ece4a2bf_2d313639",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 28
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f199f2e3_cd2e738f",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "533f97ab_ebc163c0",
+      "range": {
+        "startLine": 96,
+        "startChar": 31,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "10c8c0248a0a0288cfe90e905bf835ed282220aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
