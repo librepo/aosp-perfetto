@@ -22,6 +22,30 @@
       "revId": "fde8420cb9a6dadfc5b34fadeabf43967577d163",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d02902b5_b67c5c11",
+        "filename": "include/perfetto/ftrace_reader/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-19T16:40:24Z",
+      "side": 1,
+      "message": "Oops, done thanks!",
+      "parentUuid": "6ef91052_72b5bee0",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "fde8420cb9a6dadfc5b34fadeabf43967577d163",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
