@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f6c2beed_5626c6b4",
+        "filename": "include/perfetto/tracing/core/service.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0575905_3ab1e387",
+      "range": {
+        "startLine": 87,
+        "startChar": 67,
+        "endLine": 87,
+        "endChar": 80
+      },
+      "revId": "be05328385fd745c9c1447dc53964d3521746594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4151439d_6e3ccae1",
         "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "59c6c66e_2f003660",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4151439d_6e3ccae1",
+      "range": {
+        "startLine": 207,
+        "startChar": 10,
+        "endLine": 207,
+        "endChar": 16
+      },
+      "revId": "be05328385fd745c9c1447dc53964d3521746594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56e368b2_39152534",
         "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-18T22:15:14Z",
       "side": 1,
       "message": "Wondering if we should rename this to OnPagesComplete?",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "be05328385fd745c9c1447dc53964d3521746594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fddf8ace_ef736904",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:53:18Z",
+      "side": 1,
+      "message": "makes sense, done",
+      "parentUuid": "56e368b2_39152534",
       "range": {
         "startLine": 84,
         "startChar": 7,
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "3a95409b_e78b7e5e",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d508e8_6be38d4f",
+      "range": {
+        "startLine": 113,
+        "startChar": 67,
+        "endLine": 113,
+        "endChar": 75
+      },
+      "revId": "be05328385fd745c9c1447dc53964d3521746594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "315c4a6a_2bb62b20",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "162cec1a_f44f2958",
+      "range": {
+        "startLine": 113,
+        "startChar": 46,
+        "endLine": 113,
+        "endChar": 54
+      },
+      "revId": "be05328385fd745c9c1447dc53964d3521746594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d67084e_f186f4e6",
         "filename": "src/tracing/ipc/service/service_ipc_host_impl.cc",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2017-12-18T22:15:14Z",
       "side": 1,
       "message": "This seems a little tricksy -- why not just { Shutdown(); return false; } ?",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "be05328385fd745c9c1447dc53964d3521746594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65bbde7a_e204d48b",
+        "filename": "src/tracing/ipc/service/service_ipc_host_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T00:53:18Z",
+      "side": 1,
+      "message": "yeah agreed. was trying to save 4 poor extra lines.",
+      "parentUuid": "6d67084e_f186f4e6",
       "range": {
         "startLine": 56,
         "startChar": 11,
