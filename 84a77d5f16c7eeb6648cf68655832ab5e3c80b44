@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e89ccf67_0ceb8bf3",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T01:07:32Z",
+      "side": 1,
+      "message": "See my reply there. atomic here for relaxed fields is really to avoid awkward volatile, that have ill-defined semantic and keep tsan happy. no-atomic no-volatile would be too dangerous IMHO, because the compiler would then be allowed to assume that no other execution flow can possibly change the variable, which is not true on anything which is based on SHM",
+      "parentUuid": "def1fd50_07cba102",
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9eb14aa_d106db5d",
         "filename": "src/base/debug_crash_stack_trace.cc",
         "patchSetId": 8
@@ -30,6 +48,30 @@
       "writtenOn": "2017-12-18T22:02:26Z",
       "side": 1,
       "message": "I hope we don\u0027t keep doubling this at this rate :)",
+      "range": {
+        "startLine": 118,
+        "startChar": 28,
+        "endLine": 118,
+        "endChar": 30
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "736189ac_e05e79bb",
+        "filename": "src/base/debug_crash_stack_trace.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T01:07:32Z",
+      "side": 1,
+      "message": "lol. I start hating lambdas and std::functions for this reason.",
+      "parentUuid": "e9eb14aa_d106db5d",
       "range": {
         "startLine": 118,
         "startChar": 28,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "a4b8ad0b_4852b1e2",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T01:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "358bae67_980eec99",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad0a96dc_83debc40",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 8
@@ -76,6 +142,30 @@
       "writtenOn": "2017-12-18T22:02:26Z",
       "side": 1,
       "message": "Agreed -- should probably also factor this into ReadPages, ReadChunksInPage and ReadTracePacketsInChunk.",
+      "range": {
+        "startLine": 198,
+        "startChar": 42,
+        "endLine": 198,
+        "endChar": 51
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e42de8bc_0389052a",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T01:07:32Z",
+      "side": 1,
+      "message": "yeah.",
+      "parentUuid": "ad0a96dc_83debc40",
       "range": {
         "startLine": 198,
         "startChar": 42,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "32498370_8beb703c",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T01:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53155588_cb3ca47c",
+      "range": {
+        "startLine": 199,
+        "startChar": 17,
+        "endLine": 199,
+        "endChar": 24
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "454f3e47_54ec63f6",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 8
@@ -122,6 +236,30 @@
       "writtenOn": "2017-12-18T22:02:26Z",
       "side": 1,
       "message": "I guess this is only shared because we can\u0027t move it into the lambda?",
+      "range": {
+        "startLine": 223,
+        "startChar": 13,
+        "endLine": 223,
+        "endChar": 23
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6921f0f5_c4783bc8",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T01:07:32Z",
+      "side": 1,
+      "message": "yeah, added a comment. we\u0027ll have to wait for c++17 for that.",
+      "parentUuid": "454f3e47_54ec63f6",
       "range": {
         "startLine": 223,
         "startChar": 13,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "fb7d5f96_d2357907",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T01:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31c5b1c_9beede9b",
+      "range": {
+        "startLine": 230,
+        "startChar": 18,
+        "endLine": 230,
+        "endChar": 26
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d965a559_b0bd3387",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 8
@@ -177,6 +339,30 @@
       "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "590ab365_280baf00",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T01:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d965a559_b0bd3387",
+      "range": {
+        "startLine": 259,
+        "startChar": 73,
+        "endLine": 259,
+        "endChar": 78
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "d8a41a8b_7615312c",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T01:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "400b3f27_75ff5c67",
+      "range": {
+        "startLine": 292,
+        "startChar": 59,
+        "endLine": 292,
+        "endChar": 60
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bf26680_593efe2a",
         "filename": "src/tracing/core/service_impl.h",
         "patchSetId": 8
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "952a6c6a_3ad7858b",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T01:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bf26680_593efe2a",
+      "range": {
+        "startLine": 147,
+        "startChar": 28,
+        "endLine": 147,
+        "endChar": 43
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9218e3a2_fa5b4794",
         "filename": "src/tracing/core/service_impl.h",
         "patchSetId": 8
@@ -246,6 +480,30 @@
       "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fdad7be_7f586664",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-19T01:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9218e3a2_fa5b4794",
+      "range": {
+        "startLine": 203,
+        "startChar": 55,
+        "endLine": 203,
+        "endChar": 59
+      },
+      "revId": "84a77d5f16c7eeb6648cf68655832ab5e3c80b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
