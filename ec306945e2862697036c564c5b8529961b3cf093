@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9442d66_be317d48",
+        "filename": "cts/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-20T16:02:16Z",
+      "side": 1,
+      "message": "a src/ subdir inside cts IMHO adds more confusion. For a moment I thought this was to-level src.\nAlso this causes some inconsistency where the other things under cts/ don\u0027t have a src subdir.\nI\u0027d just go for cts/perfetto_cts.cc",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 8
+      },
+      "revId": "ec306945e2862697036c564c5b8529961b3cf093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7561cc1_ac9cf05e",
+        "filename": "cts/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-20T16:02:16Z",
+      "side": 1,
+      "message": "out of curiosity, can you include our static library defined in the blueprint file here (I think it should work)",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "ec306945e2862697036c564c5b8529961b3cf093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f9a5f3_3461bff5",
+        "filename": "cts/producer/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-20T16:02:16Z",
+      "side": 1,
+      "message": "nit: add a \\n before this.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "ec306945e2862697036c564c5b8529961b3cf093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8b764c_1733db5a",
+        "filename": "cts/producer/src/android/perfetto/producer/PerfettoProducerActivity.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-20T16:02:16Z",
+      "side": 1,
+      "message": "Just checking, this will then invoke some JNI code to wire up our cpp library right?",
+      "revId": "ec306945e2862697036c564c5b8529961b3cf093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68926f81_0ef2e1a3",
+        "filename": "cts/src/PerfettoTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-20T16:02:16Z",
+      "side": 1,
+      "message": "I\u0027d use the same style (Google / Chrome) that we used in the rest of the repo, that is: perfetto_test.cc",
+      "revId": "ec306945e2862697036c564c5b8529961b3cf093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
