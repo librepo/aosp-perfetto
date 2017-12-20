@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecfc6b63_96fdfcf0",
+        "filename": "include/perfetto/base/page_allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2017-12-20T12:12:56Z",
+      "side": 1,
+      "message": "I\u0027m not fully convinced: \ndata \u003d base::PageAllocator::Allocate(size, base::PageAllocator::unchecked);\nIs better than:\ndata \u003d base::PageAllocator::AllocateUnchecked(size);\n(or renaming, Allocate(size) to AllocateOrCrash(size))\nBut AllocateUnchecked is a pretty terrible name so up to you.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "a7db75b03d34d86e9475bd72166399efe98fa41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
