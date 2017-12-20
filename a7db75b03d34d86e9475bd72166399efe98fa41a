@@ -22,6 +22,30 @@
       "revId": "a7db75b03d34d86e9475bd72166399efe98fa41a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce278ba8_ebbe4552",
+        "filename": "include/perfetto/base/page_allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-20T12:49:50Z",
+      "side": 1,
+      "message": "Yeah you are definitely right. In the beginning it had more options (configuring the guard region size) but the I was left with just the unchecked.\nWent for AllocateMayFail().",
+      "parentUuid": "ecfc6b63_96fdfcf0",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "a7db75b03d34d86e9475bd72166399efe98fa41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
