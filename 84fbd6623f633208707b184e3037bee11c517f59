@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a946e36_6d1d6fd5",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2017-12-21T17:50:53Z",
+      "side": 1,
+      "message": "The logic below is a bit hard to follow. I understand the code below this if block is common across all constructors but I wonder if this could be refactored to an init function of some sort instead of relying on the value of |adopt_state|.",
+      "revId": "84fbd6623f633208707b184e3037bee11c517f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
