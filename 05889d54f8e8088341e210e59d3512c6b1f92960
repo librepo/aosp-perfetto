@@ -22,6 +22,30 @@
       "revId": "05889d54f8e8088341e210e59d3512c6b1f92960",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c10382_62caa728",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2017-12-21T19:22:18Z",
+      "side": 1,
+      "message": "because when testing locally (or in the Travis CI) via adb shell, stderr is just more convenient to read.",
+      "parentUuid": "93e37a51_551570ed",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 80
+      },
+      "revId": "05889d54f8e8088341e210e59d3512c6b1f92960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
