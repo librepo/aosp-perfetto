@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93e37a51_551570ed",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2017-12-21T17:52:11Z",
+      "side": 1,
+      "message": "Why log to STDERR at all if it\u0027s just going to be dumped anyway?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 80
+      },
+      "revId": "05889d54f8e8088341e210e59d3512c6b1f92960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
