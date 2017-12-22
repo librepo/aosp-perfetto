@@ -36,7 +36,7 @@ LOCAL_PACKAGE_NAME := CtsPerfettoProducerApp
 LOCAL_JNI_SHARED_LIBRARIES := \
 	libperfettoctsproducer_jni
 
-LOCAL_SDK_VERSION := current
+LOCAL_CXX_STL := libc++_static
 
 include $(BUILD_PACKAGE)
 
