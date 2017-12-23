@@ -25,4 +25,7 @@ source_set("service") {
   sources = [
     "service.cc",
   ]
+  if (is_linux || is_android) {
+    deps += [ "../../sandbox" ]
+  }
 }
