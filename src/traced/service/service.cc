@@ -14,13 +14,31 @@
  * limitations under the License.
  */
 
+#include <getopt.h>
+
+#include "perfetto/base/build_config.h"
 #include "perfetto/base/unix_task_runner.h"
+#include "perfetto/base/utils.h"
 #include "perfetto/traced/traced.h"
 #include "perfetto/tracing/ipc/service_ipc_host.h"
+#include "src/traced/service/service_sandbox.h"
 
 namespace perfetto {
 
 int ServiceMain(int argc, char** argv) {
+  int no_sandbox = 0;
+  static struct option options[] = {{"no-sandbox", no_argument, &no_sandbox, 1},
+                                    {0, 0, 0, 0}};
+
+  for (int narg = 2, ret = 0;
+       (ret = getopt_long(argc - 1, &argv[1], "", options, nullptr)) != -1;
+       narg++) {
+    if (ret == '?') {
+      PERFETTO_ELOG("Error on cmdline option: %s", argv[narg]);
+      return 1;
+    }
+  }
+
   base::UnixTaskRunner task_runner;
   std::unique_ptr<ServiceIPCHost> svc;
   svc = ServiceIPCHost::CreateInstance(&task_runner);
@@ -43,8 +61,19 @@ int ServiceMain(int argc, char** argv) {
 
   PERFETTO_ILOG("Started traced, listening on %s %s",
                 PERFETTO_PRODUCER_SOCK_NAME, PERFETTO_CONSUMER_SOCK_NAME);
+
+  if (!no_sandbox) {
+#if PERFETTO_SERVICE_SANDBOX_SUPPORTED()
+    InitServiceSandboxOrDie();
+#else
+    PERFETTO_LOG("Skipping BPF sandbox because not supported on this arch");
+#endif
+  } else {
+    PERFETTO_LOG("Skipping BPF sandbox because of --no-sandbox");
+  }
+
   task_runner.Run();
   return 0;
-}
+}  // namespace perfetto
 
 }  // namespace perfetto
