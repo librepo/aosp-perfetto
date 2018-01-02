@@ -15,8 +15,10 @@
  */
 
 #include <fcntl.h>
+#include <getopt.h>
 #include <inttypes.h>
 
+#include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/scoped_file.h"
 #include "perfetto/base/unix_task_runner.h"
@@ -30,11 +32,33 @@
 #include "perfetto/tracing/core/trace_writer.h"
 #include "perfetto/tracing/ipc/producer_ipc_client.h"
 
+#if BUILDFLAG(HAVE_BPF_SANDBOX)
+#include <sys/syscall.h>
+
+#include "src/sandbox/bpf_sandbox.h"
+#include "src/traced/sandbox_baseline_policy.h"
+#endif  // HAVE_BPF_SANDBOX
+
 #include "protos/trace_packet.pbzero.h"
 
 namespace perfetto {
 
 namespace {
+
+#if BUILDFLAG(HAVE_BPF_SANDBOX)
+void InitProbesSandboxOrDie() {
+  static const BpfSandbox::SyscallFilter kProbesPolicy[] = {
+      {SYS_open, {}},     //
+      {SYS_openat, {}},   //
+      {SYS_connect, {}},  //
+  };
+
+  BpfSandbox sandbox;
+  EnableBaselineSandboxPolicy(&sandbox);
+  sandbox.Allow(kProbesPolicy);
+  sandbox.EnterSandboxOrDie();
+}
+#endif  // HAVE_BPF_SANDBOX
 
 class ProbesProducer : Producer {
  public:
@@ -118,8 +142,14 @@ void ProbesProducer::TearDownDataSourceInstance(DataSourceInstanceID dsid) {
 
 }  // namespace
 
-int ProbesMain(int argc, char** argv) {
+int ProbesMain(bool no_sandbox) {
   perfetto::base::UnixTaskRunner task_runner;
+
+#if BUILDFLAG(HAVE_BPF_SANDBOX)
+  if (!no_sandbox)
+    InitProbesSandboxOrDie();
+#endif
+
   perfetto::ProbesProducer producer(&task_runner);
   task_runner.Run();
   return 0;
