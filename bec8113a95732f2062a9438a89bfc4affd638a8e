@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f645a73_9c13ae69",
+        "filename": "traced.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-02T11:58:32Z",
+      "side": 1,
+      "message": "Could we make this nobody or will that nerf debugfs access despite the security label?",
+      "range": {
+        "startLine": 13,
+        "startChar": 48,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "bec8113a95732f2062a9438a89bfc4affd638a8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
