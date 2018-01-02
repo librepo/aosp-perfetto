@@ -24,4 +24,10 @@ source_set("probes") {
   sources = [
     "probes.cc",
   ]
+  if (is_linux || is_android) {
+    deps += [
+      "..:sandbox_baseline_policy",
+      "../../sandbox",
+    ]
+  }
 }

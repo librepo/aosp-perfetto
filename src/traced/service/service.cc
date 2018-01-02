@@ -14,13 +14,53 @@
  * limitations under the License.
  */
 
+#include <getopt.h>
+
+#include "perfetto/base/build_config.h"
 #include "perfetto/base/unix_task_runner.h"
+#include "perfetto/base/utils.h"
 #include "perfetto/traced/traced.h"
 #include "perfetto/tracing/ipc/service_ipc_host.h"
 
+#if BUILDFLAG(HAVE_BPF_SANDBOX)
+#include <fcntl.h>
+#include <sys/syscall.h>
+
+#include "src/sandbox/bpf_sandbox.h"
+#include "src/traced/sandbox_baseline_policy.h"
+#endif  // HAVE_BPF_SANDBOX
+
 namespace perfetto {
 
-int ServiceMain(int argc, char** argv) {
+namespace {
+
+#if BUILDFLAG(HAVE_BPF_SANDBOX)
+void InitServiceSandboxOrDie() {
+  static const BpfSandbox::SyscallFilter kServicePolicy[] = {
+    {SYS_accept, {}},
+    {SYS_accept4, {}},
+
+#if BUILDFLAG(HAVE_MEMFD)
+    {__NR_memfd_create, {}},
+#if defined(SYS_fcntl)
+    {SYS_fcntl, {{}, {0, BPF_JEQ, F_ADD_SEALS}}},
+#endif
+#if defined(SYS_fcntl64)
+    {SYS_fcntl64, {{}, {0, BPF_JEQ, F_ADD_SEALS}}},
+#endif  // SYS_fcntl64
+#endif  // HAVE_MEMFD
+  };
+
+  BpfSandbox sandbox;
+  EnableBaselineSandboxPolicy(&sandbox);
+  sandbox.Allow(kServicePolicy);
+  sandbox.EnterSandboxOrDie();
+}
+#endif  // HAVE_BPF_SANDBOX
+
+}  // namespace
+
+int ServiceMain(bool no_sandbox) {
   base::UnixTaskRunner task_runner;
   std::unique_ptr<ServiceIPCHost> svc;
   svc = ServiceIPCHost::CreateInstance(&task_runner);
@@ -43,8 +83,14 @@ int ServiceMain(int argc, char** argv) {
 
   PERFETTO_ILOG("Started traced, listening on %s %s",
                 PERFETTO_PRODUCER_SOCK_NAME, PERFETTO_CONSUMER_SOCK_NAME);
+
+#if BUILDFLAG(HAVE_BPF_SANDBOX)
+  if (!no_sandbox)
+    InitServiceSandboxOrDie();
+#endif
+
   task_runner.Run();
   return 0;
-}
+}  // namespace perfetto
 
 }  // namespace perfetto
