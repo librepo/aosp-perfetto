@@ -22,6 +22,30 @@
       "revId": "bec8113a95732f2062a9438a89bfc4affd638a8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ed6b62_cd600a96",
+        "filename": "traced.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-02T16:09:22Z",
+      "side": 1,
+      "message": "Yeah, regardless of selinux we are still subjected to FS ACLs. Changing this would require creating a whole new group for /d/tracing ACLs, to which both shell and our user belongs.",
+      "parentUuid": "3f645a73_9c13ae69",
+      "range": {
+        "startLine": 13,
+        "startChar": 48,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "bec8113a95732f2062a9438a89bfc4affd638a8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
