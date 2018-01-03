@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "26637848_da407113",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-01-03T21:59:48Z",
+      "side": 1,
+      "message": "only available on userdebug and eng ...\n\nthis means that it may be necessary to ensure that the selinux rules and other bits are themselves wrapped by a userdebug_or_eng(`....\u0027) to limit surface on user builds.",
+      "range": {
+        "startLine": 92,
+        "startChar": 36,
+        "endLine": 92,
+        "endChar": 57
+      },
+      "revId": "bec8113a95732f2062a9438a89bfc4affd638a8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f645a73_9c13ae69",
         "filename": "traced.rc",
         "patchSetId": 2
