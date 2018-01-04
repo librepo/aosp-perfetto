@@ -69,6 +69,30 @@
       "revId": "bec8113a95732f2062a9438a89bfc4affd638a8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "873f9f22_d63738df",
+        "filename": "traced.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1054468
+      },
+      "writtenOn": "2018-01-04T16:55:33Z",
+      "side": 1,
+      "message": "For stateless daemons, you can set the user to nobody\n\n    user nobody\n    group nobody",
+      "parentUuid": "77ed6b62_cd600a96",
+      "range": {
+        "startLine": 13,
+        "startChar": 48,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "bec8113a95732f2062a9438a89bfc4affd638a8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
