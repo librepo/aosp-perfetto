@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fcc57629_1ce80877",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-05T17:13:22Z",
+      "side": 1,
+      "message": "as we discussed offline / in mail threads, this doesn\u0027t seem to be the case.",
+      "parentUuid": "26637848_da407113",
+      "range": {
+        "startLine": 92,
+        "startChar": 36,
+        "endLine": 92,
+        "endChar": 57
+      },
+      "revId": "bec8113a95732f2062a9438a89bfc4affd638a8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f645a73_9c13ae69",
         "filename": "traced.rc",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "For stateless daemons, you can set the user to nobody\n\n    user nobody\n    group nobody",
       "parentUuid": "77ed6b62_cd600a96",
+      "range": {
+        "startLine": 13,
+        "startChar": 48,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "bec8113a95732f2062a9438a89bfc4affd638a8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5622f7f_82c25c45",
+        "filename": "traced.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-05T17:13:22Z",
+      "side": 1,
+      "message": "This has to access tracefs, so it needs something more than nobody to comply with DAC on /d/tracing ACLs.\n\nI added a todo about this. Would love to hear your opinion, but IMHO the right pattern is to stop chown tracefs to shell, which is a too wide catchall bucket, and instead chown those files to a dedicated group (and use that group here).\n\nDoes it make sense?",
+      "parentUuid": "873f9f22_d63738df",
       "range": {
         "startLine": 13,
         "startChar": 48,
