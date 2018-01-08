@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98abd607_59fb069a",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-08T15:52:02Z",
+      "side": 1,
+      "message": "can we sanitize this so that we don\u0027t get some weird things that try to trigger some bug (e.g. \\xshellcode/path/to/somewhere).\nI\u0027d probably add a check that all characters  x satisfy isalnum(x)",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 73
+      },
+      "revId": "e054454648f1f8f239f8e32e43f2d58c8f8fb03b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ee28e0c_0d7abc2f",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-08T15:52:02Z",
+      "side": 1,
+      "message": "I think we should fail (gracefully) in this case. Otherwise we\u0027ll have to support this weird case forever.\nBonus: I think we just need a repeated string field in the proto. Having to tokenize comma heere makes little sense IMHO.",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 15
+      },
+      "revId": "e054454648f1f8f239f8e32e43f2d58c8f8fb03b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
