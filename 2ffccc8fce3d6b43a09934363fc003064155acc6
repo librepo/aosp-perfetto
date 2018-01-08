@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db2109ae_6f4f248a",
+        "filename": "cts/perfetto_cts.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-08T15:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2aabe28_7cfcbba7",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "2ffccc8fce3d6b43a09934363fc003064155acc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "567df175_39c12318",
         "filename": "cts/producer/AndroidManifest.xml",
         "patchSetId": 16
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "195cde11_9280d5af",
+        "filename": "cts/producer/AndroidManifest.xml",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-08T15:57:28Z",
+      "side": 1,
+      "message": "Removed. Turns out we may have needed for abstract socket but we are fine without for named local sockets.",
+      "parentUuid": "567df175_39c12318",
+      "revId": "2ffccc8fce3d6b43a09934363fc003064155acc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cf63aeb_e3d3b6a3",
         "filename": "cts/producer/jni/Android.mk",
         "patchSetId": 16
@@ -56,6 +98,24 @@
       "revId": "2ffccc8fce3d6b43a09934363fc003064155acc6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24975067_e8a234b7",
+        "filename": "cts/producer/jni/Android.mk",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-08T15:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cf63aeb_e3d3b6a3",
+      "revId": "2ffccc8fce3d6b43a09934363fc003064155acc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "2ffccc8fce3d6b43a09934363fc003064155acc6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd2f2744_35ab2afa",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 16
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-08T15:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec18d04d_b4832dd2",
+      "range": {
+        "startLine": 428,
+        "startChar": 36,
+        "endLine": 428,
+        "endChar": 42
+      },
+      "revId": "2ffccc8fce3d6b43a09934363fc003064155acc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
