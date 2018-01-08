@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2aabe28_7cfcbba7",
+        "filename": "cts/perfetto_cts.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-08T15:31:04Z",
+      "side": 1,
+      "message": "nit: unused",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "2ffccc8fce3d6b43a09934363fc003064155acc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "567df175_39c12318",
+        "filename": "cts/producer/AndroidManifest.xml",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-08T15:31:04Z",
+      "side": 1,
+      "message": "I\u0027m sure we need this... but I\u0027m kind of terrified to find out why.",
+      "revId": "2ffccc8fce3d6b43a09934363fc003064155acc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cf63aeb_e3d3b6a3",
+        "filename": "cts/producer/jni/Android.mk",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-08T15:31:04Z",
+      "side": 1,
+      "message": "nit: If commented out for a reason add comment otherwise remove.",
+      "revId": "2ffccc8fce3d6b43a09934363fc003064155acc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec18d04d_b4832dd2",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 16
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-08T15:31:04Z",
+      "side": 1,
+      "message": "nit: typo: library?",
+      "range": {
+        "startLine": 428,
+        "startChar": 36,
+        "endLine": 428,
+        "endChar": 42
+      },
+      "revId": "2ffccc8fce3d6b43a09934363fc003064155acc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
