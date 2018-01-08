@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "883c30e8_9471d469",
+        "filename": "traced.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-08T21:47:08Z",
+      "side": 1,
+      "message": "Fort further DAC isolation, ignoring selinux MAC.\n\nIn fact if this is nobody, I would have to chown the sockets to nobody.\nOn top of this, my understanding of linux (maybe I\u0027m missing something) is that nobody is not any different than a random user. On the other side, instead, nobody can be quite harmful when you have \u003e 1 process running as nobody. Because it means that process X can access process Y data (socket in this specific case, but same goes for tmpfs objects) if they are both \"nobody\".\nMy understanding is that this is the reason why historically, on linux distros, every daemon has its own dedicated user.",
+      "parentUuid": "143f7a95_233ff76f",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "0abc387724b37a295a8e25af58eb2424531b0d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f68a2ff5_4fba4f22",
         "filename": "traced_probes.rc",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-08T17:38:06Z",
       "side": 1,
       "message": "why shell?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "0abc387724b37a295a8e25af58eb2424531b0d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df542a57_0c985907",
+        "filename": "traced_probes.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-08T21:47:08Z",
+      "side": 1,
+      "message": "See reply above to the same question in https://android-review.googlesource.com/c/platform/external/perfetto/+/575382/2/traced.rc#13\n(although, admittedly, Gerrit is IMHO not great at dealing with comments over patchsets).\n\nAlso see todo 2 lines above. If that LGTY i\u0027ll look into that after Jan 24 (happy to file a bug tracking whatever blocker you folks use for security no-go stuff)",
+      "parentUuid": "f68a2ff5_4fba4f22",
       "range": {
         "startLine": 20,
         "startChar": 0,
