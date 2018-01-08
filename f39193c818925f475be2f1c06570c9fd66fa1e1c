@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4159661a_82f93e74",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-08T14:21:46Z",
+      "side": 1,
+      "message": "This code may be easier t understand as a find/substr loop. Something like:\nfor (size_t current \u003d 0; current \u003c categories.size();) {\n  size_t next \u003d categories.find(\u0027,\u0027, current);\n  if (current \u003d\u003d next) {\n    // Case with empty category (i.e. a string like category,,other)\n    current++;\n    continue;\n  } else if (next \u003d\u003d -1) {\n    // No more commas so rest of string is one category.\n    next \u003d categories.size();\n  }\n  config.AddEvent(categories.substr(current, next).c_str());\n  current \u003d next;\n}",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 3
+      },
+      "revId": "f39193c818925f475be2f1c06570c9fd66fa1e1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e706a33_d886efdd",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-08T14:21:46Z",
+      "side": 1,
+      "message": "Nasty hack but this should be 1 to make this code work",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 58
+      },
+      "revId": "f39193c818925f475be2f1c06570c9fd66fa1e1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
