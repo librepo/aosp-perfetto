@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e46c6aa4_ebb10a8d",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-08T20:33:12Z",
+      "side": 1,
+      "message": "Can you plz add a comment saying that this is used by the chrome tree to ensure we depend cleanly only on the public include/ and don\u0027t accidentally mix internal headers. Or maybe make it more explicit by wrapping into if (build_with_chromium) { } (although there isn\u0027t a strong need, up to you really)\n\nQ: why group and not source_set? Don\u0027t have a a strong opinion on the matter as long as it works but just curious. Just I think source_set makes more clear what it really is, but if doesn\u0027t work, this sgtm anyways.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "af48ff36ee3a89a827098d452081b39f2fbaa1ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
