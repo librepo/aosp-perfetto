@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "259f50b2_f3b1cb6f",
+        "filename": "src/traced/perfetto_cmd/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-08T15:57:14Z",
+      "side": 1,
+      "message": "Year++ :)  (elsewhere too)",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "4526974c57caa771ebe2fa0db2d2576ee9fac309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd36de49_8387231f",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-08T15:57:14Z",
+      "side": 1,
+      "message": "const",
+      "revId": "4526974c57caa771ebe2fa0db2d2576ee9fac309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3912214_08f76c63",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-08T15:57:14Z",
+      "side": 1,
+      "message": "Missing a call to FreeBuffers?",
+      "range": {
+        "startLine": 169,
+        "startChar": 22,
+        "endLine": 169,
+        "endChar": 33
+      },
+      "revId": "4526974c57caa771ebe2fa0db2d2576ee9fac309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1b58e5_7ac29d44",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-08T15:57:14Z",
+      "side": 1,
+      "message": "This should be in the block above, right?",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 14
+      },
+      "revId": "4526974c57caa771ebe2fa0db2d2576ee9fac309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
