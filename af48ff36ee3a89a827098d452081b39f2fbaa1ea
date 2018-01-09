@@ -22,6 +22,30 @@
       "revId": "af48ff36ee3a89a827098d452081b39f2fbaa1ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee8f3c9_9456c677",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-01-09T19:39:42Z",
+      "side": 1,
+      "message": "Makes sense; moved to build_with_chromium path.\n\nAs far as I can gather from the gn docs, \"group\" is what to use when we want different Chrome libraries to depend on the same Perfetto library/libraries, whereas you\u0027d use source_set if you don\u0027t want separate libraries but rather be part of the same libraries that depend on it. I think in practice the distinction is moot when the source_set doesn\u0027t contain any direct sources, though.",
+      "parentUuid": "e46c6aa4_ebb10a8d",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "af48ff36ee3a89a827098d452081b39f2fbaa1ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
