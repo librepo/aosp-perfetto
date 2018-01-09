@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5394b6b6_b27d3482",
+        "filename": "protos/tracing_service/data_source_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-09T14:12:21Z",
+      "side": 1,
+      "message": "I\u0027d call this just ftrace_config. the com.google will be implicit in the final namespace of the type (e.g. com.google.perfetto.FtraceConfig), putting namespaces in the variable name seems a bit unusual",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "revId": "1ddc1a1f9a8dc441c9969ad586a539b91d3cfff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13001000_bc35ea44",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-09T14:12:21Z",
+      "side": 1,
+      "message": "\u003d 0",
+      "range": {
+        "startLine": 97,
+        "startChar": 30,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "1ddc1a1f9a8dc441c9969ad586a539b91d3cfff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b95644_12e1442c",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-09T14:12:21Z",
+      "side": 1,
+      "message": "add a PERFETTO_LOG in the else path",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "1ddc1a1f9a8dc441c9969ad586a539b91d3cfff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a44fbd84_24906e14",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-09T14:12:21Z",
+      "side": 1,
+      "message": "\"Starting %s service\", argv[0] ?",
+      "range": {
+        "startLine": 168,
+        "startChar": 16,
+        "endLine": 168,
+        "endChar": 22
+      },
+      "revId": "1ddc1a1f9a8dc441c9969ad586a539b91d3cfff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
