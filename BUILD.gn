@@ -83,4 +83,11 @@ if (!build_with_chromium) {
       "src/traced/probes/main.cc",
     ]
   }
-}
+} else {
+  group("lib") {
+    public_configs = [ "gn:public_config" ]
+    deps = [
+      "src/tracing",
+    ]
+  }
+}  # !build_with_chromium
