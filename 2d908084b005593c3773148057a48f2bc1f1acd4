@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a4a54f40_b4ac9721",
+        "filename": "src/protozero/protozero_message_handle.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-09T18:44:06Z",
+      "side": 1,
+      "message": "Yup we will hit in that sit.\n\nHonestly if some sort of trickery like that is going on, it\u0027s more likely than not that there is a bug hiding there so it\u0027s worth putting it as a DCHECK to warn people in some sense. If we find this DCHECK is doing more harm than good, we can remove.",
+      "parentUuid": "2bd19760_b6d3b867",
+      "revId": "2d908084b005593c3773148057a48f2bc1f1acd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7cec8ccd_339522c6",
         "filename": "src/protozero/protozero_message_handle_unittest.cc",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "2d908084b005593c3773148057a48f2bc1f1acd4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ddce7c_5e8e949a",
+        "filename": "src/protozero/protozero_message_handle_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-09T18:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cec8ccd_339522c6",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "2d908084b005593c3773148057a48f2bc1f1acd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
