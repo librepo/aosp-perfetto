@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bd19760_b6d3b867",
+        "filename": "src/protozero/protozero_message_handle.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-09T18:02:26Z",
+      "side": 1,
+      "message": "We\u0027ll hit this if we do:\nhandle-\u003eFinalize();\nhandle \u003d std::move(handle)\nRight?\n\nI can\u0027t decide whether that is a good thing or a bad thing :(",
+      "revId": "2d908084b005593c3773148057a48f2bc1f1acd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cec8ccd_339522c6",
+        "filename": "src/protozero/protozero_message_handle_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-09T18:02:26Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "2d908084b005593c3773148057a48f2bc1f1acd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
