@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4d5bf96_c444aacb",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-10T20:07:50Z",
+      "side": 1,
+      "message": "can this be refactored into a function that both this and ServiceImpl::EnableTracing call?\nThis can go out of sync quite subly.\n\nAlso can you plz add a TODO(primiano) to add a test for this (soon I\u0027ll get to test all this stuff). This seems a quite subtle but very realistic case we should cover.",
+      "range": {
+        "startLine": 314,
+        "startChar": 4,
+        "endLine": 322,
+        "endChar": 79
+      },
+      "revId": "6cf975ce84460c72382dd303490cab769b85e16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
