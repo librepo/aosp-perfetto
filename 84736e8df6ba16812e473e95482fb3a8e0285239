@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "014862c3_68023aac",
+        "filename": "src/protozero/protozero_message_handle.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-10T20:15:57Z",
+      "side": 1,
+      "message": "can you please extend the comment explaining the rational for this?",
+      "range": {
+        "startLine": 47,
+        "startChar": 34,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "84736e8df6ba16812e473e95482fb3a8e0285239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
