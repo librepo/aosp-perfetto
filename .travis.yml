@@ -135,6 +135,10 @@ install:
       ARCH=$(echo "$CFG" | cut -d- -f3)
       tools/install-build-deps --emulator="$ARCH"
     fi
+  - |
+    if [[ -e buildtools/clang/bin/llvm-symbolizer ]]; then
+      ASAN_SYMBOLIZER_PATH="buildtools/clang/bin/llvm-symbolizer"
+    fi
 
 script:
   - tools/gn gen out/dist --args="${GN_ARGS}" --check
