@@ -46,6 +46,30 @@
       "revId": "7c871f6e5fda4ae59b5a13c7b57fab2cba82e5d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f02ded08_f847762c",
+        "filename": ".travis.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-10T18:48:57Z",
+      "side": 1,
+      "message": "Nah, as long as it\u0027s there works for me. -e is definitely more accurate.",
+      "parentUuid": "3256dc74_a3960ad0",
+      "range": {
+        "startLine": 137,
+        "startChar": 26,
+        "endLine": 137,
+        "endChar": 42
+      },
+      "revId": "7c871f6e5fda4ae59b5a13c7b57fab2cba82e5d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

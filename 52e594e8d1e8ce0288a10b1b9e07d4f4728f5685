@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdd1d891_e69c8e06",
+        "filename": ".travis.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-10T18:48:57Z",
+      "side": 1,
+      "message": "I would have probably done in the else branch of line 140, just to keep code that drives the same logic nearby, but not a huge deal to cause another patchset on this",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 42
+      },
+      "revId": "52e594e8d1e8ce0288a10b1b9e07d4f4728f5685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
