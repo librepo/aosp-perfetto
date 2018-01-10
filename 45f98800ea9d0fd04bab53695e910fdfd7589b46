@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3bd0f04_8a14612f",
+        "filename": "src/ftrace_reader/ftrace_controller_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-10T20:19:03Z",
+      "side": 1,
+      "message": "in these cases, for tests, I\u0027d just go ahead and make |task| public instead of having all these accessors.\nbut not a huge deal",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 63
+      },
+      "revId": "45f98800ea9d0fd04bab53695e910fdfd7589b46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
