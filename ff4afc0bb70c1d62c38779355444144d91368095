@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc751951_5b3c26b4",
+        "filename": "src/protozero/protozero_message_handle_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-11T13:57:05Z",
+      "side": 1,
+      "message": "Very happy to see that MSan did warn about this (just went unnoticed in the general redness).\nFrom https://travis-ci.org/catapult-project/perfetto/jobs/327646765\n\n\u003d\u003d5781\u003d\u003dWARNING: MemorySanitizer: use-of-uninitialized-value\n    #0 0x79e77e in protozero::(anonymous namespace)::ProtoZeroMessageHandleTest_MoveHandleSharedMessageDoesntFinalize_Test::TestBody() /home/travis/build/catapult-",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "ff4afc0bb70c1d62c38779355444144d91368095",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
