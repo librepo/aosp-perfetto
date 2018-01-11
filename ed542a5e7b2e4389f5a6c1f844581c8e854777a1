@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a33d02f7_6bb5c7d4",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-11T16:59:16Z",
+      "side": 1,
+      "message": "add a TODO(primiano): check that there are no other uses after this.",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 4
+      },
+      "revId": "ed542a5e7b2e4389f5a6c1f844581c8e854777a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac081ad6_926fd598",
+        "filename": "src/tracing/test/consumer_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-11T16:59:16Z",
+      "side": 1,
+      "message": "can you please update also perfetto_cmd.cc ?\nYou can actually undo the change here, i\u0027m going to delete this file altogether in https://android-review.googlesource.com/c/platform/external/perfetto/+/585986",
+      "range": {
+        "startLine": 105,
+        "startChar": 30,
+        "endLine": 105,
+        "endChar": 32
+      },
+      "revId": "ed542a5e7b2e4389f5a6c1f844581c8e854777a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
