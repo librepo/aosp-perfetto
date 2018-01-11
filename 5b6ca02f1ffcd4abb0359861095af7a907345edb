@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7413349_c15810ed",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-11T22:42:02Z",
+      "side": 1,
+      "message": "this might horribly break build systems with bash expansion while trying to do -DFOO\\(\\)\nI don\u0027t trust the three levels of Android build system to keep escaping this properly.\nWhat I was suggesting (I realize I have been very  cryptic) was to keep the old macro, and then add this code in build_config:\n\n#if defined(PERFETTO_BUILD_WITH_CHROMIUM)\n#define BUILDFLAG_DEFINE_PERFETTO_CHROMIUM_BUILD() 1\n#else\n... 0\n\nOne day I\u0027ll fix this properly with a generated header like chrome does",
+      "range": {
+        "startLine": 100,
+        "startChar": 57,
+        "endLine": 100,
+        "endChar": 61
+      },
+      "revId": "5b6ca02f1ffcd4abb0359861095af7a907345edb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
