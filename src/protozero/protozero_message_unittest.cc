@@ -15,6 +15,7 @@
  */
 
 #include "perfetto/protozero/protozero_message.h"
+#include "perfetto/protozero/protozero_message_handle.h"
 
 #include <limits>
 #include <memory>
@@ -80,6 +81,15 @@ class ProtoZeroMessageTest : public ::testing::Test {
     FakeRootMessage* msg = reinterpret_cast<FakeRootMessage*>(msg_start);
     msg->Reset(stream_writer_.get());
     return msg;
+  }
+
+  // This is a helper for the InvalidMessageHandle test.
+  // This creates a handle, resets the message, and then
+  // lets it run out of scope. This should CHECK-fail in debug
+  // mode.
+  void CreateAndDestructInvalidHandle(FakeRootMessage* msg) {
+    ProtoZeroMessageHandle<FakeRootMessage> handle(msg);
+    msg->Reset(stream_writer_.get());
   }
 
   size_t GetNumSerializedBytes() {
@@ -250,6 +260,11 @@ TEST_F(ProtoZeroMessageTest, StressTest) {
   EXPECT_EQ(0xfd19cc0a, buf_hash);
 }
 
+TEST_F(ProtoZeroMessageTest, InvalidMessageHandle) {
+  FakeRootMessage* msg = NewMessage();
+  EXPECT_DEBUG_DEATH(CreateAndDestructInvalidHandle(msg), "");
+}
+
 TEST_F(ProtoZeroMessageTest, MessageHandle) {
   FakeRootMessage* msg1 = NewMessage();
   FakeRootMessage* msg2 = NewMessage();
@@ -300,7 +315,7 @@ TEST_F(ProtoZeroMessageTest, MessageHandle) {
   handle_swp = std::move(another_handle);
   ASSERT_EQ(0x90u, msg3_size[0]);  // |msg3| should be finalized at this point.
 
-#if PROTOZERO_ENABLE_HANDLE_DEBUGGING()
+#if PERFETTO_DCHECK_IS_ON()
   // In developer builds w/ PERFETTO_DCHECK on a finalized message should
   // invalidate the handle, in order to early catch bugs in the client code.
   FakeRootMessage* msg4 = NewMessage();
