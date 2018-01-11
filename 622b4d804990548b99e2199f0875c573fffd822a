@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "795d8da4_f1cd68b7",
+        "filename": "src/protozero/protozero_message_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-11T15:46:06Z",
+      "side": 1,
+      "message": "I think you need to wrap this into a dcheck_is_on or will fail on release?",
+      "revId": "622b4d804990548b99e2199f0875c573fffd822a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
