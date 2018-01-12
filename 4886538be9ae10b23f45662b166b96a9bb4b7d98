@@ -70,6 +70,30 @@
       "revId": "4886538be9ae10b23f45662b166b96a9bb4b7d98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c984004d_dacd4426",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-12T17:23:50Z",
+      "side": 1,
+      "message": "I\u0027m confused. See Primiano\u0027s top-level comment. Happy to do either, but I do not understand how this change is better than adding it to the defaults.",
+      "parentUuid": "4bf44817_b7b3377e",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "4886538be9ae10b23f45662b166b96a9bb4b7d98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
