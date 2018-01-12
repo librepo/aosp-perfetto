@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ada2d46_82880ebd",
+        "filename": "include/perfetto/base/scoped_file.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-12T17:39:01Z",
+      "side": 1,
+      "message": "Maybe a one line comment (something like: \"Always open with O_CLOEXEC so that we can safely fork and exec.\")",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 70
+      },
+      "revId": "d228ae60efe6600ab1a68962aa79c8fc2dba98a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6484074_1dcfd812",
+        "filename": "include/perfetto/base/scoped_file.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-12T17:39:01Z",
+      "side": 1,
+      "message": "I would probably move this out of the class and replace ScopedResource with ScopedFile the idea that any ScopedResource would have a OpenFile method is a bit odd.",
+      "revId": "d228ae60efe6600ab1a68962aa79c8fc2dba98a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
