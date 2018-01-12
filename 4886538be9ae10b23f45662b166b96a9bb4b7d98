@@ -46,6 +46,30 @@
       "revId": "4886538be9ae10b23f45662b166b96a9bb4b7d98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bf44817_b7b3377e",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-12T17:19:33Z",
+      "side": 1,
+      "message": "Yep, let\u0027s use this instead. Feel free to generalize this if it gets out of hand, e.g., by making it a list of regexes instead of just one.",
+      "parentUuid": "015c0e85_77529f70",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "4886538be9ae10b23f45662b166b96a9bb4b7d98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
