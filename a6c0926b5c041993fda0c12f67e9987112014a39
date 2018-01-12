@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "405e3088_dc37ef58",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-12T12:22:31Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6ab05b02_2721b68d",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5ed5aa2_07df256d",
         "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3d0c9438_aa7d871d",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-12T12:22:31Z",
+      "side": 1,
+      "message": "Done. Interestingly I was getting data even without this, but they were probably just empty frames.",
+      "parentUuid": "a5ed5aa2_07df256d",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 58
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffe00abe_435b79a2",
         "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee42345d_0118533e",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-12T12:22:31Z",
+      "side": 1,
+      "message": "Hmm, never realized you need +x to look up inodes inside a directory. Looks like this only worked because I was testing as root :P",
+      "parentUuid": "ffe00abe_435b79a2",
+      "range": {
+        "startLine": 173,
+        "startChar": 65,
+        "endLine": 173,
+        "endChar": 67
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "7303797e_ef0feab4",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-12T12:22:31Z",
+      "side": 1,
+      "message": "Oh yes, it was in my head but let\u0027s write it down here too.",
+      "parentUuid": "60b370b2_780409af",
+      "range": {
+        "startLine": 181,
+        "startChar": 30,
+        "endLine": 181,
+        "endChar": 37
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa8f4e90_7b2f86fc",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-12T12:22:31Z",
+      "side": 1,
+      "message": "Hey, this is now all fully defined :) C++14 guarantees that str[str.size()] \u003d\u003d 0 and that the storage is contiguous.",
+      "parentUuid": "2c6e45af_48becfbc",
+      "range": {
+        "startLine": 181,
+        "startChar": 38,
+        "endLine": 181,
+        "endChar": 61
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3d36e3b_4c2ce4ed",
         "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d7fa9cc_14d49918",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-12T12:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d36e3b_4c2ce4ed",
+      "range": {
+        "startLine": 183,
+        "startChar": 60,
+        "endLine": 183,
+        "endChar": 61
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

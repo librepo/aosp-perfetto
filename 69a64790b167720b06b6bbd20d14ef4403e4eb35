@@ -22,6 +22,30 @@
       "revId": "69a64790b167720b06b6bbd20d14ef4403e4eb35",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7127f0c_4f568022",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-12T12:22:31Z",
+      "side": 0,
+      "message": "We do, but I forgot I had implemented the same kind of run loop inside AndroidTaskRunner already so we can just use that.",
+      "parentUuid": "98ae5fa9_cc2f7bbf",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 3
+      },
+      "revId": "69a64790b167720b06b6bbd20d14ef4403e4eb35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
