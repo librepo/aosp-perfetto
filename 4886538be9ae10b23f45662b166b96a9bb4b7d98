@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "958dafe9_777a1479",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-12T12:47:17Z",
+      "side": 1,
+      "message": "I think the right thing to do is add it here.\nWe want that to be applied to all compilation unit, not just linker unit.\n\nThe GN files seem to have already -fvisibility\u003ddefault, so is just a matter of propagating.\nAs a result there shoudl be way more line changes in the generated -bp file, as that should be applied to each target.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "4886538be9ae10b23f45662b166b96a9bb4b7d98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
