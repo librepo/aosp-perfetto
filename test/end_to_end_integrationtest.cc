@@ -69,7 +69,7 @@ TEST(PerfettoTest, TestFtraceProducer) {
       // TODO(lalitm): renable this when stiching inside the service is present.
       // ASSERT_FALSE(packets->empty());
     } else {
-      ASSERT_GE(total, 8u);
+      ASSERT_GE(total, 100u);
       ASSERT_TRUE(packets.empty());
       finish();
     }
