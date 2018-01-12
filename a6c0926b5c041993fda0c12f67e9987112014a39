@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "fce7abff_3a45cde9",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-12T12:26:26Z",
+      "side": 1,
+      "message": "Ahh. In fact in the previous CL I was almost going to say \"shouldn\u0027t this happen in the taskrunner?\"",
+      "parentUuid": "3d0c9438_aa7d871d",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 58
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffe00abe_435b79a2",
         "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 2
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Hey, this is now all fully defined :) C++14 guarantees that str[str.size()] \u003d\u003d 0 and that the storage is contiguous.",
       "parentUuid": "2c6e45af_48becfbc",
+      "range": {
+        "startLine": 181,
+        "startChar": 38,
+        "endLine": 181,
+        "endChar": 61
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c3e493c_ed472a4e",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-12T12:26:26Z",
+      "side": 1,
+      "message": "Ahh I thought that relying on that was C++17 only (was mislead by the fact that non-const data() was introduced only there).\nAnyhow, again, I think practically this would work even in C++0x. I don\u0027t think anybody ever implemented a linked-list like std::string :)",
+      "parentUuid": "fa8f4e90_7b2f86fc",
       "range": {
         "startLine": 181,
         "startChar": 38,
