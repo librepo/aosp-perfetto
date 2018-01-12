@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ede6eb79_37ce8726",
+        "filename": "include/perfetto/tracing/core/shared_memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-12T22:12:02Z",
+      "side": 1,
+      "message": "as discussed offline I\u0027d move this to its own header, just because conceptually SHMA is something that we use only ont he producer side, while SHM everywhere.\n\nAlso I\u0027d probably move the // comments to this class and in the impl.h just say \"see include/... for comments\"",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "65944866d1ffe604633471fae51b1e6029b23b03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
