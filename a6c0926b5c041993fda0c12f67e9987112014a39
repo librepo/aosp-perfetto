@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ab05b02_2721b68d",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-12T10:47:08Z",
+      "side": 1,
+      "message": "nit: move up to the previous group?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ed5aa2_07df256d",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-12T10:47:08Z",
+      "side": 1,
+      "message": "I think you also need to add sched_switch here:\n\nds_config-\u003emutable_com_google_perfetto_ftrace()-\u003eadd_event_names(\"sched_switch\");",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 58
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe00abe_435b79a2",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-12T10:47:08Z",
+      "side": 1,
+      "message": "don\u0027t you need 770 if you want to unlink files?",
+      "range": {
+        "startLine": 173,
+        "startChar": 65,
+        "endLine": 173,
+        "endChar": 67
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c6e45af_48becfbc",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-12T10:47:08Z",
+      "side": 1,
+      "message": "sneaky const_cast :P\nalthough given that mkstemp doens\u0027t change the string length should be fine.",
+      "range": {
+        "startLine": 181,
+        "startChar": 38,
+        "endLine": 181,
+        "endChar": 61
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b370b2_780409af",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-12T10:47:08Z",
+      "side": 1,
+      "message": "can you add a TODO to use open(O_TMPFILE) + linkat.\nSo if we crash we don\u0027t leak these files around",
+      "range": {
+        "startLine": 181,
+        "startChar": 30,
+        "endLine": 181,
+        "endChar": 37
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3d36e3b_4c2ce4ed",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-12T10:47:08Z",
+      "side": 1,
+      "message": "+ in %s might help debug selinux things in the future",
+      "range": {
+        "startLine": 183,
+        "startChar": 60,
+        "endLine": 183,
+        "endChar": 61
+      },
+      "revId": "a6c0926b5c041993fda0c12f67e9987112014a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
