@@ -94,6 +94,30 @@
       "revId": "4886538be9ae10b23f45662b166b96a9bb4b7d98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57e737d3_c9774e4e",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-12T17:53:32Z",
+      "side": 1,
+      "message": "Ah, I was thinking we\u0027d only need this for certain targets, but actually it really makes sense for all of them. I think this is fine for now, but it has some potential of becoming confusing since BUILD.gn won\u0027t be the only source of truth for compiler flags.",
+      "parentUuid": "c984004d_dacd4426",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "4886538be9ae10b23f45662b166b96a9bb4b7d98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
