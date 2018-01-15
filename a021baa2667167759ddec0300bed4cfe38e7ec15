@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41eb2327_fdae7a10",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T10:27:23Z",
+      "side": 1,
+      "message": "Yup makes sense.\nI think what you need to do is:\n1) Wrap this into a \nif (current_toolchain \u003d\u003d host_toolchain) {\n\n}\nblock\n\n2) In the root BUILD.gn add a dep to \n\"tools/trace_to_text($host_toolchain)\",",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d071acd0_15198cbb",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T10:27:23Z",
+      "side": 1,
+      "message": "now that we have them I\u0027d \nPERFETTO_ELOG(\"%s %d:%d: %s\", filename.c_str(), line, column,...)",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60ba1fe_3bd63632",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T10:27:23Z",
+      "side": 1,
+      "message": "+UL (i.e. 1000000000UL), I think some 32-bit compiler might warn otherwise",
+      "range": {
+        "startLine": 124,
+        "startChar": 31,
+        "endLine": 124,
+        "endChar": 32
+      },
+      "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "877f90bb_82359c49",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T10:27:23Z",
+      "side": 1,
+      "message": "maybe add a comment here, not 100% sure what this does.",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 66
+      },
+      "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b79d6bbc_98861fd4",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T10:27:23Z",
+      "side": 1,
+      "message": "are these intended?\nshoudln\u0027t this at very least be written in |output| rather than stdout?",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 30
+      },
+      "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06d6d53b_c138ab15",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T10:27:23Z",
+      "side": 1,
+      "message": "+\" \u003c trace.proto \u003e trace.txt\"",
+      "range": {
+        "startLine": 232,
+        "startChar": 35,
+        "endLine": 232,
+        "endChar": 36
+      },
+      "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
