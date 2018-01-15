@@ -22,6 +22,30 @@
       "revId": "26d5cdd62652e1878d36b321950ef10999fdd788",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af7be042_d06e78ea",
+        "filename": "src/base/scoped_file_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-15T23:02:27Z",
+      "side": 1,
+      "message": "I think it\u0027s akin to accessing freed memory. The manpages says \"In either case, any further access (including another call to fclose()) to the stream results in undefined behavior.\"",
+      "parentUuid": "ad02fb39_52731bc9",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 64
+      },
+      "revId": "26d5cdd62652e1878d36b321950ef10999fdd788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
