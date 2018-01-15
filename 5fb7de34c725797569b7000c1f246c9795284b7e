@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b329a2e4_10bbff11",
+        "filename": "include/perfetto/tracing/core/basic_types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-15T17:08:26Z",
+      "side": 1,
+      "message": "This 4096 is going to haunt us forever :P",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 47
+      },
+      "revId": "5fb7de34c725797569b7000c1f246c9795284b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6eb2982_b2e99139",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 8
