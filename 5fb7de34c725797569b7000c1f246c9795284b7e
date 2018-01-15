@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aefc51ab_9d6c553a",
+        "filename": "include/perfetto/tracing/core/basic_types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T18:40:14Z",
+      "side": 1,
+      "message": "I am going to deal with this soon.",
+      "parentUuid": "b329a2e4_10bbff11",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 47
+      },
+      "revId": "5fb7de34c725797569b7000c1f246c9795284b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6eb2982_b2e99139",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 8
@@ -39,6 +63,24 @@
       "revId": "5fb7de34c725797569b7000c1f246c9795284b7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f4c6df5_40776ec2",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T18:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6eb2982_b2e99139",
+      "revId": "5fb7de34c725797569b7000c1f246c9795284b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "6f9f3124_9e751580",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T18:40:14Z",
+      "side": 1,
+      "message": "ah yes you are definitely right. reworded",
+      "parentUuid": "ada19c33_2c3e6bb1",
+      "range": {
+        "startLine": 230,
+        "startChar": 55,
+        "endLine": 230,
+        "endChar": 75
+      },
+      "revId": "5fb7de34c725797569b7000c1f246c9795284b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f622c27_9a70400d",
         "filename": "src/tracing/core/service_impl.h",
         "patchSetId": 8
@@ -76,6 +142,30 @@
       "writtenOn": "2018-01-15T15:17:40Z",
       "side": 1,
       "message": "I think if we made this IdAllocator\u003cBufferID\u003e we wouldn\u0027t need the static_casts.",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 13
+      },
+      "revId": "5fb7de34c725797569b7000c1f246c9795284b7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c979b30d_33afa55f",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T18:40:14Z",
+      "side": 1,
+      "message": "Good point. fixed IdAllocator.",
+      "parentUuid": "8f622c27_9a70400d",
       "range": {
         "startLine": 221,
         "startChar": 2,
