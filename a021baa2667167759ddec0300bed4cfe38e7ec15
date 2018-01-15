@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c8f4078_5218936e",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-15T15:29:54Z",
+      "side": 1,
+      "message": "Yeah I had that but there is some weird bug with the proto headers and I couldn\u0027t figure out after 15 mins so I gave up for now :(",
+      "parentUuid": "41eb2327_fdae7a10",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d071acd0_15198cbb",
         "filename": "tools/trace_to_text/main.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8964673a_06eda02e",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-15T15:29:54Z",
+      "side": 1,
+      "message": "Thanks, done!",
+      "parentUuid": "d071acd0_15198cbb",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5d6422bb_d2460755",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-15T15:29:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c60ba1fe_3bd63632",
+      "range": {
+        "startLine": 124,
+        "startChar": 31,
+        "endLine": 124,
+        "endChar": 32
+      },
+      "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "877f90bb_82359c49",
         "filename": "tools/trace_to_text/main.cc",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d1d3789_30bff397",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-15T15:29:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "877f90bb_82359c49",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 66
+      },
+      "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4eb5c49a_f3800e7f",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-15T15:29:54Z",
+      "side": 1,
+      "message": "changed to use \u003c\u003c thanks!",
+      "parentUuid": "b79d6bbc_98861fd4",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 30
+      },
+      "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06d6d53b_c138ab15",
         "filename": "tools/trace_to_text/main.cc",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d48a748d_46adeb1e",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-15T15:29:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06d6d53b_c138ab15",
+      "range": {
+        "startLine": 232,
+        "startChar": 35,
+        "endLine": 232,
+        "endChar": 36
+      },
+      "revId": "a021baa2667167759ddec0300bed4cfe38e7ec15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
