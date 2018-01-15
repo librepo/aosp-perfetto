@@ -18,7 +18,10 @@
 #define INCLUDE_PERFETTO_BASE_SCOPED_FILE_H_
 
 #include <dirent.h>
+#include <fcntl.h>
 #include <unistd.h>
+
+#include <string>
 
 #include "perfetto/base/logging.h"
 
@@ -59,6 +62,12 @@ class ScopedResource {
 };
 
 using ScopedFile = ScopedResource<int, close, -1>;
+// Always open a ScopedFile with O-CLOEXEC so we can safely fork and exec.
+inline static ScopedFile OpenFile(const std::string& path, int flags) {
+  ScopedFile fd(open(path.c_str(), flags | O_CLOEXEC));
+  return fd;
+}
+
 using ScopedDir = ScopedResource<DIR*, closedir, nullptr>;
 
 }  // namespace base
