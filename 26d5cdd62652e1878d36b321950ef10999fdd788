@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad02fb39_52731bc9",
+        "filename": "src/base/scoped_file_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T20:32:53Z",
+      "side": 1,
+      "message": "shouldn\u0027t a further fclose return EBADF ? Or does it crahs?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 64
+      },
+      "revId": "26d5cdd62652e1878d36b321950ef10999fdd788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
