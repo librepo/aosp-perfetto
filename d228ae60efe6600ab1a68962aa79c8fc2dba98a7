@@ -39,6 +39,48 @@
       "revId": "d228ae60efe6600ab1a68962aa79c8fc2dba98a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07f3c8f0_aaaf0461",
+        "filename": "include/perfetto/base/scoped_file.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-01-15T14:35:08Z",
+      "side": 1,
+      "message": "Is this what you mean?",
+      "parentUuid": "e6484074_1dcfd812",
+      "revId": "d228ae60efe6600ab1a68962aa79c8fc2dba98a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e4c60ac_0cab4465",
+        "filename": "include/perfetto/base/scoped_file.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-01-15T14:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ada2d46_82880ebd",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 70
+      },
+      "revId": "d228ae60efe6600ab1a68962aa79c8fc2dba98a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
