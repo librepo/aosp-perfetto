@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bcf07e7_7db940b0",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T19:37:15Z",
+      "side": 1,
+      "message": "can we just call them integrationtests? I think e2e is implicit in integration   tests",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "1fb08e0f8d5d7f3d65b6633163fd7ad652eda462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53cce8dd_16a120f6",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T19:37:15Z",
+      "side": 1,
+      "message": "is there a reason why this and the one below are separate targets?",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "1fb08e0f8d5d7f3d65b6633163fd7ad652eda462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a86ee21_1bbb22ae",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T19:37:15Z",
+      "side": 1,
+      "message": "just a heads up: if my CL (https://android-review.googlesource.com/c/platform/external/perfetto/+/587415) lands this will need to become 0 or (hopefully) won\u0027t work.",
+      "range": {
+        "startLine": 48,
+        "startChar": 30,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "1fb08e0f8d5d7f3d65b6633163fd7ad652eda462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4d843ba_6446418f",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T19:37:15Z",
+      "side": 1,
+      "message": "I think this should be in a Setup() and the TEST should be a TEST_F.\nAlso I agree this should be a runtime flag anyways and not a build time flag",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 6
+      },
+      "revId": "1fb08e0f8d5d7f3d65b6633163fd7ad652eda462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5680cb9_398a7ac3",
+        "filename": "test/fake_consumer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T19:37:15Z",
+      "side": 1,
+      "message": "either const (TR* const task_runner) or initialize \u003d nullptr;\n(const makes it explicit that is initialized by the ctor and is not left uninitialized)",
+      "revId": "1fb08e0f8d5d7f3d65b6633163fd7ad652eda462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d9252a_e41e3a59",
+        "filename": "test/fake_producer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-15T19:37:15Z",
+      "side": 1,
+      "message": "\u003d 0",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "1fb08e0f8d5d7f3d65b6633163fd7ad652eda462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
