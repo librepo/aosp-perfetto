@@ -1,0 +1,9 @@
+Code-Review+2: Hector Dearman <hjd@google.com>
+Code-Review+2: Anna Zappone <azappone@google.com>
+Presubmit-Ready+1: Anna Zappone <azappone@google.com>
+Verified+1: Anna Zappone <azappone@google.com>
+Submitted-by: Anna Zappone <azappone@google.com>
+Submitted-at: Tue, 16 Jan 2018 13:59:30 +0000
+Reviewed-on: https://android-review.googlesource.com/587418
+Project: platform/external/perfetto
+Branch: refs/heads/master
