@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8075c47c_6b2b0a48",
+        "filename": "perfetto.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-16T19:35:19Z",
+      "side": 1,
+      "message": "nit: typo persistent",
+      "range": {
+        "startLine": 35,
+        "startChar": 40,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "dea970400ea38b14f7055747bf2c7848159d8304",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
