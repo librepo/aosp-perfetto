@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "567fc0fd_f656ee55",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-17T15:51:55Z",
+      "side": 1,
+      "message": "minor nit, remove this semicolon, so PERFETTO_IMMEDIATE_CRASH(); has just one\n(IIRC think some GCC versions are very picky about this)",
+      "range": {
+        "startLine": 92,
+        "startChar": 13,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "091d790f50612683b56ac881a3627483aa04bb2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
