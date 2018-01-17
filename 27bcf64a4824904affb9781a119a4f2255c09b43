@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c29b9f58_d7308a98",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-17T15:25:43Z",
+      "side": 1,
+      "message": "plz move this to a PERFETTO_IMMEDIATE_CRASH() and use it in the three places here (here, PERFETTO_DCHECK, PERFETTO_CHECK) so it stays consistent.\nIt seems to have diverged already.\nAlso I\u0027d just __builtin_trap() instead of either abort() or 0x42. Not sure why I didn\u0027t do that before.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 54
+      },
+      "revId": "27bcf64a4824904affb9781a119a4f2255c09b43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5277b6b3_a4fd1ebd",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-17T15:25:43Z",
+      "side": 1,
+      "message": "nit add a new space between c headers and c++ headers (see https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes)",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "27bcf64a4824904affb9781a119a4f2255c09b43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc6e8737_52d0fede",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-17T15:25:43Z",
+      "side": 1,
+      "message": "I think this is a bit overkill.\nI\u0027d just char msg[64]\nregerror(errcode, preg, msg, sizeof(msg))\n\nregerror seems to truncate the message anyways",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 52
+      },
+      "revId": "27bcf64a4824904affb9781a119a4f2255c09b43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7473235f_7bd323b6",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-17T15:25:43Z",
+      "side": 1,
+      "message": "Nono :)\nThat has been a huge source of headaches in chrome. I deliberately didn\u0027t bring all that stream nonsense.\nYou can git log chrome\u0027s base/logging.h to see how many attempts it took to resolve all the failed optimization cases.",
+      "range": {
+        "startLine": 118,
+        "startChar": 19,
+        "endLine": 118,
+        "endChar": 61
+      },
+      "revId": "27bcf64a4824904affb9781a119a4f2255c09b43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91b47116_f6efe61c",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-17T15:25:43Z",
+      "side": 1,
+      "message": "nullptr, it\u0027s c++11 time :)",
+      "range": {
+        "startLine": 122,
+        "startChar": 40,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "27bcf64a4824904affb9781a119a4f2255c09b43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cd4a5bc_264d3cbe",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-17T15:25:43Z",
+      "side": 1,
+      "message": "this seems unnecessary (at most 0U if you want to be pedantic), and in any case c-style casts should be disabled.",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "27bcf64a4824904affb9781a119a4f2255c09b43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
