@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be786e93_37c59a6c",
+        "filename": "include/perfetto/tracing/core/data_source_descriptor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-17T12:32:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b07e823b_641d0e12",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "cc76843c373c643f7739417d5d54a27b39ad679f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a926e4f0_eb88a378",
         "filename": "include/perfetto/tracing/core/trace_config.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "cc76843c373c643f7739417d5d54a27b39ad679f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f1893d_ad109efd",
+        "filename": "include/perfetto/tracing/core/trace_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-17T12:32:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a926e4f0_eb88a378",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "cc76843c373c643f7739417d5d54a27b39ad679f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
