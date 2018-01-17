@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b07e823b_641d0e12",
+        "filename": "include/perfetto/tracing/core/data_source_descriptor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-17T12:26:20Z",
+      "side": 1,
+      "message": "nit: add space above this line.",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "cc76843c373c643f7739417d5d54a27b39ad679f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a926e4f0_eb88a378",
+        "filename": "include/perfetto/tracing/core/trace_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-17T12:26:20Z",
+      "side": 1,
+      "message": "nit: ditto (and remove space below)",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "cc76843c373c643f7739417d5d54a27b39ad679f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
