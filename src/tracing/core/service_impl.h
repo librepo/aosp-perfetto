@@ -67,6 +67,8 @@ class ServiceImpl : public Service {
     std::unique_ptr<TraceWriter> CreateTraceWriter(BufferID) override;
     SharedMemory* shared_memory() const override;
 
+    Producer* producer() const { return producer_; }
+
    private:
     friend class ServiceImpl;
     ProducerEndpointImpl(const ProducerEndpointImpl&) = delete;
@@ -168,6 +170,7 @@ class ServiceImpl : public Service {
 
     size_t size = 0;
     size_t cur_page = 0;  // Write pointer in the ring buffer.
+    uid_t uid = -1;
     base::PageAllocator::UniquePtr data;
 
     // TODO(primiano): The TraceBuffer is not shared and there is no reason to

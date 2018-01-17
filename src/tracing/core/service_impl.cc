@@ -312,6 +312,7 @@ void ServiceImpl::ReadBuffers(TracingSessionID tsid,
           if (!skip) {
             packets->emplace_back();
             packets->back().AddChunk(Chunk(ptr, pack_size));
+            packets->back().set_uid(tbuf.uid);
           }
           ptr += pack_size;
         }  // for(packet)
@@ -436,6 +437,7 @@ void ServiceImpl::CopyProducerPageIntoLogBuffer(ProducerID producer_id,
   // log buffer that has nothing to do with it.
 
   PERFETTO_DCHECK(size == kBufferPageSize);
+  buf.uid = GetProducer(producer_id)->producer()->uid();
   uint8_t* dst = buf.get_next_page();
 
   // TODO(primiano): use sendfile(). Requires to make the tbuf itself
