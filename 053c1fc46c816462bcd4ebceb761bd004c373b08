@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81407e97_f9ab0ca7",
+        "filename": "configs/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-17T18:37:13Z",
+      "side": 1,
+      "message": "maybe exclude from build_with_chromium to avoid problems to oystein?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "053c1fc46c816462bcd4ebceb761bd004c373b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2f908b_64149572",
+        "filename": "configs/atrace.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-17T18:37:13Z",
+      "side": 1,
+      "message": "should all these file go under /test/configs though?\nIt seems testing only",
+      "revId": "053c1fc46c816462bcd4ebceb761bd004c373b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
