@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "890decd0_3dbb0979",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-17T10:52:47Z",
+      "side": 1,
+      "message": "Something for later, but seems like there\u0027s a lot of stuff getting included here that isn\u0027t strictly needed.",
+      "range": {
+        "startLine": 101,
+        "startChar": 13,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "6d84853a0a2596f633ed48da83b71bc2c8d8deba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
