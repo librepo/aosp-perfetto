@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7453fee_1a991615",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-18T17:11:56Z",
+      "side": 1,
+      "message": "This should go into apply_module_dependency so that we pick up all transitive defines too. (Same applies for cflags upon further reflection).",
+      "range": {
+        "startLine": 457,
+        "startChar": 12,
+        "endLine": 457,
+        "endChar": 15
+      },
+      "revId": "26b24cc9a66e1e0332506dfcc977771a4e058869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
