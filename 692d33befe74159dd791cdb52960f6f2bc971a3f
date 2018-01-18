@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4984c86_3e21647e",
+        "filename": "include/perfetto/base/page_allocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-18T17:45:57Z",
+      "side": 1,
+      "message": "Hmm, include/perfetto/base/utils.h might be a better place for this - everywhere including page_allocator looks a bit weird. Wait for primiano\u0027s review though in case they think it should be somewhere else.",
+      "revId": "692d33befe74159dd791cdb52960f6f2bc971a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
