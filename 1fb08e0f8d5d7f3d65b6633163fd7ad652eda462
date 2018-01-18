@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d4baa6f_e7c366e0",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-18T10:36:40Z",
+      "side": 1,
+      "message": "Because other targets won\u0027t be so e2e (e.g. ftrace).",
+      "parentUuid": "4bcf07e7_7db940b0",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "1fb08e0f8d5d7f3d65b6633163fd7ad652eda462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53cce8dd_16a120f6",
         "filename": "test/BUILD.gn",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "1fb08e0f8d5d7f3d65b6633163fd7ad652eda462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9663cdaf_10eb9b5b",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-18T10:36:40Z",
+      "side": 1,
+      "message": "Merged.",
+      "parentUuid": "53cce8dd_16a120f6",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "1fb08e0f8d5d7f3d65b6633163fd7ad652eda462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
