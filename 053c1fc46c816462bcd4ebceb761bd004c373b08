@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "46a0e553_6aa0c734",
+        "filename": "configs/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-18T11:14:40Z",
+      "side": 1,
+      "message": "Makes sense, done.",
+      "parentUuid": "81407e97_f9ab0ca7",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "053c1fc46c816462bcd4ebceb761bd004c373b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d2f908b_64149572",
         "filename": "configs/atrace.cfg",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "053c1fc46c816462bcd4ebceb761bd004c373b08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ddaf0f_bcd2ba4b",
+        "filename": "configs/atrace.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-18T11:14:40Z",
+      "side": 1,
+      "message": "Sounds good, done!",
+      "parentUuid": "4d2f908b_64149572",
+      "revId": "053c1fc46c816462bcd4ebceb761bd004c373b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
