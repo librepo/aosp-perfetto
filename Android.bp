@@ -150,6 +150,8 @@ cc_binary {
 cc_defaults {
   name: "perfetto_defaults",
   cflags: [
+    "-DGOOGLE_PROTOBUF_NO_RTTI",
+    "-DGOOGLE_PROTOBUF_NO_STATIC_INITIALIZER",
     "-Wno-error=return-type",
     "-Wno-sign-compare",
     "-Wno-sign-promo",
