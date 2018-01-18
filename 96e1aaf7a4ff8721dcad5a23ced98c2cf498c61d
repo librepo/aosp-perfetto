@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7366b286_7d4c038c",
+        "filename": "protos/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-18T00:16:12Z",
+      "side": 1,
+      "message": "Yeah I think this is unavoidable.\nToday I just had the identical problem in android, where some code needs to include it as external/perfetto, but then the pb.h includes inside just use \"protos/\"\nThe only thing we could do that comes to my mind is wrap the protos in a folder, like:\n/protos/perfetto/XXX\n\nso both the embedder and the protos would include \"perfetto/etc/etc\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 76
+      },
+      "revId": "96e1aaf7a4ff8721dcad5a23ced98c2cf498c61d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
