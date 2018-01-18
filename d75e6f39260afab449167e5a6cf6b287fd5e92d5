@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ce23576_62ec165a",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-18T14:46:06Z",
+      "side": 1,
+      "message": "Is this something we will want to make configurable? Or to match with trace page size hard-coded constants elsewhere?\n\nIf so maybe add a TODO saying it should be unified with other places?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 41
+      },
+      "revId": "d75e6f39260afab449167e5a6cf6b287fd5e92d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
