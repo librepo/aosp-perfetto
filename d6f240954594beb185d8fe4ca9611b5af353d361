@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85a2fdff_28f5a11d",
+        "filename": "protos/trace_packet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-18T18:05:31Z",
+      "side": 1,
+      "message": "test_event actually used by some test. \nMaybe we should rename to \"for_testing\" and add a comment.\n\nInstead I think \"test\" below can be removed",
+      "range": {
+        "startLine": 27,
+        "startChar": 37,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "d6f240954594beb185d8fe4ca9611b5af353d361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5234a3df_812da2af",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-18T18:05:31Z",
+      "side": 1,
+      "message": "I think we have to revisit a bit this logic regardless.\n\n1) We shouldn\u0027t use perfetto-traces for anything other than --dropbox I think\n2) We shouldn\u0027t try to create the dir, the initrc file will do that wit the right acls.\n3) For the other cases either we should spit out to stdout or just use the path passed and create a .tmp file there (And later relink it)",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "d6f240954594beb185d8fe4ca9611b5af353d361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8c18af_ebb8e8a0",
+        "filename": "src/traced/probes/ftrace_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-18T18:05:31Z",
+      "side": 1,
+      "message": "should we just have the default impl returning -1 and override where necessary?",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 12
+      },
+      "revId": "d6f240954594beb185d8fe4ca9611b5af353d361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "057d608c_13d271c0",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-18T18:05:31Z",
+      "side": 1,
+      "message": "adding uid to the packets is fine, but unfortunately the buffer is shared between multiple producer.\nThere 1 buffer : 1 consumer, but several producers will end up writing stuff there.\nSo at this point you are losing information by having tbuf here.\n\nI think (let\u0027s discuss more offline) that:\n- We have 1 shared memory buffer (!\u003dtbuf, which is the final logging buffer) for each producer, and we can trust that only that producer can write to that buffer.\n- The right point to copy the information in a way that can\u0027t be forged is in CopyProducerPageIntoLogBuffer(). At that point we know who the source producer is reliably, and we are the only one writing into the tbuf. \n- THe real question is: where do we write that data? Right now we are copying chunks as-is. We could use some reserved space in the SHMemABI, is a bit of a hack but would work. In reality we need to think to this code a bit more. I think we\u0027ll need to keep some bookeeping metadata for the pages we move, so that might be a good place to stuff things in.\n\nSo realistically we might do:\nright now: use some reserved field in the ABI, add a todo\nonce we have the bookkeeping logic: move it to the per-chunk bookkeeping",
+      "range": {
+        "startLine": 315,
+        "startChar": 12,
+        "endLine": 315,
+        "endChar": 46
+      },
+      "revId": "d6f240954594beb185d8fe4ca9611b5af353d361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eed44f10_bb85cd91",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-18T18:05:31Z",
+      "side": 1,
+      "message": "serviceimpl is a friend and can access fields directly. I just found too overkill adding getters for something that can be accessed only by service_impl anyways",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 52
+      },
+      "revId": "d6f240954594beb185d8fe4ca9611b5af353d361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "262ae3b4_d0f5c3e9",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-18T18:05:31Z",
+      "side": 1,
+      "message": "this is a bit confusing. The trace buffer will contain data coming from various producers. Not sure what the semantic of this would be.",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 19
+      },
+      "revId": "d6f240954594beb185d8fe4ca9611b5af353d361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c122e3e_d234a397",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-18T18:05:31Z",
+      "side": 1,
+      "message": "+const so can get initialized only by the ctor",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 9
+      },
+      "revId": "d6f240954594beb185d8fe4ca9611b5af353d361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
