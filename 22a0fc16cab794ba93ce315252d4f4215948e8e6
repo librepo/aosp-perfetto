@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5c9cd11_34d85a60",
+        "filename": "src/ipc/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-19T16:27:47Z",
+      "side": 1,
+      "message": "can we make these source_set(s) and have only one executable target defined in the root that is\n\nexecutable(\"perfetto_fuzzer_tests\") {\n  deps \u003d [\n     \"ipc:fuzzer_test\",\n  ]\n  ldflags \u003d [...]\n}\n\n(note:you need to keep the cflags in the source_set though)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4126912_62e918e2",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-19T16:27:47Z",
+      "side": 1,
+      "message": "::perfetto::base::ignore_result(EndReceive(...))\n\nthis should fail because of the c-style cast warnings",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
