@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "efe725c1_ccbbfde3",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-01-19T16:51:33Z",
+      "side": 1,
+      "message": "Yeah whoops I forgot to delete that.",
+      "parentUuid": "31cdd9d6_501b807b",
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12849e15_641cb9c6",
         "filename": "src/ftrace_reader/ftrace_controller.cc",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb55d7aa_041dd9f0",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-01-19T16:51:33Z",
+      "side": 1,
+      "message": "So I did this but I\u0027m not sure whether it is exactly what you intended.",
+      "parentUuid": "12849e15_641cb9c6",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "876125ae_e92c30ca",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-01-19T16:51:33Z",
+      "side": 1,
+      "message": "Not sure how/why that happened!",
+      "parentUuid": "3a3fd561_059fefdd",
+      "range": {
+        "startLine": 129,
+        "startChar": 55,
+        "endLine": 129,
+        "endChar": 68
+      },
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ce2a778_76faebf0",
         "filename": "src/ftrace_reader/ftrace_controller_unittest.cc",
         "patchSetId": 2
@@ -85,6 +151,30 @@
       "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f1adc54_2305b217",
+        "filename": "src/ftrace_reader/ftrace_controller_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-01-19T16:51:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ce2a778_76faebf0",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 1
+      },
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "c8662962_37a897fe",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-01-19T16:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59ca77f2_6261f666",
+      "range": {
+        "startLine": 133,
+        "startChar": 19,
+        "endLine": 133,
+        "endChar": 20
+      },
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3482b78_feb92e9e",
         "filename": "src/ftrace_reader/ftrace_procfs.cc",
         "patchSetId": 2
@@ -122,6 +236,24 @@
       "writtenOn": "2018-01-19T14:02:20Z",
       "side": 1,
       "message": "You could add a test for this in src/ftrace_reader/ftrace_procfs_integrationtest.cc\n\nThose tests have to be run with sudo (since they use debugfs) so you\u0027ll have to do something like:\nninja -C out/linux_clang_debug \u0026\u0026 sudo out/linux_clang_debug/ftrace_reader_integrationtests\nto run them.",
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6351b62d_01f420b5",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-01-19T16:51:33Z",
+      "side": 1,
+      "message": "I forgot to add this in Patchset 3. Will do now.",
+      "parentUuid": "b3482b78_feb92e9e",
       "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -145,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "421e334e_123d4e93",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-01-19T16:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15bcfe96_0b132a2a",
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3815624a_189ad3f7",
         "filename": "src/ftrace_reader/ftrace_procfs.h",
         "patchSetId": 2
@@ -156,6 +306,24 @@
       "writtenOn": "2018-01-19T14:02:20Z",
       "side": 1,
       "message": "Lets avoid mutation where possible, instead of this it might be better to create a static method like:\n\nstatic std::unique_ptr\u003cFtraceProcfs\u003e FtraceProcfs::Create(const std::string\u0026 root)\n\nWhich returns a new valid FtraceProcfs if the path is valid or a nullptr if the path is invalid. This would make it impossible for users to accidentally use an invalid procfs (and we could also make CheckRootPath private which would be nice).",
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0d4ccf_7ffaf9a4",
+        "filename": "src/ftrace_reader/ftrace_procfs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-01-19T16:51:33Z",
+      "side": 1,
+      "message": "This is such a nice way of doing it! But it did result in having to return a nullptr from the FtraceController Create method too since it couldn\u0027t make one without a valid FtraceProcfs.",
+      "parentUuid": "3815624a_189ad3f7",
       "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
