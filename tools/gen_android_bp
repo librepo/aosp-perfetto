@@ -39,7 +39,7 @@ default_targets = [
     '//:libtraced_shared',
     '//:perfetto_tests',
     '//:perfetto',
-    '//:perfetto_protos_lite',
+    '//:perfetto_config_protos_lite',
     '//:traced',
     '//:traced_probes',
 ]
@@ -350,7 +350,8 @@ def make_genrules_for_action(blueprint, desc, target_name):
     cmd = [
         'mkdir -p $(genDir)/%s &&' % tree_path, '$(location aprotoc)',
         '--cpp_out=$(genDir)/%s' % tree_path,
-        '--proto_path=%s' % tree_path
+        '--proto_path=%s' % tree_path,
+        '--proto_path=%s/protos' % tree_path
     ]
     namespaces = ['pb']
 
