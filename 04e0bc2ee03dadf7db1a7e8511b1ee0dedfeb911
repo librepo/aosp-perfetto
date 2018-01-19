@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31cdd9d6_501b807b",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-19T14:02:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure we should expose a checkPath method here.",
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12849e15_641cb9c6",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-19T14:02:20Z",
+      "side": 1,
+      "message": "I might make this an array e.g.\n\nconst char* kTracingPaths[] \u003d {\n  \"/sys/kernel/firstpref/\",\n  \"/sys/kernel/backup/\",\n  nullptr,\n};\n\nAnd use a loop to try them to avoid having the awkward #if BUILDFLAG(OS_ANDROID) below but up to you.",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a3fd561_059fefdd",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-19T14:02:20Z",
+      "side": 1,
+      "message": "I think this is left over from a rebase? The generation_++ should go above.",
+      "range": {
+        "startLine": 129,
+        "startChar": 55,
+        "endLine": 129,
+        "endChar": 68
+      },
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ce2a778_76faebf0",
+        "filename": "src/ftrace_reader/ftrace_controller_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-19T14:02:20Z",
+      "side": 1,
+      "message": "Yeah it\u0027s going to be pretty tough to test this in a unittest, especially if they are compile time constants :(\nI would be tempted to leave it for now and maybe add an assert to the integration tests when Lalit lands them.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 1
+      },
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59ca77f2_6261f666",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-19T14:02:20Z",
+      "side": 1,
+      "message": "nit: Methods should be UpperCamelCase style\n\nhttps://google.github.io/styleguide/cppguide.html#Function_Names",
+      "range": {
+        "startLine": 133,
+        "startChar": 19,
+        "endLine": 133,
+        "endChar": 20
+      },
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3482b78_feb92e9e",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-19T14:02:20Z",
+      "side": 1,
+      "message": "You could add a test for this in src/ftrace_reader/ftrace_procfs_integrationtest.cc\n\nThose tests have to be run with sudo (since they use debugfs) so you\u0027ll have to do something like:\nninja -C out/linux_clang_debug \u0026\u0026 sudo out/linux_clang_debug/ftrace_reader_integrationtests\nto run them.",
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15bcfe96_0b132a2a",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-19T14:02:20Z",
+      "side": 1,
+      "message": "nit: Avoid c-style casts instead use static_cast (e.g static_cast\u003cbool\u003e(fd)) or for bools specifically !! (!!fd).\n\nhttps://google.github.io/styleguide/cppguide.html#Casting",
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3815624a_189ad3f7",
+        "filename": "src/ftrace_reader/ftrace_procfs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-19T14:02:20Z",
+      "side": 1,
+      "message": "Lets avoid mutation where possible, instead of this it might be better to create a static method like:\n\nstatic std::unique_ptr\u003cFtraceProcfs\u003e FtraceProcfs::Create(const std::string\u0026 root)\n\nWhich returns a new valid FtraceProcfs if the path is valid or a nullptr if the path is invalid. This would make it impossible for users to accidentally use an invalid procfs (and we could also make CheckRootPath private which would be nice).",
+      "revId": "04e0bc2ee03dadf7db1a7e8511b1ee0dedfeb911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
