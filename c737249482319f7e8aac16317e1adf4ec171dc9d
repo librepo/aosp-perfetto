@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd538e94_f496cf7a",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-19T12:43:48Z",
+      "side": 1,
+      "message": "I think you can completely remove this code here because we\u0027re calling apply_module_dependency below.",
+      "range": {
+        "startLine": 465,
+        "startChar": 12,
+        "endLine": 465,
+        "endChar": 18
+      },
+      "revId": "c737249482319f7e8aac16317e1adf4ec171dc9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
