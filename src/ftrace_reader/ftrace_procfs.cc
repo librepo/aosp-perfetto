@@ -130,6 +130,18 @@ bool FtraceProcfs::IsTracingEnabled() {
   return ReadOneCharFromFile(path) == '1';
 }
 
+bool FtraceProcfs::CheckRootPath(const std::string& root) {
+  base::ScopedFile fd = base::OpenFile(root + "trace", O_RDONLY);
+  return static_cast<bool>(fd);
+}
+
+std::unique_ptr<FtraceProcfs> FtraceProcfs::Create(const std::string& root) {
+  if (!CheckRootPath(root)) {
+    return nullptr;
+  }
+  return std::unique_ptr<FtraceProcfs>(new FtraceProcfs(root));
+}
+
 bool FtraceProcfs::WriteToFile(const std::string& path,
                                const std::string& str) {
   base::ScopedFile fd = base::OpenFile(path.c_str(), O_WRONLY);
