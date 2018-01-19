@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3d535e1_71e81e0a",
+        "filename": "tools/gen_merged_trace_config",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-19T14:48:21Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "b2c81034b1892c06fc9c73db9c58f23ba1985c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a760e21_1f24cc43",
+        "filename": "tools/gen_merged_trace_config",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-19T14:48:21Z",
+      "side": 1,
+      "message": "Done now?",
+      "revId": "b2c81034b1892c06fc9c73db9c58f23ba1985c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de685d96_26a43d1b",
+        "filename": "tools/gen_merged_trace_config",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-19T14:48:21Z",
+      "side": 1,
+      "message": "nit: return 0 for consistency",
+      "revId": "b2c81034b1892c06fc9c73db9c58f23ba1985c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
