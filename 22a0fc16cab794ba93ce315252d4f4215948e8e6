@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "235bacd5_112e629c",
+        "filename": "src/ipc/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-19T16:32:54Z",
+      "side": 1,
+      "message": "I do not think this works because of the magic LLVMFuzzerTestOneInput function we need one exec per test.",
+      "parentUuid": "b5c9cd11_34d85a60",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4126912_62e918e2",
         "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64fe0dbf_8aaf1b6f",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-19T16:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4126912_62e918e2",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
