@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aae85f5c_26dc9dcf",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-22T14:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4e36ece_c912f0bf",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "d234f7c7bd94a5a89f11ba20324a4f2425d94f62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51186e7f_5366d006",
         "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "d234f7c7bd94a5a89f11ba20324a4f2425d94f62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7563e84_2041d6eb",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-22T14:23:13Z",
+      "side": 1,
+      "message": "Done. Added TODO to investigate if this has much value as it slows down fuzzing but quite a bit.",
+      "parentUuid": "51186e7f_5366d006",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 11
+      },
+      "revId": "d234f7c7bd94a5a89f11ba20324a4f2425d94f62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
