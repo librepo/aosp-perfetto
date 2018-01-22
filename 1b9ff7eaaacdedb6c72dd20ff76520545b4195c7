@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ed29adc_33f3c15d",
+        "filename": "src/ipc/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T11:00:52Z",
+      "side": 1,
+      "message": "just for consistency with chromium I\u0027d call this \"use_libfuzzer\" (unless i\u0027m misunderstanding its semantic)\nSee https://cs.chromium.org/chromium/src/testing/libfuzzer/getting_started.md?type\u003dcs\u0026q\u003d%22use_libfuzzer%22\u0026sq\u003dpackage:chromium\u0026l\u003d15",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "1b9ff7eaaacdedb6c72dd20ff76520545b4195c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

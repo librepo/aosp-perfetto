@@ -49,6 +49,76 @@
     },
     {
       "key": {
+        "uuid": "b574b077_d0e73043",
+        "filename": "src/ipc/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T11:00:52Z",
+      "side": 1,
+      "message": "This entire target should be under if (use_libfuzzer)",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 49
+      },
+      "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a9d4abc_123458f7",
+        "filename": "src/ipc/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T11:00:52Z",
+      "side": 1,
+      "message": "\u003e I do not think this works because of the magic LLVMFuzzerTestOneInput function we need one exec per test.\n\nAhh I see, it seems the same situation for V8 fuzzers (E.g. see v8_simple_wasm_call_fuzzer and the v8_fuzzers group.\nOkay then. Once we start having a bunch of these I think we should come up with a config(\"fuzzer_test\") somewhere, but fine for the moment.",
+      "parentUuid": "235bacd5_112e629c",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba1bc67f_e19bdf1b",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T11:00:52Z",
+      "side": 1,
+      "message": "Not an expect of fuzzers, but I thought that the fuzzer needs some good training data to learn the valid combinations and branches we enter.\nHow will this work? Will it just try to splash random data?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4126912_62e918e2",
         "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
         "patchSetId": 2
