@@ -25,6 +25,8 @@ namespace perfetto {
 
 class FtraceProcfs {
  public:
+  static std::unique_ptr<FtraceProcfs> Create(const std::string& root);
+
   FtraceProcfs(const std::string& root);
   virtual ~FtraceProcfs();
 
@@ -73,6 +75,9 @@ class FtraceProcfs {
   virtual bool WriteToFile(const std::string& path, const std::string& str);
 
  private:
+  // Checks the trace file is present at the given root path.
+  static bool CheckRootPath(const std::string& root);
+
   const std::string root_;
 };
 
