@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6aac7eb2_2080a870",
+        "filename": "src/ftrace_reader/ftrace_procfs_integrationtest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T14:24:13Z",
+      "side": 1,
+      "message": "file a bug to reenable them and link it here in a TODO comment, so we know what\u0027s going on.",
+      "range": {
+        "startLine": 53,
+        "startChar": 34,
+        "endLine": 53,
+        "endChar": 43
+      },
+      "revId": "70eaa0591688307bba1c0a8ff8018bd0fa4f7325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c833ec35_6dd3ef18",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T14:24:13Z",
+      "side": 1,
+      "message": "add a comment of the form:\n\n// Invoke on the target thread before the message loop is started.",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "70eaa0591688307bba1c0a8ff8018bd0fa4f7325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b0da64_357bd7af",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T14:24:13Z",
+      "side": 1,
+      "message": "Add a comment saying:\n// Blocks until the thread has been created and Initialize() has been called.",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "70eaa0591688307bba1c0a8ff8018bd0fa4f7325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad7e7aa_b5a72fbc",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T14:24:13Z",
+      "side": 1,
+      "message": "just |lock|, thankfully you don\u0027t have an inner one anymore :)",
+      "range": {
+        "startLine": 79,
+        "startChar": 35,
+        "endLine": 79,
+        "endChar": 45
+      },
+      "revId": "70eaa0591688307bba1c0a8ff8018bd0fa4f7325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ce19f6a_13602db7",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T14:24:13Z",
+      "side": 1,
+      "message": "maybe DCHECK(!runner_) to prevent that in future we don\u0027t do double-starts or things like that?",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 26
+      },
+      "revId": "70eaa0591688307bba1c0a8ff8018bd0fa4f7325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af384826_3794d063",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T14:24:13Z",
+      "side": 1,
+      "message": "Here I\u0027d probably wait_for and add a realistic timeout (10 seconds?), after which I\u0027d just murder the entire test.\nJust to avoid that we hang CTS / Travis forever if something goes wrong into Initialize()",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 16
+      },
+      "revId": "70eaa0591688307bba1c0a8ff8018bd0fa4f7325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26313119_76f0d0db",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T14:24:13Z",
+      "side": 1,
+      "message": "Add a comment saying something like:\n\n// This is used only in standalone integrations tests. In CTS mode (i.e. when PERFETTO_ANDROID_BUILD) this code is not used and instead the system daemons are used",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 49
+      },
+      "revId": "70eaa0591688307bba1c0a8ff8018bd0fa4f7325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
