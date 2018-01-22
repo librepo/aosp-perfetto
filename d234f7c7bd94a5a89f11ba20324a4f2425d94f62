@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4e36ece_c912f0bf",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T14:02:40Z",
+      "side": 1,
+      "message": "this shouldn\u0027t be needed (I mean only the \"include/\" part), include should be in the include path already",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "d234f7c7bd94a5a89f11ba20324a4f2425d94f62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51186e7f_5366d006",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T14:02:40Z",
+      "side": 1,
+      "message": "I\u0027d probably also add loop that\nPopNextFrame() until it returns nullptr",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 11
+      },
+      "revId": "d234f7c7bd94a5a89f11ba20324a4f2425d94f62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
