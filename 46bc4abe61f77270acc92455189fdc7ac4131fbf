@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b3330f9_90514fb5",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T19:53:51Z",
+      "side": 1,
+      "message": "shouldn\u0027t these (and maybe something more) go away?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 53
+      },
+      "revId": "46bc4abe61f77270acc92455189fdc7ac4131fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38dbb79c_64398a3b",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T19:53:51Z",
+      "side": 1,
+      "message": "I think this needs to be split as well into core:consumer (and just the rest).\nI guess this is pulling the dependencies on service/ in.",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "46bc4abe61f77270acc92455189fdc7ac4131fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad2331de_5d3eb7e7",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T19:53:51Z",
+      "side": 1,
+      "message": "same here, I think this should be ipc:client, without the \"host\" bits.",
+      "range": {
+        "startLine": 82,
+        "startChar": 36,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "46bc4abe61f77270acc92455189fdc7ac4131fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0336fc0e_714f1208",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-22T19:53:51Z",
+      "side": 1,
+      "message": "these should\u0027t be needed, but I think you had to add them because of the above.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 41
+      },
+      "revId": "46bc4abe61f77270acc92455189fdc7ac4131fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
