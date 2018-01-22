@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eba3f94f_6e315877",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-22T11:15:34Z",
+      "side": 1,
+      "message": "nit: size_t",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "32afab6aa645685da8fe803ad208bb3dd0b814b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40da28d2_7a745cfb",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-22T11:15:34Z",
+      "side": 1,
+      "message": "You could make this one nullptr to save on copy paste errors later when someone tries to edit.",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 67
+      },
+      "revId": "32afab6aa645685da8fe803ad208bb3dd0b814b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a0f1af7_a9a69c99",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-22T11:15:34Z",
+      "side": 1,
+      "message": "nit: // static\nas comment below",
+      "revId": "32afab6aa645685da8fe803ad208bb3dd0b814b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "749219f1_39003640",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-22T11:15:34Z",
+      "side": 1,
+      "message": "nit: We often put // static on the line before a static method so it is obvious when people read the code.",
+      "revId": "32afab6aa645685da8fe803ad208bb3dd0b814b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
