@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78d1ae60_46ba2e0c",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-22T11:43:01Z",
+      "side": 1,
+      "message": "nit: Oops sorry I missed this",
+      "range": {
+        "startLine": 46,
+        "startChar": 31,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "e6eb1c234aba86df11ad4bc17f824cee945972e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
