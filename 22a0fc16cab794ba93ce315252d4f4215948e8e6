@@ -96,6 +96,54 @@
     },
     {
       "key": {
+        "uuid": "92170a0c_ec5c9344",
+        "filename": "src/ipc/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-22T11:49:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a9d4abc_123458f7",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d762f992_1a1c7afd",
+        "filename": "src/ipc/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-22T11:49:15Z",
+      "side": 1,
+      "message": "It was in the newest patchset, renamed to use_libfuzzer now.",
+      "parentUuid": "b574b077_d0e73043",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 49
+      },
+      "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba1bc67f_e19bdf1b",
         "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
         "patchSetId": 2
@@ -116,6 +164,30 @@
       "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f9c43fe_fc75c1f6",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-22T11:49:15Z",
+      "side": 1,
+      "message": "If you run it without a corpus, it will just start from random.\n\nI will work on providing an initial corpus after this.",
+      "parentUuid": "ba1bc67f_e19bdf1b",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
