@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "3cbe023b_d0ef86ab",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-22T12:10:25Z",
+      "side": 1,
+      "message": "Added an initial seed.",
+      "parentUuid": "8f9c43fe_fc75c1f6",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "22a0fc16cab794ba93ce315252d4f4215948e8e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4126912_62e918e2",
         "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
         "patchSetId": 2
