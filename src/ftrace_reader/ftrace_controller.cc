@@ -38,10 +38,8 @@ namespace perfetto {
 namespace {
 
 // TODO(b/68242551): Do not hardcode these paths.
-const char kTracingPath[] = "/sys/kernel/debug/tracing/";
-
-// TODO(hjd): Expose this as a configurable variable.
-const int kDrainPeriodMs = 100;
+// const char kTracingPath[] = "/sys/kernel/debug/tracing/";
+const char kTracingPath[] = "/sys/kernel/debug/tracing/instances/meta/";
 
 }  // namespace
 
@@ -78,29 +76,6 @@ FtraceController::~FtraceController() {
   }
 }
 
-// static
-void FtraceController::PeriodicDrainCPU(
-    base::WeakPtr<FtraceController> weak_this,
-    size_t generation,
-    int cpu) {
-  // The controller might be gone.
-  if (!weak_this)
-    return;
-  // We might have stopped caring about events.
-  if (!weak_this->listening_for_raw_trace_data_)
-    return;
-  // We might have stopped tracing then quickly re-enabled it, in this case
-  // we don't want to end up with two periodic tasks for each CPU:
-  if (weak_this->generation_ != generation)
-    return;
-
-  bool has_more = weak_this->OnRawFtraceDataAvailable(cpu);
-  weak_this->task_runner_->PostDelayedTask(
-      std::bind(&FtraceController::PeriodicDrainCPU, weak_this, generation,
-                cpu),
-      has_more ? 0 : kDrainPeriodMs);
-}
-
 void FtraceController::StartIfNeeded() {
   if (sinks_.size() > 1)
     return;
@@ -108,13 +83,30 @@ void FtraceController::StartIfNeeded() {
   PERFETTO_CHECK(!listening_for_raw_trace_data_);
   listening_for_raw_trace_data_ = true;
   ftrace_procfs_->EnableTracing();
-  generation_++;
+  size_t generation = ++generation_;
   for (size_t cpu = 0; cpu < ftrace_procfs_->NumberOfCpus(); cpu++) {
-    base::WeakPtr<FtraceController> weak_this = weak_factory_.GetWeakPtr();
-    task_runner_->PostDelayedTask(std::bind(&FtraceController::PeriodicDrainCPU,
-                                            weak_this, generation_, cpu),
-                                  kDrainPeriodMs);
+    CpuReader* reader = GetCpuReader(cpu);
+    reader->WaitForData([this, cpu, generation] { DrainCpu(cpu, generation); });
   }
+}
+
+void FtraceController::DrainCpu(size_t cpu, size_t generation) {
+  // We might have stopped caring about events.
+  if (!listening_for_raw_trace_data_)
+    return;
+  // We might have stopped tracing then quickly re-enabled it, in this case
+  // we don't want to end up with two periodic tasks for each CPU:
+  if (generation_ != generation)
+    return;
+  // Flush all available data from the staging pipe.
+  if (!OnRawFtraceDataAvailable(cpu))
+    return;
+  base::WeakPtr<FtraceController> weak_this = weak_factory_.GetWeakPtr();
+  task_runner_->PostTask([weak_this, cpu, generation] {
+    if (!weak_this)
+      return;
+    weak_this->DrainCpu(cpu, generation);
+  });
 }
 
 void FtraceController::ClearTrace() {
@@ -161,9 +153,9 @@ bool FtraceController::OnRawFtraceDataAvailable(size_t cpu) {
 CpuReader* FtraceController::GetCpuReader(size_t cpu) {
   PERFETTO_CHECK(cpu < ftrace_procfs_->NumberOfCpus());
   if (!readers_.count(cpu)) {
-    readers_.emplace(
-        cpu, std::unique_ptr<CpuReader>(new CpuReader(
-                 table_.get(), cpu, ftrace_procfs_->OpenPipeForCpu(cpu))));
+    readers_.emplace(cpu, std::unique_ptr<CpuReader>(new CpuReader(
+                              task_runner_, table_.get(), cpu,
+                              ftrace_procfs_->OpenPipeForCpu(cpu))));
   }
   return readers_.at(cpu).get();
 }
