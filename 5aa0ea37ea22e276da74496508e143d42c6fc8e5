@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "689e3418_b75a77ed",
+        "filename": "src/ipc/client_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-23T15:58:31Z",
+      "side": 1,
+      "message": "Complete bikeshed, but I\u0027m not a fan of negative boolean names -- would drop_reply be less confusing?",
+      "range": {
+        "startLine": 61,
+        "startChar": 29,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "5aa0ea37ea22e276da74496508e143d42c6fc8e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48608927_49710781",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-23T15:58:31Z",
+      "side": 1,
+      "message": "This is an unexpected case, right? Maybe mention that in the log message?",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 21
+      },
+      "revId": "5aa0ea37ea22e276da74496508e143d42c6fc8e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
