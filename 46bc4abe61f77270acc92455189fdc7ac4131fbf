@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "bb457621_9decdbc3",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-23T10:43:51Z",
+      "side": 1,
+      "message": "I did this in Patchset 1, but it did not reduce the size, so I went for simplicity of the BUILD files instead.",
+      "parentUuid": "38dbb79c_64398a3b",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "46bc4abe61f77270acc92455189fdc7ac4131fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2331de_5d3eb7e7",
         "filename": "src/tracing/BUILD.gn",
         "patchSetId": 3
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "bad6e8ad_92b7bf6e",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-23T10:43:51Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "ad2331de_5d3eb7e7",
+      "range": {
+        "startLine": 82,
+        "startChar": 36,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "46bc4abe61f77270acc92455189fdc7ac4131fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0336fc0e_714f1208",
         "filename": "src/tracing/BUILD.gn",
         "patchSetId": 3
@@ -91,6 +139,30 @@
       "revId": "46bc4abe61f77270acc92455189fdc7ac4131fbf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b927a85_6fded269",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-23T10:43:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0336fc0e_714f1208",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 41
+      },
+      "revId": "46bc4abe61f77270acc92455189fdc7ac4131fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
