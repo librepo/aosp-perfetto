@@ -22,6 +22,30 @@
       "revId": "f8d718e7be4ced7251c766ab960f5f0fdf320ca1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f83b58e6_39f061b7",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-23T15:31:51Z",
+      "side": 1,
+      "message": "This seems harder than it looks at first, as somehow this impacts the shared library.\n\nAdded a TODO to figure this out.",
+      "parentUuid": "aa052eb6_c12f994e",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "f8d718e7be4ced7251c766ab960f5f0fdf320ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
