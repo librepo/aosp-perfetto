@@ -134,10 +134,6 @@ class FtraceController {
   FtraceController(const FtraceController&) = delete;
   FtraceController& operator=(const FtraceController&) = delete;
 
-  static void PeriodicDrainCPU(base::WeakPtr<FtraceController>,
-                               size_t generation,
-                               int cpu);
-
   void Register(FtraceSink*);
   void Unregister(FtraceSink*);
   void RegisterForEvent(const std::string& event_name);
@@ -145,6 +141,10 @@ class FtraceController {
 
   void StartIfNeeded();
   void StopIfNeeded();
+
+  // Read all available data from the trace buffer for |cpu|. |generation| is
+  // the generation this operation was scheduled for.
+  void DrainCpu(size_t cpu, size_t generation);
 
   // Returns a cached CpuReader for |cpu|.
   // CpuReaders are constructed lazily and owned by the controller.
