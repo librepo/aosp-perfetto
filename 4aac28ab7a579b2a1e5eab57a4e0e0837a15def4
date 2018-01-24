@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab5e4b73_3c4f3ebf",
+        "filename": "src/base/weak_ptr_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T11:05:20Z",
+      "side": 1,
+      "message": "I\u0027d revert this.\nI know that is not a good practice to copy an object when you can get a reference, but for this test I really need this to be a copy :)",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "4aac28ab7a579b2a1e5eab57a4e0e0837a15def4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ca07683_e1242552",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T11:05:20Z",
+      "side": 1,
+      "message": "hmm this one  I\u0027d leave as it is. This is defeating the std::move and turning into an actual copy",
+      "range": {
+        "startLine": 213,
+        "startChar": 32,
+        "endLine": 213,
+        "endChar": 38
+      },
+      "revId": "4aac28ab7a579b2a1e5eab57a4e0e0837a15def4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
