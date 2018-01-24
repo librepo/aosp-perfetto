@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a45fe1da_c13e9c7e",
+        "filename": "src/base/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T18:51:54Z",
+      "side": 1,
+      "message": "not sure it\u0027s worth splitting this, given that this affects only tests. Just link base:test_support?\nThankfully we don\u0027t have binary size issues on test artifacts (yet :P)",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "4689d4fcbe4d7c7a903e3f288f748207f261167d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
