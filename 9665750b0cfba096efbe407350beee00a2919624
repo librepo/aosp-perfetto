@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37409014_ee20f0d2",
+        "filename": "src/ipc/buffered_frame_deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T11:18:31Z",
+      "side": 1,
+      "message": "Hmm not sure about this, or maybe I am missing something.\nThese constexpr are already in an anonymous namespace, which AFAIK, has the same effect of \"static\" (restricting to internal linkage)",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "9665750b0cfba096efbe407350beee00a2919624",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
