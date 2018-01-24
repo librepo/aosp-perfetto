@@ -22,6 +22,30 @@
       "revId": "a65d75c33609a5ce3a828d8f261ac60cdd5bee44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03ba328e_3acf0493",
+        "filename": "src/tracing/core/shared_memory_abi_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-01-24T15:59:37Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "c6f63cb4_68c9dd5f",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "a65d75c33609a5ce3a828d8f261ac60cdd5bee44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
