@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94fb9af1_b80ee3b9",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T11:36:22Z",
+      "side": 1,
+      "message": "minor naming thing, but it seems the other configs have the _config suffix. maybe fuzzer_config? (up to you really)",
+      "range": {
+        "startLine": 124,
+        "startChar": 15,
+        "endLine": 124,
+        "endChar": 19
+      },
+      "revId": "9eedb2cdeee861f07f7f981b2faa35a80073f2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
