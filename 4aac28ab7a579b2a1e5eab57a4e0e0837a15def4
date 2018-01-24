@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "993fe842_175c45c2",
+        "filename": "src/base/weak_ptr_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-24T14:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab5e4b73_3c4f3ebf",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "4aac28ab7a579b2a1e5eab57a4e0e0837a15def4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ca07683_e1242552",
         "filename": "src/ftrace_reader/proto_translation_table.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "4aac28ab7a579b2a1e5eab57a4e0e0837a15def4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb921e25_b5c2ba89",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-24T14:10:43Z",
+      "side": 1,
+      "message": "This is passed as a const reference.\n\nThe check warns\n\nif std::move() is called with a constant argument,\nif std::move() is called with an argument of a trivially-copyable type,\nif the result of std::move() is passed as a const reference argument.\n\nI think clang-tidy got this correct.",
+      "parentUuid": "0ca07683_e1242552",
+      "range": {
+        "startLine": 213,
+        "startChar": 32,
+        "endLine": 213,
+        "endChar": 38
+      },
+      "revId": "4aac28ab7a579b2a1e5eab57a4e0e0837a15def4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
