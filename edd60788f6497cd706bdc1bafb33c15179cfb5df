@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e980c7f_c0464b92",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T15:23:45Z",
+      "side": 1,
+      "message": "maybe don\u0027t append it for real for the moment and leave the todo as a comment",
+      "range": {
+        "startLine": 313,
+        "startChar": 6,
+        "endLine": 313,
+        "endChar": 58
+      },
+      "revId": "edd60788f6497cd706bdc1bafb33c15179cfb5df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d59496cd_e57a63fc",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T15:23:45Z",
+      "side": 1,
+      "message": "+ terminator (as in: \"null terminator\")",
+      "range": {
+        "startLine": 142,
+        "startChar": 50,
+        "endLine": 142,
+        "endChar": 52
+      },
+      "revId": "edd60788f6497cd706bdc1bafb33c15179cfb5df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "762a59b9_3986ad17",
+        "filename": "tools/update_protos.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T15:23:45Z",
+      "side": 1,
+      "message": "there are stray trailing spaces here (and below around the apache.org url)",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 2
+      },
+      "revId": "edd60788f6497cd706bdc1bafb33c15179cfb5df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "527996b3_ce09e065",
+        "filename": "tools/update_protos.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T15:23:45Z",
+      "side": 1,
+      "message": "maybe --update-build-files is clearer? Took a while to figure out what this did (although I realized about all_protos.gni only after asking)",
+      "range": {
+        "startLine": 90,
+        "startChar": 24,
+        "endLine": 90,
+        "endChar": 40
+      },
+      "revId": "edd60788f6497cd706bdc1bafb33c15179cfb5df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
