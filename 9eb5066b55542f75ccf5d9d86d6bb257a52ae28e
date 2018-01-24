@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ceb5167_097ea240",
+        "filename": "include/perfetto/base/utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T16:28:32Z",
+      "side": 1,
+      "message": "I\u0027d make this a constexpr just for consistency with the other constants we have (although, practically, should\u0027t make any big difference)",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "9eb5066b55542f75ccf5d9d86d6bb257a52ae28e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
