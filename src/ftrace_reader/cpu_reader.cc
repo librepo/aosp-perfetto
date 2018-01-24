@@ -16,9 +16,12 @@
 
 #include "cpu_reader.h"
 
+#include <signal.h>
+
 #include <utility>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/base/task_runner.h"
 #include "proto_translation_table.h"
 
 #include "perfetto/trace/ftrace/ftrace_event.pbzero.h"
@@ -59,6 +62,18 @@ const std::vector<bool> BuildEnabledVector(const ProtoTranslationTable& table,
   return enabled;
 }
 
+void SetBlocking(int fd, bool is_blocking) {
+  int flags = fcntl(fd, F_GETFL, 0);
+  flags = (is_blocking) ? (flags & ~O_NONBLOCK) : (flags | O_NONBLOCK);
+  PERFETTO_CHECK(fcntl(fd, F_SETFL, flags) == 0);
+}
+
+int64_t NowNs() {
+  timespec now;
+  clock_gettime(CLOCK_MONOTONIC, &now);
+  return now.tv_sec * 1000000000L + now.tv_nsec;
+}
+
 // For further documentation of these constants see the kernel source:
 // linux/include/linux/ring_buffer.h
 // Some information about the values of these constants are exposed to user
@@ -95,48 +110,169 @@ EventFilter::EventFilter(const ProtoTranslationTable& table,
       enabled_names_(std::move(names)) {}
 EventFilter::~EventFilter() = default;
 
-CpuReader::CpuReader(const ProtoTranslationTable* table,
+CpuReader::CpuReader(base::TaskRunner* task_runner,
+                     FtraceController* ftrace_controller,
+                     const ProtoTranslationTable* table,
                      size_t cpu,
-                     base::ScopedFile fd)
-    : table_(table), cpu_(cpu), fd_(std::move(fd)) {}
+                     base::ScopedFile trace_pipe_raw)
+    : table_(table), cpu_(cpu), trace_pipe_raw_(std::move(trace_pipe_raw)) {
+  has_task_on_main_thread_.store(false);
+  int pipe_fds[2] = {};
+  PERFETTO_CHECK(pipe(&pipe_fds[0]) == 0);
+  staging_read_fd_.reset(pipe_fds[0]);
+  staging_write_fd_.reset(pipe_fds[1]);
+  PERFETTO_CHECK(staging_read_fd_ && staging_write_fd_);
 
-int CpuReader::GetFileDescriptor() {
-  return fd_.get();
+  SetBlocking(*trace_pipe_raw_, true);
+  SetBlocking(*staging_read_fd_, false);
+
+  // Note: O_NONBLOCK seems to be ignored by splice() on the target pipe. The
+  // blocking vs non-blocking behavior is controlled solely by the
+  // SPLICE_F_NONBLOCK flag passed to splice().
+  SetBlocking(*staging_write_fd_, false);
+
+  pipe_worker_ = std::thread(&CpuReader::PipeThread, task_runner,
+                             ftrace_controller, cpu, *trace_pipe_raw_,
+                             *staging_write_fd_, &has_task_on_main_thread_);
+}
+
+CpuReader::~CpuReader() {
+  // Closing the pipes should cause splice() to return EPIPE (if we reset this
+  // before the thread enters the splice()) or EINTR (if we reset it after the
+  // thread has entered the splice()).
+  // TODO this code needs to be carefully checked.
+  staging_read_fd_.reset();
+  trace_pipe_raw_.reset();
+  PERFETTO_DLOG("Cpu reader dtor... cpu:%zu", cpu_);
+  // This shouldn't be needed but I feel a bit paranoid and it doesn't hurt.
+  pthread_kill(pipe_worker_.native_handle(), SIGPIPE);
+  pipe_worker_.join();
+  PERFETTO_DLOG("  dtor joined cpu:%zu", cpu_);
+}
+
+// static
+void CpuReader::PipeThread(base::TaskRunner* task_runner,
+                           FtraceController* ftrace_controller,
+                           size_t cpu,
+                           int trace_pipe_raw,
+                           int staging_write_fd,
+                           std::atomic<bool>* has_task_on_main_thread) {
+  char thread_name[16];
+  snprintf(thread_name, sizeof(thread_name), "traced_probes.%zu", cpu);
+  pthread_setname_np(pthread_self(), thread_name);
+
+  // We need an empty SIGPIPE handler to make it so that the blocking splice()
+  // is woken up when the ~CpuReader() dtor destroys the pipes.
+  // Just masking out the signal would cause an implicit syscall restart and
+  // hence make the join() in the dtor unreliable.
+  // TODO: doing a sigaction() per thread is pointless. the signal handler is
+  // per-process. Move this somewhere else and do it once.
+  struct sigaction act = {};
+  act.sa_sigaction = [](int, siginfo_t*, void*) {};
+  PERFETTO_CHECK(sigaction(SIGPIPE, &act, nullptr) == 0);
+
+  // TODO: make these constants configurable from the trace config.
+
+  constexpr int64_t kMinWakeupIntervalNs = 100 * 1000L;
+  constexpr int64_t kStagingPipeTTLNs = 500 * 1000L * 1000L;
+
+  int64_t last_posttask_ns = NowNs();
+  int64_t blocking_splice_duration_ns = 0;
+  size_t pages_spliced_since_last_post_task = 0;
+
+  for (;;) {
+    if (blocking_splice_duration_ns < kMinWakeupIntervalNs)
+      usleep((kMinWakeupIntervalNs - blocking_splice_duration_ns) / 1000);
+
+    // Do a blocking splice() first.
+    size_t pages_spliced_in_cur_iteration = 0;
+    int64_t t_start = NowNs();
+    int splice_res = splice(trace_pipe_raw, nullptr, staging_write_fd, nullptr,
+                            kPageSize, SPLICE_F_MOVE);
+    if (splice_res < 0) {
+      PERFETTO_DCHECK(errno == EPIPE || errno == EINTR || errno == EBADF);
+      break;  // CpuReader dtor called and is waiting to join() us.
+    }
+    const int64_t now_ns = NowNs();
+    blocking_splice_duration_ns = now_ns - t_start;
+
+    PERFETTO_DCHECK(splice_res == kPageSize);
+    pages_spliced_in_cur_iteration++;
+
+    // Move without blocking as many pages as we can from the trace_pipe_raw  to
+    // the staging pipe until either the former is empty or the latter is full.
+    for (;;) {
+      splice_res = splice(trace_pipe_raw, nullptr, staging_write_fd, nullptr,
+                          kPageSize, SPLICE_F_MOVE | SPLICE_F_NONBLOCK);
+      if (splice_res <= 0)
+        break;
+      PERFETTO_DCHECK(splice_res == kPageSize);
+      pages_spliced_in_cur_iteration++;
+    }
+    if (splice_res < 0 && errno != EAGAIN) {
+      PERFETTO_DCHECK(errno == EPIPE || errno == EINTR || errno == EBADF);
+      break;  // CpuReader dtor called and is waiting to join() us.
+    }
+    PERFETTO_DCHECK(splice_res < 0 && errno == EAGAIN);
+
+    pages_spliced_since_last_post_task += pages_spliced_in_cur_iteration;
+
+    PERFETTO_DLOG("Splice[%zu], pages: %zu/%zu,  block: %" PRIi64 " ms", cpu,
+                  pages_spliced_in_cur_iteration,
+                  pages_spliced_since_last_post_task,
+                  blocking_splice_duration_ns / 1000000);
+
+    // TODO this 8 below is somewhat arbitrary. Careful with it though,
+    // this heavily relies on the default pipe buffer being > 10 * 4096.
+    if (pages_spliced_since_last_post_task > 8 ||
+        now_ns - last_posttask_ns > kStagingPipeTTLNs) {
+      if (!has_task_on_main_thread->load()) {
+        // TODO: this should be a weakptr<ftrace_controller>.
+        has_task_on_main_thread->store(true);
+        task_runner->PostTask([ftrace_controller, cpu] {
+          ftrace_controller->OnRawFtraceDataAvailable(cpu);
+        });
+        last_posttask_ns = now_ns;
+        pages_spliced_since_last_post_task = 0;
+      }
+    }
+  }
+  PERFETTO_DLOG("Quitting splice thread for cpu %zu", cpu);
 }
 
 bool CpuReader::Drain(const std::array<const EventFilter*, kMaxSinks>& filters,
                       const std::array<BundleHandle, kMaxSinks>& bundles) {
-  if (!fd_)
+  if (!staging_read_fd_)
     return false;
-
   uint8_t* buffer = GetBuffer();
-  // TOOD(hjd): One read() per page may be too many.
-  long bytes = PERFETTO_EINTR(read(fd_.get(), buffer, kPageSize));
-  if (bytes == -1 && errno == EAGAIN)
-    return false;
-  if (bytes != kPageSize)
-    return false;
-  PERFETTO_CHECK(static_cast<size_t>(bytes) <= kPageSize);
 
-  size_t evt_size = 0;
-  for (size_t i = 0; i < kMaxSinks; i++) {
-    if (!filters[i])
-      break;
-    evt_size = ParsePage(cpu_, buffer, filters[i], &*bundles[i], table_);
-    PERFETTO_DCHECK(evt_size);
+  // TODO moved the loop to the caller. Somehow looping here something breaks
+  // in trace_writer_impl while generating the patch list (we need to look into
+  // that though).
+  // for (;;)
+  {
+    long bytes =
+        PERFETTO_EINTR(read(staging_read_fd_.get(), buffer, kPageSize));
+    if (bytes == -1 && errno == EAGAIN)
+      return false;
+    // TODO: think about other error conditions.
+    PERFETTO_CHECK(static_cast<size_t>(bytes) == kPageSize);
+    size_t evt_size = 0;
+    for (size_t i = 0; i < kMaxSinks; i++) {
+      if (!filters[i])
+        break;
+      evt_size = ParsePage(cpu_, buffer, filters[i], &*bundles[i], table_);
+      PERFETTO_DCHECK(evt_size);
+    }
+    return true;
   }
-
-  // TODO(hjd): Introduce enum to distinguish real failures.
-  return evt_size > (kPageSize / 2);
 }
-
-CpuReader::~CpuReader() = default;
 
 uint8_t* CpuReader::GetBuffer() {
   // TODO(primiano): Guard against overflows, like BufferedFrameDeserializer.
   if (!buffer_)
-    buffer_ = std::unique_ptr<uint8_t[]>(new uint8_t[kPageSize]);
-  return buffer_.get();
+    buffer_ = base::PageAllocator::Allocate(kPageSize);
+  return static_cast<uint8_t*>(buffer_.get());
 }
 
 // The structure of a raw trace buffer page is as follows:
