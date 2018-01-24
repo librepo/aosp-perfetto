@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a050908_527d270f",
+        "filename": "include/perfetto/base/page_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T15:45:18Z",
+      "side": 1,
+      "message": "let\u0027s move them to base/utils.h for the moment. having to include page_allocator.h to have this constant seems a bit odd",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "34553509eef10af56a27fbce86757cba1e480877",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a11651_1f491d97",
+        "filename": "include/perfetto/base/page_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T15:45:18Z",
+      "side": 1,
+      "message": "this should stay in the test, it\u0027s just a parameter for the test IIRC",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 62
+      },
+      "revId": "34553509eef10af56a27fbce86757cba1e480877",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00a3678_d7a74b95",
+        "filename": "src/base/page_allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T15:45:18Z",
+      "side": 1,
+      "message": "add an include to base/utils",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "34553509eef10af56a27fbce86757cba1e480877",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ab86de_b5d2191c",
+        "filename": "src/ipc/buffered_frame_deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-24T15:45:18Z",
+      "side": 1,
+      "message": "IWYU (Include What You Use).\nAdd an include to base/utils even if logging.h pulls it already.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "34553509eef10af56a27fbce86757cba1e480877",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
