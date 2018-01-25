@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2284c9a6_4be1bf22",
+        "filename": "include/perfetto/tracing/core/data_source_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T15:47:27Z",
+      "side": 1,
+      "message": "I think your generator binary is stale, these shouldn\u0027t be here.",
+      "revId": "dc26dc38d729dc3c3c5940ff29d91a12bfbef3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda99e2f_bcbb3e0a",
+        "filename": "src/base/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T15:47:27Z",
+      "side": 1,
+      "message": "move this to test/BUILD.gn given that\u0027s not base/ ?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "dc26dc38d729dc3c3c5940ff29d91a12bfbef3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f9e415e_1f22f4a5",
+        "filename": "src/ftrace_reader/cpu_reader_benchmark.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T15:47:27Z",
+      "side": 1,
+      "message": "sg for now but maybe a full page would have been more representative. maybe for a next cl?",
+      "range": {
+        "startLine": 29,
+        "startChar": 22,
+        "endLine": 29,
+        "endChar": 40
+      },
+      "revId": "dc26dc38d729dc3c3c5940ff29d91a12bfbef3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
