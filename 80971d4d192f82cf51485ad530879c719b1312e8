@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e271e9b_5b1d1478",
+        "filename": "src/traced/probes/ftrace_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T11:00:19Z",
+      "side": 1,
+      "message": "Is there really a difference between NotStarted and NotConnected?\nIMHO there is no reason to have two different states and I think you can just keep one (Disconnected?)",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "80971d4d192f82cf51485ad530879c719b1312e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "681e172c_ea6aa560",
+        "filename": "src/traced/probes/ftrace_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T11:00:19Z",
+      "side": 1,
+      "message": "IMHO this is more a Dcheck, unless there is something too bad that would happen here in this case. ditto below",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "80971d4d192f82cf51485ad530879c719b1312e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89c30c8e_d0d2a6a4",
+        "filename": "src/traced/probes/ftrace_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T11:00:19Z",
+      "side": 1,
+      "message": "Just a naming thing, just to avoid confusion to ourselves in future maybe add the word \"Connection\", e.g., IncreaseConnectionBackoff, otherwise this might be mistaken for a \"ftrace read backoff\"",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "80971d4d192f82cf51485ad530879c719b1312e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "429a74c8_c484c2a9",
+        "filename": "src/traced/probes/ftrace_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T11:00:19Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 116,
+        "startChar": 11,
+        "endLine": 116,
+        "endChar": 12
+      },
+      "revId": "80971d4d192f82cf51485ad530879c719b1312e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aae9479b_2aa62154",
+        "filename": "src/traced/probes/ftrace_producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T11:00:19Z",
+      "side": 1,
+      "message": "Honestly I\u0027d keep Connect here, because still tells what it does.\nIf you really want to be more explicit ConnectWithRetries() but IMHO INitialize is too generic",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "80971d4d192f82cf51485ad530879c719b1312e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65acfcc9_92e4eade",
+        "filename": "src/traced/probes/ftrace_producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T11:00:19Z",
+      "side": 1,
+      "message": "\u003d nullptr given that this is a POD.",
+      "range": {
+        "startLine": 83,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "80971d4d192f82cf51485ad530879c719b1312e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
