@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cf4431b5_b6053f4f",
+        "filename": "src/traced/probes/ftrace_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T13:23:46Z",
+      "side": 1,
+      "message": "I am probably missing something but if I am reading the code correctly it seems that nothing other than DCHECKS is taking any advantage of NotStarted vs NotConnected.\nI think the difference between NotStarted and NotConnected.\nTo be honest by looking more it seems that the entire state_ is only used for dchecks, so I wonder if it\u0027s needed at all.\nAnyhow let\u0027s land this and clean up separately, as this seems a minor issue overall",
+      "parentUuid": "0475af7f_a5157c05",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "80971d4d192f82cf51485ad530879c719b1312e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "681e172c_ea6aa560",
         "filename": "src/traced/probes/ftrace_producer.cc",
         "patchSetId": 2
