@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "279a6eee_9e791125",
+        "filename": "src/base/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T12:27:47Z",
+      "side": 1,
+      "message": "Just discussed offline.\nI think the issue here is that gtest_deps depends on gtest_main.\nWe should remove that, and move the gest_main dep to the executable() targets defined in the root BUILD.gn. SO here you can just use base:test_support without creating another target",
+      "parentUuid": "ccaa3f4e_9a2ca1e3",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "4689d4fcbe4d7c7a903e3f288f748207f261167d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "644d31e8_c3084ff8",
         "filename": "test/task_runner_thread.cc",
         "patchSetId": 1
