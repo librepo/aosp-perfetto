@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66b1330d_8f68f01a",
+        "filename": ".travis.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T19:17:52Z",
+      "side": 1,
+      "message": "add the git repo here. no need for GCS",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 17
+      },
+      "revId": "da9e5eb7410fff911f12d3d3da530e7c66690d38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3757ed2e_3c0e5479",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T19:17:52Z",
+      "side": 1,
+      "message": "add this to the travis cache (in travis.yml) so it doens\u0027t hit Git-on-borg quote limits",
+      "range": {
+        "startLine": 169,
+        "startChar": 56,
+        "endLine": 169,
+        "endChar": 76
+      },
+      "revId": "da9e5eb7410fff911f12d3d3da530e7c66690d38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8edee87b_fdd5e564",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T19:17:52Z",
+      "side": 1,
+      "message": "this has to be \u0027linux2\u0027\n\nit\u0027s used to decide on which hosts (mac or linux) it should be pulled\n(don\u0027t worry about mac, I practically never use the emu on it it these days)\n\nand if you ask why linux2 and not linux... ask python\u0027s sys.platform :)",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 178,
+        "endChar": 15
+      },
+      "revId": "da9e5eb7410fff911f12d3d3da530e7c66690d38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adef04f1_e326fc27",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T19:17:52Z",
+      "side": 1,
+      "message": "smart",
+      "range": {
+        "startLine": 229,
+        "startChar": 20,
+        "endLine": 229,
+        "endChar": 35
+      },
+      "revId": "da9e5eb7410fff911f12d3d3da530e7c66690d38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb6cf7e_2c8fe43f",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T19:17:52Z",
+      "side": 1,
+      "message": "x64?\n\n(technically x64 is wrong as it refers to Itanium, and the right wording is either x86_64 or amd64. however GN/chrome calls it x64 and Itanium is just a memory anyways)",
+      "range": {
+        "startLine": 239,
+        "startChar": 59,
+        "endLine": 239,
+        "endChar": 62
+      },
+      "revId": "da9e5eb7410fff911f12d3d3da530e7c66690d38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
