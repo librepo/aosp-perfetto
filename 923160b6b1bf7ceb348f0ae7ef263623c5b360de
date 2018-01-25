@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02e340d2_fe994c2a",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-25T14:20:37Z",
+      "side": 1,
+      "message": "Should we find the minimum here instead, i.e., whoever has the highest demands?",
+      "range": {
+        "startLine": 177,
+        "startChar": 43,
+        "endLine": 177,
+        "endChar": 62
+      },
+      "revId": "923160b6b1bf7ceb348f0ae7ef263623c5b360de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
