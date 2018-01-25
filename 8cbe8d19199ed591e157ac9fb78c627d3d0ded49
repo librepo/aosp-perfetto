@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a9ee6fe_bd5d722d",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-25T17:46:47Z",
+      "side": 1,
+      "message": "thanks, done!",
+      "parentUuid": "8c5f174e_355c28bd",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 19
+      },
+      "revId": "8cbe8d19199ed591e157ac9fb78c627d3d0ded49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82d2955a_7733ba55",
         "filename": "src/ftrace_reader/cpu_reader_fuzzer.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "8cbe8d19199ed591e157ac9fb78c627d3d0ded49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a93411a_f8d52179",
+        "filename": "src/ftrace_reader/cpu_reader_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-25T17:46:47Z",
+      "side": 1,
+      "message": "They have to be the names of events in the synthetic files under src/ftrace_reader/test/data and that we have metadata in event_info.cc for.\n\nThanks! Removing std::set is so much nicer, fixed a bunch of other places which did the same thing too.",
+      "parentUuid": "82d2955a_7733ba55",
+      "range": {
+        "startLine": 49,
+        "startChar": 52,
+        "endLine": 49,
+        "endChar": 75
+      },
+      "revId": "8cbe8d19199ed591e157ac9fb78c627d3d0ded49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
