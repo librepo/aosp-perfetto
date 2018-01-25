@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe86c256_95ac7918",
+        "filename": "src/base/page_allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-25T10:50:04Z",
+      "side": 1,
+      "message": "no need for static here, it\u0027s already in the anonyous namespace.\nbut also not a huge deal, so if treehugger hugs this, we can fix this at some point later",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 7
+      },
+      "revId": "ad4d06e3aa6b8fe18c927a51f17464d29dc853c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
