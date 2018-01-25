@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c5f174e_355c28bd",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-25T17:33:37Z",
+      "side": 1,
+      "message": "This is unreachable. Right?",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 19
+      },
+      "revId": "8cbe8d19199ed591e157ac9fb78c627d3d0ded49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d2955a_7733ba55",
+        "filename": "src/ftrace_reader/cpu_reader_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-25T17:33:37Z",
+      "side": 1,
+      "message": "Is this arbitrary? If so maybe state in a comment?\n\nI think this should still work without the std::set\u003cstd::string\u003e and is maybe more readable that way.",
+      "range": {
+        "startLine": 49,
+        "startChar": 52,
+        "endLine": 49,
+        "endChar": 75
+      },
+      "revId": "8cbe8d19199ed591e157ac9fb78c627d3d0ded49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
