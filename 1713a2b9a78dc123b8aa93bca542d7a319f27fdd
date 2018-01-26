@@ -45,6 +45,30 @@
       "revId": "1713a2b9a78dc123b8aa93bca542d7a319f27fdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fff48a2_ed6155c1",
+        "filename": "test/end_to_end_shared_memory_fuzzer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-26T15:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53d6ef4f_75fbfd01",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "1713a2b9a78dc123b8aa93bca542d7a319f27fdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
