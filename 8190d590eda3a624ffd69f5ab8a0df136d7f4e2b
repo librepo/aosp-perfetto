@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7b5cc97_e0abe78b",
+        "filename": "test/end_to_end_shared_memory_fuzzer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-26T14:49:33Z",
+      "side": 1,
+      "message": "nit: 2018",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "8190d590eda3a624ffd69f5ab8a0df136d7f4e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d217c88_6d6f76de",
+        "filename": "test/end_to_end_shared_memory_fuzzer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-26T14:49:33Z",
+      "side": 1,
+      "message": "Wrapping this in the perfetto namespace would save a lot of perfetto::",
+      "range": {
+        "startLine": 43,
+        "startChar": 27,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "8190d590eda3a624ffd69f5ab8a0df136d7f4e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00fa6189_f012369a",
+        "filename": "test/end_to_end_shared_memory_fuzzer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-26T14:49:33Z",
+      "side": 1,
+      "message": "Interesting, I wonder if might be better to directly fuzz the shared memory buffer. I think that would give coverage to some stuff this won\u0027t (like clients messing up the page header).",
+      "revId": "8190d590eda3a624ffd69f5ab8a0df136d7f4e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da005af6_30ffc1fa",
+        "filename": "test/end_to_end_shared_memory_fuzzer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-26T14:49:33Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 8
+      },
+      "revId": "8190d590eda3a624ffd69f5ab8a0df136d7f4e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a855dd79_aaad4b1b",
+        "filename": "test/end_to_end_shared_memory_fuzzer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-26T14:49:33Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 8
+      },
+      "revId": "8190d590eda3a624ffd69f5ab8a0df136d7f4e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

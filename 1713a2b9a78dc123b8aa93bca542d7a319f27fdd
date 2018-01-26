@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02c06316_2a4f62b5",
+        "filename": "include/perfetto/protozero/protozero_message.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-26T14:49:33Z",
+      "side": 1,
+      "message": "This is sad but I can\u0027t think of a better way :(",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "revId": "1713a2b9a78dc123b8aa93bca542d7a319f27fdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53d6ef4f_75fbfd01",
+        "filename": "test/end_to_end_shared_memory_fuzzer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-26T14:49:33Z",
+      "side": 1,
+      "message": "nit: I think you shouldn\u0027t need the include here.",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "1713a2b9a78dc123b8aa93bca542d7a319f27fdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
