@@ -184,7 +184,7 @@ TEST_F(PerfettoTest, TestFakeProducer) {
   base::TestTaskRunner task_runner;
   auto finish = task_runner.CreateCheckpoint("no.more.packets");
 
-  // Setip the TraceConfig for the consumer.
+  // Setup the TraceConfig for the consumer.
   TraceConfig trace_config;
   trace_config.add_buffers()->set_size_kb(4096 * 10);
   trace_config.set_duration_ms(200);
@@ -201,8 +201,9 @@ TEST_F(PerfettoTest, TestFakeProducer) {
     if (has_more) {
       for (auto& packet : packets) {
         packet.Decode();
-        ASSERT_TRUE(packet->has_test());
-        ASSERT_EQ(packet->test(), "test");
+        ASSERT_TRUE(packet->has_for_testing());
+        ASSERT_TRUE(packet->has_trusted_uid());
+        ASSERT_EQ(packet->for_testing().str(), "test");
       }
       total += packets.size();
 
