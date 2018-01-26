@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c26302a0_8ed5cdeb",
+        "filename": ".travis.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-26T11:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66b1330d_8f68f01a",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 17
+      },
+      "revId": "da9e5eb7410fff911f12d3d3da530e7c66690d38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3757ed2e_3c0e5479",
         "filename": "tools/install-build-deps",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "da9e5eb7410fff911f12d3d3da530e7c66690d38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4680651f_f9c1a532",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-26T11:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3757ed2e_3c0e5479",
+      "range": {
+        "startLine": 169,
+        "startChar": 56,
+        "endLine": 169,
+        "endChar": 76
+      },
+      "revId": "da9e5eb7410fff911f12d3d3da530e7c66690d38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ef2ba6e5_9b61a470",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-26T11:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8edee87b_fdd5e564",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 178,
+        "endChar": 15
+      },
+      "revId": "da9e5eb7410fff911f12d3d3da530e7c66690d38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adef04f1_e326fc27",
         "filename": "tools/install-build-deps",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "6de6dfdb_a8c45a34",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-26T11:44:37Z",
+      "side": 1,
+      "message": "Hahah thanks. The new thing I came up with is slightly smarter still :P",
+      "parentUuid": "adef04f1_e326fc27",
+      "range": {
+        "startLine": 229,
+        "startChar": 20,
+        "endLine": 229,
+        "endChar": 35
+      },
+      "revId": "da9e5eb7410fff911f12d3d3da530e7c66690d38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebb6cf7e_2c8fe43f",
         "filename": "tools/install-build-deps",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "da9e5eb7410fff911f12d3d3da530e7c66690d38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96094c6b_aed8c797",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-01-26T11:44:37Z",
+      "side": 1,
+      "message": "Whoops left over from x86 tinkering. Fixed.",
+      "parentUuid": "ebb6cf7e_2c8fe43f",
+      "range": {
+        "startLine": 239,
+        "startChar": 59,
+        "endLine": 239,
+        "endChar": 62
+      },
+      "revId": "da9e5eb7410fff911f12d3d3da530e7c66690d38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
