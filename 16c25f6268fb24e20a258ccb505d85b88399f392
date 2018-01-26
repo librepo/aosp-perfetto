@@ -22,6 +22,30 @@
       "revId": "16c25f6268fb24e20a258ccb505d85b88399f392",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad9beaa_47792ad3",
+        "filename": "src/protozero/protozero_message_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-26T11:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ee00e08_2a1b35df",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 52
+      },
+      "revId": "16c25f6268fb24e20a258ccb505d85b88399f392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
