@@ -50,7 +50,7 @@ void FakeProducer::CreateDataSourceInstance(
       static_cast<BufferID>(source_config.target_buffer()));
   for (int i = 0; i < 10; i++) {
     auto handle = trace_writer->NewTracePacket();
-    handle->set_test("test");
+    handle->set_for_testing()->set_str("test");
     handle->Finalize();
   }
 

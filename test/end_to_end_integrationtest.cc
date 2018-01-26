@@ -201,8 +201,9 @@ TEST_F(PerfettoTest, TestFakeProducer) {
     if (has_more) {
       for (auto& packet : packets) {
         packet.Decode();
-        ASSERT_TRUE(packet->has_test());
-        ASSERT_EQ(packet->test(), "test");
+        ASSERT_TRUE(packet->has_for_testing());
+        ASSERT_TRUE(packet->has_trusted_uid());
+        ASSERT_EQ(packet->for_testing().str(), "test");
       }
       total += packets.size();
 
