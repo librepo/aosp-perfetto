@@ -22,6 +22,30 @@
       "revId": "02373e4fc88157f9e022cda094c064b66a774fcf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ab441b5_505a5075",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-29T15:45:20Z",
+      "side": 1,
+      "message": "Yeah what I really want here is just an approx number to figure out how long we have been stuck.",
+      "parentUuid": "080a20ca_0de2793b",
+      "range": {
+        "startLine": 121,
+        "startChar": 38,
+        "endLine": 121,
+        "endChar": 54
+      },
+      "revId": "02373e4fc88157f9e022cda094c064b66a774fcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
