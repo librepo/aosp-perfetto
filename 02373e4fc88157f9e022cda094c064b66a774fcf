@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "080a20ca_0de2793b",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-29T14:54:43Z",
+      "side": 1,
+      "message": "Not a big deal since we\u0027re just logging here, but it would be better to calculate this with a clock.",
+      "range": {
+        "startLine": 121,
+        "startChar": 38,
+        "endLine": 121,
+        "endChar": 54
+      },
+      "revId": "02373e4fc88157f9e022cda094c064b66a774fcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
