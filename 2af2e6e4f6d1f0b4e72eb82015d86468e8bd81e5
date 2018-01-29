@@ -22,6 +22,30 @@
       "revId": "2af2e6e4f6d1f0b4e72eb82015d86468e8bd81e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10052b57_08be0cb1",
+        "filename": "gn/standalone/sanitizers/vars.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-29T16:00:09Z",
+      "side": 1,
+      "message": "The idea is that if we use the Chromium version of //gn/standalone, the flag still gets defined and the references in our BUILD files stating `if (use_libfuzzer) { [define fuzzer] }` don\u0027t error.\n\nDoes that make sense? Is there any better way than this?",
+      "parentUuid": "57c4036a_0ad3be4f",
+      "range": {
+        "startLine": 36,
+        "startChar": 62,
+        "endLine": 36,
+        "endChar": 75
+      },
+      "revId": "2af2e6e4f6d1f0b4e72eb82015d86468e8bd81e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
