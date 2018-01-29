@@ -22,6 +22,30 @@
       "revId": "5bb13601257a9afbefdd3910912bb7b042ba374c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "435b5244_a3a34a42",
+        "filename": "src/ftrace_reader/test/cpu_reader_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-29T15:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fefbbc1_1711b281",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "5bb13601257a9afbefdd3910912bb7b042ba374c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
