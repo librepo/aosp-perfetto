@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57c4036a_0ad3be4f",
+        "filename": "gn/standalone/sanitizers/vars.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-29T15:53:17Z",
+      "side": 1,
+      "message": "Could use_libfuzzer be defined above in the same declare_args as is_asan etc?\nSeems a little odd to import perfetto here.",
+      "range": {
+        "startLine": 36,
+        "startChar": 62,
+        "endLine": 36,
+        "endChar": 75
+      },
+      "revId": "2af2e6e4f6d1f0b4e72eb82015d86468e8bd81e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
