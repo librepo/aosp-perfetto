@@ -46,6 +46,30 @@
       "revId": "2af2e6e4f6d1f0b4e72eb82015d86468e8bd81e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd4b33cf_20d0a0c7",
+        "filename": "gn/standalone/sanitizers/vars.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-29T16:12:56Z",
+      "side": 1,
+      "message": "Ah I see, I didn\u0027t realize we used the flag outside of /standalone. However I think if we define it outside it will conflict with chrome\u0027s flag? https://cs.chromium.org/search/?q\u003duse_libfuzzer\u0026sq\u003dpackage:chromium\u0026type\u003dcs Maybe we could use Chrome\u0027s definition in the Chrome tree?",
+      "parentUuid": "10052b57_08be0cb1",
+      "range": {
+        "startLine": 36,
+        "startChar": 62,
+        "endLine": 36,
+        "endChar": 75
+      },
+      "revId": "2af2e6e4f6d1f0b4e72eb82015d86468e8bd81e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
