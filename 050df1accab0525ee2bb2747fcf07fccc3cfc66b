@@ -22,6 +22,30 @@
       "revId": "050df1accab0525ee2bb2747fcf07fccc3cfc66b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fb8e00c_56b9c714",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-30T11:18:14Z",
+      "side": 1,
+      "message": "Lemme do this in a separate CL so I can address also your \ncomment in https://android-review.googlesource.com/c/platform/external/perfetto/+/603253/1/src/ipc/client_impl_unittest.cc#287\n\nso I don\u0027t loose the treehug here.",
+      "parentUuid": "f6b23821_ab625af5",
+      "range": {
+        "startLine": 141,
+        "startChar": 10,
+        "endLine": 141,
+        "endChar": 14
+      },
+      "revId": "050df1accab0525ee2bb2747fcf07fccc3cfc66b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
