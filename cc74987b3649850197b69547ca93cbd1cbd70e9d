@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1ba2aee_3378d43b",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-30T15:47:54Z",
+      "side": 1,
+      "message": "I\u0027d add, just for doc, \"by setting setprop persist.traced.enable\u003d1\"",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "cc74987b3649850197b69547ca93cbd1cbd70e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "018ea40b_166781af",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-30T15:47:54Z",
+      "side": 1,
+      "message": "Just thinking: should we fflush() to prevent that there is stuff accumulated in the libc buffers (it shouldn\u0027t in binary mode but I am never 100% sure)",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 3
+      },
+      "revId": "cc74987b3649850197b69547ca93cbd1cbd70e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1de4e3_107ba19b",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-30T15:47:54Z",
+      "side": 1,
+      "message": "minor thing: I\u0027d probably make this a base::ScopedFile fd(dup...) and .release() it below to make ownership explicit?",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 10
+      },
+      "revId": "cc74987b3649850197b69547ca93cbd1cbd70e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe25a7a4_1d960639",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-30T15:47:54Z",
+      "side": 1,
+      "message": "maybe add a TODO: we should fall back on mkstemp() + open() + unlink().\n\nGiven that O_TMPFILE was introduced in 3.11 and requires support of the filesystem driver, I expect this will fail on older devices (and who knows what happens on f2fs)",
+      "range": {
+        "startLine": 306,
+        "startChar": 6,
+        "endLine": 306,
+        "endChar": 19
+      },
+      "revId": "cc74987b3649850197b69547ca93cbd1cbd70e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
