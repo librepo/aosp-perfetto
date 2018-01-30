@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d1893fd_d729d644",
+        "filename": "infra/perfetto-ci.appspot.com/static/service_worker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-30T11:26:52Z",
+      "side": 1,
+      "message": "nit: arrow function",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "dbcd7e9ab5389931cd470aa422b8dbf0699a6fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

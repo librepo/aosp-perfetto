@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc4e47f6_99ab7383",
+        "filename": "infra/perfetto-ci.appspot.com/static/script.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-30T11:26:52Z",
+      "side": 1,
+      "message": "I think with promises it is much neater to throw here, that way you can write this something like:\n\nfetch(...).then(response \u003d\u003e {\n  if (response.status !\u003d 200) throw SomeError;\n  return response.json();\n}).then(json \u003d\u003e {\n  // stuff\n});",
+      "revId": "35d02caeec0ccde16cfa6fd47641db34c953b70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237598c1_56257f13",
+        "filename": "infra/perfetto-ci.appspot.com/static/script.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-30T11:26:52Z",
+      "side": 1,
+      "message": "nit: should this return the response, it seems unused?",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "35d02caeec0ccde16cfa6fd47641db34c953b70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb9771f5_603bdaff",
+        "filename": "infra/perfetto-ci.appspot.com/static/script.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-30T11:26:52Z",
+      "side": 1,
+      "message": "nit: should this return? result seems unused",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "35d02caeec0ccde16cfa6fd47641db34c953b70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412a6046_0db1f8fd",
+        "filename": "infra/perfetto-ci.appspot.com/static/sw.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-30T11:26:52Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "35d02caeec0ccde16cfa6fd47641db34c953b70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9d02a1c_1a2b8023",
+        "filename": "infra/perfetto-ci.appspot.com/static/sw.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-30T11:26:52Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "35d02caeec0ccde16cfa6fd47641db34c953b70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0942c80_43e89f2c",
+        "filename": "infra/perfetto-ci.appspot.com/static/sw.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-30T11:26:52Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 45,
+        "startChar": 54,
+        "endLine": 45,
+        "endChar": 55
+      },
+      "revId": "35d02caeec0ccde16cfa6fd47641db34c953b70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4501a613_b76c162b",
+        "filename": "infra/perfetto-ci.appspot.com/static/sw.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-30T11:26:52Z",
+      "side": 1,
+      "message": "nit: could be arrow too \u003d\u003e",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "35d02caeec0ccde16cfa6fd47641db34c953b70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
