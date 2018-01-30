@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "321e1458_00f25c50",
+        "filename": "src/ipc/client_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-30T11:12:33Z",
+      "side": 1,
+      "message": "For bonus points I guess we could make the constructor of DeferredBase protected.",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 10
+      },
+      "revId": "5b65c9f715a02b08e44d20b88657fbae8d22351f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
