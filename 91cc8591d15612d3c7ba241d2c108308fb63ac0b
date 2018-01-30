@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0330817_7c58f4c3",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-30T15:05:47Z",
+      "side": 1,
+      "message": "PERFETTO_ELOG",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 14
+      },
+      "revId": "91cc8591d15612d3c7ba241d2c108308fb63ac0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33f00ebc_2851d470",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-30T15:05:47Z",
+      "side": 1,
+      "message": "typo: from",
+      "range": {
+        "startLine": 253,
+        "startChar": 50,
+        "endLine": 253,
+        "endChar": 54
+      },
+      "revId": "91cc8591d15612d3c7ba241d2c108308fb63ac0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1c18a7b_b4b54545",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-30T15:05:47Z",
+      "side": 1,
+      "message": "\"has only one\"",
+      "range": {
+        "startLine": 150,
+        "startChar": 69,
+        "endLine": 150,
+        "endChar": 73
+      },
+      "revId": "91cc8591d15612d3c7ba241d2c108308fb63ac0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a54423a_feb2b7b9",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-01-30T15:05:47Z",
+      "side": 1,
+      "message": "// TODO(primiano): signal failure to the caller.",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "91cc8591d15612d3c7ba241d2c108308fb63ac0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
