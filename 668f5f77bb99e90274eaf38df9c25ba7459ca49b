@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00406230_5690ab59",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-30T11:02:56Z",
+      "side": 1,
+      "message": "If this is a hard requirement we should enforce it somewhere. (e.g. assert(!use_custom_libcxx || !use_libfuzzer))",
+      "range": {
+        "startLine": 49,
+        "startChar": 36,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "668f5f77bb99e90274eaf38df9c25ba7459ca49b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
