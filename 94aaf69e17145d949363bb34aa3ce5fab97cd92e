@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a66c4005_24b02100",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-30T10:53:22Z",
+      "side": 1,
+      "message": "nit: caps",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "94aaf69e17145d949363bb34aa3ce5fab97cd92e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2326f816_d6a4d675",
         "filename": "gn/standalone/sanitizers/vars.gni",
         "patchSetId": 6
