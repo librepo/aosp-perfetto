@@ -22,6 +22,30 @@
       "revId": "668f5f77bb99e90274eaf38df9c25ba7459ca49b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1da5b685_858daa4e",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-30T11:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00406230_5690ab59",
+      "range": {
+        "startLine": 49,
+        "startChar": 36,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "668f5f77bb99e90274eaf38df9c25ba7459ca49b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
