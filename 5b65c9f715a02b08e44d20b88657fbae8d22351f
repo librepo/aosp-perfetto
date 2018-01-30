@@ -22,6 +22,30 @@
       "revId": "5b65c9f715a02b08e44d20b88657fbae8d22351f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44834890_58f60e91",
+        "filename": "src/ipc/client_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-30T11:29:52Z",
+      "side": 1,
+      "message": "Actually I just looked into this, it\u0027s a bit more complicated than expected.\nThe autogen code currently passes a DeferredBase and I don\u0027t feel too adventurous to change it right now.\nHonestly once the waters calm down I want to see if we can rethink and simplify all this Deferred logic. The overall C++ api is nice, but I feel the complexity/actual-need ratio is way too high. Will file a bug about this.\n\n-----\nvoid ProducerPortProxy::NotifySharedMemoryUpdate(const NotifySharedMemoryUpdateRequest\u0026 request, DeferredNotifySharedMemoryUpdateResponse reply) {\n  BeginInvoke(\"NotifySharedMemoryUpdate\", request, ::perfetto::ipc::DeferredBase(std::move(reply)));\n}\n-----",
+      "parentUuid": "321e1458_00f25c50",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 10
+      },
+      "revId": "5b65c9f715a02b08e44d20b88657fbae8d22351f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
