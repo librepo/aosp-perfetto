@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2326f816_d6a4d675",
+        "filename": "gn/standalone/sanitizers/vars.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-01-30T10:52:27Z",
+      "side": 1,
+      "message": "nit: extra #",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 3
+      },
+      "revId": "94aaf69e17145d949363bb34aa3ce5fab97cd92e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
