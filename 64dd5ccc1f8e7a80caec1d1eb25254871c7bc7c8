@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a086be52_8ea42f82",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-31T14:13:16Z",
+      "side": 1,
+      "message": "I think these two are unnecessary",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "873e12e6_32c28ec7",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-31T14:13:16Z",
+      "side": 1,
+      "message": "Looks great. Plz add some header that explains what is this for, that says that this causes a SIGABRT crash if the watchdog is not destroyed within the interval passed.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61d38d19_3568864d",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-31T14:13:16Z",
+      "side": 1,
+      "message": "+explicit",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d3f2a47_47cc178c",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-31T14:13:16Z",
+      "side": 1,
+      "message": "delete the copy and assignment ctor, they won\u0027t work and I don\u0027t think we care about copy semantics.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b7fe999_0d7c5bb3",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-31T14:13:16Z",
+      "side": 1,
+      "message": "We used ms as a timebase in most other places.\nSo I\u0027d use either ms (for consistency) or if you prefer s (For pragmatism)\nDon\u0027t think we realistically need any ns-resolution watchdog",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7022ea5_35d23641",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-31T14:13:16Z",
+      "side": 1,
+      "message": "not sure I understand this part.\nis it for the very corner case  of having a pending abort right while we destruct?\nIf yes, I wouldn\u0027t worry about cover that edge case.\nIf no, we shouldn\u0027t rely on the distructor to raise sigabrt, the all point is that the dtor might never run because we stall before.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c3e0f36_c6def4f3",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-01-31T14:13:16Z",
+      "side": 1,
+      "message": "just usleep / sleep ?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
