@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0136d82d_5ffc8361",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-31T14:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a086be52_8ea42f82",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "873e12e6_32c28ec7",
         "filename": "include/perfetto/base/watchdog.h",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9c7b89_28a042f5",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-31T14:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "873e12e6_32c28ec7",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8fe2f061_7a0d9715",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-31T14:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61d38d19_3568864d",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d3f2a47_47cc178c",
         "filename": "include/perfetto/base/watchdog.h",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eb2fe66_bec1ef3c",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-31T14:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d3f2a47_47cc178c",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "542485e3_66964769",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-31T14:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b7fe999_0d7c5bb3",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7022ea5_35d23641",
         "filename": "src/base/watchdog.cc",
         "patchSetId": 9
@@ -128,6 +248,30 @@
       "writtenOn": "2018-01-31T14:13:16Z",
       "side": 1,
       "message": "not sure I understand this part.\nis it for the very corner case  of having a pending abort right while we destruct?\nIf yes, I wouldn\u0027t worry about cover that edge case.\nIf no, we shouldn\u0027t rely on the distructor to raise sigabrt, the all point is that the dtor might never run because we stall before.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9eb4c90_705c6d2e",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-31T14:26:24Z",
+      "side": 1,
+      "message": "It\u0027s for that edge-case.\n\nI added this because I think it makes the API more stable, as in, if it goes out of scope, it is guaranteed to not be the cause of an abort. \n\nLet me know if you think I should remove it with that extra bit of info.",
+      "parentUuid": "a7022ea5_35d23641",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -160,6 +304,30 @@
       "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7e2659_bbe15576",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-01-31T14:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c3e0f36_c6def4f3",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "64dd5ccc1f8e7a80caec1d1eb25254871c7bc7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
