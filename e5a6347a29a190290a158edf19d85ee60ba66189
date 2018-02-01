@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a4e4524_b0fbaa28",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T17:11:21Z",
+      "side": 1,
+      "message": "do we really need this check? seems unlikely and even if the sleep is interrupted not sure that matters too much.\nIMHO the all NoCrash test is probably superfluos. What we really want to cover is the Crash case.\nIf the watchdog fails too early I think we\u0027ll notice quickly.\nThe only meaningful test in this sense IMHO would be testing that the time base is correct.\nBut is practically impossible to have a realiable test based on timing, so IMHO we should give up on the NoCrash case.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "e5a6347a29a190290a158edf19d85ee60ba66189",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
