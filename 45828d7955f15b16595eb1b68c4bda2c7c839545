@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7132a326_0202942f",
+        "filename": "include/perfetto/base/utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T17:13:19Z",
+      "side": 1,
+      "message": "I\u0027d move this to base/task_runner.h (the base class)",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "45828d7955f15b16595eb1b68c4bda2c7c839545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9863b7c6_8ed3390c",
+        "filename": "src/base/android_task_runner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T17:13:19Z",
+      "side": 1,
+      "message": "IMHO would be nice to introduce a RunTask(const std::function\u003cvoid()\u003e\u0026) in the anonymous namespace, and make all these call sites invoke it, and move the watchdog there.",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 230,
+        "endChar": 9
+      },
+      "revId": "45828d7955f15b16595eb1b68c4bda2c7c839545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
