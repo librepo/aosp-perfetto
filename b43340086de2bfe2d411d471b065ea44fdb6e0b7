@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2246a4e5_73914194",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T12:53:45Z",
+      "side": 1,
+      "message": "\u003d {} to zero-initialize it",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "b43340086de2bfe2d411d471b065ea44fdb6e0b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dccd23e6_0253ff64",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T12:53:45Z",
+      "side": 1,
+      "message": "this doesn\u0027t seem used and I\u0027d probably remove it as trying to use this in a signal handler can be racy.\nYou might get the signal delivered after WatchDog has been destroyed, so that would be an invalid pointer.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "b43340086de2bfe2d411d471b065ea44fdb6e0b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80e74ef7_9e3d28e5",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T12:53:45Z",
+      "side": 1,
+      "message": "\u003d {}",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "b43340086de2bfe2d411d471b065ea44fdb6e0b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b2f9a9_9f76abab",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T12:53:45Z",
+      "side": 1,
+      "message": "probably make this some seconds because the emulators are slooooooow",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "b43340086de2bfe2d411d471b065ea44fdb6e0b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
