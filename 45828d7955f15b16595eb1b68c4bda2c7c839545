@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1f1e1c8d_9fe074f8",
+        "filename": "include/perfetto/base/utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-01T17:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7132a326_0202942f",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "45828d7955f15b16595eb1b68c4bda2c7c839545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9863b7c6_8ed3390c",
         "filename": "src/base/android_task_runner.cc",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "45828d7955f15b16595eb1b68c4bda2c7c839545",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a845da6_ba617a08",
+        "filename": "src/base/android_task_runner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-01T17:26:51Z",
+      "side": 1,
+      "message": "A protected static method in TaskRunner seemed better because it\u0027s reusable for Android and Unix Task Runners.",
+      "parentUuid": "9863b7c6_8ed3390c",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 230,
+        "endChar": 9
+      },
+      "revId": "45828d7955f15b16595eb1b68c4bda2c7c839545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
