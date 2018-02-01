@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e87ada97_b8f60073",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T17:19:08Z",
+      "side": 1,
+      "message": "idle thought, shouldn\u0027t we set the buffer per-cpu?\nI\u0027m fine doing the multiplication internally and set the total_buffer_size file in the code.\nI\u0027m just thinkign to the case of pushing config from the cloud. If we set the total buffer size then we\u0027ll need to split the config for device class / #cpus ?",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "6ea67b3c335a886fe688bc527301e125cc97311e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "257a53bd_d424e75d",
+        "filename": "include/perfetto/tracing/core/data_source_config.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T17:19:08Z",
+      "side": 1,
+      "message": "not a huge deal but IMHO 0 is just more readable and less mysterious.",
+      "range": {
+        "startLine": 102,
+        "startChar": 37,
+        "endLine": 102,
+        "endChar": 39
+      },
+      "revId": "6ea67b3c335a886fe688bc527301e125cc97311e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe853978_e5a472d3",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T17:19:08Z",
+      "side": 1,
+      "message": "can\u0027t you use base::kPageSize?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 41
+      },
+      "revId": "6ea67b3c335a886fe688bc527301e125cc97311e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
