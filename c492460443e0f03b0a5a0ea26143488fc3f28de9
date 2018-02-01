@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be2746fb_fd90a146",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T00:10:44Z",
+      "side": 1,
+      "message": "Not a huge deal but usually I see all comments except the copyright header being //.\nI guess just everybody got used to that , let\u0027s just stay consistent.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 3
+      },
+      "revId": "c492460443e0f03b0a5a0ea26143488fc3f28de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc0da182_14f9bc8d",
+        "filename": "src/base/debug_crash_stack_trace.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T00:10:44Z",
+      "side": 1,
+      "message": "I think the right thing to do here is:\n \n // info-\u003esi_code \u003c\u003d 0 iff SI_FROMUSER (SI_FROMKERNEL otherwise).\n  if (info-\u003esi_code \u003c\u003d 0 || sig \u003d\u003d SIGABRT) {\n    // This signal was triggered by somebody sending us the signal with kill().\n    // In order to retrigger it, we have to queue a new signal by calling\n    // kill() ourselves.  The special case (si_pid \u003d\u003d 0 \u0026\u0026 sig \u003d\u003d SIGABRT) is\n    // due to the kernel sending a SIGABRT from a user request via SysRQ.\n    if (tgkill(getpid(), gettid(), sig) \u003c 0) {\n      // If we failed to kill ourselves (e.g. because a sandbox disallows us\n      // to do so), we instead resort to terminating our process. This will\n      // result in an incorrect exit code.\n      _exit(1);\n    }\n  }\n\nSee https://cs.chromium.org/chromium/src/third_party/breakpad/breakpad/src/client/linux/handler/exception_handler.cc?type\u003dcs\u0026q\u003dSIGABRT+f:breakpad++f:exception+f:linux+\u0026sq\u003dpackage:chromium\u0026l\u003d391",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 3
+      },
+      "revId": "c492460443e0f03b0a5a0ea26143488fc3f28de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c6bae3e_5f5982b7",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T00:10:44Z",
+      "side": 1,
+      "message": "I think you want CLOCK_MONOTONIC here.\nCLOCK_REALTIME is subjected to NTP adjustements and we don\u0027t want a watchdog to trigger jus because of the daylight saving :)\n\nREALTIME is just a bad name. Everybody, including myself a while ago, thinks this \"realtime as in realtime systems\". This is really \"real time, as in the time that the humans care about\"",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "c492460443e0f03b0a5a0ea26143488fc3f28de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29416bd6_7674527d",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T00:10:44Z",
+      "side": 1,
+      "message": "+L to avoid some weird truncations if millisecs is not a long \n(tv_nsec is a long, if time_t is an int, 1000000 * (ms % 1000) might be done in the int domain, hence truncated at 32 bit while doing the multiplication, and only expanded to a 64 bit long when assigning (too late)",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "c492460443e0f03b0a5a0ea26143488fc3f28de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d53fa5_89083f04",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-01T00:10:44Z",
+      "side": 1,
+      "message": "sorry for the back and forth of this. Your reasoning is right but there is something that I realised only now: we want this to run on every task ran on the message loop.\nIMHO adding a syscall to each task just for the edge case you pointed out is not worth it (didn\u0027t think to this during our offline chat sorry)",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 46
+      },
+      "revId": "c492460443e0f03b0a5a0ea26143488fc3f28de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
