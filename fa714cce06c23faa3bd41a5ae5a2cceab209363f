@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73e1a1d1_d535f137",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-02-02T15:59:29Z",
+      "side": 1,
+      "message": "I am not sure how to format the last field (gfp_flags) of this from the event format:\nhttps://cs.corp.google.com/android/external/perfetto/src/ftrace_reader/test/data/android_seed_N2F62_3.10.49/events/vmscan/mm_vmscan_direct_reclaim_begin/format",
+      "range": {
+        "startLine": 602,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 1
+      },
+      "revId": "fa714cce06c23faa3bd41a5ae5a2cceab209363f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
