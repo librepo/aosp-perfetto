@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8eeb4a8e_e1538538",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-02T16:35:14Z",
+      "side": 1,
+      "message": "I went back on forth on this a couple of times and couldn\u0027t decide, I\u0027ll switch back to a per-cpu size.",
+      "parentUuid": "e87ada97_b8f60073",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "6ea67b3c335a886fe688bc527301e125cc97311e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "257a53bd_d424e75d",
         "filename": "include/perfetto/tracing/core/data_source_config.h",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-01T17:19:08Z",
       "side": 1,
       "message": "not a huge deal but IMHO 0 is just more readable and less mysterious.",
+      "range": {
+        "startLine": 102,
+        "startChar": 37,
+        "endLine": 102,
+        "endChar": 39
+      },
+      "revId": "6ea67b3c335a886fe688bc527301e125cc97311e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c6f0ce_bd0eeee0",
+        "filename": "include/perfetto/tracing/core/data_source_config.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-02T16:35:14Z",
+      "side": 1,
+      "message": "Take it up with ./tools/gen_tracing_cpp_headers_from_protos.py :P",
+      "parentUuid": "257a53bd_d424e75d",
       "range": {
         "startLine": 102,
         "startChar": 37,
@@ -68,6 +116,30 @@
       "revId": "6ea67b3c335a886fe688bc527301e125cc97311e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4850cf63_1a971a64",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-02T16:35:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe853978_e5a472d3",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 41
+      },
+      "revId": "6ea67b3c335a886fe688bc527301e125cc97311e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
