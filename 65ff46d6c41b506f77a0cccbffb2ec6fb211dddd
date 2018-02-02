@@ -22,6 +22,30 @@
       "revId": "65ff46d6c41b506f77a0cccbffb2ec6fb211dddd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f682d3f_486dcc52",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-02T10:54:01Z",
+      "side": 1,
+      "message": "Done. Also moved into default flags under if (is_debug) which I think is more correct.",
+      "parentUuid": "02a830d2_e93c1b60",
+      "range": {
+        "startLine": 159,
+        "startChar": 9,
+        "endLine": 159,
+        "endChar": 11
+      },
+      "revId": "65ff46d6c41b506f77a0cccbffb2ec6fb211dddd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
