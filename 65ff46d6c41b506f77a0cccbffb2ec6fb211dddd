@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02a830d2_e93c1b60",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-02T10:50:14Z",
+      "side": 1,
+      "message": "should this be in libs? (libs \u003d [\"dl\"])",
+      "range": {
+        "startLine": 159,
+        "startChar": 9,
+        "endLine": 159,
+        "endChar": 11
+      },
+      "revId": "65ff46d6c41b506f77a0cccbffb2ec6fb211dddd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
