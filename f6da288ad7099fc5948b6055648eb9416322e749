@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bac38e0_fb683357",
+        "filename": "infra/perfetto-ci.appspot.com/static/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T13:27:15Z",
+      "side": 1,
+      "message": "plz rename this to {a,l,ub}san or asan+lsan+ubsan",
+      "range": {
+        "startLine": 91,
+        "startChar": 61,
+        "endLine": 91,
+        "endChar": 66
+      },
+      "revId": "f6da288ad7099fc5948b6055648eb9416322e749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
