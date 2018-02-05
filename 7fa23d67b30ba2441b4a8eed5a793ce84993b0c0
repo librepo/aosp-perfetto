@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48255cb3_f1f981f1",
+        "filename": "include/perfetto/tracing/core/chunk.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T12:20:33Z",
+      "side": 1,
+      "message": "just checking, doesn\u0027t \"\u003d default\" work? I thought it should in this case.",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 36,
+        "endChar": 3
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd880cb4_e1e76978",
+        "filename": "include/perfetto/tracing/core/chunk.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T12:20:33Z",
+      "side": 1,
+      "message": "let\u0027s make it explicitly non-copyable at this point, \u003ddelete copy/assgn ctor?",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4a66a3_27084f03",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T12:20:33Z",
+      "side": 1,
+      "message": "Hmm the virtual methods in this class were meant to be extended by actual producer code, outside of perfetto, to do producer-specific things.\nNot sure we should ask producers to give us the uid.\nIMHO the right place to set this is pass it as argument to ServiceImpl::ConnectProducer and let service keep this only into its ProducerEndpointImpl.\nThis would also avoid that future-ourselves start adding weird dependencies on this field if it\u0027s publicly visible.",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 36
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "599efc9e_4dee0e5a",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T12:20:33Z",
+      "side": 1,
+      "message": "nit: move this down on line 42, where we import the other pb.h, or move that up in the same group and sort them.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c6daf69_a7fc2a23",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T12:20:33Z",
+      "side": 1,
+      "message": "Hmm honestly feels a bit like we are reinventing protobuf\u0027s decoder here.\nI am a bit conflicted here. On one side this is ~100 LOC, but on the other is quite tricky and adds some non-0 bug/attack-surface just for the validation.\n\nOne option I had in mind:\n1) Create a trusted_packet.proto that has just the uid field\n2) Using TrustedPacket.ParseFromBoundedZeroCopyStream(stream_) for the validation. That should still validate any unknown field (I\u0027d keep your test to make sure it\u0027s the case).\n3) Checking that has_uid() \u003d\u003d false ?\n\nWDYT?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 1
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "292dc7db_bb70298a",
+        "filename": "src/tracing/core/packet_stream_validator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T12:20:33Z",
+      "side": 1,
+      "message": "I\u0027d probably expand this a little bit and explain what do we mean with well formed, something like: \n\nthis checks that:\n- top-level fields in TracePacket have a consistent size (\u003c\u003d the size of the packet) \n- there are no dangling trailing bytes left over in the packet",
+      "range": {
+        "startLine": 26,
+        "startChar": 78,
+        "endLine": 26,
+        "endChar": 79
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0243336b_627b7d91",
+        "filename": "src/tracing/core/packet_stream_validator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T12:20:33Z",
+      "side": 1,
+      "message": "take a const ref?",
+      "range": {
+        "startLine": 31,
+        "startChar": 52,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af50983c_922099cd",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T12:20:33Z",
+      "side": 1,
+      "message": "this is fine give that it\u0027s only for one field. but fwiw if we need more I\u0027d probably go for just using trace_packe.pb.h, and SerializeToByteArray.\nbut right now this is a reasonable tradeoff so let\u0027s keep this as it is.",
+      "range": {
+        "startLine": 338,
+        "startChar": 11,
+        "endLine": 344,
+        "endChar": 78
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cead042_0311e274",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T12:20:33Z",
+      "side": 1,
+      "message": "Rigth this was the thing clashing in my mind (see my other comment on uid()).\nI think uid should be in the ProducerEndpoint so this become GetProducer(..)-\u003euid()\nIt seems that at the ends only service_impl needs that.\nActually I am not even sure we need it publicly exposed that into the base ProducerEndpoint and perhaps the uid could live only in ProducerEndpointImpl (in service_impl.h) (maybe is necessary for testing though?)",
+      "range": {
+        "startLine": 469,
+        "startChar": 40,
+        "endLine": 469,
+        "endChar": 51
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6f8ef2_cc25f077",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T12:20:33Z",
+      "side": 1,
+      "message": "I\u0027ll pass as argument here and let the service deal with it.",
+      "range": {
+        "startLine": 70,
+        "startChar": 57,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53d64251_cd933fba",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T12:20:33Z",
+      "side": 1,
+      "message": "+explicit, but I think you don\u0027t need this at all here, see other comment",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2942390b_87b7aaab",
+        "filename": "test/fake_consumer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T12:20:33Z",
+      "side": 1,
+      "message": "uh curious, where does the race come from? we still wait 3s right?\nOr is in the case where the device is so slow that we end up running the delayed task before we even get to the task that handles the enabling?",
+      "range": {
+        "startLine": 49,
+        "startChar": 53,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
