@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed87f8b0_d04cd0dc",
+        "filename": "Android.bp.extras",
+        "patchSetId": 44
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T15:06:24Z",
+      "side": 1,
+      "message": "I\u0027d probably remove the \"producer\" part here and keep this only as \"the jni library required to run perfetto cts stuff\" -\u003e libperfettocts_jni",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 31
+      },
+      "revId": "607c300c86bf5dc197b274021e332f65c42cfe50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c987cf3b_e6fe04f4",
+        "filename": "test/cts/producer/src/android/perfetto/producer/ProducerActivity.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T15:06:24Z",
+      "side": 1,
+      "message": "should this also cause some fatal failure to abort the test?",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "607c300c86bf5dc197b274021e332f65c42cfe50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
