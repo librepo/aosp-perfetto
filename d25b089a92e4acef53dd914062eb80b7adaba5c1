@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd196b5b_de878640",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-05T15:14:14Z",
+      "side": 1,
+      "message": "maybe add a comment here?",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "d25b089a92e4acef53dd914062eb80b7adaba5c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
