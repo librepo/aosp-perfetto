@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8a6ca42_22589859",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-05T14:45:40Z",
+      "side": 1,
+      "message": "Edit this comment to say which files clear output.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "1dbc52f37ca198463d1e5c63e41358e4b6453c44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
