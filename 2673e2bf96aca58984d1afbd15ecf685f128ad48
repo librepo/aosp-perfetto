@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5431c0c7_3143c840",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-09T18:18:12Z",
+      "side": 1,
+      "message": "Should we make this larger? My work station goes up to 144 cores.",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38580eab_2287b925",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-09T18:18:12Z",
+      "side": 1,
+      "message": "It might be good to have a thread checker for this class now.",
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e822f4_a2e0547d",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-09T18:18:12Z",
+      "side": 1,
+      "message": "If we go for higher # max cpus I think we\u0027ll need another char here.",
+      "range": {
+        "startLine": 167,
+        "startChar": 19,
+        "endLine": 167,
+        "endChar": 21
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35bf6f33_9573cda2",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-09T18:18:12Z",
+      "side": 1,
+      "message": "nit: fail",
+      "range": {
+        "startLine": 178,
+        "startChar": 32,
+        "endLine": 178,
+        "endChar": 33
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604d6c24_553ea89f",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-09T18:18:12Z",
+      "side": 1,
+      "message": "Should we have EPLOG? this seems like the kind of thing it might be nice to see in prod builds?",
+      "range": {
+        "startLine": 193,
+        "startChar": 19,
+        "endLine": 193,
+        "endChar": 24
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6feccb4_99e79663",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-09T18:18:12Z",
+      "side": 1,
+      "message": "nit: Can this happen anymore? We dereference this in the constructor and only reset in destructor and both this method and the destructor should only be called on the main thread.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 0
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0279739_b33b245c",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-09T18:18:12Z",
+      "side": 1,
+      "message": "I think this means that each FtraceEventBundle can end up with more than an kernel pages worth of events in it for the first time (Up too |max_num_pages_in_pipe|x (16x?) more events than previously?) I think this is fine (and reduces overhead) we have to be careful not to let this overwhelm the shmem buffer though.",
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8ab0b4_92ae46b8",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-09T18:18:12Z",
+      "side": 1,
+      "message": "Should we enforce that this happens on the main thread?\n(I think otherwise we can race on sinks_)",
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0023bb_0ca6ea2d",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-09T18:18:12Z",
+      "side": 1,
+      "message": "This is only called on the main thread right?",
+      "range": {
+        "startLine": 166,
+        "startChar": 23,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd669e62_0c08348b",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-09T18:18:12Z",
+      "side": 1,
+      "message": "Is it possible to do: PERFETTO_DCHECK_NOT_THREAD(thread_checker_);?",
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
