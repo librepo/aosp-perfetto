@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63b8b058_aec95160",
+        "filename": "include/perfetto/tracing/core/chunk.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-12T16:04:50Z",
+      "side": 1,
+      "message": "It does indeed -- done.",
+      "parentUuid": "48255cb3_f1f981f1",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 36,
+        "endChar": 3
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd880cb4_e1e76978",
         "filename": "include/perfetto/tracing/core/chunk.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62de6d30_e8493e32",
+        "filename": "include/perfetto/tracing/core/chunk.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-12T16:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd880cb4_e1e76978",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f0f53614_6955e45f",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-12T16:04:50Z",
+      "side": 1,
+      "message": "Good point. I added here thinking that this would be a better match for mojo-based IPC, but thinking about that more mojo can also pass that info to ConnectProducer like we do with standard IPC. That seems a lot cleaner than having the producers figure this out for themeselves.",
+      "parentUuid": "6d4a66a3_27084f03",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 36
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "599efc9e_4dee0e5a",
         "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75f05e39_fed0ae28",
+        "filename": "src/traced/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-12T16:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "599efc9e_4dee0e5a",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "362c7606_e11ef897",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-12T16:04:50Z",
+      "side": 1,
+      "message": "Yeah I had similar thoughts while writing this. The trusted_packet.proto idea is a really good one -- I was worried about the overhead of parsing the full trace packets but that lets us nicely sidestep it. Thanks!",
+      "parentUuid": "3c6daf69_a7fc2a23",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 1
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "292dc7db_bb70298a",
         "filename": "src/tracing/core/packet_stream_validator.h",
         "patchSetId": 6
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "add8a6aa_6eb25941",
+        "filename": "src/tracing/core/packet_stream_validator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-12T16:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "292dc7db_bb70298a",
+      "range": {
+        "startLine": 26,
+        "startChar": 78,
+        "endLine": 26,
+        "endChar": 79
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0243336b_627b7d91",
         "filename": "src/tracing/core/packet_stream_validator.h",
         "patchSetId": 6
@@ -151,6 +295,30 @@
       "writtenOn": "2018-02-05T12:20:33Z",
       "side": 1,
       "message": "take a const ref?",
+      "range": {
+        "startLine": 31,
+        "startChar": 52,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f42c9b4c_c4aab3bf",
+        "filename": "src/tracing/core/packet_stream_validator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-12T16:04:50Z",
+      "side": 1,
+      "message": "I think this should be a pointer because |sequence| needs to outlive this class, while a reference makes it look like we just grab copy. I\u0027ll add a comment",
+      "parentUuid": "0243336b_627b7d91",
       "range": {
         "startLine": 31,
         "startChar": 52,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "b6b64331_56ef75f0",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-12T16:04:50Z",
+      "side": 1,
+      "message": "I think you\u0027re right -- this is hacky and unmaintable. Switched to SerializeToArray.",
+      "parentUuid": "af50983c_922099cd",
+      "range": {
+        "startLine": 338,
+        "startChar": 11,
+        "endLine": 344,
+        "endChar": 78
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cead042_0311e274",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 6
@@ -206,6 +398,30 @@
       "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6f3b71f_dc9c339f",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-12T16:04:50Z",
+      "side": 1,
+      "message": "Done (and made sure this is tested).",
+      "parentUuid": "1cead042_0311e274",
+      "range": {
+        "startLine": 469,
+        "startChar": 40,
+        "endLine": 469,
+        "endChar": 51
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "07e5537b_1a48f67a",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-12T16:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc6f8ef2_cc25f077",
+      "range": {
+        "startLine": 70,
+        "startChar": 57,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53d64251_cd933fba",
         "filename": "src/tracing/ipc/service/producer_ipc_service.h",
         "patchSetId": 6
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "f9f62dea_78c83359",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-12T16:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53d64251_cd933fba",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2942390b_87b7aaab",
         "filename": "test/fake_consumer.cc",
         "patchSetId": 6
@@ -275,6 +539,30 @@
       "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb945658_03fe9100",
+        "filename": "test/fake_consumer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-12T16:04:50Z",
+      "side": 1,
+      "message": "Figured out that there\u0027s a race between the fake producer sending the trace data to the service and the fake consumer requesting for that data. If ReadBuffers happens too soon, the service will just respond with zero packets available. I\u0027ve now refined this a little, but we still need a delay to let the service catch up. I think the real fix for this will be the Flush call we talked about.",
+      "parentUuid": "2942390b_87b7aaab",
+      "range": {
+        "startLine": 49,
+        "startChar": 53,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
