@@ -34,6 +34,24 @@
       "revId": "ff7295911953243edb193673e779fe16cdb99936",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa3c1dc6_14be297a",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-02-12T23:47:07Z",
+      "side": 1,
+      "message": "Specifically, we get this fun stuff because Chrome #defines OS_LINUX to 1:\n\nIn file included from ../../services/resource_coordinator/public/cpp/tracing/perfetto/trace_event_producer_agent.cc:5:\nIn file included from ../../services/resource_coordinator/public/cpp/tracing/perfetto/trace_event_producer_agent.h:10:\nIn file included from ../../services/resource_coordinator/public/cpp/tracing/perfetto/producer_agent_base.h:16:\nIn file included from ../../services/resource_coordinator/public/cpp/tracing/perfetto/task_runner.h:13:\n../../third_party/perfetto/include/perfetto/base/task_runner.h:23:5: error: function-like macro \u0027PERFETTO_BUILDFLAG_DEFINE_1\u0027 is not defined\n#if PERFETTO_BUILDFLAG(OS_LINUX) || PERFETTO_BUILDFLAG(OS_ANDROID)\n    ^\n../../third_party/perfetto/include/perfetto/base/build_config.h:25:4: note: expanded from macro \u0027PERFETTO_BUILDFLAG\u0027\n  (PERFETTO_BUILDFLAG_CAT(PERFETTO_BUILDFLAG_DEFINE_, flag)())\n   ^\n../../third_party/perfetto/include/perfetto/base/build_config.h:23:38: note: expanded from macro \u0027PERFETTO_BUILDFLAG_CAT\u0027\n#define PERFETTO_BUILDFLAG_CAT(a, b) PERFETTO_BUILDFLAG_CAT_INDIRECT(a, b)\n                                     ^\n../../third_party/perfetto/include/perfetto/base/build_config.h:22:47: note: expanded from macro \u0027PERFETTO_BUILDFLAG_CAT_INDIRECT\u0027\n#define PERFETTO_BUILDFLAG_CAT_INDIRECT(a, b) a##b\n                                              ^\n\u003cscratch space\u003e:48:1: note: expanded from here\nPERFETTO_BUILDFLAG_DEFINE_1",
+      "parentUuid": "971e1451_3e34f672",
+      "revId": "ff7295911953243edb193673e779fe16cdb99936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
