@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b82f9c1_035288ba",
+        "filename": "tools/dump_process_data/file_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-12T10:04:08Z",
+      "side": 1,
+      "message": "We should migrate to using perfetto::base::ScopedFd instead but that can be a follow up CL.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "9bc5f9c82a096a3176d6bc12ac927af59ba8ec06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b81507c_23f29541",
+        "filename": "tools/dump_process_data/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-12T10:04:08Z",
+      "side": 1,
+      "message": "If this file is new: 2018",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "9bc5f9c82a096a3176d6bc12ac927af59ba8ec06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

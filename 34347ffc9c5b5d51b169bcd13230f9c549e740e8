@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cb62dd5_4bd9c105",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-12T10:04:08Z",
+      "side": 1,
+      "message": "nit: the missing slash here confuses code search",
+      "range": {
+        "startLine": 8,
+        "startChar": 101,
+        "endLine": 8,
+        "endChar": 102
+      },
+      "revId": "34347ffc9c5b5d51b169bcd13230f9c549e740e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47fe40dd_441ab675",
+        "filename": "tools/dump_process_data/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-12T10:04:08Z",
+      "side": 1,
+      "message": "nit: 2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "34347ffc9c5b5d51b169bcd13230f9c549e740e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
