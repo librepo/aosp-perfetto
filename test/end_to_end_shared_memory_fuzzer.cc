@@ -24,14 +24,18 @@
 #include "perfetto/ipc/host.h"
 #include "perfetto/trace/trace_packet.pb.h"
 #include "perfetto/trace/trace_packet.pbzero.h"
+#include "perfetto/tracing/core/consumer.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/core/producer.h"
+#include "perfetto/tracing/core/trace_config.h"
+#include "perfetto/tracing/core/trace_packet.h"
 #include "perfetto/tracing/core/trace_writer.h"
+#include "perfetto/tracing/ipc/consumer_ipc_client.h"
 #include "perfetto/tracing/ipc/producer_ipc_client.h"
 #include "perfetto/tracing/ipc/service_ipc_host.h"
 #include "src/base/test/test_task_runner.h"
-#include "test/fake_consumer.h"
+
 #include "test/task_runner_thread.h"
 
 #define PRODUCER_SOCKET "/tmp/perfetto-producer"
@@ -40,13 +44,56 @@
 namespace perfetto {
 namespace shm_fuzz {
 
+class FakeConsumer : public Consumer {
+ public:
+  FakeConsumer(
+      const TraceConfig& trace_config,
+      std::function<void(std::vector<TracePacket>, bool)> packet_callback,
+      base::TaskRunner* task_runner)
+      : packet_callback_(std::move(packet_callback)),
+        trace_config_(trace_config),
+        task_runner_(task_runner) {}
+  ~FakeConsumer() = default;
+
+  void Connect(const char* socket_name) {
+    endpoint_ = ConsumerIPCClient::Connect(socket_name, this, task_runner_);
+  }
+
+  void OnConnect() { endpoint_->EnableTracing(trace_config_); }
+
+  void OnDisconnect() { PERFETTO_CHECK(false); }
+
+  void OnTraceData(std::vector<TracePacket> data, bool has_more) {
+    packet_callback_(std::move(data), has_more);
+  }
+
+  void BusyWaitReadBuffers() {
+    task_runner_->PostDelayedTask(
+        std::bind([this]() {
+          endpoint_->ReadBuffers();
+          task_runner_->PostDelayedTask(
+              std::bind([this]() { BusyWaitReadBuffers(); }), 1);
+        }),
+        1);
+  }
+
+ private:
+  std::function<void(std::vector<TracePacket>, bool)> packet_callback_;
+  std::unique_ptr<Service::ConsumerEndpoint> endpoint_;
+  const TraceConfig trace_config_;
+  base::TaskRunner* const task_runner_;
+};
+
 // Fake producer writing a protozero message of data into shared memory
 // buffer, followed by a sentinel message to signal completion to the
 // consumer.
 class FakeProducer : public Producer {
  public:
-  FakeProducer(std::string name, const uint8_t* data, size_t size)
-      : name_(std::move(name)), data_(data), size_(size) {}
+  FakeProducer(std::string name,
+               const uint8_t* data,
+               size_t size,
+               FakeConsumer* consumer)
+      : name_(std::move(name)), data_(data), size_(size), consumer_(consumer) {}
 
   void Connect(const char* socket_name, base::TaskRunner* task_runner) {
     endpoint_ = ProducerIPCClient::Connect(socket_name, this, task_runner);
@@ -74,6 +121,8 @@ class FakeProducer : public Producer {
     auto end_packet = trace_writer->NewTracePacket();
     end_packet->set_test("end");
     end_packet->Finalize();
+
+    consumer_->BusyWaitReadBuffers();
   }
 
   void TearDownDataSourceInstance(DataSourceInstanceID) override {}
@@ -84,17 +133,18 @@ class FakeProducer : public Producer {
   const size_t size_;
   DataSourceID id_ = 0;
   std::unique_ptr<Service::ProducerEndpoint> endpoint_;
+  FakeConsumer* consumer_;
 };
 
 class FakeProducerDelegate : public ThreadDelegate {
  public:
-  FakeProducerDelegate(const uint8_t* data, size_t size)
-      : data_(data), size_(size) {}
+  FakeProducerDelegate(const uint8_t* data, size_t size, FakeConsumer* consumer)
+      : data_(data), size_(size), consumer_(consumer) {}
   ~FakeProducerDelegate() override = default;
 
   void Initialize(base::TaskRunner* task_runner) override {
-    producer_.reset(
-        new FakeProducer("android.perfetto.FakeProducer", data_, size_));
+    producer_.reset(new FakeProducer("android.perfetto.FakeProducer", data_,
+                                     size_, consumer_));
     producer_->Connect(PRODUCER_SOCKET, task_runner);
   }
 
@@ -102,6 +152,7 @@ class FakeProducerDelegate : public ThreadDelegate {
   std::unique_ptr<FakeProducer> producer_;
   const uint8_t* data_;
   const size_t size_;
+  FakeConsumer* consumer_;
 };
 
 class ServiceDelegate : public ThreadDelegate {
@@ -127,14 +178,10 @@ int FuzzSharedMemory(const uint8_t* data, size_t size) {
   TaskRunnerThread service_thread;
   service_thread.Start(std::unique_ptr<ServiceDelegate>(new ServiceDelegate()));
 
-  TaskRunnerThread producer_thread;
-  producer_thread.Start(std::unique_ptr<FakeProducerDelegate>(
-      new FakeProducerDelegate(data, size)));
-
   // Setup the TraceConfig for the consumer.
   TraceConfig trace_config;
   trace_config.add_buffers()->set_size_kb(8);
-  trace_config.set_duration_ms(10);
+  trace_config.set_duration_ms(1000);
 
   // Create the buffer for ftrace.
   auto* ds_config = trace_config.add_data_sources()->mutable_config();
@@ -153,6 +200,11 @@ int FuzzSharedMemory(const uint8_t* data, size_t size) {
   };
   FakeConsumer consumer(trace_config, std::move(function), &task_runner);
   consumer.Connect(CONSUMER_SOCKET);
+
+  TaskRunnerThread producer_thread;
+  producer_thread.Start(std::unique_ptr<FakeProducerDelegate>(
+      new FakeProducerDelegate(data, size, &consumer)));
+
   task_runner.RunUntilCheckpoint("no.more.packets");
   return 0;
 }
