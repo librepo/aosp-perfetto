@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e122420_76aa2177",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-12T23:38:50Z",
+      "side": 1,
+      "message": "Do we really need the 2nd PERFETTO part (next to os_android)? Isn\u0027t the first one enough to disambiguate",
+      "revId": "ff7295911953243edb193673e779fe16cdb99936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
