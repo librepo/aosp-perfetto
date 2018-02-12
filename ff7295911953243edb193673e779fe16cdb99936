@@ -16,6 +16,24 @@
       "revId": "ff7295911953243edb193673e779fe16cdb99936",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971e1451_3e34f672",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-02-12T23:44:25Z",
+      "side": 1,
+      "message": "Yep, OS_ANDROID etc gets #defined in Chrome and messes up the macro resolution.",
+      "parentUuid": "2e122420_76aa2177",
+      "revId": "ff7295911953243edb193673e779fe16cdb99936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
