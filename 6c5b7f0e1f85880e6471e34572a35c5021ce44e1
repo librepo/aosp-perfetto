@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b12d76d1_c7a85f0d",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-12T12:46:26Z",
+      "side": 1,
+      "message": "nit: s/tests/testing infra",
+      "range": {
+        "startLine": 32,
+        "startChar": 60,
+        "endLine": 32,
+        "endChar": 65
+      },
+      "revId": "6c5b7f0e1f85880e6471e34572a35c5021ce44e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d09eb76_1e930d7d",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-12T12:46:26Z",
+      "side": 1,
+      "message": "nit: before the tests are run.",
+      "range": {
+        "startLine": 33,
+        "startChar": 46,
+        "endLine": 33,
+        "endChar": 58
+      },
+      "revId": "6c5b7f0e1f85880e6471e34572a35c5021ce44e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
