@@ -22,6 +22,30 @@
       "revId": "6157e6acf731c2a64b8997e5fb7c9921fc5ed769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b190403_4a79f276",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-13T13:33:06Z",
+      "side": 0,
+      "message": "Nope nice catch thanks!",
+      "parentUuid": "000db63b_10cea7c3",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 46
+      },
+      "revId": "6157e6acf731c2a64b8997e5fb7c9921fc5ed769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
