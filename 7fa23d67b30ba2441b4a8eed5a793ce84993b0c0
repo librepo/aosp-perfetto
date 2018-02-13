@@ -563,6 +563,30 @@
       "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ab5d856_b670d6a8",
+        "filename": "test/fake_consumer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T10:22:54Z",
+      "side": 1,
+      "message": "can you plz file a bug so we don\u0027t forget about this?",
+      "parentUuid": "eb945658_03fe9100",
+      "range": {
+        "startLine": 49,
+        "startChar": 53,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

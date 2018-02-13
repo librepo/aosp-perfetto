@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a0ca683_f313c44c",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T10:22:54Z",
+      "side": 1,
+      "message": "leftover from some previous patchse?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f3825aa_38ece68c",
+        "filename": "protos/perfetto/trace/trusted_packet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T10:22:54Z",
+      "side": 1,
+      "message": "Make this a \"proto3\" and add some comment about the exception (maybe point it to this CL comment).\n\nThis causes a (documented [1]) change of behavior that avoid storing unknown fields in a std::string, hence making decoding way faster (if you look at that code it will do precisely what you were doing before here)\n\nThe difference is the following, in gen/protos/perfetto/trace/trusted_packet.pb.cc\n\nproto2:\n-----\nbool TrustedPacket::MergePartialFromCodedStream(\n  ...\n default: {\n      handle_unusual:\n        ...\n        DO_(::google::protobuf::internal::WireFormatLite::SkipField(\n            input, tag, \u0026unknown_fields_stream));\n-----\n\n\nproto3:\n-----\nbool TrustedPacket::MergePartialFromCodedStream(\n  ...\n default: {\n      handle_unusual:\n        ...\n        DO_(::google::protobuf::internal::WireFormatLite::SkipField(input, tag));\n-----\n\n[1] https://developers.google.com/protocol-buffers/docs/proto3#unknowns",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fa8c08e_60b77ead",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T10:22:54Z",
+      "side": 1,
+      "message": "awesome thanks",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 49
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8f9da37_99b3923b",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T10:22:54Z",
+      "side": 1,
+      "message": "ah this is the tricky part though. Proto3 by default omits field if they are \u003d\u003d the default value, so you can\u0027t tell the difference between 0 and not-produced when something is encoded in proto3. concretely, the generated code for proto 3 doesnt\u0027 emit the has_XXX methods anymore.\n\nJust add  [default \u003d -1] to both .proto(s) files and return \u003e\u003d 0 here ?",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5b14411_97ed4d1b",
+        "filename": "src/tracing/core/packet_stream_validator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T10:22:54Z",
+      "side": 1,
+      "message": "Idle thought (maybe for a followup): shouldn\u0027t this be just a static function ? \nThere are only two methods (ctor and Validate()) and I think you call them exactly once.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a24d0b_4554ce6c",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T10:22:54Z",
+      "side": 1,
+      "message": "micro-nit: just for consistency with line 677, either use |size| or |sz| in both.",
+      "range": {
+        "startLine": 679,
+        "startChar": 21,
+        "endLine": 679,
+        "endChar": 23
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c78c15e4_7b7cbedd",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T10:22:54Z",
+      "side": 1,
+      "message": "micro-nit: just for consistency with line 677, either use |size| or |sz| in both.",
+      "range": {
+        "startLine": 679,
+        "startChar": 21,
+        "endLine": 679,
+        "endChar": 23
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aafa7b21_71232199",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T10:22:54Z",
+      "side": 1,
+      "message": "just use uid_, ServiceImpl is already friend of this class. I felt was too much hassle having to create accessor for each field that is used within the same TU.\nthe only accessors here are the virtual ones that are exposed to the clients of the library",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
