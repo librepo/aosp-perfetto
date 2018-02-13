@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9dd0a181_7014ca0c",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-13T15:59:27Z",
+      "side": 1,
+      "message": "Oops, fixed.",
+      "parentUuid": "4a0ca683_f313c44c",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f3825aa_38ece68c",
         "filename": "protos/perfetto/trace/trusted_packet.proto",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11cb461a_f4ff81b3",
+        "filename": "protos/perfetto/trace/trusted_packet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-13T15:59:27Z",
+      "side": 1,
+      "message": "Ah, I knew proto3 handled unknown fields differently but I didn\u0027t realize this is what it boils down to. Thanks for the tip -- makes perfect sense!",
+      "parentUuid": "8f3825aa_38ece68c",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7aa28a0f_3b4a97f7",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-13T15:59:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7fa8c08e_60b77ead",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 49
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8f9da37_99b3923b",
         "filename": "src/tracing/core/packet_stream_validator.cc",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2018-02-13T10:22:54Z",
       "side": 1,
       "message": "ah this is the tricky part though. Proto3 by default omits field if they are \u003d\u003d the default value, so you can\u0027t tell the difference between 0 and not-produced when something is encoded in proto3. concretely, the generated code for proto 3 doesnt\u0027 emit the has_XXX methods anymore.\n\nJust add  [default \u003d -1] to both .proto(s) files and return \u003e\u003d 0 here ?",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2defdea_8532702e",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-13T15:59:27Z",
+      "side": 1,
+      "message": "Turns out proto3 doesn\u0027t support default values anymore :P I made this a repeated field as a workaround -- it\u0027s a little inconvenient but works. Let me know if you have better ideas?",
+      "parentUuid": "f8f9da37_99b3923b",
       "range": {
         "startLine": 42,
         "startChar": 9,
@@ -114,6 +210,30 @@
       "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a38075_7f39c55c",
+        "filename": "src/tracing/core/packet_stream_validator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-13T15:59:27Z",
+      "side": 1,
+      "message": "Yeah let\u0027s make this just a simple class function.",
+      "parentUuid": "a5b14411_97ed4d1b",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +283,54 @@
     },
     {
       "key": {
+        "uuid": "b17d0463_44f78855",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-13T15:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78c15e4_7b7cbedd",
+      "range": {
+        "startLine": 679,
+        "startChar": 21,
+        "endLine": 679,
+        "endChar": 23
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae03ab08_97725b63",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-13T15:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a24d0b_4554ce6c",
+      "range": {
+        "startLine": 679,
+        "startChar": 21,
+        "endLine": 679,
+        "endChar": 23
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aafa7b21_71232199",
         "filename": "src/tracing/core/service_impl.h",
         "patchSetId": 7
@@ -183,6 +351,30 @@
       "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba0769ea_8232af4d",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-13T15:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aafa7b21_71232199",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

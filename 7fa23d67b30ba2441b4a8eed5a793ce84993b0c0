@@ -587,6 +587,30 @@
       "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c3b665_749b178e",
+        "filename": "test/fake_consumer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-13T15:59:27Z",
+      "side": 1,
+      "message": "Sure thing, done: https://b.corp.google.com/issues/73283884",
+      "parentUuid": "7ab5d856_b670d6a8",
+      "range": {
+        "startLine": 49,
+        "startChar": 53,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "7fa23d67b30ba2441b4a8eed5a793ce84993b0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
