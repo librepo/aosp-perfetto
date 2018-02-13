@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "8a1744e0_71769edb",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "We just checked, even the latest Z840 have \"only\" 58 cores. 64 should get us covered for a bit? :)",
+      "parentUuid": "5431c0c7_3143c840",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf0575ce_01dd5344",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "minor naming bikeshedding:\nis this \"reader\" as in CpuReader or reader a sin \"reader/writer\"?\nMy first reaction to this was \"where is the writer lock?\" XD",
+      "range": {
+        "startLine": 189,
+        "startChar": 13,
+        "endLine": 189,
+        "endChar": 21
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38580eab_2287b925",
         "filename": "src/ftrace_reader/cpu_reader.cc",
         "patchSetId": 6
@@ -36,6 +83,75 @@
       "writtenOn": "2018-02-09T18:18:12Z",
       "side": 1,
       "message": "It might be good to have a thread checker for this class now.",
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ae8ab7c_d9821fb6",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "Is there any legitimate reason why this would be invalid?\nShouldn\u0027t this be:\nPERFETTO_CHECK(trace_fd_);\nSetBlocking(*trace_fd_, true);\n?",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 16
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acecd76f_4c6e1821",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "What is the rationale of this check?\nJust worried that on some older platforms libsigchain (i.e. bionic intercepting sigaction and going its own chaining) had some bugs, so wouldn\u0027t rely too much on the current state of the handler.\nRealistically I don\u0027t think we are going to use this code outside of traced_probes, so I\u0027d probably skip the \"if\" and the 1st sigaction and just do the 2nd",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 79
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0384d3e2_7659c8ad",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "nit add \\n",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 2
+      },
       "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -65,6 +181,30 @@
     },
     {
       "key": {
+        "uuid": "17f38c8d_015d2a82",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "IIRC 16 is capped at the kernel level, so even if you try something higher won\u0027t work.\nWe could make it traced_probes.%x, that covers us up to 256 CPUs :)\n\nHowever I think you need 17 here in order to allow the null-terminator.\nRight now snprintf will cap at traced_probes.N\\0",
+      "parentUuid": "04e822f4_a2e0547d",
+      "range": {
+        "startLine": 167,
+        "startChar": 19,
+        "endLine": 167,
+        "endChar": 21
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35bf6f33_9573cda2",
         "filename": "src/ftrace_reader/cpu_reader.cc",
         "patchSetId": 6
@@ -81,6 +221,76 @@
         "startChar": 32,
         "endLine": 178,
         "endChar": 33
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bea5c77_234d65e3",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "For more context, I\u0027d say:\n// The kernel ftrace code has its own splice() implementation that can occasional fail with transient errors not reported in man 2 splice -- just try again.",
+      "parentUuid": "35bf6f33_9573cda2",
+      "range": {
+        "startLine": 178,
+        "startChar": 32,
+        "endLine": 178,
+        "endChar": 33
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdefebb4_ff724628",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "should we have at least a usleep here? maybe with some DLOG message?",
+      "range": {
+        "startLine": 179,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 17
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dc8ee2f_ae0073ed",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "ENOMEM and EBUSY shouldn\u0027t happen here. They should happen (and we should tolerate them) only when splicing from the ftrace pipe, because that is special (see comment above).",
+      "range": {
+        "startLine": 192,
+        "startChar": 40,
+        "endLine": 192,
+        "endChar": 64
       },
       "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -151,6 +361,24 @@
     },
     {
       "key": {
+        "uuid": "074b780c_153626c4",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "I think my recent fix of sending the IPC inline, should mitigate that and that shouldn\u0027t cause a hang anymore.",
+      "parentUuid": "e0279739_b33b245c",
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa8ab0b4_92ae46b8",
         "filename": "src/ftrace_reader/ftrace_controller.cc",
         "patchSetId": 6
@@ -162,6 +390,29 @@
       "writtenOn": "2018-02-09T18:18:12Z",
       "side": 1,
       "message": "Should we enforce that this happens on the main thread?\n(I think otherwise we can race on sinks_)",
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96adeb8a_bc6bebd7",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "I guess more a question for hjd: why don\u0027t we unconditionally clear() and StopIfNeeded?",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 22
+      },
       "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -191,6 +442,99 @@
     },
     {
       "key": {
+        "uuid": "b6ae540e_332e588e",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "Hope so, can we have a thread checker?",
+      "parentUuid": "dd0023bb_0ca6ea2d",
+      "range": {
+        "startLine": 166,
+        "startChar": 23,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f92a17_1743f97e",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "neat!",
+      "range": {
+        "startLine": 193,
+        "startChar": 25,
+        "endLine": 194,
+        "endChar": 17
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e75fc7_7bdc99f6",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "Apparently in STL atomics is discouraged to acquire the lock for the notify.\nAs per http://en.cppreference.com/w/cpp/thread/condition_variable/notify_all\n\n\"The notifying thread does not need to hold the lock on the same mutex as the one held by the waiting thread(s); in fact doing so is a pessimization, since the notified thread would immediately block again, waiting for the notifying thread to release the lock.\"\n\nAnd, yes, I find that contra-intuitive, at least based on my knowledge of pthreads.\nI think what\u0027s happening is that STL has an internal lock just for the notify, while instead pthread_cond APIs were exposing this to users and guarantee that the notify+unlock was atomic.",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 206,
+        "endChar": 61
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7a9899f_73b89a91",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "ditto, move outside of the locked region",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 31
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd669e62_0c08348b",
         "filename": "src/ftrace_reader/ftrace_controller.cc",
         "patchSetId": 6
@@ -202,6 +546,47 @@
       "writtenOn": "2018-02-09T18:18:12Z",
       "side": 1,
       "message": "Is it possible to do: PERFETTO_DCHECK_NOT_THREAD(thread_checker_);?",
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a0cc1d_121b5e58",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "not sure it\u0027s worth it. Either we have a thread_checker_ per worker, or just don\u0027t thread-check this (I\u0027m personally leaning towards the latter)",
+      "parentUuid": "dd669e62_0c08348b",
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f059db_11dfea57",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T11:47:16Z",
+      "side": 1,
+      "message": "Well if you want to check cpus_to_drain and listening_for, you have no other options IMHO. \nI wonder if this could be a rwlock where the main thread is the writer and the workers are readers? Anyhow, let\u0027s not be too adventurous for the moment though :)",
+      "range": {
+        "startLine": 337,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 45
+      },
       "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
