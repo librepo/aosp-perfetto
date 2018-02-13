@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "a3568b2d_3ab855fc",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T16:30:24Z",
+      "side": 1,
+      "message": "Ahh right.\nI think the trick to get the old behavior is:\n\noneof optional_trusted_uid { int32 trusted_uid \u003d 3 };\n\nand then here:\nreturn packet.optional_trusted_uid_case() \u003d\u003d protos::TrustedPacket::OPTIONAL_TRUSTED_UID_NOT_SET;\n\nI just tried locally and seems to WAI:\n\n\nTEST(PacketStreamValidatorTest, ZeroIsZero) {\n  protos::TracePacket proto;\n  std::string ser_empty_packet \u003d proto.SerializeAsString();\n\n  proto.add_trusted_uid(0);\n  std::string ser_zerouid_packet \u003d proto.SerializeAsString();\n\n  protos::TrustedPacket decoded_proto;\n  decoded_proto.ParseFromString(ser_empty_packet);\n  EXPECT_TRUE(decoded_proto.optional_trusted_uid_case() \u003d\u003d protos::TrustedPacket::OPTIONAL_TRUSTED_UID_NOT_SET);\n\n  decoded_proto.ParseFromString(ser_zerouid_packet);\n  EXPECT_TRUE(decoded_proto.optional_trusted_uid_case() \u003d\u003d protos::TrustedPacket::kTrustedUid);\n  EXPECT_EQ(0, decoded_proto.trusted_uid());\n}",
+      "parentUuid": "b2defdea_8532702e",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "f5fedd20409cd6c992e85ab179614cefad3b6f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5b14411_97ed4d1b",
         "filename": "src/tracing/core/packet_stream_validator.h",
         "patchSetId": 7
