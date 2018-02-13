@@ -52,6 +52,24 @@
       "revId": "ff7295911953243edb193673e779fe16cdb99936",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31324cc1_369cd051",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-13T09:47:44Z",
+      "side": 1,
+      "message": "Ah yeah, forgot that OS_ANDROID \u0026 co are old-style macros in chrome. Yeah I think we don\u0027t have those many options then.",
+      "parentUuid": "aa3c1dc6_14be297a",
+      "revId": "ff7295911953243edb193673e779fe16cdb99936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
