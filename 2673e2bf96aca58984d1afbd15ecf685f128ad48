@@ -508,6 +508,30 @@
     },
     {
       "key": {
+        "uuid": "510eb735_3343a3dd",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-14T10:34:49Z",
+      "side": 1,
+      "message": "ah no you are right, I was misreading this.\nnvm we need ENOMEM and EBUSY, ignore my previous comment.",
+      "parentUuid": "f6855909_592748c0",
+      "range": {
+        "startLine": 192,
+        "startChar": 40,
+        "endLine": 192,
+        "endChar": 64
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "604d6c24_553ea89f",
         "filename": "src/ftrace_reader/cpu_reader.cc",
         "patchSetId": 6
@@ -737,6 +761,30 @@
     },
     {
       "key": {
+        "uuid": "c3abcfb5_1e530ae1",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-14T10:34:49Z",
+      "side": 1,
+      "message": "yeah makes more sense to me.",
+      "parentUuid": "e68d433b_8ae8cc96",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 22
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd0023bb_0ca6ea2d",
         "filename": "src/ftrace_reader/ftrace_controller.cc",
         "patchSetId": 6
@@ -890,6 +938,30 @@
       "side": 1,
       "message": "Well spotted! I think I was thinking of pthread_cond here too. We still have the problem that all waking threads try to grab the same lock, but OTOH that\u0027s kind of a good way to serialize them. Will need to think about something more clever there...",
       "parentUuid": "81e75fc7_7bdc99f6",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 206,
+        "endChar": 61
+      },
+      "revId": "2673e2bf96aca58984d1afbd15ecf685f128ad48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67b6813a_323df573",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-14T10:34:49Z",
+      "side": 1,
+      "message": "Yeah I think what you really wanted here is the equivalent of base::WaitableCondition, I  think here you want different semantic than the (stronger)  cond-variable model.\nMaybe we have to figure out something with poll(EFD_SEMAPHORE).\nLet\u0027s see how this behaves in traces first.",
+      "parentUuid": "8c27a7bc_71c72a2f",
       "range": {
         "startLine": 206,
         "startChar": 3,
