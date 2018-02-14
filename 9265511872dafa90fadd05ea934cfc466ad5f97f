@@ -1,0 +1,359 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "760c2771_c920b124",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "These should live in own directory (see https://android-review.googlesource.com/c/platform/external/perfetto/+/617946)",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a70f0dca_92e68664",
+        "filename": "protos/perfetto/trace/process_data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "Lalit added this: https://android-review.googlesource.com/c/platform/external/perfetto/+/617946\nSo we could work on the logging approvals in parallel.\nI think you probably want to merge this one and those ones.",
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663b0ab7_c56e1894",
+        "filename": "protos/perfetto/trace/process_data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "No need for Data here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccfa473a_6b334cff",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "Lets use the ProcessTree name scheme from https://android-review.googlesource.com/c/platform/external/perfetto/+/617946",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ce1a221_d524afa9",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "nit: Don\u0027t rename this one, even if we end up with many BundleHandle\u0027 we\u0027re in the ftrace directory here so shouldn\u0027t have to worry about collisions.",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd600b82_be2f4c48",
+        "filename": "src/ftrace_reader/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "This one is fine to rename.",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5613c1_42d447c4",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "nit: as before maybe leave this one as BundleHandle.",
+      "range": {
+        "startLine": 269,
+        "startChar": 8,
+        "endLine": 269,
+        "endChar": 26
+      },
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf869cac_ae38ba79",
+        "filename": "src/traced/probes/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "nit: probes_src",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7702bc_ddff972d",
+        "filename": "src/traced/probes/producer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "re-using the same descriptor is probably a bug waiting to happen, I would do\n\nDataSourceDescriptor ftrace_descriptor;\nftrace_descriptor.set_name(\"com.google.perfetto.ftrace\");\n...\nDataSourceDescriptor process_stats_descriptor;\nprocess_stats_descriptor.set_name(\"com.google.perfetto.ps\");\n...\n\nOr do: \n\n{\n DataSourceDescriptor descriptor;\n  descriptor.set_name(\"com.google.perfetto.ftrace\");\n  endpoint_-\u003eRegisterDataSource(\n      descriptor, [this](DataSourceID id) { data_source_id_ \u003d id; });\n}\n\n{\n DataSourceDescriptor descriptor;\n  descriptor.set_name(\"com.google.perfetto.process_stats\");\n  endpoint_-\u003eRegisterDataSource(\n      descriptor, [this](DataSourceID id) { data_source_id_ \u003d id; });\n}",
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c82f2b51_d5268dd4",
+        "filename": "src/traced/probes/producer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "I don\u0027t think we use this? We should probably get rid of this.",
+      "range": {
+        "startLine": 65,
+        "startChar": 44,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0ca03da_e10db3e6",
+        "filename": "src/traced/probes/producer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "Sorry, just realized I left a bug here. Could you add a TODO(hjd): Erase all sinks and add e2e test for this. Thanks!",
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfb26f5a_e4abb902",
+        "filename": "src/traced/probes/producer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "Let\u0027s pull each of the branches into it\u0027s own method for clarity\n(e.g.\n\nCreateFtraceDataSourceInstance(config);\nCreateProcessStatsDataSourceInstance(config);\n\n)",
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "032abcef_ba647039",
+        "filename": "src/traced/probes/producer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "nit: let\u0027s make this an else if and check source_config name \u003d\u003d",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 10
+      },
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f61347c_95031ae9",
+        "filename": "src/traced/probes/producer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "nit: auto* might be a bit cleaner.",
+      "range": {
+        "startLine": 142,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 48
+      },
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e7b8fd_22140d05",
+        "filename": "src/traced/probes/producer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "We should PERFETTO_ELOG if we don\u0027t recognize the source_config.name()",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 3
+      },
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6e2775d_caddf949",
+        "filename": "src/traced/probes/producer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "We should keep track of the DataSourceInstanceID\u0027s we see above and DCHECK the service is not trying to teardown things it never created. We should also not try to remove process_stats DataSourceInstanceIDs from the delegates set.",
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e428fa_90742662",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T19:22:55Z",
+      "side": 1,
+      "message": "I think this will break the systrace output? I don\u0027t remember the exact format but I think it probably should go in the traceEvents json field (part of kTraceHeader above). It doesn\u0027t have to be done in this CL but if not add a TODO here so we don\u0027t forget.\n\nGrab Primiano or me (back on Monday) and we can get at example of the format chrome://tracing will be able to read.\n\nAlso could you add a TODO(hjd): Add tests. to the top of this file please, Thanks!",
+      "revId": "9265511872dafa90fadd05ea934cfc466ad5f97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
