@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af3c7244_9bb9b392",
+        "filename": "protos/perfetto/trace/ps/process_tree.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T11:28:03Z",
+      "side": 1,
+      "message": "nit: 2018",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "2987e438f29cb4574d0dddc8f68f369a3471fdca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8fd6180_b10550ea",
+        "filename": "protos/perfetto/trace/ps/process_tree.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-14T11:28:03Z",
+      "side": 1,
+      "message": "nit: missing space",
+      "range": {
+        "startLine": 37,
+        "startChar": 47,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "2987e438f29cb4574d0dddc8f68f369a3471fdca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
