@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b8c2f30_893ef75b",
+        "filename": "perfetto.rc",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-14T15:11:52Z",
+      "side": 1,
+      "message": "also plz add a comment explaining what this does.",
+      "revId": "b1c0d47892667be5d1d069a6b42b0bd95fe7653d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
