@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b9dc55d_ef2543ae",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-14T10:26:48Z",
+      "side": 1,
+      "message": "can you check which uid/gid is used when this happens?\nAlso can we pick a more explicit cmdline arg, something like --disable-after-crash or --cleanup-after-crash",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "03ba4c011fd208eea1d3f49b636006e019e615ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
