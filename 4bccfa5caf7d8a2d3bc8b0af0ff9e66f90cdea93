@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef6bfa72_2dc19363",
+        "filename": "protos/perfetto/trace/ps/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-14T12:36:53Z",
+      "side": 1,
+      "message": "just define th variable above on line 18",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "4bccfa5caf7d8a2d3bc8b0af0ff9e66f90cdea93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b05a52_a4d25e7a",
+        "filename": "protos/perfetto/trace/ps/all_protos.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-14T12:36:53Z",
+      "side": 1,
+      "message": "no need for this",
+      "revId": "4bccfa5caf7d8a2d3bc8b0af0ff9e66f90cdea93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a69a24b5_714ea7af",
+        "filename": "protos/perfetto/trace/ps/process_tree.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-14T12:36:53Z",
+      "side": 1,
+      "message": "i\u0027d reshuffle this comment, i.e.:\n\n// The first item in the list is the process name (i.e. argv[0])\n\n(note s/argc/argv)",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 69
+      },
+      "revId": "4bccfa5caf7d8a2d3bc8b0af0ff9e66f90cdea93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
