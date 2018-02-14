@@ -17,7 +17,7 @@ source_set("probes") {
     "../../../include/perfetto/traced",
   ]
   deps = [
-    ":ftrace_producer",
+    ":producer_impl",
     "../../../gn:default_deps",
   ]
   sources = [
@@ -25,17 +25,18 @@ source_set("probes") {
   ]
 }
 
-source_set("ftrace_producer") {
+source_set("producer_impl") {
   public_deps = [
     "../../ftrace_reader",
   ]
   deps = [
     "../../../gn:default_deps",
     "../../base",
+    "../../process_stats:process_stats",
     "../../tracing:tracing",
   ]
   sources = [
-    "ftrace_producer.cc",
-    "ftrace_producer.h",
+    "producer_impl.cc",
+    "producer_impl.h",
   ]
 }
