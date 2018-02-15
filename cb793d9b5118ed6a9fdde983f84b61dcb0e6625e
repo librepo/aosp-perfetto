@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61b594b7_48f11058",
+        "filename": "src/ftrace_reader/ftrace_controller_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-15T14:27:18Z",
+      "side": 1,
+      "message": "plz file a bug, assign it to skyostil and link it here in a comment.",
+      "range": {
+        "startLine": 330,
+        "startChar": 27,
+        "endLine": 330,
+        "endChar": 56
+      },
+      "revId": "cb793d9b5118ed6a9fdde983f84b61dcb0e6625e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
