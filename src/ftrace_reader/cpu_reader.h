@@ -120,12 +120,14 @@ class CpuReader {
                          const uint8_t* start,
                          const uint8_t* end,
                          const ProtoTranslationTable* table,
-                         protozero::ProtoZeroMessage* message);
+                         protozero::ProtoZeroMessage* message,
+                         std::set<int>& inode_numbers);
 
   static bool ParseField(const Field& field,
                          const uint8_t* start,
                          const uint8_t* end,
-                         protozero::ProtoZeroMessage* message);
+                         protozero::ProtoZeroMessage* message,
+                         std::set<int>& inode_numbers);
 
  private:
   uint8_t* GetBuffer();
