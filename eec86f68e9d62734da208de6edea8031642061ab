@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c796d9a7_d48c9afd",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-15T18:49:14Z",
+      "side": 1,
+      "message": "this requires root, so won\u0027t bother anyways outside of the passed-by-init case.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 44
+      },
+      "revId": "eec86f68e9d62734da208de6edea8031642061ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75768e8b_a3f82921",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-15T18:49:14Z",
+      "side": 1,
+      "message": "wouln\u0027t even bother closing this.",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "eec86f68e9d62734da208de6edea8031642061ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d5a9ed0_102473ad",
+        "filename": "src/ftrace_reader/ftrace_procfs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-15T18:49:14Z",
+      "side": 1,
+      "message": "I think this is from a test you are not needing anymore",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 59
+      },
+      "revId": "eec86f68e9d62734da208de6edea8031642061ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3d19a50_c54e7e5e",
+        "filename": "src/ftrace_reader/ftrace_procfs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-15T18:49:14Z",
+      "side": 1,
+      "message": "just realized, can you add an explicit here (it\u0027s orthogonal with your cl)",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "eec86f68e9d62734da208de6edea8031642061ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d677fa3a_a0410d2a",
+        "filename": "src/ftrace_reader/ftrace_procfs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-15T18:49:14Z",
+      "side": 1,
+      "message": "Seems a bit overkill for something we do only once",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "eec86f68e9d62734da208de6edea8031642061ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64395d06_517b5f2a",
+        "filename": "src/ftrace_reader/ftrace_procfs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-15T18:49:14Z",
+      "side": 1,
+      "message": "no need to add it here, I\u0027d just make a funciton in the anonymous namespace in the cc file, something like:\n\n\nnamespace {\n\n int OpenKmesgFD() {...}\n void KernelLogWrite(const char* s) {\n   static int kmesg_fd \u003d OpenKmesgFD();\n   write(kmesg_fd, s, strlen(s))\n }\n\n}",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "eec86f68e9d62734da208de6edea8031642061ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
