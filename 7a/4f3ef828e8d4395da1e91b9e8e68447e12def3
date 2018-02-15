@@ -1,0 +1,8 @@
+Code-Review+2: Florian Mayer <fmayer@google.com>
+Verified+1: Lalit Maganti <lalitm@google.com>
+Presubmit-Ready+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Lalit Maganti <lalitm@google.com>
+Submitted-at: Thu, 15 Feb 2018 15:04:25 +0000
+Reviewed-on: https://android-review.googlesource.com/619366
+Project: platform/external/perfetto
+Branch: refs/heads/master
