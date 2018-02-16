@@ -1,0 +1,9 @@
+Verified+1: Florian Mayer <fmayer@google.com>
+Autosubmit+1: Florian Mayer <fmayer@google.com>
+Presubmit-Ready+1: Florian Mayer <fmayer@google.com>
+Code-Review+2: Lalit Maganti <lalitm@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Fri, 16 Feb 2018 13:39:46 +0000
+Reviewed-on: https://android-review.googlesource.com/620449
+Project: platform/external/perfetto
+Branch: refs/heads/master
