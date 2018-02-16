@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10006ad5_4b5291ce",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-16T22:05:37Z",
+      "side": 1,
+      "message": "I think my previous comment has been misleading. I cannot understand why you need the \\n at all.\nCan you remove this line and leave just:\n\nbase::ignore_result(write(kmesg_fd, s, strlen(s))); ?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 50
+      },
+      "revId": "584c3694eb0572c136a271cd83e9ef2ddc14a85e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
