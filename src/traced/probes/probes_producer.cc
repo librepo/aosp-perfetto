@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/traced/probes/ftrace_producer.h"
+#include "src/traced/probes/probes_producer.h"
 
 #include <stdio.h>
 #include <string>
@@ -26,7 +26,11 @@
 #include "perfetto/tracing/core/trace_config.h"
 #include "perfetto/tracing/core/trace_packet.h"
 
+#include "src/process_stats/file_utils.h"
+#include "src/process_stats/procfs_utils.h"
+
 #include "perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
+#include "perfetto/trace/ps/process_tree.pbzero.h"
 #include "perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto {
@@ -45,31 +49,52 @@ uint64_t kMaxConnectionBackoffMs = 30 * 1000;
 //                    +--------------+
 //
 
-FtraceProducer::~FtraceProducer() = default;
+ProbesProducer::~ProbesProducer() = default;
 
-void FtraceProducer::OnConnect() {
+void ProbesProducer::OnConnect() {
   PERFETTO_DCHECK(state_ == kConnecting);
   state_ = kConnected;
   ResetConnectionBackoff();
   PERFETTO_LOG("Connected to the service");
 
-  DataSourceDescriptor descriptor;
-  descriptor.set_name("com.google.perfetto.ftrace");
-  endpoint_->RegisterDataSource(
-      descriptor, [this](DataSourceID id) { data_source_id_ = id; });
+  DataSourceDescriptor ftrace_descriptor;
+  ftrace_descriptor.set_name("com.google.perfetto.ftrace");
+  endpoint_->RegisterDataSource(ftrace_descriptor,
+                                [](DataSourceInstanceID id) {});
+
+  DataSourceDescriptor process_stats_descriptor;
+  process_stats_descriptor.set_name("com.google.perfetto.process_stats");
+  endpoint_->RegisterDataSource(process_stats_descriptor,
+                                [](DataSourceInstanceID id) {});
 }
 
-void FtraceProducer::OnDisconnect() {
+void ProbesProducer::OnDisconnect() {
   PERFETTO_DCHECK(state_ == kConnected || state_ == kConnecting);
   state_ = kNotConnected;
   PERFETTO_LOG("Disconnected from tracing service");
   IncreaseConnectionBackoff();
 
+  // TODO(hjd): Erase all sinks and add e2e test for this.
   task_runner_->PostDelayedTask([this] { this->Connect(); },
                                 connection_backoff_ms_);
 }
 
-void FtraceProducer::CreateDataSourceInstance(
+void ProbesProducer::CreateDataSourceInstance(
+    DataSourceInstanceID id,
+    const DataSourceConfig& source_config) {
+  instances_[id] = source_config.name();
+  // PERFETTO_LOG("DataSourceInstanceID: %llu", id);
+  if (source_config.name() == "com.google.perfetto.ftrace") {
+    CreateFtraceDataSourceInstance(id, source_config);
+  } else if (source_config.name() == "com.google.perfetto.process_stats") {
+    CreateProcessStatsDataSourceInstance(source_config);
+  } else {
+    PERFETTO_ELOG("Data source name: %s not recognised.",
+                  source_config.name().c_str());
+  }
+}
+
+void ProbesProducer::CreateFtraceDataSourceInstance(
     DataSourceInstanceID id,
     const DataSourceConfig& source_config) {
   // Don't retry if FtraceController::Create() failed once.
@@ -96,25 +121,59 @@ void FtraceProducer::CreateDataSourceInstance(
                source_config.target_buffer());
 
   // TODO(hjd): Would be nice if ftrace_reader could use the generated config.
-  DataSourceConfig::FtraceConfig config = source_config.ftrace_config();
+  DataSourceConfig::FtraceConfig proto_config = source_config.ftrace_config();
 
   // TODO(hjd): Static cast is bad, target_buffer() should return a BufferID.
   auto trace_writer = endpoint_->CreateTraceWriter(
       static_cast<BufferID>(source_config.target_buffer()));
   auto delegate =
       std::unique_ptr<SinkDelegate>(new SinkDelegate(std::move(trace_writer)));
-  auto sink = ftrace_->CreateSink(std::move(config), delegate.get());
+  auto sink = ftrace_->CreateSink(std::move(proto_config), delegate.get());
   PERFETTO_CHECK(sink);
   delegate->sink(std::move(sink));
   delegates_.emplace(id, std::move(delegate));
 }
 
-void FtraceProducer::TearDownDataSourceInstance(DataSourceInstanceID id) {
-  PERFETTO_LOG("Ftrace stop (id=%" PRIu64 ")", id);
-  delegates_.erase(id);
+void ProbesProducer::CreateProcessStatsDataSourceInstance(
+    const DataSourceConfig& source_config) {
+  auto trace_writer = endpoint_->CreateTraceWriter(
+      static_cast<BufferID>(source_config.target_buffer()));
+  procfs_utils::ProcessMap processes;
+  auto trace_packet = trace_writer->NewTracePacket();
+  protos::pbzero::ProcessTree* process_tree = trace_packet->set_process_tree();
+
+  file_utils::ForEachPidInProcPath(
+      "/proc", [&processes, &process_tree](int pid) {
+        if (!processes.count(pid)) {
+          if (procfs_utils::ReadTgid(pid) != pid)
+            return;
+          processes[pid] = procfs_utils::ReadProcessInfo(pid);
+        }
+        ProcessInfo* process = processes[pid].get();
+        procfs_utils::ReadProcessThreads(process);
+        auto* process_writer = process_tree->add_processes();
+        process_writer->set_pid(process->pid);
+        process_writer->set_ppid(process->ppid);
+        process_writer->set_cmdline(process->cmdline);
+
+        for (auto& thread : process->threads) {
+          auto* thread_writer = process_writer->add_threads();
+          thread_writer->set_tid(thread.second.tid);
+          thread_writer->set_name(thread.second.name);
+        }
+      });
+  trace_packet->Finalize();
 }
 
-void FtraceProducer::ConnectWithRetries(const char* socket_name,
+void ProbesProducer::TearDownDataSourceInstance(DataSourceInstanceID id) {
+  PERFETTO_LOG("Producer stop (id=%" PRIu64 ")", id);
+  PERFETTO_DCHECK(instances_.count(id));
+  if (instances_[id] == "com.google.perfetto.ftrace") {
+    delegates_.erase(id);
+  }
+}
+
+void ProbesProducer::ConnectWithRetries(const char* socket_name,
                                         base::TaskRunner* task_runner) {
   PERFETTO_DCHECK(state_ == kNotStarted);
   state_ = kNotConnected;
@@ -125,34 +184,35 @@ void FtraceProducer::ConnectWithRetries(const char* socket_name,
   Connect();
 }
 
-void FtraceProducer::Connect() {
+void ProbesProducer::Connect() {
   PERFETTO_DCHECK(state_ == kNotConnected);
   state_ = kConnecting;
   endpoint_ = ProducerIPCClient::Connect(socket_name_, this, task_runner_);
 }
 
-void FtraceProducer::IncreaseConnectionBackoff() {
+void ProbesProducer::IncreaseConnectionBackoff() {
   connection_backoff_ms_ *= 2;
   if (connection_backoff_ms_ > kMaxConnectionBackoffMs)
     connection_backoff_ms_ = kMaxConnectionBackoffMs;
 }
 
-void FtraceProducer::ResetConnectionBackoff() {
+void ProbesProducer::ResetConnectionBackoff() {
   connection_backoff_ms_ = kInitialConnectionBackoffMs;
 }
 
-FtraceProducer::SinkDelegate::SinkDelegate(std::unique_ptr<TraceWriter> writer)
+ProbesProducer::SinkDelegate::SinkDelegate(std::unique_ptr<TraceWriter> writer)
     : writer_(std::move(writer)) {}
 
-FtraceProducer::SinkDelegate::~SinkDelegate() = default;
+ProbesProducer::SinkDelegate::~SinkDelegate() = default;
 
-FtraceProducer::BundleHandle FtraceProducer::SinkDelegate::GetBundleForCpu(
-    size_t) {
+ProbesProducer::FtraceBundleHandle
+ProbesProducer::SinkDelegate::GetBundleForCpu(size_t) {
   trace_packet_ = writer_->NewTracePacket();
-  return BundleHandle(trace_packet_->set_ftrace_events());
+  return FtraceBundleHandle(trace_packet_->set_ftrace_events());
 }
 
-void FtraceProducer::SinkDelegate::OnBundleComplete(size_t, BundleHandle) {
+void ProbesProducer::SinkDelegate::OnBundleComplete(size_t,
+                                                    FtraceBundleHandle) {
   trace_packet_->Finalize();
 }
 
