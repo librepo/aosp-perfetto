@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94fe7580_1af9142f",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-16T18:50:30Z",
+      "side": 1,
+      "message": "I think this should be a static function in ftrace_procfs that is used also by  FtraceController::Create().\n\nSomething like\nstatic std::unique_ptr\u003cFtraceProcfs\u003e Create()\n\nwhich guesses from the kTracingPaths.\nSo you could just call Enable/DisableTracing() and use IsTracingEnabled() from there.\n\ninstead of repeating the same logic in two places. Don\u0027t like the fact that the test might end up with a diverging logic .",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 5
+      },
+      "revId": "a48f0ca995e9813754d333a27c9f7e3df52083c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
