@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21eae3d4_9adff1a0",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-16T15:00:14Z",
+      "side": 1,
+      "message": "Add a comment saying: this env variable is set by Android\u0027s init which will open the file for us and pass the FD number in this env var (see perfetto.rc)",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 53
+      },
+      "revId": "dab6c1d6c421ad2c8cee8536b2e19adec24d9239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b675d5_c901a5a1",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-16T15:00:14Z",
+      "side": 1,
+      "message": "just\nreturn env ? atoi(env) : -1;\n(and remove the fd variable as well)",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 23
+      },
+      "revId": "dab6c1d6c421ad2c8cee8536b2e19adec24d9239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "162527ae_b64f0fb1",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-16T15:00:14Z",
+      "side": 1,
+      "message": "I think you need base::ignore_result or some compiler will complain (gcc)?",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "dab6c1d6c421ad2c8cee8536b2e19adec24d9239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "680c2096_846a8b52",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-16T15:00:14Z",
+      "side": 1,
+      "message": "ah do we need to add the \\n ? I though dmesg was forcing a \\n after each msg.",
+      "range": {
+        "startLine": 151,
+        "startChar": 42,
+        "endLine": 151,
+        "endChar": 44
+      },
+      "revId": "dab6c1d6c421ad2c8cee8536b2e19adec24d9239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
