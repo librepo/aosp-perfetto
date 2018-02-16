@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98b4e659_6fd68b29",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-16T00:08:10Z",
+      "side": 1,
+      "message": "We should make the set uint64_t then hopefully we won\u0027t need this cast. (Also if we do need a cast we should avoid c-style: (int)foo and instead use C++-style: static_cast\u003cint\u003e(foo))",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01978b25_5dfb8fe2",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-16T00:08:10Z",
+      "side": 1,
+      "message": "I think this should be uint64_t to hold the inodes?",
+      "range": {
+        "startLine": 125,
+        "startChar": 34,
+        "endLine": 125,
+        "endChar": 37
+      },
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a6339a_ee75d331",
+        "filename": "src/ftrace_reader/event_info_constants.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-16T00:08:10Z",
+      "side": 1,
+      "message": "This is almost right, but I think we need them the other way round, e.g.\nkInode32ToUint64;\nkInode64ToUint64;\n\nThe issue is that we can control the size of the proto field (right hand side) but not the size of the ftrace field (left hand side): on 32bit phones it will be a 32bit number, on 64bit phones a 64bit number, however in both cases we want to read the value into the same proto field so we pick the larger size so both will fit.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03b14d19_ba81967e",
+        "filename": "src/ftrace_reader/event_info_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-16T00:08:10Z",
+      "side": 1,
+      "message": "I think we need two constants here:\nkFtraceInode32\nkFtraceInode64",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f9e504_4a8e5f81",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-16T00:08:10Z",
+      "side": 1,
+      "message": "I think we need to distinguish between 32bit numbers and 64bit numbers here.",
+      "range": {
+        "startLine": 171,
+        "startChar": 11,
+        "endLine": 171,
+        "endChar": 23
+      },
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f180e072_52af133b",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-16T00:08:10Z",
+      "side": 1,
+      "message": "Does this test pass? I feel like there should be a matching change to InferProtoType?",
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
