@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bb729ddd_18e64b29",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-02-16T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98b4e659_6fd68b29",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01978b25_5dfb8fe2",
         "filename": "src/ftrace_reader/cpu_reader.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c89a24b_6820dfc8",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-02-16T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01978b25_5dfb8fe2",
+      "range": {
+        "startLine": 125,
+        "startChar": 34,
+        "endLine": 125,
+        "endChar": 37
+      },
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "23b82f03_da8da4ed",
+        "filename": "src/ftrace_reader/event_info_constants.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-02-16T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33a6339a_ee75d331",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03b14d19_ba81967e",
         "filename": "src/ftrace_reader/event_info_constants.h",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abc8d5ca_52e7d50d",
+        "filename": "src/ftrace_reader/event_info_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-02-16T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03b14d19_ba81967e",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "18aba68f_802a0a5f",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-02-16T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6f9e504_4a8e5f81",
+      "range": {
+        "startLine": 171,
+        "startChar": 11,
+        "endLine": 171,
+        "endChar": 23
+      },
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f180e072_52af133b",
         "filename": "tools/ftrace_proto_gen/ftrace_proto_gen_unittest.cc",
         "patchSetId": 4
@@ -128,6 +248,24 @@
       "writtenOn": "2018-02-16T00:08:10Z",
       "side": 1,
       "message": "Does this test pass? I feel like there should be a matching change to InferProtoType?",
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b51a299_a3f5538f",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-02-16T12:07:21Z",
+      "side": 1,
+      "message": "Yeah it passes since InferProtoType just matches the size and that it\u0027s unsigned, but do I want them both to be uint64 then?",
+      "parentUuid": "f180e072_52af133b",
       "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
