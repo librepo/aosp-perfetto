@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2e279b2_21c5e100",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-16T16:35:42Z",
+      "side": 1,
+      "message": "move this just before using it (line 293) and maybe call it on_ftrace_killed ?",
+      "range": {
+        "startLine": 275,
+        "startChar": 2,
+        "endLine": 275,
+        "endChar": 62
+      },
+      "revId": "b8b8fe9c71750d32145644b4d3755ac5a2e5e9c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21e390cb_fbde9fe8",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-16T16:35:42Z",
+      "side": 1,
+      "message": "can we use the kTracingPaths defined in ftrace controller?\nmaybe introduce a static mehtod there to discover the one that works?",
+      "range": {
+        "startLine": 295,
+        "startChar": 28,
+        "endLine": 295,
+        "endChar": 53
+      },
+      "revId": "b8b8fe9c71750d32145644b4d3755ac5a2e5e9c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03c97f4_20e5fdce",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-16T16:35:42Z",
+      "side": 1,
+      "message": "I\u0027d probably do .find(\"0\") \u003d\u003d 0 to avoid relying on the trailing \\n",
+      "range": {
+        "startLine": 309,
+        "startChar": 56,
+        "endLine": 309,
+        "endChar": 64
+      },
+      "revId": "b8b8fe9c71750d32145644b4d3755ac5a2e5e9c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab203eb1_6f61292b",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-16T16:35:42Z",
+      "side": 1,
+      "message": "this seems unnecessary. Can you set a variable before the break and EXPECT_TRUE(tracing_disabled) ?",
+      "range": {
+        "startLine": 315,
+        "startChar": 2,
+        "endLine": 315,
+        "endChar": 69
+      },
+      "revId": "b8b8fe9c71750d32145644b4d3755ac5a2e5e9c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
