@@ -269,6 +269,24 @@
       "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bcbd315_ff08b06e",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-16T14:38:37Z",
+      "side": 1,
+      "message": "Ahh, of course, makes sense. I shouldn\u0027t review code so late...\nThis is fine since we used format files from a 64 bit phone when generating the proto files so all the fields have the 64bit size already.",
+      "parentUuid": "0b51a299_a3f5538f",
+      "revId": "18499afc7dba701903213ed9d011e23419d41bc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
