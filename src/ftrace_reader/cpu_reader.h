@@ -22,6 +22,7 @@
 
 #include <array>
 #include <memory>
+#include <set>
 #include <thread>
 
 #include "gtest/gtest_prod.h"
@@ -84,6 +85,7 @@ class CpuReader {
       const std::array<
           protozero::ProtoZeroMessageHandle<protos::pbzero::FtraceEventBundle>,
           kMaxSinks>&);
+  int GetFileDescriptor();
 
   template <typename T>
   static bool ReadAndAdvance(const uint8_t** ptr, const uint8_t* end, T* out) {
@@ -129,12 +131,14 @@ class CpuReader {
                          const uint8_t* start,
                          const uint8_t* end,
                          const ProtoTranslationTable* table,
-                         protozero::ProtoZeroMessage* message);
+                         protozero::ProtoZeroMessage* message,
+                         std::set<uint64_t>& inode_numbers);
 
   static bool ParseField(const Field& field,
                          const uint8_t* start,
                          const uint8_t* end,
-                         protozero::ProtoZeroMessage* message);
+                         protozero::ProtoZeroMessage* message,
+                         std::set<uint64_t>& inode_numbers);
 
  private:
   static void RunWorkerThread(size_t cpu,
