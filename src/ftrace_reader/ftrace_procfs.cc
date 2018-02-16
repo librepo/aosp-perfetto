@@ -66,6 +66,20 @@ std::string ReadFileIntoString(const std::string& path) {
   return str;
 }
 
+int OpenKmesgFD() {
+  int breadcrumb_fd = -1;
+  const char* env = getenv("ANDROID_FILE__dev_kmsg");
+  if (env != nullptr)
+    breadcrumb_fd = atoi(env);
+  return breadcrumb_fd;
+}
+
+void KernelLogWrite(const char* s) {
+  static int kmesg_fd = OpenKmesgFD();
+  if (kmesg_fd != -1)
+    write(kmesg_fd, s, strlen(s));
+}
+
 }  // namespace
 
 // static
@@ -133,11 +147,13 @@ bool FtraceProcfs::SetCpuBufferSizeInPages(size_t pages) {
 }
 
 bool FtraceProcfs::EnableTracing() {
+  KernelLogWrite("perfetto: enabled ftrace\n");
   std::string path = root_ + "tracing_on";
   return WriteToFile(path, "1");
 }
 
 bool FtraceProcfs::DisableTracing() {
+  KernelLogWrite("perfetto: disabled ftrace\n");
   std::string path = root_ + "tracing_on";
   return WriteToFile(path, "0");
 }
