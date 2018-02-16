@@ -22,6 +22,30 @@
       "revId": "584c3694eb0572c136a271cd83e9ef2ddc14a85e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c1f8d3e_0a544525",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-16T22:38:18Z",
+      "side": 1,
+      "message": "Ok let\u0027s keep the newline just to be paranoid but do the write in one go. Just add the \\n to the caller and add a dcheck here",
+      "parentUuid": "10006ad5_4b5291ce",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 50
+      },
+      "revId": "584c3694eb0572c136a271cd83e9ef2ddc14a85e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
