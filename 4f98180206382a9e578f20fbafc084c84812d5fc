@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64388498_df801f3e",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-19T16:23:10Z",
+      "side": 1,
+      "message": "These seem to be static constants, I\u0027d just make it return a const char*",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 11
+      },
+      "revId": "4f98180206382a9e578f20fbafc084c84812d5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd71ac2b_fa4a20b4",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-19T16:23:10Z",
+      "side": 1,
+      "message": "and return nullptr in this case",
+      "range": {
+        "startLine": 151,
+        "startChar": 9,
+        "endLine": 151,
+        "endChar": 12
+      },
+      "revId": "4f98180206382a9e578f20fbafc084c84812d5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a84a3e7_3f779d49",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-19T16:23:10Z",
+      "side": 1,
+      "message": "I\u0027d put a PERFETTO_CHECK(ftrace_procfs) here",
+      "revId": "4f98180206382a9e578f20fbafc084c84812d5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d26ae3_675d5303",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-19T16:23:10Z",
+      "side": 1,
+      "message": "So, just checked with Lalit, we need to figure out something else here cause this won\u0027t work on user builds because this won\u0027t run as root. I think we should plumb some suicide-for-test signal via IPC",
+      "range": {
+        "startLine": 300,
+        "startChar": 8,
+        "endLine": 300,
+        "endChar": 41
+      },
+      "revId": "4f98180206382a9e578f20fbafc084c84812d5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
