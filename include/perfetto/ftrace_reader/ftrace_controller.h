@@ -43,6 +43,7 @@ class FtraceEventBundle;
 }  // namespace pbzero
 }  // namespace protos
 
+extern const char* kTracingPaths[];
 const size_t kMaxSinks = 32;
 const size_t kMaxCpus = 64;
 
@@ -112,6 +113,7 @@ class FtraceController {
   void DisableAllEvents();
   void WriteTraceMarker(const std::string& s);
   void ClearTrace();
+  static std::string FindTracingRoot();
 
  protected:
   // Protected for testing.
