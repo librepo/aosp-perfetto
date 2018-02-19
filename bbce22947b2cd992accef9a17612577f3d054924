@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "451128bf_c13aebcb",
+        "filename": "src/ftrace_reader/ftrace_procfs.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-19T13:52:11Z",
+      "side": 1,
+      "message": "I\u0027d add a \nPERFETTO_DCHECK(*s \u0026\u0026 s[strlen(s) - 1] \u003d\u003d \u0027\\n\u0027);",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 38
+      },
+      "revId": "bbce22947b2cd992accef9a17612577f3d054924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
