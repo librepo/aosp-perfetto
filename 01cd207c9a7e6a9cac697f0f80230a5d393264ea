@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2671052f_05cb8f8a",
+        "filename": "include/perfetto/base/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-19T16:01:53Z",
+      "side": 1,
+      "message": "EAGAIN can last a bit longer then EINTR.\nWhat I\u0027d do for EAGAIN is having a finite number of retries, with some exponential backoff, and eventually give up. The risk is that if the kernel returns EAGAIN for too long we just get stuck.\n\nSomething like\n\n#define PERFETTO_EAGAIN_BACKOFF\n  for (int i\u003d0; i \u003c 10; i++) {\n     wrapper_result \u003d x()\n     if (wrapper_result \u003d\u003d 0 || errno !\u003d EAGAIN)\n       return wrapper_result; \n     usleep(some_function_of_i);\n  }\n  return wrapper_result\n\nsomething like that",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "01cd207c9a7e6a9cac697f0f80230a5d393264ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
