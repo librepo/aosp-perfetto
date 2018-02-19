@@ -22,6 +22,30 @@
       "revId": "a48f0ca995e9813754d333a27c9f7e3df52083c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab5497b3_9ef00d53",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-19T13:51:37Z",
+      "side": 1,
+      "message": "Done. I thought this made more sense in FtraceController.",
+      "parentUuid": "94fe7580_1af9142f",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 5
+      },
+      "revId": "a48f0ca995e9813754d333a27c9f7e3df52083c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
