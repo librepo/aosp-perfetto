@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f881daa_1ba8ca49",
+        "filename": "include/perfetto/tracing/core/basic_types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-19T10:29:01Z",
+      "side": 1,
+      "message": "Let\u0027s keep this at 8192 for the shipping code for now, we don\u0027t want people to crash because they have a config buffer size which isn\u0027t a multiple of kBufferPageSize.",
+      "range": {
+        "startLine": 36,
+        "startChar": 42,
+        "endLine": 36,
+        "endChar": 48
+      },
+      "revId": "d6d29ad185e2e88624d8b0c83f01982feb340914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad95475_1a42d9f5",
+        "filename": "protos/perfetto/trace/ps/process_tree.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-19T10:29:01Z",
+      "side": 1,
+      "message": "I think it would be good to have the option to have the full command eventually, so for now we could leave this as a repeated field and just leave a comment:\n\n// If it is a kernel thread there will only be one cmdline field and it will contain /proc/pid/comm.\n\nor something.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "d6d29ad185e2e88624d8b0c83f01982feb340914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8c248d8_7c52621f",
+        "filename": "src/process_stats/file_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-19T10:29:01Z",
+      "side": 1,
+      "message": "nit: delete",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "d6d29ad185e2e88624d8b0c83f01982feb340914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c0f04c_84d6e9bb",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-19T10:29:01Z",
+      "side": 1,
+      "message": "nit: We can extract this and the common code above into a function in the anonymous namespace above.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 45
+      },
+      "revId": "d6d29ad185e2e88624d8b0c83f01982feb340914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b771c8e4_0d91c861",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-19T10:29:01Z",
+      "side": 1,
+      "message": "nit: while you are updating this could could you switch the order of the cases:\n\nif (process-\u003ecmdline[0] \u003d\u003d 0) {\n  ...\n} else {\n  ...\n}\n\nIt\u0027s nicer to have the non-negated case first where possible.",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "d6d29ad185e2e88624d8b0c83f01982feb340914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6532e455_94273109",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-19T10:29:01Z",
+      "side": 1,
+      "message": "Eventually we should parse the full cmdline into a vector, but that can be a follow up.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 60
+      },
+      "revId": "d6d29ad185e2e88624d8b0c83f01982feb340914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeb90bca_8519850a",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-19T10:29:01Z",
+      "side": 1,
+      "message": "If we\u0027re not using this code right now we can probably remove it, we shouldn\u0027t need to serialize to json in perfetto itself.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 59
+      },
+      "revId": "d6d29ad185e2e88624d8b0c83f01982feb340914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74decf25_63d1dff3",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-19T10:29:01Z",
+      "side": 1,
+      "message": "We shouldn\u0027t change this without matching changes to the TraceViewer importer.",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "d6d29ad185e2e88624d8b0c83f01982feb340914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b203df9f_352cfd28",
+        "filename": "src/process_stats/procfs_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-19T10:29:01Z",
+      "side": 1,
+      "message": "nit: Maybe ReadPpid to match ReadTgid?",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 12
+      },
+      "revId": "d6d29ad185e2e88624d8b0c83f01982feb340914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32770ec4_d9139617",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-19T10:29:01Z",
+      "side": 1,
+      "message": "nit: lets turn these into constants: kFtraceSourceName/kProcessStatsSourceName or something.",
+      "range": {
+        "startLine": 171,
+        "startChar": 25,
+        "endLine": 171,
+        "endChar": 52
+      },
+      "revId": "d6d29ad185e2e88624d8b0c83f01982feb340914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f9de45_fc32bb6a",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-19T10:29:01Z",
+      "side": 1,
+      "message": "We can also dcheck that something was actually removed:\n\nsize_t removed \u003d delegates_.erase(id);\nPERFETTO_DCHECK(removed \u003d\u003d 1);\n\nThanks for fixing this!",
+      "revId": "d6d29ad185e2e88624d8b0c83f01982feb340914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "911d1343_8698ebbe",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-19T10:29:01Z",
+      "side": 1,
+      "message": "nit: Missing one PROBES: should be SRC_TRACED_PROBES_PROBES_PRODUCER_H_\nto match directory structure.",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "d6d29ad185e2e88624d8b0c83f01982feb340914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
