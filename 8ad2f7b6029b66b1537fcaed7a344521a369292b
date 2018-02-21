@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "640d8f88_ad614e3b",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T15:47:22Z",
+      "side": 1,
+      "message": "Do we modify this? If not we should pass by const ref: (onst std::set\u003cuint64_t\u003e\u0026 inode_numbers",
+      "range": {
+        "startLine": 222,
+        "startChar": 24,
+        "endLine": 222,
+        "endChar": 37
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc5e1ab_6dc12068",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T15:47:22Z",
+      "side": 1,
+      "message": "Early outing with:\n\nif (dir \u003d\u003d nullptr)\n  return inode_to_filename;\n\nmight be neater.",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 22
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57a6dfd7_8ef8f022",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T15:47:22Z",
+      "side": 1,
+      "message": "nit: nullptr",
+      "range": {
+        "startLine": 233,
+        "startChar": 15,
+        "endLine": 233,
+        "endChar": 19
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14ecab5_c9a4915a",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T15:47:22Z",
+      "side": 1,
+      "message": "nit: nullptr",
+      "range": {
+        "startLine": 234,
+        "startChar": 39,
+        "endLine": 234,
+        "endChar": 43
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15204a25_55d802cf",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T15:47:22Z",
+      "side": 1,
+      "message": "Dito here:\n\nif (filename.compare(\".\") \u003d\u003d 0 || filename.compare(\"..\") \u003d\u003d 0)\n  continue;\n\nmight be a bit neater.",
+      "range": {
+        "startLine": 236,
+        "startChar": 8,
+        "endLine": 236,
+        "endChar": 72
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2003c58c_d1291d39",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T15:47:22Z",
+      "side": 1,
+      "message": "When there is only one line if the style is to drop the brackets: \n\nif (entry-\u003ed_type \u003d\u003d DT_DIR)\n  queue.push(filepath + filename);",
+      "range": {
+        "startLine": 245,
+        "startChar": 10,
+        "endLine": 245,
+        "endChar": 40
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d13dcf_19f532a4",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T15:47:22Z",
+      "side": 1,
+      "message": "I think you might be able to do:\nEXPECT_THAT(inode_numbers, ElementsAre(buf.st_ino));\n\n(you\u0027ll have to also add:\nusing testing::ElementsAre;\nto the top of this file).",
+      "range": {
+        "startLine": 680,
+        "startChar": 2,
+        "endLine": 680,
+        "endChar": 11
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d0b09c0_699cb4e5",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T15:47:22Z",
+      "side": 1,
+      "message": "I think you might be able to do:\nEXPECT_THAT(inode_to_filename, ElementsAre(Pair(buf.st_ino, filename)));\n\n(you\u0027ll have to also add:\nusing testing::ElementsAre;\nusing testing::Pair;\nto the top of this file).",
+      "range": {
+        "startLine": 686,
+        "startChar": 31,
+        "endLine": 686,
+        "endChar": 53
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
