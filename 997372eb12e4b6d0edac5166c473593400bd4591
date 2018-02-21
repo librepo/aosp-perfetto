@@ -234,6 +234,30 @@
       "revId": "997372eb12e4b6d0edac5166c473593400bd4591",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2f590dd_b5db7749",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-21T16:40:02Z",
+      "side": 1,
+      "message": "Ah, sorry, I misread the logic here -- you\u0027re right.",
+      "parentUuid": "b5470414_e17a9543",
+      "range": {
+        "startLine": 98,
+        "startChar": 31,
+        "endLine": 98,
+        "endChar": 32
+      },
+      "revId": "997372eb12e4b6d0edac5166c473593400bd4591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
