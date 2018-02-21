@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9fd8da9_0aa03488",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-21T12:36:41Z",
+      "side": 1,
+      "message": "typo: headers",
+      "range": {
+        "startLine": 12,
+        "startChar": 59,
+        "endLine": 12,
+        "endChar": 65
+      },
+      "revId": "997372eb12e4b6d0edac5166c473593400bd4591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "678528c6_a2bd6447",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-21T12:36:41Z",
+      "side": 1,
+      "message": "typo: varint",
+      "range": {
+        "startLine": 15,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "997372eb12e4b6d0edac5166c473593400bd4591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43da21ad_d5e75bdb",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-21T12:36:41Z",
+      "side": 1,
+      "message": "Not an issue for this patch, but I wonder if a new chunk state would be more appropriate for this. There\u0027s some language elsewhere which suggests that the producer won\u0027t touch chunks marked as complete, but patching kind of removes that guarantee. I\u0027m just thinking that an explicit state might make this more obvious from the service\u0027s point of view.",
+      "range": {
+        "startLine": 303,
+        "startChar": 9,
+        "endLine": 303,
+        "endChar": 33
+      },
+      "revId": "997372eb12e4b6d0edac5166c473593400bd4591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8c35b3c_93132d25",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-21T12:36:41Z",
+      "side": 1,
+      "message": "nit: Strictly less than?",
+      "range": {
+        "startLine": 98,
+        "startChar": 31,
+        "endLine": 98,
+        "endChar": 32
+      },
+      "revId": "997372eb12e4b6d0edac5166c473593400bd4591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
