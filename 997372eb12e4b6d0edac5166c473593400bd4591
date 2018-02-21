@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "82beab60_4b62b76d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T14:56:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fd8da9_0aa03488",
+      "range": {
+        "startLine": 12,
+        "startChar": 59,
+        "endLine": 12,
+        "endChar": 65
+      },
+      "revId": "997372eb12e4b6d0edac5166c473593400bd4591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "678528c6_a2bd6447",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "997372eb12e4b6d0edac5166c473593400bd4591",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71fe24f5_63551e97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T14:56:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "678528c6_a2bd6447",
+      "range": {
+        "startLine": 15,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "997372eb12e4b6d0edac5166c473593400bd4591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9070f63b_b39cd615",
+        "filename": "include/perfetto/tracing/core/basic_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T14:56:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab5ace1c_4b0acbf9",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "997372eb12e4b6d0edac5166c473593400bd4591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43da21ad_d5e75bdb",
         "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c5d1fda9_1c8c6e33",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T14:56:19Z",
+      "side": 1,
+      "message": "Ah very good point.\nWe could get rid of the kChunkBeingRead, because we don\u0027t have anymore the case of the producer re-acquiring a complete chunk.\nSo we could have\n\nfree -\u003e being_written  /-\u003e complete                    \\ -\u003e free\n                       \\-\u003e complete_but_needs_patching /",
+      "parentUuid": "43da21ad_d5e75bdb",
+      "range": {
+        "startLine": 303,
+        "startChar": 9,
+        "endLine": 303,
+        "endChar": 33
+      },
+      "revId": "997372eb12e4b6d0edac5166c473593400bd4591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8c35b3c_93132d25",
         "filename": "src/tracing/core/shared_memory_abi.cc",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2018-02-21T12:36:41Z",
       "side": 1,
       "message": "nit: Strictly less than?",
+      "range": {
+        "startLine": 98,
+        "startChar": 31,
+        "endLine": 98,
+        "endChar": 32
+      },
+      "revId": "997372eb12e4b6d0edac5166c473593400bd4591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5470414_e17a9543",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T14:56:19Z",
+      "side": 1,
+      "message": "hmm maybe I\u0027m missing something.\n-1 \u003d\u003d 0xffff.\nIn the very extreme case, we are still fine if kMaxWriterId \u003d\u003d 0xffff, right?",
+      "parentUuid": "a8c35b3c_93132d25",
       "range": {
         "startLine": 98,
         "startChar": 31,
