@@ -163,6 +163,30 @@
     },
     {
       "key": {
+        "uuid": "fd620988_93586b98",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-21T15:59:12Z",
+      "side": 1,
+      "message": "More context: emplace constructs the object in-place in the container, insert takes an object and copy assigns it into the object in the container. Prefer former if possible.",
+      "parentUuid": "3d0b938e_e248cb9e",
+      "range": {
+        "startLine": 241,
+        "startChar": 12,
+        "endLine": 241,
+        "endChar": 37
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2003c58c_d1291d39",
         "filename": "src/ftrace_reader/cpu_reader.cc",
         "patchSetId": 3
@@ -209,6 +233,52 @@
     },
     {
       "key": {
+        "uuid": "96ea4fc9_98338de8",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-21T15:59:12Z",
+      "side": 1,
+      "message": "PERFETTO_CHECK(stat(…) !\u003d -1);",
+      "range": {
+        "startLine": 658,
+        "startChar": 2,
+        "endLine": 658,
+        "endChar": 31
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19de2f3b_4595246d",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-21T15:59:12Z",
+      "side": 1,
+      "message": "fake_inode_numbers{buf.std_ino};",
+      "range": {
+        "startLine": 678,
+        "startChar": 21,
+        "endLine": 679,
+        "endChar": 40
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10d13dcf_19f532a4",
         "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
         "patchSetId": 3
@@ -225,6 +295,29 @@
         "startChar": 2,
         "endLine": 680,
         "endChar": 11
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ffb6df3_9b27b8c5",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-21T15:59:12Z",
+      "side": 1,
+      "message": "fake_inode_to_filename{{buf.st_ino, filename}};",
+      "range": {
+        "startLine": 683,
+        "startChar": 34,
+        "endLine": 685,
+        "endChar": 62
       },
       "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
