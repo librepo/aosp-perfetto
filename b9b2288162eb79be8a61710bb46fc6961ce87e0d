@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce7c2bec_dd0d2396",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T19:38:51Z",
+      "side": 1,
+      "message": "First line of the commit message should be a bit shorter, something like:\n\nftrace_reader: Add initial inode to filename code\n\nAdd inode to filename mapping by walking through filesystem and saving filenames that match inode numbers from events.",
+      "revId": "b9b2288162eb79be8a61710bb46fc6961ce87e0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39698c6d_eeed1d03",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T19:38:51Z",
+      "side": 1,
+      "message": "nit: \"// static\" on the line before this method.",
+      "revId": "b9b2288162eb79be8a61710bb46fc6961ce87e0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa0ebc38_e606c84f",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T19:38:51Z",
+      "side": 1,
+      "message": "nit: inode_numbers.empty()",
+      "range": {
+        "startLine": 224,
+        "startChar": 6,
+        "endLine": 224,
+        "endChar": 31
+      },
+      "revId": "b9b2288162eb79be8a61710bb46fc6961ce87e0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f1190b5_83942ec5",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T19:38:51Z",
+      "side": 1,
+      "message": "nit: !inode_numbers.empty()",
+      "range": {
+        "startLine": 229,
+        "startChar": 27,
+        "endLine": 229,
+        "endChar": 51
+      },
+      "revId": "b9b2288162eb79be8a61710bb46fc6961ce87e0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba228a69_b09ab5d0",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T19:38:51Z",
+      "side": 1,
+      "message": "nit: we could call ReadIntoVarInt inside AddToInodeNumbers to avoid some duplication",
+      "range": {
+        "startLine": 470,
+        "startChar": 6,
+        "endLine": 470,
+        "endChar": 63
+      },
+      "revId": "b9b2288162eb79be8a61710bb46fc6961ce87e0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf217f78_c044dccb",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T19:38:51Z",
+      "side": 1,
+      "message": "You can add a matching proto field in: https://cs.corp.google.com/android/external/perfetto/src/ftrace_reader/test/test_messages.proto?dr\u0026q\u003dfield_char_16+file:%5Eexternal/perfetto/+package:%5Eandroid$\u0026l\u003d28\n\n(Something like: `optional int64 field_inode \u003d 504;`)\n\nThen you\u0027ll able to add:\n\nEXPECT_EQ(event-\u003eall_fields().field_inode(), buf.st_ino);\n\nbelow.",
+      "range": {
+        "startLine": 643,
+        "startChar": 30,
+        "endLine": 643,
+        "endChar": 33
+      },
+      "revId": "b9b2288162eb79be8a61710bb46fc6961ce87e0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fcc8ed5_0ed8bf8b",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-21T19:38:51Z",
+      "side": 1,
+      "message": "In tests prefer: ASSERT_NE(..., -1);",
+      "range": {
+        "startLine": 662,
+        "startChar": 2,
+        "endLine": 662,
+        "endChar": 16
+      },
+      "revId": "b9b2288162eb79be8a61710bb46fc6961ce87e0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
