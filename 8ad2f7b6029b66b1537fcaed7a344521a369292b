@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "4c617c43_18056e50",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-21T15:47:50Z",
+      "side": 1,
+      "message": "i\u0027d make this a precondition.\n\nif (inode_numbers-\u003esize \u003d\u003d 0)\n  return {};\n\nand bail out in the very beginning.",
+      "range": {
+        "startLine": 227,
+        "startChar": 24,
+        "endLine": 227,
+        "endChar": 52
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bc5e1ab_6dc12068",
         "filename": "src/ftrace_reader/cpu_reader.cc",
         "patchSetId": 3
@@ -117,6 +140,29 @@
     },
     {
       "key": {
+        "uuid": "3d0b938e_e248cb9e",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-21T15:47:50Z",
+      "side": 1,
+      "message": "inode_to_filename.emplace(inode_numer, filepath + filename);",
+      "range": {
+        "startLine": 241,
+        "startChar": 12,
+        "endLine": 241,
+        "endChar": 37
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2003c58c_d1291d39",
         "filename": "src/ftrace_reader/cpu_reader.cc",
         "patchSetId": 3
@@ -133,6 +179,29 @@
         "startChar": 10,
         "endLine": 245,
         "endChar": 40
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35c1965f_9acdd8b9",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-21T15:47:50Z",
+      "side": 1,
+      "message": "Make this a const std::set\u003cuint64_t\u003e\u0026.",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 39
       },
       "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
