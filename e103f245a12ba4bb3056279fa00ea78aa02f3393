@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "786097bf_32eb81b2",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T19:49:26Z",
+      "side": 1,
+      "message": "I\u0027d just:\n\n// This is set when passing --dropbox on the perfetto cmdline.\n// When set this enables further guardrails to prevent excessive resource usage.\noptional bool enable_extra_guardrails",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "e103f245a12ba4bb3056279fa00ea78aa02f3393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
