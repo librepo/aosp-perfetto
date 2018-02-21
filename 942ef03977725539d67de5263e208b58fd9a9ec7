@@ -1,0 +1,504 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49a3044a_db9ad15c",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "if you s/const/constexpr/ you can define the value here:\nstatic constexpr uint32_t kFoo \u003d 3;",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84bbff22_ae825c6f",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "kTaskDeadline, same below\n\nFrom the style guide\n\" New code should prefer constant-style naming if possible. \"",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "932220d2_260c62e0",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "do the \u003ddefault in the .cc file.\nOtherwise this will inline a move ctor every time it\u0027s called\n(default is really equivalent to write { ...code... }",
+      "range": {
+        "startLine": 50,
+        "startChar": 45,
+        "endLine": 50,
+        "endChar": 56
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d53d974_bc5949f6",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "c/readd/read/",
+      "range": {
+        "startLine": 79,
+        "startChar": 66,
+        "endLine": 79,
+        "endChar": 71
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1071942b_1ac131cd",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "usually instead of having private constants you can just define them in the anonymous namespace in the .cc file",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 32
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ed16e06_b3d2aaf1",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "History? or WindowedSomething?\nIMHO \"ring buffer\" is  too overloaded in this project. just thinking to codesearch sanity :)",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 18
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6fa8122_aa21cb8a",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "this is imho overkill, just have a ReadCPU and ReadRSS methods in the anonymous namespace and use them to directly fill their own history",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78876daf_c356fcd6",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "I think the [[]] notation is clang only.\nmake this:\nvoid __attribute__((__noreturn__)) ThreadMain()",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 14
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4bdc984_d6dbcabc",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "just {} and let it zero initialize.\nIf you set kNoTimer !\u003d 0, this will subtly break,\nbecause int x[3] \u003d {42} really means \u003d {42,0,0}",
+      "range": {
+        "startLine": 170,
+        "startChar": 54,
+        "endLine": 170,
+        "endChar": 64
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa73c114_ba6a1e64",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "this one has to be 0, see the comment on the array",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a848769_07d39bb9",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "minor thing: add a thread_.detach() as nobody is ever going to join() this.",
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de64168e_392a207c",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "this is tautological. kNoLimit \u003d\u003d 0, so here you are saying kb \u003e 0 || kb \u003d\u003d 0, which is always true for an unsigned",
+      "range": {
+        "startLine": 73,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a1d4a9_640937b1",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "seems redundant",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26010ccc_76d9f32a",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "ditto, just \u003c\u003d 100",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59698333_23908a5f",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "IMHO all this is overkill.\nWhat I\u0027d do is just having a static polling_interval_for_testing field, and in the ctor, if that is set, i\u0027d override polling_interval_ms with that",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 1
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07e0d606_e1e2fbdc",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "add a DCHECK [reason] \u003d! kNoTimer before doing this?",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 33
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4f0edee_f09e45fb",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "the condition variable seems overkill, how about just:\n\nfor(;;) {\n   usleep(ms * 1000)\n   std::unique_lock\n   CheckMem()\n   ...\n}",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 73
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d24c473_47d63b25",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "I\u0027d honestly just inline the GetStatInfo code here. It\u0027s not caleld anywhere else",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 39
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fa0a7b2_d0e1c17b",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "crash, abort is a bit ambiguous, as might mean \"abort the loop and return\"",
+      "range": {
+        "startLine": 163,
+        "startChar": 17,
+        "endLine": 163,
+        "endChar": 22
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6480013f_9ad885fc",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "base::ScopedFstream file(fopen(...))\nto prevent that you accidentally leak a file descriptor every time we do this if we refactor this.\nAlso I think we can leave the file open and just lseek() and re-read",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 12
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d99eef39_bca56f48",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "honestly if we fail to open these for whatever reason (e.g., selinux) IMHO we should just ELOG and don\u0027t check memory/cpu",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 16
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7edd5807_d234f14a",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-21T15:36:55Z",
+      "side": 1,
+      "message": "base::kPageSize",
+      "range": {
+        "startLine": 195,
+        "startChar": 56,
+        "endLine": 195,
+        "endChar": 60
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
