@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "cce0e7a1_9fb274b1",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-02-22T16:48:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1940d7d_88e7e169",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 22
+      },
+      "revId": "8ad2f7b6029b66b1537fcaed7a344521a369292b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b14ecab5_c9a4915a",
         "filename": "src/ftrace_reader/cpu_reader.cc",
         "patchSetId": 3
