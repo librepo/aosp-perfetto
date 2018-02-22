@@ -73,7 +73,9 @@ class TaskRunner {
 #if !PERFETTO_BUILDFLAG(PERFETTO_CHROMIUM_BUILD) && \
     (PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||       \
      PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID))
-    base::WatchDog w(kWatchdogMillis);
+    base::Watchdog::TimerHandle handle =
+        base::Watchdog::GetInstance()->CreateFatalTimer(
+            kWatchdogMillis, base::Watchdog::TimerReason::kTaskDeadline);
 #endif
     task();
   }
