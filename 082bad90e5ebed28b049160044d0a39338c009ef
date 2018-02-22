@@ -1,0 +1,441 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49220cbf_fce839e5",
+        "filename": "include/perfetto/ftrace_reader/ftrace_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "not a huge fan of kInvalid \u003d 0. It\u0027s what I usually expect and IMHO makes just the code less readable (because then I have to click on another file to check if kInvalid is really 0 or -1).\nI\u0027d just inline \u003d\u003d 0 (or !) checks in the code.\n\nMaybe just add a comment saying 0 is invalid  / means no config",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "639c5abc_5a82e2ad",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "can you use base::ArraySize instead of relying on nullptr terminator?",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 39
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f136a83b_67d7a789",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "this will default initialize the vector with MAX empty strings.\nare you sure you don\u0027t just want to create an empty vector and .reserve(MAX).\nThat will not increase the size() of the vector and won\u0027t default initialize the strings",
+      "range": {
+        "startLine": 45,
+        "startChar": 27,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42f72ee8_72f28976",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "why a block herE?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1fd7008_117d2e3f",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "just checking: is this std::move\u0027d by the caller or is this missing a const\u0026 here?\nyou don\u0027t seem to change this here so maybe this should be just a const\u0026.",
+      "range": {
+        "startLine": 54,
+        "startChar": 15,
+        "endLine": 54,
+        "endChar": 44
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baf1a90a_9aa72e0b",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "just checking, is the caller passing \"atrace\" as 1st argument for argv[0]?",
+      "range": {
+        "startLine": 54,
+        "startChar": 40,
+        "endLine": 54,
+        "endChar": 44
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aea8f493_d038d230",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "wrap in HANDLE_EINTR",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3767ce89_3bc2671a",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be a member method of FtraceConfig?",
+      "range": {
+        "startLine": 77,
+        "startChar": 22,
+        "endLine": 77,
+        "endChar": 37
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b641e910_d404ddb8",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "stray ; (is git cl format-ed?)",
+      "range": {
+        "startLine": 105,
+        "startChar": 68,
+        "endLine": 105,
+        "endChar": 69
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bba6af9_aedd43f2",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "i\u0027d add \"outside of Perfetto\"",
+      "range": {
+        "startLine": 115,
+        "startChar": 22,
+        "endLine": 115,
+        "endChar": 23
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b47d47_c9d1f81b",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "yeah this is a bit odd.\njust make it a struct and do actual-\u003eevent_names.push_back(name)",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 39
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aac9660_31cc201f",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "this seems to be just DCHECK-ing the implementation of erase.\nI\u0027d just do:\n\nif (!configs.erase(id))\n  return false;",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "479aa966_4b0efa30",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "this is used only once in one place. Just put ++last_id_ in the call site",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 0
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d17ed2a2_0f5ee21a",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "just don\u0027t name the argument if you don\u0027t need it (but why do you pass it at all?)",
+      "range": {
+        "startLine": 212,
+        "startChar": 49,
+        "endLine": 212,
+        "endChar": 50
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df398ab6_ccb9e30b",
+        "filename": "src/ftrace_reader/ftrace_model.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "can this be an inner private struct? Doesn\u0027t seem to be used outside of this class?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fa4639b_26eae631",
+        "filename": "src/ftrace_reader/ftrace_model.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "honestly it looks like this could be just a struct where all the fiels are public and don\u0027t have a trailing _",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5e01b2a_b70bed9b",
+        "filename": "src/ftrace_reader/ftrace_model.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "Some comments might help",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3954caf4_3a345c23",
+        "filename": "src/ftrace_reader/ftrace_model.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "what\u0027 the lifetime of this? You seem to keep a pointer inside here. Who owns the PTT? Is it long a singleton-like lived thingy (fine in this case, but comments would help)",
+      "range": {
+        "startLine": 67,
+        "startChar": 36,
+        "endLine": 67,
+        "endChar": 70
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "396b18ed_625d03a7",
+        "filename": "src/ftrace_reader/ftrace_model.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T00:04:30Z",
+      "side": 1,
+      "message": "comments plz :)\nspecifically: does this make actual changes to the state of ftrace?\nwho is supposed to use this and for what?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
