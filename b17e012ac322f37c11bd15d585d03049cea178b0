@@ -22,6 +22,30 @@
       "revId": "b17e012ac322f37c11bd15d585d03049cea178b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94e2e145_8984af4f",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-22T14:30:19Z",
+      "side": 1,
+      "message": "That\u0027s added in the previous CL.",
+      "parentUuid": "92343e2c_919ec8e8",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "b17e012ac322f37c11bd15d585d03049cea178b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
