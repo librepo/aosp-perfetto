@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02d460bf_b757cd4d",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-22T10:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64388498_df801f3e",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 11
+      },
+      "revId": "4f98180206382a9e578f20fbafc084c84812d5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd71ac2b_fa4a20b4",
         "filename": "src/ftrace_reader/ftrace_controller.cc",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "4f98180206382a9e578f20fbafc084c84812d5fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dd5987a_be564851",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-22T10:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd71ac2b_fa4a20b4",
+      "range": {
+        "startLine": 151,
+        "startChar": 9,
+        "endLine": 151,
+        "endChar": 12
+      },
+      "revId": "4f98180206382a9e578f20fbafc084c84812d5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -80,6 +128,24 @@
       "revId": "4f98180206382a9e578f20fbafc084c84812d5fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149fceef_6aa935fa",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-22T10:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c96908c_fd036e4f",
+      "revId": "4f98180206382a9e578f20fbafc084c84812d5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
