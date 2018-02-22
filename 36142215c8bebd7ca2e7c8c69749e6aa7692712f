@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "10626162_f5af7d70",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T19:29:32Z",
+      "side": 1,
+      "message": "nit: take inputs you don\u0027t modify by const ref e.g.: const std::string\u0026",
+      "range": {
+        "startLine": 57,
+        "startChar": 45,
+        "endLine": 57,
+        "endChar": 56
+      },
+      "revId": "36142215c8bebd7ca2e7c8c69749e6aa7692712f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67e38ff6_eaf9b09a",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T19:29:32Z",
+      "side": 1,
+      "message": "nit: I think this pair of brackets are extra?",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "36142215c8bebd7ca2e7c8c69749e6aa7692712f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d2e3bd_94f3e70e",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T19:29:32Z",
+      "side": 1,
+      "message": "this is a little dangerous if cmdline_buf is empty and so SplitOnSpace returns an empty vector, I would probably continue to pass cmdline_buf here to avoid that.",
+      "range": {
+        "startLine": 88,
+        "startChar": 44,
+        "endLine": 88,
+        "endChar": 55
+      },
+      "revId": "36142215c8bebd7ca2e7c8c69749e6aa7692712f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bf0f3d9_2ad9b15a",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T19:29:32Z",
+      "side": 1,
+      "message": "nit: const auto\u0026",
+      "range": {
+        "startLine": 159,
+        "startChar": 13,
+        "endLine": 159,
+        "endChar": 17
+      },
+      "revId": "36142215c8bebd7ca2e7c8c69749e6aa7692712f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8047c06_3aebfa46",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T19:29:32Z",
+      "side": 1,
+      "message": "nit: We can drop the {} when there is only one line in the for (which personally I dislike but better to be consistent with the existing perfetto code)",
+      "range": {
+        "startLine": 161,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 9
+      },
+      "revId": "36142215c8bebd7ca2e7c8c69749e6aa7692712f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "441b5ad1_4a81eb54",
         "filename": "tools/trace_to_text/main.cc",
         "patchSetId": 2
