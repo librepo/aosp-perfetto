@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "416fa923_5446ec23",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49a3044a_db9ad15c",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84bbff22_ae825c6f",
         "filename": "include/perfetto/base/watchdog.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b8f351_464e0ef6",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84bbff22_ae825c6f",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cebd4980_3731111f",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932220d2_260c62e0",
+      "range": {
+        "startLine": 50,
+        "startChar": 45,
+        "endLine": 50,
+        "endChar": 56
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d53d974_bc5949f6",
         "filename": "include/perfetto/base/watchdog.h",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2018-02-21T15:36:55Z",
       "side": 1,
       "message": "c/readd/read/",
+      "range": {
+        "startLine": 79,
+        "startChar": 66,
+        "endLine": 79,
+        "endChar": 71
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d51fcbab_aba6b105",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Readd is what I meant.",
+      "parentUuid": "9d53d974_bc5949f6",
       "range": {
         "startLine": 79,
         "startChar": 66,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b9c7e6c0_227b4527",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1071942b_1ac131cd",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 32
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ed16e06_b3d2aaf1",
         "filename": "include/perfetto/base/watchdog.h",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37bcb03e_0d40c176",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ed16e06_b3d2aaf1",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 18
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "59a30627_99969a51",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6fa8122_aa21cb8a",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78876daf_c356fcd6",
         "filename": "include/perfetto/base/watchdog.h",
         "patchSetId": 3
@@ -174,6 +342,30 @@
       "writtenOn": "2018-02-21T15:36:55Z",
       "side": 1,
       "message": "I think the [[]] notation is clang only.\nmake this:\nvoid __attribute__((__noreturn__)) ThreadMain()",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 14
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d93a6787_07f0a565",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "I think this is C++ standard if I\u0027m not wrong.",
+      "parentUuid": "78876daf_c356fcd6",
       "range": {
         "startLine": 140,
         "startChar": 2,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "2f268042_8b8e1f5e",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4bdc984_d6dbcabc",
+      "range": {
+        "startLine": 170,
+        "startChar": 54,
+        "endLine": 170,
+        "endChar": 64
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa73c114_ba6a1e64",
         "filename": "src/base/watchdog.cc",
         "patchSetId": 3
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "1e457537_50c0e4f7",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa73c114_ba6a1e64",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a848769_07d39bb9",
         "filename": "src/base/watchdog.cc",
         "patchSetId": 3
@@ -246,6 +486,24 @@
       "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57fec765_f3e73799",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a848769_07d39bb9",
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "a2a2c159_87399847",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de64168e_392a207c",
+      "range": {
+        "startLine": 73,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9a1d4a9_640937b1",
         "filename": "src/base/watchdog.cc",
         "patchSetId": 3
@@ -292,6 +574,30 @@
       "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "030624c3_9cfc99f2",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a1d4a9_640937b1",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "5ca44868_bc23aaf7",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26010ccc_76d9f32a",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59698333_23908a5f",
         "filename": "src/base/watchdog.cc",
         "patchSetId": 3
@@ -329,6 +659,30 @@
       "writtenOn": "2018-02-21T15:36:55Z",
       "side": 1,
       "message": "IMHO all this is overkill.\nWhat I\u0027d do is just having a static polling_interval_for_testing field, and in the ctor, if that is set, i\u0027d override polling_interval_ms with that",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 1
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ce54d88_59606b51",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "I\u0027ve actually removed this entirely and made it initialized in the constructor. The tests can just construct the Watchdog class rather than using GetInstance.",
+      "parentUuid": "59698333_23908a5f",
       "range": {
         "startLine": 98,
         "startChar": 0,
@@ -364,6 +718,30 @@
     },
     {
       "key": {
+        "uuid": "92852dc1_a2602897",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07e0d606_e1e2fbdc",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 33
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4f0edee_f09e45fb",
         "filename": "src/base/watchdog.cc",
         "patchSetId": 3
@@ -384,6 +762,30 @@
       "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1412fee_6f612b85",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4f0edee_f09e45fb",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 73
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -410,6 +812,30 @@
     },
     {
       "key": {
+        "uuid": "12c720d5_c2cda1d6",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d24c473_47d63b25",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 39
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fa0a7b2_d0e1c17b",
         "filename": "src/base/watchdog.cc",
         "patchSetId": 3
@@ -430,6 +856,30 @@
       "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d06ae1f3_b6685498",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fa0a7b2_d0e1c17b",
+      "range": {
+        "startLine": 163,
+        "startChar": 17,
+        "endLine": 163,
+        "endChar": 22
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -456,6 +906,30 @@
     },
     {
       "key": {
+        "uuid": "21d1f6f6_5e276546",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6480013f_9ad885fc",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 12
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d99eef39_bca56f48",
         "filename": "src/base/watchdog.cc",
         "patchSetId": 3
@@ -479,6 +953,30 @@
     },
     {
       "key": {
+        "uuid": "736f3a23_753327a0",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d99eef39_bca56f48",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 16
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7edd5807_d234f14a",
         "filename": "src/base/watchdog.cc",
         "patchSetId": 3
@@ -499,6 +997,30 @@
       "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4842e1_3dc16c39",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-02-22T10:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7edd5807_d234f14a",
+      "range": {
+        "startLine": 195,
+        "startChar": 56,
+        "endLine": 195,
+        "endChar": 60
+      },
+      "revId": "942ef03977725539d67de5263e208b58fd9a9ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
