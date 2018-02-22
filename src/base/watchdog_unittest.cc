@@ -26,22 +26,27 @@ namespace perfetto {
 namespace base {
 namespace {
 
-TEST(WatchDogTest, Crash) {
+class TestWatchdog : public Watchdog {
+ public:
+  TestWatchdog(uint32_t polling_interval_ms) : Watchdog(polling_interval_ms) {}
+  ~TestWatchdog() override {}
+  TestWatchdog(TestWatchdog&& other) noexcept = default;
+
+  static TestWatchdog Create(uint32_t polling_interval_ms) {
+    return TestWatchdog(polling_interval_ms);
+  }
+};
+
+TEST(WatchdogTest, TimerCrash) {
   EXPECT_DEATH(
       {
-        WatchDog watchdog(1);
-        int sleep_s = 20;
-        while (sleep_s != 0) {
-          sleep_s = sleep(sleep_s);
-        }
+        TestWatchdog watchdog = TestWatchdog::Create(10);
+        watchdog.CreateFatalTimer(50, Watchdog::TimerReason::kTaskDeadline);
+        sleep(1);
       },
       "");
 }
 
-TEST(WatchDogTest, NoCrash) {
-  WatchDog watchdog(100000);
-  PERFETTO_CHECK(usleep(5000) != -1);
-}
 
 }  // namespace
 }  // namespace base
