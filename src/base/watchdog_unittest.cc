@@ -26,21 +26,64 @@ namespace perfetto {
 namespace base {
 namespace {
 
-TEST(WatchDogTest, Crash) {
+class TestWatchdog : public Watchdog {
+ public:
+  TestWatchdog(uint32_t polling_interval_ms) : Watchdog(polling_interval_ms) {}
+  ~TestWatchdog() override {}
+  TestWatchdog(TestWatchdog&& other) noexcept = default;
+
+  static TestWatchdog Create(uint32_t polling_interval_ms) {
+    return TestWatchdog(polling_interval_ms);
+  }
+};
+
+TEST(WatchdogTest, TimerCrash) {
+  // Create a timer for 20 seconds and don't release wihin the time. We sleep
+  // for 26ms because we need to wait an extra 5ms for the watchdog to poll
+  // the timer once.
   EXPECT_DEATH(
       {
-        WatchDog watchdog(1);
-        int sleep_s = 20;
-        while (sleep_s != 0) {
-          sleep_s = sleep(sleep_s);
-        }
+        TestWatchdog watchdog = TestWatchdog::Create(5);
+        auto handle =
+            watchdog.CreateFatalTimer(20, Watchdog::TimerReason::kTaskDeadline);
+        usleep(26 * 1000);
       },
       "");
 }
 
-TEST(WatchDogTest, NoCrash) {
-  WatchDog watchdog(100000);
-  PERFETTO_CHECK(usleep(5000) != -1);
+TEST(WatchdogTest, NoTimerCrash) {
+  // Set a timer for 25ms and release the handle in 20ms.
+  TestWatchdog watchdog = TestWatchdog::Create(5);
+  auto handle =
+      watchdog.CreateFatalTimer(25, Watchdog::TimerReason::kTaskDeadline);
+  PERFETTO_CHECK(usleep(20 * 1000) != -1);
+}
+
+// TODO(lalitm): this test does not seem to work as intended and gives very
+// high values for RSS.
+TEST(WatchdogTest, DISABLED_CrashMemory) {
+  EXPECT_DEATH(
+      {
+        TestWatchdog watchdog = TestWatchdog::Create(5);
+        watchdog.SetMemoryLimit(100 * 1024, 25);
+
+        // Allocate over 50MB of data.
+        // malloc(50 * 1024 + 20);
+
+        // Sleep so that the watchdog has some time to pick it up.
+        usleep(35 * 1000);
+      },
+      "");
+}
+
+// TODO(lalitm): this test does not seem to work as intended and gives very
+// high values for RSS.
+TEST(WatchdogTest, DISABLED_NoCrashMemory) {
+  TestWatchdog watchdog = TestWatchdog::Create(5);
+  watchdog.SetMemoryLimit(100 * 1024, 25);
+
+  // Sleep so that the watchdog has some time to pick it up.
+  PERFETTO_CHECK(usleep(100 * 1000) != -1);
 }
 
 }  // namespace
