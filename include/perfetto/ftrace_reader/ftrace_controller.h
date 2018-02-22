@@ -103,6 +103,7 @@ class FtraceSink {
 class FtraceController {
  public:
   static std::unique_ptr<FtraceController> Create(base::TaskRunner*);
+  static const char* FindTracingRoot();
   virtual ~FtraceController();
 
   std::unique_ptr<FtraceSink> CreateSink(FtraceConfig, FtraceSink::Delegate*);

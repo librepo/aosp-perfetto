@@ -142,18 +142,28 @@ void HardResetFtraceState() {
 }
 
 // static
+const char* FtraceController::FindTracingRoot() {
+  for (size_t i = 0; kTracingPaths[i] != nullptr; ++i) {
+    if (FtraceProcfs::CheckRootPath(kTracingPaths[i])) {
+      return kTracingPaths[i];
+    }
+  }
+  return nullptr;
+}
+
+// static
 // TODO(taylori): Add a test for tracing paths in integration tests.
 std::unique_ptr<FtraceController> FtraceController::Create(
     base::TaskRunner* runner) {
-  size_t index = 0;
-  std::unique_ptr<FtraceProcfs> ftrace_procfs = nullptr;
-  while (!ftrace_procfs && kTracingPaths[index]) {
-    ftrace_procfs = FtraceProcfs::Create(kTracingPaths[index++]);
-  }
-
-  if (!ftrace_procfs) {
+  const char* tracing_root = FindTracingRoot();
+  if (!tracing_root)
     return nullptr;
-  }
+  std::unique_ptr<FtraceProcfs> ftrace_procfs =
+      FtraceProcfs::Create(tracing_root);
+
+  PERFETTO_DCHECK(ftrace_procfs);
+  if (!ftrace_procfs)
+    return nullptr;
 
   auto table = ProtoTranslationTable::Create(
       ftrace_procfs.get(), GetStaticEventInfo(), GetStaticCommonFieldsInfo());
