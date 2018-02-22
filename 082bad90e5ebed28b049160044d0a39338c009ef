@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "640eedd0_a0722426",
+        "filename": "include/perfetto/ftrace_reader/ftrace_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Makes sense, done.",
+      "parentUuid": "49220cbf_fce839e5",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "639c5abc_5a82e2ad",
         "filename": "src/ftrace_reader/ftrace_model.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "86089e72_59de5efe",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "639c5abc_5a82e2ad",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 39
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f136a83b_67d7a789",
         "filename": "src/ftrace_reader/ftrace_model.cc",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2018-02-22T00:04:30Z",
       "side": 1,
       "message": "this will default initialize the vector with MAX empty strings.\nare you sure you don\u0027t just want to create an empty vector and .reserve(MAX).\nThat will not increase the size() of the vector and won\u0027t default initialize the strings",
+      "range": {
+        "startLine": 45,
+        "startChar": 27,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447a5d87_685485c5",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Sadly this is the API of std::set_difference :(\n\nhttp://www.cplusplus.com/reference/algorithm/set_difference/",
+      "parentUuid": "f136a83b_67d7a789",
       "range": {
         "startLine": 45,
         "startChar": 27,
@@ -91,6 +163,30 @@
       "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ef50101_8368c572",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Thanks, left over.",
+      "parentUuid": "42f72ee8_72f28976",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,54 @@
     },
     {
       "key": {
+        "uuid": "55456d9c_e73d1921",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1fd7008_117d2e3f",
+      "range": {
+        "startLine": 54,
+        "startChar": 15,
+        "endLine": 54,
+        "endChar": 44
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59bc0b37_94c7f073",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Yep, added a comment.",
+      "parentUuid": "baf1a90a_9aa72e0b",
+      "range": {
+        "startLine": 54,
+        "startChar": 40,
+        "endLine": 54,
+        "endChar": 44
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aea8f493_d038d230",
         "filename": "src/ftrace_reader/ftrace_model.cc",
         "patchSetId": 6
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "a64321ed_e3f7fbaf",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea8f493_d038d230",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3767ce89_3bc2671a",
         "filename": "src/ftrace_reader/ftrace_model.cc",
         "patchSetId": 6
@@ -174,6 +342,30 @@
       "writtenOn": "2018-02-22T00:04:30Z",
       "side": 1,
       "message": "shouldn\u0027t this be a member method of FtraceConfig?",
+      "range": {
+        "startLine": 77,
+        "startChar": 22,
+        "endLine": 77,
+        "endChar": 37
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e0fabba_ef4ca234",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "FtraceConfig is auto-generated config from the datasource config. We used to have our own version of FtraceConfig but I removed it because the plumbing was a pain, the downside is now we end up with these methods.",
+      "parentUuid": "3767ce89_3bc2671a",
       "range": {
         "startLine": 77,
         "startChar": 22,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "44777c0b_249f7b56",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "thanks!",
+      "parentUuid": "b641e910_d404ddb8",
+      "range": {
+        "startLine": 105,
+        "startChar": 68,
+        "endLine": 105,
+        "endChar": 69
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bba6af9_aedd43f2",
         "filename": "src/ftrace_reader/ftrace_model.cc",
         "patchSetId": 6
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "8be8d013_14836aba",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bba6af9_aedd43f2",
+      "range": {
+        "startLine": 115,
+        "startChar": 22,
+        "endLine": 115,
+        "endChar": 23
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3b47d47_c9d1f81b",
         "filename": "src/ftrace_reader/ftrace_model.cc",
         "patchSetId": 6
@@ -243,6 +483,30 @@
       "writtenOn": "2018-02-22T00:04:30Z",
       "side": 1,
       "message": "yeah this is a bit odd.\njust make it a struct and do actual-\u003eevent_names.push_back(name)",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 39
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ebd325_bc89bbfc",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "event_names() is const so we can\u0027t push_back and the auto generated code doesn\u0027t have an alternative :( I could add code to auto-generate a mutable_event_names()?",
+      "parentUuid": "c3b47d47_c9d1f81b",
       "range": {
         "startLine": 141,
         "startChar": 6,
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "5d749091_b7bde84e",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aac9660_31cc201f",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "479aa966_4b0efa30",
         "filename": "src/ftrace_reader/ftrace_model.cc",
         "patchSetId": 6
@@ -298,6 +586,30 @@
       "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8a189c_9a0cdcb2",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "479aa966_4b0efa30",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 0
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "c5bda000_edd8ba94",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Thanks! I want to update the config so we can pass the clock we would like in a follow up",
+      "parentUuid": "d17ed2a2_0f5ee21a",
+      "range": {
+        "startLine": 212,
+        "startChar": 49,
+        "endLine": 212,
+        "endChar": 50
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df398ab6_ccb9e30b",
         "filename": "src/ftrace_reader/ftrace_model.h",
         "patchSetId": 6
@@ -344,6 +680,30 @@
       "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f07f27_14d92041",
+        "filename": "src/ftrace_reader/ftrace_model.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df398ab6_ccb9e30b",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -370,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "6cfae69c_cdefeb35",
+        "filename": "src/ftrace_reader/ftrace_model.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Done, much nicer thanks!",
+      "parentUuid": "5fa4639b_26eae631",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5e01b2a_b70bed9b",
         "filename": "src/ftrace_reader/ftrace_model.h",
         "patchSetId": 6
@@ -390,6 +774,30 @@
       "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f6993eb_e3caa853",
+        "filename": "src/ftrace_reader/ftrace_model.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5e01b2a_b70bed9b",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -416,6 +824,30 @@
     },
     {
       "key": {
+        "uuid": "4998aa50_2ffa0c0b",
+        "filename": "src/ftrace_reader/ftrace_model.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3954caf4_3a345c23",
+      "range": {
+        "startLine": 67,
+        "startChar": 36,
+        "endLine": 67,
+        "endChar": 70
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "396b18ed_625d03a7",
         "filename": "src/ftrace_reader/ftrace_model.h",
         "patchSetId": 6
@@ -436,6 +868,30 @@
       "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45bb3fc7_fa469195",
+        "filename": "src/ftrace_reader/ftrace_model.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-22T14:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "396b18ed_625d03a7",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
