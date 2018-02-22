@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "61474e6e_cd7886fd",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T16:57:44Z",
+      "side": 1,
+      "message": "Looks like you can use std::inserter to make it \"nicer\", for some definition of nicer.\n\nSee the last example of http://en.cppreference.com/w/cpp/algorithm/set_difference, should work if v1 and v2 are sets.",
+      "parentUuid": "447a5d87_685485c5",
+      "range": {
+        "startLine": 45,
+        "startChar": 27,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42f72ee8_72f28976",
         "filename": "src/ftrace_reader/ftrace_model.cc",
         "patchSetId": 6
@@ -378,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "733de500_db05cabc",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T16:57:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e0fabba_ef4ca234",
+      "range": {
+        "startLine": 77,
+        "startChar": 22,
+        "endLine": 77,
+        "endChar": 37
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b641e910_d404ddb8",
         "filename": "src/ftrace_reader/ftrace_model.cc",
         "patchSetId": 6
@@ -507,6 +555,30 @@
       "side": 1,
       "message": "event_names() is const so we can\u0027t push_back and the auto generated code doesn\u0027t have an alternative :( I could add code to auto-generate a mutable_event_names()?",
       "parentUuid": "c3b47d47_c9d1f81b",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 39
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f427b38_af6bd091",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-22T16:57:44Z",
+      "side": 1,
+      "message": "Ah didn\u0027t realize this is the autogen stuff. fine as it is.",
+      "parentUuid": "f4ebd325_bc89bbfc",
       "range": {
         "startLine": 141,
         "startChar": 6,
