@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2c5c872_e255c286",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-23T10:38:26Z",
+      "side": 1,
+      "message": "Is cmdline space separated? I thought it was null separated: https://stackoverflow.com/questions/1585989/how-to-parse-proc-pid-cmdline\n\n(I think in Linux `someprogram \u0027a b\u0027` and `someprogram a b` result in different argvs so:\n\n```\n$ python -c\u0027import sys; print(sys.argv)\u0027 \u0027a b\u0027\n[\u0027-c\u0027, \u0027a b\u0027]\n```\n\nbut:\n\n```\n$ python -c\u0027import sys; print(sys.argv)\u0027 a b\n[\u0027-c\u0027, \u0027a\u0027, \u0027b\u0027]\n```\n\nand I think that is encoded in the cmdline by having the args be null seperated.",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "6b90d85b7d0ec5b68a34532d3408794aded30148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
