@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6819c822_dbbfdc75",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-23T12:26:42Z",
+      "side": 1,
+      "message": "add a comment saying that this applies only when extra_guardrails is on",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 44
+      },
+      "revId": "747acedc6dcec37853c148307a071665837f3a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9002edc2_8d5f8cb3",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-23T12:26:42Z",
+      "side": 1,
+      "message": "+ms (or Millis)",
+      "range": {
+        "startLine": 55,
+        "startChar": 37,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "747acedc6dcec37853c148307a071665837f3a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8472f308_63efede2",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-23T12:26:42Z",
+      "side": 1,
+      "message": "+ \"\u003e\"",
+      "range": {
+        "startLine": 158,
+        "startChar": 60,
+        "endLine": 158,
+        "endChar": 61
+      },
+      "revId": "747acedc6dcec37853c148307a071665837f3a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907e3474_37a3f630",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-23T12:26:42Z",
+      "side": 1,
+      "message": "ditto \u003e",
+      "range": {
+        "startLine": 166,
+        "startChar": 68,
+        "endLine": 166,
+        "endChar": 70
+      },
+      "revId": "747acedc6dcec37853c148307a071665837f3a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
