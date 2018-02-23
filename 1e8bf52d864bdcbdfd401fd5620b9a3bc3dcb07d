@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "abf80804_e74421e4",
+        "filename": "src/ftrace_reader/ftrace_config_muxer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-23T12:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a18a1f64_8ff4dd9c",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 26
+      },
+      "revId": "1e8bf52d864bdcbdfd401fd5620b9a3bc3dcb07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8d24825_7f8e49ec",
         "filename": "src/ftrace_reader/ftrace_config_muxer.cc",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "1e8bf52d864bdcbdfd401fd5620b9a3bc3dcb07d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfe91e77_d1b80106",
+        "filename": "src/ftrace_reader/ftrace_config_muxer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-23T12:21:44Z",
+      "side": 1,
+      "message": "It works, thanks!",
+      "parentUuid": "e8d24825_7f8e49ec",
+      "range": {
+        "startLine": 250,
+        "startChar": 16,
+        "endLine": 250,
+        "endChar": 40
+      },
+      "revId": "1e8bf52d864bdcbdfd401fd5620b9a3bc3dcb07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bbbddefe_8292d6f1",
+        "filename": "src/ftrace_reader/ftrace_config_muxer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-23T12:21:44Z",
+      "side": 1,
+      "message": "Oh I meant to add some tests for this! Thanks!",
+      "parentUuid": "430336cd_13db3de9",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 67
+      },
+      "revId": "1e8bf52d864bdcbdfd401fd5620b9a3bc3dcb07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abd8069a_4c27b14e",
         "filename": "src/ftrace_reader/ftrace_config_muxer_unittest.cc",
         "patchSetId": 9
@@ -82,6 +154,30 @@
       "writtenOn": "2018-02-22T16:57:44Z",
       "side": 1,
       "message": "I have to learn what is your secret. for whatever reason you end up with tests that are 10x more readable of mine.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 74
+      },
+      "revId": "1e8bf52d864bdcbdfd401fd5620b9a3bc3dcb07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba1c738_fde663f0",
+        "filename": "src/ftrace_reader/ftrace_config_muxer_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-23T12:21:44Z",
+      "side": 1,
+      "message": "😆",
+      "parentUuid": "abd8069a_4c27b14e",
       "range": {
         "startLine": 115,
         "startChar": 0,

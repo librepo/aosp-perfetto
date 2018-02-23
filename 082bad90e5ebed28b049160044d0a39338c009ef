@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "c2149646_2cbccbda",
+        "filename": "src/ftrace_reader/ftrace_model.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-23T12:21:44Z",
+      "side": 1,
+      "message": "Oh awesome that\u0027s much nicer!",
+      "parentUuid": "61474e6e_cd7886fd",
+      "range": {
+        "startLine": 45,
+        "startChar": 27,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "082bad90e5ebed28b049160044d0a39338c009ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42f72ee8_72f28976",
         "filename": "src/ftrace_reader/ftrace_model.cc",
         "patchSetId": 6

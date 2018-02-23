@@ -22,6 +22,30 @@
       "revId": "422685db5f5ec1157f9ebc49e427ba667aa674f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02838914_555d25a0",
+        "filename": "src/ftrace_reader/ftrace_config_muxer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-23T12:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f945257_5155f901",
+      "range": {
+        "startLine": 49,
+        "startChar": 38,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "422685db5f5ec1157f9ebc49e427ba667aa674f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
