@@ -22,6 +22,30 @@
       "revId": "6b90d85b7d0ec5b68a34532d3408794aded30148",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a7320b_a8f98c60",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-02-23T12:20:18Z",
+      "side": 1,
+      "message": "That will teach me to just assume things and not test it properly...\nHave fixed and properly checked that it works now!",
+      "parentUuid": "a2c5c872_e255c286",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "6b90d85b7d0ec5b68a34532d3408794aded30148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
