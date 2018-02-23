@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7c2e8c1_6fba4cdc",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-02-23T21:21:23Z",
+      "side": 1,
+      "message": "So I\u0027m trying to cycle back in the discussion we had about this in London a few months back, but are we sure we need this?\n\nCould instead each chunk which begins with a partial proto start off with N size fields which are essentially deltas to apply on top of the \"size\" fields of the previous chunk (N being the nested depth), whenever it\u0027s parsed back later?",
+      "revId": "6e811cb23e096228729ab58068267247b92bbd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
