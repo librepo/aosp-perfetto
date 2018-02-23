@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee9e57d8_9486139c",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-02-23T09:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10626162_f5af7d70",
+      "range": {
+        "startLine": 57,
+        "startChar": 45,
+        "endLine": 57,
+        "endChar": 56
+      },
+      "revId": "36142215c8bebd7ca2e7c8c69749e6aa7692712f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67e38ff6_eaf9b09a",
         "filename": "src/process_stats/procfs_utils.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-22T19:29:32Z",
       "side": 1,
       "message": "nit: I think this pair of brackets are extra?",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "36142215c8bebd7ca2e7c8c69749e6aa7692712f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076d9c08_b909f116",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-02-23T09:46:47Z",
+      "side": 1,
+      "message": "I don\u0027t really understand why, but they are. Something about disambiguating from a function call? I could change it to \nresults(std::istream_iterator\u003cstd::string\u003e{iss},\n                                   std::istream_iterator\u003cstd::string\u003e())\napparently if that fits the style guide better?",
+      "parentUuid": "67e38ff6_eaf9b09a",
       "range": {
         "startLine": 59,
         "startChar": 35,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d1974710_0f818094",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-02-23T09:46:47Z",
+      "side": 1,
+      "message": "Yeah I considered that- but since the if statement has already checked if cmdline_buf is empty, inside the else it must contain something. Can still change just in case if you prefer!",
+      "parentUuid": "d9d2e3bd_94f3e70e",
+      "range": {
+        "startLine": 88,
+        "startChar": 44,
+        "endLine": 88,
+        "endChar": 55
+      },
+      "revId": "36142215c8bebd7ca2e7c8c69749e6aa7692712f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bf0f3d9_2ad9b15a",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bd279ade_f4cfd621",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-02-23T09:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bf0f3d9_2ad9b15a",
+      "range": {
+        "startLine": 159,
+        "startChar": 13,
+        "endLine": 159,
+        "endChar": 17
+      },
+      "revId": "36142215c8bebd7ca2e7c8c69749e6aa7692712f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8047c06_3aebfa46",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "36142215c8bebd7ca2e7c8c69749e6aa7692712f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1044fd7e_4d09e90f",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-02-23T09:46:47Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f8047c06_3aebfa46",
+      "range": {
+        "startLine": 161,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 9
+      },
+      "revId": "36142215c8bebd7ca2e7c8c69749e6aa7692712f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
