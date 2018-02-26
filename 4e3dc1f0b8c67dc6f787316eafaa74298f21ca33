@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37618186_bff83802",
+        "filename": "include/perfetto/base/task_runner.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "no need for syscall I think, gettid() seems to have a glibc wrapper both in bionic (android) and glibc (linux)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f92618_80b89418",
+        "filename": "include/perfetto/base/task_runner.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "as discussed offline, let\u0027s just leave the watchdog as it is (With the timers) and allow multiple outstanding ones.",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 5
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9429681_4dc0ddad",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "Drop the \"Handle\", just \"Timer\" (cit.)",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b126d3_1c433056",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "+explicit",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "023850f7_781c4f4a",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "+\" before\"",
+      "range": {
+        "startLine": 57,
+        "startChar": 37,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab4c89d1_d18d40fa",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "+explicit",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f40bace1_d001eefd",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "exit_signal_, otherwise this is like writing \"int an_integer_\" :P",
+      "range": {
+        "startLine": 133,
+        "startChar": 26,
+        "endLine": 133,
+        "endChar": 45
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f5b21ac_e5027ae3",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "move this up, outside the lock, before the locked section, otherwise it\u0027s racy (see comment in the .cc file)",
+      "range": {
+        "startLine": 146,
+        "startChar": 1,
+        "endLine": 146,
+        "endChar": 37
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af62718f_a86cb502",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "undo this (see comment in unixTR)",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 9
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c84fe9e1_d4ac43dc",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "this one has a race: the thread will start before you set polling_interval_ms_. \nSwap them (also in the header file).",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f85cc1e_63b85dd5",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "I\u0027d probably just not start the thread on mac and print a DLOG (and CHECK when you try to set any of the limits), and get rid of these here without adding too many #if around",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 43
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b835a4d_69a5736d",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "well also return at this point (given that we are moving back to the timer stuff)",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 74
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a4531c_52c73f3d",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "on the first invocation this will divide by zero, or am I missing something?",
+      "range": {
+        "startLine": 160,
+        "startChar": 21,
+        "endLine": 160,
+        "endChar": 62
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "352646db_8407f098",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "in order to make this move-eable you need to early our if timerid_ \u003d\u003d -1",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 47
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "433d1fdf_6fc22a94",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T20:16:35Z",
+      "side": 1,
+      "message": "hmm no you actually need to implement this and make sure other.timerid_ \u003d -1, otherwise the following will happen:\n\nwhen you do TH x(std::move(y))\n- y will create the timer\n- during the std::move both x.timer_ and y.timer_ will point to the same timer id\n- when y is destroyed it will clear the timer. You don\u0027t want this because y should have no effect (add a test for this case, it\u0027s quite subtle)",
+      "range": {
+        "startLine": 214,
+        "startChar": 56,
+        "endLine": 214,
+        "endChar": 66
+      },
+      "revId": "4e3dc1f0b8c67dc6f787316eafaa74298f21ca33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
