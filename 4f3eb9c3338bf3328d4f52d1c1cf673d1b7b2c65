@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bddfea9c_7398b13a",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-26T18:34:09Z",
+      "side": 1,
+      "message": "nit: These might all be better as printf so you don\u0027t have to remove the \"ftrace_proto_gen.cc:237      \".",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 14
+      },
+      "revId": "4f3eb9c3338bf3328d4f52d1c1cf673d1b7b2c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
