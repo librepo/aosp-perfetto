@@ -1,0 +1,9 @@
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Verified+1: Sami Kyostila <skyostil@google.com>
+Autosubmit+1: Sami Kyostila <skyostil@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Mon, 26 Feb 2018 13:31:20 +0000
+Reviewed-on: https://android-review.googlesource.com/626027
+Project: platform/external/perfetto
+Branch: refs/heads/master
