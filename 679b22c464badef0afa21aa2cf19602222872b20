@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b57c7cb_224da8e2",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T19:36:04Z",
+      "side": 1,
+      "message": "move it after \"event \u003d 2\" given that this is \u003d 3 \nalso I\u0027d probably call it overwrite_count, or stats_overwritten_xxx to make it clear is some stats thing.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "679b22c464badef0afa21aa2cf19602222872b20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11033548_dcb8bc88",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T19:36:04Z",
+      "side": 1,
+      "message": "ParserStats?",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "679b22c464badef0afa21aa2cf19602222872b20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "977423c4_50719ab9",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T19:36:04Z",
+      "side": 1,
+      "message": "overwrite_count or something similar. As it is I can\u0027t tell if this is a counter of events, number of bytes, or a boolean which for arcane reasons is encoded in a size_t.\nWithout context I\u0027d be tempted to say a bool, which is notthe case :)",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "679b22c464badef0afa21aa2cf19602222872b20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
