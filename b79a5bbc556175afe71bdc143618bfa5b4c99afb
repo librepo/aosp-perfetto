@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97bb90f6_1bcfc149",
+        "filename": "src/ipc/client_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T19:31:23Z",
+      "side": 1,
+      "message": "this comment is not needed now :)",
+      "range": {
+        "startLine": 120,
+        "startChar": 52,
+        "endLine": 120,
+        "endChar": 58
+      },
+      "revId": "b79a5bbc556175afe71bdc143618bfa5b4c99afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
