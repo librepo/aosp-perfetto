@@ -16,6 +16,24 @@
       "revId": "6e811cb23e096228729ab58068267247b92bbd3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b48a33b_d4a1ff45",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "Oystein and I discussed this offline: it\u0027s because we want to keep the gluing magic internal only and expose only full protos to the consumer, as if fragmenting never happened.",
+      "parentUuid": "f7c2e8c1_6fba4cdc",
+      "revId": "6e811cb23e096228729ab58068267247b92bbd3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

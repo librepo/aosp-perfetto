@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db5b8e24_43514f5c",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "no, named explicitly",
+      "parentUuid": "38b8085a_1c1b6065",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9486046_3cd7d93d",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 13
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-26T14:04:35Z",
       "side": 1,
       "message": "I\u0027m confused about this number:\n- Is this the number packets in this chunk or in total so far (for the producer writer pair)?\n- Is is trusted or not?\n- Is it really the number of packets and not the number of fragments?",
+      "range": {
+        "startLine": 112,
+        "startChar": 46,
+        "endLine": 112,
+        "endChar": 57
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0cdc471_0b1a206a",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "\u003e I\u0027m confused about this number:\nYou are so much right.\n\n\u003e - Is this the number packets in this chunk or in total so far (for the producer writer pair)?\nIs the total number of packets in this chunk. Total vs so far shouldn\u0027t make a difference because this should be called only after the producer promises to not touch the chunk anymore.\n\n\u003e - Is is trusted or not?\nNo, specified in the header. only producer_id is trusted.\n\n\u003e - Is it really the number of packets and not the number of fragments?\nrenamed to num_fragments",
+      "parentUuid": "b9486046_3cd7d93d",
       "range": {
         "startLine": 112,
         "startChar": 46,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4dea073c_2b5e42fd",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee4a59c8_88f9ca11",
+      "range": {
+        "startLine": 129,
+        "startChar": 27,
+        "endLine": 129,
+        "endChar": 28
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9afaf138_6dffc028",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 13
@@ -82,6 +154,30 @@
       "writtenOn": "2018-02-26T14:04:35Z",
       "side": 1,
       "message": "This might write over a chunk right? And if it does we might need to erase it from the index.",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 20
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3964f365_104f54c6",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "Ahh-haa, you won the first drink!\nYes you are definitely right.\nHaven\u0027t fixed this yet but added two tests.",
+      "parentUuid": "9afaf138_6dffc028",
       "range": {
         "startLine": 131,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "488401ec_20086d79",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a93d28f_a35f80ed",
+      "range": {
+        "startLine": 169,
+        "startChar": 29,
+        "endLine": 169,
+        "endChar": 30
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37c8662d_19318aa3",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 13
@@ -128,6 +248,30 @@
       "writtenOn": "2018-02-26T14:04:35Z",
       "side": 1,
       "message": "Is it worth having this special case for the first time through the buffer? We could just write a giant padding segment in ClearContentsAndResetRWCursors.\n\nOn reading the code below maybe this is actually more awkward overall, anyway it\u0027s an idea.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 12
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68301a0f_29b8c589",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "So originally I thought to that. THe problem is that I don\u0027t have enough space in the record (size is uint8_t because that is what is left) to create a \"giant\" padding segment. Records (padding or not) can be at most 4k.\nSo I\u0027d need to create N/4k padding records on Create() which is quite awkward perf wise :/",
+      "parentUuid": "37c8662d_19318aa3",
       "range": {
         "startLine": 185,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "c6726bc3_2535df63",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "no, that\u0027s just me being paranoid. \u003d\u003d is the real case",
+      "parentUuid": "6eed9e12_a5eb0fd2",
+      "range": {
+        "startLine": 238,
+        "startChar": 12,
+        "endLine": 238,
+        "endChar": 13
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3fd9403_73609a24",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 13
@@ -174,6 +342,30 @@
       "writtenOn": "2018-02-26T14:04:35Z",
       "side": 1,
       "message": "nit: ]",
+      "range": {
+        "startLine": 339,
+        "startChar": 49,
+        "endLine": 339,
+        "endChar": 50
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faf3f5b1_87f71f0b",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "it was deliberate (as in, end is not included). changed that to [begin, end).\nCultural moment: I\u0027ve always seen the [A, B[ variant in all my uni days.\nSo I checked https://en.wikipedia.org/wiki/Bracket_(mathematics)#Intervals which says:\n\" In some European countries, the notation [5,12[ is also used for this.\"\n\nNo I can guess in which ones :)",
+      "parentUuid": "e3fd9403_73609a24",
       "range": {
         "startLine": 339,
         "startChar": 49,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "6d48ab32_61d2c1d1",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "no only patched+complete, fixed",
+      "parentUuid": "8e7f5e7b_6ffdbf35",
+      "range": {
+        "startLine": 364,
+        "startChar": 18,
+        "endLine": 364,
+        "endChar": 22
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "437b6c0d_2f24d2f0",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 13
@@ -229,6 +445,30 @@
       "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65951cd9_029dc6bf",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "437b6c0d_2f24d2f0",
+      "range": {
+        "startLine": 385,
+        "startChar": 48,
+        "endLine": 385,
+        "endChar": 54
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "36b815af_c0226833",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90ec3ccd_6debb87d",
+      "range": {
+        "startLine": 564,
+        "startChar": 17,
+        "endLine": 564,
+        "endChar": 18
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42e731fe_45737421",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 13
@@ -275,6 +539,30 @@
       "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "072a6f64_316c84b0",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42e731fe_45737421",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "3e08abe9_9e30b808",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d30216a6_1a040130",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 20
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaca1d14_4623e7e1",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 13
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "8b25d388_f7f89d48",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaca1d14_4623e7e1",
+      "range": {
+        "startLine": 164,
+        "startChar": 17,
+        "endLine": 164,
+        "endChar": 26
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aba930d0_80e1b356",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 13
@@ -344,6 +680,30 @@
       "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bfefb21_6fd40b16",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-26T21:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba930d0_80e1b356",
+      "range": {
+        "startLine": 267,
+        "startChar": 55,
+        "endLine": 267,
+        "endChar": 56
+      },
+      "revId": "9d3efc5471100a26b603308e54bcf189b25a5520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
