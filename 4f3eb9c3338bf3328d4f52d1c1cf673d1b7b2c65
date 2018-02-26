@@ -22,6 +22,30 @@
       "revId": "4f3eb9c3338bf3328d4f52d1c1cf673d1b7b2c65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2538f06d_c55e2b08",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-02-26T22:40:58Z",
+      "side": 1,
+      "message": "Ah that\u0027s way better, thank you!",
+      "parentUuid": "bddfea9c_7398b13a",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 14
+      },
+      "revId": "4f3eb9c3338bf3328d4f52d1c1cf673d1b7b2c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
