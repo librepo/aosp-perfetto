@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80ee90d2_009fecf9",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-02-27T16:05:54Z",
+      "side": 1,
+      "message": "A TODO for the future: whenever we detect corruption from a producer, we should probably have some kind of callback to force disconnect them.\n\nEDIT: I\u0027m guessing some of these can also be caused by a faulty producer implementation, like re-using the same TW across threads etc, so feedback would definitely be useful.",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1afbb9a2_ff1bba21",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-02-27T16:05:54Z",
+      "side": 1,
+      "message": "Any way to break this up into some inlined functions? It took me a while to (kinda) grok.",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b56e56bd_2f9037d3",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-02-27T16:05:54Z",
+      "side": 1,
+      "message": "Does this mean the producer is out-producing the consumer? Will we have some logging/feedback to the pair that it\u0027s happening?",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0a5f70_ef08c793",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-02-27T16:05:54Z",
+      "side": 1,
+      "message": "nit: s/did\u0027t/didn\u0027t/",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c14db8_f66a02fb",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-02-27T16:05:54Z",
+      "side": 1,
+      "message": "yak shave unrelated to this CL: the \"proto_\" part within the namespace is probably as redundant here as the ProtoZero prefix you already removed.",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a56f8cf0_b68a0685",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-02-27T16:05:54Z",
+      "side": 1,
+      "message": "nit: redundant initialization I think, all members are already 0 initialized.",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
