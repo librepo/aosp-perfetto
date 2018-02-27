@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f9cc2f98_d42cafa9",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-27T11:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad9689d_1dd5389f",
+      "range": {
+        "startLine": 329,
+        "startChar": 19,
+        "endLine": 329,
+        "endChar": 23
+      },
+      "revId": "9564a7263f0dc30c8e47d531efc47a49acc773b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6342054_3a09a771",
         "filename": "src/ftrace_reader/cpu_reader.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "9564a7263f0dc30c8e47d531efc47a49acc773b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1356abd_e8711bee",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-27T11:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6342054_3a09a771",
+      "range": {
+        "startLine": 354,
+        "startChar": 8,
+        "endLine": 354,
+        "endChar": 47
+      },
+      "revId": "9564a7263f0dc30c8e47d531efc47a49acc773b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4d9239c1_fb87b674",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-27T11:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a87408b5_e02542fe",
+      "range": {
+        "startLine": 360,
+        "startChar": 8,
+        "endLine": 360,
+        "endChar": 79
+      },
+      "revId": "9564a7263f0dc30c8e47d531efc47a49acc773b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f23b57a_4b685c0d",
         "filename": "src/ftrace_reader/cpu_reader.cc",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2018-02-27T11:03:33Z",
       "side": 1,
       "message": "add DCHECKs next to these returns so we can spot in debug if we are getting them wrong",
+      "range": {
+        "startLine": 364,
+        "startChar": 12,
+        "endLine": 364,
+        "endChar": 21
+      },
+      "revId": "9564a7263f0dc30c8e47d531efc47a49acc773b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b9f8be8_1c2279f0",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-27T11:15:04Z",
+      "side": 1,
+      "message": "We DCHECK already in CpuReader::Drain on zero. Not sure it\u0027s worth putting DCHECK\u0027s next to each return 0 just to identify which one caught the error - which DCHECK is hit is a bit random because normally when there is a bug we\u0027ve messed up an offset somewhere up the page and have been reading garbage for a while.",
+      "parentUuid": "9f23b57a_4b685c0d",
       "range": {
         "startLine": 364,
         "startChar": 12,
@@ -114,6 +210,30 @@
       "revId": "9564a7263f0dc30c8e47d531efc47a49acc773b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df7e3b70_85fe68e3",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-27T11:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc8abb77_922ec6df",
+      "range": {
+        "startLine": 367,
+        "startChar": 10,
+        "endLine": 367,
+        "endChar": 49
+      },
+      "revId": "9564a7263f0dc30c8e47d531efc47a49acc773b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
