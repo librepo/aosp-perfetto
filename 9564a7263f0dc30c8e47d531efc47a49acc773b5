@@ -251,6 +251,24 @@
       "revId": "9564a7263f0dc30c8e47d531efc47a49acc773b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a6c6319_082c3cf9",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-27T11:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c13564f_a3442043",
+      "revId": "9564a7263f0dc30c8e47d531efc47a49acc773b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
