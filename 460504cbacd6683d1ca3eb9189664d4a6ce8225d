@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "036a617f_6fc1ac60",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-27T11:06:52Z",
+      "side": 1,
+      "message": "Log is Print now I think (and the same below)",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "460504cbacd6683d1ca3eb9189664d4a6ce8225d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
