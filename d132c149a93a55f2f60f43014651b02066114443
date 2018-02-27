@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0924b850_fa9ddac6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-02-27T10:36:45Z",
+      "side": 1,
+      "message": "I think that\u0027s what you meant?",
+      "parentUuid": "c38d5b87_49746f5f",
+      "revId": "d132c149a93a55f2f60f43014651b02066114443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c495800d_6e52c443",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "d132c149a93a55f2f60f43014651b02066114443",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "177179b0_42f8c758",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-02-27T10:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c495800d_6e52c443",
+      "revId": "d132c149a93a55f2f60f43014651b02066114443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
