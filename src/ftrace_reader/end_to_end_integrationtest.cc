@@ -100,7 +100,12 @@ class EndToEndIntegrationTest : public ::testing::Test,
 
 }  // namespace
 
-TEST_F(EndToEndIntegrationTest, DISABLED_SchedSwitchAndPrint) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#define MAYBE_SchedSwitchAndPrint SchedSwitchAndPrint
+#else
+#define MAYBE_SchedSwitchAndPrint DISABLED_SchedSwitchAndPrint
+#endif
+TEST_F(EndToEndIntegrationTest, MAYBE_SchedSwitchAndPrint) {
   FtraceProcfs procfs(kTracingPath);
   procfs.ClearTrace();
   procfs.WriteTraceMarker("Hello, World!");
