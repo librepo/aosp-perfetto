@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7adba062_32437f3b",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:04:16Z",
+      "side": 0,
+      "message": "XD, sorry :)",
+      "range": {
+        "startLine": 646,
+        "startChar": 2,
+        "endLine": 646,
+        "endChar": 53
+      },
+      "revId": "e3504978d34a9a25fe111e83b7aa9207f99979f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
