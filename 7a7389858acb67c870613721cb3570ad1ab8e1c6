@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "27f59d9d_f07f1ebf",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-27T13:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31a08976_a9ca24a3",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 37
+      },
+      "revId": "7a7389858acb67c870613721cb3570ad1ab8e1c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc2e2624_924f64b7",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "7a7389858acb67c870613721cb3570ad1ab8e1c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0483f54_7f1ac495",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-27T13:49:05Z",
+      "side": 1,
+      "message": "Ah, we need to refer to it below too but let me shuffle things around.\n\n(TIL about std::piecewise_construct -- neat! But C++17 is nicer...)",
+      "parentUuid": "dc2e2624_924f64b7",
+      "range": {
+        "startLine": 445,
+        "startChar": 37,
+        "endLine": 445,
+        "endChar": 43
+      },
+      "revId": "7a7389858acb67c870613721cb3570ad1ab8e1c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0f562981_f4af472f",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-27T13:49:05Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "943fcc1e_94df26a2",
+      "range": {
+        "startLine": 492,
+        "startChar": 5,
+        "endLine": 493,
+        "endChar": 12
+      },
+      "revId": "7a7389858acb67c870613721cb3570ad1ab8e1c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba880f24_4e323ee3",
         "filename": "src/tracing/core/service_impl.h",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "7a7389858acb67c870613721cb3570ad1ab8e1c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "431a0c77_b1ddbfb2",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-27T13:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba880f24_4e323ee3",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 4
+      },
+      "revId": "7a7389858acb67c870613721cb3570ad1ab8e1c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
