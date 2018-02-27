@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "464364bc_7f1fcc87",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 0,
+      "message": "Not sure about this: what did fix the underlying bug?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 58
+      },
+      "revId": "96d03f7911568f16168a9b871b2edc370f504aca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12177cac_8c416ab6",
+        "filename": "include/perfetto/base/task_runner.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "auto wdog \u003d  Watchdog::GetInstance()-\u003eCreateFatalTimer(kWatchdogMillis);\n\n(you don\u0027t need base::, already in base)",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ae71751_6efd0916",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a38c09_a918b378",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "no need of the arg name here (for consistency with operator\u003d below)",
+      "range": {
+        "startLine": 41,
+        "startChar": 17,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "812ca61f_3ec51168",
+        "filename": "include/perfetto/base/watchdog.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "do we really need this?",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a3d551_fd6319a6",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "stat_fd",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 11
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becead7b_139e7e5e",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "+return\nThere is very little you\u0027ll be able to do below without this file",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 73
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1afd7793_3ebdd088",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "why do we need this factory method?\nCan\u0027t you just do, in the TEST functions:\n\nTesWatchdog watchdog(100) \n?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59fd357b_481e6554",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "milliseconds",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3af7c4f_dd18c219",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "Plz make it one order of magnitude larger. We just want to check what this gets killed, trying to test the timebase is going to be too flaky.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b92d439f_2403438b",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "remove this, this sounds more the recipe for a flaky test. If the wdog will start misbehaving in this direction I\u0027m pretty sure we\u0027ll realize and many other tests will fail",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65433013_c3d9356a",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "use base::PageAllocator. THe compiler is overly smart about malloc. I am pretty sure on some plaforms this test will fail because the compiler is smart about malloc (see builtin optimizations) and will say here \"hey, you are not really using ptr. I will omit it\"",
+      "range": {
+        "startLine": 74,
+        "startChar": 45,
+        "endLine": 74,
+        "endChar": 69
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583db70d_9e14fd05",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "for (size_t i \u003d 0; i \u003c kSize; i +\u003d sizeof(uint32_t)) {\n  *reinterpret_cast\u003cuint32_t*\u003e(\u0026ptr[i]) \u003d i\n}\n\nOtherwise there is the risk that KSM (Kernel Same Page Merging) might merge all them together, reduce the RSS, and fail the test (yay, memory)",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 9
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b23f454_56659e2f",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "give it some seconds, it should fail anyways before.",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bcfc8c0_76e8a76e",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "remove this, same logic. Might just become flaky and we\u0027ll realize if this fails",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd367e6_86a3dd12",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "do:\nvolatile int x \u003d 0;\nwhile(true) {x++;}\n\nOr the compiler might do something smart and sleep or similar.",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9a7ad1_484b94fb",
+        "filename": "src/base/watchdog_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-27T10:26:09Z",
+      "side": 1,
+      "message": "remove this, same logic. Might just become flaky and we\u0027ll realize if this fails",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 1
+      },
+      "revId": "e3626dab9dfb5982690919f8f490aae4bae27903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
