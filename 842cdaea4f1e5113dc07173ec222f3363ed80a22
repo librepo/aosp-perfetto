@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7cd3cf6_de8f19b1",
+        "filename": "protos/perfetto/trace/inode/inode_bundle.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-28T15:52:58Z",
+      "side": 1,
+      "message": "I think we could just have InodesForBlock directly in TracePacket (We had FtraceBundle because each of the FtraceEvents were small and we didn\u0027t want the overhead of a TracePacket for each event. In this case each of the Inode protos is small but they already have a wrapper: InodesForBlock so we can probably just use that).",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "842cdaea4f1e5113dc07173ec222f3363ed80a22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
