@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "bc6f7eb9_654d72e5",
+        "filename": "protos/perfetto/trace/inode/inode_file_map.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-28T17:04:29Z",
+      "side": 1,
+      "message": "paths. Explain why it\u0027s a list in the comment.",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "207cacb40b6a68e887832d316711751f814935ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fb2d0e3_923b4111",
         "filename": "protos/perfetto/trace/inode/inode_file_map.proto",
         "patchSetId": 4
