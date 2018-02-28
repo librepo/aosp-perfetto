@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1cb9886_f6ca473a",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-02-28T10:22:15Z",
+      "side": 1,
+      "message": "So if producers_ is full will we end up looping forever? I guess not a problem if everything else is working correctly (we\u0027ll exhaust fds first) but if we end up with zombie producers filling up producers_ we could be sad.",
+      "range": {
+        "startLine": 586,
+        "startChar": 2,
+        "endLine": 586,
+        "endChar": 74
+      },
+      "revId": "d93d9e86157b684a6aa0e452ef8b15e2b9573c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
