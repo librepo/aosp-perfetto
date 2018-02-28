@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28b558b3_e58b3877",
+        "filename": "include/perfetto/base/utils.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-02-28T17:36:53Z",
+      "side": 1,
+      "message": "nit: I wonder if this should be AlignUp or something to highlight the rounding-up behavior?",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "b1ae9c00586f4acb882f18323ddb1b31f4f1d594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
