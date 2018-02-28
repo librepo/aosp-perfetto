@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fb2d0e3_923b4111",
+        "filename": "protos/perfetto/trace/inode/inode_file_map.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-28T16:59:25Z",
+      "side": 1,
+      "message": "entries.",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "207cacb40b6a68e887832d316711751f814935ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
