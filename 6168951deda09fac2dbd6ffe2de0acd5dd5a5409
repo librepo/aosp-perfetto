@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4bd18d8e_0e77606b",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-28T00:53:31Z",
+      "side": 1,
+      "message": "\u003e A TODO for the future: whenever we detect corruption from a producer, we should probably have some kind of callback to force disconnect them.\n\nYup, I have also a bug filed about this, can\u0027t find it right now.\n\n\u003e EDIT: I\u0027m guessing some of these can also be caused by a faulty producer implementation, like re-using the same TW across threads etc, so feedback would definitely be useful.\n\nThe chunk size itself should be quite hard to screw up, as it\u0027s a page size / fixed number of dividers. Not sure we can do much more (other than ignoring all requests)",
+      "parentUuid": "80ee90d2_009fecf9",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1afbb9a2_ff1bba21",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 16
@@ -30,6 +48,24 @@
       "writtenOn": "2018-02-27T16:05:54Z",
       "side": 1,
       "message": "Any way to break this up into some inlined functions? It took me a while to (kinda) grok.",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c17c4ad_3e7e522e",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-28T00:53:31Z",
+      "side": 1,
+      "message": "will try to look into this tomorrow.",
+      "parentUuid": "1afbb9a2_ff1bba21",
       "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "06d3a795_514a007c",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-28T00:53:31Z",
+      "side": 1,
+      "message": "Yes. It could be another producer targeting the same buffer though.\nThe realistic case here is that we wrap over the ring buffer and start overwriting previous chunks that contain the beginnig of the packet.\n\n\u003e Will we have some logging/feedback to the pair that it\u0027s happening?\nYeah I think we should have some IPC service-\u003eProducer with per-producer stats.\nMind filing a bug? I don\u0027t have access to the bug tracker right now.",
+      "parentUuid": "b56e56bd_2f9037d3",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d0a5f70_ef08c793",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 16
@@ -67,6 +121,24 @@
       "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc63a92a_bc1ae9b3",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-28T00:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d0a5f70_ef08c793",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "7a2bdf03_ccaeafb3",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-28T00:53:31Z",
+      "side": 1,
+      "message": "yeah makes sense. will try to get to this later tomorrow. depends on how many conflicts I cause to the CLs on flight.",
+      "parentUuid": "74c14db8_f66a02fb",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a56f8cf0_b68a0685",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 16
@@ -98,6 +188,24 @@
       "writtenOn": "2018-02-27T16:05:54Z",
       "side": 1,
       "message": "nit: redundant initialization I think, all members are already 0 initialized.",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1453ff9e_c0b99145",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-02-28T00:53:31Z",
+      "side": 1,
+      "message": "true.",
+      "parentUuid": "a56f8cf0_b68a0685",
       "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
