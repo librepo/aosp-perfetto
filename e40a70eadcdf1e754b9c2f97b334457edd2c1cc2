@@ -91,6 +91,30 @@
       "revId": "e40a70eadcdf1e754b9c2f97b334457edd2c1cc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "581dfc69_123e80ee",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-28T16:12:31Z",
+      "side": 1,
+      "message": "Oh my mistake. I mean shouldn\u0027t that go into the oneof.",
+      "parentUuid": "7d77e7cc_63c401b0",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 47
+      },
+      "revId": "e40a70eadcdf1e754b9c2f97b334457edd2c1cc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
