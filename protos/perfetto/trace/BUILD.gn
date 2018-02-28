@@ -27,6 +27,7 @@ proto_sources = [
 protozero_library("zero") {
   deps = [
     "ftrace:zero",
+    "inode:zero",
     "ps:zero",
   ]
   sources = proto_sources
@@ -41,6 +42,7 @@ proto_library("lite") {
   deps = [
     "../ipc",
     "ftrace:lite",
+    "inode:lite",
     "ps:lite",
   ]
   sources = proto_sources
