@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5779e6bb_c99794fa",
+        "filename": "protos/perfetto/trace/inode/inodes_for_block.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-28T16:10:03Z",
+      "side": 1,
+      "message": "I\u0027d remove this because it does not add any information over the field name. But leaving to Primiano to decide.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "e40a70eadcdf1e754b9c2f97b334457edd2c1cc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7126fc8e_bd91edab",
+        "filename": "protos/perfetto/trace/inode/inodes_for_block.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-28T16:10:03Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "e40a70eadcdf1e754b9c2f97b334457edd2c1cc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dd02ff7_8353ba25",
+        "filename": "protos/perfetto/trace/inode/inodes_for_block.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-28T16:10:03Z",
+      "side": 1,
+      "message": "The mount points of the block device, e.g. [\"system\"].",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 50
+      },
+      "revId": "e40a70eadcdf1e754b9c2f97b334457edd2c1cc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d77e7cc_63c401b0",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-28T16:10:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this go into the FTraceEventBundle? This isn\u0027t needed for every possible TracePacket.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 47
+      },
+      "revId": "e40a70eadcdf1e754b9c2f97b334457edd2c1cc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
