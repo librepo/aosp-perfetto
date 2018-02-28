@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc9779ba_8f47ec45",
+        "filename": "protos/perfetto/trace/inode/inode_bundle.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-02-28T15:31:25Z",
+      "side": 1,
+      "message": "I would make this\n\nUNKNOWN \u003d 0\n\nand shift everything else by 1.\n\nThis is standard practice in Proto to ensure the enum does not default arbitrarily to the \u003d 0 value.",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "e25634d91c731fe146868fb3c7f325a3af7dbce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
