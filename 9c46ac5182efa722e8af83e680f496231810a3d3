@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce953ae4_a7bcc2ea",
+        "filename": "protos/perfetto/trace/inode/inode_file_map.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:08:11Z",
+      "side": 1,
+      "message": "the comment is a little bit tautological. I\u0027d write some like:\n\"Represents the mapping between inodes in a block device and their path on the filesystem\"",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "9c46ac5182efa722e8af83e680f496231810a3d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
