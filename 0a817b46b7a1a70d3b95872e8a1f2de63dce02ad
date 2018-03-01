@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "86979be2_f87bb845",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cf03fea_6c487f6a",
+      "range": {
+        "startLine": 27,
+        "startChar": 37,
+        "endLine": 27,
+        "endChar": 43
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad33918f_3ff7d504",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 18
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "I think this could be just another field on the metadata struct, but yes let\u0027s do this as a follow-up.",
+      "range": {
+        "startLine": 31,
+        "startChar": 41,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89f66628_785d1774",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Yeah either that, or the TraceBuffer is agnostic of UID but knows only the ProducerID, and the caller (ServiceImpl) has a separate ProducerID -\u003e uid map. Want to try write code and see which one looks cleaner.",
+      "parentUuid": "ad33918f_3ff7d504",
       "range": {
         "startLine": 31,
         "startChar": 41,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b4a28039_466abd39",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Removed this TODO, I made space to write num_fragments at the end and forgot to remove this.",
+      "parentUuid": "6058287b_7f902fa0",
+      "range": {
+        "startLine": 34,
+        "startChar": 51,
+        "endLine": 34,
+        "endChar": 63
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ad353ab_995685bf",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 18
@@ -82,6 +154,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "I think it\u0027s implied but also check that size % sizeof(ChunkRecord) \u003d\u003d 0?",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8340eec4_e4a0966e",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "added a static_assert just next to it. #savethebinary",
+      "parentUuid": "8ad353ab_995685bf",
       "range": {
         "startLine": 83,
         "startChar": 17,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "04c95dd4_68fa1c94",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d5f91ae_a86b6786",
+      "range": {
+        "startLine": 108,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 27
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f2a2dab_7ba77652",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 18
@@ -128,6 +248,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "Is this relevant since we reset wptr_ on the next line? (Also contradicts the comment in AddPaddingRecord)",
+      "range": {
+        "startLine": 126,
+        "startChar": 60,
+        "endLine": 126,
+        "endChar": 68
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bfa68b0_0d2f18c4",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "no, it was a clear lie. I changed that and forgot to update the comment. thanks.",
+      "parentUuid": "9f2a2dab_7ba77652",
       "range": {
         "startLine": 126,
         "startChar": 60,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "64bb3b7b_d8d4cd8d",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "agreed. added a TODO in the Stats TODO.",
+      "parentUuid": "e833875c_7d1e0405",
+      "range": {
+        "startLine": 155,
+        "startChar": 41,
+        "endLine": 155,
+        "endChar": 48
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5a40df3_4d05a7bd",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 18
@@ -174,6 +342,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "record.size \u003d\u003d rounded_size, right? It feels like we should consistently use record.size from the point its created however since that\u0027s what we\u0027ll be writing.",
+      "range": {
+        "startLine": 159,
+        "startChar": 44,
+        "endLine": 159,
+        "endChar": 56
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "039366bc_39d36678",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "agreed for consistency, but used rounded_size and renamed it to record_size.",
+      "parentUuid": "e5a40df3_4d05a7bd",
       "range": {
         "startLine": 159,
         "startChar": 44,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "1313b5cd_e0c82f8d",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Yeah I know, hjd@ had the same comment.\nUnfortunately though the max size of a ChunkRecord is limited (now 64k), so that would require having to setup size/64k padding chunks on Create().\nShould benchmark it though, because would remove one branch here. added a TODO",
+      "parentUuid": "c7c45dd8_6b38129c",
+      "range": {
+        "startLine": 207,
+        "startChar": 9,
+        "endLine": 207,
+        "endChar": 19
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "973dac01_feb5fe04",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 18
@@ -220,6 +436,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "Let\u0027s also check this chunk actually belongs to this producer and writer.",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 17
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0e470a3_88c44d69",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "The DCHECK on line 265 does precisely that, in a bit of a cryptic way, fixed comment.\nChunkMeta must necessarily match, otherwise find() would fail.\nline 265 re-creates a key from the record and checks that it matches the original key in the index.",
+      "parentUuid": "973dac01_feb5fe04",
       "range": {
         "startLine": 269,
         "startChar": 2,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "32c9aeb5_a8d0dda9",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "ah you are right the check is too relaxed. You still can\u0027t patch the record because |off| above gets added sizeof(ChunkRecord). But you could get there theoretically via overflow. Fixed",
+      "parentUuid": "be132d34_3db88780",
+      "range": {
+        "startLine": 280,
+        "startChar": 12,
+        "endLine": 280,
+        "endChar": 23
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e71d3868_5c9acd3c",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 18
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "a28b0f37_710fa4c4",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e71d3868_5c9acd3c",
+      "range": {
+        "startLine": 333,
+        "startChar": 61,
+        "endLine": 333,
+        "endChar": 68
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52c8fd54_4feab33f",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 18
@@ -289,6 +577,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "super-nit: Let\u0027s be consistent with lookahead vs. readahead",
+      "range": {
+        "startLine": 456,
+        "startChar": 15,
+        "endLine": 456,
+        "endChar": 42
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "261e5c9a_bcf70496",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "oops, fixed.",
+      "parentUuid": "52c8fd54_4feab33f",
       "range": {
         "startLine": 456,
         "startChar": 15,
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "bbb8584e_7e8feadf",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "stale comment.fixed",
+      "parentUuid": "2f150a3a_dc8d2503",
+      "range": {
+        "startLine": 465,
+        "startChar": 23,
+        "endLine": 465,
+        "endChar": 28
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f15f191a_94477293",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 18
@@ -335,6 +671,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "This is the rounded up size (with padding), which means the the packet could extend into the padding area. I think we keep that zero-initialized, but it might be better to use the not-rounded-up size here.",
+      "range": {
+        "startLine": 552,
+        "startChar": 71,
+        "endLine": 552,
+        "endChar": 75
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a103604_80759e84",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "true, but this is just for boundary safety checks. the actual size of the packet is in the packet header itself.",
+      "parentUuid": "f15f191a_94477293",
       "range": {
         "startLine": 552,
         "startChar": 71,
@@ -370,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "0d585b53_e0d11d91",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "947633f0_1058094d",
+      "range": {
+        "startLine": 555,
+        "startChar": 2,
+        "endLine": 555,
+        "endChar": 16
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3199c5ab_2bf10cde",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 18
@@ -381,6 +765,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "\u003e\u003d?",
+      "range": {
+        "startLine": 565,
+        "startChar": 37,
+        "endLine": 565,
+        "endChar": 38
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b334dd75_ca789702",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "hmm no because this might be the last chunk, so next_packet here would be really \"end\".\nIn the limit case  of no rounding, the last packet\u0027s begin + size \u003d\u003d record_end",
+      "parentUuid": "3199c5ab_2bf10cde",
       "range": {
         "startLine": 565,
         "startChar": 37,
@@ -416,6 +824,30 @@
     },
     {
       "key": {
+        "uuid": "5e780345_59b508e7",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "022ca0fd_2ffd8204",
+      "range": {
+        "startLine": 52,
+        "startChar": 61,
+        "endLine": 52,
+        "endChar": 64
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edf60764_07bbfaba",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -427,6 +859,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "This section could really use an ascii art diagram, something like this:\n\n//  .-------------------------. 16 byte boundary\n//  | ChunkRecord:   16 bytes |\n//  | - chunk id:     4       |\n//  | - producer id:  2       |\n//  | - writer id:    2       |\n//  | - #fragments:   2       |\n//  | - record size:  2       |\n//  | - flags+pad:    4       |\n//  +-------------------------+\n//  |                         |\n//  :     Chunk payload       :\n//  |                         |\n//  +-------------------------+\n//  |    Optional padding     |\n//  +-------------------------+ 16 byte boundary\n//  |      ChunkRecord        |\n//  :                         :",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "451720d4_4d106ec2",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "wow thanks for the ascii art. done.",
+      "parentUuid": "edf60764_07bbfaba",
       "range": {
         "startLine": 61,
         "startChar": 3,
@@ -462,6 +918,30 @@
     },
     {
       "key": {
+        "uuid": "060b61f9_e0354884",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f2a82e3_1c01dd33",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 14
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a2b3c64_43df575e",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -485,6 +965,30 @@
     },
     {
       "key": {
+        "uuid": "66dee6a1_0cc7ca6f",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2b3c64_43df575e",
+      "range": {
+        "startLine": 100,
+        "startChar": 31,
+        "endLine": 100,
+        "endChar": 39
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74356dd0_ffe91949",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -496,6 +1000,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "I like this new release management mechanism :D",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 17
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "362ad0b6_a2ca9667",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "XD",
+      "parentUuid": "74356dd0_ffe91949",
       "range": {
         "startLine": 107,
         "startChar": 6,
@@ -531,6 +1059,30 @@
     },
     {
       "key": {
+        "uuid": "b11e40cd_0b42fbca",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bddaaea3_ebfcdd01",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 13
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afe4a781_45246695",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -551,6 +1103,30 @@
       "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c43157b5_a7a3eec4",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afe4a781_45246695",
+      "range": {
+        "startLine": 131,
+        "startChar": 60,
+        "endLine": 131,
+        "endChar": 65
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -577,6 +1153,30 @@
     },
     {
       "key": {
+        "uuid": "1a34a33d_17e1ea71",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e305f9_7ab1e840",
+      "range": {
+        "startLine": 139,
+        "startChar": 34,
+        "endLine": 139,
+        "endChar": 39
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f31d15a_5d9e7ba4",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -597,6 +1197,30 @@
       "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd4dfa66_20cd5e74",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f31d15a_5d9e7ba4",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 36
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -623,6 +1247,30 @@
     },
     {
       "key": {
+        "uuid": "fd777d6a_379e7b6c",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e38905b7_ed0e0a7f",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 30
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "142758c3_9b72ca40",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -634,6 +1282,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "Is there a reason we couldn\u0027t call this automatically in the constructor? We\u0027re ever going to read the buffer once, right? Or is this more like a read transaction? For debugging it might be nice to pair this up with an EndRead() that makes sure we\u0027re not altering the buffer during a read.",
+      "range": {
+        "startLine": 159,
+        "startChar": 7,
+        "endLine": 159,
+        "endChar": 16
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "089be341_986af3cd",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "No this needs to be called before every batch of reads, after changing the content with CopyChunk..., not just once.\nAdded a bool with DCHECK, no need of EndRead",
+      "parentUuid": "142758c3_9b72ca40",
       "range": {
         "startLine": 159,
         "startChar": 7,
@@ -669,6 +1341,30 @@
     },
     {
       "key": {
+        "uuid": "6472a030_df80ec46",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Yup. It\u0027s sort of implicit by virtue of the % check, but made this explicit by making it \u003e\u003d sizeof(ChunkRecord) rather than \u003e 0",
+      "parentUuid": "90698577_1450e974",
+      "range": {
+        "startLine": 209,
+        "startChar": 22,
+        "endLine": 209,
+        "endChar": 24
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b2dc372_7a50d1d6",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -689,6 +1385,30 @@
       "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5879ce3_b123e86c",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "But then you\u0027d read first ChunkMeta wihtout context to discover the rationale only later.",
+      "parentUuid": "7b2dc372_7a50d1d6",
+      "range": {
+        "startLine": 246,
+        "startChar": 15,
+        "endLine": 246,
+        "endChar": 20
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -715,6 +1435,30 @@
     },
     {
       "key": {
+        "uuid": "aa2ff513_657ce87e",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8e25a27_fd13356b",
+      "range": {
+        "startLine": 253,
+        "startChar": 7,
+        "endLine": 253,
+        "endChar": 11
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b56730f_7191b8bd",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -726,6 +1470,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "Could this just be \u003d default?",
+      "range": {
+        "startLine": 273,
+        "startChar": 40,
+        "endLine": 273,
+        "endChar": 45
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c6fd533_fa326224",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "No because it\u0027s not \"special\". compiler says \"only special member functions may be defaulted\".\nApparently ctor, copy/move ctor, assignment ctors are special, but \u003d\u003d, that one you have to write it yourself. ¯\\_(ツ)_/¯",
+      "parentUuid": "6b56730f_7191b8bd",
       "range": {
         "startLine": 273,
         "startChar": 40,
@@ -761,6 +1529,30 @@
     },
     {
       "key": {
+        "uuid": "a9aecec1_7c2163a9",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "stale name, fixed.",
+      "parentUuid": "653edeba_54dbdea1",
+      "range": {
+        "startLine": 279,
+        "startChar": 28,
+        "endLine": 279,
+        "endChar": 33
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94d15e31_4b677d3f",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -772,6 +1564,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "There\u0027s some confusion about fragments and packets in the naming here. I *think* these mean fragments?",
+      "range": {
+        "startLine": 291,
+        "startChar": 58,
+        "endLine": 291,
+        "endChar": 65
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd692173_17c64fd1",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "ah yeah sorry, at some point hjd@ asked me to rename packets into fragments, but my search/replace somehow was only partial. fixed.",
+      "parentUuid": "94d15e31_4b677d3f",
       "range": {
         "startLine": 291,
         "startChar": 58,
@@ -807,6 +1623,30 @@
     },
     {
       "key": {
+        "uuid": "0c4c83e7_3d7be286",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "true. renamed.",
+      "parentUuid": "8c5339d9_5d3aeba0",
+      "range": {
+        "startLine": 321,
+        "startChar": 9,
+        "endLine": 321,
+        "endChar": 22
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4a9b4a4_261f0dfe",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -818,6 +1658,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "Optional nit: I was thinking of calling these seq_begin, seq_end, etc. to distinguish them from the buffer\u0027s begin()/end().",
+      "range": {
+        "startLine": 323,
+        "startChar": 23,
+        "endLine": 323,
+        "endChar": 28
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "726a7efe_bdd1c448",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "good idea, done.",
+      "parentUuid": "b4a9b4a4_261f0dfe",
       "range": {
         "startLine": 323,
         "startChar": 23,
@@ -853,6 +1717,30 @@
     },
     {
       "key": {
+        "uuid": "f3365992_85690cf0",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9902785_d68da529",
+      "range": {
+        "startLine": 365,
+        "startChar": 4,
+        "endLine": 365,
+        "endChar": 25
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7340b95_3706ea8c",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -873,6 +1761,30 @@
       "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c163cc6_3db8a026",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7340b95_3706ea8c",
+      "range": {
+        "startLine": 417,
+        "startChar": 53,
+        "endLine": 417,
+        "endChar": 56
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -899,6 +1811,30 @@
     },
     {
       "key": {
+        "uuid": "14eba99c_e56947bb",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "548f81e4_1895d17f",
+      "range": {
+        "startLine": 423,
+        "startChar": 41,
+        "endLine": 423,
+        "endChar": 44
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd4763a1_2a770d5d",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -910,6 +1846,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "wptr_ isn\u0027t advanced at all here?",
+      "range": {
+        "startLine": 430,
+        "startChar": 41,
+        "endLine": 430,
+        "endChar": 49
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb3e99bf_7fd33359",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "stale comment. fixed.",
+      "parentUuid": "fd4763a1_2a770d5d",
       "range": {
         "startLine": 430,
         "startChar": 41,
@@ -945,6 +1905,30 @@
     },
     {
       "key": {
+        "uuid": "99381283_e2fd03b0",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "\u003e \"might be\" sounds odd because record.size is always bigger than size.\nRight, fixed comment.\n\n\u003e How do we go back from the rounded size (record.size) to the actual chunk size?\nWe don\u0027t, the original size is irrelevant. What we need to know is num_fragments, then each fragment is prefixed by its own length.",
+      "parentUuid": "0060c863_4adf403d",
+      "range": {
+        "startLine": 435,
+        "startChar": 27,
+        "endLine": 435,
+        "endChar": 32
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ae68a0f_677df882",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -968,6 +1952,30 @@
     },
     {
       "key": {
+        "uuid": "24d30043_c65444df",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae68a0f_677df882",
+      "range": {
+        "startLine": 442,
+        "startChar": 35,
+        "endLine": 442,
+        "endChar": 39
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "709a1098_56ae5556",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -979,6 +1987,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "Should check that |size| doesn\u0027t take us out of bounds.",
+      "range": {
+        "startLine": 446,
+        "startChar": 42,
+        "endLine": 446,
+        "endChar": 46
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fdf8be8_408906e7",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "added a CHECK",
+      "parentUuid": "709a1098_56ae5556",
       "range": {
         "startLine": 446,
         "startChar": 42,
@@ -1037,6 +2069,30 @@
     },
     {
       "key": {
+        "uuid": "055322f7_1f206dc0",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35b9077e_1bf67907",
+      "range": {
+        "startLine": 468,
+        "startChar": 67,
+        "endLine": 468,
+        "endChar": 73
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "385c7d98_2238eca1",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -1048,6 +2104,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "unordered_map?",
+      "range": {
+        "startLine": 475,
+        "startChar": 7,
+        "endLine": 475,
+        "endChar": 10
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d46b22e_9b352f86",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "I want to perf/benchmark this class a bit later on, but right now I\u0027m sticking to base/containers/README.md that says\n\"\"\"\n * Generally avoid **std::unordered\\_set** and **std::unordered\\_map**. In the\n    common case, query performance is unlikely to be sufficiently higher than\n    std::map to make a difference, insert performance is slightly worse, and\n    the memory overhead is high. This makes sense mostly for large tables where\n    you expect a lot of lookups.\n\"\"\"",
+      "parentUuid": "385c7d98_2238eca1",
       "range": {
         "startLine": 475,
         "startChar": 7,
@@ -1083,6 +2163,30 @@
     },
     {
       "key": {
+        "uuid": "35203517_606ac68a",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "See comment before the tests begin:\n\"// Also remember that chunks are rounded up to 16. So, unless we are testing the\n// rounding logic, might be a good idea to create chunks of that size.\n\"\n\nThere is a test that covers pseudo-random sizes, but for the rest IMHO would make everything harder to read.",
+      "parentUuid": "8e3286ff_c5a2f51f",
+      "range": {
+        "startLine": 207,
+        "startChar": 33,
+        "endLine": 207,
+        "endChar": 36
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90b5d902_93dfb040",
         "filename": "src/tracing/core/trace_buffer_unittest.cc",
         "patchSetId": 18
@@ -1106,6 +2210,30 @@
     },
     {
       "key": {
+        "uuid": "07bfc858_322f4df4",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90b5d902_93dfb040",
+      "range": {
+        "startLine": 237,
+        "startChar": 53,
+        "endLine": 237,
+        "endChar": 63
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd896a8b_94c5871f",
         "filename": "src/tracing/core/trace_buffer_unittest.cc",
         "patchSetId": 18
@@ -1117,6 +2245,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "Could we verify the size of index_ too in tests like these?",
+      "range": {
+        "startLine": 361,
+        "startChar": 2,
+        "endLine": 361,
+        "endChar": 11
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9527773_7b7bf6f9",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "good idea, done",
+      "parentUuid": "fd896a8b_94c5871f",
       "range": {
         "startLine": 361,
         "startChar": 2,
@@ -1146,6 +2298,24 @@
     },
     {
       "key": {
+        "uuid": "463bec5c_f73095db",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Added both under Malicious_xxx tests",
+      "parentUuid": "038824c9_0438d4da",
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d349b6e9_01e78eda",
         "filename": "src/tracing/core/trace_buffer_unittest.cc",
         "patchSetId": 18
@@ -1157,6 +2327,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "Just curious, is this a thing that happens? I thought we always get chunks from the writers in-order?",
+      "range": {
+        "startLine": 451,
+        "startChar": 64,
+        "endLine": 451,
+        "endChar": 69
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5142deb_b5a30120",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "No, it shouldn\u0027t. But I thought that in case we screw up something in the producer might still be nice guaranteeing that we do the right thing and not something completely random (like getting stuck)",
+      "parentUuid": "d349b6e9_01e78eda",
       "range": {
         "startLine": 451,
         "startChar": 64,
@@ -1192,6 +2386,30 @@
     },
     {
       "key": {
+        "uuid": "f6a55236_f62281c1",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18b343ab_d8d88d30",
+      "range": {
+        "startLine": 532,
+        "startChar": 59,
+        "endLine": 532,
+        "endChar": 64
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9acb5455_393347a0",
         "filename": "src/tracing/core/trace_buffer_unittest.cc",
         "patchSetId": 18
@@ -1203,6 +2421,30 @@
       "writtenOn": "2018-02-28T17:36:53Z",
       "side": 1,
       "message": "How about also one where the varint size takes us outside the range of the chunk?",
+      "range": {
+        "startLine": 667,
+        "startChar": 24,
+        "endLine": 667,
+        "endChar": 50
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82aa3828_f1347c5f",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Good point. Actually I had to add a tweak to ParseVarInt. It was possible to construct a packet that would hit this CHECK [1], which is safe but not great because that would have allowed to easily DoS the service.\n\n[1] https://googleplex-android.git.corp.google.com/platform/external/perfetto/+/75fd814133e911fc2443c882736fed3ed5475214/src/protozero/proto_utils.cc#46",
+      "parentUuid": "9acb5455_393347a0",
       "range": {
         "startLine": 667,
         "startChar": 24,
@@ -1238,6 +2480,30 @@
     },
     {
       "key": {
+        "uuid": "1421fb83_6530c339",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "188758bf_f7ed3ec4",
+      "range": {
+        "startLine": 724,
+        "startChar": 52,
+        "endLine": 724,
+        "endChar": 53
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1162ebd_f9a7bde7",
         "filename": "src/tracing/test/fake_packet.cc",
         "patchSetId": 18
@@ -1261,6 +2527,30 @@
     },
     {
       "key": {
+        "uuid": "b697ef9b_237cf88a",
+        "filename": "src/tracing/test/fake_packet.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1162ebd_f9a7bde7",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6e0f774_78ab2718",
         "filename": "src/tracing/test/fake_packet.h",
         "patchSetId": 18
@@ -1281,6 +2571,30 @@
       "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6021386d_e9234c97",
+        "filename": "src/tracing/test/fake_packet.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6e0f774_78ab2718",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

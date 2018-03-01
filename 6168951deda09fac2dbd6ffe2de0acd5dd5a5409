@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "75d94f52_6d5b08bd",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T09:00:04Z",
+      "side": 1,
+      "message": "Ok I moved the readahead part to its own function. Should be more readable now as that removed most of the break vs continue logic that was making the loops harder to read.",
+      "parentUuid": "9c17c4ad_3e7e522e",
+      "revId": "6168951deda09fac2dbd6ffe2de0acd5dd5a5409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b56e56bd_2f9037d3",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 16
