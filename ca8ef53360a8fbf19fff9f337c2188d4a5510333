@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "766c5cea_7866cecc",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-01T11:16:25Z",
+      "side": 1,
+      "message": "I know that in the past we discussed about making this a state of the chunk. I looked into that and would make things too much complicated, because now we\u0027d need to add an additional state field both to the index and the ChunkRecord, and we are out of space there.",
+      "range": {
+        "startLine": 308,
+        "startChar": 6,
+        "endLine": 308,
+        "endChar": 25
+      },
+      "revId": "ca8ef53360a8fbf19fff9f337c2188d4a5510333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
