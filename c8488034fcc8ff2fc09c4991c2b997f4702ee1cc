@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c94b6ec_141ecdee",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T15:36:23Z",
+      "side": 1,
+      "message": "I\u0027d call this ReadInode for consistency (but given that this passed TH maybe do that in the next patch)",
+      "range": {
+        "startLine": 481,
+        "startChar": 6,
+        "endLine": 481,
+        "endChar": 9
+      },
+      "revId": "c8488034fcc8ff2fc09c4991c2b997f4702ee1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "586c30f0_2a1a1d62",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T15:36:23Z",
+      "side": 1,
+      "message": "Add a TODO, we should batch these and have one posttask in total, right now this is going to be one per cpu.",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 33
+      },
+      "revId": "c8488034fcc8ff2fc09c4991c2b997f4702ee1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
