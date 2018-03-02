@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7177489c_0266fcb2",
+        "filename": "include/perfetto/ipc/service.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T17:01:50Z",
+      "side": 1,
+      "message": "add a comment explaining that this is a pointer because needs to be owned by the Service\u0027s ClientConnection, as keeping it per-service instance would make it too unreliable, as two different clients will overwrite each other\u0027s fd.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 33
+      },
+      "revId": "07e86178ad3ec0b8203acf4439a843b193239ddb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

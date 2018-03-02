@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d0d938c_f48fb7df",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T17:01:50Z",
+      "side": 1,
+      "message": "I\u0027d move this comment on the actual pointer in service.h",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 53
+      },
+      "revId": "4e8a8654a5853669711e4325a9e1cb6f291924a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff88cf5_116c5e1a",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T17:01:50Z",
+      "side": 1,
+      "message": "I think you can undo these changes? there is no need anymore to std::move clientinfo.\nAlso I think |sock| going to be invalid here, because of the erase()",
+      "range": {
+        "startLine": 265,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 50
+      },
+      "revId": "4e8a8654a5853669711e4325a9e1cb6f291924a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
