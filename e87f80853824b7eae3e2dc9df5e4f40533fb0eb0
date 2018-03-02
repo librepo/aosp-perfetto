@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c65d755_0ecaafdf",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-02T14:22:26Z",
+      "side": 1,
+      "message": "This is the right code but we need to put it somewhere slightly different, unlike in the process tree case we can\u0027t send all the inode metadata up front (it we be too big) and CreateInodeFileMapDataSourceInstance is called once at the beginning of the trace. Instead we need to send it as we go along. We can do what CreateFtraceDataSourceInstance does and create a new object which will persist until the matching TearDownDataSourceInstance.\n\nSo concretely:\n1) Let\u0027s create a new class named: InodeFileMapDataSource\n2) It should have a method named OnInodes() (or something)\n3) We\u0027ll create an instance of this class in CreateInodeFileMapDataSourceInstance\n4) We\u0027ll have to add a new property std::map\u003cDataSourceInstanceID, std::unique_ptr\u003cInodeFileMapDataSource\u003e\u003e to ProbesProducer store the InodeFileMapDataSource.\n5) In CreateInodeFileMapDataSourceInstance we\u0027ll emplace into the new property (see line 147).\n6) In TearDownDataSourceInstance we should erase from the new map.\n\nThe code in this method from line 157 and below should be moved to OnInodes.\n\nThis way at any point during tracing when we see a new inode we\u0027ll be able to call OnInodes\nto add the metadata for it to the trace. (I\u0027ll write some code to do that at the right moment).",
+      "revId": "e87f80853824b7eae3e2dc9df5e4f40533fb0eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
