@@ -425,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "16107c35_10dbbf92",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-02T10:58:08Z",
+      "side": 1,
+      "message": "Fair enough -- in the meantime we could drop an UNLIKELY in here.",
+      "parentUuid": "1313b5cd_e0c82f8d",
+      "range": {
+        "startLine": 207,
+        "startChar": 9,
+        "endLine": 207,
+        "endChar": 19
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "973dac01_feb5fe04",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 18
@@ -469,6 +493,30 @@
       "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae94b906_414b221f",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-02T10:58:08Z",
+      "side": 1,
+      "message": "Ah good point, didn\u0027t notice that. I was thinking if a release mode check is also needed but probably not since the index is guaranteed to be correct.",
+      "parentUuid": "b0e470a3_88c44d69",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 17
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -707,6 +755,30 @@
     },
     {
       "key": {
+        "uuid": "1cd17a04_0da99af0",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-02T10:58:08Z",
+      "side": 1,
+      "message": "Right, it just bothers me a little that that one isn\u0027t actually trusted. I can\u0027t think of an actual exploit here, but this does let you access memory you don\u0027t technically own. I\u0027m thinking of a case where the packet is crafted in a way that the padding at the end becomes the value of a field (e.g, uid \u003d 0), but since we do validation after reading from the TraceBuffer this doesn\u0027t actually let you do naughty things. Food for thought.",
+      "parentUuid": "3a103604_80759e84",
+      "range": {
+        "startLine": 552,
+        "startChar": 71,
+        "endLine": 552,
+        "endChar": 75
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "947633f0_1058094d",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 18
@@ -798,6 +870,30 @@
       "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ae25653_404f2d37",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-02T10:58:08Z",
+      "side": 1,
+      "message": "Ah, that\u0027s true.",
+      "parentUuid": "b334dd75_ca789702",
+      "range": {
+        "startLine": 565,
+        "startChar": 37,
+        "endLine": 565,
+        "endChar": 38
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -1318,6 +1414,30 @@
     },
     {
       "key": {
+        "uuid": "d70c987e_68f71d46",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-02T10:58:08Z",
+      "side": 1,
+      "message": "Sounds good -- it\u0027s much clearer after reading the tests.",
+      "parentUuid": "089be341_986af3cd",
+      "range": {
+        "startLine": 159,
+        "startChar": 7,
+        "endLine": 159,
+        "endChar": 16
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90698577_1450e974",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -1400,6 +1520,30 @@
       "side": 1,
       "message": "But then you\u0027d read first ChunkMeta wihtout context to discover the rationale only later.",
       "parentUuid": "7b2dc372_7a50d1d6",
+      "range": {
+        "startLine": 246,
+        "startChar": 15,
+        "endLine": 246,
+        "endChar": 20
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afadd696_55e9f87b",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-02T10:58:08Z",
+      "side": 1,
+      "message": "Fair enough, this works.",
+      "parentUuid": "d5879ce3_b123e86c",
       "range": {
         "startLine": 246,
         "startChar": 15,
@@ -1503,6 +1647,30 @@
       "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f3a361_1cdc17d6",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-02T10:58:08Z",
+      "side": 1,
+      "message": "Ah, I always thought those rules were a bit arbitrary.",
+      "parentUuid": "3c6fd533_fa326224",
+      "range": {
+        "startLine": 273,
+        "startChar": 40,
+        "endLine": 273,
+        "endChar": 45
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -1929,6 +2097,30 @@
     },
     {
       "key": {
+        "uuid": "73fff3a5_1a23a5ff",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-02T10:58:08Z",
+      "side": 1,
+      "message": "Ah hmm, I was thinking the size embedded in the chunk isn\u0027t trusted so keeping this bit of data around might be important, but maybe it doesn\u0027t really matter?",
+      "parentUuid": "99381283_e2fd03b0",
+      "range": {
+        "startLine": 435,
+        "startChar": 27,
+        "endLine": 435,
+        "endChar": 32
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ae68a0f_677df882",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 18
@@ -2140,6 +2332,30 @@
     },
     {
       "key": {
+        "uuid": "5145fcdd_9aabc8ca",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-02T10:58:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d46b22e_9b352f86",
+      "range": {
+        "startLine": 475,
+        "startChar": 7,
+        "endLine": 475,
+        "endChar": 10
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e3286ff_c5a2f51f",
         "filename": "src/tracing/core/trace_buffer_unittest.cc",
         "patchSetId": 18
@@ -2184,6 +2400,30 @@
       "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72c5f609_201b71aa",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-02T10:58:08Z",
+      "side": 1,
+      "message": "Good, just wanted to double-check we are also testing non-optimal sizes too.",
+      "parentUuid": "35203517_606ac68a",
+      "range": {
+        "startLine": 207,
+        "startChar": 33,
+        "endLine": 207,
+        "endChar": 36
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
