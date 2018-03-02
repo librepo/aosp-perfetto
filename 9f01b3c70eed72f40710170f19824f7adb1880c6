@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2d375015_102f137a",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T22:00:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efdf8d9c_74a4b65a",
+      "range": {
+        "startLine": 295,
+        "startChar": 22,
+        "endLine": 295,
+        "endChar": 44
+      },
+      "revId": "9f01b3c70eed72f40710170f19824f7adb1880c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e14ec255_f9061237",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-02T15:58:28Z",
       "side": 1,
       "message": "Made this check more lax by mistake?",
+      "range": {
+        "startLine": 297,
+        "startChar": 4,
+        "endLine": 297,
+        "endChar": 6
+      },
+      "revId": "9f01b3c70eed72f40710170f19824f7adb1880c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2fdbd49_374c77dc",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T22:00:33Z",
+      "side": 1,
+      "message": "ah good catch yes. Fixed the Malicious_PatchOutOfBounds test so would have spotted this.",
+      "parentUuid": "e14ec255_f9061237",
       "range": {
         "startLine": 297,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "043d3714_92dc2e70",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T22:00:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a911e1b2_ec870024",
+      "range": {
+        "startLine": 315,
+        "startChar": 9,
+        "endLine": 315,
+        "endChar": 26
+      },
+      "revId": "9f01b3c70eed72f40710170f19824f7adb1880c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5001ece1_32d54995",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "301d329d_e1129237",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T22:00:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5001ece1_32d54995",
+      "range": {
+        "startLine": 142,
+        "startChar": 54,
+        "endLine": 142,
+        "endChar": 77
+      },
+      "revId": "9f01b3c70eed72f40710170f19824f7adb1880c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d24b155_d1510a9a",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "9f01b3c70eed72f40710170f19824f7adb1880c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e365446_262db507",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T22:00:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d24b155_d1510a9a",
+      "range": {
+        "startLine": 170,
+        "startChar": 34,
+        "endLine": 170,
+        "endChar": 37
+      },
+      "revId": "9f01b3c70eed72f40710170f19824f7adb1880c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
