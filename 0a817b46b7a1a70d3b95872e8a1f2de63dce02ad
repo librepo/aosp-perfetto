@@ -449,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "36be1479_b992bdc4",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T11:05:07Z",
+      "side": 1,
+      "message": "Ack. lemme do that in the next CL, so I don\u0027t lose the tree-hug",
+      "parentUuid": "16107c35_10dbbf92",
+      "range": {
+        "startLine": 207,
+        "startChar": 9,
+        "endLine": 207,
+        "endChar": 19
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "973dac01_feb5fe04",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 18
@@ -767,6 +791,30 @@
       "side": 1,
       "message": "Right, it just bothers me a little that that one isn\u0027t actually trusted. I can\u0027t think of an actual exploit here, but this does let you access memory you don\u0027t technically own. I\u0027m thinking of a case where the packet is crafted in a way that the padding at the end becomes the value of a field (e.g, uid \u003d 0), but since we do validation after reading from the TraceBuffer this doesn\u0027t actually let you do naughty things. Food for thought.",
       "parentUuid": "3a103604_80759e84",
+      "range": {
+        "startLine": 552,
+        "startChar": 71,
+        "endLine": 552,
+        "endChar": 75
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35ce3136_aa6d25c3",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T11:05:07Z",
+      "side": 1,
+      "message": "\u003e Right, it just bothers me a little that that one isn\u0027t actually trusted. I can\u0027t think of an actual exploit here, but this does let you access memory you don\u0027t technically own. \nHmm in any case that is memory that was owned by the same Producer no?\n\n\u003e . I\u0027m thinking of a case where the packet is crafted in a way that the padding at the end becomes the value of a field (e.g, uid \u003d 0), but since we do validation after reading from the TraceBuffer this doesn\u0027t actually let you do naughty things\nYeah but we have the general problem that all the content of the packet is untrusted, so using the padding is a minor benefit when you can craft the rest.\nAlso, the rest of the memory is really just memory that is always owned by the producer. There is no memory going in the service -\u003e producer direction that could leak data.",
+      "parentUuid": "1cd17a04_0da99af0",
       "range": {
         "startLine": 552,
         "startChar": 71,
@@ -2109,6 +2157,30 @@
       "side": 1,
       "message": "Ah hmm, I was thinking the size embedded in the chunk isn\u0027t trusted so keeping this bit of data around might be important, but maybe it doesn\u0027t really matter?",
       "parentUuid": "99381283_e2fd03b0",
+      "range": {
+        "startLine": 435,
+        "startChar": 27,
+        "endLine": 435,
+        "endChar": 32
+      },
+      "revId": "0a817b46b7a1a70d3b95872e8a1f2de63dce02ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c590640_c82741dd",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-02T11:05:07Z",
+      "side": 1,
+      "message": "the size of the chunk itself is trusted. I mean, it is bound checked and the worst the producer can do is give a 4k page full of nonsense. THe size of each packet/fragment is untrusted, but again we are able to tell whether it\u0027s in bounds or not.",
+      "parentUuid": "73fff3a5_1a23a5ff",
       "range": {
         "startLine": 435,
         "startChar": 27,
