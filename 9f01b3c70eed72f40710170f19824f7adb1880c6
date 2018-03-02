@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d24b155_d1510a9a",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-02T14:53:59Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 170,
+        "startChar": 34,
+        "endLine": 170,
+        "endChar": 37
+      },
+      "revId": "9f01b3c70eed72f40710170f19824f7adb1880c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
