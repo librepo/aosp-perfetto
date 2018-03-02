@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97bc5359_d5021674",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-02T10:27:21Z",
+      "side": 1,
+      "message": "shm_page_size_kb\n\nLet\u0027s add a comment, something like:\n// Page size for the shared memory buffer.\n// Should be a multiple of 4 and a divisor of size_kb.\n\nAlso should be optional.",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "98b63b1367e813e0b1cc233bcd927b2f4494e24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37c0178_94ea838d",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-02T10:27:21Z",
+      "side": 1,
+      "message": "We should write the units in the name where possible to reduce the chances of messing up later. (One of my least good moments was overcounting the memory chrome used by 1024x because I thought something was in bytes when it was in kb...) \n\nSo this could be: max_shm_size_kb",
+      "range": {
+        "startLine": 96,
+        "startChar": 18,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "98b63b1367e813e0b1cc233bcd927b2f4494e24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52a63bd4_d1373e93",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-02T10:27:21Z",
+      "side": 1,
+      "message": "Maybe we won\u0027t need this after: https://b.corp.google.com/issues/73625179 lets sync with fmayer",
+      "range": {
+        "startLine": 98,
+        "startChar": 18,
+        "endLine": 98,
+        "endChar": 39
+      },
+      "revId": "98b63b1367e813e0b1cc233bcd927b2f4494e24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c9ae82_4f1f7057",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-02T10:27:21Z",
+      "side": 1,
+      "message": "There is actually a \"// TODO: uint32 page_size \u003d 2;\" at the top of this file so I think we can use that one.",
+      "range": {
+        "startLine": 100,
+        "startChar": 18,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "98b63b1367e813e0b1cc233bcd927b2f4494e24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
