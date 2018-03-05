@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e41dcaad_9b1d539d",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T10:32:28Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "2fc5e21c0f145042739ff140219413c81c047399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7fcb683_ff89cfa1",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T10:32:28Z",
+      "side": 1,
+      "message": "not a huge deal but I realized only now: maybe those (this and AddInode) shouldn\u0027t be templates because the type is known beforehand?",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 23
+      },
+      "revId": "2fc5e21c0f145042739ff140219413c81c047399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb98c29_f282886d",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T10:32:28Z",
+      "side": 1,
+      "message": "32",
+      "range": {
+        "startLine": 370,
+        "startChar": 28,
+        "endLine": 370,
+        "endChar": 36
+      },
+      "revId": "2fc5e21c0f145042739ff140219413c81c047399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33f3d9ba_2fc708b1",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T10:32:28Z",
+      "side": 1,
+      "message": "Add a comment saying that this is a speculative optimization aginst repated pids, as a tradeoff to keep insertion fast without requiring the complexity of a set",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 11
+      },
+      "revId": "2fc5e21c0f145042739ff140219413c81c047399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
