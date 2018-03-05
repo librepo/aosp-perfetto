@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c74cb04_95ddb501",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T10:39:16Z",
+      "side": 1,
+      "message": "I\u0027d probably just call it AtraceWrapper, for clarity, until we need to execute something else.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "9fc1ac4ba79495b3860ff321d38fdf5d87d8e6f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d82a06c_528947dd",
+        "filename": "src/ftrace_reader/ftrace_config_muxer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T10:39:16Z",
+      "side": 1,
+      "message": "honestly I think this Wrapper  should be just a function pointer\n\nsomething like\n#include \u003ctype_traits\u003e\n\nusing AtraceExecFunction \u003d std::add_pointer\u003cbool(const std::vector\u003cstd::string\u003e\u0026/*args*/)\u003e::type;\n\nor if you prefer the C-style\nusing AtraceExecFunction \u003d bool (*) (const std::vector\u003cstd::string\u003e\u0026/*args*/);\n\n\nput that in here, and you can avoid the full wrapper.cc/h class",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 16
+      },
+      "revId": "9fc1ac4ba79495b3860ff321d38fdf5d87d8e6f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
