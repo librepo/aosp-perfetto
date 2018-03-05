@@ -16,6 +16,24 @@
       "revId": "e87f80853824b7eae3e2dc9df5e4f40533fb0eb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a68b4324_22592be6",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-05T12:11:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c65d755_0ecaafdf",
+      "revId": "e87f80853824b7eae3e2dc9df5e4f40533fb0eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
