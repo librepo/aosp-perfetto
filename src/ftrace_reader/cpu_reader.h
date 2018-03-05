@@ -110,12 +110,21 @@ class CpuReader {
   }
 
   template <typename T>
-  static void AddInode(const uint8_t* start,
-                       size_t field_id,
-                       protozero::Message* out,
-                       FtraceMetadata* metadata) {
+  static void ReadInode(const uint8_t* start,
+                        size_t field_id,
+                        protozero::Message* out,
+                        FtraceMetadata* metadata) {
     T t = ReadIntoVarInt<T>(start, field_id, out);
     metadata->inodes.push_back(t);
+  }
+
+  template <typename T>
+  static void ReadPid(const uint8_t* start,
+                      size_t field_id,
+                      protozero::Message* out,
+                      FtraceMetadata* metadata) {
+    T t = ReadIntoVarInt<T>(start, field_id, out);
+    metadata->AddPid(t);
   }
 
   // Iterate through every file in the current directory and check if the inode
