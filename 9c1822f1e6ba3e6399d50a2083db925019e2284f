@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0a8c72e_57fc6dc6",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T10:59:09Z",
+      "side": 1,
+      "message": "nobody -\u003e \"with the same uid of the tracing service\"",
+      "range": {
+        "startLine": 96,
+        "startChar": 46,
+        "endLine": 96,
+        "endChar": 52
+      },
+      "revId": "9c1822f1e6ba3e6399d50a2083db925019e2284f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53eb247_88442bec",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T10:59:09Z",
+      "side": 1,
+      "message": "should this be an enum with SET/CLEAR, where the default is DO_NOTHING?\nOtherwise once enabled this cannot be taken back until reboot (so if we enable that by accident we are screwed).",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "9c1822f1e6ba3e6399d50a2083db925019e2284f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b56992_2d906e42",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T10:59:09Z",
+      "side": 1,
+      "message": "I think this should be geteuid (\"+e\"). Not sure if init changes also the real user id, but I think we should look at the effective one here.",
+      "range": {
+        "startLine": 89,
+        "startChar": 31,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "9c1822f1e6ba3e6399d50a2083db925019e2284f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b09047_f687f503",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T10:59:09Z",
+      "side": 1,
+      "message": "I think this logic really belongs to ProducerIPCService::InitializeConnection.\nHere doesn\u0027t have any more effect than just not specifying a producer in the trace config.\nI think once there you could also list all the clients and implement (but I\u0027d do as a separate CL) a force disconnect of existing ones not matching the uid.",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 3
+      },
+      "revId": "9c1822f1e6ba3e6399d50a2083db925019e2284f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
