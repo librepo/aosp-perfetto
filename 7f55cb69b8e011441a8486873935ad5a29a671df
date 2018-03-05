@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03a55569_7a3fd65f",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T12:31:26Z",
+      "side": 1,
+      "message": "will happen in the next CL",
+      "range": {
+        "startLine": 713,
+        "startChar": 4,
+        "endLine": 713,
+        "endChar": 59
+      },
+      "revId": "7f55cb69b8e011441a8486873935ad5a29a671df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b859279_05b0b73c",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T12:31:26Z",
+      "side": 1,
+      "message": "FYI: I\u0027m going to change all this logic in the next CL an just use the new TraceBuffer",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 72
+      },
+      "revId": "7f55cb69b8e011441a8486873935ad5a29a671df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
