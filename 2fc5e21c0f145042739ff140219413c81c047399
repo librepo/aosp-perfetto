@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1da85b71_2e210f66",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-05T11:47:12Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "e41dcaad_9b1d539d",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "2fc5e21c0f145042739ff140219413c81c047399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7fcb683_ff89cfa1",
         "filename": "src/ftrace_reader/cpu_reader.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-05T10:32:28Z",
       "side": 1,
       "message": "not a huge deal but I realized only now: maybe those (this and AddInode) shouldn\u0027t be templates because the type is known beforehand?",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 23
+      },
+      "revId": "2fc5e21c0f145042739ff140219413c81c047399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e9bfa72_7323a795",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-05T11:47:12Z",
+      "side": 1,
+      "message": "I think the AddInode one has to be a template (on some systems they are 32bit and on others 64bit) but I changed AddPid.",
+      "parentUuid": "a7fcb683_ff89cfa1",
       "range": {
         "startLine": 121,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "290b4957_dc880944",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-05T11:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eb98c29_f282886d",
+      "range": {
+        "startLine": 370,
+        "startChar": 28,
+        "endLine": 370,
+        "endChar": 36
+      },
+      "revId": "2fc5e21c0f145042739ff140219413c81c047399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33f3d9ba_2fc708b1",
         "filename": "src/ftrace_reader/ftrace_controller.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "2fc5e21c0f145042739ff140219413c81c047399",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e8d9598_00e46cf7",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-05T11:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33f3d9ba_2fc708b1",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 11
+      },
+      "revId": "2fc5e21c0f145042739ff140219413c81c047399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
