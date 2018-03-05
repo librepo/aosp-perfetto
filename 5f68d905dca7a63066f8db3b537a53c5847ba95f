@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3281352b_cd026693",
+        "filename": "protos/perfetto/perfetto_cmd/perfetto_cmd_state.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T11:56:02Z",
+      "side": 1,
+      "message": "I\u0027d put this proto in src/perfetto_cmd, next to the cc file, similarly to what we do with the ipc\u0027s src/ipc/wire_protocol.proto. This is an implementation detail and not something that we should expose as a public protobuf.",
+      "revId": "5f68d905dca7a63066f8db3b537a53c5847ba95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e3d065_1b4da417",
+        "filename": "protos/perfetto/perfetto_cmd/perfetto_cmd_state.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T11:56:02Z",
+      "side": 1,
+      "message": "this is total since first_trace_timestamp right? (maybe add as a comment)",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "5f68d905dca7a63066f8db3b537a53c5847ba95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3aaa43d_b8646cce",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T11:56:02Z",
+      "side": 1,
+      "message": "no-guardrails is the usual pattern for cmdline switch, it\u0027s also shorter.\n\nAlso I\u0027d write in the comments \"Ignore guardrails automatically used triggered by --dropbox (for testing)\"",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 21
+      },
+      "revId": "5f68d905dca7a63066f8db3b537a53c5847ba95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c287e30_428c9940",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T11:56:02Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 75,
+        "startChar": 33,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "5f68d905dca7a63066f8db3b537a53c5847ba95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bafc75a_3044f33e",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T11:56:02Z",
+      "side": 1,
+      "message": "you can just do: state-\u003e ParseFromArray(buf, bytes)",
+      "range": {
+        "startLine": 358,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 48
+      },
+      "revId": "5f68d905dca7a63066f8db3b537a53c5847ba95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "379986e0_4d835f3b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T11:56:02Z",
+      "side": 1,
+      "message": "same here, just state.SerializeToArray",
+      "range": {
+        "startLine": 366,
+        "startChar": 1,
+        "endLine": 369,
+        "endChar": 17
+      },
+      "revId": "5f68d905dca7a63066f8db3b537a53c5847ba95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d472617_5782500d",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-05T11:56:02Z",
+      "side": 1,
+      "message": "I\u0027d call this RateLimiter and put this in its own class under src/perfetto_cmd/rate_limiter.h/cc\nand leave perfetto_cmd as-is, and then just unittest this class.\nIf we want a full e2e test that should be in the integration test. unittesting perfetto_cmd seems a bit too in the middle and requires you to add extra complexity (the delegate stuff)",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "5f68d905dca7a63066f8db3b537a53c5847ba95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
