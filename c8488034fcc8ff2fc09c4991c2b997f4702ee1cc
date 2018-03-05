@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cb193753_616438d5",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-05T10:36:35Z",
+      "side": 1,
+      "message": "Done in next patch, thanks!",
+      "parentUuid": "2c94b6ec_141ecdee",
+      "range": {
+        "startLine": 481,
+        "startChar": 6,
+        "endLine": 481,
+        "endChar": 9
+      },
+      "revId": "c8488034fcc8ff2fc09c4991c2b997f4702ee1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "586c30f0_2a1a1d62",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "c8488034fcc8ff2fc09c4991c2b997f4702ee1cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89bee292_f9658d2f",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-05T10:36:35Z",
+      "side": 1,
+      "message": "Done in follow up.",
+      "parentUuid": "586c30f0_2a1a1d62",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 33
+      },
+      "revId": "c8488034fcc8ff2fc09c4991c2b997f4702ee1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
