@@ -47,6 +47,9 @@ class ProbesProducer : public Producer {
                                       const DataSourceConfig& source_config);
   void CreateProcessStatsDataSourceInstance(
       const DataSourceConfig& source_config);
+  void CreateInodeFileMapDataSourceInstance(
+      DataSourceInstanceID id,
+      const DataSourceConfig& source_config);
 
   void OnMetadata(const FtraceMetadata& metadata);
 
@@ -81,6 +84,21 @@ class ProbesProducer : public Producer {
     base::WeakPtrFactory<SinkDelegate> weak_factory_;
   };
 
+  class InodeFileMapDataSource {
+   public:
+    explicit InodeFileMapDataSource(std::unique_ptr<TraceWriter> writer);
+    ~InodeFileMapDataSource();
+
+    void WriteInodes(const FtraceMetadata& metadata);
+
+   private:
+    std::unique_ptr<TraceWriter> writer_;
+
+    // Keep this after the TraceWriter because TracePackets must not outlive
+    // their originating writer.
+    TraceWriter::TracePacketHandle trace_packet_;
+  };
+
   enum State {
     kNotStarted = 0,
     kNotConnected,
@@ -103,6 +121,8 @@ class ProbesProducer : public Producer {
   std::map<DataSourceInstanceID, std::string> instances_;
   std::map<DataSourceInstanceID, std::unique_ptr<SinkDelegate>> delegates_;
   std::map<DataSourceInstanceID, base::Watchdog::Timer> watchdogs_;
+  std::map<DataSourceInstanceID, std::unique_ptr<InodeFileMapDataSource>>
+      file_map_sources_;
 };
 }  // namespace perfetto
 
