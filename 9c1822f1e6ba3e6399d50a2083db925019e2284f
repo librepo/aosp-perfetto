@@ -211,6 +211,30 @@
       "revId": "9c1822f1e6ba3e6399d50a2083db925019e2284f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d517bec_ca8aac5e",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-05T12:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd1cf440_74d62da5",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 3
+      },
+      "revId": "9c1822f1e6ba3e6399d50a2083db925019e2284f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
