@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "289586d9_a6573ffc",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-05T11:41:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a8c72e_57fc6dc6",
+      "range": {
+        "startLine": 96,
+        "startChar": 46,
+        "endLine": 96,
+        "endChar": 52
+      },
+      "revId": "9c1822f1e6ba3e6399d50a2083db925019e2284f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b53eb247_88442bec",
         "filename": "protos/perfetto/config/trace_config.proto",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "9c1822f1e6ba3e6399d50a2083db925019e2284f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eadcc38_0efafb29",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-05T11:41:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b53eb247_88442bec",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "9c1822f1e6ba3e6399d50a2083db925019e2284f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fe784dab_6a753efd",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-05T11:41:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14b56992_2d906e42",
+      "range": {
+        "startLine": 89,
+        "startChar": 31,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "9c1822f1e6ba3e6399d50a2083db925019e2284f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60b09047_f687f503",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "9c1822f1e6ba3e6399d50a2083db925019e2284f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec7d822_0d56d4c0",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-05T11:41:53Z",
+      "side": 1,
+      "message": "The logic above in ConnectProducer causes InitializeConnection to fail, so that case is already covered. I can remove this logic.",
+      "parentUuid": "60b09047_f687f503",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 3
+      },
+      "revId": "9c1822f1e6ba3e6399d50a2083db925019e2284f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
