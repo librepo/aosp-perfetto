@@ -77,6 +77,8 @@ void ProbesProducer::OnConnect() {
   inode_map_descriptor.set_name(kInodeFileMapSourceName);
   endpoint_->RegisterDataSource(inode_map_descriptor,
                                 [](DataSourceInstanceID) {});
+
+  CreateInodeMap("/system/", &system_inodes_);
 }
 
 void ProbesProducer::OnDisconnect() {
@@ -164,7 +166,7 @@ void ProbesProducer::CreateInodeFileMapDataSourceInstance(
   auto trace_writer = endpoint_->CreateTraceWriter(
       static_cast<BufferID>(source_config.target_buffer()));
   auto file_map_source = std::unique_ptr<InodeFileMapDataSource>(
-      new InodeFileMapDataSource(std::move(trace_writer)));
+      new InodeFileMapDataSource(&system_inodes_, std::move(trace_writer)));
   file_map_sources_.emplace(id, std::move(file_map_source));
   AddWatchdogsTimer(id, source_config);
 }
@@ -198,6 +200,44 @@ void ProbesProducer::CreateProcessStatsDataSourceInstance(
         }
       });
   trace_packet->Finalize();
+}
+
+// static
+void ProbesProducer::CreateInodeMap(
+    const std::string& root_directory,
+    std::map<dev_t, BlockDeviceMapValue>* block_device_map) {
+  std::queue<std::string> queue;
+  queue.push(root_directory);
+  while (!queue.empty()) {
+    struct dirent* entry;
+    std::string filepath = queue.front();
+    filepath += "/";
+    DIR* dir = opendir(queue.front().c_str());
+    queue.pop();
+    if (dir == nullptr)
+      continue;
+    while ((entry = readdir(dir)) != nullptr) {
+      std::string filename = entry->d_name;
+      if (filename.compare(".") == 0 || filename.compare("..") == 0)
+        continue;
+      ino_t inode_number = entry->d_ino;
+      // TODO(azappone): set block device id with lstat
+      dev_t block_device_id = 0;
+      BlockDeviceMapValue inode_map;
+      auto block_device_data = block_device_map->find(block_device_id);
+      if (block_device_data != block_device_map->end())
+        inode_map = block_device_data->second;
+      Type type = protos::pbzero::InodeFileMap_Entry_Type_UNKNOWN;  // Default
+      if (entry->d_type == DT_REG)
+        type = protos::pbzero::InodeFileMap_Entry_Type_FILE;
+      else if (entry->d_type == DT_DIR)
+        type = protos::pbzero::InodeFileMap_Entry_Type_DIRECTORY;
+      inode_map[inode_number].first = type;
+      inode_map[inode_number].second.emplace(filepath + filename);
+      (*block_device_map)[block_device_id] = inode_map;
+    }
+    closedir(dir);
+  }
 }
 
 void ProbesProducer::TearDownDataSourceInstance(DataSourceInstanceID id) {
@@ -278,8 +318,10 @@ void ProbesProducer::SinkDelegate::OnInodes(
 }
 
 ProbesProducer::InodeFileMapDataSource::InodeFileMapDataSource(
+    std::map<dev_t, BlockDeviceMapValue>* file_system_inodes,
     std::unique_ptr<TraceWriter> writer)
-    : writer_(std::move(writer)) {}
+    : file_system_inodes_(std::move(file_system_inodes)),
+      writer_(std::move(writer)) {}
 
 ProbesProducer::InodeFileMapDataSource::~InodeFileMapDataSource() = default;
 
@@ -287,12 +329,21 @@ void ProbesProducer::InodeFileMapDataSource::WriteInodes(
     const FtraceMetadata& metadata) {
   auto trace_packet = writer_->NewTracePacket();
   auto inode_file_map = trace_packet->set_inode_file_map();
-  // TODO(azappone): Add block_device_id and mount_points
+  // TODO(azappone): Get block_device_id and mount_points & add to the proto
+  uint64_t block_device_id = 0;
   auto inodes = metadata.inodes;
   for (const auto& inode : inodes) {
     auto* entry = inode_file_map->add_entries();
     entry->set_inode_number(inode);
-    // TODO(azappone): Add resolving filepaths and type
+    auto block_device_map = file_system_inodes_->find(block_device_id);
+    if (block_device_map != file_system_inodes_->end()) {
+      auto inode_map = block_device_map->second.find(inode);
+      if (inode_map != block_device_map->second.end()) {
+        entry->set_type(inode_map->second.first);
+        for (const auto& path : inode_map->second.second)
+          entry->add_paths(path.c_str());
+      }
+    }
   }
   trace_packet->Finalize();
 }
