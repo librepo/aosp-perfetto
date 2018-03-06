@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ae6113a_6e4ba8f4",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-06T11:31:07Z",
+      "side": 1,
+      "message": "I think this is more readable if you:\n\nif (!thread_.joinable()) {\n  PERFETTO_DCHECK(quit_);\n  return;\n}\n\n{\n std::lock_guard\u003cstd::mutex\u003e guard(mutex_);\n ...\n quit_ \u003d true\n}\njoin...",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "51ba7a198a6b247ad346e0cca56d0105190f5f6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f49b1d99_fec2b382",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-06T11:31:07Z",
+      "side": 1,
+      "message": "I\u0027d still do these under the lock, otherwise the compiler is allowed to move the write after starting the thread, creating a race. I won\u0027t bother even releasing the lock before the thread starts.You can simplify all those ifdef in this way, and have a",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "51ba7a198a6b247ad346e0cca56d0105190f5f6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
