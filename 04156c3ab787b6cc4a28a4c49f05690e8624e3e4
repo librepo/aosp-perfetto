@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dd422e2_ccfd5bcd",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-06T11:36:13Z",
+      "side": 1,
+      "message": "I think this should be #if !...BUILD_WITH_CHROME, or this might have funny side effects in chrome.",
+      "range": {
+        "startLine": 605,
+        "startChar": 0,
+        "endLine": 605,
+        "endChar": 2
+      },
+      "revId": "04156c3ab787b6cc4a28a4c49f05690e8624e3e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
