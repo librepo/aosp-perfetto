@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2824d27_185e2010",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-06T17:06:44Z",
+      "side": 1,
+      "message": "I think if you put this into the private: section of ProbesProducer you can also use it in the declarations.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "d1a74e0ed4aaec520ba95eaf9b06d96007b37f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e5e5671_578d7262",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-06T17:06:44Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 39
+      },
+      "revId": "d1a74e0ed4aaec520ba95eaf9b06d96007b37f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5122c97_7b5019fb",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-06T17:06:44Z",
+      "side": 1,
+      "message": "\u0026system_inodes_. no point moving pointers.",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 34
+      },
+      "revId": "d1a74e0ed4aaec520ba95eaf9b06d96007b37f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e009ccb_61c4de3a",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-06T17:06:44Z",
+      "side": 1,
+      "message": "this does not work.\n\nstd::map::emplace:\n\nReturns a pair consisting of an iterator to the inserted element, or the already-existing element if no insertion happened, and a bool denoting whether the insertion took place. True for Insertion, False for No Insertion.\n\n\nWhat I think you want for all of this (starting from auto inode_data \u003d … up until the closedir) is\n\ninode_map[key].first \u003d type;\ninode_map[key].second.emplace(filepath + filename);",
+      "revId": "d1a74e0ed4aaec520ba95eaf9b06d96007b37f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e1b2832_ee8ea33a",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-06T17:06:44Z",
+      "side": 1,
+      "message": "static.",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 6
+      },
+      "revId": "d1a74e0ed4aaec520ba95eaf9b06d96007b37f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
