@@ -22,6 +22,30 @@
       "revId": "5d08e9c7e6bf2a49f110aa34f0b974df788ac285",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17df94a5_99ae67bd",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-06T16:07:40Z",
+      "side": 0,
+      "message": "yup I think this is not worth it, especially if we just copy chunks over",
+      "parentUuid": "eb8780c9_7273567f",
+      "range": {
+        "startLine": 271,
+        "startChar": 12,
+        "endLine": 271,
+        "endChar": 18
+      },
+      "revId": "5d08e9c7e6bf2a49f110aa34f0b974df788ac285",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

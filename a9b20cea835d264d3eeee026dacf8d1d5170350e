@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "64314e65_7750c117",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-06T16:07:40Z",
+      "side": 1,
+      "message": "intentional, not worth updating the call sites, actually might cause some weird size extension bugs. the only thing I really care is keeping the storage size of Chunk in 32 bit, so can be moved in a one word move",
+      "parentUuid": "92083159_cf5fea7b",
+      "revId": "a9b20cea835d264d3eeee026dacf8d1d5170350e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "660367dd_e0c1cf93",
         "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
         "patchSetId": 5
@@ -53,6 +71,24 @@
       "writtenOn": "2018-03-05T22:08:45Z",
       "side": 1,
       "message": "Why 32?",
+      "revId": "a9b20cea835d264d3eeee026dacf8d1d5170350e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49a622e5_aa75c7ec",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-06T16:07:40Z",
+      "side": 1,
+      "message": "No particular reason, just picked half of 64 in the \"attempt\" look, that was similarly arbitrary.\nJust want to give it a chance to resolve the lock without sleeping.",
+      "parentUuid": "5a69031d_3c9e6972",
       "revId": "a9b20cea835d264d3eeee026dacf8d1d5170350e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
