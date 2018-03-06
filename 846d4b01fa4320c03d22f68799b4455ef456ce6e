@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34549723_870178b4",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-06T14:36:10Z",
+      "side": 1,
+      "message": "make this a DLOG. If we start using this that will cause lot of spam in logcat",
+      "range": {
+        "startLine": 90,
+        "startChar": 13,
+        "endLine": 90,
+        "endChar": 17
+      },
+      "revId": "846d4b01fa4320c03d22f68799b4455ef456ce6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91ac7415_9828e5e3",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-06T14:36:10Z",
+      "side": 1,
+      "message": "not a huge deal but uid_t is unsigned. I\u0027d have cast this to unsigned long and used \"%lu\"",
+      "range": {
+        "startLine": 91,
+        "startChar": 30,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "846d4b01fa4320c03d22f68799b4455ef456ce6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d06f3748_3238d4e2",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-06T14:36:10Z",
+      "side": 1,
+      "message": "ditto DLOG",
+      "range": {
+        "startLine": 526,
+        "startChar": 4,
+        "endLine": 526,
+        "endChar": 17
+      },
+      "revId": "846d4b01fa4320c03d22f68799b4455ef456ce6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
