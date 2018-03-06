@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Hector Dearman <hjd@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Submitted-by: Anna Zappone <azappone@google.com>
+Submitted-at: Tue, 06 Mar 2018 17:02:02 +0000
+Reviewed-on: https://android-review.googlesource.com/631906
+Project: platform/external/perfetto
+Branch: refs/heads/master
