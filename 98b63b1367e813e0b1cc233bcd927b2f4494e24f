@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "27f76ed0_c3847270",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-06T11:59:57Z",
+      "side": 1,
+      "message": "Let\u0027s remove this completely. This is back from the days where I was thinking to use the SharedMemoryABI for the trace buffer (it\u0027s the case right now).\nI\u0027m moving away from that in https://android-review.googlesource.com/c/platform/external/perfetto/+/620530/21 and follow ups",
+      "parentUuid": "97bc5359_d5021674",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "98b63b1367e813e0b1cc233bcd927b2f4494e24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c37c0178_94ea838d",
         "filename": "protos/perfetto/config/trace_config.proto",
         "patchSetId": 2
