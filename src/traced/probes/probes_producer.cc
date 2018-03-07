@@ -138,9 +138,7 @@ void ProbesProducer::CreateFtraceDataSourceInstance(
 
   PERFETTO_LOG("Ftrace start (id=%" PRIu64 ", target_buf=%" PRIu32 ")", id,
                source_config.target_buffer());
-
   FtraceConfig proto_config = source_config.ftrace_config();
-
   // TODO(hjd): Static cast is bad, target_buffer() should return a BufferID.
   auto trace_writer = endpoint_->CreateTraceWriter(
       static_cast<BufferID>(source_config.target_buffer()));
@@ -213,6 +211,17 @@ void ProbesProducer::TearDownDataSourceInstance(DataSourceInstanceID id) {
     PERFETTO_DCHECK(removed == 1);
     watchdogs_.erase(id);
   }
+}
+
+void ProbesProducer::AllocateSharedMemory(
+    const TraceConfig::ProducerConfig& config,
+    const int& shmem_fd) {
+  // TODO(taylori) Do I need this?
+}
+
+void ProbesProducer::TearDownSharedMemory(
+    const TraceConfig::ProducerConfig& config) {
+  // TODO(taylori) Do I need this?
 }
 
 void ProbesProducer::ConnectWithRetries(const char* socket_name,
