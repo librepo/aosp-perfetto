@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2840cb2b_a5fadb3a",
+        "filename": "src/filesystem/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:54:48Z",
+      "side": 1,
+      "message": "Move this into src/traced/probes/. src/filesystem is too generic and confusing.",
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fd6df49_a392f607",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:54:48Z",
+      "side": 1,
+      "message": "this file is called inode.cc but has nothing to do with inodes and contains only a ParseMounts function. Call it fs_utils.cc or fs_mounts.cc",
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4dcf659_58a5653e",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:54:48Z",
+      "side": 1,
+      "message": "plz let\u0027s avoid C++ streams as much as we can unless they give a clear benefit. \nWe already found in the past that they splatter the codebase with tons of generated code.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84295a86_b7f49eb7",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:54:48Z",
+      "side": 1,
+      "message": "+map",
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5a27278_d8797dfe",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:54:48Z",
+      "side": 1,
+      "message": "char kMountsPath[]",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4de9b664_761690f2",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:54:48Z",
+      "side": 1,
+      "message": "I think we now hit the \"three strikes and you refactor\" threshold:\n1) FtraceProcfs::ReadFileIntoString\n2) tools/ftrace_proto_gen/main.cc\n3) src/ftrace_reader/ftrace_procfs_integrationtest.cc\n4) perfetto_cmd/perfetto_cmd.cc\n\nLet\u0027s just have a \nstd::string ReadFile(const std::string\u0026 path) in base/file_utils.{h,cc}\n\nI\u0027d also implement it using just open(O_RDONLY) + read()  (wrap them in HANDLE_EINTR).\nThese C++ streams turned out to just generate tons of unnecessary code",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "595a0244_fc5fc276",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:54:48Z",
+      "side": 1,
+      "message": "Just use strtok_r or if you fancy wrap it into a \nStringTokenizer(char* buf) class in base (I think we have this line splitting problem in \u003e3 places also)\n\nAnd yes, stringpiece would be nice, but that\u0027s too much complexity to maintain and I don\u0027t want to end up with a diverging copy, so no stringpiece for us until we get to c++17 stringview",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e5eef2_89473ba2",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:54:48Z",
+      "side": 1,
+      "message": "PLOG something?",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
