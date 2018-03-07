@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1971b0ce_455d2851",
+        "filename": "src/tracing/core/patch_list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T14:02:22Z",
+      "side": 1,
+      "message": "nit: 2018",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "00315a0c90dc30a017e9e9efce2cc297324a869a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3818c2f0_95402e0f",
+        "filename": "src/tracing/core/patch_list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T14:02:22Z",
+      "side": 1,
+      "message": "PERFETTO_DCHECK(!list_.empty());?\nWhen empty pop_front in ub: http://en.cppreference.com/w/cpp/container/forward_list/pop_front",
+      "revId": "00315a0c90dc30a017e9e9efce2cc297324a869a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ba3d89_ffa2244e",
+        "filename": "src/tracing/core/patch_list_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T14:02:22Z",
+      "side": 1,
+      "message": "nit: 2018",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "00315a0c90dc30a017e9e9efce2cc297324a869a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
