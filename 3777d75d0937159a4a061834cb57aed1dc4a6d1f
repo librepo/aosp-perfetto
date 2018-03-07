@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8413a41c_a8c67f54",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90df33c4_6599c47e",
+      "range": {
+        "startLine": 542,
+        "startChar": 27,
+        "endLine": 542,
+        "endChar": 46
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "946b9c7a_94be7fed",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df6a1d0f_1555297d",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "946b9c7a_94be7fed",
+      "range": {
+        "startLine": 737,
+        "startChar": 7,
+        "endLine": 737,
+        "endChar": 37
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b6add11e_cbb26bf2",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb3fb72d_f8134f02",
+      "range": {
+        "startLine": 174,
+        "startChar": 57,
+        "endLine": 174,
+        "endChar": 65
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b7a12ed_418d3597",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 11
@@ -82,6 +154,30 @@
       "writtenOn": "2018-03-07T14:42:16Z",
       "side": 1,
       "message": "Returned?",
+      "range": {
+        "startLine": 175,
+        "startChar": 7,
+        "endLine": 175,
+        "endChar": 15
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2df340e_09048e61",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:59:57Z",
+      "side": 1,
+      "message": "\"to the service\"",
+      "parentUuid": "2b7a12ed_418d3597",
       "range": {
         "startLine": 175,
         "startChar": 7,
@@ -140,6 +236,54 @@
     },
     {
       "key": {
+        "uuid": "f40ecbbb_e607a656",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fee009d_f763692e",
+      "range": {
+        "startLine": 176,
+        "startChar": 21,
+        "endLine": 176,
+        "endChar": 31
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e23713f_87e549c3",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d85f969d_63b6f7e8",
+      "range": {
+        "startLine": 176,
+        "startChar": 50,
+        "endLine": 176,
+        "endChar": 59
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a34ddcc_e527e0c9",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 11
@@ -160,6 +304,30 @@
       "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ef318c_ec8b5602",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a34ddcc_e527e0c9",
+      "range": {
+        "startLine": 177,
+        "startChar": 60,
+        "endLine": 177,
+        "endChar": 62
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
