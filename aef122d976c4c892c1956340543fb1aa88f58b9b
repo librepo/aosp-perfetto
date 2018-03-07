@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "076ffe7c_cfe245ea",
+        "filename": "include/perfetto/base/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:36:24Z",
+      "side": 1,
+      "message": "why not just in the base target?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "aef122d976c4c892c1956340543fb1aa88f58b9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c03613_f58f514f",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:36:24Z",
+      "side": 1,
+      "message": "add some comment about this?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "aef122d976c4c892c1956340543fb1aa88f58b9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3719532_73629c1d",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:36:24Z",
+      "side": 1,
+      "message": "plz call this map_it or map_iter. I had to jump back and forth here because I never remembered if this was an iterator to the map or list",
+      "range": {
+        "startLine": 53,
+        "startChar": 43,
+        "endLine": 53,
+        "endChar": 51
+      },
+      "revId": "aef122d976c4c892c1956340543fb1aa88f58b9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77112622_b607dd6d",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:36:24Z",
+      "side": 1,
+      "message": "I think this becomes more readable if you do\n\nListIterator\u0026 list_it \u003d map_it-\u003esecond;\nlist_.erase(list_it);\nmap_it-\u003esecond \u003d list_.begin()",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "aef122d976c4c892c1956340543fb1aa88f58b9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57736ca9_ad2a2d59",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:36:24Z",
+      "side": 1,
+      "message": "list_last_it or last_list_it. Anything that makes it clear that this is an iterator to the list",
+      "range": {
+        "startLine": 63,
+        "startChar": 11,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "revId": "aef122d976c4c892c1956340543fb1aa88f58b9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af69455_9664c942",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:36:24Z",
+      "side": 1,
+      "message": "just map_",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "aef122d976c4c892c1956340543fb1aa88f58b9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3723f8a_b5c6cb61",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:36:24Z",
+      "side": 1,
+      "message": "just list_",
+      "range": {
+        "startLine": 72,
+        "startChar": 29,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "aef122d976c4c892c1956340543fb1aa88f58b9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a995232_3f9ff71d",
+        "filename": "src/base/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:36:24Z",
+      "side": 1,
+      "message": "not sure I understand this. Why this is not just part of the base target?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 1
+      },
+      "revId": "aef122d976c4c892c1956340543fb1aa88f58b9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

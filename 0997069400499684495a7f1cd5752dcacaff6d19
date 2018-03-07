@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c8b9266_d44953ad",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:36:24Z",
+      "side": 1,
+      "message": "casing: Get",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "0997069400499684495a7f1cd5752dcacaff6d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320eab2f_d4d9e04e",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:36:24Z",
+      "side": 1,
+      "message": "casing: ListItemType (or just ItemType)\nhttps://google.github.io/styleguide/cppguide.html#Type_Names\n\nditto below",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 23
+      },
+      "revId": "0997069400499684495a7f1cd5752dcacaff6d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f74e0023_ad69be8f",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T14:36:24Z",
+      "side": 1,
+      "message": "this method is non trivial and will be inlined on every instantiation. can we do something better ?",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "0997069400499684495a7f1cd5752dcacaff6d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
