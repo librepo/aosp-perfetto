@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5cd0d8b_5f7ba549",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 0,
+      "message": "I guess these moved so the producer could access them? The producer shouldn\u0027t need these so I think they can stay here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 66
+      },
+      "revId": "5b81afe08ba822baf24ecf3333c6ec7b8dee6822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b4a0a9d_9d3e9800",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 0,
+      "message": "Still need this.",
+      "range": {
+        "startLine": 86,
+        "startChar": 11,
+        "endLine": 86,
+        "endChar": 40
+      },
+      "revId": "5b81afe08ba822baf24ecf3333c6ec7b8dee6822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db882d50_cf2e7f60",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 0,
+      "message": "This comment should move with the line below.",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 16
+      },
+      "revId": "5b81afe08ba822baf24ecf3333c6ec7b8dee6822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f045519c_fda03477",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 0,
+      "message": "Producer should still be able to hint size so we should keep this arg.",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 45
+      },
+      "revId": "5b81afe08ba822baf24ecf3333c6ec7b8dee6822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

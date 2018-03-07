@@ -1,0 +1,446 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e28e097c_e5e181d8",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "This could do with a comment, the comment should also say whether it is optional (like line 59) (but even if it\u0027s not optional it should still have the optional proto specifier).",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68aa43f7_1ba9d4a7",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "As far a I understand we shouldn\u0027t need the full config here. We should just pass the couple of numbers we need (maybe just page_size, I\u0027m not sure if there is anything else?)",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 67
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b897fc_da368ad0",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "Here I don\u0027t think we need to pass any arguments.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 67
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f3fcd8e_98444b1c",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "nope :P",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 1
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d690e6ff_f3fa2eb1",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "When the type makes the argument obvious (as with ProducerConfig) we can omit the name in the header but for ints/strings etc we should put the name.",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "263c439e_e75d1d4c",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "I don\u0027t think ProbesProducer needs to know about these.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2431936a_8969c81d",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "I think you can leave this as it, I think the logic will need to change shortly anyway.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 44
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfb71ad3_db6f2d63",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "I think this is for the global buffer so probably we still need this.",
+      "range": {
+        "startLine": 252,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 29
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea68969_e8496611",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "We should be more precise, we should AllocateSharedMemory for a producer whenever the number of Datasources for that producer would go from 0-\u003e1 and TeardownSharedMemory whenever the number would go from 1-\u003e0.",
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a48fe7ab_6523cd8e",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "We should still enforce our own maximum, minimum and default here.\n\nConsumers shouldn\u0027t be able to brick phones by sending a config where\nshm_size_kb: 1000000000\nequally if they set\nshm_size_kb: 1\nwe should give them a sensible minimum.\nand they don\u0027t set it\n(shm_size_kb: 0)\nwe should give them the default.\n\nFinally we should ensure the size we set is divisible by 4 so it fits neatly into system pages.",
+      "range": {
+        "startLine": 568,
+        "startChar": 41,
+        "endLine": 568,
+        "endChar": 76
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a44614_56aca03b",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "nit: remove before submitting",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 577,
+        "endChar": 44
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "851c0930_70ec4781",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "nit: This check can go outside of the loop.\nAlso might be clearer to do PERFETTO_DCHECK(shared_memory_-\u003estart());",
+      "range": {
+        "startLine": 759,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 44
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31644a42_b67524f8",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "nit: SetSharedMemory",
+      "range": {
+        "startLine": 784,
+        "startChar": 40,
+        "endLine": 784,
+        "endChar": 55
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd266921_05842c0f",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "nit: SetSharedMemory with cap S or (if the method is a very simple getter/setter) set_shared_memory",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8135dec2_e144e089",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "Argument name.",
+      "range": {
+        "startLine": 67,
+        "startChar": 56,
+        "endLine": 67,
+        "endChar": 59
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6564fd_61026618",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "nit: newline between the constexpr and this.",
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c704a588_65415fb5",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "So for my own education how does the producer figure out the size of the shmem buffer?",
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7f2870b_199f8661",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "Yes, I think this is not needed. This should be invisible to the producer.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 56
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad7d87c7_2d90dfcd",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "nit: I think:\n    PERFETTO_DLOG(\n        \"The Service tried to allocate the shared memory but the remote \"\n        \"Producer has not yet initialized the connection\");\nShould fit?",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 50
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17559aa4_98dbde2d",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:58:52Z",
+      "side": 1,
+      "message": "nit: remove before submitting",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 38
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
