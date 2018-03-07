@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "766cb350_97f50330",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-07T10:35:27Z",
+      "side": 1,
+      "message": "nit (makes it more obvious that the queue is used correctly):\nstd::string filepath \u003d queue.front();\nqueue.pop();\nDIR* dir \u003d opendir(filepath.c_str());\nfilepath +\u003d \"/\";",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 16
+      },
+      "revId": "963e5140e88def950d2cabeaf2537196986fee8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225855e2_703e3550",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-07T10:35:27Z",
+      "side": 1,
+      "message": "std::string::compare is for when you want to know less-than, equal or greater-than in a single operation. You can just do filename \u003d\u003d \".\" || filename \u003d\u003d \"..\" here.",
+      "range": {
+        "startLine": 221,
+        "startChar": 6,
+        "endLine": 221,
+        "endChar": 68
+      },
+      "revId": "963e5140e88def950d2cabeaf2537196986fee8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09c17e4_dbd94cfa",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-07T10:35:27Z",
+      "side": 1,
+      "message": "You are copying the map here. This won\u0027t work. What you want is\n\nBlockDeviceMapValue\u0026 inode_map \u003d (*block_device_map)[block_device_id]",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 46
+      },
+      "revId": "963e5140e88def950d2cabeaf2537196986fee8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb3bffc_5f887eae",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-07T10:35:27Z",
+      "side": 1,
+      "message": "You don\u0027t need this with the change above.",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 55
+      },
+      "revId": "963e5140e88def950d2cabeaf2537196986fee8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
