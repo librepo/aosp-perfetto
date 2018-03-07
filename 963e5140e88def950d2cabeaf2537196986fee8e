@@ -91,6 +91,29 @@
       "revId": "963e5140e88def950d2cabeaf2537196986fee8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408425df_e9c59db2",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-07T10:39:20Z",
+      "side": 1,
+      "message": "You don\u0027t need to move a non-owning pointer.",
+      "range": {
+        "startLine": 323,
+        "startChar": 6,
+        "endLine": 323,
+        "endChar": 55
+      },
+      "revId": "963e5140e88def950d2cabeaf2537196986fee8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
