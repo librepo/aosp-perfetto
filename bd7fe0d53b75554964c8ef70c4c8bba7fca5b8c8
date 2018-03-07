@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb5ceafb_9da75c3b",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-07T11:35:04Z",
+      "side": 1,
+      "message": "Please add { } to this to comply to Google C++ style-guide: https://google.github.io/styleguide/cppguide.html#Conditionals",
+      "range": {
+        "startLine": 233,
+        "startChar": 8,
+        "endLine": 234,
+        "endChar": 60
+      },
+      "revId": "bd7fe0d53b75554964c8ef70c4c8bba7fca5b8c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
