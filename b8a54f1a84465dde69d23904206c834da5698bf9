@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2926db9e_98f0b1cf",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-07T14:01:58Z",
+      "side": 1,
+      "message": "I\u0027d do this before passing it into the InodeFileMapDataSource.",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 54
+      },
+      "revId": "b8a54f1a84465dde69d23904206c834da5698bf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
