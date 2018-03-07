@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16fc1a1b_d615cfd8",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:08:32Z",
+      "side": 0,
+      "message": "I don\u0027t understand constexpr enough to know if this is a good change.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "5b81afe08ba822baf24ecf3333c6ec7b8dee6822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

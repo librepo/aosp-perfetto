@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f956628c_2455a1aa",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:08:32Z",
+      "side": 1,
+      "message": "nit: remove brackets",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 3
+      },
+      "revId": "ca631a3d0a520f11315d38de0f20bec567ecc35a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210db558_bf1c3406",
+        "filename": "src/ipc/client_impl_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:08:32Z",
+      "side": 1,
+      "message": "nit: I think you can remove this return and keep the original control flow.",
+      "range": {
+        "startLine": 154,
+        "startChar": 6,
+        "endLine": 154,
+        "endChar": 12
+      },
+      "revId": "ca631a3d0a520f11315d38de0f20bec567ecc35a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e5fcbc_80c45ca2",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:08:32Z",
+      "side": 1,
+      "message": "nit:\nif (do_foo)\n  foo();\nif (do_bar)\n  bar();\n\nTo match rest of file.",
+      "revId": "ca631a3d0a520f11315d38de0f20bec567ecc35a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c35834c9_6a82ca96",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T15:08:32Z",
+      "side": 1,
+      "message": "nit: perfetto:: not needed",
+      "range": {
+        "startLine": 355,
+        "startChar": 10,
+        "endLine": 355,
+        "endChar": 20
+      },
+      "revId": "ca631a3d0a520f11315d38de0f20bec567ecc35a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
