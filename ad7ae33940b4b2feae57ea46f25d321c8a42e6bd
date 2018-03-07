@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ff4a84ad_b8a89ec2",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:30:40Z",
+      "side": 1,
+      "message": "I think this is a side effect of rebase. I didn\u0027t touch this. lemme re-rebase",
+      "parentUuid": "1fd18b65_7421109b",
+      "range": {
+        "startLine": 3112,
+        "startChar": 3,
+        "endLine": 3112,
+        "endChar": 7
+      },
+      "revId": "ad7ae33940b4b2feae57ea46f25d321c8a42e6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cfaaa2b8_001649be",
         "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "ad7ae33940b4b2feae57ea46f25d321c8a42e6bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ce9824_938b2753",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfaaa2b8_001649be",
+      "range": {
+        "startLine": 349,
+        "startChar": 41,
+        "endLine": 349,
+        "endChar": 46
+      },
+      "revId": "ad7ae33940b4b2feae57ea46f25d321c8a42e6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "04d68f33_d4a21831",
+        "filename": "src/tracing/core/patch_list.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f51f03e8_dae9b5b1",
+      "range": {
+        "startLine": 44,
+        "startChar": 68,
+        "endLine": 44,
+        "endChar": 78
+      },
+      "revId": "ad7ae33940b4b2feae57ea46f25d321c8a42e6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19b2448f_8f7856c5",
         "filename": "src/tracing/core/patch_list.h",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2018-03-07T16:47:03Z",
       "side": 1,
       "message": "In debug builds we could DCHECK that the patches in a list never overlap.",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "ad7ae33940b4b2feae57ea46f25d321c8a42e6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d46ded_9c581633",
+        "filename": "src/tracing/core/patch_list.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:30:40Z",
+      "side": 1,
+      "message": "good idea, they should also be monotonic. done",
+      "parentUuid": "19b2448f_8f7856c5",
       "range": {
         "startLine": 73,
         "startChar": 9,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d704e702_0dba4898",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3fe8e49_bf069390",
+      "range": {
+        "startLine": 381,
+        "startChar": 45,
+        "endLine": 381,
+        "endChar": 57
+      },
+      "revId": "ad7ae33940b4b2feae57ea46f25d321c8a42e6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf21a6d_fe1310c0",
         "filename": "src/tracing/test/fake_packet.h",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "ad7ae33940b4b2feae57ea46f25d321c8a42e6bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1222f406_61a1a317",
+        "filename": "src/tracing/test/fake_packet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-07T17:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abf21a6d_fe1310c0",
+      "range": {
+        "startLine": 79,
+        "startChar": 14,
+        "endLine": 79,
+        "endChar": 15
+      },
+      "revId": "ad7ae33940b4b2feae57ea46f25d321c8a42e6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
