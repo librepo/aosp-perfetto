@@ -45,6 +45,30 @@
       "revId": "381828b3657f6ba42cfd1e769b3839336931a581",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1556c65_7aaf5701",
+        "filename": "src/ipc/client_impl_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T17:51:14Z",
+      "side": 1,
+      "message": "Isn\u0027t the same true of the else if branch though? They should at least be consistent.\n\nIt seems like either:\n\nif (...) {\n  ...;\n  return;\n}\nif (...) {\n  ...;\n  return;\n}\n\nor:\n\nif (...) {\n  ...;\n} else if (...) {\n  ...;\n}\n\nIs better than: \n\nif (...) {\n  ...;\n  return;\n} else if (...) {\n  ...;\n}",
+      "parentUuid": "9c73b477_d486d8af",
+      "range": {
+        "startLine": 154,
+        "startChar": 6,
+        "endLine": 154,
+        "endChar": 11
+      },
+      "revId": "381828b3657f6ba42cfd1e769b3839336931a581",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
