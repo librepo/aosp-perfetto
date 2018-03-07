@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90df33c4_6599c47e",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-07T14:42:16Z",
+      "side": 1,
+      "message": "And |producer_uid_trusted| as well.",
+      "range": {
+        "startLine": 542,
+        "startChar": 27,
+        "endLine": 542,
+        "endChar": 46
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "946b9c7a_94be7fed",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-07T14:42:16Z",
+      "side": 1,
+      "message": "Maybe also worth putting in a comment saying that the service won\u0027t trust them anyway even if the producer breaks contract.",
+      "range": {
+        "startLine": 737,
+        "startChar": 7,
+        "endLine": 737,
+        "endChar": 37
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb3fb72d_f8134f02",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-07T14:42:16Z",
+      "side": 1,
+      "message": "nit: in order twice in this line",
+      "range": {
+        "startLine": 174,
+        "startChar": 57,
+        "endLine": 174,
+        "endChar": 65
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b7a12ed_418d3597",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-07T14:42:16Z",
+      "side": 1,
+      "message": "Returned?",
+      "range": {
+        "startLine": 175,
+        "startChar": 7,
+        "endLine": 175,
+        "endChar": 15
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d85f969d_63b6f7e8",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-07T14:42:16Z",
+      "side": 1,
+      "message": "nit: unpatched",
+      "range": {
+        "startLine": 176,
+        "startChar": 50,
+        "endLine": 176,
+        "endChar": 59
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fee009d_f763692e",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-07T14:42:16Z",
+      "side": 1,
+      "message": "nit: incomplete",
+      "range": {
+        "startLine": 176,
+        "startChar": 21,
+        "endLine": 176,
+        "endChar": 31
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a34ddcc_e527e0c9",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-07T14:42:16Z",
+      "side": 1,
+      "message": "nit: as",
+      "range": {
+        "startLine": 177,
+        "startChar": 60,
+        "endLine": 177,
+        "endChar": 62
+      },
+      "revId": "3777d75d0937159a4a061834cb57aed1dc4a6d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
