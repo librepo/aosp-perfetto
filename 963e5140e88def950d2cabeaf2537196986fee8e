@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8fb9f4fb_db9e0f1a",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-07T10:45:51Z",
+      "side": 1,
+      "message": "I think you lost the queue.push / emplace below somewhere. This loop will only run once as far as a I can tell right now.",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 24
+      },
+      "revId": "963e5140e88def950d2cabeaf2537196986fee8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "766cb350_97f50330",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 6
