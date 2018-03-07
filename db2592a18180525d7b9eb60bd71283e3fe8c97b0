@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "274071f2_e72c8f21",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T10:09:58Z",
+      "side": 1,
+      "message": "I think this should go in traced_probes (and then eventually into its own file), I don\u0027t think we want cpu_reader to call this directly",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 65
+      },
+      "revId": "db2592a18180525d7b9eb60bd71283e3fe8c97b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b6b15ce_d1471f7d",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T10:09:58Z",
+      "side": 1,
+      "message": "nit: const\u0026",
+      "range": {
+        "startLine": 167,
+        "startChar": 9,
+        "endLine": 167,
+        "endChar": 15
+      },
+      "revId": "db2592a18180525d7b9eb60bd71283e3fe8c97b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5058834e_2654dcfc",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T10:09:58Z",
+      "side": 1,
+      "message": "nit: Maybe device_to_mountpoints or something",
+      "range": {
+        "startLine": 168,
+        "startChar": 44,
+        "endLine": 168,
+        "endChar": 45
+      },
+      "revId": "db2592a18180525d7b9eb60bd71283e3fe8c97b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f658286a_5c6c402e",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-07T10:09:58Z",
+      "side": 1,
+      "message": "nit: If we don\u0027t need this for the tests or in the actual code I would probably just make it a constant for now.",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 39
+      },
+      "revId": "db2592a18180525d7b9eb60bd71283e3fe8c97b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
