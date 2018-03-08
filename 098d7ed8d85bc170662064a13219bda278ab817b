@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a6efe15_145e5a25",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-08T15:40:17Z",
+      "side": 1,
+      "message": "I\u0027d probably make this its own message, even if today will be a message that contains just a string.\nIt\u0027s going to be harder to change it in future as you\u0027ll probably have to replumb everything.",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "098d7ed8d85bc170662064a13219bda278ab817b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ad79b4_601f564f",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-08T15:40:17Z",
+      "side": 1,
+      "message": "yup makes sense. At the same time, we don\u0027t have backwards compatibility issues on this yet, so you can change this as much as you want",
+      "range": {
+        "startLine": 21,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 57
+      },
+      "revId": "098d7ed8d85bc170662064a13219bda278ab817b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
