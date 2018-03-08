@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f32ced0c_d09922ed",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-08T16:13:47Z",
+      "side": 1,
+      "message": "maybe DCHECK(pss_.count(id) \u003d\u003d 0)",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 2
+      },
+      "revId": "6393ee1abac8541e2ab2926eb5c3838d63166964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4719d232_e58f8e98",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-08T16:13:47Z",
+      "side": 1,
+      "message": "maybe add a comment saying \"|id| could be the id of any of the data source types we handle)",
+      "range": {
+        "startLine": 205,
+        "startChar": 52,
+        "endLine": 205,
+        "endChar": 53
+      },
+      "revId": "6393ee1abac8541e2ab2926eb5c3838d63166964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
