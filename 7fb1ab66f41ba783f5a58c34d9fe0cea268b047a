@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b536fd23_7faf2bde",
+        "filename": "src/filesystem/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-08T11:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2840cb2b_a5fadb3a",
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fd6df49_a392f607",
         "filename": "src/filesystem/inode.cc",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ce45fef_3bfb030d",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-08T11:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fd6df49_a392f607",
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "e2a34e15_0df3969e",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-08T11:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4dcf659_58a5653e",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84295a86_b7f49eb7",
         "filename": "src/filesystem/inode.cc",
         "patchSetId": 11
@@ -73,6 +133,24 @@
       "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eee164e2_d013d3f8",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-08T11:48:10Z",
+      "side": 1,
+      "message": "map is in the header because it\u0027s part of the function prototype.",
+      "parentUuid": "84295a86_b7f49eb7",
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "c03243b4_be28792b",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-08T11:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5a27278_d8797dfe",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4de9b664_761690f2",
         "filename": "src/filesystem/inode.cc",
         "patchSetId": 11
@@ -119,6 +221,30 @@
       "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320bef21_67acce8b",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-08T11:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de9b664_761690f2",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "28a79bd1_4f875213",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-08T11:48:10Z",
+      "side": 1,
+      "message": "Just used std::string::find to not need to convert to a C-style non const string.",
+      "parentUuid": "595a0244_fc5fc276",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76e5eef2_89473ba2",
         "filename": "src/filesystem/inode.cc",
         "patchSetId": 11
@@ -165,6 +315,30 @@
       "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c0ab22c_10351685",
+        "filename": "src/filesystem/inode.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-08T11:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76e5eef2_89473ba2",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "7fb1ab66f41ba783f5a58c34d9fe0cea268b047a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
