@@ -124,8 +124,13 @@ TEST_F(PerfettoTest, MAYBE_TestFtraceProducer) {
 #endif
 
   // Finally, make the consumer connect to the service.
-  FakeConsumer consumer(trace_config, std::move(function), &task_runner);
+  auto connect = task_runner.CreateCheckpoint("connect");
+  FakeConsumer consumer(trace_config, std::move(connect), std::move(function),
+                        &task_runner);
   consumer.Connect(TEST_CONSUMER_SOCK_NAME);
+
+  task_runner.RunUntilCheckpoint("connect");
+  consumer.EnableTracing();
 
   // TODO(skyostil): There's a race here before the service processes our data
   // and the consumer tries to retrieve it. For now wait a bit until the service
@@ -206,8 +211,13 @@ TEST_F(PerfettoTest, MAYBE_TestFakeProducer) {
           })));
 
   // Finally, make the consumer connect to the service.
-  FakeConsumer consumer(trace_config, std::move(function), &task_runner);
+  auto connect = task_runner.CreateCheckpoint("connect");
+  FakeConsumer consumer(trace_config, std::move(connect), std::move(function),
+                        &task_runner);
   consumer.Connect(TEST_CONSUMER_SOCK_NAME);
+
+  task_runner.RunUntilCheckpoint("connect");
+  consumer.EnableTracing();
 
   task_runner.RunUntilCheckpoint("data.produced");
   consumer.ReadTraceData();
