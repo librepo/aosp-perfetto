@@ -69,6 +69,30 @@
       "revId": "381828b3657f6ba42cfd1e769b3839336931a581",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5673e5f9_413b0d25",
+        "filename": "src/ipc/client_impl_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-08T10:57:37Z",
+      "side": 1,
+      "message": "I agree, I think the best pattern here is:\n\nif (...) {\n  ...;\n  return;\n}\nif (...) {\n  ...;\n  return;\n}\n FAIL() \u003c\u003c \"Unknown request\";",
+      "parentUuid": "d1556c65_7aaf5701",
+      "range": {
+        "startLine": 154,
+        "startChar": 6,
+        "endLine": 154,
+        "endChar": 11
+      },
+      "revId": "381828b3657f6ba42cfd1e769b3839336931a581",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
