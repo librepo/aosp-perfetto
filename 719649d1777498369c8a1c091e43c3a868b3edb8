@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4df2b632_40390166",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-08T21:42:46Z",
+      "side": 1,
+      "message": "Should we bother sending an ipc if packets.size() \u003d\u003d 0?",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 65
+      },
+      "revId": "719649d1777498369c8a1c091e43c3a868b3edb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
