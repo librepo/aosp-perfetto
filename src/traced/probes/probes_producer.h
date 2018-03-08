@@ -60,9 +60,11 @@ class ProbesProducer : public Producer {
   using FtraceBundleHandle =
       protozero::MessageHandle<protos::pbzero::FtraceEventBundle>;
   using Type = protos::pbzero::InodeFileMap_Entry_Type;
-  using InodeMap = std::map<uint64_t,
-                            std::pair<protos::pbzero::InodeFileMap_Entry_Type,
-                                      std::set<std::string>>>;
+  using InodeDataMap =
+      std::map<uint64_t,
+               std::pair<protos::pbzero::InodeFileMap_Entry_Type,
+                         std::set<std::string>>>;
+  using InodeFileMap = perfetto::protos::pbzero::InodeFileMap;
 
   class SinkDelegate : public FtraceSink::Delegate {
    public:
@@ -94,14 +96,19 @@ class ProbesProducer : public Producer {
   class InodeFileMapDataSource {
    public:
     explicit InodeFileMapDataSource(
-        std::map<uint64_t, InodeMap>* file_system_inodes,
+        std::map<uint64_t, InodeDataMap>* file_system_inodes,
         std::unique_ptr<TraceWriter> writer);
     ~InodeFileMapDataSource();
 
     void WriteInodes(const FtraceMetadata& metadata);
+    bool AddInodeFileMapEntry(
+        InodeFileMap* inode_file_map,
+        uint64_t block_device_id,
+        uint64_t inode,
+        const std::map<uint64_t, InodeDataMap>& block_device_map);
 
    private:
-    std::map<uint64_t, InodeMap>* file_system_inodes_;
+    std::map<uint64_t, InodeDataMap>* file_system_inodes_;
     std::unique_ptr<TraceWriter> writer_;
   };
 
@@ -117,9 +124,16 @@ class ProbesProducer : public Producer {
   void IncreaseConnectionBackoff();
   void AddWatchdogsTimer(DataSourceInstanceID id,
                          const DataSourceConfig& source_config);
-  static void CreateDeviceToInodeMap(
+
+  // Fills in a map of device id to inode data.
+  // If the map already has entries, will return immediately.
+  // If given an empty set, will create map with every file found in the root
+  // directory. If given a set of inode numbers, only adds to the map for the
+  // provided inode numbers' files found in the root directory.
+  static void FillDeviceToInodeDataMap(
       const std::string& root_directory,
-      std::map<uint64_t, InodeMap>* block_device_map);
+      std::map<uint64_t, InodeDataMap>* block_device_map,
+      const std::map<uint64_t, uint64_t>& unresolved_inodes);
 
   State state_ = kNotStarted;
   base::TaskRunner* task_runner_;
@@ -134,7 +148,7 @@ class ProbesProducer : public Producer {
   std::map<DataSourceInstanceID, base::Watchdog::Timer> watchdogs_;
   std::map<DataSourceInstanceID, std::unique_ptr<InodeFileMapDataSource>>
       file_map_sources_;
-  std::map<uint64_t, InodeMap> system_inodes_;
+  std::map<uint64_t, InodeDataMap> system_inodes_;
 };
 }  // namespace perfetto
 
