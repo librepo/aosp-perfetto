@@ -90,6 +90,9 @@ void ProbesProducer::OnDisconnect() {
                                 connection_backoff_ms_);
 }
 
+void ProbesProducer::OnTracingStart(){};
+void ProbesProducer::OnTracingStop(){};
+
 void ProbesProducer::CreateDataSourceInstance(
     DataSourceInstanceID id,
     const DataSourceConfig& source_config) {
