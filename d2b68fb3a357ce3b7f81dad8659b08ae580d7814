@@ -111,6 +111,47 @@
     },
     {
       "key": {
+        "uuid": "5d21c3e3_5fb25e24",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:13:14Z",
+      "side": 1,
+      "message": "page_size_kb if we can access it easily here we can update the DCHECK to use it but otherwise we can remove this.",
+      "parentUuid": "3597e4d3_d8e8e17e",
+      "revId": "d2b68fb3a357ce3b7f81dad8659b08ae580d7814",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c98be4b_38affac5",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:13:14Z",
+      "side": 1,
+      "message": "nit: can remove {}",
+      "range": {
+        "startLine": 649,
+        "startChar": 3,
+        "endLine": 649,
+        "endChar": 5
+      },
+      "revId": "d2b68fb3a357ce3b7f81dad8659b08ae580d7814",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0932dff7_461190cd",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 11
