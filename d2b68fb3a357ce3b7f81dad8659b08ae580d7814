@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "883b9876_0a92d284",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "Should this be named StartTracing?",
+      "range": {
+        "startLine": 111,
+        "startChar": 10,
+        "endLine": 111,
+        "endChar": 21
+      },
+      "revId": "d2b68fb3a357ce3b7f81dad8659b08ae580d7814",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "590b032c_1e91d0d4",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "nit: This should be below StartDataSource probably",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 61
+      },
+      "revId": "d2b68fb3a357ce3b7f81dad8659b08ae580d7814",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de1035e_0ba22808",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "Should this be named StopTracing",
+      "range": {
+        "startLine": 115,
+        "startChar": 10,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "revId": "d2b68fb3a357ce3b7f81dad8659b08ae580d7814",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b047e30b_02e3df49",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "Rather than testing this can we just test producer-\u003eshared_memory()?",
+      "range": {
+        "startLine": 562,
+        "startChar": 6,
+        "endLine": 562,
+        "endChar": 70
+      },
+      "revId": "d2b68fb3a357ce3b7f81dad8659b08ae580d7814",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3597e4d3_d8e8e17e",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 11
@@ -13,6 +105,52 @@
       "writtenOn": "2018-03-09T16:57:55Z",
       "side": 1,
       "message": "So this failing because the size of the shmem_abi is being set to the page_size_kb from config rather than kBufferPageSize. I\u0027m not sure which one is correct?",
+      "revId": "d2b68fb3a357ce3b7f81dad8659b08ae580d7814",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0932dff7_461190cd",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "nit: Sorry I didn\u0027t realize this shared_memory_ was a unique_ptr I think we have to do\nPERFETTO_DCHECK(shared_memory_)\nSince\nPERFETTO_DCHECK(shared_memory_-\u003estart());\nwill crash if SetSharedMemory hasn\u0027t been called.",
+      "range": {
+        "startLine": 766,
+        "startChar": 32,
+        "endLine": 766,
+        "endChar": 41
+      },
+      "revId": "d2b68fb3a357ce3b7f81dad8659b08ae580d7814",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce7be2c_f4b1e721",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "Should this call through to StartTracing?",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 3
+      },
       "revId": "d2b68fb3a357ce3b7f81dad8659b08ae580d7814",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true

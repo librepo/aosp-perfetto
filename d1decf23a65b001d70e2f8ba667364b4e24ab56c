@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dd21ae5_24506050",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "I this and also OnTracingStop could have empty default impls:\nvirtual void OnTracingStart() {}\nIt\u0027s reasonable for consumers not to do anything here.",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99c35d6b_cccb7bb6",
+        "filename": "include/perfetto/tracing/core/service.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "size_t",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 7
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "005963b4_e4d82534",
+        "filename": "include/perfetto/tracing/core/service.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "This should probably be a virtual getter (like shared_memory) since this is an interface (assuming that works with the rest of the code).",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f28a06e_fee7edc8",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "I think we can add this an constructor arg of ProducerEndpointImpl since we control that here.",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5089596d_560556c5",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "Lets comment this out and ask primiano many of the assumptions above are now broken.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 3
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15c4b5ed_1c95b7c5",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "I think we still need this since above we create the central buffer of the service (which increases memory use a lot).",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 19
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ebf99c_aac7691e",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T17:07:44Z",
+      "side": 1,
+      "message": "this should probably be private and named with trailing _.\nAlso might be better to change buffer -\u003e memory so it is obvious to be linked to shared_memory",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
