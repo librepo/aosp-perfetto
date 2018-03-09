@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73126239_117f4ac0",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T17:16:54Z",
+      "side": 1,
+      "message": "Not sure we should bother really.\nNo need to re-change it but for the future, plz don\u0027t add code/complexity if there is no use case. code can be always refactored when a use case shows up. The rationale is: if there is no use case means that this code isn\u0027t really covered, so this is easier to break (more likely in a future refactoring).",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "1ec435ad1666a7925dd2cd0a4c0f5e2839175b5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1008ed4_1c94a576",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T17:16:54Z",
+      "side": 1,
+      "message": "{} (to zero initialize this)",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "1ec435ad1666a7925dd2cd0a4c0f5e2839175b5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c76dfcc6_4a1d7425",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T17:16:54Z",
+      "side": 1,
+      "message": "move it below after the open and make this a fstat(*fd, \u0026buf). Will avoid a useless path-\u003einode lookup in the kernel.",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "1ec435ad1666a7925dd2cd0a4c0f5e2839175b5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6cab9c1_564c7972",
+        "filename": "src/traced/probes/filesystem/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T17:16:54Z",
+      "side": 1,
+      "message": "just call this \"filesystem\" so becomes the default target.\nIt allows to refer to this target by saying deps +\u003d \"probes/filesystem\"",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "1ec435ad1666a7925dd2cd0a4c0f5e2839175b5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "482f3101_b8d72ff9",
+        "filename": "src/traced/probes/filesystem/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T17:16:54Z",
+      "side": 1,
+      "message": "just \"unittests\"",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "1ec435ad1666a7925dd2cd0a4c0f5e2839175b5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8201a036_e072cd05",
+        "filename": "src/traced/probes/filesystem/fs_mount.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T17:16:54Z",
+      "side": 1,
+      "message": "nit naming: BlockDeviceID or BlockDeviceType  (type names are UpperCase in our style guide)",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "1ec435ad1666a7925dd2cd0a4c0f5e2839175b5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
