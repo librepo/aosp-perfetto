@@ -81,6 +81,8 @@ class Service {
     // SHM object but only the TraceWriter (below).
     virtual SharedMemory* shared_memory() const = 0;
 
+    int page_size_kb;
+
     // Creates a trace writer, which allows to create events, handling the
     // underying shared memory buffer and signalling to the Service. This method
     // is thread-safe but the returned object is not. A TraceWriter should be
