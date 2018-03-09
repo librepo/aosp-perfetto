@@ -22,6 +22,30 @@
       "revId": "719649d1777498369c8a1c091e43c3a868b3edb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60a61688_91c0236e",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T10:37:10Z",
+      "side": 1,
+      "message": "yes, to give the EOF. otherwise the consumer won\u0027t possibly know how long to wait.",
+      "parentUuid": "4df2b632_40390166",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 65
+      },
+      "revId": "719649d1777498369c8a1c091e43c3a868b3edb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
