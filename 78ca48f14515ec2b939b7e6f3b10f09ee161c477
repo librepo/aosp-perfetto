@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b8ef265e_1d207466",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Honestly I\u0027m not sure yet why this is necessary here. I guess we will use it to distinguish between producers. Maybe I should remove it and add it in the next CL when I handle multiple producers?",
+      "parentUuid": "e28e097c_e5e181d8",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68aa43f7_1ba9d4a7",
         "filename": "protos/perfetto/ipc/producer_port.proto",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fc7ef83_c1a89a11",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68aa43f7_1ba9d4a7",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 67
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8acd80cb_6f9d52ee",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b897fc_da368ad0",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 67
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f3fcd8e_98444b1c",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9690a9a6_601cec80",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f3fcd8e_98444b1c",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 1
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e606fde5_6c19bb94",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Deleted now but I was wondering about that, so thanks!",
+      "parentUuid": "d690e6ff_f3fa2eb1",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "263c439e_e75d1d4c",
         "filename": "src/traced/probes/probes_producer.h",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76928294_07b92777",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "263c439e_e75d1d4c",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "ca88a2aa_4ff8bcc0",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2431936a_8969c81d",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 44
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfb71ad3_db6f2d63",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 4
@@ -174,6 +342,30 @@
       "writtenOn": "2018-03-07T15:58:52Z",
       "side": 1,
       "message": "I think this is for the global buffer so probably we still need this.",
+      "range": {
+        "startLine": 252,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 29
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3090f935_4c904a2d",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "It crashes because shared_memory isn\u0027t set yet. Will look into fixing this in the next patch.",
+      "parentUuid": "cfb71ad3_db6f2d63",
       "range": {
         "startLine": 252,
         "startChar": 1,
@@ -203,6 +395,24 @@
     },
     {
       "key": {
+        "uuid": "94032855_eda54d01",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "I\u0027ve done it for the case in which a datasource is created. Since the method creates a datasource we can assume the number of datasources went from 0-\u003e1. However will handle teardown later.",
+      "parentUuid": "1ea68969_e8496611",
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a48fe7ab_6523cd8e",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 4
@@ -214,6 +424,30 @@
       "writtenOn": "2018-03-07T15:58:52Z",
       "side": 1,
       "message": "We should still enforce our own maximum, minimum and default here.\n\nConsumers shouldn\u0027t be able to brick phones by sending a config where\nshm_size_kb: 1000000000\nequally if they set\nshm_size_kb: 1\nwe should give them a sensible minimum.\nand they don\u0027t set it\n(shm_size_kb: 0)\nwe should give them the default.\n\nFinally we should ensure the size we set is divisible by 4 so it fits neatly into system pages.",
+      "range": {
+        "startLine": 568,
+        "startChar": 41,
+        "endLine": 568,
+        "endChar": 76
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb01c91b_9ffd1544",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done except the final point because it doesn\u0027t seem like that was done before? Doesn\u0027t the modulo page_size_kb ensure that it fits nearly into pages?",
+      "parentUuid": "a48fe7ab_6523cd8e",
       "range": {
         "startLine": 568,
         "startChar": 41,
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "adffd467_dd6e2ba7",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a44614_56aca03b",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 577,
+        "endChar": 44
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "851c0930_70ec4781",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 4
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "45048764_1eb47c51",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "851c0930_70ec4781",
+      "range": {
+        "startLine": 759,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 44
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31644a42_b67524f8",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 4
@@ -292,6 +574,30 @@
       "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c65269d3_f4efa06a",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31644a42_b67524f8",
+      "range": {
+        "startLine": 784,
+        "startChar": 40,
+        "endLine": 784,
+        "endChar": 55
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -341,6 +647,54 @@
     },
     {
       "key": {
+        "uuid": "98751194_03891341",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8135dec2_e144e089",
+      "range": {
+        "startLine": 67,
+        "startChar": 56,
+        "endLine": 67,
+        "endChar": 59
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e04f8db5_61d14f59",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd266921_05842c0f",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e6564fd_61026618",
         "filename": "src/tracing/core/shared_memory_abi.cc",
         "patchSetId": 4
@@ -355,6 +709,24 @@
       "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c39c824_ff8482a8",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e6564fd_61026618",
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -398,6 +770,30 @@
     },
     {
       "key": {
+        "uuid": "3598807c_11cb324d",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f2870b_199f8661",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 56
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad7d87c7_2d90dfcd",
         "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
         "patchSetId": 4
@@ -421,6 +817,30 @@
     },
     {
       "key": {
+        "uuid": "21f7aed1_11fbf21f",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad7d87c7_2d90dfcd",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 50
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17559aa4_98dbde2d",
         "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
         "patchSetId": 4
@@ -441,6 +861,30 @@
       "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00044023_8f4f87d0",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T12:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17559aa4_98dbde2d",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 38
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
