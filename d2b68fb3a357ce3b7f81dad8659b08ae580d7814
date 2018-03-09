@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3597e4d3_d8e8e17e",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-09T16:57:55Z",
+      "side": 1,
+      "message": "So this failing because the size of the shmem_abi is being set to the page_size_kb from config rather than kBufferPageSize. I\u0027m not sure which one is correct?",
+      "revId": "d2b68fb3a357ce3b7f81dad8659b08ae580d7814",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
