@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebfc677e_ac0c9c0b",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T12:18:03Z",
+      "side": 1,
+      "message": "nit: maybe last_device_id/last_seen_device_id or something. otherwise sounds like block_device_id is one per page.",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc067d15_c3f756b2",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T12:18:03Z",
+      "side": 1,
+      "message": "In the unlikely case where we see the same inode for two different devices in the same page of ftrace events this will lose information about the first (since the second {inode, devid} will overwrite).\n\nI think it might be better to use either:\nstd::vector\u003cstd::pair\u003cuint64_t, uint32_t\u003e\u003e\nor:\nstd::vector\u003cFileId\u003e\nstruct FileId {\n  uint32_t device;\n  uint64_t inode;\n}\n\nThat way when we don\u0027t care about inodes writes will be faster.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a87fc595_576c7a9b",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T12:18:03Z",
+      "side": 1,
+      "message": "Is a 0 dev_id valid? If not we could DCHECK(dev_id) here.",
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b3ec5df_c06d019e",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T12:18:03Z",
+      "side": 1,
+      "message": "The logic for this and ReadInode looks great, I might push it into FtraceMetadata though and here just call:\nmetadata-\u003eAddDevice\nmetadata-\u003eAddNode\nThat way the pattern will be the same as ReadPid and we can hide block_device_id as an impl detail.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 39
+      },
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0376e445_877d10a9",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T12:18:03Z",
+      "side": 1,
+      "message": "Thanks! :)",
+      "range": {
+        "startLine": 795,
+        "startChar": 0,
+        "endLine": 798,
+        "endChar": 42
+      },
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "485f4e2d_1737bd1e",
+        "filename": "src/ftrace_reader/event_info_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T12:18:03Z",
+      "side": 1,
+      "message": "Are device ids 32 bit even on 64bit devices?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 16
+      },
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d126e85_29e4a106",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T12:18:03Z",
+      "side": 1,
+      "message": "This comment should go too.",
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc6a216_01f4916f",
+        "filename": "src/ftrace_reader/ftrace_controller_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T12:18:03Z",
+      "side": 1,
+      "message": "Thanks! If you end up creating AddInode/AddDevice we could also have a tiny test for that.",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 33
+      },
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450b4c7f_e220de0c",
+        "filename": "src/ftrace_reader/test/test_messages.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-09T12:18:03Z",
+      "side": 1,
+      "message": "could we keep the uint32 field and add a new devid field? Sorry I know it means shuffling some numbers just that way we get coverage of both branches of ParseField.",
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
