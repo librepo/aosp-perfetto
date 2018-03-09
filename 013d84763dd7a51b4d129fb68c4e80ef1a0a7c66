@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b0a5d8d_ecfc7391",
+        "filename": "include/perfetto/base/file_utils.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T11:06:55Z",
+      "side": 1,
+      "message": "nit add a \\n before this",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a468c61_73323689",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T11:06:55Z",
+      "side": 1,
+      "message": "maybe PLOG(path.c_str()) so we can get to know which file failed",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038948d0_3d43996d",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T11:06:55Z",
+      "side": 1,
+      "message": "I\u0027d write directly into out\u0027s storage.\nAs per C++11 basic_string 21.4.1.5, \"\"\"\nThe char-like objects in a basic_string object shall be stored contiguously. That is, for any basic_string object s, the identity \u0026*(s.begin() + n) \u003d\u003d \u0026*s.begin() + n shall hold for all values of n such that 0 \u003c\u003d n \u003c s.size().\n\"\"\"\n\nI\u0027d do the following:\n- try to lseek the fd to get the size, if you can you know precisely how much to .resize(). This will guarantee 0 reallocations. Keep in mind that ftell might fail on proc pseudofs though (In which case I\u0027d just do an educated guess and resize(128))\n\n- pass directly \u0026(*out)[bytes_read] as argument to read()\n- at the end .resize() to the final size.",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf3863d_86525038",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T11:06:55Z",
+      "side": 1,
+      "message": "you are checking bytes_read twice (here and in the while), I\u0027d rewrite this as:\n\nfor(;;) {\n  bytes_read \u003d ...\n  if (bytes_read \u003c 0)\n    return false;\n  if (bytes_read \u003d\u003d 0)\n    break;\n  buf[bytes_read] \u003d \u0027\\0\u0027;\n  *out +\u003d buf;\n}\nreturn true;",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c61319_729dbbaa",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T11:06:55Z",
+      "side": 1,
+      "message": "not sure I\u0027d add this here. It seems that the caller it\u0027s in a better place to figure out whether this was tolerable or not. Also all the existing callers seem to already have an outer logging",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6449cb27_dd415f81",
+        "filename": "src/traced/probes/filesystem/fs_mount.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T11:06:55Z",
+      "side": 1,
+      "message": "if you move a non-const-ref you can just \u0026text[0] to get the non const char.\nAnd it\u0027s fine in c++11 and later because the string storage is guaranteed to be contiguous.\nAnyhow don\u0027t need to reshuffle this function again, it\u0027s not a huge deal. I\u0027d just remove this comment though, not sure adds too much.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab2e6c6a_e59af61c",
+        "filename": "src/traced/probes/filesystem/fs_mount.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T11:06:55Z",
+      "side": 1,
+      "message": "should\u0027t this be a multimap\u003cblock_device_t,string\u003e ?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1239eebe_bccdef0e",
+        "filename": "src/traced/probes/filesystem/fs_mount.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T11:06:55Z",
+      "side": 1,
+      "message": "/proc/mounts, so if this happens in future we know precisely what we were trying to do",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f080f38_8a386ba1",
+        "filename": "src/traced/probes/filesystem/fs_mount.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-09T11:06:55Z",
+      "side": 1,
+      "message": "maybe add a DLOG, or can this happen?",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 15
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
