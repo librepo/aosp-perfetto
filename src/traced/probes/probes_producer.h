@@ -42,6 +42,8 @@ class ProbesProducer : public Producer {
   void CreateDataSourceInstance(DataSourceInstanceID,
                                 const DataSourceConfig&) override;
   void TearDownDataSourceInstance(DataSourceInstanceID) override;
+  void OnTracingStart() override;
+  void OnTracingStop() override;
 
   // Our Impl
   void ConnectWithRetries(const char* socket_name,
