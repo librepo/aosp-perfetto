@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97ec9d9a_266df71f",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-09T15:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebfc677e_ac0c9c0b",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc067d15_c3f756b2",
         "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "59bc89c5_3cd99094",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-09T15:54:08Z",
+      "side": 1,
+      "message": "Ah good catch",
+      "parentUuid": "fc067d15_c3f756b2",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a87fc595_576c7a9b",
         "filename": "src/ftrace_reader/cpu_reader.h",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0eab43_78638c04",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-09T15:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a87fc595_576c7a9b",
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "f0d00229_44a8105c",
+        "filename": "src/ftrace_reader/cpu_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-09T15:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3ec5df_c06d019e",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 39
+      },
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0376e445_877d10a9",
         "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
         "patchSetId": 4
@@ -108,6 +198,30 @@
       "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d37739_a0770bc8",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-09T15:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0376e445_877d10a9",
+      "range": {
+        "startLine": 795,
+        "startChar": 0,
+        "endLine": 798,
+        "endChar": 42
+      },
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "2c447427_3c7393a0",
+        "filename": "src/ftrace_reader/event_info_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-09T15:54:08Z",
+      "side": 1,
+      "message": "Not in events added thus far :)",
+      "parentUuid": "485f4e2d_1737bd1e",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 16
+      },
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d126e85_29e4a106",
         "filename": "src/ftrace_reader/ftrace_controller.cc",
         "patchSetId": 4
@@ -148,6 +286,24 @@
       "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec540b58_851f4d6c",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-09T15:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d126e85_29e4a106",
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "393f65e2_00f568a4",
+        "filename": "src/ftrace_reader/ftrace_controller_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-09T15:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfc6a216_01f4916f",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 33
+      },
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "450b4c7f_e220de0c",
         "filename": "src/ftrace_reader/test/test_messages.proto",
         "patchSetId": 4
@@ -188,6 +368,24 @@
       "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2670562_b9c02598",
+        "filename": "src/ftrace_reader/test/test_messages.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-09T15:54:08Z",
+      "side": 1,
+      "message": "Yes was wondering that :)",
+      "parentUuid": "450b4c7f_e220de0c",
+      "revId": "6665710a9918acf2133579bf35ac6cfb309befa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
