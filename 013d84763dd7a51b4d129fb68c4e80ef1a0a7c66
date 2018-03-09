@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4c444716_548de222",
+        "filename": "include/perfetto/base/file_utils.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-09T15:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b0a5d8d_ecfc7391",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a468c61_73323689",
         "filename": "src/base/file_utils.cc",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c23aaae_c5ef9e14",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-09T15:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a468c61_73323689",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4a7674de_3b553559",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-09T15:52:34Z",
+      "side": 1,
+      "message": "I did something similar, I left out the guess and left that for the caller if they know we can\u0027t stat.",
+      "parentUuid": "038948d0_3d43996d",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cf3863d_86525038",
         "filename": "src/base/file_utils.cc",
         "patchSetId": 16
@@ -91,6 +163,54 @@
       "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64624e8c_d8cf52f4",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-09T15:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf3863d_86525038",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fcc17f0_0b4f7364",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-09T15:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf3863d_86525038",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +237,54 @@
     },
     {
       "key": {
+        "uuid": "77bc8916_e56f6449",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-09T15:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8c61319_729dbbaa",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "268edf6c_f818beb2",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-09T15:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8c61319_729dbbaa",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6449cb27_dd415f81",
         "filename": "src/traced/probes/filesystem/fs_mount.cc",
         "patchSetId": 16
@@ -137,6 +305,30 @@
       "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a4505d4_6d26d540",
+        "filename": "src/traced/probes/filesystem/fs_mount.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-09T15:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6449cb27_dd415f81",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "8e4d05ba_ecb52119",
+        "filename": "src/traced/probes/filesystem/fs_mount.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-09T15:52:34Z",
+      "side": 1,
+      "message": "I think this is slightly more convenient when we then use this to look up mount points to put into protos.",
+      "parentUuid": "ab2e6c6a_e59af61c",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1239eebe_bccdef0e",
         "filename": "src/traced/probes/filesystem/fs_mount.cc",
         "patchSetId": 16
@@ -186,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "157da286_10e22142",
+        "filename": "src/traced/probes/filesystem/fs_mount.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-09T15:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1239eebe_bccdef0e",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f080f38_8a386ba1",
         "filename": "src/traced/probes/filesystem/fs_mount.cc",
         "patchSetId": 16
@@ -206,6 +446,30 @@
       "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bf12b9d_6386ec28",
+        "filename": "src/traced/probes/filesystem/fs_mount.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-09T15:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f080f38_8a386ba1",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 15
+      },
+      "revId": "013d84763dd7a51b4d129fb68c4e80ef1a0a7c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
