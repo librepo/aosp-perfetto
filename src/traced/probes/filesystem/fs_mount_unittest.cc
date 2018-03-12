@@ -16,8 +16,13 @@
 
 #include "src/traced/probes/filesystem/fs_mount.h"
 
+#include <fcntl.h>
+#include <stdio.h>
+#include <sys/stat.h>
+
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
+#include "perfetto/base/scoped_file.h"
 
 namespace perfetto {
 namespace {
@@ -25,12 +30,32 @@ namespace {
 using testing::Contains;
 using testing::Pair;
 
-TEST(InodeTest, ParseMounts) {
-  auto mounts = ParseMounts();
-  struct stat buf;
+TEST(FsMountTest, ParseRealMounts) {
+  std::multimap<BlockDeviceID, std::string> mounts = ParseMounts();
+  struct stat buf = {};
   ASSERT_NE(stat("/proc", &buf), -1);
   EXPECT_THAT(mounts, Contains(Pair(buf.st_dev, "/proc")));
 }
+
+TEST(FsMountTest, ParseSyntheticMounts) {
+  const char kMounts[] = R"(
+procfs /proc proc rw,nosuid,nodev,noexec,relatime 0 0
+#INVALIDLINE
+sysfs / sysfs rw,nosuid,nodev,noexec,relatime 0 0
+)";
+  char* tmp_path = tmpnam(nullptr);
+  base::ScopedFile tmp_fd(open(tmp_path, O_WRONLY | O_CREAT, 0666));
+  write(*tmp_fd, kMounts, sizeof(kMounts));
+  tmp_fd.reset();
+
+  std::multimap<BlockDeviceID, std::string> mounts = ParseMounts(tmp_path);
+  unlink(tmp_path);
+  struct stat proc_stat = {}, root_stat = {};
+  ASSERT_NE(stat("/proc", &proc_stat), -1);
+  ASSERT_NE(stat("/", &root_stat), -1);
+  EXPECT_THAT(mounts, Contains(Pair(proc_stat.st_dev, "/proc")));
+  EXPECT_THAT(mounts, Contains(Pair(root_stat.st_dev, "/")));
+}  // namespace
 
 }  // namespace
 }  // namespace perfetto
