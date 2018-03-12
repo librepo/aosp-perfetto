@@ -378,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "e95ee1bd_3e5736f0",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-12T13:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3090f935_4c904a2d",
+      "range": {
+        "startLine": 252,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 29
+      },
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ea68969_e8496611",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 4
@@ -744,6 +768,24 @@
       "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec27f0c1_844c94a6",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-12T13:42:59Z",
+      "side": 1,
+      "message": "From the shmem_fd. Look in the PosixSharedMemory::AttachToFd method for more info :)",
+      "parentUuid": "c704a588_65415fb5",
+      "revId": "78ca48f14515ec2b939b7e6f3b10f09ee161c477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd9b2b3a_c3a865b2",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-12T13:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dd21ae5_24506050",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99c35d6b_cccb7bb6",
         "filename": "include/perfetto/tracing/core/service.h",
         "patchSetId": 10
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "2997c579_f38adc2d",
+        "filename": "include/perfetto/tracing/core/service.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-12T13:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99c35d6b_cccb7bb6",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 7
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c2c0866_9fddfc63",
+        "filename": "include/perfetto/tracing/core/service.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-12T13:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "005963b4_e4d82534",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f28a06e_fee7edc8",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c97012_2b305e3c",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-12T13:42:59Z",
+      "side": 1,
+      "message": "So I changed my mind and just put it as a private variable of the serviceImpl because that was the only place it was used. Let me know it that doesn\u0027t work.",
+      "parentUuid": "6f28a06e_fee7edc8",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c0a4da4c_e9e6dec0",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-12T13:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5089596d_560556c5",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 3
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15c4b5ed_1c95b7c5",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 10
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "acfde9ae_e0bdf6b0",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-12T13:42:59Z",
+      "side": 1,
+      "message": "I changed the method to not assume that shared_memory is allocated, does that seem ok?",
+      "parentUuid": "15c4b5ed_1c95b7c5",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 19
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6ebf99c_aac7691e",
         "filename": "src/tracing/core/service_impl.h",
         "patchSetId": 10
@@ -160,6 +304,30 @@
       "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3880d1bc_41c45bda",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-12T13:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6ebf99c_aac7691e",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "d1decf23a65b001d70e2f8ba667364b4e24ab56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
