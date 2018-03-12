@@ -22,6 +22,30 @@
       "revId": "adc8c2b37d7dca569cfe67aa40102a399dbbf360",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "045afe2f_f79e60b2",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-12T13:53:17Z",
+      "side": 1,
+      "message": "Nevermind, I was confused.",
+      "parentUuid": "fc8f128d_d98d4bdc",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "adc8c2b37d7dca569cfe67aa40102a399dbbf360",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
