@@ -14,13 +14,12 @@
  * limitations under the License.
  */
 
-#include "src/traced/probes/filesystem/fs_mount.h"
+#include "src/traced/probes/filesystem/inode_utils.h"
 
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
 namespace perfetto {
-namespace {
 
 using testing::Contains;
 using testing::Pair;
@@ -32,5 +31,4 @@ TEST(InodeTest, ParseMounts) {
   EXPECT_THAT(mounts, Contains(Pair(buf.st_dev, "/proc")));
 }
 
-}  // namespace
 }  // namespace perfetto
