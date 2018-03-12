@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "63fabcf5_b8a15609",
+        "filename": "src/base/string_splitter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-12T23:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afb83ce7_2e96373e",
+      "revId": "0707c11cc75f6b76ab1cfec7dcdc08d061cea54c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3436eeae_86f8efce",
         "filename": "src/base/string_splitter.cc",
         "patchSetId": 1
@@ -53,6 +71,30 @@
       "writtenOn": "2018-03-12T09:45:09Z",
       "side": 1,
       "message": "Is this okay?\n\n\"If pos is equal to the string length, the function returns a reference to the null character that follows the last character in the string (which should not be modified).\"\nhttp://www.cplusplus.com/reference/string/string/operator[]/",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 27
+      },
+      "revId": "0707c11cc75f6b76ab1cfec7dcdc08d061cea54c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5ec472f_c41dba72",
+        "filename": "src/base/string_splitter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-12T23:54:03Z",
+      "side": 1,
+      "message": "cppreference.com is more explicit about that (I tend to like it more than cplusplus.com lately)\n\nFrom http://en.cppreference.com/w/cpp/string/basic_string/operator_at:\n\"\"\"\nFor the first (non-const) version, the behavior is undefined if this character is modified to any value other than CharT()\n\"\"\"\n\nNote that CharT() is a slang to say \u0027\\0\u0027 for std::string.\n\nIn more comprehensible words: if you replace that last \\0 with anything that is !\u003d \\0 bad things will happen (I can see why).",
+      "parentUuid": "3436eeae_86f8efce",
       "range": {
         "startLine": 42,
         "startChar": 0,
