@@ -1,0 +1,10 @@
+Verified+1: Florian Mayer <fmayer@google.com>
+Autosubmit+1: Florian Mayer <fmayer@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Mon, 12 Mar 2018 13:59:36 +0000
+Reviewed-on: https://android-review.googlesource.com/638381
+Project: platform/external/perfetto
+Branch: refs/heads/master
