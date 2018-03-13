@@ -22,6 +22,30 @@
       "revId": "ac2db13d372317b449c810cdfb3dd9842d4899aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab908cd4_d7ec8c04",
+        "filename": "src/protozero/scattered_stream_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T15:23:35Z",
+      "side": 1,
+      "message": "No, the rationale is:\nEither the new writer_ptr has been set to nullptr, or has been set to something that is \u003c the end.",
+      "parentUuid": "87185385_08f1bb86",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "ac2db13d372317b449c810cdfb3dd9842d4899aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
