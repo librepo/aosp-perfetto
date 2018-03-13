@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8ce27e0_10d34280",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T16:20:34Z",
+      "side": 1,
+      "message": "suspance! We\u0027ll never know what we\u0027ll do for now. :D",
+      "range": {
+        "startLine": 94,
+        "startChar": 13,
+        "endLine": 94,
+        "endChar": 14
+      },
+      "revId": "ab6cc66f723ca3270186ebda2a10b03f7831a15c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b0d74b6_2a961c55",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T16:20:34Z",
+      "side": 1,
+      "message": "The actual type might help reading this, I\u0027m a bit lost after two levels of auto",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 14
+      },
+      "revId": "ab6cc66f723ca3270186ebda2a10b03f7831a15c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2cb5228_0860b99f",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T16:20:34Z",
+      "side": 1,
+      "message": "sid or session_id, there are too many IDs around",
+      "range": {
+        "startLine": 118,
+        "startChar": 14,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "ab6cc66f723ca3270186ebda2a10b03f7831a15c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c53446_c617299e",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T16:20:34Z",
+      "side": 1,
+      "message": "make make this an inline trivial getter in the .h (unless it\u0027s a virtual function)",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 0
+      },
+      "revId": "ab6cc66f723ca3270186ebda2a10b03f7831a15c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82090e9a_fa4eda08",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T16:20:34Z",
+      "side": 1,
+      "message": "weak_file_source",
+      "range": {
+        "startLine": 317,
+        "startChar": 9,
+        "endLine": 317,
+        "endChar": 13
+      },
+      "revId": "ab6cc66f723ca3270186ebda2a10b03f7831a15c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf151924_ef87cf4f",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T16:20:34Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 336,
+        "startChar": 50,
+        "endLine": 336,
+        "endChar": 62
+      },
+      "revId": "ab6cc66f723ca3270186ebda2a10b03f7831a15c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b50ec1b_6f7ec2bf",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T16:20:34Z",
+      "side": 1,
+      "message": "let\u0027s move TracingSessionID to core/tracing/basic_types.h and use that one.",
+      "range": {
+        "startLine": 50,
+        "startChar": 38,
+        "endLine": 50,
+        "endChar": 48
+      },
+      "revId": "ab6cc66f723ca3270186ebda2a10b03f7831a15c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90d84d83_f336db2f",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T16:20:34Z",
+      "side": 1,
+      "message": "nit: explicit not needed anymore (Well not even before, but I realized only now)",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 12
+      },
+      "revId": "ab6cc66f723ca3270186ebda2a10b03f7831a15c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
