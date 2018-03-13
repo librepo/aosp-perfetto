@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "03b5f6d1_e85e9e93",
+        "filename": "protos/perfetto/trace/filesystem/inode_file_map.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T13:40:09Z",
+      "side": 1,
+      "message": "In this case we\u0027ll need to add kDevId64ToUint64 and change kDevId32ToUint32 to kDevId32ToUint64 in cpu_reader - but let\u0027s do that in a separate cl.",
+      "parentUuid": "4dc45d27_fcba258e",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17dc2093_acb1b915",
         "filename": "src/traced/probes/BUILD.gn",
         "patchSetId": 4
@@ -82,6 +106,167 @@
       "writtenOn": "2018-03-13T13:26:31Z",
       "side": 1,
       "message": "I would leave this (fs_mount*) as is and just create a second file containing the other functions.",
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b653e66_f3c6e900",
+        "filename": "src/traced/probes/filesystem/inode_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T13:40:09Z",
+      "side": 1,
+      "message": "Copy paste error?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 57
+      },
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda60fcb_21be22e2",
+        "filename": "src/traced/probes/filesystem/inode_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T13:40:09Z",
+      "side": 1,
+      "message": "This check should be pulled up to the caller of CreateDeviceToInodeMap otherwise the API of this function is a bit confusing.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 11
+      },
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd26ab06_fa2ef5d1",
+        "filename": "src/traced/probes/filesystem/inode_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T13:40:09Z",
+      "side": 1,
+      "message": "Lets name this file something more explicit, maybe: inode_file_data_source?\n\nThat will match process_stats_data_source.h from https://android-review.googlesource.com/c/platform/external/perfetto/+/637379",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0c9b51_080808d5",
+        "filename": "src/traced/probes/filesystem/inode_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T13:40:09Z",
+      "side": 1,
+      "message": "Below we should use BlockDeviceID instead of uint32_t.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed13e2e_bcd29493",
+        "filename": "src/traced/probes/filesystem/inode_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T13:40:09Z",
+      "side": 1,
+      "message": "This becoming a bit painful, at some point we should extract an class here. http://wiki.c2.com/?PrimitiveObsession",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 79
+      },
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fdf70a5_9b301ddf",
+        "filename": "src/traced/probes/filesystem/inode_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T13:40:09Z",
+      "side": 1,
+      "message": "Where possible avoid \"using\" in .h files since it ends up in global perfetto namespace where in be be confusing (especially avoid generic names Type/Mmap etc). However at this point we should probably:\n\nusing Inode \u003d uint64_t;\n\nSomewhere since the code is getting quite hard to follow.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 55
+      },
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99cbf932_ec5dd3cd",
+        "filename": "src/traced/probes/filesystem/inode_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T13:40:09Z",
+      "side": 1,
+      "message": "I would just write the type here.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 6
+      },
       "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
