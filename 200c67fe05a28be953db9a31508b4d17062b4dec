@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e6142b9_c6c75a62",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T07:53:59Z",
+      "side": 1,
+      "message": "I\u0027d do this in the opposite order. I think is not a huge deal right now, but I wonder/worry if at some point in the future WriteAllProcesses ends up invoking some other method that expects the map to be populated.\nMind the std::move while doing this, so I\u0027d do something like:\n\nauto it_and_inserted \u003d process_stats_sources_.emplace(id, std::move(source));\nPERFETTO_DCHECK(it_and_inserted.second)\nit_and_inserted.first-\u003eWriteAllProcesses()",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 28
+      },
+      "revId": "200c67fe05a28be953db9a31508b4d17062b4dec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac4aba40_196518ef",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T07:53:59Z",
+      "side": 1,
+      "message": "nit: make this absolute",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "200c67fe05a28be953db9a31508b4d17062b4dec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "556c831e_729e4909",
+        "filename": "src/traced/probes/process_stats_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T07:53:59Z",
+      "side": 1,
+      "message": "nit: add a \\n before this",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 1
+      },
+      "revId": "200c67fe05a28be953db9a31508b4d17062b4dec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae380dc_7a540a0e",
+        "filename": "src/traced/probes/process_stats_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T07:53:59Z",
+      "side": 1,
+      "message": "this is a pointer, not a huge value binding it by reference IMHO",
+      "range": {
+        "startLine": 40,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "200c67fe05a28be953db9a31508b4d17062b4dec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16c3edd7_7a4df576",
+        "filename": "src/traced/probes/process_stats_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T07:53:59Z",
+      "side": 1,
+      "message": "maybe add a comment saying: \n// ForEachPid will list all processes and threads. Here we want to iterate first only by processes (for which pid \u003d\u003d thread group id)",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 49
+      },
+      "revId": "200c67fe05a28be953db9a31508b4d17062b4dec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83169636_7a5fb3cf",
+        "filename": "src/traced/probes/process_stats_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T07:53:59Z",
+      "side": 1,
+      "message": "Out of curiosity is this required (if so add a comment/todo) or just in case? I thought that trace_packet going out of scope was sufficient",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "200c67fe05a28be953db9a31508b4d17062b4dec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f586ac8b_7f3928ff",
+        "filename": "src/traced/probes/process_stats_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T07:53:59Z",
+      "side": 1,
+      "message": "nit: remove this",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "200c67fe05a28be953db9a31508b4d17062b4dec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a68bc80_baa2c16e",
+        "filename": "src/traced/probes/process_stats_data_source_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T07:53:59Z",
+      "side": 1,
+      "message": "maybe remove this and just leave the TODO comment, so we don\u0027t get the false feeling that there is a test from the gtest output :)",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "200c67fe05a28be953db9a31508b4d17062b4dec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
