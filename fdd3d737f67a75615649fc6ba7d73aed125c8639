@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52e3f86e_c8cae963",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T16:03:01Z",
+      "side": 1,
+      "message": "I\u0027d probably PostTask this, to avoid to get into cycles where the callback does another commit",
+      "range": {
+        "startLine": 811,
+        "startChar": 2,
+        "endLine": 812,
+        "endChar": 15
+      },
+      "revId": "fdd3d737f67a75615649fc6ba7d73aed125c8639",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cddcde19_df3effeb",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T16:03:01Z",
+      "side": 1,
+      "message": "Can you add a comment given that this has some subtle performance implications?\nI\u0027d say something like:\nf the client is reqeusting  a callback, bind the response object of the IPC layer, so that we can get a reply from the service. If not, avoid binding the async response completely. Doing so will tell the service to not bother sending an IPC and will save avoid useless context switches.",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 17
+      },
+      "revId": "fdd3d737f67a75615649fc6ba7d73aed125c8639",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d7839a_992bf578",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T16:03:01Z",
+      "side": 1,
+      "message": "+ return? I don\u0027t think you want to call the outer callback in this case?",
+      "range": {
+        "startLine": 199,
+        "startChar": 66,
+        "endLine": 199,
+        "endChar": 67
+      },
+      "revId": "fdd3d737f67a75615649fc6ba7d73aed125c8639",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
