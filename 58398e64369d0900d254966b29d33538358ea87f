@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "cf32faa1_52d88a25",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "TraceDone can fail though? (and if it fails the exit code should be 1).",
+      "parentUuid": "451d380c_d2954ee3",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 69
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c22be9a_e3c81235",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 12
@@ -76,6 +100,30 @@
       "writtenOn": "2018-03-13T06:26:33Z",
       "side": 1,
       "message": "I\u0027d call TraceDone() here",
+      "range": {
+        "startLine": 291,
+        "startChar": 39,
+        "endLine": 291,
+        "endChar": 40
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "396a1dfb_b675dbbf",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "Then we have to overload did_process_full_trace_ to communicate failure? Also plumb args.",
+      "parentUuid": "4c22be9a_e3c81235",
       "range": {
         "startLine": 291,
         "startChar": 39,
@@ -111,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "67339c09_d5a7efe0",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28ba4530_c5427a09",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a0a1da3_87b2b957",
         "filename": "src/perfetto_cmd/perfetto_cmd_unittest.cc",
         "patchSetId": 12
@@ -125,6 +197,24 @@
       "revId": "58398e64369d0900d254966b29d33538358ea87f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0f36f8b_f5a11126",
+        "filename": "src/perfetto_cmd/perfetto_cmd_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a0a1da3_87b2b957",
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -148,6 +238,30 @@
       "revId": "58398e64369d0900d254966b29d33538358ea87f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f13130_19646f1a",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d458ca4d_3a4273f8",
+      "range": {
+        "startLine": 25,
+        "startChar": 27,
+        "endLine": 25,
+        "endChar": 54
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +334,30 @@
     },
     {
       "key": {
+        "uuid": "abd7523c_33103083",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82104c86_477a8a3b",
+      "range": {
+        "startLine": 46,
+        "startChar": 21,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96ceb32b_9576383d",
         "filename": "src/perfetto_cmd/rate_limiter.cc",
         "patchSetId": 12
@@ -243,6 +381,30 @@
     },
     {
       "key": {
+        "uuid": "ab713a3d_bf3f9fd5",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96ceb32b_9576383d",
+      "range": {
+        "startLine": 48,
+        "startChar": 53,
+        "endLine": 48,
+        "endChar": 54
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de1dbb33_efbdbfa4",
         "filename": "src/perfetto_cmd/rate_limiter.cc",
         "patchSetId": 12
@@ -254,6 +416,30 @@
       "writtenOn": "2018-03-13T06:26:33Z",
       "side": 1,
       "message": "move this to the caller",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaaafd66_a9ab1af4",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "Then we can\u0027t integration test this.",
+      "parentUuid": "de1dbb33_efbdbfa4",
       "range": {
         "startLine": 55,
         "startChar": 4,
@@ -289,6 +475,30 @@
     },
     {
       "key": {
+        "uuid": "eb41aaed_9af4a298",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "Yes, we only want to write state once (at the end) so here we mutate the state we read in.\n\u003e shouldn\u0027t you just return true here?\nDone.",
+      "parentUuid": "6f746316_d8ebec46",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 39
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6382973_41aa25af",
         "filename": "src/perfetto_cmd/rate_limiter.cc",
         "patchSetId": 12
@@ -300,6 +510,30 @@
       "writtenOn": "2018-03-13T06:26:33Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4265d02_91eed23d",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "Then we can\u0027t integration test this.",
+      "parentUuid": "e6382973_41aa25af",
       "range": {
         "startLine": 71,
         "startChar": 4,
@@ -335,6 +569,30 @@
     },
     {
       "key": {
+        "uuid": "add7e177_558a490c",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "void -\u003e Then we can\u0027t tell if we failed to write the state.\ns/success/ -\u003e Then we can\u0027t tell whether we should update the state.",
+      "parentUuid": "3d497a65_2bf43de4",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 4
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c3125b0_10566580",
         "filename": "src/perfetto_cmd/rate_limiter.cc",
         "patchSetId": 12
@@ -358,6 +616,30 @@
     },
     {
       "key": {
+        "uuid": "7c8c42be_962409c6",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "In the case \u003e now + 24h we reset timestamp to 0 above",
+      "parentUuid": "0c3125b0_10566580",
+      "range": {
+        "startLine": 89,
+        "startChar": 37,
+        "endLine": 89,
+        "endChar": 41
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf83729c_6ba8410a",
         "filename": "src/perfetto_cmd/rate_limiter.cc",
         "patchSetId": 12
@@ -369,6 +651,30 @@
       "writtenOn": "2018-03-13T06:26:33Z",
       "side": 1,
       "message": "You can just use base::ReadFile (it\u0027s very new)",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 17
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b3e7dc9_c0d060b9",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "It doesn\u0027t take a file descriptor and/or open the file with O_CREAT.",
+      "parentUuid": "cf83729c_6ba8410a",
       "range": {
         "startLine": 113,
         "startChar": 3,
@@ -427,6 +733,30 @@
     },
     {
       "key": {
+        "uuid": "82005919_aa2a3339",
+        "filename": "src/perfetto_cmd/rate_limiter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "That reduces the amount of unit test coverage we have.\nIt would also make it impossible to integration test the guardrails. At the moment ignore_guardrails actually does all of the things that the guardrails would normally do (reading/writing the file etc) but ignores the results. This gives us selinux coverage that we can actually write the file.",
+      "parentUuid": "e950ce08_187225bc",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fe0a3c3_fa17dbea",
         "filename": "src/perfetto_cmd/rate_limiter_unittest.cc",
         "patchSetId": 12
@@ -438,6 +768,30 @@
       "writtenOn": "2018-03-13T06:26:33Z",
       "side": 1,
       "message": "I\u0027d probably just look/edit the real protobuf file instead of mocking these (and make the static functions public so you can use them in the test.\nNot sure there is a huge value in testing that it calls LoadState, if you can infer the same by checking the behavior from the outside",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e82a991f_6e4e9e9e",
+        "filename": "src/perfetto_cmd/rate_limiter_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-13T11:27:19Z",
+      "side": 1,
+      "message": "There is no-guarantee /data/misc/perfetto-traces/.guardraildata exists on a random linux box?",
+      "parentUuid": "1fe0a3c3_fa17dbea",
       "range": {
         "startLine": 48,
         "startChar": 0,
