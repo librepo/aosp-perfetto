@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dc45d27_fcba258e",
+        "filename": "protos/perfetto/trace/filesystem/inode_file_map.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-13T13:26:31Z",
+      "side": 1,
+      "message": "dev_t is 8 bytes on some platforms. Do not change this.\n\nhttp://cpp.sh/9vpry",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17dc2093_acb1b915",
+        "filename": "src/traced/probes/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-13T13:26:31Z",
+      "side": 1,
+      "message": "just `filesystem` should work.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac7ffc9_60388afa",
+        "filename": "src/traced/probes/filesystem/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-13T13:26:31Z",
+      "side": 1,
+      "message": "I do not understand why this is necessary.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d50529e8_c8bb26c2",
+        "filename": "src/traced/probes/filesystem/fs_mount.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-13T13:26:31Z",
+      "side": 1,
+      "message": "I would leave this (fs_mount*) as is and just create a second file containing the other functions.",
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
