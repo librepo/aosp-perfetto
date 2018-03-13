@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2fcae6a_db5b5df3",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "Have this file match the class name (lru_inode_cache).\nAlso at this point this should be into src/probes/... Unless you plan to use it from different places outside of probes",
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c996a06_5ffbed25",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "Move these into the public section of LRUInodeCache, so they don\u0027t pollute the global base namespace?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79423c00_a53e4dc2",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "nit: |capacity|",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "048e8f61_84f6f1d1",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "I think this (same below) might be unnecessary (I guess you had to add them because of the template)",
+      "range": {
+        "startLine": 43,
+        "startChar": 27,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a5d6023_43c993d6",
+        "filename": "include/perfetto/base/lru.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "+const, so it\u0027s clear that it gets initialized in the ctor",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9171f8c1_e8ddd475",
+        "filename": "src/base/lru.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "calling this map_it makes the rest IMHO a bit more readable",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3555e2b8_29a73dd1",
+        "filename": "src/base/lru.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "this part of the comment is IMHO misleading. It took me several minutes to process this. At the beginning I though you were std::move()-ing the key from the map, and my reaction was \"how can this possibly work?\". But here you are just std::move()-ing the payload of the list.\nI\u0027d probably say \"both elements of the pair stored in the list because...\"",
+      "range": {
+        "startLine": 29,
+        "startChar": 39,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40f6ab3_2aadd0cb",
+        "filename": "src/base/lru.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "either const\u0026 or InodeKey (I think the latter if you want to std::move).\nI am not sure there is any value passing a const-copy",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39986e44_fdec5ec4",
+        "filename": "src/base/lru.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "cache it on the previous line, i.e.:\nauto it \u003d map_.find(k);\nreturn Insert(it, ...)\n\nI am not 100% sure that you can be guaranteed that the std::move(k) will happen after find(k)\n\nhttp://en.cppreference.com/w/cpp/language/eval_order is harder to read than some law book.\n\nThere have bee quite a storm on bugs in chrome because of this :)",
+      "range": {
+        "startLine": 36,
+        "startChar": 16,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85640f71_9ff7cf34",
+        "filename": "src/base/lru.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "same here, no need for const (or make it const\u0026)",
+      "range": {
+        "startLine": 40,
+        "startChar": 27,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acab99d2_8ecd6bef",
+        "filename": "src/base/lru.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "why emplace_hint if at this point map_it necessarily \u003d\u003d  map.end()?",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "931f991b_63bef53c",
+        "filename": "src/base/lru.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "k has been std::move()-d on line 42. I think here you are just being lucky that std::move()-ing a pair\u003cint,int\u003e doesn\u0027t alter the moves-from lvalue (at least in some compilers).\nI\u0027d just not move the key and pass by copy (copying two integers is way faster than dereferncing a pointer). there is not a huge value and makes the code less error prone here.",
+      "range": {
+        "startLine": 48,
+        "startChar": 30,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad63149f_078c426c",
+        "filename": "src/base/lru_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "Either add some coverage for the case of Inserting the same key twice back to back, or DCHECK in the .cc file if we don\u0027t want to support that.",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ca021d_66d1977f",
+        "filename": "src/base/lru_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "EXPECT_THAT(cache.Get(key1), Pointee(Eq(val1))) ?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "214874bd_2bd321e7",
+        "filename": "src/base/lru_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:43:51Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "20cb888b51a2ce12ebe49fd81bbc9e3a1a40f038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
