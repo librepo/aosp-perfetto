@@ -452,6 +452,30 @@
     },
     {
       "key": {
+        "uuid": "04dd7a3a_9b8ae56b",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T15:50:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aaaafd66_a9ab1af4",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f746316_d8ebec46",
         "filename": "src/perfetto_cmd/rate_limiter.cc",
         "patchSetId": 12
@@ -487,6 +511,30 @@
       "side": 1,
       "message": "Yes, we only want to write state once (at the end) so here we mutate the state we read in.\n\u003e shouldn\u0027t you just return true here?\nDone.",
       "parentUuid": "6f746316_d8ebec46",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 39
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d39d7f62_55131fb2",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T15:50:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb41aaed_9af4a298",
       "range": {
         "startLine": 62,
         "startChar": 4,
@@ -757,6 +805,30 @@
     },
     {
       "key": {
+        "uuid": "180f42a3_059aa3c5",
+        "filename": "src/perfetto_cmd/rate_limiter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T15:50:10Z",
+      "side": 1,
+      "message": "\u003e That reduces the amount of unit test coverage we have.\n\u003e It would also make it impossible to integration test the guardrails. At the moment ignore_guardrails actually does all of the things that the guardrails would normally do (reading/writing the file etc) but ignores the results. \n\u003e This gives us selinux coverage that we can actually write the file.\n\nAck, makes sense.",
+      "parentUuid": "82005919_aa2a3339",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fe0a3c3_fa17dbea",
         "filename": "src/perfetto_cmd/rate_limiter_unittest.cc",
         "patchSetId": 12
@@ -792,6 +864,30 @@
       "side": 1,
       "message": "There is no-guarantee /data/misc/perfetto-traces/.guardraildata exists on a random linux box?",
       "parentUuid": "1fe0a3c3_fa17dbea",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "58398e64369d0900d254966b29d33538358ea87f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde0b15d_287ae986",
+        "filename": "src/perfetto_cmd/rate_limiter_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T15:50:10Z",
+      "side": 1,
+      "message": "ah maybe just make only the path overridable for testing?",
+      "parentUuid": "e82a991f_6e4e9e9e",
       "range": {
         "startLine": 48,
         "startChar": 0,
