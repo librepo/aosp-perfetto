@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "897fcf0b_b14e4491",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T06:26:33Z",
+      "side": 1,
+      "message": "no need to prefix these with perfetto_cmd (same to unittests).\nBut also not a huge deal, so if this is the only comment in this CL ignore it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "15686c09735aa7619a99c67b16bd8c8a55e3d13c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
