@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2881ec2_f58bb0cb",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:04:00Z",
+      "side": 1,
+      "message": "s/source/instance/ (Just to not confuse it with the DataSourceID)?",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 31
+      },
+      "revId": "55197b4e0c624f2f31ede250be9ce3d911163e4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad55d23_c8d795f0",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:04:00Z",
+      "side": 1,
+      "message": "isn\u0027t ProducerID always going to be the same?\nNot sure I get this part, especially given that GetProducerID() returns always 0",
+      "range": {
+        "startLine": 106,
+        "startChar": 11,
+        "endLine": 106,
+        "endChar": 21
+      },
+      "revId": "55197b4e0c624f2f31ede250be9ce3d911163e4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea59654_116b3e35",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:04:00Z",
+      "side": 1,
+      "message": "nit: add new line or make it a \n\n    base::WeakPtrFactory\u003cInodeFileMapDataSource\u003e weak_factory_;  // Keep last.\n(I measured it, if you remove the \"this\" fits in 80 cols :P)",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 22
+      },
+      "revId": "55197b4e0c624f2f31ede250be9ce3d911163e4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc9a5c2_04202d72",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-13T08:04:00Z",
+      "side": 1,
+      "message": "IMHO the \"weak\" part in the name is redundant. You can\u0027t accidentally do otherwise given the method signature.",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "55197b4e0c624f2f31ede250be9ce3d911163e4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
