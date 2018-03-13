@@ -158,6 +158,29 @@
     },
     {
       "key": {
+        "uuid": "2324eed7_a60e85c2",
+        "filename": "src/traced/probes/filesystem/inode_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-13T13:50:53Z",
+      "side": 1,
+      "message": "I think you can do\n\nfor (const auto\u0026 x : mount_points_.equal_range(…))",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 5
+      },
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd26ab06_fa2ef5d1",
         "filename": "src/traced/probes/filesystem/inode_utils.h",
         "patchSetId": 4
