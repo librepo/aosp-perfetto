@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93a2a298_b918cf36",
+        "filename": "src/traced/probes/filesystem/lru_inode_cache.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-13T13:20:54Z",
+      "side": 1,
+      "message": "This is needed as it updates the map to point at the new location in the list.\n\nThis is as per your previous suggestion.",
+      "parentUuid": "9b72327d_a9c66295",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "4f86371970edeff87a6e07c2731ec35fb00e70b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21f45c2a_0e9b7038",
         "filename": "src/traced/probes/filesystem/lru_inode_cache.h",
         "patchSetId": 20
@@ -45,6 +69,30 @@
       "revId": "4f86371970edeff87a6e07c2731ec35fb00e70b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a57489_5a614e18",
+        "filename": "src/traced/probes/filesystem/lru_inode_cache.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-13T13:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21f45c2a_0e9b7038",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "4f86371970edeff87a6e07c2731ec35fb00e70b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "746a23e5_b06f8c15",
+        "filename": "src/traced/probes/filesystem/lru_inode_cache.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-13T13:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d687a76_03e69a3e",
+      "range": {
+        "startLine": 46,
+        "startChar": 58,
+        "endLine": 46,
+        "endChar": 63
+      },
+      "revId": "4f86371970edeff87a6e07c2731ec35fb00e70b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "248a687d_bc8439cf",
         "filename": "src/traced/probes/filesystem/lru_inode_cache_unittest.cc",
         "patchSetId": 20
@@ -91,6 +163,30 @@
       "revId": "4f86371970edeff87a6e07c2731ec35fb00e70b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46803d6a_435071d6",
+        "filename": "src/traced/probes/filesystem/lru_inode_cache_unittest.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-13T13:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "248a687d_bc8439cf",
+      "range": {
+        "startLine": 37,
+        "startChar": 10,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "4f86371970edeff87a6e07c2731ec35fb00e70b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
