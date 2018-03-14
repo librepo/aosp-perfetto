@@ -1,0 +1,10 @@
+Code-Review+2: Hector Dearman <hjd@google.com>
+Verified+1: Lalit Maganti <lalitm@google.com>
+Autosubmit+1: Lalit Maganti <lalitm@google.com>
+Presubmit-Ready+1: Lalit Maganti <lalitm@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Lalit Maganti <lalitm@google.com>
+Submitted-at: Wed, 14 Mar 2018 18:02:05 +0000
+Reviewed-on: https://android-review.googlesource.com/640299
+Project: platform/external/perfetto
+Branch: refs/heads/master
