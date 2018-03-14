@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee03593e_fbb77bb0",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-14T16:23:17Z",
+      "side": 1,
+      "message": "++",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "8000ec91da22d7cb3674a0c98015beb195371cf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d2f9fde_c329b7c2",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-14T16:23:17Z",
+      "side": 1,
+      "message": "nit: GetTimeInternal?",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "8000ec91da22d7cb3674a0c98015beb195371cf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b7bc8e2_bda27720",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-14T16:23:17Z",
+      "side": 1,
+      "message": "I think poll expects -1 (or any negative value) as infinity instead of the maximum positive value. In practice this works too but will cause spurious wakeups every ~25 days.",
+      "range": {
+        "startLine": 206,
+        "startChar": 29,
+        "endLine": 206,
+        "endChar": 32
+      },
+      "revId": "8000ec91da22d7cb3674a0c98015beb195371cf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
