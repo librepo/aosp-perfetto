@@ -84,10 +84,10 @@ void InodeFileDataSource::WriteInodes(const FtraceMetadata& metadata) {
   if (mount_points_.empty()) {
     mount_points_ = ParseMounts();
   }
-  // Group inodes from FtraceMetadata by block device
-  auto inodes = metadata.inodes;
+  // Convert FtraceMetadata into format for InodeFileMap proto
+  auto inode_to_device = metadata.inode_to_device;
   std::map<BlockDeviceID, std::set<Inode>> inode_file_maps;
-  for (const auto& inode : inodes) {
+  for (const auto& inode : inode_to_device) {
     BlockDeviceID block_device_id = inode.first;
     Inode inode_number = inode.second;
     inode_file_maps[block_device_id].emplace(inode_number);
