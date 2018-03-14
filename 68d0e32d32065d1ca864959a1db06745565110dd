@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12a27732_28d7684b",
+        "filename": "test/end_to_end_shared_memory_fuzzer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-14T14:43:49Z",
+      "side": 1,
+      "message": "I think the changes in this file need to be reverted (see Travis). This stuff comes in at the benchmark CL.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 47
+      },
+      "revId": "68d0e32d32065d1ca864959a1db06745565110dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
