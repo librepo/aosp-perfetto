@@ -1,0 +1,8 @@
+Code-Review+2: Florian Mayer <fmayer@google.com>
+Verified+1: Anna Zappone <azappone@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Anna Zappone <azappone@google.com>
+Submitted-at: Wed, 14 Mar 2018 15:59:51 +0000
+Reviewed-on: https://android-review.googlesource.com/638400
+Project: platform/external/perfetto
+Branch: refs/heads/master
