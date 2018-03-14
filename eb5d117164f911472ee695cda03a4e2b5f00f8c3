@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f828a297_4684bf11",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-14T10:29:34Z",
+      "side": 1,
+      "message": "I think you can leave this out here and in the header file, this should be generated automatically.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 54
+      },
+      "revId": "eb5d117164f911472ee695cda03a4e2b5f00f8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2907815_6a1bd933",
         "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
         "patchSetId": 7
