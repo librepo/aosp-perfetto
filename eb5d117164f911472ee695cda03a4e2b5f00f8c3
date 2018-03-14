@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2907815_6a1bd933",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-14T10:24:58Z",
+      "side": 1,
+      "message": "DLOG",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 14
+      },
+      "revId": "eb5d117164f911472ee695cda03a4e2b5f00f8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a15c74f3_3e61a3d1",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-14T10:24:58Z",
+      "side": 1,
+      "message": "Group inodes by block device?",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 62
+      },
+      "revId": "eb5d117164f911472ee695cda03a4e2b5f00f8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3070fdc_5764080c",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-14T10:24:58Z",
+      "side": 1,
+      "message": "auto range \u003d …",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 55
+      },
+      "revId": "eb5d117164f911472ee695cda03a4e2b5f00f8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55028eb1_2076afa3",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-14T10:24:58Z",
+      "side": 1,
+      "message": "DLOG or remove. Also add some more information about what this is. Imagine just seeing \"Mount point\u003dsomething\" in a log of a program.",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 112,
+        "endChar": 18
+      },
+      "revId": "eb5d117164f911472ee695cda03a4e2b5f00f8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f972a9a_7709754b",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-14T10:24:58Z",
+      "side": 1,
+      "message": "DLOG or remove. Also add some more information about what this is. Imagine just seeing \"Inode number\u003dsomething\" in a log of a program.",
+      "revId": "eb5d117164f911472ee695cda03a4e2b5f00f8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b55c226_5264b1c8",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-14T10:24:58Z",
+      "side": 1,
+      "message": "You should be able to do\n\nentry-\u003emutable_paths() \u003d inode_map-\u003esecond.getPaths()",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 126,
+        "endChar": 43
+      },
+      "revId": "eb5d117164f911472ee695cda03a4e2b5f00f8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
