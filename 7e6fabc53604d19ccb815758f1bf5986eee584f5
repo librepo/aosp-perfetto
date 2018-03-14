@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "c5444b3e_431be575",
+        "filename": "src/traced/probes/filesystem/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-14T11:32:10Z",
+      "side": 1,
+      "message": "Oh got it. I think I need to the filesystem:zero for the proto, but moved the other to just deps.",
+      "parentUuid": "8a70ac83_c6828eae",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "7e6fabc53604d19ccb815758f1bf5986eee584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d50529e8_c8bb26c2",
         "filename": "src/traced/probes/filesystem/fs_mount.h",
         "patchSetId": 4
