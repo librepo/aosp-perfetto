@@ -81,6 +81,8 @@ class Service {
     // SHM object but only the TraceWriter (below).
     virtual SharedMemory* shared_memory() const = 0;
 
+    virtual size_t page_size_kb() = 0;
+
     // Creates a trace writer, which allows to create events, handling the
     // underying shared memory buffer and signalling to the Service. This method
     // is thread-safe but the returned object is not. A TraceWriter should be
@@ -129,7 +131,7 @@ class Service {
   // to destroy the Producer once the Producer::OnDisconnect() has been invoked.
   // |uid| is the trusted user id of the producer process, used by the consumers
   // for validating the origin of trace data.
-  // |shared_buffer_size_hint_bytes| is an optional hint on the size of the
+  // |shared_memory_size_hint_bytes| is an optional hint on the size of the
   // shared memory buffer. The service can ignore the hint (e.g., if the hint
   // is unreasonably large).
   // Can return null in the unlikely event that service has too many producers
@@ -137,7 +139,7 @@ class Service {
   virtual std::unique_ptr<ProducerEndpoint> ConnectProducer(
       Producer*,
       uid_t uid,
-      size_t shared_buffer_size_hint_bytes = 0) = 0;
+      size_t shared_memory_size_hint_bytes = 0) = 0;
 
   // Coonects a Consumer instance and obtains a ConsumerEndpoint, which is
   // essentially a 1:1 channel between one Consumer and the Service.
