@@ -22,6 +22,30 @@
       "revId": "a595074b932020ac3d3f5ce3cd9978d0c8e9e976",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf551b73_851bd8f7",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-14T13:25:09Z",
+      "side": 1,
+      "message": "Should always be uint64_t from FtraceMetadata",
+      "parentUuid": "ae63eae1_c82348ab",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "a595074b932020ac3d3f5ce3cd9978d0c8e9e976",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
