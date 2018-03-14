@@ -1,0 +1,360 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d8a3ca9_29f6a819",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "nit: comments",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 33
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de509a4d_940863de",
+        "filename": "include/perfetto/tracing/core/service.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "nit: remove, we have no hope to get rid of this now.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 51
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2a61fab_0006cb3f",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "nit: comments especially good to call out that shm_size_kb and page_size_kb are hints only.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 40
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11e94132_7594dc4a",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "nit: comments",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 36
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a3f2468_b4ee7e81",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "Does this crash if there are no producer configs?",
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c809554e_1d522475",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "This might be zero in which case they should get the default.",
+      "range": {
+        "startLine": 570,
+        "startChar": 30,
+        "endLine": 570,
+        "endChar": 67
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b9885c_67d27c61",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "I would probably make these helpers on the tracing_session which return 0 if no value is set in any of the configs.\n\nGetDesiredPageSizeKb()\nGetDesiredShmSizeKb()",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 67
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "616c70ba_56db1bd3",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "Maybe * 1024?",
+      "range": {
+        "startLine": 573,
+        "startChar": 28,
+        "endLine": 573,
+        "endChar": 63
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8826fc8a_cfa91934",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "I think we might also need || shm_size \u003d\u003d 0 here.",
+      "range": {
+        "startLine": 576,
+        "startChar": 7,
+        "endLine": 576,
+        "endChar": 64
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403412e1_d41c34e5",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "nit: kb",
+      "range": {
+        "startLine": 163,
+        "startChar": 35,
+        "endLine": 163,
+        "endChar": 42
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75fc3abd_e0782243",
+        "filename": "src/tracing/test/tracing_integration_test.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "nit: kb",
+      "range": {
+        "startLine": 136,
+        "startChar": 36,
+        "endLine": 136,
+        "endChar": 40
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6938a4b_90b70c9b",
+        "filename": "test/configs/ftrace.cfg",
+        "patchSetId": 17
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c14da49_bade3836",
+        "filename": "test/configs/ftrace.cfg",
+        "patchSetId": 17
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "replace with numbers in kb",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 20
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0af8a1fb_89431b49",
+        "filename": "test/cts/end_to_end_integrationtest_cts.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "replace with numbers in kb",
+      "range": {
+        "startLine": 43,
+        "startChar": 37,
+        "endLine": 43,
+        "endChar": 44
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b1053eb_b6d70ac9",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "Was this necessary for fixing the test? All of these properties should be optional so the best should pass without them (maybe we have to change the defaults?)",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7856c107_b4e9aa54",
+        "filename": "test/end_to_end_shared_memory_fuzzer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T14:18:45Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 42
+      },
+      "revId": "f6f85f84280a854cea7fa4c9cf360e1a1604ad0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
