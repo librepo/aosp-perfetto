@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98812a84_68977c24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T17:43:46Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "cdce2229d3aeec397744feb22ec04c327d6a1321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bcb0e88_bb43872a",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T17:43:46Z",
+      "side": 1,
+      "message": "nit: after OnConnect but before",
+      "range": {
+        "startLine": 79,
+        "startChar": 27,
+        "endLine": 79,
+        "endChar": 31
+      },
+      "revId": "cdce2229d3aeec397744feb22ec04c327d6a1321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c77e44d8_f9011ce5",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T17:43:46Z",
+      "side": 1,
+      "message": "nit: after",
+      "range": {
+        "startLine": 83,
+        "startChar": 27,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "cdce2229d3aeec397744feb22ec04c327d6a1321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6022eec6_935db9e6",
+        "filename": "src/tracing/core/patch_list.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T17:43:46Z",
+      "side": 1,
+      "message": "Does this still not work?",
+      "revId": "cdce2229d3aeec397744feb22ec04c327d6a1321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91a323d5_f1e57fd1",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T17:43:46Z",
+      "side": 1,
+      "message": "nit: Lets put the impl in service_impl.cc really we should only put trivial getters/setters (like num_buffers) in the .h file.",
+      "range": {
+        "startLine": 211,
+        "startChar": 9,
+        "endLine": 211,
+        "endChar": 23
+      },
+      "revId": "cdce2229d3aeec397744feb22ec04c327d6a1321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1b1f2be_6dd2f47c",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T17:43:46Z",
+      "side": 1,
+      "message": "nit: caps: getDesiredPageSizeKb -\u003e GetDesiredPageSizeKb",
+      "range": {
+        "startLine": 216,
+        "startChar": 11,
+        "endLine": 216,
+        "endChar": 31
+      },
+      "revId": "cdce2229d3aeec397744feb22ec04c327d6a1321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c677b7f_87f1698a",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T17:43:46Z",
+      "side": 1,
+      "message": "nit: Normally we would write this pattern:\n\nif (foo)\n  return 0;\nreturn 1;",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 52
+      },
+      "revId": "cdce2229d3aeec397744feb22ec04c327d6a1321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46d875b7_6565850e",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T17:43:46Z",
+      "side": 1,
+      "message": "nit: caps: getDesiredShmSizeKb -\u003e GetDesiredShmSizeKb",
+      "range": {
+        "startLine": 224,
+        "startChar": 11,
+        "endLine": 224,
+        "endChar": 30
+      },
+      "revId": "cdce2229d3aeec397744feb22ec04c327d6a1321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9597da5_ec168ad8",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T17:43:46Z",
+      "side": 1,
+      "message": "dito here",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 39
+      },
+      "revId": "cdce2229d3aeec397744feb22ec04c327d6a1321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70855de2_c47aa820",
+        "filename": "test/configs/ftrace.cfg",
+        "patchSetId": 18
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-14T17:43:46Z",
+      "side": 1,
+      "message": "ultra-nit: extra whitespace.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 5
+      },
+      "revId": "cdce2229d3aeec397744feb22ec04c327d6a1321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
