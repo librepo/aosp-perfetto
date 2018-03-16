@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34316eb5_0a25a421",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-16T14:33:03Z",
+      "side": 1,
+      "message": "Primiano: Not a huge deal but I\u0027d make them pure abstract ({} -\u003e \u003d 0) just for consistency with the other methods\n\nBy making them pure abstract all producers will have to implement them, do we want that? E.g at the moment ProbesProducer doesn\u0027t implement them.",
+      "revId": "152df82a14b891f8e45b66ef52980ef3bb2a319d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd831ee8_f069a34b",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-16T14:33:03Z",
+      "side": 1,
+      "message": "Primiano: Is this the case when one defined multiple entries for the same producer name? I think in this case this is fine, I\u0027d just remove the TODO\n\nThis CL doesn\u0027t include the logic for using the config based on the producer name so at the moment the first producer config is used no matter what name it is. Matching the names is in the following CL: aosp/641060",
+      "revId": "152df82a14b891f8e45b66ef52980ef3bb2a319d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6354ea54_3468132e",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-16T14:33:03Z",
+      "side": 1,
+      "message": "shmeme_abi doesn\u0027t have an is_valid() method so I used the num_pages() method here and below... does that work or should I write a method to check validity in some other way?",
+      "revId": "152df82a14b891f8e45b66ef52980ef3bb2a319d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f1f6b58_786f40f9",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-16T14:33:03Z",
+      "side": 1,
+      "message": "Primiano: This is a bit confusing, I thought the page and SHM size are a property of the producer, not the full trace session. How does this work?\n\nThe tracing_session contains the tracing config which contains the page and shm size for each producer. In the implementation in this CL, the first producer config is used regardless of the producer name. But in my following CL, the producer name is passed into these methods and the correct sizes are retrieved from the config. See aosp/641060.",
+      "revId": "152df82a14b891f8e45b66ef52980ef3bb2a319d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
