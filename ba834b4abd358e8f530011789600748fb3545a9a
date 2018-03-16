@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e87adcea_39d752b9",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T17:27:35Z",
+      "side": 1,
+      "message": "- nit: kCamelCaseNames for constants\n- I might name this kExample32BitDeviceId or something.\n- Also could this go in the test it is used in?",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "ba834b4abd358e8f530011789600748fb3545a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2099a59a_fea22b69",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T17:27:35Z",
+      "side": 1,
+      "message": "dito here\nAlso would be good to make this number so big I doesn\u0027t fit in a 32 bit number to check we are handling that correctly.",
+      "range": {
+        "startLine": 54,
+        "startChar": 15,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "ba834b4abd358e8f530011789600748fb3545a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06dfedfe_e4273c97",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T17:27:35Z",
+      "side": 1,
+      "message": "dito here",
+      "range": {
+        "startLine": 55,
+        "startChar": 15,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "ba834b4abd358e8f530011789600748fb3545a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9974d93_a522843c",
+        "filename": "src/ftrace_reader/test/test_messages.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T17:27:35Z",
+      "side": 1,
+      "message": "I think I would just put the fields from these in FakeAllFieldsFtraceEvent",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 54
+      },
+      "revId": "ba834b4abd358e8f530011789600748fb3545a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6039d68d_d2885852",
+        "filename": "src/ftrace_reader/test/test_messages.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T17:27:35Z",
+      "side": 1,
+      "message": "uint64",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "ba834b4abd358e8f530011789600748fb3545a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a15f73f_84c0916d",
+        "filename": "src/ftrace_reader/test/test_messages.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T17:27:35Z",
+      "side": 1,
+      "message": "Sorry I think I messed up when reviewing/writing a previous CL. The type of this is supposed to be uint64 the name is inode_32 because we\u0027re reading from a 32 bit number but we still write to a 64 bit number",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "ba834b4abd358e8f530011789600748fb3545a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce190f92_25d0e2c9",
+        "filename": "src/ftrace_reader/test/test_messages.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T17:27:35Z",
+      "side": 1,
+      "message": "uint64",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "ba834b4abd358e8f530011789600748fb3545a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a712a447_66f0e62f",
+        "filename": "src/ftrace_reader/test/test_messages.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T17:27:35Z",
+      "side": 1,
+      "message": "I don\u0027t think we need these",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "ba834b4abd358e8f530011789600748fb3545a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe5f867e_98904212",
+        "filename": "src/traced/probes/filesystem/fs_mount.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T17:27:35Z",
+      "side": 1,
+      "message": "Do we need this now? I thought that now BlockDeviceID is the same type as buf.st_dev?",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 66
+      },
+      "revId": "ba834b4abd358e8f530011789600748fb3545a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ef4c42_e75f7599",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T17:27:35Z",
+      "side": 1,
+      "message": "I think a rebase error?",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "ba834b4abd358e8f530011789600748fb3545a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a89318f_e30ccd96",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T17:27:35Z",
+      "side": 1,
+      "message": "nit: A comment like:\n// ino_t, i_ino and dev_t are 32bit on some devices 64bit on others. For the protos we need to choose the largest possible size.",
+      "revId": "ba834b4abd358e8f530011789600748fb3545a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98a2c884_9e3739f9",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T17:27:35Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 71
+      },
+      "revId": "ba834b4abd358e8f530011789600748fb3545a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
