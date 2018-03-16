@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "d9cccacb_b76d2d4d",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-16T10:10:16Z",
+      "side": 1,
+      "message": "This does the opposite.",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 37
+      },
+      "revId": "8710f64ec80bc5d74e2e2e79888a2777d267bd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65805a3f_023fe506",
         "filename": "src/ftrace_reader/ftrace_controller.cc",
         "patchSetId": 5
