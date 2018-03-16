@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "387492bf_01669b0b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T14:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f73b0b4_bd037a46",
+      "range": {
+        "startLine": 94,
+        "startChar": 51,
+        "endLine": 94,
+        "endChar": 52
+      },
+      "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b41bf4d4_7e94bf66",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 15
@@ -45,6 +69,30 @@
       "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ada6bd6_7cf3de8b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T14:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b41bf4d4_7e94bf66",
+      "range": {
+        "startLine": 103,
+        "startChar": 41,
+        "endLine": 103,
+        "endChar": 42
+      },
+      "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a7817943_63d91c0b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T14:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8a60ba2_fd965536",
+      "range": {
+        "startLine": 153,
+        "startChar": 19,
+        "endLine": 153,
+        "endChar": 20
+      },
+      "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8f6a6b8_72d648ba",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 15
@@ -82,6 +154,30 @@
       "writtenOn": "2018-03-14T23:07:00Z",
       "side": 1,
       "message": "move this to OnTraceData, and if fails set did_process_full_trace_ \u003d 0 (or rename that variable to trace_suceeded_, might make more sense at that point.)",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 69
+      },
+      "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c65fb7_a710f819",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T14:20:07Z",
+      "side": 1,
+      "message": "That seems super odd to me, how come?",
+      "parentUuid": "b8f6a6b8_72d648ba",
       "range": {
         "startLine": 209,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c88072d0_4f875db5",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T14:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f69e606b_de49c661",
+      "range": {
+        "startLine": 47,
+        "startChar": 29,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9180cfdf_52213a8f",
         "filename": "src/perfetto_cmd/rate_limiter.cc",
         "patchSetId": 15
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "1e308a93_69b440be",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T14:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9180cfdf_52213a8f",
+      "range": {
+        "startLine": 120,
+        "startChar": 18,
+        "endLine": 120,
+        "endChar": 23
+      },
+      "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b5c88f3_9d49c91f",
         "filename": "src/perfetto_cmd/rate_limiter.cc",
         "patchSetId": 15
@@ -151,6 +295,30 @@
       "writtenOn": "2018-03-14T23:07:00Z",
       "side": 1,
       "message": "shouldn\u0027t this be \u003c\u003d ? (empty file case?)",
+      "range": {
+        "startLine": 121,
+        "startChar": 12,
+        "endLine": 121,
+        "endChar": 13
+      },
+      "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6773713_a65526a2",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T14:20:07Z",
+      "side": 1,
+      "message": "I think the empty file is a valid repr of the state proto where all fields are zero?",
+      "parentUuid": "4b5c88f3_9d49c91f",
       "range": {
         "startLine": 121,
         "startChar": 12,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "c0c42b9d_7518c393",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T14:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f180ac_e14ba289",
+      "range": {
+        "startLine": 135,
+        "startChar": 20,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "638233ac_76671b4c",
         "filename": "src/perfetto_cmd/rate_limiter.h",
         "patchSetId": 15
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "deae824b_e1f51936",
+        "filename": "src/perfetto_cmd/rate_limiter.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T14:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "638233ac_76671b4c",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6d7b229_83b49040",
         "filename": "src/perfetto_cmd/rate_limiter.h",
         "patchSetId": 15
@@ -229,6 +445,30 @@
       "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "095cd26e_7945fa8d",
+        "filename": "src/perfetto_cmd/rate_limiter.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-16T14:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6d7b229_83b49040",
+      "range": {
+        "startLine": 49,
+        "startChar": 25,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
