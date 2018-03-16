@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0bd3910_3634f919",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-16T09:53:52Z",
+      "side": 1,
+      "message": "Remove this blank.",
+      "revId": "8710f64ec80bc5d74e2e2e79888a2777d267bd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65805a3f_023fe506",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-16T09:53:52Z",
+      "side": 1,
+      "message": "This is incorrect. This converts to user-space device ID.",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "8710f64ec80bc5d74e2e2e79888a2777d267bd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cdf73d9_0d909367",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-16T09:53:52Z",
+      "side": 1,
+      "message": "this is not needed? can just return static_cast\u003c...\u003e(makedev(...));",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 48
+      },
+      "revId": "8710f64ec80bc5d74e2e2e79888a2777d267bd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43f800fb_27410e33",
+        "filename": "src/traced/probes/filesystem/fs_mount.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-16T09:53:52Z",
+      "side": 1,
+      "message": "Why can we do this? AFAIK this is 64 bits on some platforms",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "8710f64ec80bc5d74e2e2e79888a2777d267bd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c704ba3_d0a00909",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-16T09:53:52Z",
+      "side": 1,
+      "message": "This is not actually used right now, correct?\n\nWhy is this Inode → BlockDevice?",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 56
+      },
+      "revId": "8710f64ec80bc5d74e2e2e79888a2777d267bd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9699ce5c_3390e15d",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-16T09:53:52Z",
+      "side": 1,
+      "message": "in_system.",
+      "range": {
+        "startLine": 144,
+        "startChar": 11,
+        "endLine": 144,
+        "endChar": 19
+      },
+      "revId": "8710f64ec80bc5d74e2e2e79888a2777d267bd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
