@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "716a0e88_7f7316cd",
+        "filename": "test/end_to_end_shared_memory_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-16T09:59:11Z",
+      "side": 1,
+      "message": "I do not think it makes sense to run this against a running daemon as then the instrumentation to discover new inputs won\u0027t work.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 46
+      },
+      "revId": "98c372bcaeb64aca867e223f1df35fc869378ff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
