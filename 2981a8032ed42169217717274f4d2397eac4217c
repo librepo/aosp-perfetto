@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27545203_974c41e2",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-16T10:07:58Z",
+      "side": 1,
+      "message": "That\u0027s a great cliffhanger.",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 29
+      },
+      "revId": "2981a8032ed42169217717274f4d2397eac4217c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5898b2c0_e0e0a127",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-16T10:07:58Z",
+      "side": 1,
+      "message": "Do this outside of the loop?",
+      "range": {
+        "startLine": 424,
+        "startChar": 6,
+        "endLine": 424,
+        "endChar": 74
+      },
+      "revId": "2981a8032ed42169217717274f4d2397eac4217c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c764d381_c7ac95a3",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-16T10:07:58Z",
+      "side": 1,
+      "message": "Document this in the proto.",
+      "range": {
+        "startLine": 425,
+        "startChar": 6,
+        "endLine": 425,
+        "endChar": 74
+      },
+      "revId": "2981a8032ed42169217717274f4d2397eac4217c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9eb650_7763befd",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-16T10:07:58Z",
+      "side": 1,
+      "message": "No { } for consistency.",
+      "range": {
+        "startLine": 775,
+        "startChar": 0,
+        "endLine": 781,
+        "endChar": 3
+      },
+      "revId": "2981a8032ed42169217717274f4d2397eac4217c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
