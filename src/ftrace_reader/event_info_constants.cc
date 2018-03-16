@@ -45,6 +45,8 @@ bool SetTranslationStrategy(FtraceFieldType ftrace,
     *out = kPid32ToInt32;
   } else if (ftrace == kFtraceDevId32 && proto == kProtoUint32) {
     *out = kDevId32ToUint32;
+  } else if (ftrace == kFtraceDevId64 && proto == kProtoUint64) {
+    *out = kDevId64ToUint64;
   } else if (ftrace == kFtraceUint8 && proto == kProtoUint32) {
     *out = kUint8ToUint32;
   } else if (ftrace == kFtraceUint16 && proto == kProtoUint32) {
