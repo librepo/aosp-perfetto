@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "9c47dd18_007126ee",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-19T13:01:45Z",
+      "side": 1,
+      "message": "I thought the same but this one\u0027s actually the auto-generated proto where we have to strip the todos for some silly reason I forget, the actual proto does the right thing.",
+      "parentUuid": "e0235bd4_ee302f9c",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 11
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38dbad47_b4f37869",
         "filename": "protos/perfetto/ipc/producer_port.proto",
         "patchSetId": 26
