@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5235cfb_3d7337bb",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:43:11Z",
+      "side": 1,
+      "message": "I think we need also BOOTTIME\n \nFrom https://linux.die.net/man/2/clock_gettime:\nIdentical to CLOCK_MONOTONIC, except it also includes any time that the system is suspended.\n\nI think it\u0027s what used when using \"boot\" into trace_clock",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1599713f_84746515",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:43:11Z",
+      "side": 1,
+      "message": "LOG + continue if this fails?",
+      "range": {
+        "startLine": 690,
+        "startChar": 4,
+        "endLine": 690,
+        "endChar": 39
+      },
+      "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71da602_4a8f0aec",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:43:11Z",
+      "side": 1,
+      "message": "Why not in the same loop of the above?",
+      "range": {
+        "startLine": 691,
+        "startChar": 2,
+        "endLine": 691,
+        "endChar": 30
+      },
+      "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c8d56ef_4d3b5abc",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:43:11Z",
+      "side": 1,
+      "message": "\"Great minds think alike\", even when it comes to bugs :P\n\ns/L/LL/, or you\u0027ll have the same bug I had in time.h\n(https://plus.google.com/102343723488741641917/posts/CU7uqMjSJo8)\n\nMaybe we should just add a static TimeMillis FromPosixTimespec(ts) and use it also here. Up to you.",
+      "range": {
+        "startLine": 694,
+        "startChar": 49,
+        "endLine": 694,
+        "endChar": 50
+      },
+      "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfae6a15_6c5a365d",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:43:11Z",
+      "side": 1,
+      "message": "I think you can use SerializeWithCachedSizesToArray(slice.own_data()), which will avoid recomputing the sizes, after you do ByteSize() above.",
+      "range": {
+        "startLine": 697,
+        "startChar": 24,
+        "endLine": 697,
+        "endChar": 40
+      },
+      "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a8b09b5_28c01225",
+        "filename": "src/tracing/test/tracing_integration_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:43:11Z",
+      "side": 1,
+      "message": "GE(... ,2) so if we add more clock we don\u0027t have to touch this?",
+      "range": {
+        "startLine": 203,
+        "startChar": 23,
+        "endLine": 203,
+        "endChar": 25
+      },
+      "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
