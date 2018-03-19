@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "0d1fe253_0d23dd5c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:16:51Z",
+      "side": 1,
+      "message": "because that is the place where you establish that the trace is done and how many bytes have ben uploaded?\nAlternatively, if you want to keep this here, add a bytes_uploaded_to_dropbox_ field and populate it before quitting the message loop, so you can do here something like\n\nif (!did_process_full_trace)\n return 1;\nlimiter.TraceDone(args, bytes_uploaded_to_dropbox_, 0)\nreturn 0;",
+      "parentUuid": "31c65fb7_a710f819",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 69
+      },
+      "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f69e606b_de49c661",
         "filename": "src/perfetto_cmd/rate_limiter.cc",
         "patchSetId": 15
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "I think the empty file is a valid repr of the state proto where all fields are zero?",
       "parentUuid": "4b5c88f3_9d49c91f",
+      "range": {
+        "startLine": 121,
+        "startChar": 12,
+        "endLine": 121,
+        "endChar": 13
+      },
+      "revId": "d86eeb4cd76169236a443928954b5cb5bf30b4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eefe5da4_8588f55d",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:16:51Z",
+      "side": 1,
+      "message": "\u003e I think the empty file is a valid repr of the state proto where all fields are zero?\nRight, I think so as well.\nBut in that case, do you want to consider that a \"valid\" proto? To me that is more a signal that the previous write attempt went wrong. (or maybe I\u0027m missing something again?)",
+      "parentUuid": "d6773713_a65526a2",
       "range": {
         "startLine": 121,
         "startChar": 12,
