@@ -22,6 +22,30 @@
       "revId": "e38e1fc74f8578b3669c6a901bc41963d7a52509",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a409f022_56210e22",
+        "filename": "include/perfetto/base/temp_file.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:27:15Z",
+      "side": 1,
+      "message": "Also, maybe what you want here is a public ctor for TempFile, to which you can pass back the path and fd (or maybe you don\u0027t care and just pass -1), so it unlinks the file.\nThe ScopedSocketPath with manual mallo/free is honestly a bit odd",
+      "parentUuid": "5c3fba66_dbdd8408",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "e38e1fc74f8578b3669c6a901bc41963d7a52509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
