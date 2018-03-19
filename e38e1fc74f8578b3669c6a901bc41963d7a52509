@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c3fba66_dbdd8408",
+        "filename": "include/perfetto/base/temp_file.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T12:19:49Z",
+      "side": 1,
+      "message": "Hmm honestly it feels this should be just\n\nstatic std::string GetNewTempFilePath() or similar.\nHere you are using a full path+fd class, to then release the fd and keep just the path. Feels you want just something to wrap tempnam()",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "e38e1fc74f8578b3669c6a901bc41963d7a52509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
