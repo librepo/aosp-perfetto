@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41632035_cde89951",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:08:05Z",
+      "side": 1,
+      "message": "IMHO this should be passed to Service::ConnectProducer (to match also what\u0027s happening at the IPC layer)",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 44
+      },
+      "revId": "98a9864924722242f2d6784f65284e9c227e8d16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d4f6ab7_ef99d84c",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:08:05Z",
+      "side": 1,
+      "message": "I think the name should be stored in ProducerEntpointImpl, so this becomes just producer-\u003ename_",
+      "range": {
+        "startLine": 541,
+        "startChar": 35,
+        "endLine": 541,
+        "endChar": 73
+      },
+      "revId": "98a9864924722242f2d6784f65284e9c227e8d16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89d76241_d71c9fa6",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:08:05Z",
+      "side": 1,
+      "message": "And this should become just producer-\u003eGetDesiredShmSizeKb",
+      "range": {
+        "startLine": 546,
+        "startChar": 31,
+        "endLine": 547,
+        "endChar": 74
+      },
+      "revId": "98a9864924722242f2d6784f65284e9c227e8d16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "803b179f_ff11ad00",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:08:05Z",
+      "side": 1,
+      "message": "const std::string\u0026 (pass by const reference), it avoids useless string copies.",
+      "range": {
+        "startLine": 185,
+        "startChar": 32,
+        "endLine": 185,
+        "endChar": 43
+      },
+      "revId": "98a9864924722242f2d6784f65284e9c227e8d16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91341d1d_7321a801",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T13:08:05Z",
+      "side": 1,
+      "message": "IMHO these should become methods into ProducerEndpointImpl (declared above, still in this file)",
+      "range": {
+        "startLine": 185,
+        "startChar": 11,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "98a9864924722242f2d6784f65284e9c227e8d16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
