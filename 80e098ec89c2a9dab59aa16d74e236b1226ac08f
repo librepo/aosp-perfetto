@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "490b7cbc_a42afd5b",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-19T13:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e0ae950_88e3ba23",
+      "range": {
+        "startLine": 837,
+        "startChar": 0,
+        "endLine": 837,
+        "endChar": 59
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "106f7332_03566a9a",
         "filename": "src/ftrace_reader/ftrace_controller.cc",
         "patchSetId": 8
@@ -94,6 +118,78 @@
     },
     {
       "key": {
+        "uuid": "c97c2c04_73b14cd1",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-19T13:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "106f7332_03566a9a",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 60
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f395b9d9_1d43701c",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-19T13:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a90f94e8_00106beb",
+      "range": {
+        "startLine": 89,
+        "startChar": 16,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e49adc08_86670b8d",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-19T13:56:49Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "44e5c4de_22253526",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 60
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1ec4ba6_0eb66845",
         "filename": "src/ftrace_reader/ftrace_controller.cc",
         "patchSetId": 8
@@ -114,6 +210,30 @@
       "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df783ac3_1b607fa9",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-19T13:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1ec4ba6_0eb66845",
+      "range": {
+        "startLine": 90,
+        "startChar": 38,
+        "endLine": 90,
+        "endChar": 73
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +300,30 @@
         "startChar": 15,
         "endLine": 93,
         "endChar": 18
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f19ba714_1074499c",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-19T13:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c18843ce_26b075e7",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 36
       },
       "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
