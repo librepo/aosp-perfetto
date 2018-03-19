@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9256db4a_34d61198",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T12:14:57Z",
+      "side": 1,
+      "message": "Yes for consistency. We are already in the state where they have to implement OnConnect/OnDisconnect even if they don\u0027t care.",
+      "parentUuid": "34316eb5_0a25a421",
+      "revId": "152df82a14b891f8e45b66ef52980ef3bb2a319d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd831ee8_f069a34b",
         "filename": "protos/perfetto/config/perfetto_config.proto",
         "patchSetId": 22
@@ -30,6 +48,24 @@
       "writtenOn": "2018-03-16T14:33:03Z",
       "side": 1,
       "message": "Primiano: Is this the case when one defined multiple entries for the same producer name? I think in this case this is fine, I\u0027d just remove the TODO\n\nThis CL doesn\u0027t include the logic for using the config based on the producer name so at the moment the first producer config is used no matter what name it is. Matching the names is in the following CL: aosp/641060",
+      "revId": "152df82a14b891f8e45b66ef52980ef3bb2a319d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3deb0dc6_5114fd5f",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T12:14:57Z",
+      "side": 1,
+      "message": "ahh got it. makes sense.",
+      "parentUuid": "bd831ee8_f069a34b",
       "revId": "152df82a14b891f8e45b66ef52980ef3bb2a319d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "214f5410_62a6df51",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T12:14:57Z",
+      "side": 1,
+      "message": "Just add a bool is_valid() const { return num_pages() \u003e 0; } in shmem_abi\nMakes the code easier to read.",
+      "parentUuid": "6354ea54_3468132e",
+      "revId": "152df82a14b891f8e45b66ef52980ef3bb2a319d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f1f6b58_786f40f9",
         "filename": "src/tracing/core/service_impl.h",
         "patchSetId": 22
@@ -67,6 +121,24 @@
       "revId": "152df82a14b891f8e45b66ef52980ef3bb2a319d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80167dad_d29cffb6",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T12:14:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f1f6b58_786f40f9",
+      "revId": "152df82a14b891f8e45b66ef52980ef3bb2a319d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

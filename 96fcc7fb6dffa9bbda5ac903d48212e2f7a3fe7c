@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b70f8c4_7f732501",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T12:14:57Z",
+      "side": 1,
+      "message": "\u003d0",
+      "range": {
+        "startLine": 81,
+        "startChar": 31,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf7406d_88e04afb",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T12:14:57Z",
+      "side": 1,
+      "message": "ah yeah I was thinking of just size_ (or any of the others rally) but this also works.",
+      "range": {
+        "startLine": 417,
+        "startChar": 20,
+        "endLine": 417,
+        "endChar": 61
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0235bd4_ee302f9c",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T12:14:57Z",
+      "side": 1,
+      "message": "TODO(taylori), it\u0027s good to add a name to TODOs. It\u0027s not for chasing (very frequntly they get solved by other people), but to know which person to ask if the content of the TODO is not clear.",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 11
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38dbad47_b4f37869",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T12:14:57Z",
+      "side": 1,
+      "message": "Add a comment saying that this message also transports the file descriptor for the shared memory buffer.",
+      "range": {
+        "startLine": 115,
+        "startChar": 60,
+        "endLine": 115,
+        "endChar": 61
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "112b627e_24759b5b",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T12:14:57Z",
+      "side": 1,
+      "message": "maybe shared_buffer_page_size_kb, otherwise the first reaction of people to this will be \"why this is not just 4KB\"?",
+      "range": {
+        "startLine": 115,
+        "startChar": 43,
+        "endLine": 115,
+        "endChar": 55
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f0c96ef_f5c8dcd2",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T12:14:57Z",
+      "side": 1,
+      "message": "Is this required? My hope is that this is optional and if the consumer doesn\u0027t provide it we still pick sensible default choices.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 45
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd30ccea_01a15368",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-19T12:14:57Z",
+      "side": 1,
+      "message": "Add a PERFETTO_CHECK at this point that service_endpoint-\u003eshared_memory() is valid.",
+      "range": {
+        "startLine": 274,
+        "startChar": 38,
+        "endLine": 274,
+        "endChar": 71
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
