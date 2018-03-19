@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e0ae950_88e3ba23",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-19T11:17:56Z",
+      "side": 1,
+      "message": "It would be great to have an EXPACT_THAT for the device id",
+      "range": {
+        "startLine": 837,
+        "startChar": 0,
+        "endLine": 837,
+        "endChar": 59
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "106f7332_03566a9a",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-19T11:17:56Z",
+      "side": 1,
+      "message": "We should also do this for the device_ids we add to the proto (in CPU reader) otherwise we still won\u0027t be able to match them.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 60
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e5c4de_22253526",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-19T11:17:56Z",
+      "side": 1,
+      "message": "I think this needs a general comment, something like:\n// Internally the kernel stores device ids in a different layout to that exposed to userspace via stat etc.\n// There\u0027s no userspace function to convert between the formats so we have to do it ourselves.",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 60
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a90f94e8_00106beb",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-19T11:17:56Z",
+      "side": 1,
+      "message": "There are too many things that are kernel ids, we\u0027ll have to name this something more explicit like TranslateBlockDeviceIDToUserspace or something.",
+      "range": {
+        "startLine": 89,
+        "startChar": 16,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ec4ba6_0eb66845",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-19T11:17:56Z",
+      "side": 1,
+      "message": "nit: we shouldn\u0027t leave cs/ links in AOSP, you can link to the fields on github instead: https://github.com/torvalds/linux/blob/v4.12/include/linux/fs.h#L1",
+      "range": {
+        "startLine": 90,
+        "startChar": 38,
+        "endLine": 90,
+        "endChar": 73
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c18843ce_26b075e7",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-19T11:17:56Z",
+      "side": 1,
+      "message": "static_cast\u003cunsigned int\u003e rather than c-style",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 36
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f2fef93_0eff89d2",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-19T11:17:56Z",
+      "side": 1,
+      "message": "nit: Since it still fits: major",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 18
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
