@@ -160,6 +160,30 @@
       "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0357ae7_a764f9c8",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-19T13:14:14Z",
+      "side": 1,
+      "message": "This will shadow the function called major.",
+      "parentUuid": "1f2fef93_0eff89d2",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 18
+      },
+      "revId": "80e098ec89c2a9dab59aa16d74e236b1226ac08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
