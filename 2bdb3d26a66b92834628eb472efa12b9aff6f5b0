@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f765f5d_bf0a867a",
+        "filename": "tools/skippy/skippy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-19T18:03:46Z",
+      "side": 1,
+      "message": "Say that it produces steps maybe?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "2bdb3d26a66b92834628eb472efa12b9aff6f5b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
