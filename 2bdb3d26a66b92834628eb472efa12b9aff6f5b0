@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4a433ae6_b8023ed3",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-20T05:16:30Z",
+      "side": 1,
+      "message": "move below under is_linux || is_android",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "2bdb3d26a66b92834628eb472efa12b9aff6f5b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f765f5d_bf0a867a",
         "filename": "tools/skippy/skippy.cc",
         "patchSetId": 2
@@ -18,6 +41,52 @@
         "startChar": 0,
         "endLine": 26,
         "endChar": 44
+      },
+      "revId": "2bdb3d26a66b92834628eb472efa12b9aff6f5b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1163de9b_1b969353",
+        "filename": "tools/skippy/skippy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-20T05:16:30Z",
+      "side": 1,
+      "message": "\"calling process\" or similar. For a while I thought this was micro-seconds",
+      "range": {
+        "startLine": 34,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "2bdb3d26a66b92834628eb472efa12b9aff6f5b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5382f01b_cc739dac",
+        "filename": "tools/skippy/skippy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-20T05:16:30Z",
+      "side": 1,
+      "message": "CHECK(0 \u003d\u003d sched_setaffinity)",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 3
       },
       "revId": "2bdb3d26a66b92834628eb472efa12b9aff6f5b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
