@@ -140,6 +140,30 @@
       "revId": "03014a2df7face0f3416e78867d60b435508c5ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67a227a1_e6b021a0",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-20T11:51:26Z",
+      "side": 1,
+      "message": "Actually, I made this a const reference. It is entirely possible that we will scan and not care about all paths (when looking for particular inodes), so this will lead to fewer copies.",
+      "parentUuid": "2239c839_c275b778",
+      "range": {
+        "startLine": 88,
+        "startChar": 40,
+        "endLine": 88,
+        "endChar": 44
+      },
+      "revId": "03014a2df7face0f3416e78867d60b435508c5ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
