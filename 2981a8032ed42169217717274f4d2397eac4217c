@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc1e06a6_080f71c9",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-20T05:45:36Z",
+      "side": 1,
+      "message": "XD. Fixed.",
+      "parentUuid": "27545203_974c41e2",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 29
+      },
+      "revId": "2981a8032ed42169217717274f4d2397eac4217c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5898b2c0_e0e0a127",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-16T10:07:58Z",
       "side": 1,
       "message": "Do this outside of the loop?",
+      "range": {
+        "startLine": 424,
+        "startChar": 6,
+        "endLine": 424,
+        "endChar": 74
+      },
+      "revId": "2981a8032ed42169217717274f4d2397eac4217c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e4c0264_2c88d890",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-20T05:45:36Z",
+      "side": 1,
+      "message": "which loop?",
+      "parentUuid": "5898b2c0_e0e0a127",
       "range": {
         "startLine": 424,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "57297bd7_b726e6cf",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-20T05:45:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c764d381_c7ac95a3",
+      "range": {
+        "startLine": 425,
+        "startChar": 6,
+        "endLine": 425,
+        "endChar": 74
+      },
+      "revId": "2981a8032ed42169217717274f4d2397eac4217c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f9eb650_7763befd",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2018-03-16T10:07:58Z",
       "side": 1,
       "message": "No { } for consistency.",
+      "range": {
+        "startLine": 775,
+        "startChar": 0,
+        "endLine": 781,
+        "endChar": 3
+      },
+      "revId": "2981a8032ed42169217717274f4d2397eac4217c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80a017bf_665f5660",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-20T05:45:36Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Conditionals\n\n\"However, if one part of an if-else statement uses curly braces, the other part must too\"",
+      "parentUuid": "2f9eb650_7763befd",
       "range": {
         "startLine": 775,
         "startChar": 0,
