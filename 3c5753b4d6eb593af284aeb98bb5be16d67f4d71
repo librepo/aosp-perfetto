@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "912526b8_94219593",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "range": {
+        "startLine": 116,
+        "startChar": 36,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4cc0329_80087748",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "Consider using base/time.h",
+      "range": {
+        "startLine": 326,
+        "startChar": 22,
+        "endLine": 326,
+        "endChar": 34
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a382ba_1c02e706",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "Can we keep this in the .cc file? If it\u0027s needed elsewhere, let\u0027s forward-declare it here and move the definition into the cc.",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56ad1a11_1c38f9a4",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "s/false/0/",
+      "range": {
+        "startLine": 83,
+        "startChar": 38,
+        "endLine": 83,
+        "endChar": 43
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965d5b28_d0c4bdb4",
+        "filename": "src/perfetto_cmd/perfetto_cmd_state.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "Let\u0027s document the timebase (unix time)",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 40
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6c25202_ff196834",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "typo: state",
+      "range": {
+        "startLine": 41,
+        "startChar": 36,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a08eac49_c9d44929",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "Should check ignore_guardrails",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "014923c1_0888864e",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "nit: I\u0027d make this and the ones below named constants.",
+      "range": {
+        "startLine": 68,
+        "startChar": 65,
+        "endLine": 68,
+        "endChar": 67
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc803ea_6bf37cd6",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "typo: uploaded",
+      "range": {
+        "startLine": 109,
+        "startChar": 23,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71dc7239_5f79a8fd",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "PERFETTO_ELOG",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 10
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12267c86_6ae1b274",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "nit: are these redundant?",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 31
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74da8548_65d70b82",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "CHECK that the size fits into the buffer.",
+      "range": {
+        "startLine": 158,
+        "startChar": 22,
+        "endLine": 158,
+        "endChar": 30
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ced18d5_d9296603",
+        "filename": "src/perfetto_cmd/rate_limiter.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "nit: Consider using types from base/time.h",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "436d75b6_3b8a93e3",
+        "filename": "src/perfetto_cmd/rate_limiter.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "naming nit (from Chromium conventions): DidTrace or OnTraceDone would be slightly clearer.",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef3911e4_75e6a85a",
+        "filename": "src/perfetto_cmd/rate_limiter.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "// Virtual for testing.",
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "694dd857_f1b4e421",
+        "filename": "src/perfetto_cmd/rate_limiter.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-20T12:54:25Z",
+      "side": 1,
+      "message": "nit: GetStateFilePath",
+      "range": {
+        "startLine": 43,
+        "startChar": 22,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "3c5753b4d6eb593af284aeb98bb5be16d67f4d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
