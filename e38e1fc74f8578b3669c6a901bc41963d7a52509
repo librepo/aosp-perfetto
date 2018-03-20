@@ -46,6 +46,30 @@
       "revId": "e38e1fc74f8578b3669c6a901bc41963d7a52509",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3326a00_2b3d92b8",
+        "filename": "include/perfetto/base/temp_file.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-20T15:31:01Z",
+      "side": 1,
+      "message": "I agree it is very odd. The big problem is that we want different semantics but the same type. In the case where we start daemons, we want a temporary file and to delete at end. In the case with existing daemons, we want the path but not the close semantics.\n\nWrapping tempnam is a possibility but documentation says never to use it: see https://linux.die.net/man/3/tempnam",
+      "parentUuid": "a409f022_56210e22",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "e38e1fc74f8578b3669c6a901bc41963d7a52509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
