@@ -259,6 +259,30 @@
       "revId": "2981a8032ed42169217717274f4d2397eac4217c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce7bcbd1_3d5cbff2",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-20T13:22:05Z",
+      "side": 1,
+      "message": "I think the main deal is not \"one statement\" but \"one statement that fits in one line\".\n\"In general, curly braces are not required for single-line statements, but they are allowed if you like them\"",
+      "parentUuid": "a274e99b_81ee79a7",
+      "range": {
+        "startLine": 775,
+        "startChar": 0,
+        "endLine": 781,
+        "endChar": 3
+      },
+      "revId": "2981a8032ed42169217717274f4d2397eac4217c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
