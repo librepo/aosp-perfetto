@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d0a570e_37f6eb59",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-21T12:46:54Z",
+      "side": 1,
+      "message": "change this with FromPosixTimespec(ts)",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 58
+      },
+      "revId": "cd799386babd36a066fa3eabd4d210bb49f3abed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8a6efc5_3eb4bdd5",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-21T12:46:54Z",
+      "side": 1,
+      "message": "just packet-\u003eAddSlicce(std::move(slice)) should work",
+      "range": {
+        "startLine": 715,
+        "startChar": 11,
+        "endLine": 716,
+        "endChar": 18
+      },
+      "revId": "cd799386babd36a066fa3eabd4d210bb49f3abed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
