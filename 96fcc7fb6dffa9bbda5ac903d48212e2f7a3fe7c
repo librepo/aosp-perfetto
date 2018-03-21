@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a9660ec_7b375060",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-21T11:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b70f8c4_7f732501",
+      "range": {
+        "startLine": 81,
+        "startChar": 31,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbf7406d_88e04afb",
         "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
         "patchSetId": 26
@@ -45,6 +69,30 @@
       "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ffc940_a2b8696d",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-21T11:37:06Z",
+      "side": 1,
+      "message": "Checking num_pages \u003e 0 actually encompasses this really and is simpler to understand so I\u0027ve changed to that.",
+      "parentUuid": "dbf7406d_88e04afb",
+      "range": {
+        "startLine": 417,
+        "startChar": 20,
+        "endLine": 417,
+        "endChar": 61
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -120,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "882384cb_5536007b",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-21T11:37:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b11f5d6a_39842a03",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 11
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38dbad47_b4f37869",
         "filename": "protos/perfetto/ipc/producer_port.proto",
         "patchSetId": 26
@@ -166,6 +238,54 @@
     },
     {
       "key": {
+        "uuid": "0169687a_ccfa5b94",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-21T11:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38dbad47_b4f37869",
+      "range": {
+        "startLine": 115,
+        "startChar": 60,
+        "endLine": 115,
+        "endChar": 61
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e1a74f9_a0dfeb65",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-21T11:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "112b627e_24759b5b",
+      "range": {
+        "startLine": 115,
+        "startChar": 43,
+        "endLine": 115,
+        "endChar": 55
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f0c96ef_f5c8dcd2",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 26
@@ -189,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "2d59871d_243f678c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-21T11:37:06Z",
+      "side": 1,
+      "message": "Yeah not required. I thought it might have been useful to be included in the test config, but I guess it can just be added if wanted.",
+      "parentUuid": "0f0c96ef_f5c8dcd2",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 45
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd30ccea_01a15368",
         "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
         "patchSetId": 26
@@ -209,6 +353,30 @@
       "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63e704d7_ac0b6195",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-21T11:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd30ccea_01a15368",
+      "range": {
+        "startLine": 274,
+        "startChar": 38,
+        "endLine": 274,
+        "endChar": 71
+      },
+      "revId": "96fcc7fb6dffa9bbda5ac903d48212e2f7a3fe7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
