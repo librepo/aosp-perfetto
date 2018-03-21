@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8e07d01_14f1a0f5",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-21T15:46:23Z",
+      "side": 1,
+      "message": "I noticed a bug where this value was being set to 0 on 32 bit builds. Max is 4294967295 and this was 4294967296 which overflowed to 0. I could change it to be kb instead?",
+      "parentUuid": "30d31ccc_dfb300f8",
+      "range": {
+        "startLine": 53,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "a28c76d28287af029be8c9b22b4a679e5836d244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbd4c880_75dd9c95",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
         "patchSetId": 27
@@ -45,6 +69,30 @@
       "revId": "a28c76d28287af029be8c9b22b4a679e5836d244",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5fa167d_a21fbfcb",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-03-21T15:46:23Z",
+      "side": 1,
+      "message": "You\u0027re right. I did this before deciding to just zero-initialize the fields.",
+      "parentUuid": "dbd4c880_75dd9c95",
+      "range": {
+        "startLine": 116,
+        "startChar": 28,
+        "endLine": 116,
+        "endChar": 33
+      },
+      "revId": "a28c76d28287af029be8c9b22b4a679e5836d244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
