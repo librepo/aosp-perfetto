@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f7cb7e2_afab57e7",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-21T15:42:35Z",
+      "side": 0,
+      "message": "Oh cool, so it just works to call major/minor on OSX?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "1cfb31257b561018e577c69b62fe8db8f4349f34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
