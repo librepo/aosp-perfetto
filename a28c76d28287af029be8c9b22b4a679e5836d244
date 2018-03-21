@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30d31ccc_dfb300f8",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-21T13:11:09Z",
+      "side": 1,
+      "message": "is this change intended? this makes the number a bit harder to read.\n4M seems a reasonable max value, but maybe there is something else I\u0027m missing here",
+      "range": {
+        "startLine": 53,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "a28c76d28287af029be8c9b22b4a679e5836d244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbd4c880_75dd9c95",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-21T13:11:09Z",
+      "side": 1,
+      "message": "I think this is unnecessary because now shemem abi has a valid constructor that zero initialized the fields (by virtue of them being \"\u003d false/0\" in the .h.\nThis should be needed only for structs that don\u0027t have a valid initializer",
+      "range": {
+        "startLine": 116,
+        "startChar": 28,
+        "endLine": 116,
+        "endChar": 33
+      },
+      "revId": "a28c76d28287af029be8c9b22b4a679e5836d244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
