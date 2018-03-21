@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cf37411d_30f44ae1",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-21T12:31:14Z",
+      "side": 1,
+      "message": "Added this an all others from that page too.",
+      "parentUuid": "f5235cfb_3d7337bb",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1599713f_84746515",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c72b344_c71454fc",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-21T12:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1599713f_84746515",
+      "range": {
+        "startLine": 690,
+        "startChar": 4,
+        "endLine": 690,
+        "endChar": 39
+      },
+      "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "45c0ad90_aa7f614f",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-21T12:31:14Z",
+      "side": 1,
+      "message": "It\u0027s a bit of a micro-optimization but I want to minimize the drift between each snapshotted clock by reading them all at once and not doing anything else in the middle.",
+      "parentUuid": "f71da602_4a8f0aec",
+      "range": {
+        "startLine": 691,
+        "startChar": 2,
+        "endLine": 691,
+        "endChar": 30
+      },
+      "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c8d56ef_4d3b5abc",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4947d1f_2e3b31d8",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-21T12:31:14Z",
+      "side": 1,
+      "message": "Hahah, awesome. Agreed with the thread that a compiler warning would be great.\n\nAdded FromPosixTimespec (to nanos instead of millis though).",
+      "parentUuid": "8c8d56ef_4d3b5abc",
+      "range": {
+        "startLine": 694,
+        "startChar": 49,
+        "endLine": 694,
+        "endChar": 50
+      },
+      "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "50ad1609_1bee3afc",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-21T12:31:14Z",
+      "side": 1,
+      "message": "Thanks, done!",
+      "parentUuid": "cfae6a15_6c5a365d",
+      "range": {
+        "startLine": 697,
+        "startChar": 24,
+        "endLine": 697,
+        "endChar": 40
+      },
+      "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a8b09b5_28c01225",
         "filename": "src/tracing/test/tracing_integration_test.cc",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5d2b579_eaca393b",
+        "filename": "src/tracing/test/tracing_integration_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-21T12:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a8b09b5_28c01225",
+      "range": {
+        "startLine": 203,
+        "startChar": 23,
+        "endLine": 203,
+        "endChar": 25
+      },
+      "revId": "f8f83f9f06105c364d5823ce5b5eedb7422deb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
