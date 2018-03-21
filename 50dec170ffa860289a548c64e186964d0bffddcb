@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "855ee88e_f0d2839b",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-21T12:59:46Z",
+      "side": 1,
+      "message": "Small optimization as we are never going to call this after fork:\n\nstatic int32_t cached_pid \u003d 0;\nif (!cached_pid)\n  cached_pid \u003d getpid()\nelse\n  PERFETTO_DCHECK(cached_pid \u003d\u003d getpid())\n...\npids.back() !\u003d cached_pid\n\n\nrationale: we don\u0027t need this from a multi-thread context nor we fork in the middle (and if we\u0027ll ever do the dcheck will catch it).\nThis will require a library call.  both in the glibc and bionic case are quite smart, they don\u0027t do a full syscall but cache the value in a TLS slot. Still the cost of accessing the TLS slot is non-zero and if we drop the fork requirement we can avoid any call at all here.\n\nAlso this and not just static int32_t cached_pid\u003dgetpid() as doing so will implicitly put an acquire load to check if cached_pid has been initialized, because static local initialization in c++11 is guaranteed to be thread-safe (which we don\u0027t need here)",
+      "range": {
+        "startLine": 378,
+        "startChar": 37,
+        "endLine": 378,
+        "endChar": 45
+      },
+      "revId": "50dec170ffa860289a548c64e186964d0bffddcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
