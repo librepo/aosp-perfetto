@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e677cfa0_a0246887",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-21T17:48:29Z",
+      "side": 1,
+      "message": "I think this function does too much.\n\nYou seem to be wanting to use this in two modes:\n\n* with empty unresolved_inodes: do full scan for /system and disregard the cache\n* otherwise: do full scan for non-system and use cache.\n\nThis makes control flow very confusing. Just make the system scan a separate function or directly use the ScanFilesDFS function to insert into the system map, like\n\nScanFilesDFS(root_directory, [\u0026system_map](BlockDeviceID block_device_id, Inode inode_number,\n                          const std::string\u0026 path,\n                          protos::pbzero::InodeFileMap_Entry_Type type) {\nif (block_device_id !\u003d system_block_device_id)\n  return;\nsystem_map[inode_number].SetType(type);\nsystem_map[inode_number].AddPath(path);\n});\n\nThen make this function only for putting into the cache. You could probably then save the intermediate map for the /data scans and directly write into the output message?",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "33b50edd6b0733a9410ebccbe53b3ead76797bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da0bda5_ad657fa4",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-21T17:48:29Z",
+      "side": 1,
+      "message": "cur_val.",
+      "range": {
+        "startLine": 99,
+        "startChar": 15,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "33b50edd6b0733a9410ebccbe53b3ead76797bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "935d77ea_c025e363",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-21T17:48:29Z",
+      "side": 1,
+      "message": "if (cur_val !\u003d nullptr) cur_val-\u003eAddPath(path)\nelse cache-\u003eInsert(key, {type, {path}});",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 106,
+        "endChar": 9
+      },
+      "revId": "33b50edd6b0733a9410ebccbe53b3ead76797bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24f8da21_7acc53a8",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-21T17:48:29Z",
+      "side": 1,
+      "message": "This function is becoming super long.\n\nIn general, the logic is:\n\n* Look up in LRU.\n* If miss, look up in static maps. We should probably not hard-code this as \"is system\" but just not have any maps for the other block devices.\n* If miss, do scan and add to LRU.\n\nThese can be separate functions.",
+      "range": {
+        "startLine": 157,
+        "startChar": 26,
+        "endLine": 157,
+        "endChar": 34
+      },
+      "revId": "33b50edd6b0733a9410ebccbe53b3ead76797bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f122a8c_fc8e6734",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-21T17:48:29Z",
+      "side": 1,
+      "message": "bool block_device_in_system \u003d system_partition_files_-\u003efind(block_device_id) !\u003d system_partition_files_-\u003eend();",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 36
+      },
+      "revId": "33b50edd6b0733a9410ebccbe53b3ead76797bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef0e27da_ed4fe0c5",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-21T17:48:29Z",
+      "side": 1,
+      "message": "inode_in_lru",
+      "range": {
+        "startLine": 208,
+        "startChar": 13,
+        "endLine": 208,
+        "endChar": 25
+      },
+      "revId": "33b50edd6b0733a9410ebccbe53b3ead76797bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22c62ed1_c6777c2e",
+        "filename": "src/traced/probes/filesystem/lru_inode_cache_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-21T17:48:29Z",
+      "side": 1,
+      "message": "Make those globals as well.",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "33b50edd6b0733a9410ebccbe53b3ead76797bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffaeab0e_0de1b675",
+        "filename": "src/traced/probes/filesystem/lru_inode_cache_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-21T17:48:29Z",
+      "side": 1,
+      "message": "If you implement operator\u003d\u003d in InodeMapValue you can leave this unchanged.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 56
+      },
+      "revId": "33b50edd6b0733a9410ebccbe53b3ead76797bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95d3f4a5_9f1ccee0",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-21T17:48:29Z",
+      "side": 1,
+      "message": "{} should work.\n\nBut also note my comment in the other file.",
+      "range": {
+        "startLine": 190,
+        "startChar": 27,
+        "endLine": 190,
+        "endChar": 69
+      },
+      "revId": "33b50edd6b0733a9410ebccbe53b3ead76797bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "678685d4_e9b2e91d",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-21T17:48:29Z",
+      "side": 1,
+      "message": "Make this a constant.\n\nAlso LRUInodeCache cache_(100) as we seem to use braces unless for initializer lists.",
+      "range": {
+        "startLine": 143,
+        "startChar": 23,
+        "endLine": 143,
+        "endChar": 26
+      },
+      "revId": "33b50edd6b0733a9410ebccbe53b3ead76797bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
