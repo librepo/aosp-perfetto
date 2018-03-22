@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "452810c6_cd15b69c",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T15:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3285a1_9a8bf505",
+      "revId": "9d9c0f8cba7cf757bcd03eecc5953462918b1242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd71628f_7ba3099f",
         "filename": "src/ftrace_reader/ftrace_controller.cc",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "9d9c0f8cba7cf757bcd03eecc5953462918b1242",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "164a32f4_8c87b0bd",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T15:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd71628f_7ba3099f",
+      "revId": "9d9c0f8cba7cf757bcd03eecc5953462918b1242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
