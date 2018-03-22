@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "b4fce325_45976f8d",
+        "filename": "src/traced/probes/filesystem/prefix_finder.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:30:57Z",
+      "side": 1,
+      "message": "Maybe it should be a CHECK then? We control all the code paths to this method and if we\u0027re going to have a condition for this anyway having it be DCHECK isn\u0027t saving any cycles in prod.",
+      "parentUuid": "aac9b220_b2dc164a",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f8cb5c2_9164406c",
         "filename": "src/traced/probes/filesystem/prefix_finder.cc",
         "patchSetId": 38
