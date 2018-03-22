@@ -22,6 +22,30 @@
       "revId": "aaf5cddbb92854803483b3038b75b3d62168ec30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a2b91b_fc331d4b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-22T18:54:16Z",
+      "side": 1,
+      "message": "Ah, required_argument just means that the switch needs an argument after it.",
+      "parentUuid": "bc1ccdd7_0b80bd74",
+      "range": {
+        "startLine": 144,
+        "startChar": 19,
+        "endLine": 144,
+        "endChar": 36
+      },
+      "revId": "aaf5cddbb92854803483b3038b75b3d62168ec30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
