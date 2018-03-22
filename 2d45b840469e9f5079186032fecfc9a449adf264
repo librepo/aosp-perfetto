@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b79c7f0_b2a7ea0d",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-22T22:49:03Z",
+      "side": 1,
+      "message": "given that this is going to show up only once, I\u0027d reserve the lower field IDs for packets that are more frequent (IDs 1..32 take only one byte to encode). So I\u0027d make this \u003d 33 and leave a comment like \n\n// IDs up to 32 are reserved for events that are quite frequent because they take only one byte to encode their preamble.",
+      "range": {
+        "startLine": 41,
+        "startChar": 31,
+        "endLine": 41,
+        "endChar": 32
+      },
+      "revId": "2d45b840469e9f5079186032fecfc9a449adf264",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
