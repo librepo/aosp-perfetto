@@ -23,22 +23,32 @@
 #include <tuple>
 
 namespace perfetto {
-namespace base {
+
+bool operator==(const perfetto::InodeMapValue& lhs,
+                const perfetto::InodeMapValue& rhs);
+bool operator==(const perfetto::InodeMapValue& lhs,
+                const perfetto::InodeMapValue& rhs) {
+  return lhs.type() == rhs.type() && lhs.paths() == rhs.paths();
+}
+
 namespace {
 
 using ::testing::Eq;
 using ::testing::IsNull;
 using ::testing::Pointee;
 
-const std::pair<int64_t, int64_t> key1{0, 0};
-const std::pair<int64_t, int64_t> key2{0, 1};
-const std::pair<int64_t, int64_t> key3{0, 2};
-
-constexpr char val1[] = "foo";
-constexpr char val2[] = "bar";
-constexpr char val3[] = "baz";
+const std::pair<BlockDeviceID, Inode> key1{0, 0};
+const std::pair<BlockDeviceID, Inode> key2{0, 1};
+const std::pair<BlockDeviceID, Inode> key3{0, 2};
 
 TEST(LRUInodeCacheTest, Basic) {
+  InodeMapValue val1 =
+      InodeMapValue(protos::pbzero::InodeFileMap_Entry_Type_DIRECTORY,
+                    std::set<std::string>{"Value 1"});
+  InodeMapValue val2 =
+      InodeMapValue(protos::pbzero::InodeFileMap_Entry_Type_UNKNOWN,
+                    std::set<std::string>{"Value 2"});
+
   LRUInodeCache cache(2);
   cache.Insert(key1, val1);
   EXPECT_THAT(cache.Get(key1), Pointee(Eq(val1)));
@@ -50,6 +60,16 @@ TEST(LRUInodeCacheTest, Basic) {
 }
 
 TEST(LRUInodeCacheTest, Overflow) {
+  InodeMapValue val1 =
+      InodeMapValue(protos::pbzero::InodeFileMap_Entry_Type_DIRECTORY,
+                    std::set<std::string>{"Value 1"});
+  InodeMapValue val2 =
+      InodeMapValue(protos::pbzero::InodeFileMap_Entry_Type_UNKNOWN,
+                    std::set<std::string>{"Value 2"});
+  InodeMapValue val3 =
+      InodeMapValue(protos::pbzero::InodeFileMap_Entry_Type_FILE,
+                    std::set<std::string>{"Value 3"});
+
   LRUInodeCache cache(2);
   cache.Insert(key1, val1);
   cache.Insert(key2, val2);
@@ -63,5 +83,4 @@ TEST(LRUInodeCacheTest, Overflow) {
 }
 
 }  // namespace
-}  // namespace base
 }  // namespace perfetto
