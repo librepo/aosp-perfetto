@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc1ccdd7_0b80bd74",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-22T14:15:15Z",
+      "side": 1,
+      "message": "should this not be an optional argument? We want to be able to invole perfetto binary without forcing the presence of these args.",
+      "range": {
+        "startLine": 144,
+        "startChar": 19,
+        "endLine": 144,
+        "endChar": 36
+      },
+      "revId": "aaf5cddbb92854803483b3038b75b3d62168ec30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
