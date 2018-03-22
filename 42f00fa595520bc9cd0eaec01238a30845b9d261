@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe415e52_308ccf6c",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T20:25:32Z",
+      "side": 1,
+      "message": "You probably missed the other comment because it was on the old Patchset: I think it\u0027s better to just change LRUInodeCache::Get to not return const, as there is no inherent reason it needs to. This simplifies this and makes it more efficient.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 57
+      },
+      "revId": "42f00fa595520bc9cd0eaec01238a30845b9d261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
