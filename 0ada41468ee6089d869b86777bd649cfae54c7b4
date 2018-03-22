@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12d67145_3fe05219",
+        "filename": "src/traced/probes/filesystem/prefix_finder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T15:19:40Z",
+      "side": 1,
+      "message": "The std::unique_ptr indirection seems to cause a lot of pain in this CL, maybe it would be better to directly embed Nodes in the set? iirc inserting into a set doesn\u0027t invalidate pointers\nso we could keep the parent* etc. Anyway either way is fine.",
+      "revId": "0ada41468ee6089d869b86777bd649cfae54c7b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68f51e5c_1817f225",
+        "filename": "src/traced/probes/filesystem/prefix_finder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T15:19:40Z",
+      "side": 1,
+      "message": "Can\u0027t we pass this instead of \"\" above?",
+      "revId": "0ada41468ee6089d869b86777bd649cfae54c7b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
