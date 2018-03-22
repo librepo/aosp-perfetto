@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f3285a1_9a8bf505",
+        "filename": "include/perfetto/ftrace_reader/ftrace_controller.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T15:50:51Z",
+      "side": 1,
+      "message": "nit: next to last_seen_device_id",
+      "revId": "9d9c0f8cba7cf757bcd03eecc5953462918b1242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd71628f_7ba3099f",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T15:50:51Z",
+      "side": 1,
+      "message": "nit: clear last_seen_common_pid",
+      "revId": "9d9c0f8cba7cf757bcd03eecc5953462918b1242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
