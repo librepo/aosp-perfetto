@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "608c901f_75ce6d14",
+        "filename": "src/traced/probes/filesystem/prefix_finder.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T14:22:10Z",
+      "side": 1,
+      "message": "Done in header.",
+      "parentUuid": "965c4a38_af38f241",
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "babe9913_40639683",
         "filename": "src/traced/probes/filesystem/prefix_finder.cc",
         "patchSetId": 38
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "aac9b220_b2dc164a",
+        "filename": "src/traced/probes/filesystem/prefix_finder.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T14:22:10Z",
+      "side": 1,
+      "message": "There is a DCHECK above. This needs to be there to prevent a segfault in prod builds where that DCHECK is disabled.",
+      "parentUuid": "babe9913_40639683",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f8cb5c2_9164406c",
         "filename": "src/traced/probes/filesystem/prefix_finder.cc",
         "patchSetId": 38
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "9908787e_622b9eb6",
+        "filename": "src/traced/probes/filesystem/prefix_finder.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T14:22:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f8cb5c2_9164406c",
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a19158c_af0d898d",
         "filename": "src/traced/probes/filesystem/prefix_finder.cc",
         "patchSetId": 38
@@ -73,6 +133,24 @@
       "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c76b09_93ee6279",
+        "filename": "src/traced/probes/filesystem/prefix_finder.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T14:22:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a19158c_af0d898d",
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "14224a12_eb274a2f",
+        "filename": "src/traced/probes/filesystem/range_tree.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T14:22:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c2c8b21_4e604089",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dff0caed_89bfde22",
         "filename": "src/traced/probes/filesystem/range_tree.cc",
         "patchSetId": 38
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "0b117418_fab95563",
+        "filename": "src/traced/probes/filesystem/range_tree.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T14:22:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff0caed_89bfde22",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f90a6c1d_ad244a1c",
         "filename": "src/traced/probes/filesystem/range_tree.h",
         "patchSetId": 38
@@ -136,6 +262,24 @@
       "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f316d2_6a228555",
+        "filename": "src/traced/probes/filesystem/range_tree.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T14:22:10Z",
+      "side": 1,
+      "message": "changed below to DataType.",
+      "parentUuid": "f90a6c1d_ad244a1c",
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
