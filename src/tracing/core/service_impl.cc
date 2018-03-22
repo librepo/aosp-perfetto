@@ -86,6 +86,7 @@ ServiceImpl::~ServiceImpl() {
 std::unique_ptr<Service::ProducerEndpoint> ServiceImpl::ConnectProducer(
     Producer* producer,
     uid_t uid,
+    const std::string& producer_name,
     size_t shared_memory_size_hint_bytes) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
@@ -107,6 +108,7 @@ std::unique_ptr<Service::ProducerEndpoint> ServiceImpl::ConnectProducer(
   auto it_and_inserted = producers_.emplace(id, endpoint.get());
   PERFETTO_DCHECK(it_and_inserted.second);
   shared_memory_size_hint_bytes_ = shared_memory_size_hint_bytes;
+  endpoint->name_ = producer_name;
   task_runner_->PostTask(std::bind(&Producer::OnConnect, endpoint->producer_));
 
   return std::move(endpoint);
@@ -540,13 +542,16 @@ void ServiceImpl::CreateDataSourceInstance(
   PERFETTO_DLOG("Starting data source %s with target buffer %" PRIu16,
                 ds_config.name().c_str(), global_id);
   if (!producer->shared_memory()) {
-    // TODO(taylori): Handle multiple producers/producer configs.
+    size_t desired_page_size =
+        producer->GetDesiredPageSizeKb(tracing_session->config);
     producer->shared_buffer_page_size_kb_ =
-        (tracing_session->GetDesiredPageSizeKb() == 0)
-            ? base::kPageSize / 1024  // default
-            : tracing_session->GetDesiredPageSizeKb();
-    size_t shm_size =
-        std::min(tracing_session->GetDesiredShmSizeKb() * 1024, kMaxShmSize);
+        (desired_page_size == 0) ? base::kPageSize / 1024  // default
+                                 : desired_page_size;
+
+    size_t desired_shm_size =
+        producer->GetDesiredShmSizeKb(tracing_session->config);
+    size_t shm_size = std::min(desired_shm_size * 1024, kMaxShmSize);
+
     if (shm_size % base::kPageSize || shm_size < base::kPageSize)
       shm_size = std::min(shared_memory_size_hint_bytes_, kMaxShmSize);
     if (shm_size % base::kPageSize || shm_size < base::kPageSize ||
@@ -901,6 +906,24 @@ void ServiceImpl::ProducerEndpointImpl::SetSharedMemory(
                         shared_buffer_page_size_kb() * 1024);
 }
 
+size_t ServiceImpl::ProducerEndpointImpl::GetDesiredShmSizeKb(
+    const TraceConfig& config) {
+  for (auto& producer_config : config.producers()) {
+    if (name_ == producer_config.producer_name())
+      return producer_config.shm_size_kb();
+  }
+  return 0;
+}
+
+size_t ServiceImpl::ProducerEndpointImpl::GetDesiredPageSizeKb(
+    const TraceConfig& config) {
+  for (auto& producer_config : config.producers()) {
+    if (name_ == producer_config.producer_name())
+      return producer_config.page_size_kb();
+  }
+  return 0;
+}
+
 SharedMemory* ServiceImpl::ProducerEndpointImpl::shared_memory() const {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   return shared_memory_.get();
@@ -926,19 +949,5 @@ ServiceImpl::ProducerEndpointImpl::CreateTraceWriter(BufferID) {
 
 ServiceImpl::TracingSession::TracingSession(const TraceConfig& new_config)
     : config(new_config) {}
-
-size_t ServiceImpl::TracingSession::GetDesiredShmSizeKb() {
-  if (config.producers_size() == 0)
-    return 0;
-  // TODO(taylori): Handle multiple producers/producer configs.
-  return config.producers()[0].shm_size_kb();
-}
-
-size_t ServiceImpl::TracingSession::GetDesiredPageSizeKb() {
-  if (config.producers_size() == 0)
-    return 0;
-  // TODO(taylori): Handle multiple producers/producer configs.
-  return config.producers()[0].page_size_kb();
-}
 
 }  // namespace perfetto

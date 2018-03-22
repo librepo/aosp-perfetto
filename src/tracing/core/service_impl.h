@@ -68,6 +68,12 @@ class ServiceImpl : public Service {
     void CommitData(const CommitDataRequest&, CommitDataCallback) override;
     void SetSharedMemory(std::unique_ptr<SharedMemory>);
 
+    // Retrieves the page size from the trace config.
+    size_t GetDesiredPageSizeKb(const TraceConfig& config);
+
+    // Retrieves the SHM size from the trace config.
+    size_t GetDesiredShmSizeKb(const TraceConfig& config);
+
     std::unique_ptr<TraceWriter> CreateTraceWriter(BufferID) override;
     SharedMemory* shared_memory() const override;
     size_t shared_buffer_page_size_kb() const override;
@@ -88,6 +94,7 @@ class ServiceImpl : public Service {
     SharedMemoryABI shmem_abi_;
     size_t shared_memory_size_hint_bytes_ = 0;
     DataSourceID last_data_source_id_ = 0;
+    std::string name_;
     PERFETTO_THREAD_CHECKER(thread_checker_)
   };
 
@@ -152,6 +159,7 @@ class ServiceImpl : public Service {
   std::unique_ptr<Service::ProducerEndpoint> ConnectProducer(
       Producer*,
       uid_t uid,
+      const std::string& name = std::string(),
       size_t shared_memory_size_hint_bytes = 0) override;
 
   std::unique_ptr<Service::ConsumerEndpoint> ConnectConsumer(
@@ -182,12 +190,6 @@ class ServiceImpl : public Service {
     explicit TracingSession(const TraceConfig&);
 
     size_t num_buffers() const { return buffers_index.size(); }
-
-    // Retrieves the page size from the trace config.
-    size_t GetDesiredPageSizeKb();
-
-    // Retrieves the SHM size from the trace config.
-    size_t GetDesiredShmSizeKb();
 
     // The original trace config provided by the Consumer when calling
     // EnableTracing().
