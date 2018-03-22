@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "965c4a38_af38f241",
+        "filename": "src/traced/probes/filesystem/prefix_finder.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "I think this could with a one line comment:\nMaybe something like:\n// We\u0027re about to remove the suffix of state from i onwards, if necessary add a prefix for that suffix.\n?",
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "babe9913_40639683",
+        "filename": "src/traced/probes/filesystem/prefix_finder.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "Is this a real case? OR should this be a DCHECK?",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f8cb5c2_9164406c",
+        "filename": "src/traced/probes/filesystem/prefix_finder.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "Could we resize state to 1 here?",
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a19158c_af0d898d",
+        "filename": "src/traced/probes/filesystem/prefix_finder.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "nit: missing newline",
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c2c8b21_4e604089",
+        "filename": "src/traced/probes/filesystem/range_tree.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "nit: might just spell this type out if it fits",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff0caed_89bfde22",
+        "filename": "src/traced/probes/filesystem/range_tree.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "Does map_[indoe].Add(value); save copying n here?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f90a6c1d_ad244a1c",
+        "filename": "src/traced/probes/filesystem/range_tree.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "Can we just use PrefixFinder::Node* below?",
+      "revId": "c072d59238d1190f0089daf8c0f223de6a7f8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d2a1496_33ffb853",
+        "filename": "include/perfetto/base/small_set.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "nit: static_assert Size \u003c some small n",
+      "range": {
+        "startLine": 26,
+        "startChar": 36,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3845213_4030652d",
+        "filename": "include/perfetto/base/small_set.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "I think insert/add would normally be const DataType\u0026 and/or DataType\u0026\u0026?",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83cd9170_6b669764",
+        "filename": "include/perfetto/base/small_set.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "std::move()?",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc0a48d8_c3bd7513",
+        "filename": "include/perfetto/base/small_set.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "const \u0026?",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a84bbacb_a23f679f",
+        "filename": "include/perfetto/base/small_set.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "nit: not needed?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef9a3da_9d1b05f7",
+        "filename": "src/traced/probes/filesystem/prefix_finder.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "063112f8_5bc21671",
+        "filename": "src/traced/probes/filesystem/prefix_finder.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfb733c5_57b8c8e6",
+        "filename": "src/traced/probes/filesystem/prefix_finder.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 8
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882594e4_b7da9f2b",
+        "filename": "src/traced/probes/filesystem/prefix_finder.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T14:08:34Z",
+      "side": 1,
+      "message": "nit: called",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 17
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
