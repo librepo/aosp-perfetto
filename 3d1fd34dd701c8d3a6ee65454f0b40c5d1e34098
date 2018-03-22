@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cef6802d_25a45b74",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T16:16:54Z",
+      "side": 1,
+      "message": "Is it possible to pass this above in the call to new ProducerEndpointImpl(...)? Or have I got confused",
+      "revId": "3d1fd34dd701c8d3a6ee65454f0b40c5d1e34098",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39e2562b_d726072c",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T16:16:54Z",
+      "side": 1,
+      "message": "nit: _kb suffix -\u003e desired_shm_size_kb",
+      "range": {
+        "startLine": 551,
+        "startChar": 11,
+        "endLine": 551,
+        "endChar": 27
+      },
+      "revId": "3d1fd34dd701c8d3a6ee65454f0b40c5d1e34098",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca82b71_045b3b9a",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T16:16:54Z",
+      "side": 1,
+      "message": "I this this  can be const (as producer_ and task_runner_ above)",
+      "revId": "3d1fd34dd701c8d3a6ee65454f0b40c5d1e34098",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
