@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a74c8fe7_92f77077",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T18:14:50Z",
+      "side": 1,
+      "message": "No need to capture pointers by reference.",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 31
+      },
+      "revId": "a806538b75b1eb52f88e851eb99253cb60260e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5bf8cb_b71d294d",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T18:14:50Z",
+      "side": 1,
+      "message": "This took me some time to realise this is the proto we are writing into.\n\nMaybe call this destination? As we know it is an InodeFileMap from the type already.",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 32
+      },
+      "revId": "a806538b75b1eb52f88e851eb99253cb60260e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "585c69b0_401c60c7",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T18:14:50Z",
+      "side": 1,
+      "message": "I am pretty sure those two are equivalent.\n\nDrop the second one.",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 57
+      },
+      "revId": "a806538b75b1eb52f88e851eb99253cb60260e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87751800_64eaa8df",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T18:14:50Z",
+      "side": 1,
+      "message": "No need to capture pointers by reference.",
+      "range": {
+        "startLine": 134,
+        "startChar": 33,
+        "endLine": 134,
+        "endChar": 47
+      },
+      "revId": "a806538b75b1eb52f88e851eb99253cb60260e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb52c4d_51a739cb",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T18:14:50Z",
+      "side": 1,
+      "message": "Maybe call this destination",
+      "range": {
+        "startLine": 164,
+        "startChar": 46,
+        "endLine": 164,
+        "endChar": 74
+      },
+      "revId": "a806538b75b1eb52f88e851eb99253cb60260e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62ef8adc_0a3fce30",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T18:14:50Z",
+      "side": 1,
+      "message": "inode_it?",
+      "range": {
+        "startLine": 174,
+        "startChar": 9,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "a806538b75b1eb52f88e851eb99253cb60260e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be4ab1a_6a20ad13",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T18:14:50Z",
+      "side": 1,
+      "message": "Maybe call this destination?",
+      "range": {
+        "startLine": 188,
+        "startChar": 48,
+        "endLine": 188,
+        "endChar": 76
+      },
+      "revId": "a806538b75b1eb52f88e851eb99253cb60260e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a93a6a11_233827f8",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T18:14:50Z",
+      "side": 1,
+      "message": "I\u0027d be more descriptive of what this does rather than what it operates on (especially since this takes root_directory, so it need not be the data partition, it just happens to be right now).\n\nHow about AddInodesFromFilesystemScan?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "a806538b75b1eb52f88e851eb99253cb60260e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25115b62_0f2bd36d",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T18:14:50Z",
+      "side": 1,
+      "message": "Same as above? Add from static map?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "a806538b75b1eb52f88e851eb99253cb60260e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "035918f3_8074961a",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T18:14:50Z",
+      "side": 1,
+      "message": "call this static_file_map_ or something similar? especially as this is indexed by block device ID so it can hold stuff not on the system partition.",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "a806538b75b1eb52f88e851eb99253cb60260e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59479b60_bbbed164",
+        "filename": "src/traced/probes/filesystem/lru_inode_cache_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T18:14:50Z",
+      "side": 1,
+      "message": "How about\n\nInodeMapValue val1() {\n   return InodeMapValue(protos::pbzero::InodeFileMap_Entry_Type_DIRECTORY,\n                    std::set\u003cstd::string\u003e{\"Value 1\"});\n}\n\netc.\n\nand then use val1() val2() etc?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "a806538b75b1eb52f88e851eb99253cb60260e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
