@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d71c8939_37f525ff",
+        "filename": "src/traced/probes/filesystem/prefix_finder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-22T17:02:33Z",
+      "side": 1,
+      "message": "nit: parent_ could be const",
+      "revId": "b777016f023068d100662eaf6abfa477802f26c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
