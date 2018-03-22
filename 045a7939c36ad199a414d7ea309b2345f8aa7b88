@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "900e9cf5_1b910a7d",
+        "filename": "include/perfetto/base/small_set.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T14:29:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d2a1496_33ffb853",
+      "range": {
+        "startLine": 26,
+        "startChar": 36,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3845213_4030652d",
         "filename": "include/perfetto/base/small_set.h",
         "patchSetId": 35
@@ -45,6 +69,30 @@
       "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07566be6_6316bedb",
+        "filename": "include/perfetto/base/small_set.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T14:29:27Z",
+      "side": 1,
+      "message": "If we use move below, we can take it by value, correct?",
+      "parentUuid": "e3845213_4030652d",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "423f8d99_07096899",
+        "filename": "include/perfetto/base/small_set.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T14:29:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83cd9170_6b669764",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc0a48d8_c3bd7513",
         "filename": "include/perfetto/base/small_set.h",
         "patchSetId": 35
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "beae00a4_1ee9182a",
+        "filename": "include/perfetto/base/small_set.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T14:29:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc0a48d8_c3bd7513",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a84bbacb_a23f679f",
         "filename": "include/perfetto/base/small_set.h",
         "patchSetId": 35
@@ -114,6 +210,30 @@
       "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f585b00_a3b73364",
+        "filename": "include/perfetto/base/small_set.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-22T14:29:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a84bbacb_a23f679f",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "045a7939c36ad199a414d7ea309b2345f8aa7b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
