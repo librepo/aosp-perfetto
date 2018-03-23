@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64206022_6e6ab37d",
+        "filename": "include/perfetto/tracing/core/commit_data_request.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-23T12:32:27Z",
+      "side": 1,
+      "message": "did you manually change this? We should change the proto_to_cpp generator instead,  otherwise this change will be clobbered on the next occasion",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "43d2a6be5dc328c26f6933a1381f5cf3eace06f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0d64cf_349647e6",
+        "filename": "src/process_stats/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-23T12:32:27Z",
+      "side": 1,
+      "message": "uh right. how the heck was it working before?\nDoes gn not go upper than the root in the standalone build?",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "43d2a6be5dc328c26f6933a1381f5cf3eace06f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
