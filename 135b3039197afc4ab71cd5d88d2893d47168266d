@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "797df7ce_a15513c1",
+        "filename": "gn/standalone/BUILDCONFIG.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-23T16:47:06Z",
+      "side": 1,
+      "message": "nit: I would go for warnings \u003d true otherwise you have to flip the condition in your head everywhere but whichever",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "135b3039197afc4ab71cd5d88d2893d47168266d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0469d7b2_edc21784",
+        "filename": "gn/standalone/BUILDCONFIG.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-23T16:47:06Z",
+      "side": 1,
+      "message": "nit: typo: investigated",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "135b3039197afc4ab71cd5d88d2893d47168266d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c03e8b_d2ecb49d",
+        "filename": "gn/standalone/BUILDCONFIG.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-23T16:47:06Z",
+      "side": 1,
+      "message": "Confused, shouldn\u0027t this be is_debug_symbols \u003d is_debug?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "135b3039197afc4ab71cd5d88d2893d47168266d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
