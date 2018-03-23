@@ -58,6 +58,7 @@ class MockConsumer : public Consumer {
   // Consumer implementation.
   MOCK_METHOD0(OnConnect, void());
   MOCK_METHOD0(OnDisconnect, void());
+  MOCK_METHOD0(OnTracingStop, void());
 
   void OnTraceData(std::vector<TracePacket> packets, bool has_more) override {}
 };
@@ -137,6 +138,7 @@ TEST_F(ServiceImplTest, RegisterAndUnregister) {
 
   ASSERT_EQ(0u, svc->num_producers());
 }
+
 TEST_F(ServiceImplTest, EnableAndDisableTracing) {
   MockProducer mock_producer;
   std::unique_ptr<Service::ProducerEndpoint> producer_endpoint =
