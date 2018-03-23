@@ -236,7 +236,8 @@ void ProbesProducer::ConnectWithRetries(const char* socket_name,
 void ProbesProducer::Connect() {
   PERFETTO_DCHECK(state_ == kNotConnected);
   state_ = kConnecting;
-  endpoint_ = ProducerIPCClient::Connect(socket_name_, this, task_runner_);
+  endpoint_ = ProducerIPCClient::Connect(socket_name_, this, task_runner_,
+                                         "com.google.perfetto.traced_probes");
 }
 
 void ProbesProducer::IncreaseConnectionBackoff() {
