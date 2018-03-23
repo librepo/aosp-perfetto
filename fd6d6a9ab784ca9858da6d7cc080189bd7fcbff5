@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dd30d6f_cc0db9cf",
+        "filename": "test/cts/end_to_end_integrationtest_cts.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-23T10:54:27Z",
+      "side": 1,
+      "message": "Sorry one more thing before you submit: this needs to be set to + 2.",
+      "range": {
+        "startLine": 73,
+        "startChar": 25,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "fd6d6a9ab784ca9858da6d7cc080189bd7fcbff5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
