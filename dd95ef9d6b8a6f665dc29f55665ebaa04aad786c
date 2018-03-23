@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ea98bb6_90881843",
+        "filename": "test/cts/end_to_end_integrationtest_cts.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-23T10:51:18Z",
+      "side": 1,
+      "message": "Do we still need this delay?",
+      "revId": "dd95ef9d6b8a6f665dc29f55665ebaa04aad786c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
