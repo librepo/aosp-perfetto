@@ -22,6 +22,30 @@
       "revId": "fd6d6a9ab784ca9858da6d7cc080189bd7fcbff5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "111182e3_b2e695ba",
+        "filename": "test/cts/end_to_end_integrationtest_cts.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-23T11:00:11Z",
+      "side": 1,
+      "message": "Oops, fixed, thanks!",
+      "parentUuid": "6dd30d6f_cc0db9cf",
+      "range": {
+        "startLine": 73,
+        "startChar": 25,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "fd6d6a9ab784ca9858da6d7cc080189bd7fcbff5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
