@@ -370,10 +370,11 @@ FtraceMetadata::FtraceMetadata() {
 
 void FtraceMetadata::AddDevice(BlockDeviceID device_id) {
   last_seen_device_id = device_id;
+  seen_device_id = true;
 }
 
 void FtraceMetadata::AddInode(Inode inode_number) {
-  PERFETTO_DCHECK(last_seen_device_id != 0);
+  PERFETTO_DCHECK(seen_device_id);
   static int32_t cached_pid = 0;
   if (!cached_pid)
     cached_pid = getpid();
@@ -385,9 +386,6 @@ void FtraceMetadata::AddInode(Inode inode_number) {
     inode_and_device.push_back(
         std::make_pair(inode_number, last_seen_device_id));
   }
-#if PERFETTO_DCHECK_IS_ON()
-  last_seen_device_id = 0;
-#endif
 }
 
 void FtraceMetadata::AddCommonPid(int32_t pid) {
@@ -407,6 +405,7 @@ void FtraceMetadata::Clear() {
   pids.clear();
   overwrite_count = 0;
   last_seen_device_id = 0;
+  seen_device_id = false;
   last_seen_common_pid = 0;
 }
 
