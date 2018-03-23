@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dbb7205_3ecdcbb1",
+        "filename": "include/perfetto/tracing/core/service.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-23T13:09:41Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be always required? I\u0027d force to pass it and remove the \"\u003d string()\" part",
+      "range": {
+        "startLine": 144,
+        "startChar": 30,
+        "endLine": 144,
+        "endChar": 45
+      },
+      "revId": "2cfcb4bc9bf4fe329a21e9e54a75273d8bf4eb50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a4c8fd_ee7fcbc6",
+        "filename": "include/perfetto/tracing/ipc/producer_ipc_client.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-23T13:09:41Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "2cfcb4bc9bf4fe329a21e9e54a75273d8bf4eb50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef90f0b_56d1f033",
+        "filename": "include/perfetto/tracing/ipc/producer_ipc_client.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-23T13:09:41Z",
+      "side": 1,
+      "message": "just for consistency this argument should be next to Producer*",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "2cfcb4bc9bf4fe329a21e9e54a75273d8bf4eb50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ff7e3f4_e7742674",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-23T13:09:41Z",
+      "side": 1,
+      "message": "Can we also cap the page_size to 64K. that would also fix b/76153332",
+      "range": {
+        "startLine": 549,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 3
+      },
+      "revId": "2cfcb4bc9bf4fe329a21e9e54a75273d8bf4eb50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef7cdf0_04989da4",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-23T13:09:41Z",
+      "side": 1,
+      "message": "Instead of scanning the config all the time, can we set two fields int he ProducerEndpImpl the first time we get a trace config? What I mean is that IMHO this code should just live in EnableTracing() and set properties on the producers.",
+      "range": {
+        "startLine": 912,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 1
+      },
+      "revId": "2cfcb4bc9bf4fe329a21e9e54a75273d8bf4eb50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "845c2899_1876aa89",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-23T13:09:41Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 62,
+        "startChar": 58,
+        "endLine": 62,
+        "endChar": 73
+      },
+      "revId": "2cfcb4bc9bf4fe329a21e9e54a75273d8bf4eb50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f92c4bfc_7f63f533",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-23T13:09:41Z",
+      "side": 1,
+      "message": "I think these should be just members below that we set when we create the ProducerEndpointImpl (see other comment)",
+      "range": {
+        "startLine": 72,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "2cfcb4bc9bf4fe329a21e9e54a75273d8bf4eb50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
