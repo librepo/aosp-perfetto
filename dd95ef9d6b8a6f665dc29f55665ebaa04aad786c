@@ -16,6 +16,24 @@
       "revId": "dd95ef9d6b8a6f665dc29f55665ebaa04aad786c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c0483c_dfe514b6",
+        "filename": "test/cts/end_to_end_integrationtest_cts.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-23T10:52:45Z",
+      "side": 1,
+      "message": "Yes in CTS we do because we cannot access the producer directly to set the flush callback (it\u0027s in the activity process rather than the test process).",
+      "parentUuid": "9ea98bb6_90881843",
+      "revId": "dd95ef9d6b8a6f665dc29f55665ebaa04aad786c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
