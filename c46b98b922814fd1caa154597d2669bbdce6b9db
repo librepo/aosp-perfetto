@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "029a1ecf_601cdc23",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-23T17:17:53Z",
+      "side": 1,
+      "message": "You are leaking memory here.\nNever use naked new without good reason.\n\n        if (cur_val !\u003d nullptr)\n          cur_val-\u003eAddPath(path);\n        else\n          cache-\u003eInsert(key, InodeMapValue(type, {path});",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 37
+      },
+      "revId": "c46b98b922814fd1caa154597d2669bbdce6b9db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
