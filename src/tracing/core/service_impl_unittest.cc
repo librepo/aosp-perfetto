@@ -137,6 +137,7 @@ TEST_F(ServiceImplTest, RegisterAndUnregister) {
 
   ASSERT_EQ(0u, svc->num_producers());
 }
+
 TEST_F(ServiceImplTest, EnableAndDisableTracing) {
   MockProducer mock_producer;
   std::unique_ptr<Service::ProducerEndpoint> producer_endpoint =
