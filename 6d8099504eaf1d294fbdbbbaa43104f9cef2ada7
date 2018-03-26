@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d75afe6_3b656829",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T10:20:07Z",
+      "side": 0,
+      "message": "Undo these changes?",
+      "revId": "6d8099504eaf1d294fbdbbbaa43104f9cef2ada7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

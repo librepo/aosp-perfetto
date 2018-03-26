@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8163c0ac_4e136f7e",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T10:20:07Z",
+      "side": 1,
+      "message": "\"ignored is a bit vague\". They are truncated to 100ms, right?",
+      "range": {
+        "startLine": 186,
+        "startChar": 51,
+        "endLine": 186,
+        "endChar": 79
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "116a197d_497ad7b9",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T10:20:07Z",
+      "side": 1,
+      "message": "Might be worth a comment why a \"#pragma GCC ...\" is in an #if defined(__clang__)",
+      "range": {
+        "startLine": 208,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 59
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07c831c4_33290be2",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T10:20:07Z",
+      "side": 1,
+      "message": "any_of and \u003d\u003d in the condition?",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f05d30e_768ab107",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T10:20:07Z",
+      "side": 1,
+      "message": "std::vector\u003cstruct iovec\u003e iovecs(num_iovecs)?",
+      "range": {
+        "startLine": 489,
+        "startChar": 4,
+        "endLine": 489,
+        "endChar": 73
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90ae9377_a85e601b",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T10:20:07Z",
+      "side": 1,
+      "message": "Why can\u0027t this be a static_cast? I think you can static_cast from void*.",
+      "range": {
+        "startLine": 501,
+        "startChar": 24,
+        "endLine": 501,
+        "endChar": 40
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09bb026d_bb0a5489",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T10:20:07Z",
+      "side": 1,
+      "message": "Maybe do this outside so the i +\u003d IOV_MAX is done in the domain of size_t as well?",
+      "range": {
+        "startLine": 514,
+        "startChar": 46,
+        "endLine": 514,
+        "endChar": 74
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1e87e58_502f9bf7",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T10:20:07Z",
+      "side": 1,
+      "message": "Hmm I am not sure about abusing bitwise operators for boolean operators.\n\nif (tracing_session-\u003emax_file_size_bytes \u0026\u0026 !stop_writing_into_file)\n\nstop_writing_into_file \u003d ...",
+      "range": {
+        "startLine": 525,
+        "startChar": 6,
+        "endLine": 525,
+        "endChar": 32
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c8399c_147bb566",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T10:20:07Z",
+      "side": 1,
+      "message": "return and drop the else?",
+      "range": {
+        "startLine": 533,
+        "startChar": 6,
+        "endLine": 533,
+        "endChar": 27
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f0e954_fb2c9a3e",
+        "filename": "src/tracing/core/trace_packet_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T10:20:07Z",
+      "side": 1,
+      "message": "`- 1` just so it\u0027s neater to reason about?",
+      "range": {
+        "startLine": 113,
+        "startChar": 25,
+        "endLine": 113,
+        "endChar": 40
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
