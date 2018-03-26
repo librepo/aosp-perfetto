@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8b2ae777_a1e26fd8",
+        "filename": "include/perfetto/traced/data_source_types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T09:39:37Z",
+      "side": 1,
+      "message": "See https://android-review.googlesource.com/c/platform/external/perfetto/+/649159",
+      "parentUuid": "ebd46a8b_bb6df3cf",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "3be7b67e7d879b1abdf58ac64d3630a40383c85f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fa9d820_2856d112",
         "filename": "include/perfetto/traced/data_source_types.h",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ad88b977_95410214",
+        "filename": "include/perfetto/traced/data_source_types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T09:39:37Z",
+      "side": 1,
+      "message": "See https://android-review.googlesource.com/c/platform/external/perfetto/+/649159",
+      "parentUuid": "7fa9d820_2856d112",
+      "range": {
+        "startLine": 49,
+        "startChar": 56,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "3be7b67e7d879b1abdf58ac64d3630a40383c85f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7527f3a6_746c30bc",
         "filename": "include/perfetto/traced/data_source_types.h",
         "patchSetId": 12
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-23T19:01:00Z",
       "side": 1,
       "message": "std::move",
+      "range": {
+        "startLine": 50,
+        "startChar": 50,
+        "endLine": 50,
+        "endChar": 54
+      },
+      "revId": "3be7b67e7d879b1abdf58ac64d3630a40383c85f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de623f40_976daa86",
+        "filename": "include/perfetto/traced/data_source_types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-26T09:39:37Z",
+      "side": 1,
+      "message": "See https://android-review.googlesource.com/c/platform/external/perfetto/+/649159",
+      "parentUuid": "7527f3a6_746c30bc",
       "range": {
         "startLine": 50,
         "startChar": 50,
