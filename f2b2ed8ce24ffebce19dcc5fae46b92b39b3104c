@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0294e90_e800d82b",
+        "filename": "include/perfetto/tracing/core/consumer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "we could but the reality is that right now we don\u0027t have any need to know.\nI\u0027d be more for introducing this later if we need it. The risk right now is that by not using that it could bitrot and end up giving a wrong value without we realizing.\nIn other words, IMHO better not ship code that we currently don\u0027t use rather than shipping it uncovered and hence with the risk of being broken. \nThis is the same reason why there is an OnTracingStop but not a corresponding OnTracingStart. No good reason other than: we don\u0027t need it.",
+      "parentUuid": "e519c635_282c9991",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a9341cb_38b4107b",
         "filename": "include/perfetto/tracing/core/consumer.h",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "843fa945_d617065a",
+        "filename": "include/perfetto/tracing/core/consumer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "I know, but I did it to match the existing OnTracingStart/Stop that has been previously introduced on the producer side.\nYou are right the situation is inconsistent. IIRC there is a todo about renaming Enable/Disable to StartStop.\nI think in a follow up we should:\n- Rename Enable/Disable to StartStop\n- Rename OnTracingStart/Stop to Started/Stopped\n(or the other way round)",
+      "parentUuid": "6a9341cb_38b4107b",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,54 @@
     },
     {
       "key": {
+        "uuid": "69850fdf_79cf1711",
+        "filename": "include/perfetto/tracing/core/trace_packet.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a1de05_e47f61ff",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cc5b5d8_b6a1fdb0",
+        "filename": "include/perfetto/tracing/core/trace_packet.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a1de05_e47f61ff",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8163c0ac_4e136f7e",
         "filename": "protos/perfetto/config/perfetto_config.proto",
         "patchSetId": 16
@@ -91,6 +187,30 @@
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "916b7579_71e4a63c",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Right, reworded.",
+      "parentUuid": "8163c0ac_4e136f7e",
+      "range": {
+        "startLine": 186,
+        "startChar": 51,
+        "endLine": 186,
+        "endChar": 79
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +257,54 @@
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa5f882_82e6d944",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "290f1fb5_934de385",
+      "range": {
+        "startLine": 189,
+        "startChar": 33,
+        "endLine": 189,
+        "endChar": 40
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e8f4640_3a65ca8c",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27dbbea2_7d1a9fd7",
+      "range": {
+        "startLine": 189,
+        "startChar": 58,
+        "endLine": 189,
+        "endChar": 62
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "f505fae5_ebd1c9ad",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "yeah added a comment. This is really a glibc header bug, affects only linux builds. should figure out something longer term as it\u0027s the 3rd time I have to do this.",
+      "parentUuid": "6da187e6_d57bf7e2",
+      "range": {
+        "startLine": 208,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 59
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bdae84b_4605667b",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 16
@@ -207,6 +399,30 @@
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2225594_ba45a04e",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "\u003e Does this trip SELinux if the service doesn\u0027t have write access to the file? \n\nYeah I\u0027m adding this to aosp/648831.\n\n\u003e Do we need to do the /proc/self/fd trick here too?\n\nI think won\u0027t help here. IIRC we did that trick to turn a rw fd into a rdonly fd. But in this case we just need it rw on both sides (or maybe just RO here, but doesn\u0027t make a difference)",
+      "parentUuid": "1bdae84b_4605667b",
+      "range": {
+        "startLine": 238,
+        "startChar": 22,
+        "endLine": 238,
+        "endChar": 25
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -233,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "2340f05d_e97e6ce7",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "ah very good point. done with FD + FDwatch.",
+      "parentUuid": "eef16808_61dbe9a5",
+      "range": {
+        "startLine": 260,
+        "startChar": 15,
+        "endLine": 260,
+        "endChar": 23
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7ad6f3d_c006bb52",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 16
@@ -253,6 +493,30 @@
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da5015c8_4444e37a",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "This is not really different than the current state where the object was owned by main. IMHO is just going to cause only shutdown bugs if we try to handle that gracefully.",
+      "parentUuid": "f7ad6f3d_c006bb52",
+      "range": {
+        "startLine": 358,
+        "startChar": 2,
+        "endLine": 358,
+        "endChar": 16
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -279,6 +543,30 @@
     },
     {
       "key": {
+        "uuid": "1b46d95a_abb4870b",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "hmm in this case would just create extra calls to .count below. THe TraceConfig doesn\u0027t support TimeMillis as it comes from the protobuf stuff, so we can\u0027t use TimeMillis for this.",
+      "parentUuid": "5cc0fd9d_d76d47c7",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07c831c4_33290be2",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 16
@@ -299,6 +587,30 @@
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca2f8175_f09d8d0a",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "good point. done",
+      "parentUuid": "07c831c4_33290be2",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -325,6 +637,30 @@
     },
     {
       "key": {
+        "uuid": "74767360_6f1f4f0b",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Ah uh, actually you are right. THis is just the result of me changing my mind on this CL (before you could mix ReadBuffers() and ReadBuffersIntoFile() until I realized it made no sense) and not realizing this became useless.\nTracingSession has already that state, so switching to just use that.",
+      "parentUuid": "4eb5d86a_78aa6e2b",
+      "range": {
+        "startLine": 390,
+        "startChar": 35,
+        "endLine": 390,
+        "endChar": 50
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91401517_b235797b",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 16
@@ -345,6 +681,30 @@
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41619062_e457d83b",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "you are definitely right. In fact this happens and I was thinking to do that but then forgot. now it seem I should just do it for real :) done",
+      "parentUuid": "91401517_b235797b",
+      "range": {
+        "startLine": 395,
+        "startChar": 4,
+        "endLine": 395,
+        "endChar": 17
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -371,6 +731,30 @@
     },
     {
       "key": {
+        "uuid": "976a6f9d_36ab499e",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "vector\u0027s push_back generates tons of code (I never managed to figure out why) that we don\u0027t need here. Also vector zero-initializes the data, that we don\u0027t need it either. plain old array it\u0027s simpler and for sure doesn\u0027t emit more code than std::vector. /me likes simpler",
+      "parentUuid": "1f05d30e_768ab107",
+      "range": {
+        "startLine": 489,
+        "startChar": 4,
+        "endLine": 489,
+        "endChar": 73
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90ae9377_a85e601b",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 16
@@ -391,6 +775,30 @@
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cecbfb4_fd39f3ce",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "ah you are right. done.",
+      "parentUuid": "90ae9377_a85e601b",
+      "range": {
+        "startLine": 501,
+        "startChar": 24,
+        "endLine": 501,
+        "endChar": 40
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -417,6 +825,30 @@
     },
     {
       "key": {
+        "uuid": "9b155f15_6d51ecbc",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09bb026d_bb0a5489",
+      "range": {
+        "startLine": 514,
+        "startChar": 46,
+        "endLine": 514,
+        "endChar": 74
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbb808d4_839af64d",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 16
@@ -437,6 +869,30 @@
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc3c747d_d722d636",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbb808d4_839af64d",
+      "range": {
+        "startLine": 523,
+        "startChar": 48,
+        "endLine": 523,
+        "endChar": 61
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -463,6 +919,30 @@
     },
     {
       "key": {
+        "uuid": "485d9291_b2b6a9f1",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "In C++11 (at least, maybe even 98) bool is guaranteed to get implicitly restricted to its 0/! domain\n\ni.e.: \nprintf(\"%d %d %d\\n\", static_cast\u003cbool\u003e(2), static_cast\u003cbool\u003e(2) \u003d\u003d 2, static_cast\u003cbool\u003e(2) \u003d\u003d true);\nprints 1 0 1\n:)\n\nhaving said this I agree that the expanded if form is going to be more readable and easier to reason about.",
+      "parentUuid": "e1e87e58_502f9bf7",
+      "range": {
+        "startLine": 525,
+        "startChar": 6,
+        "endLine": 525,
+        "endChar": 32
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44c8399c_147bb566",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 16
@@ -483,6 +963,30 @@
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb350ad0_5d980156",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c8399c_147bb566",
+      "range": {
+        "startLine": 533,
+        "startChar": 6,
+        "endLine": 533,
+        "endChar": 27
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -509,6 +1013,30 @@
     },
     {
       "key": {
+        "uuid": "66d89297_edfecb60",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b3fcb77_cd65adbe",
+      "range": {
+        "startLine": 541,
+        "startChar": 27,
+        "endLine": 541,
+        "endChar": 42
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3ed6378_bb4957f0",
         "filename": "src/tracing/core/service_impl_unittest.cc",
         "patchSetId": 16
@@ -529,6 +1057,30 @@
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8691205_3e9200e0",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ed6378_bb4957f0",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 51
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -555,6 +1107,30 @@
     },
     {
       "key": {
+        "uuid": "79324aec_8a3142a6",
+        "filename": "src/tracing/core/trace_packet_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16f0e954_fb2c9a3e",
+      "range": {
+        "startLine": 113,
+        "startChar": 25,
+        "endLine": 113,
+        "endChar": 40
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "098fbae4_d442dd98",
         "filename": "tools/trace_to_text/main.cc",
         "patchSetId": 16
@@ -575,6 +1151,54 @@
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e6f8cc_dd4cd57e",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098fbae4_d442dd98",
+      "range": {
+        "startLine": 2207,
+        "startChar": 60,
+        "endLine": 2207,
+        "endChar": 62
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8afae91c_11f272d9",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-26T17:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098fbae4_d442dd98",
+      "range": {
+        "startLine": 2207,
+        "startChar": 60,
+        "endLine": 2207,
+        "endChar": 62
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
