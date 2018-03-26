@@ -1,0 +1,9 @@
+Autosubmit+1: Sami Kyostila <skyostil@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Verified+1: Sami Kyostila <skyostil@google.com>
+Submitted-by: Sami Kyostila <skyostil@google.com>
+Submitted-at: Mon, 26 Mar 2018 11:16:18 +0000
+Reviewed-on: https://android-review.googlesource.com/648321
+Project: platform/external/perfetto
+Branch: refs/heads/master
