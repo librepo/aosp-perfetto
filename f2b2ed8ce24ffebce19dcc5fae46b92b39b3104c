@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "e519c635_282c9991",
+        "filename": "include/perfetto/tracing/core/consumer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "Could we have a status enum to indicate what case happened?",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a9341cb_38b4107b",
+        "filename": "include/perfetto/tracing/core/consumer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "grammar nit: OnTracingStopped (or consider OnTracingDisabled to match DisableTracing())",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16a1de05_e47f61ff",
+        "filename": "include/perfetto/tracing/core/trace_packet.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "nit: Could mention that the memory is owned by this class (?)",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8163c0ac_4e136f7e",
         "filename": "protos/perfetto/config/perfetto_config.proto",
         "patchSetId": 16
@@ -18,6 +87,52 @@
         "startChar": 51,
         "endLine": 186,
         "endChar": 79
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "290f1fb5_934de385",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "typo: periodic",
+      "range": {
+        "startLine": 189,
+        "startChar": 33,
+        "endLine": 189,
+        "endChar": 40
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27dbbea2_7d1a9fd7",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "s/more than/at most/? (I\u0027d never expect the file to exceed this size)",
+      "range": {
+        "startLine": 189,
+        "startChar": 58,
+        "endLine": 189,
+        "endChar": 62
       },
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -48,6 +163,122 @@
     },
     {
       "key": {
+        "uuid": "6da187e6_d57bf7e2",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "Is this because of an LLVM header bug? Could add a comment about why we need this.",
+      "parentUuid": "116a197d_497ad7b9",
+      "range": {
+        "startLine": 208,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 59
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bdae84b_4605667b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "Does this trip SELinux if the service doesn\u0027t have write access to the file? Do we need to do the /proc/self/fd trick here too?",
+      "range": {
+        "startLine": 238,
+        "startChar": 22,
+        "endLine": 238,
+        "endChar": 25
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eef16808_61dbe9a5",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "Not entirely convinced this is signal-safe :) It probably works most of the time, but it would be safer to open a self-pipe and write to it in the signal handler to trigger an FD watch that in turn disables tracing.",
+      "range": {
+        "startLine": 260,
+        "startChar": 15,
+        "endLine": 260,
+        "endChar": 23
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7ad6f3d_c006bb52",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "It\u0027s a small thing but could we avoid leaking this?",
+      "range": {
+        "startLine": 358,
+        "startChar": 2,
+        "endLine": 358,
+        "endChar": 16
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cc0fd9d_d76d47c7",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "nit: base::TimeMillis",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07c831c4_33290be2",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 16
@@ -64,6 +295,52 @@
         "startChar": 11,
         "endLine": 174,
         "endChar": 18
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb5d86a_78aa6e2b",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "nit: Is there a reason this flag isn\u0027t part of TracingSession? I don\u0027t think we expect to mix calls with true \u0026 false for the same session, right? Right now there seem to be 3 ways to stop writing to a file (false here, clearing the fd and setting the interval to zero) which makes things a little hard to follow.",
+      "range": {
+        "startLine": 390,
+        "startChar": 35,
+        "endLine": 390,
+        "endChar": 50
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91401517_b235797b",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "Seems like this will get spuriously printed by the periodic write-into-file task if the session has been stopped. Maybe only print this if |write_into_file| is false?",
+      "range": {
+        "startLine": 395,
+        "startChar": 4,
+        "endLine": 395,
+        "endChar": 17
       },
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -140,6 +417,29 @@
     },
     {
       "key": {
+        "uuid": "bbb808d4_839af64d",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "To echo my earlier comment it might be better to respect the limit than going slightly over it.",
+      "range": {
+        "startLine": 523,
+        "startChar": 48,
+        "endLine": 523,
+        "endChar": 61
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1e87e58_502f9bf7",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 16
@@ -186,6 +486,29 @@
     },
     {
       "key": {
+        "uuid": "4b3fcb77_cd65adbe",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "This will drift over time depending on how long the write operation takes. Instead let\u0027s match the logic in the ftrace controller[1] and use now + modulo to figure out the delay to the next write.\n\n[1] https://cs.corp.google.com/android/external/perfetto/src/ftrace_reader/ftrace_controller.cc?rcl\u003d25ee28f44b9495978423de3233f059bc12986578\u0026l\u003d310",
+      "range": {
+        "startLine": 541,
+        "startChar": 27,
+        "endLine": 541,
+        "endChar": 42
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3ed6378_bb4957f0",
         "filename": "src/tracing/core/service_impl_unittest.cc",
         "patchSetId": 16
@@ -225,6 +548,29 @@
         "startChar": 25,
         "endLine": 113,
         "endChar": 40
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098fbae4_d442dd98",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-26T13:15:30Z",
+      "side": 1,
+      "message": "typo: id",
+      "range": {
+        "startLine": 2207,
+        "startChar": 60,
+        "endLine": 2207,
+        "endChar": 62
       },
       "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
