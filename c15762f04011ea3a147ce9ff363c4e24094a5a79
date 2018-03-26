@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f34812f8_53acfc74",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-26T16:40:39Z",
+      "side": 1,
+      "message": "If we\u0027re gonna have these messages, it\u0027d be nice to know what the values of the compared items above are (memory_window_bytes_.Mean() and memory_limit_bytes_).",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 48
+      },
+      "revId": "c15762f04011ea3a147ce9ff363c4e24094a5a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b74fa8d0_19bc0931",
+        "filename": "src/base/watchdog.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-03-26T16:40:39Z",
+      "side": 1,
+      "message": "Ditto above",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 0
+      },
+      "revId": "c15762f04011ea3a147ce9ff363c4e24094a5a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
