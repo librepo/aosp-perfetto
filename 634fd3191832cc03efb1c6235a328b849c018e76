@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99930f17_80f27647",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T14:50:17Z",
+      "side": 1,
+      "message": "const auto\u0026, otherwise I think you\u0027ll get two copies, one for the auto var and one for passing it as a lambda argument (not 100% sure, just try and if the const ref works call it a day)",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 8
+      },
+      "revId": "634fd3191832cc03efb1c6235a328b849c018e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a8b0f4_f5f22193",
+        "filename": "src/traced/probes/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T14:50:17Z",
+      "side": 1,
+      "message": "instead of looking up and inserting after you can do the two in a pass, something like:\n\nauto it_and_inserted \u003d seen_pids_.emplace(pid);\nif (it_and_inserted.second)\n  WriteProces(...)",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "634fd3191832cc03efb1c6235a328b849c018e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c5ff8e0_6e89beef",
+        "filename": "src/traced/probes/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T14:50:17Z",
+      "side": 1,
+      "message": "I\u0027d remove this so we are forced to fix this bug.\nRight now we can survive (for testing) using the write_into_file option that will bypass the bug",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 47
+      },
+      "revId": "634fd3191832cc03efb1c6235a328b849c018e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d656a77a_dd2aaa81",
+        "filename": "src/traced/probes/process_stats_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T14:50:17Z",
+      "side": 1,
+      "message": "optimization for the future (maybe add a todo or file a bug): most pids seem to happen to be \u003c 32k. Maybe we could have a 8k bitmap as a fast path for this case and use the set for pids \u003e 32k.\nanyhow, not now, maybe just leaves a note somehwere (bug or todo)",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "634fd3191832cc03efb1c6235a328b849c018e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
