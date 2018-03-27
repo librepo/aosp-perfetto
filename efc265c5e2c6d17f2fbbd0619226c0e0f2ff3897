@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51a14f3e_bf6c8b05",
+        "filename": ".travis.yml",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T18:17:46Z",
+      "side": 1,
+      "message": "isn\u0027t it better to add a --functional-coverage-only cmdline switch and have the benchmark main function tweak the Ranges(...) argument at runtime?",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "efc265c5e2c6d17f2fbbd0619226c0e0f2ff3897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37ccad2_b2e628ce",
+        "filename": "test/end_to_end_benchmark.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T18:17:46Z",
+      "side": 1,
+      "message": "SaturateCPU",
+      "range": {
+        "startLine": 168,
+        "startChar": 22,
+        "endLine": 168,
+        "endChar": 29
+      },
+      "revId": "efc265c5e2c6d17f2fbbd0619226c0e0f2ff3897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a58c4d79_9f944dc7",
+        "filename": "test/fake_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T18:17:46Z",
+      "side": 1,
+      "message": "This is going to drift.\nTake the start before you start the loop, then on every iteration increment by the desired sleep duration and then wait until that time comes.",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 53
+      },
+      "revId": "efc265c5e2c6d17f2fbbd0619226c0e0f2ff3897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
