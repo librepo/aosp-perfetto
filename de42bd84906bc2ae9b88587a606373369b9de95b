@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d04b4d1d_82e265e0",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T19:29:50Z",
+      "side": 1,
+      "message": "Without matching selinux rules this will realistically break boot tests that check for selinux violations at startup. I\u0027m going to revert this line for the moment.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "de42bd84906bc2ae9b88587a606373369b9de95b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
