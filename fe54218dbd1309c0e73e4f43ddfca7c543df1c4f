@@ -22,6 +22,30 @@
       "revId": "fe54218dbd1309c0e73e4f43ddfca7c543df1c4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33ff3727_8debdc2c",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-27T14:07:36Z",
+      "side": 1,
+      "message": "It\u0027s almost always 1, so not interesting in that case. The times I care about this is when there\u0027s 2 block devices as that means we also have a /system inode.",
+      "parentUuid": "f17b54d8_5c9b052c",
+      "range": {
+        "startLine": 223,
+        "startChar": 6,
+        "endLine": 223,
+        "endChar": 32
+      },
+      "revId": "fe54218dbd1309c0e73e4f43ddfca7c543df1c4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
