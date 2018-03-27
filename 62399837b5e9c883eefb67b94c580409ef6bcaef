@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42819245_829ee4c3",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-27T14:51:29Z",
+      "side": 1,
+      "message": "nit: break;",
+      "revId": "62399837b5e9c883eefb67b94c580409ef6bcaef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1a3a16_abbdb6e6",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-27T14:51:29Z",
+      "side": 1,
+      "message": "nit: break;",
+      "revId": "62399837b5e9c883eefb67b94c580409ef6bcaef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "531d4904_9c48ad22",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-27T14:51:29Z",
+      "side": 1,
+      "message": "nit: const but don\u0027t worry if you\u0027re not changing anything else on this CL",
+      "revId": "62399837b5e9c883eefb67b94c580409ef6bcaef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
