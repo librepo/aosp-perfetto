@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fde46b99_239b717f",
+        "filename": "src/protozero/scattered_stream_null_delegate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T09:46:34Z",
+      "side": 1,
+      "message": "I\u0027d add some more context, something like:\n\nThis is used when we need to no-op the writers (e.g. during teardown or in case of resource exhaustion), avoiding that the clients have to deal with nullptr checks.",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "bfa55433dc3e681d6db5e64f593f693a246de5fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca4bc43_4b99dc05",
+        "filename": "src/tracing/core/null_trace_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T09:46:34Z",
+      "side": 1,
+      "message": "I think this should be just TraceWriter::TracePacketHandle, you are not overriding it right?",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "bfa55433dc3e681d6db5e64f593f693a246de5fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53f7ed45_4c064d7a",
+        "filename": "src/tracing/core/null_trace_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T09:46:34Z",
+      "side": 1,
+      "message": "just return TraceWriter::TracePacketHandle(cur_packet_.get());",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "bfa55433dc3e681d6db5e64f593f693a246de5fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f976eab7_664ab5ac",
+        "filename": "src/tracing/core/null_trace_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T09:46:34Z",
+      "side": 1,
+      "message": "I\u0027d say: \"A specialization of TraceWrite which no-ops all the writes routing them into a fixed region of memory\"",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "bfa55433dc3e681d6db5e64f593f693a246de5fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e17e6303_78115e1d",
+        "filename": "src/tracing/core/null_trace_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T09:46:34Z",
+      "side": 1,
+      "message": "remove this (or move it 2 lines below next to where TPH is introduced)",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 51
+      },
+      "revId": "bfa55433dc3e681d6db5e64f593f693a246de5fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb04c3fa_712aaabe",
+        "filename": "src/tracing/core/null_trace_writer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T09:46:34Z",
+      "side": 1,
+      "message": "I\u0027d do \"kPageSize * 3\" here or similar, to check that we can write unlimited pages.",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 40
+      },
+      "revId": "bfa55433dc3e681d6db5e64f593f693a246de5fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
