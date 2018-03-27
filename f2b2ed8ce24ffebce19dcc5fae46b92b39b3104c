@@ -1037,6 +1037,30 @@
     },
     {
       "key": {
+        "uuid": "ddae8cf2_454b08d5",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T00:05:39Z",
+      "side": 1,
+      "message": "Hmm actually I am not convinced that modular math works as it should.\nLet\u0027s discuss tomorrow. I think you are right about the clock drifting issue, but I think that the math even in ftrace_controller.cc needs to be slightly different (or am I misreading it?).\nSay that we are at T\u003d0 and we PostDelayedTask(..., 100) but the task is run @ T\u003d101.\nThe nest PostDelayedTask will happen at T\u003d(101 % 100)\u003d1, while I think what we wanted was 99.\nLet\u0027 talk tomorrow about this. For the moment sticking with the drifty solution and added a todo",
+      "parentUuid": "66d89297_edfecb60",
+      "range": {
+        "startLine": 541,
+        "startChar": 27,
+        "endLine": 541,
+        "endChar": 42
+      },
+      "revId": "f2b2ed8ce24ffebce19dcc5fae46b92b39b3104c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3ed6378_bb4957f0",
         "filename": "src/tracing/core/service_impl_unittest.cc",
         "patchSetId": 16
