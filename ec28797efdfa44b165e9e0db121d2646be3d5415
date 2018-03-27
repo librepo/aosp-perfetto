@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbaacb66_6402b49b",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T15:22:52Z",
+      "side": 1,
+      "message": "Hmm this is a uint64, no idea what\u0027s the semantic for -(uint) % uint.\nShouldn\u0027t this be\n\ndrain_ms - (NowMs % drain_ms) ?\n\nBy definition (NowMs % drain_ms) will return values strictly \u003c drain_ms, so delays_ms will always be \u003e 0",
+      "range": {
+        "startLine": 310,
+        "startChar": 26,
+        "endLine": 310,
+        "endChar": 33
+      },
+      "revId": "ec28797efdfa44b165e9e0db121d2646be3d5415",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
