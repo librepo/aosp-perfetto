@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d400d2e_9a21532b",
+        "filename": "src/process_stats/procfs_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T15:12:46Z",
+      "side": 1,
+      "message": "just \nchar cmdline_buf[256]{}, or if you want to be more explicit \nchar cmdline_buf[256] \u003d {0}\n\nwill do",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 46
+      },
+      "revId": "56f2d9fc8017edc4d0306af3dd4c0ed8ddb661ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e26081d7_a7b9b3bb",
+        "filename": "src/traced/probes/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-27T15:12:46Z",
+      "side": 1,
+      "message": "You can work around this using write_into_file \u003d true. Meanwhile I should fix the original bug.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 49
+      },
+      "revId": "56f2d9fc8017edc4d0306af3dd4c0ed8ddb661ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
