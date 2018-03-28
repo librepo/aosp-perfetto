@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71886e08_fcc51ec4",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-28T09:25:31Z",
+      "side": 1,
+      "message": "typo: there",
+      "range": {
+        "startLine": 147,
+        "startChar": 69,
+        "endLine": 147,
+        "endChar": 73
+      },
+      "revId": "cf6217ddf4d2934a5850d2e25dbbb676b90d225f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d166724f_68526abc",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-28T09:25:31Z",
+      "side": 1,
+      "message": "Mind making this a named constant in the IPC layer? (and maybe have a DCHECK there that we never exceed this)",
+      "range": {
+        "startLine": 149,
+        "startChar": 56,
+        "endLine": 149,
+        "endChar": 58
+      },
+      "revId": "cf6217ddf4d2934a5850d2e25dbbb676b90d225f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
