@@ -58,13 +58,11 @@ void ScanFilesDFS(
       continue;
 
     BlockDeviceID block_device_id = buf.st_dev;
-
     while ((entry = readdir(dir.get())) != nullptr) {
       std::string filename = entry->d_name;
       if (filename == "." || filename == "..")
         continue;
       std::string filepath = directory + filename;
-
       Inode inode_number = entry->d_ino;
 
       protos::pbzero::InodeFileMap_Entry_Type type =
@@ -132,12 +130,13 @@ void InodeFileDataSource::AddInodesFromFilesystemScan(
     InodeFileMap* destination) {
   if (inode_numbers->empty())
     return;
+  size_t resolved_count = 0;
   ScanFilesDFS(
       root_directory,
-      [provided_block_device_id, inode_numbers, cache, destination](
-          BlockDeviceID block_device_id, Inode inode_number,
-          const std::string& path,
-          protos::pbzero::InodeFileMap_Entry_Type type) {
+      [&resolved_count, provided_block_device_id, inode_numbers, cache,
+       destination](BlockDeviceID block_device_id, Inode inode_number,
+                    const std::string& path,
+                    protos::pbzero::InodeFileMap_Entry_Type type) {
         if (provided_block_device_id != block_device_id)
           return true;
         if (inode_numbers->find(inode_number) == inode_numbers->end())
@@ -152,19 +151,19 @@ void InodeFileDataSource::AddInodesFromFilesystemScan(
           cache->Insert(key, new_val);
           FillInodeEntry(destination, inode_number, new_val);
         }
+        resolved_count++;
         inode_numbers->erase(inode_number);
         if (inode_numbers->empty())
           return false;
         return true;
       });
 
-  // Could not be found, just add the inode number
-  if (inode_numbers->size() != 0)
-    PERFETTO_DLOG("%zu inodes not found", inode_numbers->size());
-  for (const auto& unresolved_inode : *inode_numbers) {
-    auto* entry = destination->add_entries();
-    entry->set_inode_number(unresolved_inode);
-  }
+  if (resolved_count > 0)
+    PERFETTO_DLOG("%zu inodes found in filesystem scan", resolved_count);
+  // Some inodes were not resolved
+  if (inode_numbers->size() > 0)
+    PERFETTO_DLOG("%zu inodes not found in filesystem scan",
+                  inode_numbers->size());
 }
 
 void InodeFileDataSource::AddInodesFromStaticMap(BlockDeviceID block_device_id,
@@ -204,8 +203,8 @@ void InodeFileDataSource::AddInodesFromLRUCache(BlockDeviceID block_device_id,
       continue;
     }
     cache_found_count++;
-    it = inode_numbers->erase(it);
     FillInodeEntry(destination, inode_number, *value);
+    it = inode_numbers->erase(it);
   }
   if (cache_found_count > 0)
     PERFETTO_DLOG("%" PRIu64 " inodes found in cache", cache_found_count);
