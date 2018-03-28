@@ -22,6 +22,30 @@
       "revId": "ec28797efdfa44b165e9e0db121d2646be3d5415",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663eca91_7cabcfaf",
+        "filename": "src/ftrace_reader/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-28T11:19:57Z",
+      "side": 1,
+      "message": "Ahh, I missed the fact that we are using uint64_t rather than int64_t like in //base (where this algo is from). I think they do it precisely to make math like this less error-prone.\n\nLet\u0027s keep this unsigned for now -- don\u0027t want to destabilize things right now. I\u0027ve switched over to your version, thanks!",
+      "parentUuid": "fbaacb66_6402b49b",
+      "range": {
+        "startLine": 310,
+        "startChar": 26,
+        "endLine": 310,
+        "endChar": 33
+      },
+      "revId": "ec28797efdfa44b165e9e0db121d2646be3d5415",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
