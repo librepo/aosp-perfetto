@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69a2bf77_20077d74",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-28T17:12:14Z",
+      "side": 1,
+      "message": "#include base/build_config.h first",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "b19454ed41eb415475a3ccf6212bcaa77ac3b0d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2da584ab_a7324fd8",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-28T17:12:14Z",
+      "side": 1,
+      "message": "This will race if we ever call from two threads.\nWhat you can do to make it thread safe is:\n\nauto init_time_factor \u003d [] () -\u003e uint64_t {\n    mach_timebase_info_data_t timebase_info;\n    mach_timebase_info(\u0026timebase_info);\n    return timebase_info.numer / timebase_info.denom;\n}\n\nstatic uint64_t monotonic_timebase_factor \u003d init_time_factor()\n\nbecause static locals are thread safe in c++11 that will be put behind a lock",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 3
+      },
+      "revId": "b19454ed41eb415475a3ccf6212bcaa77ac3b0d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
