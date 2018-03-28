@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a09d44f8_b5135137",
+        "filename": "src/traced/probes/filesystem/file_scanner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T13:45:46Z",
+      "side": 1,
+      "message": "nit: #include \"perfetto/base/scoped_file.h\" not needed",
+      "revId": "81359d3fc8d0188af2ef096a73817608214117f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d43e3f0a_8dbf84eb",
+        "filename": "src/traced/probes/filesystem/file_scanner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T13:45:46Z",
+      "side": 1,
+      "message": ":nit no }",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 3
+      },
+      "revId": "81359d3fc8d0188af2ef096a73817608214117f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b21c33_3532198c",
+        "filename": "src/traced/probes/filesystem/file_scanner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T13:45:46Z",
+      "side": 1,
+      "message": "nit: missing newline",
+      "revId": "81359d3fc8d0188af2ef096a73817608214117f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8112bc10_b5ff8b7c",
+        "filename": "src/traced/probes/filesystem/file_scanner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T13:45:46Z",
+      "side": 1,
+      "message": "Would std::move avoid a copy?",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 39
+      },
+      "revId": "81359d3fc8d0188af2ef096a73817608214117f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e457343_5b93a3c5",
+        "filename": "src/traced/probes/filesystem/file_scanner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T13:45:46Z",
+      "side": 1,
+      "message": "In this case should you reset current_directory_fd_? (And same below) Otherwise current_directory_ and current_directory_fd_ end up in an inconsistent state.",
+      "revId": "81359d3fc8d0188af2ef096a73817608214117f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9791bc68_2ac1bdbd",
+        "filename": "src/traced/probes/filesystem/file_scanner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T13:45:46Z",
+      "side": 1,
+      "message": "nit: #include \"perfetto/base/scoped_file.h\" twice",
+      "revId": "81359d3fc8d0188af2ef096a73817608214117f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bf6edbc_2797e7ed",
+        "filename": "src/traced/probes/filesystem/file_scanner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T13:45:46Z",
+      "side": 1,
+      "message": "nit: include \u003cblah\u003e before include \"perfetto/blah\"",
+      "revId": "81359d3fc8d0188af2ef096a73817608214117f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3992525f_f842c49f",
+        "filename": "src/traced/probes/filesystem/file_scanner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T13:45:46Z",
+      "side": 1,
+      "message": "nit: scan_interval_ms",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "81359d3fc8d0188af2ef096a73817608214117f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4092cb1f_61b9933c",
+        "filename": "src/traced/probes/filesystem/file_scanner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T13:45:46Z",
+      "side": 1,
+      "message": "nit: \u003d deleate the move and copy constr if you\u0027re not using them.",
+      "revId": "81359d3fc8d0188af2ef096a73817608214117f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa49436_e97b77ff",
+        "filename": "src/traced/probes/filesystem/file_scanner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T13:45:46Z",
+      "side": 1,
+      "message": "nit: Done, or IsDone",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "81359d3fc8d0188af2ef096a73817608214117f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
