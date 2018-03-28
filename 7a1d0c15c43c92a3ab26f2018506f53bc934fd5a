@@ -22,6 +22,30 @@
       "revId": "7a1d0c15c43c92a3ab26f2018506f53bc934fd5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97737848_910b2a6b",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1269233
+      },
+      "writtenOn": "2018-03-28T14:41:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b63c3b0_8d092afa",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 58
+      },
+      "revId": "7a1d0c15c43c92a3ab26f2018506f53bc934fd5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
