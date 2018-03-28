@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c25cc26f_b568b840",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T11:33:04Z",
+      "side": 1,
+      "message": "nit: no brackets",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 13
+      },
+      "revId": "d496ea53e67678f65bf88d17e1839e2b35cb4293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b4637f2_705ad6ac",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T11:33:04Z",
+      "side": 1,
+      "message": "nit: no brackets",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 11
+      },
+      "revId": "d496ea53e67678f65bf88d17e1839e2b35cb4293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
