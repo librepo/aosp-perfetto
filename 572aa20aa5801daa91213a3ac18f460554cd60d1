@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feffd987_17f315bd",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T14:23:46Z",
+      "side": 1,
+      "message": "Can you do:\nstd::find(cfg_data_source.producer_name_filter().begin(), cfg_data_source.producer_name_filter.end(), producer-\u003ename_) !\u003d v.end()\nInstead?\nWould be nice to avoid the lambda if we can.",
+      "range": {
+        "startLine": 702,
+        "startChar": 3,
+        "endLine": 706,
+        "endChar": 26
+      },
+      "revId": "572aa20aa5801daa91213a3ac18f460554cd60d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
