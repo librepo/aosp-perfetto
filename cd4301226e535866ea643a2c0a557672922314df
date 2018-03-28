@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bddf7a3_bd459a41",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-28T14:36:22Z",
+      "side": 1,
+      "message": "Sorry realized one additional thing: if no producers are specified we shouldn\u0027t filter that out.",
+      "revId": "cd4301226e535866ea643a2c0a557672922314df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
