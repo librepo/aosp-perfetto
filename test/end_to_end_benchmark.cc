@@ -36,7 +36,7 @@ static bool IsBenchmarkFunctionalOnly() {
   return getenv("BENCHMARK_FUNCTIONAL_TEST_ONLY") != nullptr;
 }
 
-static void BenchmarkCommon(benchmark::State& state) {
+static void BenchmarkProducer(benchmark::State& state) {
   base::TestTaskRunner task_runner;
 
   TestHelper helper(&task_runner);
@@ -92,7 +92,8 @@ static void BenchmarkCommon(benchmark::State& state) {
   for (auto _ : state) {
     auto cname = "produced.and.committed." + std::to_string(iterations++);
     auto on_produced_and_committed = task_runner.CreateCheckpoint(cname);
-    producer->ProduceEventBatch(helper.WrapTask(on_produced_and_committed));
+    producer->ProduceEventBatch([] {},
+                                helper.WrapTask(on_produced_and_committed));
     task_runner.RunUntilCheckpoint(cname, time_for_messages_ms);
   }
   uint64_t service_ns =
@@ -101,10 +102,10 @@ static void BenchmarkCommon(benchmark::State& state) {
       helper.producer_thread()->GetThreadCPUTimeNs() - producer_start_ns;
   uint64_t wall_ns = base::GetWallTimeNs().count() - wall_start_ns;
 
-  state.counters["Pro CPU"] = benchmark::Counter(100.0 * producer_ns / wall_ns);
   state.counters["Ser CPU"] = benchmark::Counter(100.0 * service_ns / wall_ns);
   state.counters["Ser ns/m"] =
       benchmark::Counter(1.0 * service_ns / message_count);
+  state.counters["Pro CPU"] = benchmark::Counter(100.0 * producer_ns / wall_ns);
 
   // Read back the buffer just to check correctness.
   auto on_readback_complete = task_runner.CreateCheckpoint("readback.complete");
@@ -112,10 +113,75 @@ static void BenchmarkCommon(benchmark::State& state) {
   task_runner.RunUntilCheckpoint("readback.complete");
   state.SetBytesProcessed(iterations * message_bytes * message_count);
 }
+
+static void BenchmarkConsumer(benchmark::State& state) {
+  base::TestTaskRunner task_runner;
+
+  TestHelper helper(&task_runner);
+  helper.StartServiceIfRequired();
+
+  FakeProducer* producer = helper.ConnectFakeProducer();
+  helper.ConnectConsumer();
+
+  TraceConfig trace_config;
+
+  static constexpr uint32_t kBufferSizeBytes = 1024 * 1024;
+  trace_config.add_buffers()->set_size_kb(kBufferSizeBytes / 1024);
+
+  static constexpr uint32_t kRandomSeed = 42;
+  size_t message_bytes = state.range(0);
+  size_t mb_per_s = state.range(1);
+
+  size_t message_count = kBufferSizeBytes / message_bytes;
+  size_t messages_per_s = mb_per_s * 1024 * 1024 / message_bytes;
+
+  auto* ds_config = trace_config.add_data_sources()->mutable_config();
+  ds_config->set_name("android.perfetto.FakeProducer");
+  ds_config->set_target_buffer(0);
+  ds_config->mutable_for_testing()->set_seed(kRandomSeed);
+  ds_config->mutable_for_testing()->set_message_count(message_count);
+  ds_config->mutable_for_testing()->set_message_size(message_bytes);
+  ds_config->mutable_for_testing()->set_max_messages_per_second(messages_per_s);
+
+  helper.StartTracing(trace_config);
+
+  uint64_t wall_start_ns = base::GetWallTimeNs().count();
+  uint64_t service_start_ns = helper.service_thread()->GetThreadCPUTimeNs();
+  uint64_t consumer_start_ns = base::GetThreadCPUTimeNs().count();
+  uint64_t iterations = 0;
+  auto on_readback_complete = std::function<void()>();
+  for (auto _ : state) {
+    // Called every time there is a mini-batch produced.
+    auto cname = "produced.and.committed." + std::to_string(iterations++);
+    auto on_minibatch = [&helper, cname] {
+      helper.ReadData([](const TracePacket::DecodedTracePacket&) {}, [] {});
+    };
+    producer->ProduceEventBatch(
+        helper.WrapTask(on_minibatch),
+        helper.WrapTask(task_runner.CreateCheckpoint(cname)));
+    task_runner.RunUntilCheckpoint(cname);
+
+    auto readback_cname = "readback.complete." + std::to_string(iterations);
+    on_readback_complete = task_runner.CreateCheckpoint(readback_cname);
+    helper.ReadData([](const TracePacket::DecodedTracePacket&) {}, [] {});
+    task_runner.RunUntilCheckpoint(readback_cname);
+  }
+  uint64_t service_ns =
+      helper.service_thread()->GetThreadCPUTimeNs() - service_start_ns;
+  uint64_t consumer_ns = base::GetThreadCPUTimeNs().count() - consumer_start_ns;
+  uint64_t wall_ns = base::GetWallTimeNs().count() - wall_start_ns;
+
+  state.counters["Ser CPU"] = benchmark::Counter(100.0 * service_ns / wall_ns);
+  state.counters["Ser ns/m"] =
+      benchmark::Counter(1.0 * service_ns / message_count);
+  state.counters["Con CPU"] = benchmark::Counter(100.0 * consumer_ns / wall_ns);
+
+  state.SetBytesProcessed(iterations * message_bytes * message_count);
+}
 }  // namespace
 
-static void BM_EndToEnd_SaturateCpu(benchmark::State& state) {
-  BenchmarkCommon(state);
+static void BM_EndToEnd_Producer_SaturateCpu(benchmark::State& state) {
+  BenchmarkProducer(state);
 }
 
 static void SaturateCpuArgs(benchmark::internal::Benchmark* b) {
@@ -130,13 +196,13 @@ static void SaturateCpuArgs(benchmark::internal::Benchmark* b) {
   }
 }
 
-BENCHMARK(BM_EndToEnd_SaturateCpu)
+BENCHMARK(BM_EndToEnd_Producer_SaturateCpu)
     ->Unit(benchmark::kMicrosecond)
     ->UseRealTime()
     ->Apply(SaturateCpuArgs);
 
-static void BM_EndToEnd_ConstantRate(benchmark::State& state) {
-  BenchmarkCommon(state);
+static void BM_EndToEnd_Producer_ConstantRate(benchmark::State& state) {
+  BenchmarkProducer(state);
 }
 
 static void ConstantRateArgs(benchmark::internal::Benchmark* b) {
@@ -150,8 +216,29 @@ static void ConstantRateArgs(benchmark::internal::Benchmark* b) {
   }
 }
 
-BENCHMARK(BM_EndToEnd_ConstantRate)
+BENCHMARK(BM_EndToEnd_Producer_ConstantRate)
     ->Unit(benchmark::kMicrosecond)
     ->UseRealTime()
     ->Apply(ConstantRateArgs);
+
+static void BM_EndToEnd_Consumer_Saturate(benchmark::State& state) {
+  BenchmarkConsumer(state);
+}
+
+BENCHMARK(BM_EndToEnd_Consumer_Saturate)
+    ->Unit(benchmark::kMicrosecond)
+    ->UseRealTime()
+    ->RangeMultiplier(2)
+    ->Ranges({{8, 64 * 1024}, {0, 0}});
+
+static void BM_EndToEnd_Consumer_ConstantRate(benchmark::State& state) {
+  BenchmarkConsumer(state);
+}
+
+BENCHMARK(BM_EndToEnd_Consumer_ConstantRate)
+    ->Unit(benchmark::kMicrosecond)
+    ->UseRealTime()
+    ->RangeMultiplier(2)
+    ->Ranges({{8, 8 * 1024}, {32, 128}});
+
 }  // namespace perfetto

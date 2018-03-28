@@ -127,6 +127,7 @@ TEST(PerfettoTest, TestFakeProducer) {
   helper.StartTracing(trace_config);
 
   producer->ProduceEventBatch(
+      [] {},
       helper.WrapTask(task_runner.CreateCheckpoint("produced.and.committed")));
   task_runner.RunUntilCheckpoint("produced.and.committed");
 
@@ -171,6 +172,7 @@ TEST(PerfettoTest, VeryLargePackets) {
   helper.StartTracing(trace_config);
 
   producer->ProduceEventBatch(
+      [] {},
       helper.WrapTask(task_runner.CreateCheckpoint("produced.and.committed")));
   task_runner.RunUntilCheckpoint("produced.and.committed");
 

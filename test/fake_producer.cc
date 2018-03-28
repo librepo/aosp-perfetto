@@ -78,8 +78,9 @@ void FakeProducer::TearDownDataSourceInstance(DataSourceInstanceID) {
 }
 
 // Note: this will called on a different thread.
-void FakeProducer::ProduceEventBatch(std::function<void()> callback) {
-  task_runner_->PostTask([this, callback] {
+void FakeProducer::ProduceEventBatch(std::function<void()> minibatch_callback,
+                                     std::function<void()> complete_callback) {
+  task_runner_->PostTask([this, minibatch_callback, complete_callback] {
     PERFETTO_CHECK(trace_writer_);
     PERFETTO_CHECK(message_size_ > 1);
     std::unique_ptr<char, base::FreeDeleter> payload(
@@ -113,8 +114,9 @@ void FakeProducer::ProduceEventBatch(std::function<void()> callback) {
           usleep((expected_time_taken - time_taken.count()) * 1000);
         }
       }
+      trace_writer_->Flush(messages_to_emit > 0 ? minibatch_callback
+                                                : complete_callback);
     }
-    trace_writer_->Flush(callback);
   });
 }
 
