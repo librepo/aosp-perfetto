@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cbff919a_07ecf9f8",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-28T14:58:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a00858e_f7136b2f",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 13
+      },
+      "revId": "cf6217ddf4d2934a5850d2e25dbbb676b90d225f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71886e08_fcc51ec4",
         "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "af785559_19204eda",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-28T14:58:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71886e08_fcc51ec4",
+      "range": {
+        "startLine": 147,
+        "startChar": 69,
+        "endLine": 147,
+        "endChar": 73
+      },
+      "revId": "cf6217ddf4d2934a5850d2e25dbbb676b90d225f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d166724f_68526abc",
         "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-28T09:25:31Z",
       "side": 1,
       "message": "Mind making this a named constant in the IPC layer? (and maybe have a DCHECK there that we never exceed this)",
+      "range": {
+        "startLine": 149,
+        "startChar": 56,
+        "endLine": 149,
+        "endChar": 58
+      },
+      "revId": "cf6217ddf4d2934a5850d2e25dbbb676b90d225f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "118b4741_c923c40b",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-28T14:58:32Z",
+      "side": 1,
+      "message": "I added a dcheck that we never exceed this in the Serialize() method in the IPC layer.\nHowever I cannot make this a constant there, as this depends on a mixture of the IPC wire protocol and the binary layout of the TracePacket protos (i.e. the level of nesting of Packets -\u003e Slice, for which the IPC layer knows nothing)",
+      "parentUuid": "d166724f_68526abc",
       "range": {
         "startLine": 149,
         "startChar": 56,
