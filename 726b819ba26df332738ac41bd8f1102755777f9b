@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b080d310_7e4d7667",
+        "filename": "src/traced/probes/filesystem/file_scanner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:24:55Z",
+      "side": 1,
+      "message": "Sorry obviously we use the constructor in this CL. What\u0027s the intended behaviour though? Users are supposed/only allowed to call Scan() (the blocking version)?",
+      "parentUuid": "821e14ce_55f9c6f3",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 67
+      },
+      "revId": "726b819ba26df332738ac41bd8f1102755777f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77c164d1_25948242",
         "filename": "src/traced/probes/filesystem/file_scanner.cc",
         "patchSetId": 1
