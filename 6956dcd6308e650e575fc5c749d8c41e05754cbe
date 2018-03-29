@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fd8b22d_bd9a7b9e",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-29T17:24:49Z",
+      "side": 1,
+      "message": "I thinkt he right thing to do is make this %zu",
+      "range": {
+        "startLine": 297,
+        "startChar": 37,
+        "endLine": 297,
+        "endChar": 47
+      },
+      "revId": "6956dcd6308e650e575fc5c749d8c41e05754cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
