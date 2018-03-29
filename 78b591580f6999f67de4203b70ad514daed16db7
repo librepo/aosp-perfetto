@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a06d8d0_1531a120",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-29T09:14:21Z",
+      "side": 1,
+      "message": "s/not enabled/filtered out/",
+      "range": {
+        "startLine": 713,
+        "startChar": 44,
+        "endLine": 713,
+        "endChar": 50
+      },
+      "revId": "78b591580f6999f67de4203b70ad514daed16db7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
