@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4631255_9e97b83c",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3442,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T10:05:16Z",
+      "side": 1,
+      "message": "Is there any difference between cc_test and cc_binary?\n\nHmm, I think the code ends up here:\nhttps://cs.corp.google.com/android/build/soong/cc/test.go?type\u003dcs\u0026q\u003dTestFactory+file:%5Ebuild/soong/cc/+package:%5Eandroid$\u0026l\u003d239\nOr here:\nhttps://cs.corp.google.com/android/build/soong/cc/binary.go?type\u003dcs\u0026q\u003dcc_binary+file:%5Ebuild/soong/cc/+package:%5Eandroid$\u0026l\u003d171\n\nI still can\u0027t work out which we want though.",
+      "revId": "564a7b2c8174e7f529ed0ebe4eb60e64082baab3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f40efa_b9185bb4",
+        "filename": "tools/trace_to_text/ftrace_event_formatter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T10:05:16Z",
+      "side": 1,
+      "message": "Does it work without the \\\\n? If so that\u0027s great!",
+      "range": {
+        "startLine": 382,
+        "startChar": 23,
+        "endLine": 382,
+        "endChar": 25
+      },
+      "revId": "564a7b2c8174e7f529ed0ebe4eb60e64082baab3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
