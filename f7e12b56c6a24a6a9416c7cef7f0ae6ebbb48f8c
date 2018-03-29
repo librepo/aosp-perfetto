@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e388ebb6_1235fc97",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-29T11:02:18Z",
+      "side": 1,
+      "message": "it\u0027s int everywhere else in the for-loops below (and not a huge deal in any case as its used only in a for loop)\nor am I missing something else?",
+      "parentUuid": "209f330d_8670de8a",
+      "range": {
+        "startLine": 29,
+        "startChar": 34,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "f7e12b56c6a24a6a9416c7cef7f0ae6ebbb48f8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "317c67b8_2e4e7696",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-29T10:14:47Z",
       "side": 1,
       "message": "Do you actually want to commit this?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "f7e12b56c6a24a6a9416c7cef7f0ae6ebbb48f8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "207adb14_5263550a",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-29T11:02:18Z",
+      "side": 1,
+      "message": "Oops no! let\u0027s not be *that* adventurous.\nWell spotted.",
+      "parentUuid": "317c67b8_2e4e7696",
       "range": {
         "startLine": 35,
         "startChar": 0,
