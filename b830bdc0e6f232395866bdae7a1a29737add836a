@@ -22,6 +22,30 @@
       "revId": "b830bdc0e6f232395866bdae7a1a29737add836a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7260e4d_d506e7b9",
+        "filename": "test/configs/ftrace.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-29T14:23:53Z",
+      "side": 1,
+      "message": "No, this just means to replace /data with /data/app and /data/dalvik-cache if seen as a mount point",
+      "parentUuid": "61c05444_fb9846d1",
+      "range": {
+        "startLine": 263,
+        "startChar": 21,
+        "endLine": 263,
+        "endChar": 27
+      },
+      "revId": "b830bdc0e6f232395866bdae7a1a29737add836a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
