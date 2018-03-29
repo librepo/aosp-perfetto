@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9dcc6c7_85523933",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-29T08:51:50Z",
+      "side": 1,
+      "message": "BatchSize? (or add a comment)",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "77b68eb12549e2dbc7b4a4b81542c3898c0444cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0665bd8b_3dfac503",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-29T08:51:50Z",
+      "side": 1,
+      "message": "see the comment about Deleagete in the other. Make these virtual and make this class extend FileSystemScanner::Delegate.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 25
+      },
+      "revId": "77b68eb12549e2dbc7b4a4b81542c3898c0444cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dd04029_e9d41c8e",
+        "filename": "test/configs/ftrace.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-29T08:51:50Z",
+      "side": 1,
+      "message": "leftover from local tests?",
+      "range": {
+        "startLine": 266,
+        "startChar": 18,
+        "endLine": 266,
+        "endChar": 19
+      },
+      "revId": "77b68eb12549e2dbc7b4a4b81542c3898c0444cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
