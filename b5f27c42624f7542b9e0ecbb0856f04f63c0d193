@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc4bd143_3152e8a6",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T14:00:29Z",
+      "side": 1,
+      "message": "nit: It\u0027s not explicitly mentioned in the style guide[1] but in the case where we have both the if and the else I think we normally put the {} in even if its only one line in each branch.\n\nI think you could also write:\n\nauto\u0026 inodes \u003d from_scan ? resolved_scan_inodes : resolved_map_inodes;\ninodes.insert(entry.inode_number());\n\nI\u0027m not sure if I think it is better or worse though so up to you.\n\n[1]: https://google.github.io/styleguide/cppguide.html#Conditionals",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 63
+      },
+      "revId": "b5f27c42624f7542b9e0ecbb0856f04f63c0d193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
