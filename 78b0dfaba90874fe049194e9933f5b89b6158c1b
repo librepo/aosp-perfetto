@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69e3447e_06ef90e7",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-29T09:56:16Z",
+      "side": 0,
+      "message": "Did you mean to remove all this stuff?",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "78b0dfaba90874fe049194e9933f5b89b6158c1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
