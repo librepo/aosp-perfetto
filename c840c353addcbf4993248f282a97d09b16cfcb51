@@ -16,6 +16,190 @@
       "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "102dd542_1c265d0d",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:06:47Z",
+      "side": 1,
+      "message": "nit: extra }",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 7
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b81506_13e83b49",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:06:47Z",
+      "side": 1,
+      "message": "Maybe *current_trace_packet_ \u003d\u003d nullptr? Then we don\u0027t have to keep track of has_current_trace_packet_ separately.",
+      "range": {
+        "startLine": 234,
+        "startChar": 7,
+        "endLine": 234,
+        "endChar": 32
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07737b80_748598fe",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:06:47Z",
+      "side": 1,
+      "message": "Keeping track of has_current_trace_packet_ seems error prone, Finalizing something twice is not an error so I would probably just always Finalize here",
+      "range": {
+        "startLine": 236,
+        "startChar": 8,
+        "endLine": 236,
+        "endChar": 33
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e97773fe_752ee06a",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:06:47Z",
+      "side": 1,
+      "message": "nit: }",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 3
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a7e2ac_53b54e56",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:06:47Z",
+      "side": 1,
+      "message": "nit: if we switch the branches we can get rid of the !",
+      "range": {
+        "startLine": 274,
+        "startChar": 14,
+        "endLine": 274,
+        "endChar": 16
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23bc0fb1_3cab8843",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:06:47Z",
+      "side": 1,
+      "message": "nit: if we switch the branches we can get rid of the !",
+      "range": {
+        "startLine": 296,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 38
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff811c4a_4cef42c5",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:06:47Z",
+      "side": 1,
+      "message": "nit: }",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 1
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a23ba96_fe6a9a6c",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:06:47Z",
+      "side": 1,
+      "message": "nit: }",
+      "range": {
+        "startLine": 327,
+        "startChar": 2,
+        "endLine": 327,
+        "endChar": 3
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
