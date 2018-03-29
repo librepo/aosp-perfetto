@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4eba789a_40c348cd",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-29T11:22:43Z",
+      "side": 1,
+      "message": "Let\u0027s fix that in the ftrace.cfg when we can configure in there.",
+      "parentUuid": "196501da_49203344",
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "102dd542_1c265d0d",
         "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
         "patchSetId": 12
@@ -39,6 +57,30 @@
       "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7a06d70_c9f4977f",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-29T11:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "102dd542_1c265d0d",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 7
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "5b745c19_8bcbf3e2",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-29T11:22:43Z",
+      "side": 1,
+      "message": "This does not work.\n\n*current_trace_packet_ is a TracePacket, not a pointer. This is why I need the bookkeeping bool.",
+      "parentUuid": "c3b81506_13e83b49",
+      "range": {
+        "startLine": 234,
+        "startChar": 7,
+        "endLine": 234,
+        "endChar": 32
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07737b80_748598fe",
         "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
         "patchSetId": 12
@@ -85,6 +151,30 @@
       "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ae8afb1_f1031cd1",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-29T11:22:43Z",
+      "side": 1,
+      "message": "It\u0027s an error to finalize the initial dummy handle.",
+      "parentUuid": "07737b80_748598fe",
+      "range": {
+        "startLine": 236,
+        "startChar": 8,
+        "endLine": 236,
+        "endChar": 33
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "6fba373a_232dd5e9",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-29T11:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e97773fe_752ee06a",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 3
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79a7e2ac_53b54e56",
         "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
         "patchSetId": 12
@@ -131,6 +245,30 @@
       "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29021447_07ba1937",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-29T11:22:43Z",
+      "side": 1,
+      "message": "Ack. Made it \u0027if (cur_val)\u0027",
+      "parentUuid": "79a7e2ac_53b54e56",
+      "range": {
+        "startLine": 274,
+        "startChar": 14,
+        "endLine": 274,
+        "endChar": 16
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "3795f84c_1cfedbb8",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-29T11:22:43Z",
+      "side": 1,
+      "message": "Done. I think logically !empty is the \"main branch\", it just happens to have a !.",
+      "parentUuid": "23bc0fb1_3cab8843",
+      "range": {
+        "startLine": 296,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 38
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff811c4a_4cef42c5",
         "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
         "patchSetId": 12
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "7dcc1a33_b6fdcc92",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-29T11:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff811c4a_4cef42c5",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 1
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a23ba96_fe6a9a6c",
         "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
         "patchSetId": 12
@@ -200,6 +386,30 @@
       "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a688f849_2cafa3b4",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-03-29T11:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a23ba96_fe6a9a6c",
+      "range": {
+        "startLine": 327,
+        "startChar": 2,
+        "endLine": 327,
+        "endChar": 3
+      },
+      "revId": "c840c353addcbf4993248f282a97d09b16cfcb51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
