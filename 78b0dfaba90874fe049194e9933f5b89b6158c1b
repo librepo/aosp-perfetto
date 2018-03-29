@@ -22,6 +22,30 @@
       "revId": "78b0dfaba90874fe049194e9933f5b89b6158c1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a046a3ca_3b8ebfaa",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-29T14:31:54Z",
+      "side": 0,
+      "message": "yes, dead code.\nFor some reason the android build system has stricter warnings.\nI think because of the suppressions we inherit because of the protobuf headers.\nWe should figure out some better solution there (probably use -isystem, which by default bypasses warnings)",
+      "parentUuid": "69e3447e_06ef90e7",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "78b0dfaba90874fe049194e9933f5b89b6158c1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
