@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ea90765_6d2bed53",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-29T10:09:09Z",
+      "side": 1,
+      "message": "This was already probably wrong: the data source name is only unique within a producer, so the key here should be (producer_id, desc.name()), right? We can fix that as a follow-up.",
+      "range": {
+        "startLine": 626,
+        "startChar": 38,
+        "endLine": 626,
+        "endChar": 42
+      },
+      "revId": "280442ac6b45f039f95e5893fd7afd5228338590",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
