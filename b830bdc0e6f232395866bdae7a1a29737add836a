@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61c05444_fb9846d1",
+        "filename": "test/configs/ftrace.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-29T14:21:40Z",
+      "side": 1,
+      "message": "just checking: isn\u0027t the root supposed to be just /app ? (fine if it\u0027s not)",
+      "range": {
+        "startLine": 263,
+        "startChar": 21,
+        "endLine": 263,
+        "endChar": 27
+      },
+      "revId": "b830bdc0e6f232395866bdae7a1a29737add836a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
