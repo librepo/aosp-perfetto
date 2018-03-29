@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07438c7a_2034a390",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-03-29T11:48:20Z",
+      "side": 1,
+      "message": "PERFETTO_DCHECK(attempt \u003c\u003d kRetryAttempts);",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "632bbbcc5454ed35fef1b30aea5a12e661108004",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
