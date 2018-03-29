@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73fd6510_0720fd4b",
+        "filename": "test/end_to_end_benchmark.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-29T08:36:53Z",
+      "side": 1,
+      "message": "just checking: do these happen on the right threads?",
+      "range": {
+        "startLine": 160,
+        "startChar": 7,
+        "endLine": 161,
+        "endChar": 62
+      },
+      "revId": "433c4118dd62825da4fd9c33be91388ea1058985",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9417502a_c207895f",
+        "filename": "test/fake_producer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-29T08:36:53Z",
+      "side": 1,
+      "message": "do we need to flush at all between one sleep and the other?",
+      "range": {
+        "startLine": 117,
+        "startChar": 27,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "433c4118dd62825da4fd9c33be91388ea1058985",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
