@@ -22,6 +22,30 @@
       "revId": "280442ac6b45f039f95e5893fd7afd5228338590",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d55bb01c_9071448b",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-03-29T11:07:37Z",
+      "side": 1,
+      "message": "data_sources_ is a multimap. I think that it should be okay right now (we iterate it with equal_range in EnableTracing() looking for all possible matches)",
+      "parentUuid": "0ea90765_6d2bed53",
+      "range": {
+        "startLine": 626,
+        "startChar": 38,
+        "endLine": 626,
+        "endChar": 42
+      },
+      "revId": "280442ac6b45f039f95e5893fd7afd5228338590",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
