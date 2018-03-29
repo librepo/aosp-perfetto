@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "821e14ce_55f9c6f3",
+        "filename": "src/traced/probes/filesystem/file_scanner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:14:15Z",
+      "side": 1,
+      "message": "Do we need this constructor?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 67
+      },
+      "revId": "726b819ba26df332738ac41bd8f1102755777f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c164d1_25948242",
+        "filename": "src/traced/probes/filesystem/file_scanner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:14:15Z",
+      "side": 1,
+      "message": "This won\u0027t work in practice right? If scan_steps_\u003d\u003d 0 we\u0027ll never actually scan anything,\nif we keep this constructor maybe we should just makes these good defaults? (Maybe that already happens in the patch on top of this with the config? I can\u0027t remember)",
+      "range": {
+        "startLine": 53,
+        "startChar": 60,
+        "endLine": 53,
+        "endChar": 61
+      },
+      "revId": "726b819ba26df332738ac41bd8f1102755777f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "990ee08a_c353a022",
+        "filename": "src/traced/probes/filesystem/file_scanner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:14:15Z",
+      "side": 1,
+      "message": "nit: 0 /* scan_interval */ etc",
+      "range": {
+        "startLine": 53,
+        "startChar": 57,
+        "endLine": 53,
+        "endChar": 58
+      },
+      "revId": "726b819ba26df332738ac41bd8f1102755777f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
