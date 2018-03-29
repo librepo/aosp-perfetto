@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eab01b6_3c814431",
+        "filename": "src/traced/probes/filesystem/file_scanner.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-03-29T11:27:24Z",
+      "side": 1,
+      "message": "nit: Think these normally go private: ? No idea if it makes a difference.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 54
+      },
+      "revId": "6f9c342949d84ce632db8a9d2b79dbb76e3abba1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
