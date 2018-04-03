@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68e2f46d_646dd0f5",
+        "filename": "include/perfetto/tracing/core/trace_packet.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-03T10:35:39Z",
+      "side": 1,
+      "message": "nit: need",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "b1e65c21d5b1a6ed431d86339a3a5916a245084b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93bff8a1_167d985f",
+        "filename": "include/perfetto/tracing/core/trace_packet.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-03T10:35:39Z",
+      "side": 1,
+      "message": "nit: that the compiler tries -\u003e the compiler trying",
+      "range": {
+        "startLine": 66,
+        "startChar": 37,
+        "endLine": 66,
+        "endChar": 60
+      },
+      "revId": "b1e65c21d5b1a6ed431d86339a3a5916a245084b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88024d52_6825f54c",
+        "filename": "include/perfetto/tracing/core/trace_packet.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-03T10:35:39Z",
+      "side": 1,
+      "message": "Could this be const? And if not it is safe to call twice?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 38
+      },
+      "revId": "b1e65c21d5b1a6ed431d86339a3a5916a245084b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe14a85d_ee45f1f9",
+        "filename": "include/perfetto/tracing/core/trace_packet.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-03T10:35:39Z",
+      "side": 1,
+      "message": "Could this be const?",
+      "range": {
+        "startLine": 94,
+        "startChar": 38,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "b1e65c21d5b1a6ed431d86339a3a5916a245084b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4ab644c_2df44fe6",
+        "filename": "src/tracing/core/trace_packet.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-03T10:35:39Z",
+      "side": 1,
+      "message": "nit: just ZeroCopyInputStream since you using it in the header",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 59
+      },
+      "revId": "b1e65c21d5b1a6ed431d86339a3a5916a245084b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
