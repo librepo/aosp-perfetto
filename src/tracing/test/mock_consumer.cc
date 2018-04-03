@@ -68,6 +68,21 @@ void MockConsumer::WaitForTracingDisabled() {
   task_runner_->RunUntilCheckpoint(checkpoint_name);
 }
 
+void MockConsumer::Flush(int timeout_ms) {
+  static int i = 0;
+  flush_checkpoint_name_ = "on_consumer_flush_" + std::to_string(i++);
+  auto on_flush = task_runner_->CreateCheckpoint(flush_checkpoint_name_);
+  service_endpoint_->Flush(timeout_ms, [this, on_flush](bool success) {
+    flush_result_ = success;
+    on_flush();
+  });
+}
+
+bool MockConsumer::WaitForFlush() {
+  task_runner_->RunUntilCheckpoint(flush_checkpoint_name_);
+  return flush_result_;
+}
+
 std::vector<protos::TracePacket> MockConsumer::ReadBuffers() {
   std::vector<protos::TracePacket> decoded_packets;
   static int i = 0;

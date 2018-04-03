@@ -50,6 +50,7 @@ class MockProducer : public Producer {
   void WaitForDataSourceStop(const std::string& name);
   std::unique_ptr<TraceWriter> CreateTraceWriter(
       const std::string& data_source_name);
+  void WaitForFlush(TraceWriter* writer_to_flush);
 
   Service::ProducerEndpoint* endpoint() { return service_endpoint_.get(); }
 
@@ -60,6 +61,8 @@ class MockProducer : public Producer {
                void(DataSourceInstanceID, const DataSourceConfig&));
   MOCK_METHOD1(TearDownDataSourceInstance, void(DataSourceInstanceID));
   MOCK_METHOD0(SetupSharedMemory, void());
+  MOCK_METHOD3(Flush,
+               void(FlushRequestID, const DataSourceInstanceID*, size_t));
 
  private:
   base::TestTaskRunner* const task_runner_;

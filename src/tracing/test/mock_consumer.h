@@ -42,6 +42,8 @@ class MockConsumer : public Consumer {
   void DisableTracing();
   void FreeBuffers();
   void WaitForTracingDisabled();
+  void Flush(int timeout_ms = 10000);
+  bool WaitForFlush();
   std::vector<protos::TracePacket> ReadBuffers();
 
   Service::ConsumerEndpoint* endpoint() { return service_endpoint_.get(); }
@@ -62,6 +64,8 @@ class MockConsumer : public Consumer {
  private:
   base::TestTaskRunner* const task_runner_;
   std::unique_ptr<Service::ConsumerEndpoint> service_endpoint_;
+  std::string flush_checkpoint_name_;
+  bool flush_result_;
 };
 
 }  // namespace perfetto

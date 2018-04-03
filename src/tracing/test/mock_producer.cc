@@ -108,4 +108,14 @@ std::unique_ptr<TraceWriter> MockProducer::CreateTraceWriter(
   return service_endpoint_->CreateTraceWriter(buf_id);
 }
 
+void MockProducer::WaitForFlush(TraceWriter* writer_to_flush) {
+  EXPECT_CALL(*this, Flush(_, _, _))
+      .WillOnce(
+          Invoke([this, writer_to_flush](FlushRequestID flush_req_id,
+                                         const DataSourceInstanceID*, size_t) {
+            writer_to_flush->Flush();
+            service_endpoint_->NotifyFlushComplete(flush_req_id);
+          }));
+}
+
 }  // namespace perfetto
