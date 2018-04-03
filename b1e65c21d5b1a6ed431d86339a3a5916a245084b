@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "48355903_5cffc1e4",
+        "filename": "include/perfetto/tracing/core/trace_packet.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-03T18:46:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68e2f46d_646dd0f5",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "b1e65c21d5b1a6ed431d86339a3a5916a245084b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93bff8a1_167d985f",
         "filename": "include/perfetto/tracing/core/trace_packet.h",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f9ca03a8_00d9ce1a",
+        "filename": "include/perfetto/tracing/core/trace_packet.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-03T18:46:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93bff8a1_167d985f",
+      "range": {
+        "startLine": 66,
+        "startChar": 37,
+        "endLine": 66,
+        "endChar": 60
+      },
+      "revId": "b1e65c21d5b1a6ed431d86339a3a5916a245084b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88024d52_6825f54c",
         "filename": "include/perfetto/tracing/core/trace_packet.h",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2018-04-03T10:35:39Z",
       "side": 1,
       "message": "Could this be const? And if not it is safe to call twice?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 38
+      },
+      "revId": "b1e65c21d5b1a6ed431d86339a3a5916a245084b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84452ed7_af846432",
+        "filename": "include/perfetto/tracing/core/trace_packet.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-03T18:46:04Z",
+      "side": 1,
+      "message": "\u003e Could this be const? \n\nYes\n\n\u003e And if not it is safe to call twice?\n\nyes",
+      "parentUuid": "88024d52_6825f54c",
       "range": {
         "startLine": 69,
         "startChar": 2,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "0e892fd9_60799eab",
+        "filename": "include/perfetto/tracing/core/trace_packet.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-03T18:46:04Z",
+      "side": 1,
+      "message": "Yes, done.",
+      "parentUuid": "fe14a85d_ee45f1f9",
+      "range": {
+        "startLine": 94,
+        "startChar": 38,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "b1e65c21d5b1a6ed431d86339a3a5916a245084b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4ab644c_2df44fe6",
         "filename": "src/tracing/core/trace_packet.cc",
         "patchSetId": 5
@@ -105,6 +201,30 @@
       "writtenOn": "2018-04-03T10:35:39Z",
       "side": 1,
       "message": "nit: just ZeroCopyInputStream since you using it in the header",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 59
+      },
+      "revId": "b1e65c21d5b1a6ed431d86339a3a5916a245084b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad2a08e_4ea9c031",
+        "filename": "src/tracing/core/trace_packet.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-03T18:46:04Z",
+      "side": 1,
+      "message": "Have to still put TracePacket:: because the return values in the method signature don\u0027t get the namespace (the args do instead), i.e.\n\nNeedsExplicitNamespace   Namespace::Function(DoesnNOTNeedNamespace) {...}\n\nlovely no?",
+      "parentUuid": "c4ab644c_2df44fe6",
       "range": {
         "startLine": 66,
         "startChar": 16,
