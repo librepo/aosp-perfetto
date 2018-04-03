@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faabb706_c96a7f82",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-03T09:53:22Z",
+      "side": 1,
+      "message": "nit: Move to last and add // Keep last.",
+      "range": {
+        "startLine": 102,
+        "startChar": 47,
+        "endLine": 102,
+        "endChar": 64
+      },
+      "revId": "e622afd734ffc718567d2c31018bf410054036de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
