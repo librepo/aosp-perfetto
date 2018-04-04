@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9faf25f8_29235c04",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-04T09:38:58Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 25
+      },
+      "revId": "fb972bb9e56007ac482c68e67045bfb584c83bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50116c8f_fea85158",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-04T09:38:58Z",
+      "side": 1,
+      "message": "This way round means the consumer shm_size_kb() is overridden by the producer shmem_size_hint_bytes_, I\u0027m not sure if that is good or bad. Producers obviously have more insight into how much shm they need than some random config but also it is easier to update the config after the fact.",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 757,
+        "endChar": 0
+      },
+      "revId": "fb972bb9e56007ac482c68e67045bfb584c83bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf9fd3d_f47754c8",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-04T09:38:58Z",
+      "side": 1,
+      "message": "So the producer can only decrease the shm_size?",
+      "range": {
+        "startLine": 759,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 76
+      },
+      "revId": "fb972bb9e56007ac482c68e67045bfb584c83bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c5290b3_10219c37",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-04T09:38:58Z",
+      "side": 1,
+      "message": "This will often be zero, resulting with us ending up with the kDefaultShmSize even in the consumer shm_size_kb() is set.",
+      "range": {
+        "startLine": 759,
+        "startChar": 52,
+        "endLine": 759,
+        "endChar": 74
+      },
+      "revId": "fb972bb9e56007ac482c68e67045bfb584c83bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59613d7a_b9e0b365",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-04T09:38:58Z",
+      "side": 1,
+      "message": "I think you are missing a case where the hint is 0 and the config is set.\nThe is a reasonable case: the producer had no idea what size to set the hint to so left it blank (*cough*traced_probes*cough*) then later the consumer tries to override.",
+      "range": {
+        "startLine": 378,
+        "startChar": 15,
+        "endLine": 378,
+        "endChar": 27
+      },
+      "revId": "fb972bb9e56007ac482c68e67045bfb584c83bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
