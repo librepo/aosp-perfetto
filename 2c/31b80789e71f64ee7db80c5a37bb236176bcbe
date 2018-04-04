@@ -1,0 +1,8 @@
+Code-Review+2: Hector Dearman <hjd@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Isabelle Taylor <taylori@google.com>
+Submitted-by: Isabelle Taylor <taylori@google.com>
+Submitted-at: Wed, 04 Apr 2018 17:25:14 +0000
+Reviewed-on: https://android-review.googlesource.com/656559
+Project: platform/external/perfetto
+Branch: refs/heads/master
