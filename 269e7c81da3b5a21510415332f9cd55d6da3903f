@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e32524c_a9709090",
+        "filename": "src/traced/probes/filesystem/file_scanner.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-04T09:32:29Z",
+      "side": 1,
+      "message": "nit: unneeded",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "269e7c81da3b5a21510415332f9cd55d6da3903f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eab7707_fbf1e528",
+        "filename": "src/traced/probes/filesystem/file_scanner_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-04T09:32:29Z",
+      "side": 1,
+      "message": "nit: s/TestFileScanner/FileScannerTest/ to match other tests.",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "269e7c81da3b5a21510415332f9cd55d6da3903f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee63d375_ac3bd43f",
+        "filename": "src/traced/probes/filesystem/file_scanner_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-04T09:32:29Z",
+      "side": 1,
+      "message": "nit: Same for this and below",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 20
+      },
+      "revId": "269e7c81da3b5a21510415332f9cd55d6da3903f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9198fb23_7325d99d",
+        "filename": "tools/test_data.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-04T09:32:29Z",
+      "side": 1,
+      "message": "I have no memory of this place but I\u0027m glad it exists.",
+      "revId": "269e7c81da3b5a21510415332f9cd55d6da3903f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
