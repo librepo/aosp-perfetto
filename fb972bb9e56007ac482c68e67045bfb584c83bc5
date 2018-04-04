@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c687b9e_7e761ec7",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-04T19:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9faf25f8_29235c04",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 25
+      },
+      "revId": "fb972bb9e56007ac482c68e67045bfb584c83bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50116c8f_fea85158",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-04T09:38:58Z",
       "side": 1,
       "message": "This way round means the consumer shm_size_kb() is overridden by the producer shmem_size_hint_bytes_, I\u0027m not sure if that is good or bad. Producers obviously have more insight into how much shm they need than some random config but also it is easier to update the config after the fact.",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 757,
+        "endChar": 0
+      },
+      "revId": "fb972bb9e56007ac482c68e67045bfb584c83bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf2aa42_ce5887a2",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-04T19:09:17Z",
+      "side": 1,
+      "message": "okay I think you are right.\nI reworked this being:\n1 precedence to config first.\n2 if 0 fall back to producer hint\n3 sanity / max checks, if fail use default",
+      "parentUuid": "50116c8f_fea85158",
       "range": {
         "startLine": 756,
         "startChar": 0,
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "598cd817_772e3be6",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-04T19:09:17Z",
+      "side": 1,
+      "message": "changed.",
+      "parentUuid": "9cf9fd3d_f47754c8",
+      "range": {
+        "startLine": 759,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 76
+      },
+      "revId": "fb972bb9e56007ac482c68e67045bfb584c83bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15acaea1_e3ae64bf",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-04T19:09:17Z",
+      "side": 1,
+      "message": "right, I think I fixed it now.",
+      "parentUuid": "4c5290b3_10219c37",
+      "range": {
+        "startLine": 759,
+        "startChar": 52,
+        "endLine": 759,
+        "endChar": 74
+      },
+      "revId": "fb972bb9e56007ac482c68e67045bfb584c83bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59613d7a_b9e0b365",
         "filename": "src/tracing/core/service_impl_unittest.cc",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "fb972bb9e56007ac482c68e67045bfb584c83bc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c7905e_5af7b7d1",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-04T19:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59613d7a_b9e0b365",
+      "range": {
+        "startLine": 378,
+        "startChar": 15,
+        "endLine": 378,
+        "endChar": 27
+      },
+      "revId": "fb972bb9e56007ac482c68e67045bfb584c83bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
