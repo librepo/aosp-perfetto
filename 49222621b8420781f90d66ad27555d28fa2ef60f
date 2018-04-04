@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caca15c4_46ecc37d",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-04T07:32:18Z",
+      "side": 0,
+      "message": "this ended up being unused after we moved to ProducerEndpointImpl and we never removed this field.",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 41
+      },
+      "revId": "49222621b8420781f90d66ad27555d28fa2ef60f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
