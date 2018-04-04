@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1e72f70_a0fa2490",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-04T14:29:52Z",
+      "side": 1,
+      "message": "This doesn\u0027t crash when process_stats_config is not set right?",
+      "range": {
+        "startLine": 230,
+        "startChar": 46,
+        "endLine": 230,
+        "endChar": 66
+      },
+      "revId": "2c31b80789e71f64ee7db80c5a37bb236176bcbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
