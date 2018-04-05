@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ac1cca9_389c6d7b",
+        "filename": "src/traced/probes/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-05T11:38:51Z",
+      "side": 1,
+      "message": "this is still going to create an *almost* empty packet when OnPids is called (once per each bundle realistically) even if we have already seen all the packets.\nCan we avoid creating a packet until we know that we are going to write at least a packet?\nsomething like:\n\nfor (int32_t pid : pids) {\n    auto it_and_inserted \u003d seen_pids_.emplace(pid);\n    if (!it_and_inserted.second)\n      continue;\n     if (!process_tree) {\n        packet \u003d newPacket\n        tree \u003d packet-\u003eset_process_tree();\n     }\n     WriteProcess(pid, process_tree);\n  }\n\n?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "bb340139d1992aa3612b7451083b8d71042f67eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
