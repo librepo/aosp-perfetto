@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2f4b8f54_7e7c99bb",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-06T13:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a08a015b_e4388561",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 25
+      },
+      "revId": "1520eeacf8aefb83febfd48b3dbeb91fd9c48df8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20f1888d_61dcf5b2",
         "filename": "include/perfetto/tracing/core/service.h",
         "patchSetId": 11
@@ -59,6 +83,30 @@
       "writtenOn": "2018-04-06T12:54:57Z",
       "side": 1,
       "message": "s/either/all/? Seems like that\u0027s the semantic that the consumer would want.",
+      "range": {
+        "startLine": 121,
+        "startChar": 28,
+        "endLine": 121,
+        "endChar": 34
+      },
+      "revId": "1520eeacf8aefb83febfd48b3dbeb91fd9c48df8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d81744_c30ad869",
+        "filename": "include/perfetto/tracing/core/service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-06T13:51:18Z",
+      "side": 1,
+      "message": "yup I meant to type \"either (all ack) or (timeout)\", but then forgot the all. Killing the \"either\" I think it\u0027s clearer without anyways.",
+      "parentUuid": "20f1888d_61dcf5b2",
       "range": {
         "startLine": 121,
         "startChar": 28,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "530d8460_88bcb9cf",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-06T13:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "254ebab2_10b9769d",
+      "range": {
+        "startLine": 117,
+        "startChar": 23,
+        "endLine": 117,
+        "endChar": 24
+      },
+      "revId": "1520eeacf8aefb83febfd48b3dbeb91fd9c48df8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a0fc32e_0eaa4dbf",
         "filename": "src/tracing/core/service_impl.cc",
         "patchSetId": 11
@@ -105,6 +177,30 @@
       "writtenOn": "2018-04-06T12:54:57Z",
       "side": 1,
       "message": "This requires the producers process flushes in order. Might be good to mention that somewhere.",
+      "range": {
+        "startLine": 450,
+        "startChar": 26,
+        "endLine": 450,
+        "endChar": 33
+      },
+      "revId": "1520eeacf8aefb83febfd48b3dbeb91fd9c48df8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa89a7d_a8cea009",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-06T13:51:18Z",
+      "side": 1,
+      "message": "added to the Flush() comment.",
+      "parentUuid": "3a0fc32e_0eaa4dbf",
       "range": {
         "startLine": 450,
         "startChar": 26,
@@ -137,6 +233,30 @@
       "revId": "1520eeacf8aefb83febfd48b3dbeb91fd9c48df8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b18c884b_545cc473",
+        "filename": "src/tracing/core/service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-06T13:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b92219bc_ec154739",
+      "range": {
+        "startLine": 1308,
+        "startChar": 0,
+        "endLine": 1308,
+        "endChar": 18
+      },
+      "revId": "1520eeacf8aefb83febfd48b3dbeb91fd9c48df8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +306,54 @@
     },
     {
       "key": {
+        "uuid": "ff9c39de_34b12349",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-06T13:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb0802cb_7f60b949",
+      "range": {
+        "startLine": 231,
+        "startChar": 15,
+        "endLine": 231,
+        "endChar": 19
+      },
+      "revId": "1520eeacf8aefb83febfd48b3dbeb91fd9c48df8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc416c5c_21674c62",
+        "filename": "src/tracing/core/service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-06T13:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f3c24a9_4e07b731",
+      "range": {
+        "startLine": 231,
+        "startChar": 45,
+        "endLine": 231,
+        "endChar": 52
+      },
+      "revId": "1520eeacf8aefb83febfd48b3dbeb91fd9c48df8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85b1bce9_4d57e2cc",
         "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
         "patchSetId": 11
@@ -206,6 +374,30 @@
       "revId": "1520eeacf8aefb83febfd48b3dbeb91fd9c48df8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91beb445_f393733d",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-06T13:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b1bce9_4d57e2cc",
+      "range": {
+        "startLine": 117,
+        "startChar": 14,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "1520eeacf8aefb83febfd48b3dbeb91fd9c48df8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
