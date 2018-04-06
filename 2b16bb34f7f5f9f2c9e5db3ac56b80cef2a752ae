@@ -22,6 +22,30 @@
       "revId": "2b16bb34f7f5f9f2c9e5db3ac56b80cef2a752ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00874cfc_08a488f0",
+        "filename": "test/configs/ftrace.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-06T11:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1434d4b6_cc944aba",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 1
+      },
+      "revId": "2b16bb34f7f5f9f2c9e5db3ac56b80cef2a752ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
