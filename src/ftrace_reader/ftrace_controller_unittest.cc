@@ -22,10 +22,10 @@
 
 #include "perfetto/ftrace_reader/ftrace_config.h"
 #include "perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
-#include "proto_translation_table.h"
 #include "src/ftrace_reader/cpu_reader.h"
 #include "src/ftrace_reader/ftrace_config_muxer.h"
 #include "src/ftrace_reader/ftrace_procfs.h"
+#include "src/ftrace_reader/proto_translation_table.h"
 
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
@@ -65,7 +65,7 @@ class MockTaskRunner : public base::TaskRunner {
     task_ = std::move(task);
   }
 
-  void OnPostDelayedTask(std::function<void()> task, int _delay) {
+  void OnPostDelayedTask(std::function<void()> task, int /*delay*/) {
     std::unique_lock<std::mutex> lock(lock_);
     EXPECT_FALSE(task_);
     task_ = std::move(task);
@@ -156,17 +156,17 @@ class MockFtraceProcfs : public FtraceProcfs {
         .Times(AnyNumber());
   }
 
-  bool WriteTracingOn(const std::string& path, const std::string& value) {
+  bool WriteTracingOn(const std::string& /*path*/, const std::string& value) {
     PERFETTO_CHECK(value == "1" || value == "0");
     tracing_on_ = value == "1";
     return true;
   }
 
-  char ReadTracingOn(const std::string& path) {
+  char ReadTracingOn(const std::string& /*path*/) {
     return tracing_on_ ? '1' : '0';
   }
 
-  base::ScopedFile OpenPipeForCpu(size_t cpu) override {
+  base::ScopedFile OpenPipeForCpu(size_t /*cpu*/) override {
     return base::ScopedFile(open("/dev/null", O_RDONLY));
   }
 
@@ -430,8 +430,9 @@ TEST(FtraceControllerTest, DISABLED_DrainPeriodRespected) {
   std::unique_ptr<FtraceSink> sink = controller->CreateSink(config, &delegate);
 
   const int kCycles = 50;
-  EXPECT_CALL(*controller->runner(),
-              PostDelayedTask(_, controller->drain_period_ms()))
+  EXPECT_CALL(
+      *controller->runner(),
+      PostDelayedTask(_, static_cast<int>(controller->drain_period_ms())))
       .Times(kCycles);
   EXPECT_CALL(*controller, OnRawFtraceDataAvailable(_)).Times(kCycles);
   EXPECT_CALL(*controller->runner(), PostTask(_)).Times(kCycles);
