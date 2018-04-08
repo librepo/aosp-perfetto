@@ -17,8 +17,8 @@ import("//gn/standalone/sanitizers/sanitizers.gni")
 
 config("extra_warnings") {
   cflags = [
+    "-Wall",
     "-Wextra",
-    "-Wno-unused-parameter",
   ]
   if (is_clang) {
     cflags += [
@@ -30,7 +30,6 @@ config("extra_warnings") {
       "-Wno-gnu-zero-variadic-macro-arguments",
       "-Wno-padded",
       "-Wno-reserved-id-macro",
-      "-Wno-weak-vtables",
     ]
   }
 }
@@ -65,7 +64,6 @@ config("default") {
     "-g",
     "-Wa,--noexecstack",
     "-Wformat",
-    "-Wall",
     "-Werror",
   ]
 
@@ -73,11 +71,12 @@ config("default") {
   if (is_clang) {
     cflags += [
       "-fcolor-diagnostics",
+      "-Wno-deprecated",
       "-Wno-unknown-warning-option",
       "-fdiagnostics-show-template-tree",
     ]
   } else {
-    cflags += [ "-Wno-unknown-warning" ]
+    # cflags += [ "-Wno-unknown-warning" ]
   }
 
   if (current_cpu == "arm") {

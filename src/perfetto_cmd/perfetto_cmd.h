@@ -36,11 +36,6 @@
 #include "perfetto/base/android_task_runner.h"
 #endif  // defined(PERFETTO_OS_ANDROID)
 
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-#include <android/os/DropBoxManager.h>
-#include <utils/Looper.h>
-#include <utils/StrongPointer.h>
-#endif  // PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
 
 namespace perfetto {
 
