@@ -29,6 +29,7 @@ source_set("base") {
     "temp_file.cc",
     "thread_checker.cc",
     "unix_task_runner.cc",
+    "virtual_destructors.cc",
   ]
   if (!build_with_chromium && (is_linux || is_android)) {
     sources += [ "watchdog_posix.cc" ]
@@ -64,10 +65,6 @@ if (is_debug && !build_with_chromium && !build_with_android) {
   source_set("debug_crash_stack_trace") {
     sources = [
       "debug_crash_stack_trace.cc",
-    ]
-    cflags = [
-      "-Wno-deprecated-dynamic-exception-spec",
-      "-Wno-disabled-macro-expansion",
     ]
     deps = [
       "../../gn:default_deps",
