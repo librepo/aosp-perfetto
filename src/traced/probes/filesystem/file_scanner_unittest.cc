@@ -16,15 +16,18 @@
 
 #include "src/traced/probes/filesystem/file_scanner.h"
 
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-
 #include <sys/stat.h>
 #include <memory>
 #include <string>
 
+#include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "src/base/test/test_task_runner.h"
+
+PERFETTO_COMPILER_WARNINGS_SUPPRESSION_BEGIN()
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
+PERFETTO_COMPILER_WARNINGS_SUPPRESSION_END()
 
 namespace perfetto {
 namespace {
@@ -99,9 +102,8 @@ TEST(FileScannerTest, TestSynchronousStop) {
   uint64_t seen = 0;
   bool done = false;
   TestDelegate delegate(
-      [&seen](BlockDeviceID block_device_id, Inode inode,
-              const std::string& path,
-              protos::pbzero::InodeFileMap_Entry_Type type) {
+      [&seen](BlockDeviceID, Inode, const std::string&,
+              protos::pbzero::InodeFileMap_Entry_Type) {
         ++seen;
         return false;
       },
@@ -118,9 +120,8 @@ TEST(FileScannerTest, TestAsynchronousStop) {
   uint64_t seen = 0;
   base::TestTaskRunner task_runner;
   TestDelegate delegate(
-      [&seen](BlockDeviceID block_device_id, Inode inode,
-              const std::string& path,
-              protos::pbzero::InodeFileMap_Entry_Type type) {
+      [&seen](BlockDeviceID, Inode, const std::string&,
+              protos::pbzero::InodeFileMap_Entry_Type) {
         ++seen;
         return false;
       },

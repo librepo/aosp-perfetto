@@ -15,8 +15,12 @@
  */
 #include "perfetto/ftrace_reader/format_parser.h"
 
+#include "perfetto/base/build_config.h"
+
+PERFETTO_COMPILER_WARNINGS_SUPPRESSION_BEGIN()
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
+PERFETTO_COMPILER_WARNINGS_SUPPRESSION_END()
 
 namespace perfetto {
 namespace {
@@ -43,7 +47,7 @@ print fmt: "client_name=%s heap_name=%s len=%zu mask=0x%x flags=0x%x", REC->clie
   EXPECT_TRUE(ParseFtraceEvent(input));
   EXPECT_TRUE(ParseFtraceEvent(input, &output));
   EXPECT_EQ(output.name, "the_name");
-  EXPECT_EQ(output.id, 42);
+  EXPECT_EQ(output.id, 42u);
   EXPECT_THAT(
       output.fields,
       ElementsAre(
