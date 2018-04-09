@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9795595a_423678d4",
+        "filename": "docs/architecture.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-09T14:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "982ccdb3_ffc653a6",
+      "range": {
+        "startLine": 107,
+        "startChar": 45,
+        "endLine": 107,
+        "endChar": 54
+      },
+      "revId": "4edc90b4808bf10ecc1947a623d26498bb4c9fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed6d8a69_bc7ab199",
         "filename": "docs/build-instructions.md",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-09T10:39:36Z",
       "side": 1,
       "message": "I would mention tools/build_all_configs.py.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 78
+      },
+      "revId": "4edc90b4808bf10ecc1947a623d26498bb4c9fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c48ddf73_df4c7eda",
+        "filename": "docs/build-instructions.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-09T14:18:06Z",
+      "side": 1,
+      "message": "good point, done in the \"Build configs\" section.",
+      "parentUuid": "ed6d8a69_bc7ab199",
       "range": {
         "startLine": 40,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c7f8e8b3_5350a39f",
+        "filename": "docs/life-of-a-tracing-session.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-09T14:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93f9a7a4_51e2faa4",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 11
+      },
+      "revId": "4edc90b4808bf10ecc1947a623d26498bb4c9fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1711fbe6_af2e665e",
         "filename": "docs/life-of-a-tracing-session.md",
         "patchSetId": 10
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "077a813f_77275d0a",
+        "filename": "docs/life-of-a-tracing-session.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-09T14:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1711fbe6_af2e665e",
+      "range": {
+        "startLine": 8,
+        "startChar": 33,
+        "endLine": 8,
+        "endChar": 36
+      },
+      "revId": "4edc90b4808bf10ecc1947a623d26498bb4c9fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88089ff5_5dd00234",
         "filename": "docs/running.md",
         "patchSetId": 10
@@ -105,6 +201,24 @@
       "writtenOn": "2018-04-09T10:39:36Z",
       "side": 1,
       "message": "Mention the `cat` hack needed on user builds.",
+      "revId": "4edc90b4808bf10ecc1947a623d26498bb4c9fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a5c7ef0_b4ba4aa6",
+        "filename": "docs/running.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-09T14:18:06Z",
+      "side": 1,
+      "message": "done (we should fix that one selinux rule though, just checked adb runs as uid:shell, so selinux is the only blocker. i think we are just missing an allow adb perfetto_traces:something).",
+      "parentUuid": "88089ff5_5dd00234",
       "revId": "4edc90b4808bf10ecc1947a623d26498bb4c9fba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "4c04231f_6b6165bf",
+        "filename": "docs/security-model.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-09T14:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4559dac1_a9394f65",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "4edc90b4808bf10ecc1947a623d26498bb4c9fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56380920_20d4939a",
         "filename": "docs/testing.md",
         "patchSetId": 10
@@ -154,6 +292,30 @@
       "revId": "4edc90b4808bf10ecc1947a623d26498bb4c9fba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c49d7674_ca7b3335",
+        "filename": "docs/testing.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-09T14:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56380920_20d4939a",
+      "range": {
+        "startLine": 13,
+        "startChar": 13,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "4edc90b4808bf10ecc1947a623d26498bb4c9fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "bcbb3585_f35bc9ff",
+        "filename": "docs/trace-config.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-09T14:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a780fd7_0e27ab16",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 50
+      },
+      "revId": "4edc90b4808bf10ecc1947a623d26498bb4c9fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ffd3ddd_3484cb57",
         "filename": "docs/trace-format.md",
         "patchSetId": 10
@@ -200,6 +386,30 @@
       "revId": "4edc90b4808bf10ecc1947a623d26498bb4c9fba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f04495_9e732343",
+        "filename": "docs/trace-format.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-09T14:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ffd3ddd_3484cb57",
+      "range": {
+        "startLine": 12,
+        "startChar": 23,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "4edc90b4808bf10ecc1947a623d26498bb4c9fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
