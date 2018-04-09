@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "122e6ea8_02eacddb",
+        "filename": "src/ipc/protoc_plugin/ipc_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-09T10:42:17Z",
+      "side": 0,
+      "message": "nit: this one should probably stay? At least /*options*/",
+      "range": {
+        "startLine": 229,
+        "startChar": 47,
+        "endLine": 229,
+        "endChar": 54
+      },
+      "revId": "e7ca7c6e3a1633777c2aa62bdfa9619561ea1e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55bc761a_1c849884",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-09T10:42:17Z",
+      "side": 0,
+      "message": "Just checking: we don\u0027t need this after all?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 6
+      },
+      "revId": "e7ca7c6e3a1633777c2aa62bdfa9619561ea1e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de47b89c_b75a062b",
         "filename": "tools/trace_to_text/ftrace_event_formatter.cc",
         "patchSetId": 8

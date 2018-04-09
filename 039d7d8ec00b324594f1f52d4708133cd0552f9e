@@ -76,6 +76,29 @@
     },
     {
       "key": {
+        "uuid": "ac6e2932_aea9b031",
+        "filename": "src/traced/probes/filesystem/file_scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-09T10:42:17Z",
+      "side": 1,
+      "message": "nit: how come ints for these? They should always be positive or zero.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4ea2016_e7847f9b",
         "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
         "patchSetId": 8
@@ -122,6 +145,52 @@
     },
     {
       "key": {
+        "uuid": "fcacecb6_dc54ed7c",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-09T10:42:17Z",
+      "side": 1,
+      "message": "nit: these should probably be unsigned still\nalso if you\u0027re editing them anyway: constexpr",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aaaae5b_0d99b0e9",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-09T10:42:17Z",
+      "side": 1,
+      "message": "I assume all these things are becoming int since PostDelayedTask takes and int - but isn\u0027t that just a bug in PostDelayedTask?",
+      "range": {
+        "startLine": 90,
+        "startChar": 32,
+        "endLine": 90,
+        "endChar": 54
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "730c339d_98afafd3",
         "filename": "src/tracing/core/trace_buffer_unittest.cc",
         "patchSetId": 8
@@ -138,6 +207,29 @@
         "startChar": 9,
         "endLine": 168,
         "endChar": 13
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd0059c0_40f83f82",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-09T10:42:17Z",
+      "side": 1,
+      "message": "nit: this one feels like the arg should change, a negative timeout ms seems unreasonable.",
+      "range": {
+        "startLine": 166,
+        "startChar": 21,
+        "endLine": 166,
+        "endChar": 54
       },
       "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
