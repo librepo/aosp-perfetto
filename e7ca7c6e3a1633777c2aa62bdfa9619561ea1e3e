@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de47b89c_b75a062b",
+        "filename": "tools/trace_to_text/ftrace_event_formatter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-09T09:55:25Z",
+      "side": 0,
+      "message": "Why this change?",
+      "revId": "e7ca7c6e3a1633777c2aa62bdfa9619561ea1e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

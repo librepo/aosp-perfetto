@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d724cc5_dd63ad9a",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-09T09:55:25Z",
+      "side": 1,
+      "message": "FYI I think this is not necessary:\n\nHistorical note: Before February 2016 *_EQ had a convention of calling it as ASSERT_EQ(expected, actual), so lots of existing code uses this order. Now *_EQ treats both parameters in the same way.",
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2358753_ab1c2555",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-09T09:55:25Z",
+      "side": 1,
+      "message": "size_t is unsigned, so (in case this is still correct) I would make this method_id \u003d\u003d 0",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 51
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f130bb_ef96fa89",
+        "filename": "src/ipc/virtual_destructors.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-09T09:55:25Z",
+      "side": 1,
+      "message": "Explain in a file comment what this is about and why this is in a separate file?",
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab2b7b3_ff4ed193",
+        "filename": "src/ipc/wire_protocol.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-09T09:55:25Z",
+      "side": 1,
+      "message": "We need to make sure we do not accidentally read old data now as we are changing types of proto fields.",
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ea2016_e7847f9b",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-09T09:55:25Z",
+      "side": 1,
+      "message": "I do not understand this change.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2465ca0b_222584a8",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-09T09:55:25Z",
+      "side": 1,
+      "message": "Why is this changing type? This comes from a proto.",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "730c339d_98afafd3",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-09T09:55:25Z",
+      "side": 1,
+      "message": "Why is this char?",
+      "range": {
+        "startLine": 168,
+        "startChar": 9,
+        "endLine": 168,
+        "endChar": 13
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
