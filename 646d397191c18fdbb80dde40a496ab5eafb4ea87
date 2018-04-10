@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6405f32_695e0e2c",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-10T19:44:26Z",
+      "side": 1,
+      "message": "I\u0027m not entirely clear on how this is going to be used but it might be good to have something which says the name of field\n\ninode_events,100\nresolved_inodes,1000\nunquie_inodes,150\n\nfor easier joining later?\n\nand/or if you\u0027re going to just run this on many traces maybe the output should be one line:\nso each trace \u003d\u003d one line?\n\n100,1000,150",
+      "range": {
+        "startLine": 273,
+        "startChar": 19,
+        "endLine": 273,
+        "endChar": 32
+      },
+      "revId": "646d397191c18fdbb80dde40a496ab5eafb4ea87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
