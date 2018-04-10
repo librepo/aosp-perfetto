@@ -22,6 +22,30 @@
       "revId": "fb51dd6300a6d10c4740ab6d0a23f2b9ef1728b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffad6a7e_0056c007",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-04-10T17:17:18Z",
+      "side": 1,
+      "message": "Yeah tbh I agree - was my first instinct too. Went with this method on Primiano\u0027s suggestion but happy to change back.",
+      "parentUuid": "9eda71f3_14394435",
+      "range": {
+        "startLine": 497,
+        "startChar": 29,
+        "endLine": 497,
+        "endChar": 51
+      },
+      "revId": "fb51dd6300a6d10c4740ab6d0a23f2b9ef1728b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
