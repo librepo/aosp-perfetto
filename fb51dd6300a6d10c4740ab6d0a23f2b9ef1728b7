@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eda71f3_14394435",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-10T16:40:44Z",
+      "side": 1,
+      "message": "Lets make this a another mode, otherwise\n\ntrace_to_text summary\n\nand\n\ntrace_to_text summary | cat\n\ndo radically different things which seems confusing.",
+      "range": {
+        "startLine": 497,
+        "startChar": 29,
+        "endLine": 497,
+        "endChar": 51
+      },
+      "revId": "fb51dd6300a6d10c4740ab6d0a23f2b9ef1728b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
