@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "078760a2_729f7fa6",
+        "filename": "src/ftrace_reader/cpu_reader_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d724cc5_dd63ad9a",
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2358753_ab1c2555",
         "filename": "src/ipc/host_impl.cc",
         "patchSetId": 8
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "b12b14ab_0fbad7d5",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2358753_ab1c2555",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 51
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2f130bb_ef96fa89",
         "filename": "src/ipc/virtual_destructors.cc",
         "patchSetId": 8
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "1c30b390_e05d6e81",
+        "filename": "src/ipc/virtual_destructors.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2f130bb_ef96fa89",
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ab2b7b3_ff4ed193",
         "filename": "src/ipc/wire_protocol.proto",
         "patchSetId": 8
@@ -73,6 +133,24 @@
       "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78878d16_d4e0a7ee",
+        "filename": "src/ipc/wire_protocol.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 1,
+      "message": "even if we do, we realistically never used signed integers before. The encoding for intX and uintX is the same (as opposite to sintX, which uses ZigZag encoding). From protobuf docs:\n\n\"\"\"int32, uint32, int64, uint64, and bool are all compatible – this means you can change a field from one of these types to another without breaking forwards- or backwards-compatibility. If a number is parsed from the wire which doesn\u0027t fit in the corresponding type, you will get the same effect as if you had cast the number to that type in C++ \"\"\"",
+      "parentUuid": "6ab2b7b3_ff4ed193",
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "36321495_2b8a8499",
+        "filename": "src/traced/probes/filesystem/file_scanner.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 1,
+      "message": "Ack. fixed. this all came from trying to match PostDelayedTask being an int. It was the other way round, that needed to be a uint32_t",
+      "parentUuid": "ac6e2932_aea9b031",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4ea2016_e7847f9b",
         "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
         "patchSetId": 8
@@ -119,6 +221,30 @@
       "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3c7f51_9459068a",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 1,
+      "message": "I fixed it, sorry brainfart (all came from trying to match PostDelayedTask taking an int. I fixed that).",
+      "parentUuid": "b4ea2016_e7847f9b",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "5037a378_ba8529c8",
+        "filename": "src/traced/probes/filesystem/inode_file_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 1,
+      "message": "fallout from PostDelayedTask. Changed everything to uint32_t (including the proto)",
+      "parentUuid": "2465ca0b_222584a8",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcacecb6_dc54ed7c",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 8
@@ -165,6 +315,30 @@
       "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d24d34a_710691e5",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcacecb6_dc54ed7c",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -191,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "1cefabd7_fca3a59f",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 1,
+      "message": "\u003e just a bug in PostDelayedTask?\nYes, you are 100% right. fixed PostDelayedTask",
+      "parentUuid": "8aaaae5b_0d99b0e9",
+      "range": {
+        "startLine": 90,
+        "startChar": 32,
+        "endLine": 90,
+        "endChar": 54
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "730c339d_98afafd3",
         "filename": "src/tracing/core/trace_buffer_unittest.cc",
         "patchSetId": 8
@@ -214,6 +412,30 @@
     },
     {
       "key": {
+        "uuid": "1bd349f1_b5c28795",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 1,
+      "message": "Because:\n1) AddPacket takes a char (that argument is the filling char for the packet)\n2) [prepare to be meh] even if std::numeric_limits\u003cchar\u003e::is_signed, the compiler makes a difference between \"a char\" and \"a signed char\":\n\nerror: implicit conversion changes signedness: \u0027int8_t\u0027 (aka \u0027signed char\u0027) to \u0027char\u0027 [-Werror,-Wsign-conversion]",
+      "parentUuid": "730c339d_98afafd3",
+      "range": {
+        "startLine": 168,
+        "startChar": 9,
+        "endLine": 168,
+        "endChar": 13
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd0059c0_40f83f82",
         "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
         "patchSetId": 8
@@ -234,6 +456,30 @@
       "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ab3d8b_06432415",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 1,
+      "message": "Actually very good point. By changing PostDelayedTask to take a uint32_t, many things in this CL become simpler and less awkward. I owe you a beer ;)",
+      "parentUuid": "cd0059c0_40f83f82",
+      "range": {
+        "startLine": 166,
+        "startChar": 21,
+        "endLine": 166,
+        "endChar": 54
+      },
+      "revId": "039d7d8ec00b324594f1f52d4708133cd0552f9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

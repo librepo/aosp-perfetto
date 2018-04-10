@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "072ddb0a_b063886c",
+        "filename": "src/ipc/protoc_plugin/ipc_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "122e6ea8_02eacddb",
+      "range": {
+        "startLine": 229,
+        "startChar": 47,
+        "endLine": 229,
+        "endChar": 54
+      },
+      "revId": "e7ca7c6e3a1633777c2aa62bdfa9619561ea1e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55bc761a_1c849884",
         "filename": "src/ipc/unix_socket.cc",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3b7aaacc_c61e7463",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 0,
+      "message": "Yeah I was surprised as well, then I figured out.\nI wrote this before I switched to the newer NDK unified headers in aosp/549139.\nI think the new NDK headers fixed this bug.",
+      "parentUuid": "55bc761a_1c849884",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 6
+      },
+      "revId": "e7ca7c6e3a1633777c2aa62bdfa9619561ea1e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de47b89c_b75a062b",
         "filename": "tools/trace_to_text/ftrace_event_formatter.cc",
         "patchSetId": 8
@@ -62,6 +110,24 @@
       "revId": "e7ca7c6e3a1633777c2aa62bdfa9619561ea1e3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5507b4c4_1cdc1dc3",
+        "filename": "tools/trace_to_text/ftrace_event_formatter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-10T08:34:12Z",
+      "side": 0,
+      "message": "because I realized that the implementation of major() and minor() is different between Linux and macos. We want the linux implementation even when building trace_to_Text on macos, because all those traces come from linux kernels always",
+      "parentUuid": "de47b89c_b75a062b",
+      "revId": "e7ca7c6e3a1633777c2aa62bdfa9619561ea1e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
