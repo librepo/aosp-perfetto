@@ -22,6 +22,30 @@
       "revId": "646d397191c18fdbb80dde40a496ab5eafb4ea87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58f59959_33afa8df",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-04-10T20:59:07Z",
+      "side": 1,
+      "message": "First suggestion I\u0027ve implemented - makes a lot of sense.\n\nThe second suggestion, while it makes sense, we lost joining ability and also we will need a wrapper script anyway and it\u0027s easier to split on lines and then join there. Also, we need to change the code here to be careful that the last event doesn\u0027t have a comma which will be a pain to maintain.",
+      "parentUuid": "e6405f32_695e0e2c",
+      "range": {
+        "startLine": 273,
+        "startChar": 19,
+        "endLine": 273,
+        "endChar": 32
+      },
+      "revId": "646d397191c18fdbb80dde40a496ab5eafb4ea87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
