@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98d5c659_b8cbd25e",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-11T15:08:30Z",
+      "side": 1,
+      "message": "this needs to be expanded to all protos at this point",
+      "range": {
+        "startLine": 86,
+        "startChar": 39,
+        "endLine": 86,
+        "endChar": 45
+      },
+      "revId": "1cab991e7c08971709c0666e828871787c634e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03aa8de6_53de845e",
+        "filename": "tools/gen_merged_trace_config",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-11T15:08:30Z",
+      "side": 1,
+      "message": "rename this file to gen_merged_trace",
+      "revId": "1cab991e7c08971709c0666e828871787c634e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
