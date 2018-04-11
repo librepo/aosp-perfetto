@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba38e6a5_cd1432b3",
+        "filename": "src/traced/probes/process_stats_data_source_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T15:44:15Z",
+      "side": 1,
+      "message": "nit: if you change this to auto it might fit on one line",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 42
+      },
+      "revId": "ffc31c24fdc6eaada7591f9a55b11f03732fbfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1161ef1d_022c36f1",
+        "filename": "src/traced/probes/process_stats_data_source_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T15:44:15Z",
+      "side": 1,
+      "message": "nit: getProcessInfo -\u003e GetProcessInfo",
+      "range": {
+        "startLine": 55,
+        "startChar": 38,
+        "endLine": 55,
+        "endChar": 52
+      },
+      "revId": "ffc31c24fdc6eaada7591f9a55b11f03732fbfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d4bb10c_75484317",
+        "filename": "src/traced/probes/process_stats_data_source_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T15:44:15Z",
+      "side": 1,
+      "message": "pid 0 might be confusing (proto writers could pretty legitimately drop 0 fields since that\u0027s the default and also pid zero is reserved for the kernel) I might be better if the test pid was 42 or something.",
+      "range": {
+        "startLine": 68,
+        "startChar": 44,
+        "endLine": 68,
+        "endChar": 45
+      },
+      "revId": "ffc31c24fdc6eaada7591f9a55b11f03732fbfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec5b4e3_36b850a8",
+        "filename": "src/traced/probes/process_stats_data_source_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T15:44:15Z",
+      "side": 1,
+      "message": "nit: You can using ::testing::Invoke above then just write Invoke here",
+      "range": {
+        "startLine": 69,
+        "startChar": 22,
+        "endLine": 69,
+        "endChar": 33
+      },
+      "revId": "ffc31c24fdc6eaada7591f9a55b11f03732fbfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a7c4d85_f33ceb79",
+        "filename": "src/traced/probes/process_stats_data_source_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T15:44:15Z",
+      "side": 1,
+      "message": "I think pids({0}) (or pids({42})) does the same thing and is a bit clearer.",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "ffc31c24fdc6eaada7591f9a55b11f03732fbfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29eefd9_39e1dda0",
+        "filename": "src/traced/probes/process_stats_data_source_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T15:44:15Z",
+      "side": 1,
+      "message": "nit: think could inline the pids vector from above here",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "ffc31c24fdc6eaada7591f9a55b11f03732fbfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9844b1c1_beaf4484",
+        "filename": "src/traced/probes/process_stats_data_source_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T15:44:15Z",
+      "side": 1,
+      "message": "We could also assert we got the correct data out",
+      "revId": "ffc31c24fdc6eaada7591f9a55b11f03732fbfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b7984b6_5f7bf494",
+        "filename": "src/tracing/core/trace_writer_for_testing.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T15:44:15Z",
+      "side": 1,
+      "message": "We might have to do something a bit more complicated here/in ParseProto to cope with the\nuser calling NewTracePacket more than once.",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 46,
+        "endChar": 37
+      },
+      "revId": "ffc31c24fdc6eaada7591f9a55b11f03732fbfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e78e4557_e02eb1c2",
+        "filename": "src/tracing/core/trace_writer_for_testing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T15:44:15Z",
+      "side": 1,
+      "message": "I think in this case ProtoT should always be a TracePacket?\nIf that is the case this can be a non-templated method and go in the .cc file.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "ffc31c24fdc6eaada7591f9a55b11f03732fbfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07214d68_d7736f35",
+        "filename": "src/tracing/core/trace_writer_for_testing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T15:44:15Z",
+      "side": 1,
+      "message": "nit: PERFETTO_CHECK(cur_packet_-\u003eis_finalized());",
+      "revId": "ffc31c24fdc6eaada7591f9a55b11f03732fbfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b08f09b8_dfec7c70",
+        "filename": "src/tracing/core/trace_writer_for_testing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T15:44:15Z",
+      "side": 1,
+      "message": "nit: this is a trace_packet rather than a bundle.",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "ffc31c24fdc6eaada7591f9a55b11f03732fbfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b10ea9ce_a4c61cfa",
+        "filename": "src/tracing/core/trace_writer_for_testing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T15:44:15Z",
+      "side": 1,
+      "message": "nit: const (or even just inline since this isn\u0027t overridable)",
+      "revId": "ffc31c24fdc6eaada7591f9a55b11f03732fbfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
