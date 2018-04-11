@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c5ddab7a_523a29ff",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T16:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98d5c659_b8cbd25e",
+      "range": {
+        "startLine": 86,
+        "startChar": 39,
+        "endLine": 86,
+        "endChar": 45
+      },
+      "revId": "1cab991e7c08971709c0666e828871787c634e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03aa8de6_53de845e",
         "filename": "tools/gen_merged_trace_config",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "c1db02bb_4e95600a",
+        "filename": "tools/gen_merged_trace_config",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T16:26:26Z",
+      "side": 1,
+      "message": "I did tools/gen_merged_protos I think that\u0027s clearer",
+      "parentUuid": "03aa8de6_53de845e",
+      "revId": "1cab991e7c08971709c0666e828871787c634e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec07da77_9c99ca38",
         "filename": "tools/gen_merged_trace_config",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "1cab991e7c08971709c0666e828871787c634e16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b7d2a57_d5cd3a6c",
+        "filename": "tools/gen_merged_trace_config",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-11T16:26:26Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "ec07da77_9c99ca38",
+      "revId": "1cab991e7c08971709c0666e828871787c634e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
