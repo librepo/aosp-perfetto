@@ -39,6 +39,23 @@
       "revId": "1cab991e7c08971709c0666e828871787c634e16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec07da77_9c99ca38",
+        "filename": "tools/gen_merged_trace_config",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-11T15:10:24Z",
+      "side": 1,
+      "message": "Maybe put the customary __future__ imports here\n\nfrom __future__ import absolute_import\nfrom __future__ import division\nfrom __future__ import print_function",
+      "revId": "1cab991e7c08971709c0666e828871787c634e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
