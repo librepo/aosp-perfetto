@@ -119,8 +119,8 @@ void FakeProducer::ProduceEventBatch(std::function<void()> callback) {
           time_taken = base::GetWallTimeMs() - start;
         }
       }
+      trace_writer_->Flush(messages_to_emit > 0 ? [] {} : callback);
     }
-    trace_writer_->Flush(callback);
   });
 }
 
