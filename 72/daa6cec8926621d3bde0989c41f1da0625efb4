@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Oystein Eftevaag <oysteine@google.com>
+Code-Review+2: Oystein Eftevaag <oysteine@google.com>
+Submitted-by: Oystein Eftevaag <oysteine@google.com>
+Submitted-at: Fri, 13 Apr 2018 19:27:38 +0000
+Reviewed-on: https://android-review.googlesource.com/664060
+Project: platform/external/perfetto
+Branch: refs/heads/master
