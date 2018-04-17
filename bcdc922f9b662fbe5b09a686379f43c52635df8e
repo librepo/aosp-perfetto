@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7b59228_727eb9bc",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-17T18:01:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "756dfcbe_97f3ea6d",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "bcdc922f9b662fbe5b09a686379f43c52635df8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bb32a9f_3ad48d8d",
         "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0b47c3bd_edf89af1",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-17T18:01:38Z",
+      "side": 1,
+      "message": "My mistake. changed this before uploading and forgot to run again. GetFileLines shouldn\u0027t handle this.",
+      "parentUuid": "6bb32a9f_3ad48d8d",
+      "range": {
+        "startLine": 245,
+        "startChar": 8,
+        "endLine": 245,
+        "endChar": 30
+      },
+      "revId": "bcdc922f9b662fbe5b09a686379f43c52635df8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0da82069_1bb823ff",
         "filename": "tools/ftrace_proto_gen/main.cc",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "bcdc922f9b662fbe5b09a686379f43c52635df8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae2c0031_30179f98",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-17T18:01:38Z",
+      "side": 1,
+      "message": "Sorry, my mistake and forgot to rerun.",
+      "parentUuid": "0da82069_1bb823ff",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "bcdc922f9b662fbe5b09a686379f43c52635df8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
