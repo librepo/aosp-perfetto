@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "756dfcbe_97f3ea6d",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-17T14:31:39Z",
+      "side": 1,
+      "message": "nit: no brackets for consistency",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "bcdc922f9b662fbe5b09a686379f43c52635df8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bb32a9f_3ad48d8d",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-17T14:31:39Z",
+      "side": 1,
+      "message": "Doesn\u0027t GetFileLines handle this?",
+      "range": {
+        "startLine": 245,
+        "startChar": 8,
+        "endLine": 245,
+        "endChar": 30
+      },
+      "revId": "bcdc922f9b662fbe5b09a686379f43c52635df8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da82069_1bb823ff",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-17T14:31:39Z",
+      "side": 1,
+      "message": "This clearly works but I\u0027m a bit confused how.\n\nDoesn\u0027t GetFileLines strip out lines with removed?\n(https://android-review.googlesource.com/c/platform/external/perfetto/+/664333/7/tools/ftrace_proto_gen/ftrace_proto_gen.cc#77)\n\nThen we pass whitelist to GenerateFtraceEventProto which relies on the removed elements being in the vector?\n(https://android-review.googlesource.com/c/platform/external/perfetto/+/664333/7/tools/ftrace_proto_gen/ftrace_proto_gen.cc#227)\n\nClearly it is too early for codereviews...",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "bcdc922f9b662fbe5b09a686379f43c52635df8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
