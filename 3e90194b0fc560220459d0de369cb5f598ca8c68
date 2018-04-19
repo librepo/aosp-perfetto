@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "5e400b58_7487f488",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-19T21:39:07Z",
+      "side": 1,
+      "message": "this is just going to generate spam that nobody will look into.\nMaybe a DCHECK when setting the value would make more sense.\nI\u0027d just skip this, not sure this is a huge deal.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 74
+      },
+      "revId": "3e90194b0fc560220459d0de369cb5f598ca8c68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f6e5acf_e80aa4a4",
         "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
         "patchSetId": 6
@@ -36,6 +59,29 @@
       "writtenOn": "2018-04-19T19:23:11Z",
       "side": 1,
       "message": "nit: CHECK(size \u003d\u003d 32 || size \u003d\u003d 64);",
+      "revId": "3e90194b0fc560220459d0de369cb5f598ca8c68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1be90ad_6ec363e5",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-19T21:39:07Z",
+      "side": 1,
+      "message": "an enum KSigned/kUnsigned would have made the code in the other files nicer to read.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 16
+      },
       "revId": "3e90194b0fc560220459d0de369cb5f598ca8c68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
