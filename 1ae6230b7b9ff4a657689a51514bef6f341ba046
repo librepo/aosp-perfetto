@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4d61630_8d1adcbf",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-19T21:34:09Z",
+      "side": 1,
+      "message": "these presubmit run only when one has depot tools anyways.\nHowever I don\u0027t understand why we need all the upstream logic here. Feels like you are reinventing the input_api.\nSee https://cs.chromium.org/chromium/tools/depot_tools/presubmit_support.py",
+      "parentUuid": "32244a59_cc682a55",
+      "range": {
+        "startLine": 106,
+        "startChar": 38,
+        "endLine": 106,
+        "endChar": 60
+      },
+      "revId": "1ae6230b7b9ff4a657689a51514bef6f341ba046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a8fca874_36557d4a",
         "filename": "PRESUBMIT.py",
         "patchSetId": 4
