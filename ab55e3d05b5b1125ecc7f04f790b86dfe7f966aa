@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "760843e2_f30c1566",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-19T17:09:40Z",
+      "side": 1,
+      "message": "Should this be protos/perfetto/trace to match the layout of the protos?\n\nAlso:\nThe actual protos .pb.cc/.pb.h end up under:\ngen/protos/perfetto/trace/\nDoes this end up there too?\nIf so maybe this should be: \ngenerate_descriptor \u003d \"$perfetto_root_path/protos\"\nto match\nproto_out_dir \u003d \"$perfetto_root_path/protos\"\nIn which case we could make\ngenerate_descriptor just a true/false and use proto_out_dir",
+      "range": {
+        "startLine": 58,
+        "startChar": 51,
+        "endLine": 58,
+        "endChar": 52
+      },
+      "revId": "ab55e3d05b5b1125ecc7f04f790b86dfe7f966aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
