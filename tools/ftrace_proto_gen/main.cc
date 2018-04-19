@@ -23,18 +23,19 @@
 #include <sstream>
 #include <string>
 
+#include <google/protobuf/descriptor.h>
+#include <google/protobuf/descriptor.pb.h>
 #include "perfetto/base/file_utils.h"
 #include "perfetto/ftrace_reader/format_parser.h"
 #include "perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "tools/ftrace_proto_gen/ftrace_proto_gen.h"
-
-#include "buildtools/protobuf/src/google/protobuf/descriptor.pb.h"
 
 int main(int argc, char** argv) {
   static struct option long_options[] = {
       {"whitelist_path", required_argument, nullptr, 'w'},
       {"output_dir", required_argument, nullptr, 'o'},
       {"proto_descriptor", required_argument, nullptr, 'd'},
+      {"update_build_files", no_argument, nullptr, 'b'},
   };
 
   int option_index;
@@ -43,6 +44,7 @@ int main(int argc, char** argv) {
   std::string whitelist_path;
   std::string output_dir;
   std::string proto_descriptor;
+  bool update_build_files = false;
 
   while ((c = getopt_long(argc, argv, "", long_options, &option_index)) != -1) {
     switch (c) {
@@ -54,6 +56,10 @@ int main(int argc, char** argv) {
         break;
       case 'd':
         proto_descriptor = optarg;
+        break;
+      case 'b':
+        update_build_files = true;
+        break;
     }
   }
 
@@ -70,17 +76,22 @@ int main(int argc, char** argv) {
   }
 
   std::vector<std::string> whitelist = perfetto::GetFileLines(whitelist_path);
-  std::set<std::string> events = perfetto::GetWhitelistedEvents(whitelist);
   std::vector<std::string> events_info;
 
-  google::protobuf::FileDescriptorSet file_descriptor_set;
+  google::protobuf::DescriptorPool descriptor_pool;
+  descriptor_pool.AllowUnknownDependencies();
   {
+    google::protobuf::FileDescriptorSet file_descriptor_set;
     std::string descriptor_bytes;
     if (!perfetto::base::ReadFile(proto_descriptor, &descriptor_bytes)) {
       fprintf(stderr, "Failed to open %s\n", proto_descriptor.c_str());
       return 1;
     }
     file_descriptor_set.ParseFromString(descriptor_bytes);
+
+    for (const auto& d : file_descriptor_set.file()) {
+      PERFETTO_CHECK(descriptor_pool.BuildFile(d));
+    }
   }
 
   perfetto::GenerateFtraceEventProto(whitelist);
@@ -94,7 +105,9 @@ int main(int argc, char** argv) {
   }
 
   std::set<std::string> new_events;
-  for (const auto& event : events) {
+  for (const auto& event : whitelist) {
+    if (event == "removed")
+      continue;
     std::string file_name =
         event.substr(event.find('/') + 1, std::string::npos);
     struct stat buf;
@@ -113,13 +126,27 @@ int main(int argc, char** argv) {
         "tools/ftrace_proto_gen/ftrace_inode_handler.cc\n");
   }
 
-  for (auto event : events) {
-    std::string proto_file_name =
-        event.substr(event.find('/') + 1, std::string::npos) + ".proto";
+  uint32_t proto_field_id = 2;
+  for (auto event : whitelist) {
+    ++proto_field_id;
+    if (event == "removed") {
+      continue;
+    }
+    std::string name = event.substr(event.find('/') + 1, std::string::npos);
+    std::string proto_file_name = name + ".proto";
     std::string output_path = output_dir + std::string("/") + proto_file_name;
     std::string group = event.substr(0, event.find('/'));
 
+    std::string proto_name = perfetto::ToCamelCase(name) + "FtraceEvent";
     perfetto::Proto proto;
+    proto.name = proto_name;
+    proto.event_name = name;
+    const google::protobuf::Descriptor* d =
+        descriptor_pool.FindMessageTypeByName("perfetto.protos." + proto_name);
+    if (d)
+      proto = perfetto::Proto(name, *d);
+    else
+      PERFETTO_LOG("Did not find %s", proto_name.c_str());
     for (int i = optind; i < argc; ++i) {
       std::string input_dir = argv[i];
       std::string input_path = input_dir + event + std::string("/format");
@@ -127,7 +154,7 @@ int main(int argc, char** argv) {
       std::string contents;
       if (!perfetto::base::ReadFile(input_path, &contents)) {
         fprintf(stderr, "Failed to open %s\n", input_path.c_str());
-        return 1;
+        continue;
       }
 
       perfetto::FtraceEvent format;
@@ -143,18 +170,6 @@ int main(int argc, char** argv) {
         return 1;
       }
       proto.MergeFrom(event_proto);
-    }
-
-    std::smatch match;
-    std::regex event_regex(proto.event_name + "\\s*=\\s*(\\d+)");
-    std::regex_search(ftrace, match, event_regex);
-    std::string proto_field_id = match[1].str().c_str();
-    if (proto_field_id == "") {
-      fprintf(stderr,
-              "Could not find proto_field_id for %s in ftrace_event.proto. "
-              "Please add it.\n",
-              proto.name.c_str());
-      return 1;
     }
 
     if (!new_events.empty())
@@ -174,4 +189,33 @@ int main(int argc, char** argv) {
   }
 
   perfetto::GenerateEventInfo(events_info);
+
+  if (update_build_files) {
+    std::ofstream f(output_dir + "/all_protos.gni");
+
+    f << R"(# Copyright (C) 2018 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Autogenerated by ftrace_proto_gen.
+
+ftrace_proto_names = [
+)";
+    for (const std::string& event : whitelist) {
+      if (event == "removed")
+        continue;
+      f << "  \"" << event << ".proto\",\n";
+    }
+    f << "]\n";
+  }
 }
