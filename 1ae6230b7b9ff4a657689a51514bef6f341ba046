@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32244a59_cc682a55",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-19T18:20:03Z",
+      "side": 1,
+      "message": "I think we don\u0027t necessarily have git cl in the Android tree.",
+      "range": {
+        "startLine": 106,
+        "startChar": 38,
+        "endLine": 106,
+        "endChar": 60
+      },
+      "revId": "1ae6230b7b9ff4a657689a51514bef6f341ba046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8fca874_36557d4a",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-19T18:20:03Z",
+      "side": 1,
+      "message": "If you read everything in at once I think you could be like:\n\nnew_lines \u003d [l for l in s.split(\u0027\\n\u0027) if not l.startswith(\u0027#\u0027)]\nfor new, old \u003d zip(new_lines, old_lines):\n  if new !\u003d old and new !\u003d \u0027removed\u0027:\n    return ...;\n\nbut up to you.",
+      "revId": "1ae6230b7b9ff4a657689a51514bef6f341ba046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
