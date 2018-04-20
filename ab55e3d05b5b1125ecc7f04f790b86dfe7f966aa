@@ -22,6 +22,30 @@
       "revId": "ab55e3d05b5b1125ecc7f04f790b86dfe7f966aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28eaaa6b_f4847778",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-04-20T15:03:00Z",
+      "side": 1,
+      "message": "I am changing this in a follow up CL.",
+      "parentUuid": "760843e2_f30c1566",
+      "range": {
+        "startLine": 58,
+        "startChar": 51,
+        "endLine": 58,
+        "endChar": 52
+      },
+      "revId": "ab55e3d05b5b1125ecc7f04f790b86dfe7f966aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
