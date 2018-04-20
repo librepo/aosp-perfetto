@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c73ed690_3180dc45",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-20T17:25:51Z",
+      "side": 1,
+      "message": "nit: This seems comment worthy",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 30
+      },
+      "revId": "f2e0420e8fcbf60b34d3a6b23860ccfbc448d37c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
