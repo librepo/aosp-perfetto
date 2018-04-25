@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "2ac7105a_d790d6de",
+        "filename": "protos/perfetto/trace/ps/process_tree.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-25T13:39:37Z",
+      "side": 1,
+      "message": "it\u0027s still a tree, just a tree that builds up incrementally.\nDon\u0027t want to call it stats, because that might be a different upcoming data source (to sample high-freq /proc/pid/stat \u0026 co)",
+      "parentUuid": "c28b76ba_5b67bfaa",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "31ba3be218b7b386887bbe3e633c22f80e784570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1168de3b_dc687446",
         "filename": "src/traced/probes/process_stats_data_source.cc",
         "patchSetId": 10
