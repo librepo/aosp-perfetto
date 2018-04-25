@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70569d7d_3644106c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-25T09:00:27Z",
+      "side": 1,
+      "message": "How come? This makes it hard to get process data without ftrace.\nImagine some data source that will come later (e.g. like TRACE_EVENT for Chrome/gmscore)\nthey could well want thread/process data but they\u0027ll only be able to get it by a dump.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "31ba3be218b7b386887bbe3e633c22f80e784570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad21cae7_e3d09816",
+        "filename": "protos/perfetto/config/process_stats/process_stats_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-25T09:00:27Z",
+      "side": 1,
+      "message": "How come? Both of these things are useful.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 57
+      },
+      "revId": "31ba3be218b7b386887bbe3e633c22f80e784570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c28b76ba_5b67bfaa",
+        "filename": "protos/perfetto/trace/ps/process_tree.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-25T09:00:27Z",
+      "side": 1,
+      "message": "nit: It\u0027s not a tree any longer and ProcessTree can we rename it to ProcessStats to match the source name?",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "31ba3be218b7b386887bbe3e633c22f80e784570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1168de3b_dc687446",
+        "filename": "src/traced/probes/process_stats_data_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-25T09:00:27Z",
+      "side": 1,
+      "message": "I see C++ doesn\u0027t have beginswith but find_first_not_of is important enough to have existed since C++98 (╯°□°）╯︵ ┻━┻",
+      "range": {
+        "startLine": 144,
+        "startChar": 14,
+        "endLine": 144,
+        "endChar": 31
+      },
+      "revId": "31ba3be218b7b386887bbe3e633c22f80e784570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
