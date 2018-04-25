@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47a86ad7_be347ad5",
+        "filename": "src/traced/probes/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-25T06:54:16Z",
+      "side": 1,
+      "message": "hmm we shouldn\u0027t keep opening and reading /proc/pid status on every batch of events.\nLet me take a look to Isabel CL and getting back here.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "f28e05516955643fd8aeac88ea8bb99eff63f70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
