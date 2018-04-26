@@ -16,7 +16,10 @@
 
 #include "tools/ftrace_proto_gen/ftrace_proto_gen.h"
 
+<<<<<<< HEAD   (e09c30 Comment.)
 #include <algorithm>
+=======
+>>>>>>> BRANCH (9c3713 Merge "traced_probes: fix tid/pid incremental mapping and re)
 #include <fstream>
 #include <regex>
 
@@ -111,9 +114,13 @@ ProtoType ProtoType::Numeric(uint16_t size, bool is_signed) {
 }
 
 ProtoType GetCommon(ProtoType one, ProtoType other) {
+<<<<<<< HEAD   (e09c30 Comment.)
   // Always need to prefer the LHS as it is the one already present
   // in the proto.
   if (one.type == ProtoType::STRING)
+=======
+  if (one.type == ProtoType::STRING || other.type == ProtoType::STRING)
+>>>>>>> BRANCH (9c3713 Merge "traced_probes: fix tid/pid incremental mapping and re)
     return ProtoType::String();
 
   if (one.is_signed || other.is_signed) {
@@ -237,8 +244,13 @@ bool GenerateProto(const FtraceEvent& format, Proto* proto_out) {
     // Check we managed to infer a type.
     if (type.type == ProtoType::INVALID)
       continue;
+<<<<<<< HEAD   (e09c30 Comment.)
     Proto::Field protofield{std::move(type), name, i};
     proto_out->AddField(std::move(protofield));
+=======
+    proto_out->fields.emplace_back(
+        Proto::Field{std::move(type), std::move(name), i});
+>>>>>>> BRANCH (9c3713 Merge "traced_probes: fix tid/pid incremental mapping and re)
     i++;
   }
 
@@ -378,8 +390,12 @@ package perfetto.protos;
 )";
 
   s += "message " + name + " {\n";
+<<<<<<< HEAD   (e09c30 Comment.)
   for (const auto& p : fields) {
     const Proto::Field& field = p.second;
+=======
+  for (const Proto::Field& field : fields) {
+>>>>>>> BRANCH (9c3713 Merge "traced_probes: fix tid/pid incremental mapping and re)
     s += "  optional " + field.type.ToString() + " " + field.name + " = " +
          std::to_string(field.number) + ";\n";
   }

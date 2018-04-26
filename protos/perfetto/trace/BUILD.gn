@@ -55,7 +55,13 @@ proto_library("lite") {
     "ftrace:lite",
     "ps:lite",
   ]
+<<<<<<< HEAD   (e09c30 Comment.)
   generate_descriptor = "$perfetto_root_path/protos/trace/trace.descriptor"
+=======
+  if (!build_with_chromium) {
+    generate_descriptor = "$perfetto_root_path/protos/trace/trace.descriptor"
+  }
+>>>>>>> BRANCH (9c3713 Merge "traced_probes: fix tid/pid incremental mapping and re)
   sources = proto_sources
   proto_in_dir = "$perfetto_root_path/protos"
   proto_out_dir = "$perfetto_root_path/protos"
