@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c29dc942_8b9dac2e",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-26T14:11:10Z",
+      "side": 1,
+      "message": "I\u0027d probably make all these counters uint64",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "c9e5705123f70bca1386573f78c62d5e8d41ebc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea95f5c4_40bb6630",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-26T14:11:10Z",
+      "side": 1,
+      "message": "I would add here an\nenum { START_OF_TRACE, END_OF_TRACE } |phase| field that tells when this was collected.\nWe should dump two of these packets at the end of the trace (see comment in the .cc file)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "c9e5705123f70bca1386573f78c62d5e8d41ebc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d76c602c_efb6d111",
+        "filename": "src/base/string_utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-26T14:11:10Z",
+      "side": 1,
+      "message": "+EXPECT_FALSE(StartsWith(\"\", \"ab\"));",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "c9e5705123f70bca1386573f78c62d5e8d41ebc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0b872ea_21f6b5b5",
+        "filename": "src/ftrace_reader/cpu_stats_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-26T14:11:10Z",
+      "side": 1,
+      "message": "why -1 and not 0?",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "c9e5705123f70bca1386573f78c62d5e8d41ebc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f261f025_0fa4c433",
+        "filename": "src/ftrace_reader/cpu_stats_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-26T14:11:10Z",
+      "side": 1,
+      "message": ".empty() is generally faster (not a huge deal in this case here, but a good habit)",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "c9e5705123f70bca1386573f78c62d5e8d41ebc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6445bbd_77af7441",
+        "filename": "src/ftrace_reader/cpu_stats_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-26T14:11:10Z",
+      "side": 1,
+      "message": "what is this for?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "c9e5705123f70bca1386573f78c62d5e8d41ebc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a3ecd1_e47e5bf7",
+        "filename": "src/ftrace_reader/cpu_stats_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-26T14:11:10Z",
+      "side": 1,
+      "message": "this can be forward declared",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "c9e5705123f70bca1386573f78c62d5e8d41ebc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e22f612e_f28f9b05",
+        "filename": "src/ftrace_reader/cpu_stats_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-26T14:11:10Z",
+      "side": 1,
+      "message": "drop argument names for these typed pointers (stats, ftrace, stats), quite self-explanatory",
+      "range": {
+        "startLine": 30,
+        "startChar": 62,
+        "endLine": 30,
+        "endChar": 69
+      },
+      "revId": "c9e5705123f70bca1386573f78c62d5e8d41ebc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e14ca7_7fc45230",
+        "filename": "src/ftrace_reader/cpu_stats_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-26T14:11:10Z",
+      "side": 1,
+      "message": "are you sure that can not be any \\t here? Maybe put some in the unittest (I think your code works anyways even in presence of tabs)",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "c9e5705123f70bca1386573f78c62d5e8d41ebc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20040ffb_307cd19f",
+        "filename": "src/ftrace_reader/ftrace_procfs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-26T14:11:10Z",
+      "side": 1,
+      "message": "\"/per_cpu/X/stats\", \"stats\" is too generic, Linux is full of \"stat\" files",
+      "range": {
+        "startLine": 50,
+        "startChar": 14,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "c9e5705123f70bca1386573f78c62d5e8d41ebc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82fdbca0_7031c30a",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-26T14:11:10Z",
+      "side": 1,
+      "message": "Dumping here is fine-ish (right now we don\u0027t have a better alternative), but I think we should collect also a snapshot when we start.\nSo I think we should:\n- Collect the string at the beginning (on DS creation) and keep it around.\n- Collect the string here\n- Dump both here (two packets)\n\nWe really need the beginning and end to draw any conclusion (See comment in the .proto)",
+      "range": {
+        "startLine": 323,
+        "startChar": 3,
+        "endLine": 324,
+        "endChar": 74
+      },
+      "revId": "c9e5705123f70bca1386573f78c62d5e8d41ebc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
