@@ -55,6 +55,12 @@ proto_library("lite") {
     "ftrace:lite",
     "ps:lite",
   ]
+<<<<<<< HEAD   (8be34e Fix GCC build.)
+=======
+  if (!build_with_chromium) {
+    generate_descriptor = "$perfetto_root_path/protos/trace/trace.descriptor"
+  }
+>>>>>>> BRANCH (57146b Merge remote-tracking branch 'origin/master' into autogen5)
   sources = proto_sources
   proto_in_dir = "$perfetto_root_path/protos"
   proto_out_dir = "$perfetto_root_path/protos"
