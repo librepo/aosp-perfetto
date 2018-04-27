@@ -466,6 +466,26 @@ bool CpuReader::ParseField(const Field& field,
     case kStringPtrToString:
       // TODO(hjd): Figure out how to read these.
       return true;
+    case kDataLocToString: {
+      if (field.ftrace_size != 4) {
+        PERFETTO_ELOG("%s: __data_loc pointer with incorrect size %d.",
+                      field.ftrace_name, field.ftrace_size);
+        return true;
+      }
+      // See
+      // https://github.com/torvalds/linux/blob/master/include/trace/trace_events.h
+      const uint32_t* data = reinterpret_cast<const uint32_t*>(field_start);
+      const uint16_t offset = *data & 0xffff;
+      const uint16_t len = (*data >> 16) & 0xffff;
+      const uint8_t* string_start = start + offset;
+
+      if (string_start + len > end) {
+        PERFETTO_ELOG("%s: out of bounds __data_loc", field.ftrace_name);
+        return true;
+      }
+      ReadIntoString(string_start, string_start + len, field_id, message);
+      return true;
+    }
     case kBoolToUint32:
       ReadIntoVarInt<uint32_t>(field_start, field_id, message);
       return true;
