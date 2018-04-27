@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ec32f47_b1db0059",
+        "filename": "test/end_to_end_benchmark.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2018-04-27T21:48:31Z",
+      "side": 1,
+      "message": "Do we intend to have the same value in both cases?  If so, should we simplify this to:\n\n  int max_speed \u003d 128;\n\nlike we have for some of the values in SaturateCpuArgs()?",
+      "revId": "131b6e5d9b0d7924006f372ec4741c31e7de27cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
