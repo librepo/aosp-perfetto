@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91135d56_c9c7703b",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-27T10:52:14Z",
+      "side": 1,
+      "message": "There\u0027s also __data_loc u8[] \u0026 __data_loc u32[] which should probably be handled the exact same\nexcept maybe the protobuf type should be bytes (we don\u0027t need to change code here since bytes and strings have the same encoding % ReadIntoString stopping on null).",
+      "range": {
+        "startLine": 469,
+        "startChar": 9,
+        "endLine": 469,
+        "endChar": 25
+      },
+      "revId": "eaa4fa1b7ce90bf4b95f361565ec61cc545cf93b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b148661f_6e8ad7c3",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-27T10:52:14Z",
+      "side": 1,
+      "message": "We can do this check once in proto_translation_table.cc (when deciding if a field is DataLocToString) and avoid extra instructions here",
+      "revId": "eaa4fa1b7ce90bf4b95f361565ec61cc545cf93b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e7f02ed_1434602e",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-04-27T10:52:14Z",
+      "side": 1,
+      "message": "nit: I would extract this into ReadDataLoc or something just so the method is more uniform",
+      "range": {
+        "startLine": 488,
+        "startChar": 4,
+        "endLine": 488,
+        "endChar": 5
+      },
+      "revId": "eaa4fa1b7ce90bf4b95f361565ec61cc545cf93b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
