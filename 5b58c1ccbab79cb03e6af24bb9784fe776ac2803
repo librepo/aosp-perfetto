@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c8635d5_a7b98319",
+        "filename": "build_overrides/build.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-30T18:01:42Z",
+      "side": 1,
+      "message": "I think the right place for this is in gn/standalone/BUILDCONFIG.gn, next to \nis_mac \u003d current_os \u003d\u003d \"mac\"\n\nIt\u0027s fine to hardcoding this to false given the comment.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66c253d_aa7bd3fc",
+        "filename": "include/perfetto/base/utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-30T18:01:42Z",
+      "side": 1,
+      "message": "We use them only as result for read/write.\nMaybe we could (in a different CL is fine) introduce a ::perfetto::base::IOSize and typedef it to the right value.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 79
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b93403da_15113682",
+        "filename": "include/perfetto/base/utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-30T18:01:42Z",
+      "side": 1,
+      "message": "minor nit, just for consistency, we used so far the form\nusing ssize_t \u003d xxx;",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "839788ee_580ec736",
+        "filename": "src/base/time_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-04-30T18:01:42Z",
+      "side": 1,
+      "message": "can we keep this to something lower (few ms?) just to keep the test run time shorter?\nOr you think this would lose value if we went to shorter times?",
+      "range": {
+        "startLine": 62,
+        "startChar": 28,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
