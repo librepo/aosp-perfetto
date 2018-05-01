@@ -354,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "5703c9ab_36db3787",
+        "filename": "src/base/time.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-01T18:46:23Z",
+      "side": 1,
+      "message": "Ahh fair point, didn\u0027t count the zeros. sgtm.",
+      "parentUuid": "65e8d3ca_4e40a1f4",
+      "range": {
+        "startLine": 39,
+        "startChar": 65,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5747fc97_0715e392",
         "filename": "src/base/time.cc",
         "patchSetId": 8
@@ -401,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "d76f980f_d2724e3b",
+        "filename": "src/base/time.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-01T18:46:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd5baf70_6b2b189e",
+      "range": {
+        "startLine": 41,
+        "startChar": 62,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "839788ee_580ec736",
         "filename": "src/base/time_unittest.cc",
         "patchSetId": 8
@@ -436,6 +484,30 @@
       "side": 1,
       "message": "I wanted it long enough to be able to eyeball whether it\u0027s running correctly (when the test takes 501 ms to run I know my loop is correct) but that value diminishes once the code is in. Maybe 50 ms as a compromise? Still long enough to tell it\u0027s running properly if you watch for it (not ideal I know, but time tests are hard).",
       "parentUuid": "839788ee_580ec736",
+      "range": {
+        "startLine": 62,
+        "startChar": 28,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55f0c988_c906d668",
+        "filename": "src/base/time_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-01T18:46:23Z",
+      "side": 1,
+      "message": "50 sounds a reasonable tradeoff.\nRealistically we won\u0027t eyeball it anymore in the future... until it fails :)",
+      "parentUuid": "bdb5f055_9abe105f",
       "range": {
         "startLine": 62,
         "startChar": 28,
