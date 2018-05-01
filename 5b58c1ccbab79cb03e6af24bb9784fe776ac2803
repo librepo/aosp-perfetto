@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "74529e95_1a7a214d",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-01T15:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba9472c2_ad3d22af",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c8635d5_a7b98319",
         "filename": "build_overrides/build.gni",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db98bcad_437bb906",
+        "filename": "build_overrides/build.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-01T15:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c8635d5_a7b98319",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c2730456_7718feb2",
+        "filename": "include/perfetto/base/thread_checker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-01T15:18:25Z",
+      "side": 1,
+      "message": "Done. Also changed to ThreadID because it\u0027s not actually a handle.",
+      "parentUuid": "816da909_e7bf37ea",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b66c253d_aa7bd3fc",
         "filename": "include/perfetto/base/utils.h",
         "patchSetId": 8
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "84884633_83f1be09",
+        "filename": "include/perfetto/base/utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-01T15:18:25Z",
+      "side": 1,
+      "message": "TODO added for this.",
+      "parentUuid": "b66c253d_aa7bd3fc",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 79
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b93403da_15113682",
         "filename": "include/perfetto/base/utils.h",
         "patchSetId": 8
@@ -114,6 +210,30 @@
       "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd187237_d8179a5e",
+        "filename": "include/perfetto/base/utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-01T15:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b93403da_15113682",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "5782c9ef_3a5e1cf1",
+        "filename": "src/base/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-01T15:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "755e20e4_1aae3a11",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e5246d3_720e3d63",
         "filename": "src/base/time.cc",
         "patchSetId": 8
@@ -174,6 +318,30 @@
       "writtenOn": "2018-04-30T20:54:00Z",
       "side": 1,
       "message": "shouldn\u0027t this have a ULL suffix, given that dwHighDateTime is an int?",
+      "range": {
+        "startLine": 39,
+        "startChar": 65,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e8d3ca_4e40a1f4",
+        "filename": "src/base/time.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-01T15:18:25Z",
+      "side": 1,
+      "message": "It\u0027s optional because the constant itself is too big to fit in an int so it is implicitly the next type up.",
+      "parentUuid": "7e5246d3_720e3d63",
       "range": {
         "startLine": 39,
         "startChar": 65,
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "fd5baf70_6b2b189e",
+        "filename": "src/base/time.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-01T15:18:25Z",
+      "side": 1,
+      "message": "Ditto. Which is to say, we could add ULL but I\u0027m not sure it helps readability.",
+      "parentUuid": "5747fc97_0715e392",
+      "range": {
+        "startLine": 41,
+        "startChar": 62,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "839788ee_580ec736",
         "filename": "src/base/time_unittest.cc",
         "patchSetId": 8
@@ -229,6 +421,30 @@
       "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb5f055_9abe105f",
+        "filename": "src/base/time_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-01T15:18:25Z",
+      "side": 1,
+      "message": "I wanted it long enough to be able to eyeball whether it\u0027s running correctly (when the test takes 501 ms to run I know my loop is correct) but that value diminishes once the code is in. Maybe 50 ms as a compromise? Still long enough to tell it\u0027s running properly if you watch for it (not ideal I know, but time tests are hard).",
+      "parentUuid": "839788ee_580ec736",
+      "range": {
+        "startLine": 62,
+        "startChar": 28,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "5b58c1ccbab79cb03e6af24bb9784fe776ac2803",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
