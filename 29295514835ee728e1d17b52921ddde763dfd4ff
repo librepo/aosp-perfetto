@@ -22,6 +22,30 @@
       "revId": "29295514835ee728e1d17b52921ddde763dfd4ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf1bf18_cef9bf13",
+        "filename": "src/base/thread_checker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1315018
+      },
+      "writtenOn": "2018-05-02T20:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30d317f8_64cbc0ca",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "29295514835ee728e1d17b52921ddde763dfd4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
