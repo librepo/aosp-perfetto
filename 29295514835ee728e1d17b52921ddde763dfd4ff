@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30d317f8_64cbc0ca",
+        "filename": "src/base/thread_checker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-02T09:02:03Z",
+      "side": 1,
+      "message": "1) This CL needs rebase, this code has changed a bit and now has conflicts (nothing big)\n2) This CL as-is will fail on Linux, where pthread_t is a pointer.\nI think the best thing to do here is:\n\nconstexpr ThreadID kDetached{};\n\nassuming it works.\n\nALternatively #include \"perfetto/base/build_config\" and differentiate\n#if PERFETTO_BUILDFLAG(PERFETTO_OS_MACOSX)\nconstexpr ThreadID kDetached \u003d 0;\n#else\nconstexpr ThreadID kDetached \u003d nullptr;\n#endif",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "29295514835ee728e1d17b52921ddde763dfd4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
