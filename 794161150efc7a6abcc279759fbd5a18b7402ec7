@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d5fbe3d_a6a5b02c",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-03T09:54:29Z",
+      "side": 1,
+      "message": "also plz exclude chromium builds for now (PERFETTO_BUILDFLAG(PERFETTO_CHROMIUM_BUILD)), to avoid creating problems there",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "794161150efc7a6abcc279759fbd5a18b7402ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8330221c_91c66543",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-03T09:54:29Z",
+      "side": 1,
+      "message": "nothing else seems to pass another argument. Why MaybeOpen doesn\u0027t just do the getenv inside?",
+      "range": {
+        "startLine": 47,
+        "startChar": 28,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "794161150efc7a6abcc279759fbd5a18b7402ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b9b935_e09172e7",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-03T09:54:29Z",
+      "side": 1,
+      "message": ".reserve(128) to save some useless expansions?",
+      "range": {
+        "startLine": 50,
+        "startChar": 14,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "794161150efc7a6abcc279759fbd5a18b7402ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b850ae58_ba2a5b1f",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-03T09:54:29Z",
+      "side": 1,
+      "message": "isn\u0027t this just size_t? not sure we need this extra bit of magic, just makes the code harder to read.",
+      "range": {
+        "startLine": 51,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "794161150efc7a6abcc279759fbd5a18b7402ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
