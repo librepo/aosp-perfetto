@@ -22,6 +22,30 @@
       "revId": "d26b445e1b8ab03c3030f2fa0e20f1ccc53409ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d163c4e_0e6dee1f",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-05-03T17:17:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "676f6ee4_a353cf14",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "d26b445e1b8ab03c3030f2fa0e20f1ccc53409ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
