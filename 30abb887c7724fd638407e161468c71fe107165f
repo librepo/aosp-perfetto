@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7acb48b_2722896c",
+        "filename": "tools/pipestats.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-03T09:58:22Z",
+      "side": 1,
+      "message": "for consistency we used __attribute__((__noreturn__)) elsewhere.\nI think [[ is clang only?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 12
+      },
+      "revId": "30abb887c7724fd638407e161468c71fe107165f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
