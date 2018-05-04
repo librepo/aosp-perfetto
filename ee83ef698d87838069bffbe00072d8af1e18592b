@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31f9ca1a_6b450cd5",
+        "filename": "include/perfetto/base/scoped_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-04T15:15:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure why this uses a dash instead of an underscore.\n\nWe could also solve this compatibility issue with #define O_CLOEXEC 0, thoughts?",
+      "revId": "ee83ef698d87838069bffbe00072d8af1e18592b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
