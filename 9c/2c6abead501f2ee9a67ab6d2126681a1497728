@@ -1,0 +1,9 @@
+Verified+1: Florian Mayer <fmayer@google.com>
+Autosubmit+1: Florian Mayer <fmayer@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Presubmit-Verified+1: android-build-prod (mdb) <android-build-team-robot@google.com>
+Submitted-by: android-build-prod (mdb) <android-build-team-robot@google.com>
+Submitted-at: Fri, 04 May 2018 12:32:24 +0000
+Reviewed-on: https://android-review.googlesource.com/678841
+Project: platform/external/perfetto
+Branch: refs/heads/master
