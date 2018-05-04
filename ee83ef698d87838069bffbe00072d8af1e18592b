@@ -16,6 +16,47 @@
       "revId": "ee83ef698d87838069bffbe00072d8af1e18592b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5899ace4_0de2bb0c",
+        "filename": "include/perfetto/base/scoped_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-04T18:06:35Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure why this uses a dash instead of an underscore.\n\nOh I think that\u0027s just a typo.\n\n\u003e We could also solve this compatibility issue with #define O_CLOEXEC 0, thoughts?\n\ngiven that this is a header that might be pulles into some random translation unit, defining O_CLOEXEC could have some unexpected side effects on other code.\n\nWe could probably do:\n\n\n#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)\n#define PERFETTO_O_CLOEXEC 0\n#else\n#define PERFETTO_O_CLOEXEC O_CLOEXEC\n#endif\n\nScopedFile fd(open(path.c_str(), flags | PERFETTO_O_CLOEXEC));\n\nup to you to what you think it\u0027s best",
+      "parentUuid": "31f9ca1a_6b450cd5",
+      "revId": "ee83ef698d87838069bffbe00072d8af1e18592b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1406151b_b6f1e0a4",
+        "filename": "src/base/scoped_file_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-04T18:06:35Z",
+      "side": 1,
+      "message": "nit: I think there was a thread on chromium dev that was suggesting, for reason I can\u0027t recall, to use the [] form -\u003e const char kNullFileName[] \u003d \"NUL\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "ee83ef698d87838069bffbe00072d8af1e18592b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
