@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5cede251_93a8a8ca",
+        "filename": "include/perfetto/base/scoped_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-08T19:16:34Z",
+      "side": 1,
+      "message": "It\u0027s not used anywhere else in Perfetto so I\u0027ll leave it with this #if solution. I fixed the comment typo.",
+      "parentUuid": "5899ace4_0de2bb0c",
+      "revId": "ee83ef698d87838069bffbe00072d8af1e18592b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1406151b_b6f1e0a4",
         "filename": "src/base/scoped_file_unittest.cc",
         "patchSetId": 1
@@ -57,6 +75,30 @@
       "revId": "ee83ef698d87838069bffbe00072d8af1e18592b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f10d403_4f7479a9",
+        "filename": "src/base/scoped_file_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-08T19:16:34Z",
+      "side": 1,
+      "message": "Yeah, makes sense. It avoids having to say \u0027const\u0027 twice, and it avoids having to waste space on a pointer and the characters. Done (including the name change).\n\nI also moved these to the anonymous namespace.",
+      "parentUuid": "1406151b_b6f1e0a4",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "ee83ef698d87838069bffbe00072d8af1e18592b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
