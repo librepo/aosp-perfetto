@@ -22,6 +22,30 @@
       "revId": "9c2c6abead501f2ee9a67ab6d2126681a1497728",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e137caae_ba847d79",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-05-08T10:23:35Z",
+      "side": 1,
+      "message": "There is no fundamental reason that a __data_loc couldn\u0027t refer to the first byte in the data.",
+      "parentUuid": "31e78bd9_9f1b8f62",
+      "range": {
+        "startLine": 72,
+        "startChar": 20,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "9c2c6abead501f2ee9a67ab6d2126681a1497728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
