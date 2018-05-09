@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd5cbb06_4018a9bb",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-09T13:03:37Z",
+      "side": 1,
+      "message": "just const char* (same below)? realistically all names are going to be literals right?\nIf not just pass const\u0026, not sure you really need to move the string (do you do anything with that other than jsonifying it?)",
+      "range": {
+        "startLine": 50,
+        "startChar": 19,
+        "endLine": 50,
+        "endChar": 31
+      },
+      "revId": "4f07b891a9af427a0082ab4df129de38953a852c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
