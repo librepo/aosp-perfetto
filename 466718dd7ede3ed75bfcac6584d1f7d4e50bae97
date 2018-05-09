@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7fe9d5a_b201b495",
+        "filename": "include/perfetto/ftrace_reader/format_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-09T12:57:50Z",
+      "side": 1,
+      "message": "some comments that tell what these functions do and what\u0027s the difference between them might help",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 1
+      },
+      "revId": "466718dd7ede3ed75bfcac6584d1f7d4e50bae97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "231d61f3_ecf2c329",
+        "filename": "src/ftrace_reader/proto_translation_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-09T12:57:50Z",
+      "side": 1,
+      "message": "note that Field doesn\u0027t do any initialization, so all your fields here will be uninitialized (maybe is fine)?",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "466718dd7ede3ed75bfcac6584d1f7d4e50bae97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3e10822_4c284f19",
+        "filename": "src/ftrace_reader/proto_translation_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-09T12:57:50Z",
+      "side": 1,
+      "message": "...spec_{} so this gets zero initialized?",
+      "range": {
+        "startLine": 115,
+        "startChar": 46,
+        "endLine": 115,
+        "endChar": 47
+      },
+      "revId": "466718dd7ede3ed75bfcac6584d1f7d4e50bae97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
