@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0076ee9c_1fcad368",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-09T09:32:24Z",
+      "side": 1,
+      "message": "given the endianess I think you can always ReadAndAdvance(uint32_t) and in the 8 bytes case, skip other 4 bytes.\nLooks like we never make any use of the upper 4 bytes.\nWould be also nice to check how this works in the kernel headers and if those 4 bytes are ever used.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 79
+      },
+      "revId": "a1014bbbcf0ce6a85162407f1a926f02dcfd4fd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
