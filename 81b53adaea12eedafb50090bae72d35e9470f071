@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c21d9860_e9d6e82c",
+        "filename": "include/perfetto/ftrace_reader/format_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-09T09:30:24Z",
+      "side": 1,
+      "message": "This should be hidden, i.e. defined only in the anonymous namespace in the .cc file.\nOtherwise this is a quite odd API, because somehow the caller and the callee have to agree on the token used for splitting.\nMove this in the .cc file (and also the #include above)",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 67
+      },
+      "revId": "81b53adaea12eedafb50090bae72d35e9470f071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b8de367_affd38c9",
+        "filename": "src/ftrace_reader/format_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-09T09:30:24Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be \"else if (fields) {\" ?",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 19
+      },
+      "revId": "81b53adaea12eedafb50090bae72d35e9470f071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e56817f_58d03cfc",
+        "filename": "src/ftrace_reader/format_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-09T09:30:24Z",
+      "side": 1,
+      "message": "PERFETTO_ELOG ?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 57
+      },
+      "revId": "81b53adaea12eedafb50090bae72d35e9470f071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "459deafd_9add24f4",
+        "filename": "src/ftrace_reader/proto_translation_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-09T09:30:24Z",
+      "side": 1,
+      "message": "do we have any test coverage for arm32 page headers?",
+      "range": {
+        "startLine": 282,
+        "startChar": 14,
+        "endLine": 282,
+        "endChar": 25
+      },
+      "revId": "81b53adaea12eedafb50090bae72d35e9470f071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
