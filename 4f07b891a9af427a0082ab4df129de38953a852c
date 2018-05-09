@@ -22,6 +22,30 @@
       "revId": "4f07b891a9af427a0082ab4df129de38953a852c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "268c7a13_5f91286e",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-05-09T13:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd5cbb06_4018a9bb",
+      "range": {
+        "startLine": 50,
+        "startChar": 19,
+        "endLine": 50,
+        "endChar": 31
+      },
+      "revId": "4f07b891a9af427a0082ab4df129de38953a852c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
