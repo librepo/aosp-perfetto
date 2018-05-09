@@ -54,7 +54,10 @@ std::string GetNameFromTypeAndName(const std::string& type_and_name);
 ::std::ostream& operator<<(::std::ostream& os, const FtraceEvent::Field&);
 void PrintTo(const FtraceEvent::Field& args, ::std::ostream* os);
 
-bool ParseFtraceEvent(const std::string& input, FtraceEvent* output = nullptr);
+bool ParseFtraceEventBody(std::string input,
+                          std::vector<FtraceEvent::Field>* common_fields,
+                          std::vector<FtraceEvent::Field>* fields);
+bool ParseFtraceEvent(std::string input, FtraceEvent* output = nullptr);
 
 }  // namespace perfetto
 
