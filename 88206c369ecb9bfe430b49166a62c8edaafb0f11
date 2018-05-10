@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d57bebca_7351c238",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-10T15:42:53Z",
+      "side": 1,
+      "message": "I think there is a stray newline here, this should fit in one line?",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "88206c369ecb9bfe430b49166a62c8edaafb0f11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
