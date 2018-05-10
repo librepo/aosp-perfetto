@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d86dde91_1414f233",
+        "filename": "gn/standalone/wasm.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-05-10T13:11:33Z",
+      "side": 1,
+      "message": "I assume this needs to be set? Obviously we may need to tweak this later.",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "4ab13ef6e3311deaa909240f7ee0320ab8042ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916bac3f_ec36c397",
+        "filename": "gn/standalone/wasm.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-05-10T13:11:33Z",
+      "side": 1,
+      "message": "nit: either leave out or add one for generate_html too",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 7
+      },
+      "revId": "4ab13ef6e3311deaa909240f7ee0320ab8042ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b094c144_b1b8c23c",
+        "filename": "gn/wasm.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-05-10T13:11:33Z",
+      "side": 1,
+      "message": "++year",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "4ab13ef6e3311deaa909240f7ee0320ab8042ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
