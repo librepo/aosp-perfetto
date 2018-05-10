@@ -22,6 +22,30 @@
       "revId": "88206c369ecb9bfe430b49166a62c8edaafb0f11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81743dbf_eb046821",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-10T17:20:54Z",
+      "side": 1,
+      "message": "Know, it\u0027s better/worse than that. kLogFmt isn\u0027t used at all on Windows. I was sure I had deleted it. It\u0027s gone now. Good catch.",
+      "parentUuid": "d57bebca_7351c238",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "88206c369ecb9bfe430b49166a62c8edaafb0f11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
