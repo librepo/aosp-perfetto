@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8f6b77b5_c9523bb3",
+        "filename": "src/trace_processor/emscripten_task_runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-10T16:10:32Z",
+      "side": 1,
+      "message": "nope, no pthreads on wasm yet (which I guess is not that bad after all).",
+      "parentUuid": "fd484811_d140c5da",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "44db73bb35a177fe875ff49aad7757544bfadf91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b89664b6_53935c0e",
         "filename": "src/trace_processor/wasm_bridge.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-10T16:08:27Z",
       "side": 1,
       "message": "I can haz uint64_t?-)",
+      "range": {
+        "startLine": 45,
+        "startChar": 39,
+        "endLine": 45,
+        "endChar": 47
+      },
+      "revId": "44db73bb35a177fe875ff49aad7757544bfadf91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0e4d1ba_c7f20ddc",
+        "filename": "src/trace_processor/wasm_bridge.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-10T16:10:32Z",
+      "side": 1,
+      "message": "Nope, that\u0027s the fun part of emscripten.\nYou can definitely have uint64_t in the C++ side, but for functions that cross the JS\u003c\u003eWASM side this is not a thing, because uint64 is not representable in JS. So we\u0027ll have to stick with uint32 for APIs exposed to the JS world (or use double for timestamps)",
+      "parentUuid": "b89664b6_53935c0e",
       "range": {
         "startLine": 45,
         "startChar": 39,
