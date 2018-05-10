@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd484811_d140c5da",
+        "filename": "src/trace_processor/emscripten_task_runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-05-10T16:08:27Z",
+      "side": 1,
+      "message": "Not sure if emscripten does pthreads yet, but might want to add locking here.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "44db73bb35a177fe875ff49aad7757544bfadf91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b89664b6_53935c0e",
+        "filename": "src/trace_processor/wasm_bridge.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-05-10T16:08:27Z",
+      "side": 1,
+      "message": "I can haz uint64_t?-)",
+      "range": {
+        "startLine": 45,
+        "startChar": 39,
+        "endLine": 45,
+        "endChar": 47
+      },
+      "revId": "44db73bb35a177fe875ff49aad7757544bfadf91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
