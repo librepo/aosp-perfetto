@@ -93,6 +93,30 @@
       "revId": "44db73bb35a177fe875ff49aad7757544bfadf91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55ebc496_28aba3ef",
+        "filename": "src/trace_processor/wasm_bridge.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1142454
+      },
+      "writtenOn": "2018-05-14T19:24:08Z",
+      "side": 1,
+      "message": "If we\u0027ve only got uint32, that\u0027s too tight a bound on the size of trace we can read, isn\u0027t it?",
+      "parentUuid": "b0e4d1ba_c7f20ddc",
+      "range": {
+        "startLine": 45,
+        "startChar": 39,
+        "endLine": 45,
+        "endChar": 47
+      },
+      "revId": "44db73bb35a177fe875ff49aad7757544bfadf91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
