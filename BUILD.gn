@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import("gn/perfetto.gni")
+import("gn/wasm.gni")
 
 declare_args() {
   # Only for local development. When true the binaries (perfetto, traced, ...)
@@ -43,11 +44,22 @@ group("all") {
       "tools/proto_to_cpp",
     ]
     if (!build_with_android) {
-      deps += [ "tools/trace_to_text" ]
+      deps += [
+        "src/trace_processor",
+        "tools/trace_to_text",
+      ]
     }
     if (is_linux || is_android) {
       deps += [ "tools/skippy" ]
     }
+  }
+}
+
+if (build_standalone) {
+  group("ui") {
+    deps = [
+      "ui",
+    ]
   }
 }
 
@@ -58,6 +70,7 @@ executable("perfetto_unittests") {
     "gn:gtest_main",
     "src/base:unittests",
   ]
+
   # TODO(brucedawson): Enable these for Windows when possible.
   if (!is_win) {
     deps += [
