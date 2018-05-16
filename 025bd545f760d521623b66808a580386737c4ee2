@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "ec00f8bf_4b0e9ca4",
+        "filename": "gn/standalone/build_tool_wrapper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-05-16T11:29:32Z",
+      "side": 1,
+      "message": "nit: os.pathsep",
+      "range": {
+        "startLine": 46,
+        "startChar": 49,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e894030c_587d8fe8",
         "filename": "gn/standalone/build_tool_wrapper.py",
         "patchSetId": 3
@@ -47,6 +70,24 @@
       "writtenOn": "2018-05-16T00:08:53Z",
       "side": 1,
       "message": "pedantic: I don\u0027t think \"File not found\" is the only error condition caught here; there\u0027d also be permission errors from either call. \"Error opening\"?",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ce98e65_20e6843a",
+        "filename": "gn/standalone/build_tool_wrapper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-05-16T11:29:32Z",
+      "side": 1,
+      "message": "Also let\u0027s print the exception for the poor engineer who needs to debug this.",
+      "parentUuid": "e894030c_587d8fe8",
       "revId": "025bd545f760d521623b66808a580386737c4ee2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -121,6 +162,75 @@
     },
     {
       "key": {
+        "uuid": "cfd7c070_c7b846db",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-05-16T11:29:32Z",
+      "side": 1,
+      "message": "I assume there\u0027s no way to explicitly list these files here? I\u0027m just wondering if relying on globs here might lead to some unexpected things (e.g., does ninja realize if one of the .ts files goes away?)",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0418133b_a9780c6b",
+        "filename": "ui/main.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-05-16T11:29:32Z",
+      "side": 1,
+      "message": "nit: let/const (same below)",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 5
+      },
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a515e4a0_e040af43",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-05-16T11:29:32Z",
+      "side": 1,
+      "message": "This list of dependencies is pretty amazing :D",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02bd513e_bf865e2b",
         "filename": "ui/run-dev-server",
         "patchSetId": 3
@@ -138,6 +248,29 @@
     },
     {
       "key": {
+        "uuid": "b95f8e90_03250cc4",
+        "filename": "ui/run-dev-server",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-05-16T11:29:32Z",
+      "side": 1,
+      "message": "--ui?",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "707c11f4_fa8dee8f",
         "filename": "ui/run-dev-server",
         "patchSetId": 3
@@ -149,6 +282,29 @@
       "writtenOn": "2018-05-16T00:08:53Z",
       "side": 1,
       "message": "Shouldn\u0027t this be without the \"export\"? Not sure if the PATH env should be set for the node subprocess as well.",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c2f89bd_fe1798c4",
+        "filename": "ui/run-dev-server",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-05-16T11:29:32Z",
+      "side": 1,
+      "message": "nit \"exec\" to propagate the return value",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 4
+      },
       "revId": "025bd545f760d521623b66808a580386737c4ee2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
