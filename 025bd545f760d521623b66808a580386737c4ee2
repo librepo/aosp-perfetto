@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c03b87c_cc12a4f3",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-05-16T00:08:53Z",
+      "side": 1,
+      "message": "Out of curiosity, why \"default\"?\n\nTangent: We should probably clarify what this gn group is about. In Chrome, it\u0027s used by the root \"gn_all\" target, see scription: https://cs.chromium.org/chromium/src/BUILD.gn?q\u003dBUILD.gn\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d48\n\nThe tl;dr is that it\u0027s used to pull in targets that should be built by the Chrome builders but aren\u0027t dependent on by any Chrome code (executables, really).",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc01f75f_66b390ae",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-05-16T00:08:53Z",
+      "side": 1,
+      "message": "Can\u0027t whatever references this (future stuff?) just point to ui/ directly? Or, if this is for an \"all\" thing, shouldn\u0027t it be in the \"default\" above?",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e894030c_587d8fe8",
+        "filename": "gn/standalone/build_tool_wrapper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-05-16T00:08:53Z",
+      "side": 1,
+      "message": "pedantic: I don\u0027t think \"File not found\" is the only error condition caught here; there\u0027d also be permission errors from either call. \"Error opening\"?",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5e16faa_04282f44",
+        "filename": "gn/standalone/check_buildtool_exists.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-05-16T00:08:53Z",
+      "side": 1,
+      "message": "s/2017/2018/",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc70bc20_32b1e8d1",
+        "filename": "gn/standalone/glob.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-05-16T00:08:53Z",
+      "side": 1,
+      "message": "s/2017/2018/",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64f26034_a769943a",
+        "filename": "gn/standalone/wasm.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-05-16T00:08:53Z",
+      "side": 1,
+      "message": "s/doesn\u0027t allow to specify/doesn\u0027t allow specifying/",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dacafbf1_d70d91e2",
+        "filename": "src/trace_processor/wasm_bridge.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-05-16T00:08:53Z",
+      "side": 1,
+      "message": "You should be able to put EMSCRIPTEN_KEEPALIVE in the definition, without needing the separate declaration right?",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02bd513e_bf865e2b",
+        "filename": "ui/run-dev-server",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-05-16T00:08:53Z",
+      "side": 1,
+      "message": "phrasing nit: \"at once\" sounds a little imperative ;). \"To install, first run:\" maybe.",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "707c11f4_fa8dee8f",
+        "filename": "ui/run-dev-server",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-05-16T00:08:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be without the \"export\"? Not sure if the PATH env should be set for the node subprocess as well.",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
