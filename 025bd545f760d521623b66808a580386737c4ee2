@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e36aafe0_f5da986f",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "\u003e Out of curiosity, why \"default\"?\n\nThis is to avoid that ninja -C out/xxx (without extra arguments) builds also the UI for now.\nThe only reason is that the wasm+node toolchain are big (~2GB) and I think will push us out of the 10GB limit of travis (i\u0027m writing to the as we speak to see if we can raise the limit)\n\nThe issue is that ninja, by default builds the following targets:\n\"default\" (if specified) otherwise \"all\".\nTurns out that \"all\" is an implicit target, and what we define here makes little sense.\nAll ends up pulling all reachable dependencies (so this \"all\" here has the same effect of \"whatever\", the real \"all\", keeps pulling all reachable targets)\n\n\n\u003e Tangent: We should probably clarify what this gn group is about. In Chrome, it\u0027s used by the root \"gn_all\" target, see scription: https://cs.chromium.org/chromium/src/BUILD.gn?q\u003dBUILD.gn\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d48\n\nAh I see the point, this would break when rolling in chrome.\nI think here\u0027s what I can do:\nin this CL: keep an \"all\" target and alias it to \"default\"\nIn next CL: have a \"core\" (or beter name?) target dedicated for chrome, and once it rolls, change chrome to that.\nSo we can avoid having to deal with all the awkward conditionals here.\n\n\u003e \n\u003e The tl;dr is that it\u0027s used to pull in targets that should be built by the Chrome builders but aren\u0027t dependent on by any Chrome code (executables, really).\n\nYup let\u0027s make this an explicit target",
+      "parentUuid": "9c03b87c_cc12a4f3",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc01f75f_66b390ae",
         "filename": "BUILD.gn",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-05-16T00:08:53Z",
       "side": 1,
       "message": "Can\u0027t whatever references this (future stuff?) just point to ui/ directly? Or, if this is for an \"all\" thing, shouldn\u0027t it be in the \"default\" above?",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44493d5c_be21cde4",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "So, the deal is that targets have to be reachable from the root BUILD.gn, otherwise ninja -C ui doesn\u0027t know what to do. In other words, GN doesn\u0027t automatically recurse into subdirectories. Recurses only when there is a dep.",
+      "parentUuid": "bc01f75f_66b390ae",
       "revId": "025bd545f760d521623b66808a580386737c4ee2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -56,6 +92,30 @@
       "revId": "025bd545f760d521623b66808a580386737c4ee2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b26f7a01_6c93dcd2",
+        "filename": "gn/standalone/build_tool_wrapper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec00f8bf_4b0e9ca4",
+      "range": {
+        "startLine": 46,
+        "startChar": 49,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "5e45e412_69e41e07",
+        "filename": "gn/standalone/build_tool_wrapper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "Added the e.strerror, not sure how much the rest of the stacktrace is going to be useful",
+      "parentUuid": "e894030c_587d8fe8",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5e16faa_04282f44",
         "filename": "gn/standalone/check_buildtool_exists.py",
         "patchSetId": 3
@@ -108,6 +186,24 @@
       "revId": "025bd545f760d521623b66808a580386737c4ee2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1baef01a_1a27fde5",
+        "filename": "gn/standalone/check_buildtool_exists.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5e16faa_04282f44",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "6358577f_81949789",
+        "filename": "gn/standalone/glob.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc70bc20_32b1e8d1",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64f26034_a769943a",
         "filename": "gn/standalone/wasm.gni",
         "patchSetId": 3
@@ -142,6 +256,24 @@
       "revId": "025bd545f760d521623b66808a580386737c4ee2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb58ad6c_698a9ab5",
+        "filename": "gn/standalone/wasm.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64f26034_a769943a",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "f5930842_1073fac7",
+        "filename": "src/trace_processor/wasm_bridge.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "Ah no the reason of this is that without I get a \"non-static function without a previous declaration\" error",
+      "parentUuid": "dacafbf1_d70d91e2",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cfd7c070_c7b846db",
         "filename": "ui/BUILD.gn",
         "patchSetId": 3
@@ -173,6 +323,30 @@
       "writtenOn": "2018-05-16T11:29:32Z",
       "side": 1,
       "message": "I assume there\u0027s no way to explicitly list these files here? I\u0027m just wondering if relying on globs here might lead to some unexpected things (e.g., does ninja realize if one of the .ts files goes away?)",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de1a91f1_458c90cc",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "\u003e I assume there\u0027s no way to explicitly list these files here?\nThe thing is that an explicit list would be something to maintain for the only sake of having the right trigger-build-on-change behavior. The TS compiler follows the dependencies itself when building, so that list won\u0027t be used to decide what to build and what not.\nIf I just put the main ts file, ninja won\u0027t re-run the TS compiler when we touch a dependent file, which is bad.\n\n\u003e does ninja realize if one of the .ts files goes away?\nGood question, no, it complains (at which point you have to re-run gn).\nNot sure how to make this better :/",
+      "parentUuid": "cfd7c070_c7b846db",
       "range": {
         "startLine": 155,
         "startChar": 2,
@@ -208,6 +382,30 @@
     },
     {
       "key": {
+        "uuid": "03b68e73_8ffbbfc3",
+        "filename": "ui/main.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0418133b_a9780c6b",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 5
+      },
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a515e4a0_e040af43",
         "filename": "ui/package-lock.json",
         "patchSetId": 3
@@ -219,6 +417,30 @@
       "writtenOn": "2018-05-16T11:29:32Z",
       "side": 1,
       "message": "This list of dependencies is pretty amazing :D",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3757689_408e3e3e",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "yeah don\u0027t tell me. Welcome to NodeJS, the place where dependencies",
+      "parentUuid": "a515e4a0_e040af43",
       "range": {
         "startLine": 1,
         "startChar": 1,
@@ -248,6 +470,24 @@
     },
     {
       "key": {
+        "uuid": "6f78832d_1afb5703",
+        "filename": "ui/run-dev-server",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "I actually meant \"at *most* once\", but then forget to type the \"most\".\nAnyhow, truncated at \"need to\"",
+      "parentUuid": "02bd513e_bf865e2b",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b95f8e90_03250cc4",
         "filename": "ui/run-dev-server",
         "patchSetId": 3
@@ -259,6 +499,30 @@
       "writtenOn": "2018-05-16T11:29:32Z",
       "side": 1,
       "message": "--ui?",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf4c5456_6a081b34",
+        "filename": "ui/run-dev-server",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "good catch",
+      "parentUuid": "b95f8e90_03250cc4",
       "range": {
         "startLine": 20,
         "startChar": 30,
@@ -288,6 +552,24 @@
     },
     {
       "key": {
+        "uuid": "28a29684_3d419b3e",
+        "filename": "ui/run-dev-server",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "So, for reasons I cannot fully understand, some node modules actually expect that node is in the path.\nI had this problem (that\u0027s why I had to change the wrapper) than just running\n../../bin/node path/to/module\nwas getting into the state where the module was running, but when the module was trying to install dependencies itself (they do, sigh) that was failing.\nI suspect something inside node uses the path to figure out where is the root dir of node (I don\u0027t even want to know....)",
+      "parentUuid": "707c11f4_fa8dee8f",
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c2f89bd_fe1798c4",
         "filename": "ui/run-dev-server",
         "patchSetId": 3
@@ -299,6 +581,30 @@
       "writtenOn": "2018-05-16T11:29:32Z",
       "side": 1,
       "message": "nit \"exec\" to propagate the return value",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "025bd545f760d521623b66808a580386737c4ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bae1e63c_bca25248",
+        "filename": "ui/run-dev-server",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-16T13:59:36Z",
+      "side": 1,
+      "message": "good point, done",
+      "parentUuid": "7c2f89bd_fe1798c4",
       "range": {
         "startLine": 31,
         "startChar": 0,
