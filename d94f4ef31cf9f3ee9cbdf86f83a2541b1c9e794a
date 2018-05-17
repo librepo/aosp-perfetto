@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96938cc0_2b128ed4",
+        "filename": "ui/bs-config.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-17T10:19:59Z",
+      "side": 1,
+      "message": "add copyright headers, or imports in chrome will fail\n\nalso just a one line comment that tells what this file does",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "d94f4ef31cf9f3ee9cbdf86f83a2541b1c9e794a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea9452f1_404353f2",
+        "filename": "ui/run-dev-server",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-17T10:19:59Z",
+      "side": 1,
+      "message": "isn\u0027t all this just the equivalent of doing:\n\nNINJA_OUT_DIR\u003d$(cd $CUR_DIR/$(dirname $(readlink ui/dist)); pwd)\n?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "d94f4ef31cf9f3ee9cbdf86f83a2541b1c9e794a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
