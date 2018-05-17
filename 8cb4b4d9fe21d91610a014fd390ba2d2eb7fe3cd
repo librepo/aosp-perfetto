@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aec8f2c6_2930e323",
+        "filename": "include/perfetto/tracing/core/basic_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-17T18:06:42Z",
+      "side": 1,
+      "message": "can we do this in the anonymous namespace of the function that calls sleep? This will create a magic \"usleep\" in a different namespace in a header that is pulled by various places.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "8cb4b4d9fe21d91610a014fd390ba2d2eb7fe3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

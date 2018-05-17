@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb260a63_6581d99a",
+        "filename": "include/perfetto/base/export.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-17T18:06:42Z",
+      "side": 1,
+      "message": "I think you are doing that in your other CL http://aosp/689062 ?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "45585275aed9b3c53ab9333df830338a43eec892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb4ac8b_fbbfe372",
+        "filename": "include/perfetto/tracing/core/basic_types.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-17T18:06:42Z",
+      "side": 1,
+      "message": "can you please move this base/time.h, feels a bit out of place in a file called basic_types.\nAlso, just take a uin32_t or uint64_t as argument should be fine, so we can avoid creating around an overridden useconds_t",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "45585275aed9b3c53ab9333df830338a43eec892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
