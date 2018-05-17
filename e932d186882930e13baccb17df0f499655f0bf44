@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffebbff7_1f32ae85",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-17T18:08:09Z",
+      "side": 1,
+      "message": "\"boot-clock\" or similar?\notherwise it\u0027s going to be hard to tell the diff between \"total\" and \"ftrace\"",
+      "range": {
+        "startLine": 596,
+        "startChar": 19,
+        "endLine": 596,
+        "endChar": 24
+      },
+      "revId": "e932d186882930e13baccb17df0f499655f0bf44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
