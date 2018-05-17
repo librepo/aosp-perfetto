@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3c39f3a_a1220cb7",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-17T18:33:39Z",
+      "side": 1,
+      "message": "given that this is a \"D\"plog, this is not going to add anyhing more than the DCHECK below.\nAlso this log does\u0027t make sense for the case where we deliberately send an EPIPE, in which case is not a failure.\nI\u0027d just remove this.",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 19
+      },
+      "revId": "7b7c427121f48d22c8f13f6b829c394c309cdbe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
