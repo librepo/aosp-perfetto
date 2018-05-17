@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "637cb30c_8deeba78",
+        "filename": "ui/bs-config.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1142454
+      },
+      "writtenOn": "2018-05-17T13:15:17Z",
+      "side": 1,
+      "message": "Should we have an explicit TODO here, with a bug #?",
+      "range": {
+        "startLine": 51,
+        "startChar": 13,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "d7b03b21d7bc68372b088d9a2e9642909ef92b3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
