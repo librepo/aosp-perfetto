@@ -45,6 +45,30 @@
       "revId": "d94f4ef31cf9f3ee9cbdf86f83a2541b1c9e794a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4092c2_628b68ea",
+        "filename": "ui/run-dev-server",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-05-17T13:01:28Z",
+      "side": 1,
+      "message": "I don\u0027t know why I assumed ninja doesn\u0027t understand absolute paths - of course it does. Fixed in latest patchset. Thanks!",
+      "parentUuid": "ea9452f1_404353f2",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "d94f4ef31cf9f3ee9cbdf86f83a2541b1c9e794a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
