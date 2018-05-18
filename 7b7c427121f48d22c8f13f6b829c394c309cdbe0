@@ -22,6 +22,30 @@
       "revId": "7b7c427121f48d22c8f13f6b829c394c309cdbe0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cd48553_4933d393",
+        "filename": "src/ftrace_reader/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-05-18T09:43:40Z",
+      "side": 1,
+      "message": "Changed the wording. I think this is valuable for debugging.",
+      "parentUuid": "c3c39f3a_a1220cb7",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 19
+      },
+      "revId": "7b7c427121f48d22c8f13f6b829c394c309cdbe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
