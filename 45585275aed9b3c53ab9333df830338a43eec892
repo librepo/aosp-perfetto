@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47ad402c_5a302c6b",
+        "filename": "include/perfetto/base/export.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-18T10:10:39Z",
+      "side": 1,
+      "message": "Yep, and now that that is landed and this change pulled forward this diff disappears from this CL.",
+      "parentUuid": "bb260a63_6581d99a",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "45585275aed9b3c53ab9333df830338a43eec892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cb4ac8b_fbbfe372",
         "filename": "include/perfetto/tracing/core/basic_types.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "45585275aed9b3c53ab9333df830338a43eec892",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e59476e_98848fd5",
+        "filename": "include/perfetto/tracing/core/basic_types.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1101329
+      },
+      "writtenOn": "2018-05-18T10:10:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cb4ac8b_fbbfe372",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "45585275aed9b3c53ab9333df830338a43eec892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
