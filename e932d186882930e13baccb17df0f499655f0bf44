@@ -22,6 +22,30 @@
       "revId": "e932d186882930e13baccb17df0f499655f0bf44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45527860_4af438e6",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-05-18T09:49:09Z",
+      "side": 1,
+      "message": "See http://aosp/689901.",
+      "parentUuid": "ffebbff7_1f32ae85",
+      "range": {
+        "startLine": 596,
+        "startChar": 19,
+        "endLine": 596,
+        "endChar": 24
+      },
+      "revId": "e932d186882930e13baccb17df0f499655f0bf44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
