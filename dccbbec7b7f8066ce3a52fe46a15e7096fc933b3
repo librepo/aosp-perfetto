@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8c1d6e63_7aca3580",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-05-21T17:43:47Z",
+      "side": 1,
+      "message": "Yeah, you can pipe the input into clang-tidy.",
+      "parentUuid": "7c834386_20f7adb4",
+      "revId": "dccbbec7b7f8066ce3a52fe46a15e7096fc933b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e762614_bd15b5f9",
         "filename": "tools/ftrace_proto_gen/main.cc",
         "patchSetId": 13
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d7f7ed46_9d51b6e2",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-05-21T17:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e762614_bd15b5f9",
+      "revId": "dccbbec7b7f8066ce3a52fe46a15e7096fc933b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb31291d_86982aaa",
         "filename": "tools/ftrace_proto_gen/main.cc",
         "patchSetId": 13
@@ -50,6 +86,24 @@
       "revId": "dccbbec7b7f8066ce3a52fe46a15e7096fc933b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf6e062_55ddb1d2",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-05-21T17:43:47Z",
+      "side": 1,
+      "message": "I think either way works and we have this. As we can run clang-tidy with a pipe as input, I think not creating the temp file is slightly cleaner.",
+      "parentUuid": "fb31291d_86982aaa",
+      "revId": "dccbbec7b7f8066ce3a52fe46a15e7096fc933b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -73,6 +127,30 @@
       "revId": "dccbbec7b7f8066ce3a52fe46a15e7096fc933b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82418073_55324aa8",
+        "filename": "tools/run_ftrace_proto_gen",
+        "patchSetId": 13
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-05-21T17:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "847f3940_784ab405",
+      "range": {
+        "startLine": 4,
+        "startChar": 15,
+        "endLine": 4,
+        "endChar": 37
+      },
+      "revId": "dccbbec7b7f8066ce3a52fe46a15e7096fc933b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
