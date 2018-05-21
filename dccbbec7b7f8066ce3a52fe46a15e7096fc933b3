@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c834386_20f7adb4",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-21T14:13:54Z",
+      "side": 1,
+      "message": "Are you going to be able to run clang format on a string?\nIf not maybe it\u0027s cleaner to just generate to a tmp file in the check case already.",
+      "revId": "dccbbec7b7f8066ce3a52fe46a15e7096fc933b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e762614_bd15b5f9",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-21T14:13:54Z",
+      "side": 1,
+      "message": "nit: update usage with check_only",
+      "revId": "dccbbec7b7f8066ce3a52fe46a15e7096fc933b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb31291d_86982aaa",
+        "filename": "tools/ftrace_proto_gen/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-21T14:13:54Z",
+      "side": 1,
+      "message": "One alternative to the factory would be to always generate to a temporary file then\nin the --check-only case you do the comparison and in the non --check-only case you do a move.\nThat would let you write everything in straight line code without relying on the destructor of VerifyStream but either is good with me.",
+      "revId": "dccbbec7b7f8066ce3a52fe46a15e7096fc933b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "847f3940_784ab405",
+        "filename": "tools/run_ftrace_proto_gen",
+        "patchSetId": 13
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-21T14:13:54Z",
+      "side": 1,
+      "message": "Can\u0027t this go in out/? It seems nice to preserve that you can rm -rf out and get rid of all the build state",
+      "range": {
+        "startLine": 4,
+        "startChar": 15,
+        "endLine": 4,
+        "endChar": 37
+      },
+      "revId": "dccbbec7b7f8066ce3a52fe46a15e7096fc933b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
