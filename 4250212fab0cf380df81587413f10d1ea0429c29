@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b7c5de6_56c0dbf8",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-22T20:30:49Z",
+      "side": 1,
+      "message": "can we just add this to \nperfetto_defaults like in system/core/adb/Android.bp",
+      "range": {
+        "startLine": 235,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 6
+      },
+      "revId": "4250212fab0cf380df81587413f10d1ea0429c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba8f1aae_89acb475",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-22T20:30:49Z",
+      "side": 1,
+      "message": "This doesn\u0027t really add anything useful.\nInstead I\u0027d clarify these are userdebug only.",
+      "range": {
+        "startLine": 130,
+        "startChar": 15,
+        "endLine": 131,
+        "endChar": 64
+      },
+      "revId": "4250212fab0cf380df81587413f10d1ea0429c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c344f4d2_c6cadd64",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-22T20:30:49Z",
+      "side": 1,
+      "message": "I\u0027d s/guardrail/override/ here",
+      "range": {
+        "startLine": 231,
+        "startChar": 24,
+        "endLine": 231,
+        "endChar": 33
+      },
+      "revId": "4250212fab0cf380df81587413f10d1ea0429c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e25c223_06fdf473",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-22T20:30:49Z",
+      "side": 1,
+      "message": "I\u0027d put the #ifdef here and in the caller just add a comment saying that it only works on userdebug",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 9
+      },
+      "revId": "4250212fab0cf380df81587413f10d1ea0429c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
