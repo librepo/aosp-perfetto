@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af14c532_d0b7bd63",
+        "filename": "ui/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-22T20:16:46Z",
+      "side": 1,
+      "message": "this is imho overkill for the ui, just copy one sensible gn args command\nand then link to the ../docs/build-instructions.md for the rest",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "46ec457ac1e445e74f6e5bf241f0e2a5398e05a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
