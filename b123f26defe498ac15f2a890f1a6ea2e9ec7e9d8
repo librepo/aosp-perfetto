@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f234aae3_7a7f20a3",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-22T19:33:44Z",
+      "side": 1,
+      "message": "ah i think this needs to be added to the general buildtools deps, not just UI (it\u0027s a small dep anyway).",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 8
+      },
+      "revId": "b123f26defe498ac15f2a890f1a6ea2e9ec7e9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
