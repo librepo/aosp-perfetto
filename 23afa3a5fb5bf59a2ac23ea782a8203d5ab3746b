@@ -22,6 +22,30 @@
       "revId": "23afa3a5fb5bf59a2ac23ea782a8203d5ab3746b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33b16af9_e4f56f17",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-05-23T17:00:39Z",
+      "side": 1,
+      "message": "Oops, yep, misread the indentation.",
+      "parentUuid": "8ccfb2f3_3244d7ae",
+      "range": {
+        "startLine": 61,
+        "startChar": 21,
+        "endLine": 61,
+        "endChar": 45
+      },
+      "revId": "23afa3a5fb5bf59a2ac23ea782a8203d5ab3746b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
