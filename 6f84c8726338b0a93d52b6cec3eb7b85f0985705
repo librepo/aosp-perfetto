@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c11d631c_3a6577cc",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-23T14:08:09Z",
+      "side": 1,
+      "message": "nit: If you move this branch after the else } you can remove one CHECK(false) and unindent everything.",
+      "revId": "6f84c8726338b0a93d52b6cec3eb7b85f0985705",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac3960e_61f75512",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-23T14:08:09Z",
+      "side": 1,
+      "message": "Maybe we should have PERFETTO_EINTR_OR_EAGAIN to match PERFETTO_EINTR, we have this same pattern in https://cs.corp.google.com/aosp-master/external/perfetto/src/ftrace_reader/cpu_reader.cc?type\u003dcs\u0026q\u003dEAGAIN+file:%5Eexternal/perfetto/+package:%5Eaosp-master$\u0026g\u003d0\u0026l\u003d272",
+      "revId": "6f84c8726338b0a93d52b6cec3eb7b85f0985705",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd71abb_d2b06768",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-23T14:08:09Z",
+      "side": 1,
+      "message": "nit: PERFETTO_FATAL(\"Write failed\") or something.",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "6f84c8726338b0a93d52b6cec3eb7b85f0985705",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5676bf0_025ccb49",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-23T14:08:09Z",
+      "side": 1,
+      "message": "nit: base::kPageSize",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 68,
+        "endChar": 27
+      },
+      "revId": "6f84c8726338b0a93d52b6cec3eb7b85f0985705",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75842399_3e64af8a",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-23T14:08:09Z",
+      "side": 1,
+      "message": "PERFETTO_EINTR_OR_EAGAIN or at least the same idiom as above",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "6f84c8726338b0a93d52b6cec3eb7b85f0985705",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "455e44af_eb7f3993",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-23T14:08:09Z",
+      "side": 1,
+      "message": "nit: PERFETTO_FATAL(\"fork() failed\");",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 18
+      },
+      "revId": "6f84c8726338b0a93d52b6cec3eb7b85f0985705",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
