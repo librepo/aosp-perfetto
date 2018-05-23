@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "1497477d_b32f7ad9",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-23T09:02:18Z",
+      "side": 1,
+      "message": "Do we need this? If we could get away with using NDEBUG that would reduce the amount of diff between build configs (On second thoughts there\u0027s no way USERDEBUG builds with DEBUG, that would make way to much sense for Android...).",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "4250212fab0cf380df81587413f10d1ea0429c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba8f1aae_89acb475",
         "filename": "protos/perfetto/config/trace_config.proto",
         "patchSetId": 1
@@ -88,6 +111,47 @@
         "endLine": 98,
         "endChar": 9
       },
+      "revId": "4250212fab0cf380df81587413f10d1ea0429c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31cf6fc6_342489c6",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-23T09:02:18Z",
+      "side": 1,
+      "message": "Might be better to keep ifdef\u0027s at the edge and keep this testable.",
+      "parentUuid": "5e25c223_06fdf473",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 9
+      },
+      "revId": "4250212fab0cf380df81587413f10d1ea0429c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cea1307_c92c4a1f",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-23T09:02:18Z",
+      "side": 1,
+      "message": "A test for this would be great, you can copy TEST(RateLimiterTest, DropBox_TooMuch) as the base.",
       "revId": "4250212fab0cf380df81587413f10d1ea0429c29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
