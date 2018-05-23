@@ -22,6 +22,30 @@
       "revId": "46ec457ac1e445e74f6e5bf241f0e2a5398e05a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a556e8c6_b70adb8e",
+        "filename": "ui/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-23T09:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af14c532_d0b7bd63",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "46ec457ac1e445e74f6e5bf241f0e2a5398e05a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
