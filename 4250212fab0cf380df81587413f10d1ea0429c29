@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "8164b757_efa2d129",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-23T09:06:17Z",
+      "side": 1,
+      "message": "No NDEBUG is different (no idea if there is any way to trigger DEBUG builds from the android build at all honestly).\nUserdebug is really a semi-production release with more relaxed security (root \u0026 co)",
+      "parentUuid": "1497477d_b32f7ad9",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "4250212fab0cf380df81587413f10d1ea0429c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba8f1aae_89acb475",
         "filename": "protos/perfetto/config/trace_config.proto",
         "patchSetId": 1
@@ -129,6 +153,30 @@
       "side": 1,
       "message": "Might be better to keep ifdef\u0027s at the edge and keep this testable.",
       "parentUuid": "5e25c223_06fdf473",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 9
+      },
+      "revId": "4250212fab0cf380df81587413f10d1ea0429c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d3df488_df4af1d9",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-23T09:06:17Z",
+      "side": 1,
+      "message": "ah fair point. ack.",
+      "parentUuid": "31cf6fc6_342489c6",
       "range": {
         "startLine": 98,
         "startChar": 8,
