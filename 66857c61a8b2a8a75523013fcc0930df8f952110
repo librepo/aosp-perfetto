@@ -36,6 +36,52 @@
     },
     {
       "key": {
+        "uuid": "7dfac754_74696903",
+        "filename": "ui/overview-timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-24T16:03:11Z",
+      "side": 1,
+      "message": "nit: { on the same line\nhttps://google.github.io/styleguide/jsguide.html#formatting-nonempty-blocks",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 1
+      },
+      "revId": "66857c61a8b2a8a75523013fcc0930df8f952110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8db1738_755a589d",
+        "filename": "ui/overview-timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-05-24T16:03:11Z",
+      "side": 1,
+      "message": "nit: { on the same line\nhttps://google.github.io/styleguide/jsguide.html#formatting-nonempty-blocks",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "66857c61a8b2a8a75523013fcc0930df8f952110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9da6cba3_857cff42",
         "filename": "ui/overview-timeline.ts",
         "patchSetId": 3
