@@ -16,6 +16,24 @@
       "revId": "b71bd94efda4a0619260a3c7f77e39a6ead4bbb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a42046ee_a64ac713",
+        "filename": "ui/.eslintrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-24T20:53:31Z",
+      "side": 1,
+      "message": "Sounds good. Removing everything except for google.",
+      "parentUuid": "540456b5_f5c6323f",
+      "revId": "b71bd94efda4a0619260a3c7f77e39a6ead4bbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
