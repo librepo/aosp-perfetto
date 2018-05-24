@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "540456b5_f5c6323f",
+        "filename": "ui/.eslintrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-05-24T14:47:44Z",
+      "side": 1,
+      "message": "Let\u0027s drop this. It comes from https://github.com/catapult-project/catapult/blob/6c8709c0cc9df527cc7f9bdee99f9152fa820df7/common/eslint/rules/catapult-camelcase.js and we shouldn\u0027t need it.",
+      "revId": "b71bd94efda4a0619260a3c7f77e39a6ead4bbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
