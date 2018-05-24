@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "077efd0f_75256877",
+        "filename": "ui/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-05-24T15:29:23Z",
+      "side": 1,
+      "message": "I learned today that custom elements can be used in markup before they\u0027re defined in javascript. Neat! https://www.html5rocks.com/en/tutorials/webcomponents/customelements/#unresolvedels",
+      "revId": "66857c61a8b2a8a75523013fcc0930df8f952110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd5088e_b5339bcf",
+        "filename": "ui/overview-timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-05-24T15:29:23Z",
+      "side": 1,
+      "message": "We have alwaysStrict turned on so we shouldn\u0027t need this. Add a license header at the top (copy from other source files.)",
+      "revId": "66857c61a8b2a8a75523013fcc0930df8f952110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9da6cba3_857cff42",
+        "filename": "ui/overview-timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-05-24T15:29:23Z",
+      "side": 1,
+      "message": "General comment: We really should figure out a way to write html without having to build up all these strings. Historically this has been done with HTML templates, but we\u0027ve been looking into lithtml recently so that might be the way to go here: https://github.com/Polymer/lit-html\n\nFor now, let\u0027s land this so we have one web component to play with and we can start figuring out how to write tests etc.",
+      "revId": "66857c61a8b2a8a75523013fcc0930df8f952110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
