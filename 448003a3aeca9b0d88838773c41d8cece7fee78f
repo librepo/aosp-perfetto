@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fa5bd63_6093f509",
+        "filename": "ui/package.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T15:50:30Z",
+      "side": 1,
+      "message": "Needed for jest to work with canvas.",
+      "revId": "448003a3aeca9b0d88838773c41d8cece7fee78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579d78be_33d5e1a2",
+        "filename": "ui/package.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T15:50:30Z",
+      "side": 1,
+      "message": "Needed for jest to work with custom Web Components.",
+      "revId": "448003a3aeca9b0d88838773c41d8cece7fee78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

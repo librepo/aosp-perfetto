@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6adc4933_182acbe8",
+        "filename": "ui/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T15:50:30Z",
+      "side": 1,
+      "message": "Perfect! Thanks for that link and clarification!",
+      "parentUuid": "077efd0f_75256877",
+      "revId": "66857c61a8b2a8a75523013fcc0930df8f952110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecd5088e_b5339bcf",
         "filename": "ui/overview-timeline.ts",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "66857c61a8b2a8a75523013fcc0930df8f952110",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93afd085_5f28d79d",
+        "filename": "ui/overview-timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T15:50:30Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "ecd5088e_b5339bcf",
+      "revId": "66857c61a8b2a8a75523013fcc0930df8f952110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "70db2b6c_2b382d47",
+        "filename": "ui/overview-timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T15:50:30Z",
+      "side": 1,
+      "message": "Sounds good. This should be clearer once tslint is landed.",
+      "parentUuid": "7dfac754_74696903",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 1
+      },
+      "revId": "66857c61a8b2a8a75523013fcc0930df8f952110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8db1738_755a589d",
         "filename": "ui/overview-timeline.ts",
         "patchSetId": 3
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "93e4dd60_3b484d27",
+        "filename": "ui/overview-timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T15:50:30Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "a8db1738_755a589d",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "66857c61a8b2a8a75523013fcc0930df8f952110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9da6cba3_857cff42",
         "filename": "ui/overview-timeline.ts",
         "patchSetId": 3
@@ -96,6 +180,24 @@
       "revId": "66857c61a8b2a8a75523013fcc0930df8f952110",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f4e2ddb_d6b74d61",
+        "filename": "ui/overview-timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T15:50:30Z",
+      "side": 1,
+      "message": "I agree.",
+      "parentUuid": "9da6cba3_857cff42",
+      "revId": "66857c61a8b2a8a75523013fcc0930df8f952110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

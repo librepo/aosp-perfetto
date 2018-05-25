@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6514110_5c829b55",
+        "filename": "ui/package.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T15:50:30Z",
+      "side": 1,
+      "message": "Jest uses JSDom, which doesn\u0027t have support for canvas. This additional library provides a mock for canvas.",
+      "revId": "9c859a3919f367aff3ee8ba67e8a442661c03fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "417c97a1_ea1839c9",
+        "filename": "ui/package.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T15:50:30Z",
+      "side": 1,
+      "message": "This library allows jest to work on custom Web Components.",
+      "revId": "9c859a3919f367aff3ee8ba67e8a442661c03fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3514c70b_739f4212",
+        "filename": "ui/package.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T15:50:30Z",
+      "side": 1,
+      "message": "Had to tell jest to parse the TypeScript files as JavaScript files first.",
+      "revId": "9c859a3919f367aff3ee8ba67e8a442661c03fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

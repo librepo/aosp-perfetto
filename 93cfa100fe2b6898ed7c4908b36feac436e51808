@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3200d5d9_bc12fdc0",
+        "filename": "ui/tsconfig.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T15:50:30Z",
+      "side": 0,
+      "message": "Had to remove the comments since they aren\u0027t conforming to JSON format and tsc wasn\u0027t able to compile.",
+      "revId": "93cfa100fe2b6898ed7c4908b36feac436e51808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
