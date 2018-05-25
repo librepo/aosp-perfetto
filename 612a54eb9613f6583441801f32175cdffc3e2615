@@ -16,6 +16,24 @@
       "revId": "612a54eb9613f6583441801f32175cdffc3e2615",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34bd939_98193ead",
+        "filename": "ui/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T16:43:59Z",
+      "side": 1,
+      "message": "Resolved in latest",
+      "parentUuid": "6dab46fe_02912b3b",
+      "revId": "612a54eb9613f6583441801f32175cdffc3e2615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
