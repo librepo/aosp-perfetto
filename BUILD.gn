@@ -241,3 +241,22 @@ if (use_libfuzzer && !build_with_chromium) {
     ]
   }
 }
+
+executable("profhd") {
+  deps = [
+    "gn:default_deps",
+  ]
+  sources = [
+    "profhd.cc",
+  ]
+}
+
+executable("fifoclient") {
+  deps = [
+    "gn:default_deps",
+    "src/base",
+  ]
+  sources = [
+    "fifoclient.cc",
+  ]
+}
