@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dab46fe_02912b3b",
+        "filename": "ui/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-05-25T16:42:43Z",
+      "side": 1,
+      "message": "I think this is missing some jest configuration to get the typescript compiled for the tests, see https://www.npmjs.com/package/ts-jest#usage.",
+      "revId": "612a54eb9613f6583441801f32175cdffc3e2615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
