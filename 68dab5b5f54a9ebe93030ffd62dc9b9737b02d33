@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "387e1bdb_d68340f2",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-05-29T20:18:02Z",
+      "side": 1,
+      "message": "This is because I couldn\u0027t find a way to suppress webpack stdout except piping it to /dev/null.",
+      "revId": "68dab5b5f54a9ebe93030ffd62dc9b9737b02d33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d359b1_87552d88",
+        "filename": "ui/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-05-29T20:18:02Z",
+      "side": 1,
+      "message": "This is a peer dependency of lit-html.",
+      "revId": "68dab5b5f54a9ebe93030ffd62dc9b9737b02d33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
