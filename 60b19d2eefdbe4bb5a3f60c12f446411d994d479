@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1226a897_c0d3f7ac",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:47:43Z",
+      "side": 1,
+      "message": "why do we need two source_sets here?\nI\u0027d just go for source_set(\"lib\") here",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "60b19d2eefdbe4bb5a3f60c12f446411d994d479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bec39441_fd62b141",
+        "filename": "src/trace_processor/blob_reader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:47:43Z",
+      "side": 1,
+      "message": "stdint.h, I think this is what we use in the rest of chrome (otherwise you should have to ust std::uint32_t, which is inconvenient)",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "60b19d2eefdbe4bb5a3f60c12f446411d994d479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16bc045d_8c252854",
+        "filename": "src/trace_processor/blob_reader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:47:43Z",
+      "side": 1,
+      "message": "make this a uint64_t (then in the wasm bridge we\u0027ll need to split into two uint32_t, because uint64_t doesn\u0027t really exist in JS)",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "60b19d2eefdbe4bb5a3f60c12f446411d994d479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5deeee08_2ff28187",
+        "filename": "src/trace_processor/trace_loader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:47:43Z",
+      "side": 1,
+      "message": "stdint.h",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "60b19d2eefdbe4bb5a3f60c12f446411d994d479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e0f8eb_fb58914a",
+        "filename": "src/trace_processor/trace_loader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:47:43Z",
+      "side": 1,
+      "message": "Isn\u0027t this a TraceParser at the end of the day?",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "60b19d2eefdbe4bb5a3f60c12f446411d994d479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9553713c_78ff6739",
+        "filename": "src/trace_processor/trace_loader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:47:43Z",
+      "side": 1,
+      "message": "add some comments for the args",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 79
+      },
+      "revId": "60b19d2eefdbe4bb5a3f60c12f446411d994d479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54d32fac_f47cb7ec",
+        "filename": "src/trace_processor/trace_loader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:47:43Z",
+      "side": 1,
+      "message": "uint64_t",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "60b19d2eefdbe4bb5a3f60c12f446411d994d479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
