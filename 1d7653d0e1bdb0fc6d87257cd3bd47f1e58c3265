@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26821aef_f1426dd7",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:56:30Z",
+      "side": 1,
+      "message": "I\u0027d put this in a single \"lib\" target",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c96bca8e_818fdfa4",
+        "filename": "src/trace_processor/columnar_trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:56:30Z",
+      "side": 1,
+      "message": "this should probably be its own function, but fine for now",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b6c0ba_1cc3724e",
+        "filename": "src/trace_processor/columnar_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:56:30Z",
+      "side": 1,
+      "message": "seems unused",
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "307487a7_9ed94453",
+        "filename": "src/trace_processor/columnar_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:56:30Z",
+      "side": 1,
+      "message": "I\u0027d probably just generically call this TraceStorage.\nSome of the things might not be columnar (e.g. if we have indexes) so the name might be misleading",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67cca68b_844f538e",
+        "filename": "src/trace_processor/columnar_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:56:30Z",
+      "side": 1,
+      "message": "who computes the duration?",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00c0e2b_0ad5f282",
+        "filename": "src/trace_processor/columnar_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:56:30Z",
+      "side": 1,
+      "message": "vector might end up being quite expensive in terms of reallocations. I\u0027d probably start with std::deque and tweak it later. std::deque is API-wise like a vector, but it\u0027s a list of 4KB pages (elements are stored almost always contiguously, but there are gaps every 4KB)",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b7be64e_1b6f3108",
+        "filename": "src/trace_processor/columnar_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:56:30Z",
+      "side": 1,
+      "message": "this instead could be a vector, because CPUs are dense",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68a10833_89cb2728",
+        "filename": "src/trace_processor/columnar_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-30T14:56:30Z",
+      "side": 1,
+      "message": "this might end up being quite slow and pointery, as it will be a hash + indirection for every access.\nI\u0027d make the primary storage a contiguous byte buffer, so the returned StringID is just the offset in that buffer. Then I\u0027d keep a hashtable like this (hash(string) -\u003e offset) for the insertion. Insertion will be slighly slower, but that happens only once. Lookup instead will be super fast.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 57
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
