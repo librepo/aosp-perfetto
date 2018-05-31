@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7659af28_f0dea3ca",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T11:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26821aef_f1426dd7",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c96bca8e_818fdfa4",
         "filename": "src/trace_processor/columnar_trace.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a76944b6_7f0b013c",
+        "filename": "src/trace_processor/columnar_trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T11:50:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c96bca8e_818fdfa4",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3b6c0ba_1cc3724e",
         "filename": "src/trace_processor/columnar_trace.h",
         "patchSetId": 1
@@ -62,6 +110,24 @@
       "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aab93727_934894c4",
+        "filename": "src/trace_processor/columnar_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T11:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3b6c0ba_1cc3724e",
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "2fa6d701_4a8fc917",
+        "filename": "src/trace_processor/columnar_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T11:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "307487a7_9ed94453",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67cca68b_844f538e",
         "filename": "src/trace_processor/columnar_trace.h",
         "patchSetId": 1
@@ -99,6 +189,30 @@
       "writtenOn": "2018-05-30T14:56:30Z",
       "side": 1,
       "message": "who computes the duration?",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7960f8c5_5b839517",
+        "filename": "src/trace_processor/columnar_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T11:50:30Z",
+      "side": 1,
+      "message": "The class wrapping this one will do it. This class is basically here just for a storage for easy passing around and sharing (i.e. just a glorified struct).",
+      "parentUuid": "67cca68b_844f538e",
       "range": {
         "startLine": 36,
         "startChar": 31,
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "77219671_457ca513",
+        "filename": "src/trace_processor/columnar_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T11:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a00c0e2b_0ad5f282",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b7be64e_1b6f3108",
         "filename": "src/trace_processor/columnar_trace.h",
         "patchSetId": 1
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "99dde467_944ff51d",
+        "filename": "src/trace_processor/columnar_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T11:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b7be64e_1b6f3108",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68a10833_89cb2728",
         "filename": "src/trace_processor/columnar_trace.h",
         "patchSetId": 1
@@ -177,6 +339,30 @@
       "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bd0cbac_a3bae24b",
+        "filename": "src/trace_processor/columnar_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T11:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68a10833_89cb2728",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 57
+      },
+      "revId": "1d7653d0e1bdb0fc6d87257cd3bd47f1e58c3265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
