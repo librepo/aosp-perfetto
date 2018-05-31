@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4c1d0678_bc949634",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T12:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c0761ff_a412c74a",
+      "range": {
+        "startLine": 38,
+        "startChar": 21,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "2ca91db4b1366e4063c4373f79346a4e5bf0449a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cfed98f_fce370d2",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "aab4bf81_1dd07208",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T12:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cfed98f_fce370d2",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 18
+      },
+      "revId": "2ca91db4b1366e4063c4373f79346a4e5bf0449a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd8ae93b_549115ef",
         "filename": "src/protozero/proto_decoder.cc",
         "patchSetId": 1
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "f2716596_1c9c3a15",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T12:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd8ae93b_549115ef",
+      "revId": "2ca91db4b1366e4063c4373f79346a4e5bf0449a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6345cbf7_219c48bc",
         "filename": "src/protozero/proto_decoder.cc",
         "patchSetId": 1
@@ -79,6 +145,24 @@
       "revId": "2ca91db4b1366e4063c4373f79346a4e5bf0449a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eee1c263_8bc526d2",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T12:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6345cbf7_219c48bc",
+      "revId": "2ca91db4b1366e4063c4373f79346a4e5bf0449a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "f9e5db87_9b2f27f8",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T12:17:06Z",
+      "side": 1,
+      "message": "Reworked the code and added comments to make clear why we do this.",
+      "parentUuid": "fd586384_d066cfd0",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 7
+      },
+      "revId": "2ca91db4b1366e4063c4373f79346a4e5bf0449a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e2f7f03_3e292f1c",
         "filename": "src/protozero/proto_decoder.cc",
         "patchSetId": 1
@@ -116,6 +224,30 @@
       "writtenOn": "2018-05-31T10:25:04Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 7
+      },
+      "revId": "2ca91db4b1366e4063c4373f79346a4e5bf0449a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f23789d_8c9c1eaf",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-05-31T12:17:06Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "1e2f7f03_3e292f1c",
       "range": {
         "startLine": 97,
         "startChar": 0,
