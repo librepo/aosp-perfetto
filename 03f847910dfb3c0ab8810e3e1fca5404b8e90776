@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31e6e33e_102605d2",
+        "filename": "ui/tsconfig.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-31T11:37:52Z",
+      "side": 0,
+      "message": "I think this is a leftover",
+      "range": {
+        "startLine": 3,
+        "startChar": 2,
+        "endLine": 3,
+        "endChar": 35
+      },
+      "revId": "03f847910dfb3c0ab8810e3e1fca5404b8e90776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

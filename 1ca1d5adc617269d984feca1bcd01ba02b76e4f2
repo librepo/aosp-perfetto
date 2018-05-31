@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e50af60_107fae41",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-31T11:37:52Z",
+      "side": 1,
+      "message": "do you actually want to suppress stderr?",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "1ca1d5adc617269d984feca1bcd01ba02b76e4f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45a008e0_36e9d179",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-05-31T11:37:52Z",
+      "side": 1,
+      "message": "clearly :)",
+      "range": {
+        "startLine": 112,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 9
+      },
+      "revId": "1ca1d5adc617269d984feca1bcd01ba02b76e4f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
