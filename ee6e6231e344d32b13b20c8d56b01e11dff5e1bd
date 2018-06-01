@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbcd2035_5dc1d14d",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-01T15:17:21Z",
+      "side": 1,
+      "message": "Wrap with || similar to other variables.",
+      "revId": "ee6e6231e344d32b13b20c8d56b01e11dff5e1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa66e28_c0f08340",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-01T15:17:21Z",
+      "side": 1,
+      "message": "Not sure this comment belongs here. Maybe something more like:\nInformation about a unique process seen in a trace.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "ee6e6231e344d32b13b20c8d56b01e11dff5e1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec1712d9_d74c14f5",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-01T15:17:21Z",
+      "side": 1,
+      "message": "This will change slightly when we get CL 5 but good for now.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 44
+      },
+      "revId": "ee6e6231e344d32b13b20c8d56b01e11dff5e1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
