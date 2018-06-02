@@ -215,8 +215,8 @@ UI_DEPS = [
    'darwin'
   ),
   ('buildtools/emsdk/llvm.tgz',
-   'https://storage.googleapis.com/perfetto/emscripten-llvm-e1.37.40-linux.tar.gz',
-   'fdc26481fe70001ea00e83b99d0df906c9b2a45f',
+   'https://storage.googleapis.com/perfetto/emscripten-llvm-e1.37.40-static-linux.tar.gz',
+   '163b918ed54390a3e3ffb367442d20c94772aa86',
    'linux2'
   ),
 ]
