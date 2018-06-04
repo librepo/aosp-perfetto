@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fc76671_4c8d425a",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-04T10:43:20Z",
+      "side": 1,
+      "message": "I think this is unnecesasry, at the end you cannot you\u0027d return 0 anyways and you won\u0027t be able to tell the difference with a real zero anyways. I\u0027d remove this, an dthe other if on line 95",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 8
+      },
+      "revId": "45172a824931fb9b725d992af7a325e934812fad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30872cc6_7dd50367",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-04T10:43:20Z",
+      "side": 1,
+      "message": "I think this check is also unnecessary, if ParseVarInt returns 0 (for both reasons, either 0 size of end of buffer) your return value is the same (a zero-sized length-limited field)",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 14
+      },
+      "revId": "45172a824931fb9b725d992af7a325e934812fad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
