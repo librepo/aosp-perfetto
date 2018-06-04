@@ -22,6 +22,30 @@
       "revId": "a397685a84d31b5f4438dec59941711f2520e2ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "563fad0f_cd0cecc0",
+        "filename": "tools/ftrace_proto_gen/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-04T14:17:31Z",
+      "side": 1,
+      "message": "no, it\u0027s actually the reason why all bots are failing on gn check",
+      "parentUuid": "71bac28f_5ce4a0eb",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "a397685a84d31b5f4438dec59941711f2520e2ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
