@@ -151,7 +151,7 @@ void TraceParser::ParseSchedSwitch(uint32_t cpu,
         prev_pid = fld.as_uint32();
         break;
       case protos::SchedSwitchFtraceEvent::kPrevStateFieldNumber:
-        prev_state = static_cast<uint32_t>(fld.int_value);
+        prev_state = fld.as_uint32();
         break;
       case protos::SchedSwitchFtraceEvent::kPrevCommFieldNumber:
         prev_comm = reinterpret_cast<const char*>(fld.length_limited.data);
