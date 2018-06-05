@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "044d69a3_379e081e",
+        "filename": ".travis.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T09:27:15Z",
+      "side": 1,
+      "message": "I think you export want\nexport PATH\u003d$(pwd)/buildtools/nodejs/bin:$PATH\nnode ui......\n\nsome node modules like to assume that node is in the PATH (sadness)",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 13
+      },
+      "revId": "59b0e96bd411c1a1cd8b0db5f411943e0977497b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
