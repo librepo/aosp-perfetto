@@ -22,6 +22,30 @@
       "revId": "59b0e96bd411c1a1cd8b0db5f411943e0977497b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a72f6104_5a53a076",
+        "filename": ".travis.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-05T17:24:51Z",
+      "side": 1,
+      "message": "Just realized I did that already in ui/node so this (totally by accident) already works",
+      "parentUuid": "044d69a3_379e081e",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 13
+      },
+      "revId": "59b0e96bd411c1a1cd8b0db5f411943e0977497b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
