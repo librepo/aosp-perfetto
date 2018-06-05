@@ -1,0 +1,533 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b783000e_00c7fd41",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "size_t",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 10
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c4df27_694abbef",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "fld.as_uint32()?",
+      "range": {
+        "startLine": 154,
+        "startChar": 21,
+        "endLine": 154,
+        "endChar": 58
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4774403e_4cde5b24",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "fld.as_cstr()?",
+      "range": {
+        "startLine": 157,
+        "startChar": 20,
+        "endLine": 157,
+        "endChar": 74
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c835f0_f534d99c",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "See comment in the header. I\u0027d make this an array and stop worrying about this here.",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15c93b4a_da02c8e3",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "prev_event (or just prev?)",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f274b5c_8ac6750e",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "minor nit: split this into\nuint64_t duration_ns \u003d timestamp - last.timestamp\nAddSliceForCpu(cpu, event-\u003etimestamp, duration, ...) \nit\u0027s the same number of lines (I think) but it\u0027s slightly more readable.",
+      "range": {
+        "startLine": 41,
+        "startChar": 42,
+        "endLine": 41,
+        "endChar": 70
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a095154_ba1fef7d",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "we could start demystifying this and calling it prev_thread_name :)",
+      "range": {
+        "startLine": 42,
+        "startChar": 26,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be4d4b50_4ef166a0",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "at this point we should keep track (a counter) of invalid slices where next.prev !\u003d prev.next",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37004f34_58f72400",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "can we have units here (i.e. start_timestamp_ns, or just start_ns, duration_ns)",
+      "range": {
+        "startLine": 56,
+        "startChar": 43,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22bb2188_2006272f",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "don\u0027t you need also the TID here?",
+      "range": {
+        "startLine": 58,
+        "startChar": 57,
+        "endLine": 58,
+        "endChar": 58
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c5379a1_f5e2b5c7",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "ditto about not having to worry about  this using arrays.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee9b15e6_53a06ccb",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "ditto here (start_ns)",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 26
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b31e5206_cc06afda",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "size_t",
+      "range": {
+        "startLine": 70,
+        "startChar": 50,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4750be5_857c9d3b",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "I\u0027d explicitly here:\nconst StringId string_id \u003d strings_.size() - 1\n\nAlso I wonder if StringIDs should be 1-based, will we ever need the notion of \"null string\" or similar?",
+      "range": {
+        "startLine": 79,
+        "startChar": 37,
+        "endLine": 79,
+        "endChar": 38
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872b7e6d_32ac156b",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "minor naming thing, I\u0027d go for Add or Append, as Insert in C++ land often means \"insert at this position\"",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3999acd8_f02b9634",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "size_t",
+      "range": {
+        "startLine": 42,
+        "startChar": 33,
+        "endLine": 42,
+        "endChar": 41
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9827042d_357a3f9a",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "I\u0027d rather return a reference to a static local empty deque, instead of pushing this to the caller. Now the caller needs extra care to check if there are no events for that cpu.",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24db5326_7db4e9ac",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "can\u0027t fully decode this. In which case you\u0027d have an event with an invalid cpu?\nThere seems something odd going on here.",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 69
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb78be63_4d67da0f",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "\u003d 0, StringId is a pod",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 26
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1542b099_6c73d2aa",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "can this just be\nbool valid() const { return timestamp !\u003d 0; } ?",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c33a56fa_2f101614",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "Tell explicitly that the string is copied internally and can be destroyed/invalidated after this call.",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 65
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c48fe0c_3d5e960b",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "I\u0027d make these static arrays of [kMaxCpu], given that you don\u0027t really need expansion here.\nstd::vector is, in some operations, slower than array (because of bound checks) and spews quite some code. Array here should be fine.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a48d394c_90bac94e",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T14:11:18Z",
+      "side": 1,
+      "message": "I realized this only too  late, but I\u0027d argue that the one above (strings_) is really the string_pool_ and this is instead string_index_",
+      "range": {
+        "startLine": 97,
+        "startChar": 43,
+        "endLine": 97,
+        "endChar": 55
+      },
+      "revId": "5354f86aadbdad051862b2272d889c6b55940777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
