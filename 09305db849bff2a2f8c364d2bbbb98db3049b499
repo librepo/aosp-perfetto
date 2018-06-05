@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d560388b_bd9ade78",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-05T08:28:56Z",
+      "side": 1,
+      "message": "nit: using StringId \u003d size_t,\nI find these way more readable than typedefs.\n\nalso fix the one below.",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "09305db849bff2a2f8c364d2bbbb98db3049b499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
