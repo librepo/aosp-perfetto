@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffd96e7e_9351fab4",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T18:28:10Z",
+      "side": 1,
+      "message": "I am not sure about this logic. Just because the next slice is on a given CPU, doesn\u0027t mean that even the next +1 is there.\nHere you should always look at all CPUs when moving next, not just picking first the cpu and then moving within slices for that cpu.\n\nI think that if you have\n\nCPU0: [10, 20]\nCPU1: [15]\n\nand the constraint is \u003e 13, here you\u0027ll move to CPU0@20, rather than CPU1@15",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "b6f0f6ee1c17c0e3120ff78f2a15d0f1e21af307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d4eb6b2_ae4be9af",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T18:28:10Z",
+      "side": 1,
+      "message": "can this be inlined in the .h? Not sure how this works in general, AFAIK this can work only if you explicitly instantiate the template.",
+      "range": {
+        "startLine": 263,
+        "startChar": 5,
+        "endLine": 272,
+        "endChar": 0
+      },
+      "revId": "b6f0f6ee1c17c0e3120ff78f2a15d0f1e21af307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
