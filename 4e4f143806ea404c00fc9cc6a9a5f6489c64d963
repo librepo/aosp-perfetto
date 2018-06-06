@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d587f264_af8e1367",
+        "filename": "src/trace_processor/trace_database.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T18:35:11Z",
+      "side": 1,
+      "message": "Is this something that you need? If not just use sqlite3_create_module,  this is a bit confusing given that you have a TraceDatabase instance already.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 55
+      },
+      "revId": "4e4f143806ea404c00fc9cc6a9a5f6489c64d963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d819bc5_e39aaff8",
+        "filename": "src/trace_processor/trace_database.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T18:35:11Z",
+      "side": 1,
+      "message": "this needs to be a WeakPtr to avoid keep running tasks after the dtor",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 74
+      },
+      "revId": "4e4f143806ea404c00fc9cc6a9a5f6489c64d963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abab1ed6_cbf5368b",
+        "filename": "src/trace_processor/trace_database.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T18:35:11Z",
+      "side": 1,
+      "message": "not a huge deal, but just for readability, I think that includes that depend on the include path should be in angular brackets \u003csqlite3.h\u003e",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "4e4f143806ea404c00fc9cc6a9a5f6489c64d963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
