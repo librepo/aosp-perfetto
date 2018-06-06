@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f966860_d9476174",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T08:29:17Z",
+      "side": 1,
+      "message": "this imho should be just size() or length()",
+      "range": {
+        "startLine": 60,
+        "startChar": 18,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "652a53a09d528760a90574bdb871228d9d17d04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e24c4b22_0f3e6769",
+        "filename": "src/trace_processor/trace_parser.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T08:29:17Z",
+      "side": 1,
+      "message": "nit: stray \\n",
+      "revId": "652a53a09d528760a90574bdb871228d9d17d04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef14dedd_36c194fc",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T08:29:17Z",
+      "side": 1,
+      "message": "here I\u0027d add a DCHECK to check that the string from the pool actually matches and we don\u0027t collide. Honestly we should probably consider making the hash a 64-bit (not in this PS, but soon in a next one. Add a TODO). \nThe probability of a collision with 32-bit hashes is 1% with just 9K elements, which is quite high.\n\nOtherwise we\u0027ll have very hard times if for whatever reason we start getting collisions.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "652a53a09d528760a90574bdb871228d9d17d04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c0bbef_67fd7b1a",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T08:29:17Z",
+      "side": 1,
+      "message": "not sure if this is needed",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 1
+      },
+      "revId": "652a53a09d528760a90574bdb871228d9d17d04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505273c6_b9aaf97a",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T08:29:17Z",
+      "side": 1,
+      "message": "Inline this plz in the header, this is going to be quite a hot spot durign loading.\nAnd code bloat is not really an issue because this is called only in one place.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 1
+      },
+      "revId": "652a53a09d528760a90574bdb871228d9d17d04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c50a2284_43c2418b",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T08:29:17Z",
+      "side": 1,
+      "message": "nit:s/Setup/Initialize/",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "652a53a09d528760a90574bdb871228d9d17d04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc2a8ad2_33f14a6b",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T08:29:17Z",
+      "side": 1,
+      "message": "isn\u0027t this durations_.size() \u003e 0 ?\nBut also not sure I understand what we need this for.\nIf you are using this for guarding from accessing an uninitialized struct, does it really matter?\nI mean, as long as everything is empty, that should not cause any weird side effects?",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 44
+      },
+      "revId": "652a53a09d528760a90574bdb871228d9d17d04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2cc8c52_118b9264",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T08:29:17Z",
+      "side": 1,
+      "message": "do we make any use of this? If you reached this object you must know already what\u0027s the CPU index no?",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "652a53a09d528760a90574bdb871228d9d17d04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc8dae4_832c599d",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T08:29:17Z",
+      "side": 1,
+      "message": "Stats ? Counter is a bit generic, everything is a counter in a database thingy :)",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 17
+      },
+      "revId": "652a53a09d528760a90574bdb871228d9d17d04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba1f5ff_67294e8f",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T08:29:17Z",
+      "side": 1,
+      "message": "why do we need this is_valid() check?\nWhat happens if somebody gets slices for a cpu that has seen no events? is it bad?",
+      "range": {
+        "startLine": 94,
+        "startChar": 27,
+        "endLine": 94,
+        "endChar": 55
+      },
+      "revId": "652a53a09d528760a90574bdb871228d9d17d04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e5f6cc9_3dc9a63b",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T08:29:17Z",
+      "side": 1,
+      "message": "I\u0027d here just CHECK(false) so you can return a const ref and remove one layer of thinking about the nullptr",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 21
+      },
+      "revId": "652a53a09d528760a90574bdb871228d9d17d04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6689f663_f0cf2d2c",
+        "filename": "src/trace_processor/trace_storage_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T08:29:17Z",
+      "side": 1,
+      "message": "imho this could be a single TEST fixture (first add one, then add the second and assert).",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "652a53a09d528760a90574bdb871228d9d17d04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
