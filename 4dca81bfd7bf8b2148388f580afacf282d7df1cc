@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26f5376e_95e10c31",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "add #include \u003cstring.h\u003e on the top of this file",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5979931e_7fe5f150",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "make this an inline anonymous function.\nAlso maybe calling this ToCursor or AsCursor might make more explicit that this is just a cast\nalso add a static assert to check that the offsetof(base, Cursor) \u003d\u003d 0",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 1
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "201c1979_8daf2073",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "add some comment saying that this is called at least once (but possibly more than once) times before the actual Filter, and is our only occasion to filter stuff.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 57
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85b54bc5_5a685f1d",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "add a TODO here, we should never end up in this state. This is super expensive beause requires sqlite to create a new in-memory table to handle sorting on its own.",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbc0db8c_6a316ee4",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "nit: I\u0027d remove this newline here, the back() below follows from emplace_back() above",
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "467154a9_98688568",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "nit: unnest\nif (!cs.usable)\n  continue",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 20
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "209ebc20_ebf42854",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "not 100% sure this will reset them to the initial values, did you check?",
+      "range": {
+        "startLine": 226,
+        "startChar": 27,
+        "endLine": 226,
+        "endChar": 29
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c20fb701_a322a766",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "Do you need to reset cur_state_index_ as well?\nHonestly this feels a bit fragile to maintain.\nShould we move the resettable bits into a dedicated unique_ptr\u003c\u003e, so on reset we just re-create it?",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 29
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5796fa0_1110cab2",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "can you add a comment? can\u0027t really tell what this is supposed to do.\nEDIT (after a while): ahhh this does the per-cpu merge-sort thingy. I think this needs some better name, like FindNextEventAmongCpus or similar",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 50
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa24376d_4fe82fab",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "cpu or cpu_state might make the rest of the code a bit more readable",
+      "range": {
+        "startLine": 235,
+        "startChar": 16,
+        "endLine": 235,
+        "endChar": 21
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec1b3b9d_fef96951",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "not sure why we need to keep the cpu withint the per-cpu state.\nIsn\u0027t this just |i| ?",
+      "range": {
+        "startLine": 236,
+        "startChar": 48,
+        "endLine": 236,
+        "endChar": 57
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47d97fbc_804cf9dc",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "can\u0027t follow this one, isn\u0027t this the case where you found the cpu with the min timestamp, and want to keep track of that? in other words, shouln\u0027t this be |i| ?",
+      "range": {
+        "startLine": 244,
+        "startChar": 24,
+        "endLine": 244,
+        "endChar": 28
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8458f5_75d77ba3",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "Initialize",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68a46b50_1edf2aba",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "why this is not just\nstruct PerCpuState {\n\n} ?\n\nThis seems very old-style C. I guess you have been Stockholm-Syndromed by sqlite :)",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d5927c_3d3a3e04",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "std::array\u003c,kMaxCpus\u003e (reusing the same kMaxCpu, don\u0027t introduce a copy plz)",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 15
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "808042a2_6b0899c1",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "this should be an inline function in the anonymous namespace in the .cc file",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3d846f_14d5044f",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T09:36:03Z",
+      "side": 1,
+      "message": "add a comment saying that this is populated during the xBestIndex  call (one entry per call) and cleared when xFilter is called.\nAlso maybe just s/indexed_constraints_/indexes_/",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 60
+      },
+      "revId": "4dca81bfd7bf8b2148388f580afacf282d7df1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
