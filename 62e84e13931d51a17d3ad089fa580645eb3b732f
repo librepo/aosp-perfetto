@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4a008a8_bf6f862a",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "uint32_T ?",
+      "range": {
+        "startLine": 69,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 43
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68070031_f3df8f97",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "nit: units. start_ns maybe ?",
+      "range": {
+        "startLine": 70,
+        "startChar": 44,
+        "endLine": 70,
+        "endChar": 54
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd9d2e64_c10327ba",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "not really your code, but realized not. InternString should not take a length (otherwise we end up scraping each string twice). It should just take a const char* and intern until it reaches the null terminator.",
+      "range": {
+        "startLine": 89,
+        "startChar": 54,
+        "endLine": 89,
+        "endChar": 76
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bfe357a_2af07290",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "if that becoems a multimap this becomes a std::pair\u003cconst_iterator,const_iterator\u003e",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 36
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a8417b_49d1bc89",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "I think I saw this somewhere in one of lalit\u0027s cl , you might need to sync/rebase",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa51b962_2afa7567",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "I\u0027d also add some comment saying that we can\u0027d just use unix PIDs because they are not guaranteed to be unique over long times",
+      "range": {
+        "startLine": 36,
+        "startChar": 51,
+        "endLine": 36,
+        "endChar": 52
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8c25d9e_33f5a999",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "See comment in the other file, IMHO the container should be a multimap and the return value here shoudl be a an iterator pair.",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 24
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "944bf688_69096daf",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "nit casing, I\u0027d just call this: GetProcess",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 38
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f34761_aeffe0d4",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "ditto about naming GetString().\nAlso,  I\u0027d return a const char* here, not a std::string (I think at some point constructing those std::Strings one by one will be a bottleneck and we want a byte pool for those strings, where we keep only chars around)",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 41
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b99712_c79de872",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "Is this a unix process id? shouldn\u0027t that be a uint32_t?",
+      "range": {
+        "startLine": 133,
+        "startChar": 21,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da081d6_b95c75a5",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "a deque here is going to be overkill because Deque has a cost of at least 4k per entry.\nHere in most cases we\u0027ll have one entry per container.\nImho this should be a std::unordered_multimap\u003cuint32_t, UniquePid\u003e",
+      "range": {
+        "startLine": 133,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 41
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b94595bb_434ea705",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "I\u0027d also say that the UniquePid is also the index in this deque",
+      "range": {
+        "startLine": 135,
+        "startChar": 33,
+        "endLine": 135,
+        "endChar": 34
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "068eae04_291dc266",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T10:23:41Z",
+      "side": 1,
+      "message": "unique_processes_ (or unique_procs_)?",
+      "range": {
+        "startLine": 136,
+        "startChar": 27,
+        "endLine": 136,
+        "endChar": 43
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
