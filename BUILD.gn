@@ -231,7 +231,7 @@ if (build_with_chromium) {
   }
 }
 
-if (use_libfuzzer && !build_with_chromium) {
+if (use_libfuzzer) {
   group("fuzzers") {
     testonly = true
     deps = [
@@ -240,4 +240,48 @@ if (use_libfuzzer && !build_with_chromium) {
       "test:end_to_end_shared_memory_fuzzer",
     ]
   }
+}
+
+executable("profhd") {
+  deps = [
+    "gn:default_deps",
+    "src/base",
+    "src/ipc",
+  ]
+  sources = [
+    "profhd.cc",
+  ]
+  libs = [ "unwindstack" ]
+}
+
+template("fifoclient_template") {
+  executable(target_name) {
+    deps = [
+      "gn:default_deps",
+      "src/base",
+    ]
+    sources = [
+      "fifoclient.cc",
+    ]
+    forward_variables_from(invoker, "*")
+    if (defined(defines)) {
+      defines += [ "INSTANCE_NAME=\"$target_name\"" ]
+    } else {
+      defines = [ "INSTANCE_NAME=\"$target_name\"" ]
+    }
+  }
+}
+
+fifoclient_template("fifoclient_splice") {
+  defines = [ "USE_SPLICE" ]
+}
+
+fifoclient_template("fifoclient_splice_pagealign") {
+  defines = [
+    "USE_SPLICE",
+    "PAGE_ALIGN",
+  ]
+}
+
+fifoclient_template("fifoclient_nosplice") {
 }
