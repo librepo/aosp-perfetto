@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "c6b32e9c_2339e080",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T14:51:55Z",
+      "side": 1,
+      "message": "ahh right, in which case makes sense passing the length, but no strlen",
+      "parentUuid": "4f29a7dd_3e0605b4",
+      "range": {
+        "startLine": 89,
+        "startChar": 54,
+        "endLine": 89,
+        "endChar": 76
+      },
+      "revId": "62e84e13931d51a17d3ad089fa580645eb3b732f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bfe357a_2af07290",
         "filename": "src/trace_processor/trace_storage.cc",
         "patchSetId": 7
