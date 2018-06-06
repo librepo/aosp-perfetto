@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d4b1fb4_ff53f579",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T18:29:50Z",
+      "side": 1,
+      "message": "why this became uint64_t, size_t was correct.\n\nAlso I just realized that we shouldn\u0027t pass the length at all, just keep going until you find the null terminator. Otherwise that requires the caller to do a strlen in some occasions, which is overkill.",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "35622b7d4622c8dc913ee706fae31f695a295fe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04376fd4_5e041570",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-06T18:29:50Z",
+      "side": 1,
+      "message": "strncmp will avoid the malloc+free required to handle the std::string here.",
+      "range": {
+        "startLine": 67,
+        "startChar": 20,
+        "endLine": 67,
+        "endChar": 76
+      },
+      "revId": "35622b7d4622c8dc913ee706fae31f695a295fe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
