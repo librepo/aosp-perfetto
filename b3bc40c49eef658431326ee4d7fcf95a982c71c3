@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f34a5c54_d85cfddb",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-07T16:44:31Z",
+      "side": 1,
+      "message": "I think this variable should be named name_id to indicate you\u0027re not doing an expensive string comparision here.",
+      "range": {
+        "startLine": 64,
+        "startChar": 46,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "revId": "b3bc40c49eef658431326ee4d7fcf95a982c71c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd1193f_8daefcd6",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-07T16:44:31Z",
+      "side": 1,
+      "message": "This can become a for loop instead of a while.",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 9
+      },
+      "revId": "b3bc40c49eef658431326ee4d7fcf95a982c71c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ad6f33_af450b2b",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-07T16:44:31Z",
+      "side": 1,
+      "message": "z not s (sadly our code has to be American to conform to standard practice :\u0027()",
+      "range": {
+        "startLine": 97,
+        "startChar": 16,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "b3bc40c49eef658431326ee4d7fcf95a982c71c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d6a84ce_955be194",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-07T16:44:31Z",
+      "side": 1,
+      "message": "Can remove this and make this a reference.",
+      "range": {
+        "startLine": 160,
+        "startChar": 45,
+        "endLine": 163,
+        "endChar": 5
+      },
+      "revId": "b3bc40c49eef658431326ee4d7fcf95a982c71c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
