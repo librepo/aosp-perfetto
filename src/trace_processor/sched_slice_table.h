@@ -45,14 +45,7 @@ class SchedSliceTable {
     class NumericConstraints {
      public:
       bool Initialize(const Constraint& cs, sqlite3_value* value);
-      bool Matches(T value) {
-        if (value < min_value || (value == min_value && !min_equals)) {
-          return false;
-        } else if (value > max_value || (value == max_value && !max_equals)) {
-          return false;
-        }
-        return true;
-      }
+      bool Matches(T value);
 
      private:
       T min_value = std::numeric_limits<T>::min();
@@ -86,11 +79,11 @@ class SchedSliceTable {
   };
 
   SchedSliceTable(const TraceStorage* storage);
+  static sqlite3_module CreateModule();
 
   int BestIndex(sqlite3_index_info* index_info);
 
   int Open(sqlite3_vtab_cursor** ppCursor);
-  int Close(sqlite3_vtab_cursor* cursor);
 
  private:
   enum Column { kTimestamp = 0, kCpu = 1, kDuration = 2 };
