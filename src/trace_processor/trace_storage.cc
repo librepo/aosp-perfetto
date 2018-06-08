@@ -36,7 +36,10 @@ void TraceStorage::PushSchedSwitch(uint32_t cpu,
   // slice.
   if (prev->valid()) {
     uint64_t duration = timestamp - prev->timestamp;
-    cpu_events_[cpu].AddSlice(prev->timestamp, duration, prev->prev_thread_id);
+    cpu_events_[cpu].AddSlice(prev->timestamp, duration, prev->prev_pid,
+                              prev->prev_thread_name_id);
+  } else {
+    cpu_events_[cpu].InitalizeSlices(this);
   }
 
   // If the this events previous pid does not match the previous event's next
@@ -50,7 +53,7 @@ void TraceStorage::PushSchedSwitch(uint32_t cpu,
   prev->timestamp = timestamp;
   prev->prev_pid = prev_pid;
   prev->prev_state = prev_state;
-  prev->prev_thread_id = InternString(prev_comm, prev_comm_len);
+  prev->prev_thread_name_id = InternString(prev_comm, prev_comm_len);
   prev->next_pid = next_pid;
 }
 
@@ -63,16 +66,15 @@ void TraceStorage::PushProcess(uint32_t pid,
     UniquePid prev_upid = std::prev(pids_pair.second)->second;
     // If the previous process with the same pid also has the same name,
     // then no action needs to be taken.
-    exists =
-        GetString(unique_processes_[prev_upid].process_name) == process_name;
+    exists = GetString(unique_processes_[prev_upid].name_id) == process_name;
   }
 
   if (!exists) {
     pids_.emplace(pid, current_upid_++);
-    ProcessEntry new_process;
+    TaskInfo new_process;
     new_process.start_ns = 0;
     new_process.end_ns = 0;
-    new_process.process_name = InternString(process_name, process_name_len);
+    new_process.name_id = InternString(process_name, process_name_len);
     unique_processes_.emplace_back(new_process);
   }
 }

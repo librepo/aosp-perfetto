@@ -37,15 +37,47 @@ class TraceStorage {
   constexpr static size_t kMaxCpus = 128;
   // StringId is an offset into |string_pool_|.
   using StringId = size_t;
+  // UniqueTid is an offset into |unique_threads_|. This is necessary because
+  // Unix tids are reused and thus not guaranteed to be unique over a long
+  // period of time.
+  using UniqueTid = size_t;
 
   class SlicesPerCpu {
    public:
     inline void AddSlice(uint64_t start_ns,
                          uint64_t duration_ns,
+                         uint32_t tid,
                          StringId thread_name_id) {
       start_ns_.emplace_back(start_ns);
       durations_.emplace_back(duration_ns);
-      thread_names_.emplace_back(thread_name_id);
+
+      PERFETTO_DCHECK(storage_ != nullptr);
+
+      auto pair_it = storage_->tids_.equal_range(tid);
+      bool found = false;
+      // Iterate utids stored for the current tid until one with the same
+      // thread name is found.
+      for (auto it = pair_it.first; it != pair_it.second; ++it) {
+        UniqueTid utid = it->second;
+        if (storage_->unique_threads_[utid].name_id == thread_name_id) {
+          // Found the matching entry - store utid in sched_switch table.
+          utids_.emplace_back(utid);
+          found = true;
+          break;
+        }
+      }
+
+      if (!found) {
+        // No entries for the current tid and name exist.
+        // Assign a new utid and store it.
+        TaskInfo new_thread;
+        new_thread.name_id = thread_name_id;
+        new_thread.start_ns = start_ns;
+        storage_->unique_threads_.emplace_back(new_thread);
+        storage_->tids_.emplace(tid, storage_->current_utid_);
+        utids_.emplace_back(storage_->current_utid_);
+        storage_->current_utid_++;
+      }
     }
 
     size_t slice_count() const {
@@ -60,12 +92,18 @@ class TraceStorage {
       return durations_;
     }
 
+    const std::deque<UniqueTid>& utids() const { return utids_; }
+
+    void InitalizeSlices(TraceStorage* storage) { storage_ = storage; }
+
    private:
     // Each vector below has the same number of entries (the number of slices
     // in the trace for the CPU).
     std::deque<uint64_t> start_ns_;
     std::deque<uint64_t> durations_;
-    std::deque<StringId> thread_names_;
+    std::deque<UniqueTid> utids_;
+
+    TraceStorage* storage_;
   };
 
   struct Stats {
@@ -80,11 +118,11 @@ class TraceStorage {
   using UniqueProcessIterator =
       std::multimap<uint32_t, UniquePid>::const_iterator;
 
-  // Information about a unique process seen in a trace.
-  struct ProcessEntry {
+  // Information about a unique process or thread seen in a trace.
+  struct TaskInfo {
     uint64_t start_ns;
     uint64_t end_ns;
-    StringId process_name;
+    StringId name_id;
   };
 
   // Adds a sched slice for a given cpu.
@@ -112,22 +150,23 @@ class TraceStorage {
     return cpu_events_[cpu];
   }
 
-  const ProcessEntry& GetProcess(UniquePid upid) {
-    return unique_processes_[upid];
-  }
+  const TaskInfo& GetProcess(UniquePid upid) { return unique_processes_[upid]; }
+
+  const TaskInfo& GetThread(UniqueTid utid) { return unique_threads_[utid]; }
 
   const std::string& GetString(StringId id) { return string_pool_[id]; }
 
  private:
   using StringHash = uint32_t;
   UniquePid current_upid_ = 0;
+  UniqueTid current_utid_ = 0;
 
   struct SchedSwitchEvent {
     uint64_t cpu = 0;
     uint64_t timestamp = 0;
     uint32_t prev_pid = 0;
     uint32_t prev_state = 0;
-    StringId prev_thread_id = 0;
+    StringId prev_thread_name_id = 0;
     uint32_t next_pid = 0;
 
     bool valid() const { return timestamp != 0; }
@@ -157,7 +196,14 @@ class TraceStorage {
   std::multimap<uint32_t, UniquePid> pids_;
 
   // One entry for each UniquePid, with UniquePid as the index.
-  std::deque<ProcessEntry> unique_processes_;
+  std::deque<TaskInfo> unique_processes_;
+
+  // Each pid can have multiple UniquePid entries, a new UniqueTid is assigned
+  // each time a thread is seen in the trace.
+  std::multimap<uint32_t, UniqueTid> tids_;
+
+  // One entry for each UniquePid, with UniquePid as the index.
+  std::deque<TaskInfo> unique_threads_;
 };
 
 }  // namespace trace_processor
