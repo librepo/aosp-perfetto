@@ -48,6 +48,40 @@ TEST(TraceStorageTest, InsertSecondSched) {
 
   ASSERT_EQ(timestamps.size(), 1ul);
   ASSERT_EQ(timestamps[0], timestamp);
+  ASSERT_EQ(storage.GetThread(0).start_ns, timestamp);
+  ASSERT_EQ(std::string(storage.GetString(storage.GetThread(0).name_id)),
+            "process1");
+  ASSERT_EQ(storage.SlicesForCpu(cpu).utids().front(), 0);
+}
+
+TEST(TraceStorageTest, InsertThirdSched_SameThread) {
+  TraceStorage storage;
+
+  uint32_t cpu = 3;
+  uint64_t timestamp = 100;
+  uint32_t pid_1 = 2;
+  uint32_t prev_state = 32;
+  static const char kCommProc1[] = "process1";
+  static const char kCommProc2[] = "process2";
+  uint32_t pid_2 = 4;
+
+  const auto& timestamps = storage.SlicesForCpu(cpu).start_ns();
+  storage.PushSchedSwitch(cpu, timestamp, pid_1, prev_state, kCommProc1,
+                          sizeof(kCommProc1) - 1, pid_1);
+  ASSERT_EQ(timestamps.size(), 0);
+
+  storage.PushSchedSwitch(cpu, timestamp + 1, pid_1, prev_state, kCommProc1,
+                          sizeof(kCommProc2) - 1, pid_2);
+  storage.PushSchedSwitch(cpu, timestamp + 2, pid_2, prev_state, kCommProc2,
+                          sizeof(kCommProc2) - 1, pid_1);
+
+  ASSERT_EQ(timestamps.size(), 2ul);
+  ASSERT_EQ(timestamps[0], timestamp);
+  ASSERT_EQ(storage.GetThread(0).start_ns, timestamp);
+  ASSERT_EQ(storage.SlicesForCpu(cpu).utids().at(0),
+            storage.SlicesForCpu(cpu).utids().at(1));
+  ASSERT_EQ(storage.GetString(storage.GetThread(0).name_id),
+            storage.GetString(storage.GetThread(0).name_id));
 }
 
 TEST(TraceStorageTest, AddProcessEntry) {
@@ -68,8 +102,7 @@ TEST(TraceStorageTest, AddTwoProcessEntries_SamePid) {
   ASSERT_EQ(pair_it.first->second, 1);
   ASSERT_EQ(storage.GetProcess(0).end_ns, 2000);
   ASSERT_EQ(storage.GetProcess(1).start_ns, 2000);
-  ASSERT_EQ(storage.GetProcess(0).process_name,
-            storage.GetProcess(1).process_name);
+  ASSERT_EQ(storage.GetProcess(0).name_id, storage.GetProcess(1).name_id);
 }
 
 TEST(TraceStorageTest, AddTwoProcessEntries_DifferentPid) {
@@ -92,7 +125,7 @@ TEST(TraceStorageTest, UpidsForPid_NonExistantPid) {
 TEST(TraceStorageTest, AddProcessEntry_CorrectName) {
   TraceStorage storage;
   storage.AddProcessEntry(1, 1000, "test", 4);
-  ASSERT_EQ(storage.GetString(storage.GetProcess(0).process_name), "test");
+  ASSERT_EQ(storage.GetString(storage.GetProcess(0).name_id), "test");
 }
 
 }  // namespace
