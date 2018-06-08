@@ -54,6 +54,35 @@ void TraceStorage::PushSchedSwitch(uint32_t cpu,
   prev->next_pid = next_pid;
 }
 
+void TraceStorage::PushProcess(uint32_t pid,
+                               const char* process_name,
+                               size_t process_name_len) {
+  bool exists = false;
+  auto pids_pair = pids_.equal_range(pid);
+  if (pids_pair.first != pids_pair.second) {
+    UniquePid prev_upid = std::prev(pids_pair.second)->second;
+    // If the previous process with the same pid also has the same name,
+    // then no action needs to be taken.
+    exists =
+        GetString(unique_processes_[prev_upid].process_name) == process_name;
+  }
+
+  if (!exists) {
+    pids_.emplace(pid, current_upid_++);
+    ProcessEntry new_process;
+    new_process.start_ns = 0;
+    new_process.end_ns = 0;
+    new_process.process_name = InternString(process_name, process_name_len);
+    unique_processes_.emplace_back(new_process);
+  }
+}
+
+std::pair<TraceStorage::UniqueProcessIterator,
+          TraceStorage::UniqueProcessIterator>
+TraceStorage::UpidsForPid(uint32_t pid) {
+  return pids_.equal_range(pid);
+}
+
 TraceStorage::StringId TraceStorage::InternString(const char* data,
                                                   size_t length) {
   uint32_t hash = 0;
