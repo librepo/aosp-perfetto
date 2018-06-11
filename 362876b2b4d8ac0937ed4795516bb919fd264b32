@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90b9a3fc_a6369544",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T17:28:43Z",
+      "side": 1,
+      "message": "minor thing: i\u0027d move this into AsCursor",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 71
+      },
+      "revId": "362876b2b4d8ac0937ed4795516bb919fd264b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10952bb6_631d4608",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T17:28:43Z",
+      "side": 1,
+      "message": "I think what you want to say here is \"support ordering by other fields\"\notherwise this sounds like a NOTREACHED() which is not really the case",
+      "range": {
+        "startLine": 77,
+        "startChar": 22,
+        "endLine": 77,
+        "endChar": 60
+      },
+      "revId": "362876b2b4d8ac0937ed4795516bb919fd264b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f2d343a_68814909",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T17:28:43Z",
+      "side": 1,
+      "message": "given that this is called only here, I\u0027d probably inline the one statement (filter_state_ \u003d {};) here, reducing one hop when reading code",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 10
+      },
+      "revId": "362876b2b4d8ac0937ed4795516bb919fd264b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5462321e_eef89815",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T17:28:43Z",
+      "side": 1,
+      "message": "hmm this seems to duplicate code in Next().\nCan we somehow set the index to -1 (making it signed) and call Next() or something similar?",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 5
+      },
+      "revId": "362876b2b4d8ac0937ed4795516bb919fd264b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3579d033_5d34243d",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T17:28:43Z",
+      "side": 1,
+      "message": "why you can\u0027t initialize nexr_slice_cpu directly to filter_state_.per_cpu_state.size() instead of -1 and then doing it here?",
+      "range": {
+        "startLine": 231,
+        "startChar": 33,
+        "endLine": 232,
+        "endChar": 73
+      },
+      "revId": "362876b2b4d8ac0937ed4795516bb919fd264b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e4a394_a3c2d6d5",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T17:28:43Z",
+      "side": 1,
+      "message": "add a comment saying that:\n- this contains one outer entry for each xBestIndex call.\n- one inner entry for each constraint provided by each  xBestIndex call.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 48
+      },
+      "revId": "362876b2b4d8ac0937ed4795516bb919fd264b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
