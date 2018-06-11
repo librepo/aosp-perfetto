@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5a84faf_eda2bc04",
+        "filename": "ui/src/protos_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T17:21:12Z",
+      "side": 1,
+      "message": "aaaaa magic!",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "bdd2ccaff08e722f882e3a7636daa4ca757c586a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49946b1a_5f4419f2",
+        "filename": "ui/src/protos_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T17:21:12Z",
+      "side": 1,
+      "message": "stray space?",
+      "range": {
+        "startLine": 21,
+        "startChar": 19,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "bdd2ccaff08e722f882e3a7636daa4ca757c586a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
