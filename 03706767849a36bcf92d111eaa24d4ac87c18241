@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb231282_79f1a89f",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T18:47:20Z",
+      "side": 1,
+      "message": "add a static_assert to check the offsetof?",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 4
+      },
+      "revId": "03706767849a36bcf92d111eaa24d4ac87c18241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "441bde73_3fa8787a",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T18:47:20Z",
+      "side": 1,
+      "message": "is this deliberate (is it one-based)?",
+      "range": {
+        "startLine": 135,
+        "startChar": 58,
+        "endLine": 135,
+        "endChar": 77
+      },
+      "revId": "03706767849a36bcf92d111eaa24d4ac87c18241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94a28e40_34c06a9e",
+        "filename": "src/trace_processor/trace_database.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T18:47:20Z",
+      "side": 1,
+      "message": "I think that sqlite doesn\u0027t really care about size of integers (i.e. they are all up to 64 at the end). do we really need this?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "03706767849a36bcf92d111eaa24d4ac87c18241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d529865f_c56e2877",
+        "filename": "src/trace_processor/trace_database.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T18:47:20Z",
+      "side": 1,
+      "message": "just \"sched\" might be easier to type / query",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 42
+      },
+      "revId": "03706767849a36bcf92d111eaa24d4ac87c18241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d87372d8_d865ab52",
+        "filename": "src/trace_processor/trace_database.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T18:47:20Z",
+      "side": 1,
+      "message": "who deletes this?",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "03706767849a36bcf92d111eaa24d4ac87c18241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39bf40ee_983386d9",
+        "filename": "src/trace_processor/trace_database.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T18:47:20Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be default?\nAlso, what about strings?",
+      "range": {
+        "startLine": 107,
+        "startChar": 56,
+        "endLine": 107,
+        "endChar": 57
+      },
+      "revId": "03706767849a36bcf92d111eaa24d4ac87c18241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3fb91a1_372683a6",
+        "filename": "src/trace_processor/trace_database.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T18:47:20Z",
+      "side": 1,
+      "message": "make the while a for and move them to last part of the for?",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 32
+      },
+      "revId": "03706767849a36bcf92d111eaa24d4ac87c18241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ffb7c28_1c9da14a",
+        "filename": "src/trace_processor/trace_database.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T18:47:20Z",
+      "side": 1,
+      "message": "for naming consistency we used \"weak_this\", to make it explicit it\u0027s a weakptr",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 10
+      },
+      "revId": "03706767849a36bcf92d111eaa24d4ac87c18241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70216782_cf9e981d",
+        "filename": "src/trace_processor/trace_database.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T18:47:20Z",
+      "side": 1,
+      "message": "add a comment to describe what\u0027s the callback",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 69
+      },
+      "revId": "03706767849a36bcf92d111eaa24d4ac87c18241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7315e99f_5d852397",
+        "filename": "src/trace_processor/trace_database.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T18:47:20Z",
+      "side": 1,
+      "message": "add a comment to tell whether the result is one shot, or can be sharded across different callbacks if too big (I think eventually the latter, but maybe right now is a once callback?)",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 70
+      },
+      "revId": "03706767849a36bcf92d111eaa24d4ac87c18241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cfbeeef_b5c9e334",
+        "filename": "src/trace_processor/trace_database.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T18:47:20Z",
+      "side": 1,
+      "message": "// keep first + add static_assert?",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 25
+      },
+      "revId": "03706767849a36bcf92d111eaa24d4ac87c18241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7645b2a_cd22483c",
+        "filename": "src/trace_processor/trace_database.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-11T18:47:20Z",
+      "side": 1,
+      "message": "add \"// keep last\"",
+      "range": {
+        "startLine": 51,
+        "startChar": 51,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "03706767849a36bcf92d111eaa24d4ac87c18241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
