@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "330f466d_a39b9983",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-11T17:48:50Z",
+      "side": 1,
+      "message": "Solved.",
+      "parentUuid": "2b63acc5_52b6aff6",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "b6f0f6ee1c17c0e3120ff78f2a15d0f1e21af307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d4eb6b2_ae4be9af",
         "filename": "src/trace_processor/sched_slice_table.cc",
         "patchSetId": 10
@@ -93,6 +117,30 @@
       "revId": "b6f0f6ee1c17c0e3120ff78f2a15d0f1e21af307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5f65f59_3bd27e04",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-11T17:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db4c3abc_9424fc01",
+      "range": {
+        "startLine": 263,
+        "startChar": 5,
+        "endLine": 272,
+        "endChar": 0
+      },
+      "revId": "b6f0f6ee1c17c0e3120ff78f2a15d0f1e21af307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
