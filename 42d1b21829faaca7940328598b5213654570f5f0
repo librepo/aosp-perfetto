@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71fb57f0_862c5d79",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-11T17:27:26Z",
+      "side": 1,
+      "message": "Can merge these two lines into one:\nutids_.emplace_back(storage_-\u003ecurrent_utid++);",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 34
+      },
+      "revId": "42d1b21829faaca7940328598b5213654570f5f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc77c1f8_c4c53b1e",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-11T17:27:26Z",
+      "side": 1,
+      "message": "These should be below the structs + methods with the other member variables.",
+      "range": {
+        "startLine": 160,
+        "startChar": 30,
+        "endLine": 163,
+        "endChar": 0
+      },
+      "revId": "42d1b21829faaca7940328598b5213654570f5f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
