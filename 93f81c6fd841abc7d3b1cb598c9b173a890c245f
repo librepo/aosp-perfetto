@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3df7e1b8_e4984f4e",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-11T17:18:45Z",
+      "side": 1,
+      "message": "This may work with tests but will break badly when using protobufs. This is because \u003d\u003d will implicitly call the std::string constructor with process_name which expects a null terminated string. However, as we\u0027ve discussed, process_name is not null terminated but length terminated so this comparision will never be true for protobuf strings.\n\nWhat you need instead is something like this:\nexists \u003d strncmp(GetString(unique_processes_[prev_upid].process_name).c_str(), process_name, process_name_len)",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 77
+      },
+      "revId": "93f81c6fd841abc7d3b1cb598c9b173a890c245f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "048b205c_e53db692",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-11T17:18:45Z",
+      "side": 1,
+      "message": "Put these with the other using at the top (matches style guide which says order is: using -\u003e class -\u003e methods -\u003e members in a header file)",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 57
+      },
+      "revId": "93f81c6fd841abc7d3b1cb598c9b173a890c245f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87748595_44df761f",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-11T17:18:45Z",
+      "side": 1,
+      "message": "Change this to process_name_id to be clear it is an id and not a std::string.",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 25
+      },
+      "revId": "93f81c6fd841abc7d3b1cb598c9b173a890c245f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
