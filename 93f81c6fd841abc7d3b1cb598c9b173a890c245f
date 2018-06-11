@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02c6683b_956c4862",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-11T17:20:44Z",
+      "side": 1,
+      "message": "I got the code line slightly wrong (forgot the \u003d\u003d 0)\n\nSo:\nexists \u003d strncmp(GetString(unique_processes_[prev_upid].process_name).c_str(), process_name, process_name_len) \u003d\u003d 0;\n\nP.s. (side note) for performance sake as well, strncmp will be more efficient than calling \u003d\u003d using std::string as it saves an allocation + copy + deallocation for std::string with process_name.",
+      "parentUuid": "3df7e1b8_e4984f4e",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 77
+      },
+      "revId": "93f81c6fd841abc7d3b1cb598c9b173a890c245f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "048b205c_e53db692",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 18
