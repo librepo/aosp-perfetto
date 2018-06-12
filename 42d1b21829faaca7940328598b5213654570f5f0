@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4647d738_24b53e61",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-12T16:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f92146c9_7e4cfcb6",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "42d1b21829faaca7940328598b5213654570f5f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36189b6f_64e11d4a",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-12T06:36:29Z",
       "side": 1,
       "message": "I think we should keep also the pid (the tgid for the thread\u0027s pid) into account.\nA TID can re-appear within another process.\nE.g., you can have\n\n@T\u003d0\n\n// process 1\nPID\u003dTID\u003d1000\n  TID\u003d1001\n  TID\u003d1002\n\n// process 2\nPID\u003dTID\u003d2000\n  TID\u003d2001\n \n\nthen @T\u003d1\n\n// process 2\nPID\u003dTID\u003d2000\n  TID\u003d2001\n  TID\u003d1002\n\ni.e. 1002 dies, then TID 1002 is recycled when creating a new thread withint another process",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 72
+      },
+      "revId": "42d1b21829faaca7940328598b5213654570f5f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfa04e4c_788d1da1",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-12T16:41:17Z",
+      "side": 1,
+      "message": "Yeah I wondered about that. But is it likely to reappear with the same name?\n\nThe tgid info only can be retrieved from the thread packet. Currently the thread info for a certain tid will only be outputted once anyway, so we will only know one tgid for each thread.\n\nIn the future, let\u0027s imagine we will be smarter and output the thread info  again when it changes name/changes tgid. \nI talked to Lalit and he made me realise that we will never have a thread with the same tid + name but a different tgid in the same thread packet because our code just can\u0027t work like that. We only read the thread info once after we have seen a bunch of sched events.\nBut for the case that the tgid changes in a different packet, the situation you mentioned could happen in the future.\n\nThe plan was to process the sched slices before the process/thread packet because that\u0027s the order that they come in and the order that makes the most sense I think, because we can retrieve the timestamps from the sched slice events for the process/thread table and don\u0027t have to back fill them later. If a previous utid has a upid assigned to it, then it is from a previous packet and there is a chance the tgid for the current thread is different. But we don\u0027t know the tgid/upid for the current thread until we have read the thread_info packet for this lot of sched_slices. \n\nI was trying to avoid having to go back through any of the packets but it is starting to seem like whichever order I process them in, there is always something we need first. So I may end up needing to say read the thread info first and then go back and add the upid once I have the process info... I will think about this a little more.",
+      "parentUuid": "36189b6f_64e11d4a",
       "range": {
         "startLine": 62,
         "startChar": 7,
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "58941911_2d7b0735",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-12T16:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71fb57f0_862c5d79",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 34
+      },
+      "revId": "42d1b21829faaca7940328598b5213654570f5f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acd3d784_2ca6054e",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-12T16:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51f90d36_45404a2e",
+      "range": {
+        "startLine": 79,
+        "startChar": 18,
+        "endLine": 79,
+        "endChar": 30
+      },
+      "revId": "42d1b21829faaca7940328598b5213654570f5f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc77c1f8_c4c53b1e",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 8
@@ -114,6 +210,30 @@
       "revId": "42d1b21829faaca7940328598b5213654570f5f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7227ebf_73a9df84",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-12T16:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc77c1f8_c4c53b1e",
+      "range": {
+        "startLine": 160,
+        "startChar": 30,
+        "endLine": 163,
+        "endChar": 0
+      },
+      "revId": "42d1b21829faaca7940328598b5213654570f5f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
