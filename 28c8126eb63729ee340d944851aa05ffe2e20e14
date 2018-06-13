@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "510c2026_4449fc69",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-13T14:08:41Z",
+      "side": 1,
+      "message": "In Field, can we add a method uint32_t size_as_uint32() and change all casts in the class of this to use that method? Looks like this method is going to be called a lot and best to make it readable if that\u0027s the case.",
+      "range": {
+        "startLine": 106,
+        "startChar": 20,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "28c8126eb63729ee340d944851aa05ffe2e20e14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
