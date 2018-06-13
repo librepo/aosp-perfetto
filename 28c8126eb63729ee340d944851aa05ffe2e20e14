@@ -22,6 +22,30 @@
       "revId": "28c8126eb63729ee340d944851aa05ffe2e20e14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fbc7712_d36a61c6",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-13T14:39:03Z",
+      "side": 1,
+      "message": "Done. Hopefully that is what you meant!",
+      "parentUuid": "510c2026_4449fc69",
+      "range": {
+        "startLine": 106,
+        "startChar": 20,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "28c8126eb63729ee340d944851aa05ffe2e20e14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
