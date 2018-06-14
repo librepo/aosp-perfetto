@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f50749af_2835ac25",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-14T16:04:15Z",
+      "side": 1,
+      "message": "I think that the real thing to fix is that ParsePacket should take a size_t",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "e27879588efddc1a7731c5ca74d7b353c11b03d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bc5d082_9157c337",
+        "filename": "src/trace_processor/trace_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-14T16:04:15Z",
+      "side": 1,
+      "message": "imho the problem is here, all these methods should take a size_t (sorry didn\u0027t realize before).\nuint32_t is always castable to size_t, the opposite is not true on 64 bit archs.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "e27879588efddc1a7731c5ca74d7b353c11b03d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
