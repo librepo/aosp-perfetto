@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89d8ab24_7ea5b16e",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-19T14:49:58Z",
+      "side": 1,
+      "message": "do we have a DCHECK to cover this case? or we cannot tell?",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "9bbd97fda571835dca5dfd725db8016c002a9d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d5a989f_ee6abefa",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-19T14:49:58Z",
+      "side": 1,
+      "message": "we don\u0027t seem to make any use of this. Remove all the parsing code and add a TODO if that\u0027s the case, or use it otherwise and expose in the vtable.\nParsing and leaving dying here is going to geenrate a compiler error in some builds (and also, as a general principle, we shouldn\u0027t have code that does nothing).",
+      "range": {
+        "startLine": 140,
+        "startChar": 11,
+        "endLine": 140,
+        "endChar": 15
+      },
+      "revId": "9bbd97fda571835dca5dfd725db8016c002a9d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53be54cb_a72f7360",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-19T14:49:58Z",
+      "side": 1,
+      "message": "this can be a repeated field if the cmdline is non empty.\nIf that is the case you want only the first part, not the last.\nI.e. if you have [\"com.google.app\", \"--help\"] you want here com.google.app instead you are getting --help. \nAlso plz add a test for this case.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 38
+      },
+      "revId": "9bbd97fda571835dca5dfd725db8016c002a9d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
