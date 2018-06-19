@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "32cffef1_dcb5d678",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-19T16:04:52Z",
+      "side": 1,
+      "message": "Yup exactly!",
+      "parentUuid": "977c5dca_462ae294",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "9bbd97fda571835dca5dfd725db8016c002a9d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d5a989f_ee6abefa",
         "filename": "src/trace_processor/trace_parser.cc",
         "patchSetId": 6
