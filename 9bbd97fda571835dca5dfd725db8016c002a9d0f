@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7896a05_ccf1d212",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-19T14:53:33Z",
+      "side": 1,
+      "message": "We can add one using a boolean I guess. I think it may be worth adding.",
+      "parentUuid": "89d8ab24_7ea5b16e",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "9bbd97fda571835dca5dfd725db8016c002a9d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d5a989f_ee6abefa",
         "filename": "src/trace_processor/trace_parser.cc",
         "patchSetId": 6
