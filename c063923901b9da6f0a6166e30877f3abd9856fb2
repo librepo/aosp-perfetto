@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02f4ce31_7f5b7dc8",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-19T14:51:47Z",
+      "side": 1,
+      "message": "I think we should just CHECK this to prevent silent failures in the future.",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "c063923901b9da6f0a6166e30877f3abd9856fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecb0cc04_ff6d3f99",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-19T14:51:47Z",
+      "side": 1,
+      "message": "Ditto above.",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "c063923901b9da6f0a6166e30877f3abd9856fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e43546_8f506b3e",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-19T14:51:47Z",
+      "side": 1,
+      "message": "nit: As in other CL, new line before this.",
+      "range": {
+        "startLine": 49,
+        "startChar": 62,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "c063923901b9da6f0a6166e30877f3abd9856fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
