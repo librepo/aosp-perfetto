@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6115e30e_7be8a02e",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-19T16:20:20Z",
+      "side": 1,
+      "message": "Ahhhh I misread this code. What I was thinking was that there was more than one tid in the range. Right now we consider that an error and we should crash.\nWhat I intended was:\nPERFETTO_CHECK(std::distance(tids_pair.first, tids_pair.second) \u003c\u003d 1);",
+      "parentUuid": "a16d86c5_666d2009",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "c063923901b9da6f0a6166e30877f3abd9856fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecb0cc04_ff6d3f99",
         "filename": "src/trace_processor/trace_storage.cc",
         "patchSetId": 3
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "This one is less good. This means we have a thread but no information about it\u0027s matching parent process. This would likely mean a bug because the parent process info should be in the same packet as the thread. But again I don\u0027t think we need to crash?",
       "parentUuid": "ecb0cc04_ff6d3f99",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "c063923901b9da6f0a6166e30877f3abd9856fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4168d6b_c2d1979d",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-19T16:20:20Z",
+      "side": 1,
+      "message": "Dittuo above.",
+      "parentUuid": "11118a95_21495a50",
       "range": {
         "startLine": 91,
         "startChar": 9,
