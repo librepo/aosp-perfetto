@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d113962_2e7461e7",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-19T14:44:09Z",
+      "side": 1,
+      "message": "isn\u0027t this just an \"} else {\"?\nnot sure the |exists| brings any value",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "3383b4263455b4473ccee4d60940f22ce779fc06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6ada94a_f31b9575",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-19T14:44:09Z",
+      "side": 1,
+      "message": "isn\u0027t this just storage_-\u003eunique_threads_.size(), do we need an extra tracking variable?",
+      "range": {
+        "startLine": 81,
+        "startChar": 37,
+        "endLine": 81,
+        "endChar": 60
+      },
+      "revId": "3383b4263455b4473ccee4d60940f22ce779fc06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece18f64_2697af38",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-19T14:44:09Z",
+      "side": 1,
+      "message": "just realized now but these should be zero initialized (just adding \"\u003d 0;\" should be fine)",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "3383b4263455b4473ccee4d60940f22ce779fc06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
