@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d999ed3_d46cbeca",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-19T15:20:38Z",
+      "side": 1,
+      "message": "You\u0027re right. This was left over from previous logic that required it.",
+      "parentUuid": "6d113962_2e7461e7",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "3383b4263455b4473ccee4d60940f22ce779fc06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6ada94a_f31b9575",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 16
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1f0fdb2e_5f1c72df",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-19T15:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6ada94a_f31b9575",
+      "range": {
+        "startLine": 81,
+        "startChar": 37,
+        "endLine": 81,
+        "endChar": 60
+      },
+      "revId": "3383b4263455b4473ccee4d60940f22ce779fc06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ece18f64_2697af38",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 16
@@ -68,6 +116,30 @@
       "revId": "3383b4263455b4473ccee4d60940f22ce779fc06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "581c3d28_107de030",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-19T15:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ece18f64_2697af38",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "3383b4263455b4473ccee4d60940f22ce779fc06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
