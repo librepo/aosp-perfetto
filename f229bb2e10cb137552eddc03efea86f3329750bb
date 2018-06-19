@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7b8c592_83fa068c",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-19T14:19:56Z",
+      "side": 1,
+      "message": "I\u0027d probably be a little bit more conservative and:\n\nwhile(end \u003e start \u0026\u0026 s[end - 1] \u003d\u003d \u0027\\n\u0027)\n  end--;",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 15
+      },
+      "revId": "f229bb2e10cb137552eddc03efea86f3329750bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
