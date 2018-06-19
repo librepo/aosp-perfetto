@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "977c5dca_462ae294",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-19T16:02:27Z",
+      "side": 1,
+      "message": "Is that what you meant?",
+      "parentUuid": "d7896a05_ccf1d212",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "9bbd97fda571835dca5dfd725db8016c002a9d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d5a989f_ee6abefa",
         "filename": "src/trace_processor/trace_parser.cc",
         "patchSetId": 6
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "891bceb4_63e872fa",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-19T16:02:27Z",
+      "side": 1,
+      "message": "I don\u0027t think we need it in the vtable (at least at this point?) so I\u0027ve removed it.",
+      "parentUuid": "7d5a989f_ee6abefa",
+      "range": {
+        "startLine": 140,
+        "startChar": 11,
+        "endLine": 140,
+        "endChar": 15
+      },
+      "revId": "9bbd97fda571835dca5dfd725db8016c002a9d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53be54cb_a72f7360",
         "filename": "src/trace_processor/trace_parser.cc",
         "patchSetId": 6
@@ -92,6 +140,30 @@
       "revId": "9bbd97fda571835dca5dfd725db8016c002a9d0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "602e664d_fccfd721",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-19T16:02:27Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "53be54cb_a72f7360",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 38
+      },
+      "revId": "9bbd97fda571835dca5dfd725db8016c002a9d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
