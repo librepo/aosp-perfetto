@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05d301ba_0a01dbad",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-19T09:41:33Z",
+      "side": 1,
+      "message": "IMHO is jsut cleaner to do, above:\n\nif (prev-\u003evalid() \u0026\u0026 prev_pid !\u003d 0 /* Idle process (swapper/N) */) {\n\n}",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "e48123aa925e7beb95045e05f78043ecf7af4a92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
