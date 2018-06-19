@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfb9eba9_4cd97fa4",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-19T14:58:50Z",
+      "side": 1,
+      "message": "these need\n1) comments\n2) some better name :)\n\nindex_into_indices is a bit of a puzzle. How about\nvector\u003c...\u003e sorted_row_ids_\nsize_t last_row_id_;\n\nAlso this should be a uint32_t (not sure we are going to deal with more than 4B events).\nMaybe add a CHECK in case we overflow when you populate that, so we remember :)",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 47
+      },
+      "revId": "e8e9177be4b8c03e9047bd576872fb9c3639b100",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ee29ae_5e4733c3",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-19T14:58:50Z",
+      "side": 1,
+      "message": "can we make this positive (IsNextCpuValid()) and ! the caller?\nNot a huge fan of negative logic",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "e8e9177be4b8c03e9047bd576872fb9c3639b100",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c4fd86_0afbe9f4",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-19T14:58:50Z",
+      "side": 1,
+      "message": "add a DCHECK \u003c size()",
+      "range": {
+        "startLine": 110,
+        "startChar": 39,
+        "endLine": 110,
+        "endChar": 40
+      },
+      "revId": "e8e9177be4b8c03e9047bd576872fb9c3639b100",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d22189c9_3e75655b",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-19T14:58:50Z",
+      "side": 1,
+      "message": "thought for the future, I wonder if this should be simply a std::vector\u003cbool\u003e with a bit per cpu (i.e. instead of storing the constraint, compute them and store the resulting bitmap)",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 52
+      },
+      "revId": "e8e9177be4b8c03e9047bd576872fb9c3639b100",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
