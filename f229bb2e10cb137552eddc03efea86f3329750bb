@@ -22,6 +22,30 @@
       "revId": "f229bb2e10cb137552eddc03efea86f3329750bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "323e6e56_bac5ef8e",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-20T09:57:51Z",
+      "side": 1,
+      "message": "Done, Thanks!",
+      "parentUuid": "b7b8c592_83fa068c",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 15
+      },
+      "revId": "f229bb2e10cb137552eddc03efea86f3329750bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
