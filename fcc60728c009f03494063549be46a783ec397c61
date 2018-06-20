@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff9cd046_36093991",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-20T15:59:55Z",
+      "side": 1,
+      "message": "nit: add an*",
+      "revId": "fcc60728c009f03494063549be46a783ec397c61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f588e1e8_3562f0df",
+        "filename": "gn/standalone/wasm_typescript_declaration.d.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-20T15:59:55Z",
+      "side": 1,
+      "message": "TIL typescript merges declarations with the same name. Very cool.",
+      "revId": "fcc60728c009f03494063549be46a783ec397c61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "016a4ce5_02188032",
+        "filename": "ui/rollup.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-20T15:59:55Z",
+      "side": 1,
+      "message": "nit: Put this comment above the line with \u0027ignore\u0027 (line 16) below?",
+      "revId": "fcc60728c009f03494063549be46a783ec397c61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
