@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc1a6935_e698128a",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-20T11:38:04Z",
+      "side": 1,
+      "message": "purely for documentation purposes I think that if you make this N \u003d kMaxCpus it becomes slightly more readable (if not possible ignore this comment)",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "afcd9b8eabfd3192984ee32bd0ef7e0a7df009f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5769331e_4d1adcd7",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-20T11:38:04Z",
+      "side": 1,
+      "message": "isn\u0027t desc ? 1 : -1 a bit more readable? (same below)",
+      "range": {
+        "startLine": 103,
+        "startChar": 11,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "afcd9b8eabfd3192984ee32bd0ef7e0a7df009f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd777bca_972f1526",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-20T11:38:04Z",
+      "side": 1,
+      "message": "some comments to explains these might help",
+      "range": {
+        "startLine": 110,
+        "startChar": 34,
+        "endLine": 115,
+        "endChar": 43
+      },
+      "revId": "afcd9b8eabfd3192984ee32bd0ef7e0a7df009f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3fe5213_04994091",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-20T11:38:04Z",
+      "side": 1,
+      "message": "add a comment plz to explain when it\u0027s used and what it does",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 46
+      },
+      "revId": "afcd9b8eabfd3192984ee32bd0ef7e0a7df009f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b28e767_c12473b3",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-20T11:38:04Z",
+      "side": 1,
+      "message": "nit:remove this empty newline",
+      "revId": "afcd9b8eabfd3192984ee32bd0ef7e0a7df009f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a02396_177c3fa9",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-20T11:38:04Z",
+      "side": 1,
+      "message": "this part is not immediately obvious to me, can you add a comment plz?",
+      "range": {
+        "startLine": 362,
+        "startChar": 7,
+        "endLine": 364,
+        "endChar": 7
+      },
+      "revId": "afcd9b8eabfd3192984ee32bd0ef7e0a7df009f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2f803cd_035ac835",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-20T11:38:04Z",
+      "side": 1,
+      "message": "doesn\u0027t seem used her?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "afcd9b8eabfd3192984ee32bd0ef7e0a7df009f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cf95362_5bcecf3d",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-20T11:38:04Z",
+      "side": 1,
+      "message": "unused given that is defined below?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "afcd9b8eabfd3192984ee32bd0ef7e0a7df009f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c22eaaf_15ca7fe1",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-06-20T11:38:04Z",
+      "side": 1,
+      "message": "minor thing but I think this still counts as trivial accessor -\u003e next_row_id()",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "afcd9b8eabfd3192984ee32bd0ef7e0a7df009f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
