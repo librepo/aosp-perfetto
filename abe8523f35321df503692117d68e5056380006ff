@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c3ba274_3db20277",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-21T14:07:33Z",
+      "side": 1,
+      "message": "Naming is a bit confusing. These are cur (even though they use next_cpu_) and the ones below are just slices and row?",
+      "revId": "abe8523f35321df503692117d68e5056380006ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a04fe5f_f603684e",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-21T14:07:33Z",
+      "side": 1,
+      "message": "Perhaps add a comment for this method",
+      "revId": "abe8523f35321df503692117d68e5056380006ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
