@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "eab296e2_628bd0c1",
+        "filename": "gn/standalone/wasm_typescript_declaration.d.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-22T13:51:00Z",
+      "side": 1,
+      "message": "ts is pretty neat \u003dD",
+      "parentUuid": "f588e1e8_3562f0df",
+      "revId": "fcc60728c009f03494063549be46a783ec397c61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "016a4ce5_02188032",
         "filename": "ui/rollup.config.js",
         "patchSetId": 1
@@ -50,6 +68,24 @@
       "revId": "fcc60728c009f03494063549be46a783ec397c61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3392625a_92472271",
+        "filename": "ui/rollup.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-22T13:51:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "016a4ce5_02188032",
+      "revId": "fcc60728c009f03494063549be46a783ec397c61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
