@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6479869_040e770e",
+        "filename": "ui/config/ui_unittests_template",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-22T16:33:52Z",
+      "side": 1,
+      "message": "Just curious: why are we limiting this to 99, as opposed to just saying ${@:1}?",
+      "revId": "bd379b8d52f3557115b99dadb96a1061a775e174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
