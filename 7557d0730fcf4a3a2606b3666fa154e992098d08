@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "410deb66_5b9fdd07",
+        "filename": "src/trace_processor/sched_slice_table_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-22T12:54:54Z",
+      "side": 1,
+      "message": "I just noticed this \u0027foo\u0027. Seems to be in a couple of files - maybe a find/replace mistake? Also a nit - but I think the licenses for new files should be 2018 right?",
+      "revId": "7557d0730fcf4a3a2606b3666fa154e992098d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
