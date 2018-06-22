@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7af2c3c2_2b81756c",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-06-22T15:17:21Z",
+      "side": 0,
+      "message": "I think Hector just added these casts (see https://android-review.googlesource.com/c/platform/external/perfetto/+/708807) because on Android size_t !\u003d uint64_t for 32 bit.",
+      "range": {
+        "startLine": 104,
+        "startChar": 21,
+        "endLine": 104,
+        "endChar": 69
+      },
+      "revId": "0212faf7c41ebfff03917d309bd57085cf4af9b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
