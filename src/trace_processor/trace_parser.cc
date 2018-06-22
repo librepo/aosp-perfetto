@@ -100,13 +100,11 @@ void TraceParser::ParseProcessTree(const uint8_t* data, size_t length) {
     switch (fld.id) {
       case protos::ProcessTree::kProcessesFieldNumber:
         PERFETTO_DCHECK(!parsed_thread_packet);
-        ParseProcess(fld.length_limited.data,
-                     static_cast<size_t>(fld.length_limited.length));
+        ParseProcess(fld.length_limited.data, fld.length_limited.length);
         break;
       case protos::ProcessTree::kThreadsFieldNumber:
         parsed_thread_packet = true;
-        ParseThread(fld.length_limited.data,
-                    static_cast<size_t>(fld.length_limited.length));
+        ParseThread(fld.length_limited.data, fld.length_limited.length);
         break;
       default:
         break;
@@ -119,8 +117,6 @@ void TraceParser::ParseThread(const uint8_t* data, size_t length) {
   ProtoDecoder decoder(data, length);
   uint32_t tid = 0;
   uint32_t tgid = 0;
-  const char* thread_name = nullptr;
-  size_t thread_name_len = 0;
   for (auto fld = decoder.ReadField(); fld.id != 0; fld = decoder.ReadField()) {
     switch (fld.id) {
       case protos::ProcessTree::Thread::kTidFieldNumber:
@@ -129,15 +125,11 @@ void TraceParser::ParseThread(const uint8_t* data, size_t length) {
       case protos::ProcessTree::Thread::kTgidFieldNumber:
         tgid = fld.as_uint32();
         break;
-      case protos::ProcessTree::Thread::kNameFieldNumber:
-        thread_name = fld.as_char_ptr();
-        thread_name_len = fld.size();
-        break;
       default:
         break;
     }
   }
-  // TODO(taylori): Store the thread.
+  storage_->MatchThreadToProcess(tid, tgid);
 
   PERFETTO_DCHECK(decoder.IsEndOfBuffer());
 }
