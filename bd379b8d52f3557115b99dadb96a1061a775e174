@@ -16,6 +16,24 @@
       "revId": "bd379b8d52f3557115b99dadb96a1061a775e174",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a1e5c34_9a2cb3d8",
+        "filename": "ui/config/ui_unittests_template",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-25T09:44:30Z",
+      "side": 1,
+      "message": "Ah, my bash-fu is weak, that it much better, thanks!",
+      "parentUuid": "b6479869_040e770e",
+      "revId": "bd379b8d52f3557115b99dadb96a1061a775e174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
