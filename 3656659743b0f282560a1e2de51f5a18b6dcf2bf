@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10c75f1c_aeacaa2d",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-27T17:30:04Z",
+      "side": 1,
+      "message": "nit: Some one line ifs have the {} and some don\u0027t in this file, either is fine but it should probably be consistent.",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 208,
+        "endChar": 5
+      },
+      "revId": "3656659743b0f282560a1e2de51f5a18b6dcf2bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
