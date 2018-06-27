@@ -16,6 +16,24 @@
       "revId": "9862cd5580c27d940458cacc9d5a52b82043acb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f84a6da_75332e9f",
+        "filename": "ui/src/tracks/cpu-slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-27T17:13:49Z",
+      "side": 1,
+      "message": "Thanks, did not know this.",
+      "parentUuid": "a5d58df7_2c9ba7bd",
+      "revId": "9862cd5580c27d940458cacc9d5a52b82043acb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
