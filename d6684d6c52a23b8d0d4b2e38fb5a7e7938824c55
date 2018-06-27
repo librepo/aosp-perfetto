@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d073eba_e151fb0f",
+        "filename": "ui/src/base/deferred.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-27T14:07:24Z",
+      "side": 1,
+      "message": "nit: extra space after extends.",
+      "revId": "d6684d6c52a23b8d0d4b2e38fb5a7e7938824c55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9384a53_9c04e2eb",
+        "filename": "ui/src/base/deferred_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-27T14:07:24Z",
+      "side": 1,
+      "message": "nit: Delete console.log",
+      "revId": "d6684d6c52a23b8d0d4b2e38fb5a7e7938824c55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
