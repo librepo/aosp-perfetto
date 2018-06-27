@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "585a2af1_621e4fb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-27T17:52:18Z",
+      "side": 1,
+      "message": "ultra-nit: the first line in the commit message should be imperative/present tense:\n\ne.g.: Create directory structure\n\n(also no need for a full stop)\nhttps://git.kernel.org/pub/scm/git/git.git/tree/Documentation/SubmittingPatches?id\u003dHEAD#n133",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "4761d194d34d91eef57234802876084987abb218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
