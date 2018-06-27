@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d43f43c_eca6f550",
+        "filename": "ui/src/base/deferred_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-27T16:19:27Z",
+      "side": 1,
+      "message": "nit: Wouldn\u0027t it be more useful to test resolving after the callbacks have been set? Here we don\u0027t know if the deferred.then() callback is called before or after the defer has been resolved. Is this better?\nexpect(i).toBe(0);\ndeferred.resolve();\nexpect(i).toBe(1);",
+      "revId": "4e5e8bb138d6c36e141b58c8f6e5cb3138109174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
