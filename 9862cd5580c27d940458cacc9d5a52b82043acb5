@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5d58df7_2c9ba7bd",
+        "filename": "ui/src/tracks/cpu-slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-27T16:53:24Z",
+      "side": 1,
+      "message": "Could we keep the names to snake case (foo_bar/) rather than dash case (foo-bar/).\nI know it is not very idiomatic for js components but g3 has a restriction against BUILD files with dashes in the path so it\u0027s going to be a pain if we ever import this to g3.",
+      "revId": "9862cd5580c27d940458cacc9d5a52b82043acb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
