@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "28557b97_5baaac31",
+        "filename": "ui/src/engine/wasm_engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-28T18:50:21Z",
+      "side": 1,
+      "message": "nit: \"separate\"",
+      "range": {
+        "startLine": 35,
+        "startChar": 65,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a260c82_94f68395",
         "filename": "ui/src/init_wasm.ts",
         "patchSetId": 1
