@@ -1,0 +1,10 @@
+Code-Review+2: Deepanjan Roy <dproy@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Verified+1: Deepanjan Roy <dproy@google.com>
+Verified+1: Hector Dearman <hjd@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Micha Schwab <michaschwab@google.com>
+Submitted-at: Thu, 28 Jun 2018 15:04:47 +0000
+Reviewed-on: https://android-review.googlesource.com/710870
+Project: platform/external/perfetto
+Branch: refs/heads/master
