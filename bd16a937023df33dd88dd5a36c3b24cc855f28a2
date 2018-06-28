@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46d59b27_6849d71e",
+        "filename": "ui/config/headless_teardown.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T12:41:22Z",
+      "side": 0,
+      "message": "wow...\n\nDid really this work? Or did I just not try it properly",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "bd16a937023df33dd88dd5a36c3b24cc855f28a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

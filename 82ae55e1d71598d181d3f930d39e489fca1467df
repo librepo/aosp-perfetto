@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b8e2eeb_b78835a5",
+        "filename": "ui/PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T12:41:22Z",
+      "side": 1,
+      "message": "Is it possible to combine this with the rest of the PRESUBMITs? (https://cs.corp.google.com/android/external/perfetto/PRESUBMIT.py) if possible that might be better.\n\nDoes this get invoked if you do git cl presubmit in the root directory?",
+      "revId": "82ae55e1d71598d181d3f930d39e489fca1467df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60092bd_f3ab7fd5",
+        "filename": "ui/PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T12:41:22Z",
+      "side": 1,
+      "message": "We might need to do [\u0027ui/node\u0027, ...] to be sure we get the vendored version of node",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "82ae55e1d71598d181d3f930d39e489fca1467df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "071aea2f_3ca56ad7",
+        "filename": "ui/google.tslint.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T12:41:22Z",
+      "side": 1,
+      "message": "I think if this is not a direct copy of the real google.tslint.json it might be better to just inline it into the tslint.json, having it separate will probably only add confusion when someone tries to update it later, what do you think?",
+      "revId": "82ae55e1d71598d181d3f930d39e489fca1467df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
