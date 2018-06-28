@@ -204,6 +204,30 @@
     },
     {
       "key": {
+        "uuid": "0bfa7956_39d5ba23",
+        "filename": "ui/src/frontend/track_shell.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-28T18:24:27Z",
+      "side": 1,
+      "message": "Thanks, yeah. Already fixed in current patch set.",
+      "parentUuid": "1624a952_846e41dc",
+      "range": {
+        "startLine": 11,
+        "startChar": 54,
+        "endLine": 11,
+        "endChar": 61
+      },
+      "revId": "b9b70792f12baf7c7620c3d637e8a568825d6fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fdf658c_6083dd2d",
         "filename": "ui/src/main.ts",
         "patchSetId": 3
