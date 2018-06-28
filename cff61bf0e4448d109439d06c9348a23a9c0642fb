@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "68ae4588_e5db79a6",
+        "filename": "ui/src/frontend/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T11:29:10Z",
+      "side": 1,
+      "message": "For eponymous modules (frontend/frontend.ts, engine/engine.ts etc) lets use index.ts (frontend/index.ts, engine/index.ts etc) then the imports become:\n\nimport frontend from \u0027./frontend\u0027;\n\ninstead of:\n\nimport frontend from \u0027./frontend/frontend\u0027;",
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57ed7209_149e402f",
+        "filename": "ui/src/frontend/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T11:29:10Z",
+      "side": 1,
+      "message": "nit: I think 2 space indents is the style",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 4
+      },
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4bc0e21_f3f99b26",
+        "filename": "ui/src/frontend/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T11:29:10Z",
+      "side": 1,
+      "message": "nit: extra ws",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 9
+      },
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a5ee0f5_9a2820a9",
+        "filename": "ui/src/frontend/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T11:29:10Z",
+      "side": 1,
+      "message": "nit: You don\u0027t need to nest contents in an array, mithril will do the right thing",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57232519_075663e3",
         "filename": "ui/src/frontend/track.ts",
         "patchSetId": 2
@@ -31,6 +117,138 @@
       "side": 1,
       "message": "Sounds good. Call it \"PerfettoComponent\"? And I guess it doesn\u0027t do anything yet apart from extending m.Component?",
       "parentUuid": "57232519_075663e3",
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "645de479_3ae67c86",
+        "filename": "ui/src/frontend/track_shell.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T11:29:10Z",
+      "side": 1,
+      "message": "Needs copy and pasted copyright header sadly (same for all files)",
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9164cb1_b4597d52",
+        "filename": "ui/src/frontend/track_shell.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T11:29:10Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 4,
+        "startChar": 8,
+        "endLine": 4,
+        "endChar": 9
+      },
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32d92181_5080279d",
+        "filename": "ui/src/frontend/track_shell.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T11:29:10Z",
+      "side": 1,
+      "message": "nit: unneeded",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 9
+      },
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1646df2_4acecef4",
+        "filename": "ui/src/main.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T11:29:10Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93c6ab49_0b0a884c",
+        "filename": "ui/src/main.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T11:29:10Z",
+      "side": 1,
+      "message": "nit: missing space",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a4b9977_e64b0cae",
+        "filename": "ui/src/main.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T11:29:10Z",
+      "side": 1,
+      "message": "In these cases early out is normally better[1]:\n\nif (!root) {\n  console.error(\u0027root element not found.\u0027);\n  return;\n}\n\n// Rest of code can be flat and not nested in the else.\n\n[1]: https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
       "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
