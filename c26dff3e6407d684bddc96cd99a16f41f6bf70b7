@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "983b9708_d5412050",
+        "filename": "ui/index.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T19:13:50Z",
+      "side": 1,
+      "message": "I don\u0027t think we need \u0027-webkit\u0027/\u0027-moz\u0027. We only need to support latest browsers, and box sizing is supported everywhere now: https://caniuse.com/#feat\u003dcss3-boxsizing",
+      "revId": "c26dff3e6407d684bddc96cd99a16f41f6bf70b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
