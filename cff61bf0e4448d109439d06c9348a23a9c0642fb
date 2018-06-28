@@ -123,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "b827257a_286f35e4",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T11:32:24Z",
+      "side": 1,
+      "message": "The type of m.Component is quite complicated, lets try not to extend it. I think this is the pattern suggested: https://github.com/MithrilJS/mithril.d.ts#pojo-comp-example-using-this-state I thought it was type safe?",
+      "parentUuid": "d3cf666e_22153dea",
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "645de479_3ae67c86",
         "filename": "ui/src/frontend/track_shell.ts",
         "patchSetId": 2
