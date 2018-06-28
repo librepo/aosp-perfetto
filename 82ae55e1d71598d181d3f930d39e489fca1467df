@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "23e9742b_67715f74",
+        "filename": "ui/PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T15:45:45Z",
+      "side": 1,
+      "message": "okay makes sense, sounds fine in that case :)",
+      "parentUuid": "7a1df23d_ad0445dc",
+      "revId": "82ae55e1d71598d181d3f930d39e489fca1467df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c60092bd_f3ab7fd5",
         "filename": "ui/PRESUBMIT.py",
         "patchSetId": 4
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "Like line 34 above? :P",
       "parentUuid": "c60092bd_f3ab7fd5",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "82ae55e1d71598d181d3f930d39e489fca1467df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fa5939e_522a97f4",
+        "filename": "ui/PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T15:45:45Z",
+      "side": 1,
+      "message": "Discussed offline :)",
+      "parentUuid": "781bb624_6cd3cafb",
       "range": {
         "startLine": 40,
         "startChar": 22,
