@@ -32,7 +32,13 @@ function createFrontend() {
     console.error('root element not found.');
     return;
   }
-  m.mount(root, Frontend);
+  const rect = root.getBoundingClientRect();
+  const scrollbarWidth = 16;
+
+  m.render(root, m(Frontend, {
+    width: rect.width - scrollbarWidth,
+    height: rect.height
+  }));
 }
 
 function main() {
