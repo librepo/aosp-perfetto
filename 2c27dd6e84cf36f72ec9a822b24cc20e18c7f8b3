@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8e7e538_004dcff4",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T12:51:35Z",
+      "side": 1,
+      "message": "nit: Track with cap T",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "2c27dd6e84cf36f72ec9a822b24cc20e18c7f8b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d8840fd_88b22c56",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T12:51:35Z",
+      "side": 1,
+      "message": "Is the style for trackShell or TrackShell?",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "2c27dd6e84cf36f72ec9a822b24cc20e18c7f8b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
