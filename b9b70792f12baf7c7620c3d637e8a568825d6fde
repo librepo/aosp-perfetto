@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b010328_2472110c",
+        "filename": "ui/src/frontend/canvas_wrapper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T17:56:41Z",
+      "side": 1,
+      "message": "is the z-index strictly necessary?",
+      "revId": "b9b70792f12baf7c7620c3d637e8a568825d6fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbdcbece_21176778",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T17:56:41Z",
+      "side": 1,
+      "message": "Do we need to set a z-index here?",
+      "revId": "b9b70792f12baf7c7620c3d637e8a568825d6fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "458c3b97_305c1b14",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T17:56:41Z",
+      "side": 1,
+      "message": "These comment lines should not be committed. Let\u0027s leave out TrackCanvasContext until we\u0027re ready to use it. Looks like this is just a copy of the old thing right now. This class is cryptic enough to need a class level comment.",
+      "revId": "b9b70792f12baf7c7620c3d637e8a568825d6fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fdf658c_6083dd2d",
+        "filename": "ui/src/main.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T17:56:41Z",
+      "side": 1,
+      "message": "I don\u0027t think we should hard code this. This is likely not macOS compatible.\n\nI\u0027m ok keeping the vertical scrollbar on platforms that shows scrollbars by default. The scrollbar should ideally be only on the thing that actually scrolls (i.e. the area with the tracks), not the entire frontend.",
+      "revId": "b9b70792f12baf7c7620c3d637e8a568825d6fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
