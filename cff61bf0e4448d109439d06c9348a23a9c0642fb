@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57232519_075663e3",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T11:22:47Z",
+      "side": 1,
+      "message": "(Here and elsewhere) can we make a class that extends m.Component instead? We will get better type safety down the road.",
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
