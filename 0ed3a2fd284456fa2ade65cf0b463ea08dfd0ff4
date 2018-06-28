@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eac87b9e_8878f0fe",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T15:17:14Z",
+      "side": 1,
+      "message": "https://palantir.github.io/tslint/rules/variable-name/",
+      "revId": "0ed3a2fd284456fa2ade65cf0b463ea08dfd0ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

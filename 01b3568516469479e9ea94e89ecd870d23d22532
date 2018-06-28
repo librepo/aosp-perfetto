@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e53cc150_49887687",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T15:17:14Z",
+      "side": 0,
+      "message": "https://palantir.github.io/tslint/rules/no-default-export/",
+      "revId": "01b3568516469479e9ea94e89ecd870d23d22532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
