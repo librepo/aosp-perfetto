@@ -89,6 +89,121 @@
     },
     {
       "key": {
+        "uuid": "6c297516_58aef587",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T18:21:13Z",
+      "side": 1,
+      "message": "Should this be removed/uncommented? :)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "b9b70792f12baf7c7620c3d637e8a568825d6fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a275d9_a3910d65",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T18:21:13Z",
+      "side": 1,
+      "message": "This would be a good candidate for a unit test",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 76
+      },
+      "revId": "b9b70792f12baf7c7620c3d637e8a568825d6fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc9d93c1_0c2a5247",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T18:21:13Z",
+      "side": 1,
+      "message": "extra newline",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "b9b70792f12baf7c7620c3d637e8a568825d6fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f854d166_79b3deef",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T18:21:13Z",
+      "side": 1,
+      "message": "For the methods that don\u0027t care about this.rect we can directly bind in the constructor, e.g. \n\nstroke!: () \u003d\u003e void;\n\nconstructor(ctx: ...) {\n  this.stroke \u003d ctx.bind.stroke(ctx);\n  // ...\n}\n\nThis saves a level of indirection (and the cost associated with it).\n\nhttps://jsfiddle.net/zysn25bw/18/\nhttps://jsperf.com/ctx-wrapper/1",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "b9b70792f12baf7c7620c3d637e8a568825d6fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1624a952_846e41dc",
+        "filename": "ui/src/frontend/track_shell.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T18:21:13Z",
+      "side": 1,
+      "message": "nit: Accidental?",
+      "range": {
+        "startLine": 11,
+        "startChar": 54,
+        "endLine": 11,
+        "endChar": 61
+      },
+      "revId": "b9b70792f12baf7c7620c3d637e8a568825d6fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fdf658c_6083dd2d",
         "filename": "ui/src/main.ts",
         "patchSetId": 3
