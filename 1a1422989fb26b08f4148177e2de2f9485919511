@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee725a90_f20ada97",
+        "filename": "ui/google.tslint.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T11:32:38Z",
+      "side": 1,
+      "message": "There are precedents of having go links in chromium, so I kept them: https://cs.chromium.org/search/?q\u003d%22http://go/%22\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "revId": "1a1422989fb26b08f4148177e2de2f9485919511",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
