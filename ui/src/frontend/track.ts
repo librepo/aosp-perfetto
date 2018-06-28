@@ -18,11 +18,15 @@ import * as m from 'mithril';
 import {trackShell} from './track_shell';
 
 export const track = {
-  view() {
+  view({attrs}) {
     return m('.track',
-      { style: { border: "1px solid #ccc", padding: "20px" } },
-      m('h1', "Track"),
-      m(trackShell)
+      {
+        style: {
+          'z-index': 200,
+          position: 'relative'
+        }
+      },
+      m(trackShell, attrs)
     );
   }
-} as m.Component;
+} as m.Comp<{ name: string }>;

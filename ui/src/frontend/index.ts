@@ -16,13 +16,24 @@
 
 import * as m from 'mithril';
 import {track} from './track';
+import {canvasWrapper} from './canvas_wrapper';
 
 export const frontend = {
-  view() {
+  view({attrs}) {
     return m('.frontend',
-      { style: { border: "1px solid #ccc", padding: "20px" } },
-      m('h1', "Frontend"),
-      m(track)
+      {
+        style: {
+          border: "1px solid #ccc",
+          padding: "20px",
+          position: 'relative',
+          width: attrs.width.toString() + 'px'
+        }
+      },
+      m(track, { name: 'Track 123' }),
+      m(canvasWrapper, {
+        width: attrs.width,
+        height: attrs.height
+      })
     );
   }
-} as m.Component;
+} as m.Comp<{width: number, height: number}>;
