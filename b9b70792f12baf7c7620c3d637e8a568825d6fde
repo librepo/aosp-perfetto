@@ -181,6 +181,30 @@
     },
     {
       "key": {
+        "uuid": "69097465_210dc42b",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T18:29:51Z",
+      "side": 1,
+      "message": "Don\u0027t mind either way (bind vs arrow) but the perf seems to not be statistically significant: https://screenshot.googleplex.com/kXD2ZPjSjYR\n\nAlso, jsperf is a cool tool! Did not know about it.",
+      "parentUuid": "f854d166_79b3deef",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "b9b70792f12baf7c7620c3d637e8a568825d6fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1624a952_846e41dc",
         "filename": "ui/src/frontend/track_shell.ts",
         "patchSetId": 3
