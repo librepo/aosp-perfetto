@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a260c82_94f68395",
+        "filename": "ui/src/init_wasm.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T18:45:01Z",
+      "side": 1,
+      "message": "Delete?",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
