@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a1df23d_ad0445dc",
+        "filename": "ui/PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T12:59:56Z",
+      "side": 1,
+      "message": "This only gets invoked if there was a change in the ui/ directory, and it doesn\u0027t matter where git cl presubmit was called from. I think the linting and formatting for the UI directory is quite different from the rest of the project, and the it\u0027s nicer to have it in the UI directory than having a bunch of special case processing for \u0027ui/\u0027 in the top level PRESUBMIT. \n\nOn git cl presubmit, both this script and the parent PRESUBMIT script is run, so if we do anything that might need to run on a directory outside ui/ we can put it in the parent.",
+      "parentUuid": "4b8e2eeb_b78835a5",
+      "revId": "82ae55e1d71598d181d3f930d39e489fca1467df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c60092bd_f3ab7fd5",
         "filename": "ui/PRESUBMIT.py",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "781bb624_6cd3cafb",
+        "filename": "ui/PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T12:59:56Z",
+      "side": 1,
+      "message": "Like line 34 above? :P",
+      "parentUuid": "c60092bd_f3ab7fd5",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "82ae55e1d71598d181d3f930d39e489fca1467df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "071aea2f_3ca56ad7",
         "filename": "ui/google.tslint.json",
         "patchSetId": 4
@@ -53,6 +95,24 @@
       "writtenOn": "2018-06-28T12:41:22Z",
       "side": 1,
       "message": "I think if this is not a direct copy of the real google.tslint.json it might be better to just inline it into the tslint.json, having it separate will probably only add confusion when someone tries to update it later, what do you think?",
+      "revId": "82ae55e1d71598d181d3f930d39e489fca1467df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "703b715c_95f6c718",
+        "filename": "ui/google.tslint.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-28T12:59:56Z",
+      "side": 1,
+      "message": "sg. Done.",
+      "parentUuid": "071aea2f_3ca56ad7",
       "revId": "82ae55e1d71598d181d3f930d39e489fca1467df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
