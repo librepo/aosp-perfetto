@@ -16,6 +16,24 @@
       "revId": "4e5e8bb138d6c36e141b58c8f6e5cb3138109174",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b916335_d9271fe4",
+        "filename": "ui/src/base/deferred_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-28T16:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d43f43c_eca6f550",
+      "revId": "4e5e8bb138d6c36e141b58c8f6e5cb3138109174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
