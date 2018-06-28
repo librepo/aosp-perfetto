@@ -16,6 +16,24 @@
       "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3cf666e_22153dea",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-28T11:26:39Z",
+      "side": 1,
+      "message": "Sounds good. Call it \"PerfettoComponent\"? And I guess it doesn\u0027t do anything yet apart from extending m.Component?",
+      "parentUuid": "57232519_075663e3",
+      "revId": "cff61bf0e4448d109439d06c9348a23a9c0642fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
