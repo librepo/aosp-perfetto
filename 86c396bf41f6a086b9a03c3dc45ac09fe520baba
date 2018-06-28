@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66f1ee82_ece3b6b7",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-28T13:46:07Z",
+      "side": 1,
+      "message": "Consider using more descriptive variables names in this function",
+      "revId": "86c396bf41f6a086b9a03c3dc45ac09fe520baba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a93abefb_a8f10ca4",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-28T13:46:07Z",
+      "side": 1,
+      "message": "Maybe is_ instead of has_ to be consistent with below",
+      "revId": "86c396bf41f6a086b9a03c3dc45ac09fe520baba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4d91d75_a593711d",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-28T13:46:07Z",
+      "side": 1,
+      "message": "Is there an advantage to resizing it, rather than just using the constructor that you can give the length to?",
+      "revId": "86c396bf41f6a086b9a03c3dc45ac09fe520baba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f4fe9dd_8c30bcd3",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-28T13:46:07Z",
+      "side": 1,
+      "message": "I\u0027m being fussy but I don\u0027t like 1 letter variable names for much other than for iteration variables. Up to you though.",
+      "revId": "86c396bf41f6a086b9a03c3dc45ac09fe520baba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1302772f_8f626ac8",
+        "filename": "src/trace_processor/sched_slice_table_integrationtest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-06-28T13:46:07Z",
+      "side": 1,
+      "message": "typo - Quanitsiation and same below",
+      "revId": "86c396bf41f6a086b9a03c3dc45ac09fe520baba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
