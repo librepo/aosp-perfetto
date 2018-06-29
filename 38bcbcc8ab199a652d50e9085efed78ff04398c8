@@ -2,6 +2,91 @@
   "comments": [
     {
       "key": {
+        "uuid": "b3af1813_4142c1e5",
+        "filename": "gn/standalone/wasm_typescript_declaration.d.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T10:45:23Z",
+      "side": 1,
+      "message": "Could you add a comment on why we need the word \"This\" here? Does this clash with some other name?",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7534a208_ab70ec29",
+        "filename": "ui/src/engine/wasm_bridge.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T10:45:23Z",
+      "side": 1,
+      "message": "I\u0027m not completely sure what\u0027s happening here - on the first reply we don\u0027t have to call the callback? Why is the first reply special? \n\nAlso, could we break out this ++ for clarity?",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a4c745e_938eaf27",
+        "filename": "ui/src/engine/wasm_bridge.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T10:45:23Z",
+      "side": 1,
+      "message": "Should we be throwing an error here instead? I think console.assert just prints a message, but doesn\u0027t stop the execution.",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bfb38da_2503fa7c",
+        "filename": "ui/src/engine/wasm_engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T10:45:23Z",
+      "side": 1,
+      "message": "It\u0027s confusing that a function called get$something creates a new copy of $something each time. Could we merge this function and createWasmEngineWorker?",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9e2f37f_ecdf30ff",
+        "filename": "ui/src/engine/wasm_engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T10:45:23Z",
+      "side": 1,
+      "message": "Is this method synchronous? If so, aren\u0027t we paying the cost of wasm_bundle compilation each time we call getWasmEngineWorker?",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28557b97_5baaac31",
         "filename": "ui/src/engine/wasm_engine.ts",
         "patchSetId": 1
@@ -36,6 +121,23 @@
       "writtenOn": "2018-06-28T18:45:01Z",
       "side": 1,
       "message": "Delete?",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2704a4_7060f514",
+        "filename": "ui/src/protos.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T10:45:23Z",
+      "side": 1,
+      "message": "I\u0027m curious - why is this \u0027import\u0027 and not \u0027const\u0027? I thought import statements always have to be \u0027import blah from blahBlah\u0027; I\u0027m not sure how this even works.",
       "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
