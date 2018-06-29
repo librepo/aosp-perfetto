@@ -291,6 +291,24 @@
       "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1137df75_e1f05aae",
+        "filename": "ui/src/protos.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T12:38:23Z",
+      "side": 1,
+      "message": "Ah wow I see. Is this because IRawQueryArgs is a type? Would using \u0027type\u0027 instead of \u0027const\u0027 work (example: http://bit.ly/2IDaIqx)? That would make it look less like magic. Otherwise this lgtm.",
+      "parentUuid": "59e0646c_29033b77",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
