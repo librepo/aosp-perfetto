@@ -309,6 +309,24 @@
       "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03b72820_5def499d",
+        "filename": "ui/src/protos.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-29T15:48:23Z",
+      "side": 1,
+      "message": "Sorry my mistake the real problem is TraceProcessor/TraceConfig, it\u0027s both a type and a value so if you use const you get a error:\n../../ui/src/engine/index.ts(17,10): error TS6133: \u0027TraceProcessor\u0027 is declared but its value is never read.\n../../ui/src/engine/index.ts(31,34): error TS2304: Cannot find name \u0027TraceProcessor\u0027.\n../../ui/src/engine/wasm_engine_proxy.ts(42,37): error TS2304: Cannot find name \u0027TraceProcessor\u0027.\n../../ui/src/engine/wasm_engine_proxy.ts(66,25): error TS2304: Cannot find name \u0027TraceProcessor\u0027.\n\nand if you use type you get an error:\n../../ui/src/engine/wasm_engine_proxy.ts(63,7): error TS2693: \u0027TraceProcessor\u0027 only refers to a type, but is being used as a value here.\n\nI left a comment linking to the aliases docs since it is fairly rare syntax.",
+      "parentUuid": "1137df75_e1f05aae",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
