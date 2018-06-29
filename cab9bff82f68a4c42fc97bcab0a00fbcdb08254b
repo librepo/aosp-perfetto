@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3df1dbd9_698cdd94",
+        "filename": "ui/src/frontend/track_canvas_context_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-29T13:52:58Z",
+      "side": 1,
+      "message": "I also looked at mocking the rendering context with jest-canvas-mock but I had some issues setting it up and did not see much benefit in using it.",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
