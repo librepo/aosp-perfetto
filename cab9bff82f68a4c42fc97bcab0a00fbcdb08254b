@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "965368ee_84ddb796",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-29T16:24:37Z",
+      "side": 1,
+      "message": "Decided to not worry about performance here yet.",
+      "parentUuid": "021229a9_18bb50f3",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34aa1650_de345f16",
         "filename": "ui/src/frontend/track_canvas_context.ts",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2018-06-29T16:03:30Z",
       "side": 1,
       "message": "Could we make this error message a bit more obvious? Something like Attempted draw rectangle {top: 12, left: 100, width: 500, height: 300} but bounds are {top: 0, left: 0, width: 100, height: 200}. Right now it\u0027s not clear which one is the bound and which is the attempted draw. You can optionally move the construction of the error message in the Error class itself.",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d83803_05d4e868",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-29T16:24:37Z",
+      "side": 1,
+      "message": "Sounds good, will do.",
+      "parentUuid": "34aa1650_de345f16",
       "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "e8a7ad88_686c5e6c",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-29T16:24:37Z",
+      "side": 1,
+      "message": "If your window size changes, you should be able to change the track context dimensions, e.g. the available region should get wider if you increase the window width.",
+      "parentUuid": "3de891d6_b8194299",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9045e262_870f60d0",
         "filename": "ui/src/frontend/track_canvas_context.ts",
         "patchSetId": 2
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "2cf36aac_32263899",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-29T16:24:37Z",
+      "side": 1,
+      "message": "This is actually the main mechanism for enabling scrolling. Tracks have to have their Y offsets changed as we scroll.",
+      "parentUuid": "9045e262_870f60d0",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edad13b4_ab7dcb41",
         "filename": "ui/src/frontend/track_canvas_context.ts",
         "patchSetId": 2
@@ -98,6 +170,24 @@
       "writtenOn": "2018-06-29T16:03:30Z",
       "side": 1,
       "message": "Shouldn\u0027t we do OutOfBoundDrawing checks in every function?",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ce76f52_6ed092ed",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-29T16:24:37Z",
+      "side": 1,
+      "message": "Yeah! Will do.",
+      "parentUuid": "edad13b4_ab7dcb41",
       "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -139,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "82a7e5f6_bd456da7",
+        "filename": "ui/src/frontend/track_canvas_context_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-29T16:24:37Z",
+      "side": 1,
+      "message": "I\u0027ll look into it more.",
+      "parentUuid": "7706f30e_7a4802af",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3d6934b_ad3e8104",
         "filename": "ui/src/frontend/track_canvas_context_unittest.ts",
         "patchSetId": 2
@@ -150,6 +258,24 @@
       "writtenOn": "2018-06-29T16:03:30Z",
       "side": 1,
       "message": "Something to consider: Would it be better to move the setup code to beforeEach? http://jestjs.io/docs/en/setup-teardown",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971161f0_b04fab88",
+        "filename": "ui/src/frontend/track_canvas_context_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-06-29T16:24:37Z",
+      "side": 1,
+      "message": "I\u0027ve read that, but it\u0027s not clear to me how it translates to this situation. They seem to have global variables or some other functions that store the variables. I\u0027m trying to avoid that and only get them as local variables. It\u0027s possible we can run the \"setupCanvasContext\" function in beforeEach, but I don\u0027t know if we can do that with local variables. Will check",
+      "parentUuid": "f3d6934b_ad3e8104",
       "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
