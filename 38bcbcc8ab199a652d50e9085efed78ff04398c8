@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8b54d1f1_5d508b89",
+        "filename": "gn/standalone/wasm_typescript_declaration.d.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-29T11:40:36Z",
+      "side": 1,
+      "message": "renamed to Wasm",
+      "parentUuid": "b3af1813_4142c1e5",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7534a208_ab70ec29",
         "filename": "ui/src/engine/wasm_bridge.ts",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03a79bf4_de709238",
+        "filename": "ui/src/engine/wasm_bridge.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-29T11:40:36Z",
+      "side": 1,
+      "message": "Added as comment:\n    // The first reply (from Initialize) is special. It has no proto payload\n    // and no associated callback.",
+      "parentUuid": "7534a208_ab70ec29",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "839a3ecd_aac2810e",
+        "filename": "ui/src/engine/wasm_bridge.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-29T11:40:36Z",
+      "side": 1,
+      "message": "thanks, done!",
+      "parentUuid": "6a4c745e_938eaf27",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bfb38da_2503fa7c",
         "filename": "ui/src/engine/wasm_engine.ts",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "857b06dc_c72c9d95",
+        "filename": "ui/src/engine/wasm_engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-29T11:40:36Z",
+      "side": 1,
+      "message": "Renamed:\n\ngetWasmEngineWorker -\u003e createWasmEngineWorker\ncreateWasmEngineWorker -\u003e createNewWasmEngineWorker",
+      "parentUuid": "3bfb38da_2503fa7c",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9e2f37f_ecdf30ff",
         "filename": "ui/src/engine/wasm_engine.ts",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2018-06-29T10:45:23Z",
       "side": 1,
       "message": "Is this method synchronous? If so, aren\u0027t we paying the cost of wasm_bundle compilation each time we call getWasmEngineWorker?",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "550b73cd_ed888e48",
+        "filename": "ui/src/engine/wasm_engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-29T11:40:36Z",
+      "side": 1,
+      "message": "The compilation happens on the worker thread",
+      "parentUuid": "b9e2f37f_ecdf30ff",
       "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -110,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "6c8cdace_004536e3",
+        "filename": "ui/src/engine/wasm_engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-29T11:40:36Z",
+      "side": 1,
+      "message": "Thanks, done!",
+      "parentUuid": "28557b97_5baaac31",
+      "range": {
+        "startLine": 35,
+        "startChar": 65,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a260c82_94f68395",
         "filename": "ui/src/init_wasm.ts",
         "patchSetId": 1
@@ -121,6 +235,24 @@
       "writtenOn": "2018-06-28T18:45:01Z",
       "side": 1,
       "message": "Delete?",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9d0bec2_1e38e4e2",
+        "filename": "ui/src/init_wasm.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-29T11:40:36Z",
+      "side": 1,
+      "message": "Thanks, done",
+      "parentUuid": "9a260c82_94f68395",
       "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -141,6 +273,24 @@
       "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59e0646c_29033b77",
+        "filename": "ui/src/protos.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-06-29T11:40:36Z",
+      "side": 1,
+      "message": "const broke in some exciting way (when trying to use the IRawQueryArgs as a type iirc)\n\nThe relevent docs are: https://www.typescriptlang.org/docs/handbook/namespaces.html#aliases",
+      "parentUuid": "ec2704a4_7060f514",
+      "revId": "38bcbcc8ab199a652d50e9085efed78ff04398c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
