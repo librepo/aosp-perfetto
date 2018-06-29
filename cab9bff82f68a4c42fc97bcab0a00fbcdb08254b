@@ -2,6 +2,108 @@
   "comments": [
     {
       "key": {
+        "uuid": "4876e9f0_27d53ada",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T16:03:30Z",
+      "side": 1,
+      "message": "I like that we have a named arguments for the rect here :)",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "021229a9_18bb50f3",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T16:03:30Z",
+      "side": 1,
+      "message": "I\u0027m a little concerned about performance here - we\u0027ll be adding a whole bunch of checks here. Perhaps we can add debug flag and only do the checks if we\u0027re in a debug build. Let\u0027s chat offline about this.",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34aa1650_de345f16",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T16:03:30Z",
+      "side": 1,
+      "message": "Could we make this error message a bit more obvious? Something like Attempted draw rectangle {top: 12, left: 100, width: 500, height: 300} but bounds are {top: 0, left: 0, width: 100, height: 200}. Right now it\u0027s not clear which one is the bound and which is the attempted draw. You can optionally move the construction of the error message in the Error class itself.",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3de891d6_b8194299",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T16:03:30Z",
+      "side": 1,
+      "message": "Do we need these setters? I\u0027d rather these things be set during construction and immutable afterwards.",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9045e262_870f60d0",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T16:03:30Z",
+      "side": 1,
+      "message": "same as above: We don\u0027t need this setter.",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edad13b4_ab7dcb41",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T16:03:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we do OutOfBoundDrawing checks in every function?",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3df1dbd9_698cdd94",
         "filename": "ui/src/frontend/track_canvas_context_unittest.ts",
         "patchSetId": 2
@@ -13,6 +115,41 @@
       "writtenOn": "2018-06-29T13:52:58Z",
       "side": 1,
       "message": "I also looked at mocking the rendering context with jest-canvas-mock but I had some issues setting it up and did not see much benefit in using it.",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7706f30e_7a4802af",
+        "filename": "ui/src/frontend/track_canvas_context_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T16:03:30Z",
+      "side": 1,
+      "message": "This feels a bit hacky. Can we set up a proper mock for CanvasRenderingContent2D? See http://jestjs.io/docs/en/mock-functions.html. We should be able to do something like ctx.fillRect.mock.calls and see if our calls were made properly.\n\nThe test for moveTo (if we also factor out the setup code) will then look something like\ntcctx.moveTo(5, 10)\nctx.moveTo.mock.calls[0].toEqual(105, 210).",
+      "parentUuid": "3df1dbd9_698cdd94",
+      "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3d6934b_ad3e8104",
+        "filename": "ui/src/frontend/track_canvas_context_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-06-29T16:03:30Z",
+      "side": 1,
+      "message": "Something to consider: Would it be better to move the setup code to beforeEach? http://jestjs.io/docs/en/setup-teardown",
       "revId": "cab9bff82f68a4c42fc97bcab0a00fbcdb08254b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
