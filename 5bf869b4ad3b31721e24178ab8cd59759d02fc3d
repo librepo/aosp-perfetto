@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7272f078_2205b00b",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-02T15:42:17Z",
+      "side": 1,
+      "message": "I think this should be CHAR(16) because we know process names can be at most 16 characters? (again SQLite doesn\u0027t care about this it\u0027s just for documentation).",
+      "range": {
+        "startLine": 66,
+        "startChar": 41,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "5bf869b4ad3b31721e24178ab8cd59759d02fc3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1be9ba8_6a1ef6ba",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-02T15:42:17Z",
+      "side": 1,
+      "message": "Add some comments as to what this is doing?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 7
+      },
+      "revId": "5bf869b4ad3b31721e24178ab8cd59759d02fc3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6236711f_731e8ecd",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-02T15:42:17Z",
+      "side": 1,
+      "message": "Ditto below",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 72
+      },
+      "revId": "5bf869b4ad3b31721e24178ab8cd59759d02fc3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "338b3bf3_49111ff7",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-02T15:42:17Z",
+      "side": 1,
+      "message": "I know this is perfectly valid C++ but I prefer ternary expressions (? :) to be used as an expression and not as a statement. Change this to a if else?",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 39
+      },
+      "revId": "5bf869b4ad3b31721e24178ab8cd59759d02fc3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
