@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c14e4b16_80ba6bf8",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-07-02T17:33:37Z",
+      "side": 1,
+      "message": "I think that limit is only for thread names, not process names. Process names we usually get from proc/pid/cmdline which means they can be much longer.",
+      "parentUuid": "7272f078_2205b00b",
+      "range": {
+        "startLine": 66,
+        "startChar": 41,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "5bf869b4ad3b31721e24178ab8cd59759d02fc3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1be9ba8_6a1ef6ba",
         "filename": "src/trace_processor/process_table.cc",
         "patchSetId": 2
