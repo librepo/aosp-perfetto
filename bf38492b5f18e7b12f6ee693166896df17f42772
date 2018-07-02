@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fc7a077_6e60a608",
+        "filename": "ui/config/headless_environment.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-02T14:42:00Z",
+      "side": 1,
+      "message": "Shouldn\u0027t all these files go under ui/test/config (or similar)? Doesn\u0027t seem ui-related config.\nOr there is some test ting that requires config to be directly under ui?",
+      "revId": "bf38492b5f18e7b12f6ee693166896df17f42772",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
