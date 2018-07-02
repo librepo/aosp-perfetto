@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "859057f6_7ba3ce3d",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-02T14:18:48Z",
+      "side": 1,
+      "message": "I think PERFETTO_CHECK(false) (which is noreturn) should be the right thing here.",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 11
+      },
+      "revId": "32a2a44e748722b0aa0698294cb8cb375fe54917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
