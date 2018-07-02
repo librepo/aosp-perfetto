@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b925066_27ccec09",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-02T11:18:32Z",
+      "side": 1,
+      "message": "nit: This could do with a top level comment (Maybe something like:\n/**\n * TrackCanvasContext implements a subset of the CanvasRenderingContext2D functionality on a\n * subsection of an original canvas(...))\n * (...)\n * TrackCanvasContext allows each track to draw as if it owned the whole canvas(?)",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "937d33db321900fe9c2a0e60841bffa9627da2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
