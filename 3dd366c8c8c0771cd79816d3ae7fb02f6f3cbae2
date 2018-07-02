@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63877203_74448ef5",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-07-02T14:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee8e9490_3bf86765",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "3dd366c8c8c0771cd79816d3ae7fb02f6f3cbae2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc19d8f_555a4abc",
         "filename": "src/trace_processor/trace_storage.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "3dd366c8c8c0771cd79816d3ae7fb02f6f3cbae2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bb66ad1_78a29f3d",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-07-02T14:50:57Z",
+      "side": 1,
+      "message": "The utids are assigned when processing the sched slices. That way we don\u0027t have to go back into the slices and assign utids once the process tree has been read.\nDone.",
+      "parentUuid": "7fc19d8f_555a4abc",
+      "range": {
+        "startLine": 86,
+        "startChar": 22,
+        "endLine": 86,
+        "endChar": 62
+      },
+      "revId": "3dd366c8c8c0771cd79816d3ae7fb02f6f3cbae2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "77370308_30d2c8fb",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-07-02T14:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dac5068_c3889c66",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "3dd366c8c8c0771cd79816d3ae7fb02f6f3cbae2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92245ae2_905015b1",
         "filename": "src/trace_processor/trace_storage.cc",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "3dd366c8c8c0771cd79816d3ae7fb02f6f3cbae2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1807c020_f1250db1",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-07-02T14:50:57Z",
+      "side": 1,
+      "message": "Yes you\u0027re right. I had the same issue with the thread above originally so I should have spotted this. No compiler warnings though :(\nAdded the test.",
+      "parentUuid": "92245ae2_905015b1",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 15
+      },
+      "revId": "3dd366c8c8c0771cd79816d3ae7fb02f6f3cbae2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
