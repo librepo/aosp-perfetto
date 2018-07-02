@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3563cec_800cb609",
+        "filename": "src/protozero/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-02T08:34:35Z",
+      "side": 1,
+      "message": "Does this mean we should #include \"perfetto/base/export.h\" in GeneratePrologue?",
+      "range": {
+        "startLine": 538,
+        "startChar": 15,
+        "endLine": 538,
+        "endChar": 30
+      },
+      "revId": "6566f7a79614ed1e37badd6ff8bdad959d1e6191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
