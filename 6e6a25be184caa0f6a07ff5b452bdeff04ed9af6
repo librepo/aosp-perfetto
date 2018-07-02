@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60a1afbe_4a2a4146",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-02T14:05:02Z",
+      "side": 1,
+      "message": "look s like this should be a const vector\u0026, is not std::move\u0027d",
+      "range": {
+        "startLine": 316,
+        "startChar": 4,
+        "endLine": 316,
+        "endChar": 39
+      },
+      "revId": "6e6a25be184caa0f6a07ff5b452bdeff04ed9af6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
