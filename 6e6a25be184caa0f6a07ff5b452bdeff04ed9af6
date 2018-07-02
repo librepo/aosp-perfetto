@@ -22,6 +22,30 @@
       "revId": "6e6a25be184caa0f6a07ff5b452bdeff04ed9af6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea7c743_9a0bec1d",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-02T15:43:00Z",
+      "side": 1,
+      "message": "It is std::moved above? And the code has been changed anyway.",
+      "parentUuid": "60a1afbe_4a2a4146",
+      "range": {
+        "startLine": 316,
+        "startChar": 4,
+        "endLine": 316,
+        "endChar": 39
+      },
+      "revId": "6e6a25be184caa0f6a07ff5b452bdeff04ed9af6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
