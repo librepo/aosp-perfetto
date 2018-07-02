@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee8e9490_3bf86765",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-02T14:17:14Z",
+      "side": 1,
+      "message": "these seem a bit more *D*checks, but not a huge deal",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "3dd366c8c8c0771cd79816d3ae7fb02f6f3cbae2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fc19d8f_555a4abc",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-02T14:17:14Z",
+      "side": 1,
+      "message": "can you add a DCHECK(tids_pair.first-\u003esecond \u003c unique_threads_.size()) ?\nQ: who adds the utid in unique_threads_ in the first place?",
+      "range": {
+        "startLine": 86,
+        "startChar": 22,
+        "endLine": 86,
+        "endChar": 62
+      },
+      "revId": "3dd366c8c8c0771cd79816d3ae7fb02f6f3cbae2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dac5068_c3889c66",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-02T14:17:14Z",
+      "side": 1,
+      "message": "ditto, *D*DCHECK",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "3dd366c8c8c0771cd79816d3ae7fb02f6f3cbae2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92245ae2_905015b1",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-02T14:17:14Z",
+      "side": 1,
+      "message": "isn\u0027t there a \u0026 missing?\nThis will change only the |process| local copy (interesting that no compilers warned about this).\nCan we also add a test to cover this case?",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 15
+      },
+      "revId": "3dd366c8c8c0771cd79816d3ae7fb02f6f3cbae2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
