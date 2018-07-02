@@ -172,6 +172,9 @@ class TraceStorage {
     return string_pool_[id];
   }
 
+  size_t process_count() const { return unique_processes_.size(); }
+  size_t thread_count() const { return unique_threads_.size(); }
+
  private:
   using StringHash = uint32_t;
 
