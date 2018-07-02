@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e09fb57_d7ca4588",
+        "filename": "gn/standalone/wasm.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-02T14:26:07Z",
+      "side": 1,
+      "message": "hmm not a huge fan of having that \ngn/standalone/wasm_typescript_declaration.d.ts\n\nCan we instead:\n1) here, do something like\nif (defined(invoker.ts_interfaces)) {\n  copy(....)\n}\n\n\n2) Move that wasm_typescript_declaration.d.ts into ui/wasm_module.d.ts (or somewhere else under ui)\n\n3) Pass it into the wasm rule where we have the wasm module?",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 5
+      },
+      "revId": "21fa9162ce2778c7cf6b3f094ec4390b74e0a846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7bb8a12_206e8354",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-02T14:26:07Z",
+      "side": 1,
+      "message": "btw all these \"release\" are imho a bit confusing w.r.t. relase/debug. Can they be \"dist\" or some other less-overloaded word?",
+      "range": {
+        "startLine": 270,
+        "startChar": 23,
+        "endLine": 270,
+        "endChar": 30
+      },
+      "revId": "21fa9162ce2778c7cf6b3f094ec4390b74e0a846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
