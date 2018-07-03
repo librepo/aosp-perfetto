@@ -149,7 +149,7 @@ ProcessTable::Cursor::Cursor(ProcessTable* table, const TraceStorage* storage)
 int ProcessTable::Cursor::Column(sqlite3_context* context, int N) {
   switch (N) {
     case Column::kUpid: {
-      sqlite3_result_int64(context, current_upid);
+      sqlite3_result_int64(context, upid_filter_.current);
       break;
     }
     case Column::kName: {
@@ -170,10 +170,10 @@ int ProcessTable::Cursor::Filter(int idxNum,
   const auto& index = table_->indexes_[static_cast<size_t>(idxNum)];
   PERFETTO_CHECK(index.constraints.size() == static_cast<size_t>(argc));
 
-  min_upid = 1;
-  max_upid = static_cast<uint32_t>(storage_->process_count());
-  desc = false;
-  current_upid = min_upid;
+  upid_filter_.min = 1;
+  upid_filter_.max = static_cast<uint32_t>(storage_->process_count());
+  upid_filter_.desc = false;
+  upid_filter_.current = upid_filter_.min;
 
   for (size_t i = 0; i < index.constraints.size(); i++) {
     const auto& cs = index.constraints[i];
@@ -185,36 +185,36 @@ int ProcessTable::Cursor::Filter(int idxNum,
       // will be returned.
       if (IsOpGe(cs.op) || IsOpGt(cs.op)) {
         constraint_upid = IsOpGt(cs.op) ? constraint_upid + 1 : constraint_upid;
-        min_upid = constraint_upid;
+        upid_filter_.min = constraint_upid;
       } else if (IsOpLe(cs.op) || IsOpLt(cs.op)) {
         constraint_upid = IsOpLt(cs.op) ? constraint_upid - 1 : constraint_upid;
-        max_upid = constraint_upid;
+        upid_filter_.max = constraint_upid;
       } else if (IsOpEq(cs.op)) {
-        min_upid = constraint_upid;
-        max_upid = constraint_upid;
+        upid_filter_.min = constraint_upid;
+        upid_filter_.max = constraint_upid;
       }
     }
   }
   for (const auto& ob : index.order_by) {
     if (ob.column == Column::kUpid) {
-      desc = ob.desc;
-      if (desc) {
-        current_upid = max_upid;
+      upid_filter_.desc = ob.desc;
+      if (upid_filter_.desc) {
+        upid_filter_.current = upid_filter_.max;
       } else {
-        current_upid = min_upid;
+        upid_filter_.current = upid_filter_.min;
       }
     }
   }
 
-  table_->indexes_.clear();
+  // table_->indexes_.clear();
   return SQLITE_OK;
 }
 
 int ProcessTable::Cursor::Next() {
-  if (desc) {
-    --current_upid;
+  if (upid_filter_.desc) {
+    --upid_filter_.current;
   } else {
-    ++current_upid;
+    ++upid_filter_.current;
   }
   return SQLITE_OK;
 }
@@ -224,10 +224,10 @@ int ProcessTable::Cursor::RowId(sqlite_int64* /* pRowid */) {
 }
 
 int ProcessTable::Cursor::Eof() {
-  if (desc) {
-    return current_upid < min_upid;
+  if (upid_filter_.desc) {
+    return upid_filter_.current < upid_filter_.min;
   } else {
-    return current_upid > max_upid;
+    return upid_filter_.current > upid_filter_.max;
   }
 }
 
