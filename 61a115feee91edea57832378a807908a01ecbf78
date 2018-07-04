@@ -16,6 +16,24 @@
       "revId": "61a115feee91edea57832378a807908a01ecbf78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5014a36_7c0c19b9",
+        "filename": "ui/src/frontend/home_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-04T09:51:34Z",
+      "side": 1,
+      "message": "This is the dimensions the canvas should fill right? \nOur approach has to be robust to resize so probably canvaswarapper should measure itself in onupdate/oncreate?",
+      "parentUuid": "93f15473_e3c9a80e",
+      "revId": "61a115feee91edea57832378a807908a01ecbf78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
