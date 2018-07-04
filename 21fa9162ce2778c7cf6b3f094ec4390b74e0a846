@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "faffb370_0ae0760a",
+        "filename": "gn/standalone/wasm.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-04T09:38:46Z",
+      "side": 1,
+      "message": "I think the contents of gn/standalone/wasm_typescript_declaration.d.ts will be identical every time though, do we want each WASM module to have to specify the same file in every rule?",
+      "parentUuid": "7e09fb57_d7ca4588",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 5
+      },
+      "revId": "21fa9162ce2778c7cf6b3f094ec4390b74e0a846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7bb8a12_206e8354",
         "filename": "ui/BUILD.gn",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-02T14:26:07Z",
       "side": 1,
       "message": "btw all these \"release\" are imho a bit confusing w.r.t. relase/debug. Can they be \"dist\" or some other less-overloaded word?",
+      "range": {
+        "startLine": 270,
+        "startChar": 23,
+        "endLine": 270,
+        "endChar": 30
+      },
+      "revId": "21fa9162ce2778c7cf6b3f094ec4390b74e0a846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d37665f3_2b3cc870",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-04T09:38:46Z",
+      "side": 1,
+      "message": "sending a cl now",
+      "parentUuid": "f7bb8a12_206e8354",
       "range": {
         "startLine": 270,
         "startChar": 23,
