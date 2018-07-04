@@ -51,6 +51,24 @@
       "revId": "61a115feee91edea57832378a807908a01ecbf78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e60936e_19244d58",
+        "filename": "ui/src/frontend/home_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-04T10:15:31Z",
+      "side": 1,
+      "message": "The dimensions need to be higher level than in the canvas since there are a bunch of things that deal with it, including the thing that handles compositor scrolling etc. I think if they all measure themselves independently it might get chaotic. I\u0027d vote for continuing to measure the boundingClientRect at some higher level, like main or the home page or at most the front end. That size can then be propagated down in the attrs variable, so at that one high level position we can have the resize listeners. Let\u0027s figure this out before landing",
+      "parentUuid": "a5014a36_7c0c19b9",
+      "revId": "61a115feee91edea57832378a807908a01ecbf78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
