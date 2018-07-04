@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6e1ae5ea_08f9a996",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-04T09:57:13Z",
+      "side": 1,
+      "message": "still lgtm but nit: rather*",
+      "revId": "61a115feee91edea57832378a807908a01ecbf78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93f15473_e3c9a80e",
         "filename": "ui/src/frontend/home_page.ts",
         "patchSetId": 1
