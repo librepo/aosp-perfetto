@@ -16,6 +16,7 @@
 
 import * as m from 'mithril';
 import {trackShell} from './track_shell';
+import {TrackCanvasContext} from "./track_canvas_context";
 
 export const track = {
   view({attrs}) {
@@ -23,7 +24,7 @@ export const track = {
       {
         style: {
           position: 'absolute',
-          top: 0,
+          top: attrs.top + 'px',
           left: 0,
           width: '100%'
         }
@@ -31,4 +32,4 @@ export const track = {
       m(trackShell, attrs)
     );
   }
-} as m.Comp<{ name: string }>;
+} as m.Comp<{ name: string, cctx: TrackCanvasContext, top: number}>;
