@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93f15473_e3c9a80e",
+        "filename": "ui/src/frontend/home_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-04T09:34:15Z",
+      "side": 1,
+      "message": "Where do you want to obtain and set the dimensions with this approach?",
+      "revId": "61a115feee91edea57832378a807908a01ecbf78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
