@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6a443699_8d6c6b79",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T09:37:16Z",
+      "side": 1,
+      "message": "yup, right. I\u0027d  just keep everything as TEXT.",
+      "parentUuid": "c14e4b16_80ba6bf8",
+      "range": {
+        "startLine": 66,
+        "startChar": 41,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "5bf869b4ad3b31721e24178ab8cd59759d02fc3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1be9ba8_6a1ef6ba",
         "filename": "src/trace_processor/process_table.cc",
         "patchSetId": 2
