@@ -19,6 +19,75 @@
     },
     {
       "key": {
+        "uuid": "d3a1fb6b_7ad3750e",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "no need for this, I think you can just use strtol, see below",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 1
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91554eba_3c4380c1",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "why a vector of string here?\nCan you use just a std::string and keep .append()-ing to that?\nI think makes the total string size computation less error prone",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d54b2d8b_6a16c8e7",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "maybe just for debugging I\u0027d prefix the #constraints by \"C\" and the order clauses by O, so it\u0027s easier to debug, somethign like:\n\nC3,1,2,3,4,5,6,O1,7,8",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 63
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f747e3c6_7eb3f509",
         "filename": "src/trace_processor/query_constraints.cc",
         "patchSetId": 3
@@ -35,6 +104,167 @@
         "startChar": 14,
         "endLine": 69,
         "endChar": 19
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1f6dca_efd89b82",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "num_constraints",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 14
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "609897b7_90f8c2a6",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "I think you can just use strtol, from its docs\n\n\"The remainder of the string is converted to a long int value in the obvious manner, stopping at the first character which is not a valid digit in the given base. \"",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db08d734_ea0e7f89",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "honestly here I\u0027d jsut use base::StringSplitter (you\u0027ll need to copy the stringh into a temporary copy, StringSplitter is destructive)",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 53
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9b5aa75_9097c02c",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "nit add a \\n before this line.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cb91a19_0c0bc2f1",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "I\u0027d say \"and handles their de/serialization into strings\"\nAlso\n\"This is because the constraint columns and the order-by clauses are passed to the xBestIndex method but the constraint value are available only in the xFilter method. Unfortunately sqlite vtable API don\u0027t give any hint about the validity of the constraints (i.e. constraints passed to xBestIndex can be used by future xFilter calls in the far future). The only mechanism offered by sqlite is the idxStr string which is returned by the vtable in the xBestIndex call and passed to each corresponding xFilter call\"",
+      "range": {
+        "startLine": 26,
+        "startChar": 37,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b1b7c0_2e9de066",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "either we use \nusing OrderBy \u003d sqlite3_index_info::sqlite3_index_orderby;\n\nor make an ad-hoc struct for the above as well (the former seems more compact)",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 4
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf9e7c76_be67c6d2",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "c{};, otherwise |c| will not be zero initialized",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 17
       },
       "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -104,6 +334,98 @@
         "startChar": 1,
         "endLine": 50,
         "endChar": 3
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ad84c5_4513ae49",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "nit add newline",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "766b1cc7_e3720263",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "I\u0027d:\n\n- Create a SqliteString using base::ScopedResource\u003cchar*, sqlite3_free, nullptr\u003e\n- Return a SqliteString here, so we avoid accidental leaks",
+      "range": {
+        "startLine": 52,
+        "startChar": 18,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14755f30_7baddbed",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "and just to be clear, this is great as it is (no need to take a SqliteString here)",
+      "range": {
+        "startLine": 54,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 63
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f65c8a78_b3a49426",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T16:05:45Z",
+      "side": 1,
+      "message": "small nit: + \"const {\" here (and below)",
+      "range": {
+        "startLine": 56,
+        "startChar": 41,
+        "endLine": 56,
+        "endChar": 42
       },
       "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
