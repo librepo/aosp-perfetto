@@ -94,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "a104961e_9a345944",
+        "filename": "src/trace_processor/process_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T09:38:59Z",
+      "side": 1,
+      "message": "ah minor nit, all these names should be suffixed by \"_\", see https://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 70,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 37
+      },
+      "revId": "cecc9eb2cb8a6f5c093edc53d55cd6aa28fc18c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63bd0c93_3ea51136",
         "filename": "src/trace_processor/process_table.h",
         "patchSetId": 11
