@@ -387,6 +387,29 @@
     },
     {
       "key": {
+        "uuid": "b5e217cf_041009ed",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-05T16:18:28Z",
+      "side": 1,
+      "message": "Just a side note: this needs to not be const because sqlite doesn\u0027t like it otherwise.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 7
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14755f30_7baddbed",
         "filename": "src/trace_processor/query_constraints.h",
         "patchSetId": 3
