@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa0c49e8_360af4bf",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T09:07:43Z",
+      "side": 1,
+      "message": "Ah I just fixed this in aosp/708104, before getting to this CL",
+      "range": {
+        "startLine": 444,
+        "startChar": 2,
+        "endLine": 444,
+        "endChar": 24
+      },
+      "revId": "25960d3eca6323960014c06ee1a9bb7282bb1239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37d583ae_718ea88f",
+        "filename": "src/trace_processor/sched_slice_table_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T09:07:43Z",
+      "side": 1,
+      "message": "\u003d nullptr",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "25960d3eca6323960014c06ee1a9bb7282bb1239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f7735f1_ed191aa6",
+        "filename": "src/trace_processor/sched_slice_table_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T09:07:43Z",
+      "side": 1,
+      "message": "wrap in a PERFETTO_CHECK( sqlite3_open(...) \u003d\u003d SQLITE_OK )",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "25960d3eca6323960014c06ee1a9bb7282bb1239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bebaef2_0ec63390",
+        "filename": "src/trace_processor/sched_slice_table_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T09:07:43Z",
+      "side": 1,
+      "message": "no need for std::move, db is just a pointer",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "25960d3eca6323960014c06ee1a9bb7282bb1239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "698b2c65_577661c4",
+        "filename": "src/trace_processor/trace_database.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T09:07:43Z",
+      "side": 1,
+      "message": "\u003d nullptr",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "25960d3eca6323960014c06ee1a9bb7282bb1239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c78b40b0_4231379f",
+        "filename": "src/trace_processor/trace_database.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-05T09:07:43Z",
+      "side": 1,
+      "message": "wrap in a PERFETTO_CHECK( sqlite3_open(...) \u003d\u003d SQLITE_OK )",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "25960d3eca6323960014c06ee1a9bb7282bb1239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
