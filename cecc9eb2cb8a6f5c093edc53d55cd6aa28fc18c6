@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a205f0b8_c123e913",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-05T16:03:11Z",
+      "side": 1,
+      "message": "+1. We were thinking that we do this as a follow up once all three CLs are in and it\u0027s clear where we have duplication. This is definitely one place where this is essential.",
+      "parentUuid": "5e2a6fc2_70239b83",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "cecc9eb2cb8a6f5c093edc53d55cd6aa28fc18c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "757e8c10_da984094",
         "filename": "src/trace_processor/process_table.cc",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-05T09:37:16Z",
       "side": 1,
       "message": "We discussed this a bit yesterday, I think that our only option is encoding the constraints into a string, and resusing that.\nnote that idxStr has to be an actual C string, cannot be arbitray data. I checked sqlite sources and there are a bunch of places that sprintf that, so it has to be a proper null-terminated thing.\n\nMy suggestion is that we create a QueryConsraints class that has a ToString and FromString methods, so this becomes something like:\n\nQueryConsraints qc;\nfor(column ... constraints) {\n  qc.addConstraint(...)\n}\n..\nqc.addOrderBy(...)\n\nidx-\u003eidxStr \u003d qc.ToNewSqlite3String();\nidx-\u003eneedToFreeIdxStr \u003d true\n\nand then in xFilter we do:\nQueryConstraints qc \u003d QueryConstraints::FromString(idxstr)",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 155,
+        "endChar": 29
+      },
+      "revId": "cecc9eb2cb8a6f5c093edc53d55cd6aa28fc18c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3851aa81_7a3e7a03",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-05T16:03:11Z",
+      "side": 1,
+      "message": "Now that we have this, you can rebase this CL on top of the new one and fix this method as appropriate :)",
+      "parentUuid": "757e8c10_da984094",
       "range": {
         "startLine": 109,
         "startChar": 3,
@@ -87,6 +135,76 @@
         "startChar": 27,
         "endLine": 33,
         "endChar": 37
+      },
+      "revId": "cecc9eb2cb8a6f5c093edc53d55cd6aa28fc18c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0deaf38_99becd49",
+        "filename": "src/trace_processor/process_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-05T16:03:11Z",
+      "side": 1,
+      "message": "For now only these two columns are exposed.",
+      "parentUuid": "5c8dd6f5_fcc9e4dc",
+      "range": {
+        "startLine": 33,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 37
+      },
+      "revId": "cecc9eb2cb8a6f5c093edc53d55cd6aa28fc18c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f58ac5a_bc9aacdc",
+        "filename": "src/trace_processor/process_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-05T16:03:11Z",
+      "side": 1,
+      "message": "Can be removed with new CL.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 4
+      },
+      "revId": "cecc9eb2cb8a6f5c093edc53d55cd6aa28fc18c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "651c0243_a37f8eff",
+        "filename": "src/trace_processor/process_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-05T16:03:11Z",
+      "side": 1,
+      "message": "Can be removed with new CL.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
       },
       "revId": "cecc9eb2cb8a6f5c093edc53d55cd6aa28fc18c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
