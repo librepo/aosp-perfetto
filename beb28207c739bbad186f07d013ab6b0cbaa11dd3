@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "485a68c6_95a0fbec",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-05T15:58:45Z",
+      "side": 1,
+      "message": "Remove this space",
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f747e3c6_7eb3f509",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-05T15:58:45Z",
+      "side": 1,
+      "message": "Now that this variable\u0027s purpose is clear, I think the name is better as \"current\". Thoughts?",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9979872e_acc7fc52",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-05T15:58:45Z",
+      "side": 1,
+      "message": "std::move(c)",
+      "range": {
+        "startLine": 42,
+        "startChar": 30,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42a63aa9_b702e93f",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-05T15:58:45Z",
+      "side": 1,
+      "message": "std:move as above",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e866977b_e5500a6a",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-05T15:58:45Z",
+      "side": 1,
+      "message": "nit: add a space here.",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "beb28207c739bbad186f07d013ab6b0cbaa11dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
