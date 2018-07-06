@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57d17a13_28456a46",
+        "filename": "ui/src/frontend/canvas_wrapper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-06T14:47:15Z",
+      "side": 1,
+      "message": "There\u0027s something funny going on here.",
+      "revId": "529e80aed18567e1fa0a75b5f540bcc151ec8817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
