@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ace3be2a_f22905f6",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-06T15:34:53Z",
+      "side": 1,
+      "message": "Use of + will create a bunch of temporaries. primiano@ is this ok or should we append manually and not use +?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 32
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00fca5af_e138264e",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-06T15:34:53Z",
+      "side": 1,
+      "message": "no need to have the current temp variable or std move - it\u0027s just a raw pointer.",
+      "range": {
+        "startLine": 52,
+        "startChar": 32,
+        "endLine": 52,
+        "endChar": 50
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
