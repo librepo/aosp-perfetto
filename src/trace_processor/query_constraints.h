@@ -58,6 +58,8 @@ class QueryConstraints {
     order_by_.emplace_back(std::move(ob));
   }
 
+  void ClearOrderBy() { order_by_.clear(); }
+
   using SqliteString = base::ScopedResource<char*, FreeSqliteString, nullptr>;
 
   // Converts the constraints and order by information to a string for
