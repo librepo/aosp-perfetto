@@ -16,14 +16,23 @@
 
 import * as m from 'mithril';
 import {trackShell} from './track_shell';
+import {TrackCanvasContext} from "./track_canvas_context";
 
 export const track = {
   view({attrs}) {
+
+    attrs.cctx.fillStyle = '#ccc';
+    attrs.cctx.fillRect(0, 0, 1000, 73);
+
+    attrs.cctx.font = '16px Arial';
+    attrs.cctx.fillStyle = '#000';
+    attrs.cctx.fillText(attrs.name + ' rendered by canvas', 500, 20);
+
     return m('.track',
       {
         style: {
           position: 'absolute',
-          top: 0,
+          top: attrs.top.toString() + 'px',
           left: 0,
           width: '100%'
         }
@@ -31,4 +40,4 @@ export const track = {
       m(trackShell, attrs)
     );
   }
-} as m.Comp<{ name: string }>;
+} as m.Comp<{ name: string, cctx: TrackCanvasContext, top: number}>;
