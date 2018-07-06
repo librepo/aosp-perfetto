@@ -22,6 +22,30 @@
       "revId": "11eff36e35f0d58759b3c8276a368924d69e1aaa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c31a33_fb76e5c2",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-07-06T12:02:30Z",
+      "side": 1,
+      "message": "Oops, Done.",
+      "parentUuid": "211dd78f_f4a92b9d",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 77
+      },
+      "revId": "11eff36e35f0d58759b3c8276a368924d69e1aaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
