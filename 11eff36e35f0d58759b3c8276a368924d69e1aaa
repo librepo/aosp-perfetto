@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "211dd78f_f4a92b9d",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-06T11:56:28Z",
+      "side": 1,
+      "message": "Don\u0027t need to define this again. You can simply use QueryConstraints::SqliteString below.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 77
+      },
+      "revId": "11eff36e35f0d58759b3c8276a368924d69e1aaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
