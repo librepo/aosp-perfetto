@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "58c896fc_bbb552dc",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "I\u0027d add a call to\nstr_result.reserve(512) just to avoid trivial initial expansions.",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f0a2aea_5bcd83b2",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "I\u0027d do the + \",\" as separate appends, so you avoid having to create temporary intermediate strings (ditto below)",
+      "range": {
+        "startLine": 29,
+        "startChar": 61,
+        "endLine": 29,
+        "endChar": 67
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d76228_a3bc3018",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "this needs a +1 to make room for the null terminator, otherwise you\u0027ll truncate the last char here",
+      "range": {
+        "startLine": 40,
+        "startChar": 53,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f8f3048_966e22f9",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "total_size - 1 (or just use str_Result.size() everywhere)",
+      "range": {
+        "startLine": 42,
+        "startChar": 38,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ace3be2a_f22905f6",
         "filename": "src/trace_processor/query_constraints.cc",
         "patchSetId": 9
@@ -25,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "104bd449_9abc5473",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "this should be a std::string, to make it explicit you are copying it",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00fca5af_e138264e",
         "filename": "src/trace_processor/query_constraints.cc",
         "patchSetId": 9
@@ -41,6 +156,236 @@
         "startChar": 32,
         "endLine": 52,
         "endChar": 50
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0568aa4_43085e1c",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "I\u0027d:\n- PERFETTO_CHECK(splitter.Next() \u0026\u0026 splitter.cur_token_size() \u003e 1) (same below)\n- int num_constraints \u003d atoi(splitter.cur_token() + 1)",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 77
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "739ea50a_294fa932",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "wrap this in PERFETTO_CHECK() (Same below)",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e1017fb_b35837eb",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "nit s/order by/order-by/ (for consistency with below)",
+      "range": {
+        "startLine": 27,
+        "startChar": 57,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f885f93d_db57bf67",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "nit: +s (values)",
+      "range": {
+        "startLine": 31,
+        "startChar": 51,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dde0675_34abf2ba",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "this should be declared only here and defined in the .cc file, otherwise this will be forcefully inlined at every use, which is a waste of binary size. (reason: if this is in a header, the compiler cannot know in which translation unit the code lives, so it has no other choice than inline this code all the times)",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "467dc71a_89c877f1",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "not sure std::move is going to do anything useful for a POD struct with int fields. Not going to do anything wrong, but I\u0027d probably remove it as it creates false hopes :)",
+      "range": {
+        "startLine": 51,
+        "startChar": 30,
+        "endLine": 51,
+        "endChar": 39
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "087987be_46432f2d",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "move it up just after FreeSqliteString, so they are next to each other",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 78
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3bb643b_1e418a38",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "\u003ddelete ctor and assignment to make this non copiable (see other classes)",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 9
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25902c97_33f89eb7",
+        "filename": "src/trace_processor/query_constraints_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "maybe add some similar cases where there are no orderby, or no constraints. No need to create a separate TEST(), just keep appending to this one is fine.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39fb217e_3f98d7aa",
+        "filename": "src/trace_processor/query_constraints_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-06T16:49:58Z",
+      "side": 1,
+      "message": "I think you can use here\nASSERT_THAT(qc.constraints(), ElementsAreArray({...}));\n\nsame below",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 79
       },
       "revId": "4cd1599bf49b59c0c18ababb2ae9b8127487a9cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
