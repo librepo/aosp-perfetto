@@ -62,6 +62,8 @@ class QueryConstraints {
     order_by_.emplace_back(ob);
   }
 
+  void ClearOrderBy() { order_by_.clear(); }
+
   // Converts the constraints and order by information to a string for
   // use by sqlite.
   SqliteString ToNewSqlite3String();
