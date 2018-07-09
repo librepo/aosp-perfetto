@@ -21,7 +21,7 @@ export class CanvasController {
   private cctx: TrackCanvasContext;
 
   private top = 0;
-  private canvasHeight: number;
+  private canvasHeight = 0;
 
   // The top level context should not worry about clipping
   private maxHeight = 100000;
@@ -29,12 +29,30 @@ export class CanvasController {
   // Number of additionally rendered pixels above/below for compositor scrolling
   private extraHeightPerSide = 0;
 
-  constructor(private width: number, private height: number) {
-
+  constructor(private width = 1000, private height = 600) {
     this.canvas = document.createElement('canvas');
+
+    const ctx = this.canvas.getContext('2d');
+
+    if(!ctx) {
+      throw new Error('Canvas Context not found');
+    }
+
+    this.ctx = ctx;
+    this.cctx = new TrackCanvasContext(this.ctx, {
+      left: 0,
+      top: this.extraHeightPerSide,
+      width: this.width,
+      height: this.maxHeight
+    });
+  }
+
+  setDimensions(width: number, height: number) {
+    this.width = width;
+    this.height = height;
+
     this.canvasHeight = this.height * 2;
-    this.extraHeightPerSide = Math.round(
-      (this.canvasHeight - this.height) / 2);
+    this.extraHeightPerSide = Math.round((this.canvasHeight - this.height) / 2);
 
     const dpr = window.devicePixelRatio;
     this.canvas.style.position = 'absolute';
@@ -44,21 +62,7 @@ export class CanvasController {
     this.canvas.width = this.width * dpr;
     this.canvas.height = this.canvasHeight * dpr;
 
-    const ctx = this.canvas.getContext('2d');
-
-    if(!ctx) {
-      throw new Error('Canvas Context not found');
-    }
-
-    ctx.scale(dpr, dpr);
-
-    this.ctx = ctx;
-    this.cctx = new TrackCanvasContext(this.ctx, {
-      left: 0,
-      top: this.extraHeightPerSide,
-      width: this.width,
-      height: this.maxHeight
-    });
+    this.ctx.scale(dpr, dpr);
   }
 
   clear() {

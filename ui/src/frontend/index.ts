@@ -13,20 +13,32 @@
 // limitations under the License.
 
 import * as m from 'mithril';
-import {Track} from './track';
+
 import {CanvasController} from './canvas_controller';
-import {ScrollableContainer} from './scrollable_container';
 import {CanvasWrapper} from './canvas_wrapper';
+import {ScrollableContainer} from './scrollable_container';
+import {Track} from './track';
 import {TrackCanvasContext} from './track_canvas_context';
 
 export const Frontend = {
   oninit() {
-    this.width = 1000;
-    this.height = 400;
-
+    this.width = 100;
+    this.height = 100;
     this.cc = new CanvasController(this.width, this.height);
   },
-  view({}) {
+  oncreate(vnode) {
+    const rect = vnode.dom.getBoundingClientRect();
+    this.width = rect.width;
+    this.height = rect.height;
+    this.cc.setDimensions(this.width, this.height);
+  },
+  onupdate(vnode) {
+    const rect = vnode.dom.getBoundingClientRect();
+    this.width = rect.width;
+    this.height = rect.height;
+    this.cc.setDimensions(this.width, this.height);
+  },
+  view() {
     const canvasScrollOffset = this.cc.getCanvasScrollOffset();
     const cctx = this.cc.getContext();
 
@@ -87,7 +99,7 @@ export const Frontend = {
       ),
     );
   },
-} as m.Component<{width: number, height: number}, {
+} as m.Component<{}, {
   oninit: () => void,
   cc: CanvasController,
   width: number,
