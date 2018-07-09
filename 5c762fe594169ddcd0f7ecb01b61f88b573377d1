@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d9dee2cc_5bdd634a",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-09T21:07:11Z",
+      "side": 1,
+      "message": "Thanks, incorporated that!",
+      "parentUuid": "800cdc0c_0c37bd6d",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7825da14_02acf0c4",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 14
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-09T17:44:56Z",
       "side": 1,
       "message": "nit: this could have a better name (maybe trackContext or ctxWrapper?)",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffba0c98_14c8d2f6",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-09T21:07:11Z",
+      "side": 1,
+      "message": "Thanks! Is tctx ok?",
+      "parentUuid": "7825da14_02acf0c4",
       "range": {
         "startLine": 21,
         "startChar": 10,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "58ff049a_6de0c9a7",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-09T21:07:11Z",
+      "side": 1,
+      "message": "This needs more thinking. We should be using canvasHeight, but currently that causes everything to crash since we are naively trying to render every single Track, even if they are not within the canvas region, which currently correctly causes a OutOfBounds error. Somewhere, we need to have a \"isWithinCanvas\" method that tracks query before trying to render things. If you think it should be part of this CL, I can think about that now.",
+      "parentUuid": "86550e26_9048eca3",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b213c13_c87f3f61",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 14
@@ -91,6 +163,30 @@
       "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c683224_5ce72398",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-09T21:07:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "2b213c13_c87f3f61",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5ca4b0c0_3ac6855b",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-09T21:07:11Z",
+      "side": 1,
+      "message": "Working on a separate CL for that!",
+      "parentUuid": "64b3dd58_a269d639",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 59
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7f7c10a_051ac34d",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 14
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "0dab7789_cb71ec96",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-09T21:07:11Z",
+      "side": 1,
+      "message": "Thanks! Something wasn\u0027t working in my formatter.",
+      "parentUuid": "f7f7c10a_051ac34d",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "063f96c8_39a41e94",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 14
@@ -160,6 +304,30 @@
       "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ee3985_4e32a42c",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-09T21:07:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "063f96c8_39a41e94",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +400,30 @@
     },
     {
       "key": {
+        "uuid": "e813316d_6a963924",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-09T21:07:11Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "29f99adb_a98774d5",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d81de56_b086b782",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 14
@@ -255,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "42bf9905_9ffa1794",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-09T21:07:11Z",
+      "side": 1,
+      "message": "Makes sense, thanks!",
+      "parentUuid": "3d81de56_b086b782",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d970794d_07738f86",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 14
@@ -275,6 +491,30 @@
       "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae0a582_f16bb8bd",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-09T21:07:11Z",
+      "side": 1,
+      "message": "True, thanks!",
+      "parentUuid": "d970794d_07738f86",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
