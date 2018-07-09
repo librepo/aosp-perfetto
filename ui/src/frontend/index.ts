@@ -15,9 +15,10 @@
 import * as m from 'mithril';
 
 import {CanvasWrapper} from './canvas_wrapper';
+import {createPage} from './pages';
 import {Track} from './track';
 
-export const Frontend = {
+const Frontend = {
   view({attrs}) {
     return m(
         '.frontend',
@@ -32,3 +33,9 @@ export const Frontend = {
         m(Track, {name: 'Track 123'}), );
   }
 } as m.Component<{width: number, height: number}>;
+
+export const FrontendPage = createPage({
+  view() {
+    return m(Frontend, {width: 1000, height: 300});
+  }
+});
