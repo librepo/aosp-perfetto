@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "800cdc0c_0c37bd6d",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-09T17:44:56Z",
+      "side": 1,
+      "message": "This could do with a top level comment.\n(e.g.\nCreates virtual (width, height) canvas context backed by a real (width, height*2) canvas for the the purposes of implementing a (width, Inf) canvas with smooth scrolling.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7825da14_02acf0c4",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-09T17:44:56Z",
+      "side": 1,
+      "message": "nit: this could have a better name (maybe trackContext or ctxWrapper?)",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86550e26_9048eca3",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-09T17:44:56Z",
+      "side": 1,
+      "message": "Do we need this?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b213c13_c87f3f61",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-09T17:44:56Z",
+      "side": 1,
+      "message": "nit: either initialize here or in the constructor",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64b3dd58_a269d639",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-09T17:44:56Z",
+      "side": 1,
+      "message": "How are we going to update this?",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 59
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7f7c10a_051ac34d",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-09T17:44:56Z",
+      "side": 1,
+      "message": "nit: missing white space",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "063f96c8_39a41e94",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-09T17:44:56Z",
+      "side": 1,
+      "message": "nit: \"Could not create canvas context\" is a slightly clearer error message.",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f1c7b1_d2f5b40b",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-09T17:44:56Z",
+      "side": 1,
+      "message": "Should this not be this.canvasHeight * dpr?",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a782fa_7fb6278a",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-09T17:44:56Z",
+      "side": 1,
+      "message": "Should this not be this.canvasHeight * dpr?",
+      "range": {
+        "startLine": 66,
+        "startChar": 40,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29f99adb_a98774d5",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-09T17:44:56Z",
+      "side": 1,
+      "message": "nit: just ctx or canvasCtx",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d81de56_b086b782",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-09T17:44:56Z",
+      "side": 1,
+      "message": "Should this be built into updateScrollOffset?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d970794d_07738f86",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-09T17:44:56Z",
+      "side": 1,
+      "message": "hmm, I feel like you shouldn\u0027t need this?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
