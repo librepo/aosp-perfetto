@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b257ecd_7815ec89",
+        "filename": "ui/src/base/global.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-09T13:51:46Z",
+      "side": 1,
+      "message": "typo: isn\u0027t*",
+      "revId": "e6bd6d372dda6bc0e8b912de223ba8c656e160eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
