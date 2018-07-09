@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8661eb94_c49d73ec",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-09T11:54:45Z",
+      "side": 1,
+      "message": "This can just be replaced with:\nbase::StringSplitter splitter(std::string(idxStr), \u0027,\u0027);",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "826188817293d46d652bae7a1944a8f278c967de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
