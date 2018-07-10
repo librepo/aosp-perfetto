@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fbba8f3_0f55fa60",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:14:42Z",
+      "side": 1,
+      "message": "nit: jsdoc style comments for stuff that you might one day like to appear in auto-generated docs\n/**\n * A top level comment.\n * Some content.\n */\n\nhttp://usejsdoc.org/howto-es2015-classes.html",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "4e0048241851577020a50f15c27f97e5d9ce50b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3892d85_94ae4e74",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:14:42Z",
+      "side": 1,
+      "message": "I think this could do with a comment since I not sure I fully understand, how come we have to + extraHeightPerSide here? and how it would be good to call out the reason for the scrollOffset * -1 explicitly.\nSomething like: As we scroll we periodically call updateScrollOffset which ...",
+      "revId": "4e0048241851577020a50f15c27f97e5d9ce50b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c57688d4_d717e49c",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:14:42Z",
+      "side": 1,
+      "message": "It might be clearer to keep track of scrollOffset and return scrollOffset + this.extraHeightPerSide here but up to you.",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "4e0048241851577020a50f15c27f97e5d9ce50b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3403e23_924078bf",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:14:42Z",
+      "side": 1,
+      "message": "nit: Do you have to put this? (in which case don\u0027t worry about it) or can you just have view()?",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 9
+      },
+      "revId": "4e0048241851577020a50f15c27f97e5d9ce50b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "455d2501_4dd1b876",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:14:42Z",
+      "side": 1,
+      "message": "nit: You could reduce the duplication by doing this in OutOfBoundsDrawingError\nIf you make the type of drawing: {} then it will accept any object which you can then pass to JSON.stringify",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 38
+      },
+      "revId": "4e0048241851577020a50f15c27f97e5d9ce50b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e3d17f4_f800cc40",
+        "filename": "ui/src/frontend/track_canvas_context.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:14:42Z",
+      "side": 1,
+      "message": "nit: Sorry for not catching this previously, you could use `` and this might be a bit cleaner, e.g.\n\n`Attempting to ${action} (${JSON.stringify(drawing)}) in bounds` etc",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "4e0048241851577020a50f15c27f97e5d9ce50b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

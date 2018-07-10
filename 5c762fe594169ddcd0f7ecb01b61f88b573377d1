@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b27027e1_deba118a",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:14:42Z",
+      "side": 1,
+      "message": "I would go for something longer, see http://go/tsstyle#descriptive-names. tctx is quite obscure, remember you write the code once then it gets read 1000 times :P",
+      "parentUuid": "ffba0c98_14c8d2f6",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86550e26_9048eca3",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 14
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "This needs more thinking. We should be using canvasHeight, but currently that causes everything to crash since we are naively trying to render every single Track, even if they are not within the canvas region, which currently correctly causes a OutOfBounds error. Somewhere, we need to have a \"isWithinCanvas\" method that tracks query before trying to render things. If you think it should be part of this CL, I can think about that now.",
       "parentUuid": "86550e26_9048eca3",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0149af66_111f98f7",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:14:42Z",
+      "side": 1,
+      "message": "Ah I see! I think with your TODO this is fine :)",
+      "parentUuid": "58ff049a_6de0c9a7",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -354,6 +402,53 @@
     },
     {
       "key": {
+        "uuid": "a9783150_cac7b043",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:14:42Z",
+      "side": 1,
+      "message": "If we end up with only one use of this constant (see comment on 66) I might inline this constant and move the comment to line 55",
+      "parentUuid": "50f1c7b1_d2f5b40b",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88304d46_56ecff9c",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:14:42Z",
+      "side": 1,
+      "message": "nit: I think these methods need return types (: void, : number etc)",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 9
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43a782fa_7fb6278a",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 14
@@ -370,6 +465,53 @@
         "startChar": 40,
         "endLine": 66,
         "endChar": 55
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3249844e_1f8d6fc5",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:14:42Z",
+      "side": 1,
+      "message": "Even given the maxHeight comment this one should still be either be canvasHeight or canvasHeight * dpr right? There\u0027s no point clearing pixels which don\u0027t physically exist on the underlying canvas.",
+      "parentUuid": "43a782fa_7fb6278a",
+      "range": {
+        "startLine": 66,
+        "startChar": 40,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae267bb4_1b8915a4",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:14:42Z",
+      "side": 1,
+      "message": "nit: maybe controller or canvasController, cc is a bit obscure\n(Sorry I had this draft comment before but I didn\u0027t save it)",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 11
       },
       "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
