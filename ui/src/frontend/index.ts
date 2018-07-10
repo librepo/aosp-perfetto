@@ -29,9 +29,22 @@ import {TrackCanvasContext} from './track_canvas_context';
 export const Frontend = {
   oninit() {
     this.width = 1000;
-    this.height = 400;
-
+    this.height = 600;
     this.canvasController = new CanvasController(this.width, this.height);
+  },
+  oncreate(vnode) {
+    const rect = vnode.dom.getBoundingClientRect();
+    this.width = rect.width;
+    this.height = rect.height;
+    this.canvasController.setDimensions(this.width, this.height);
+
+    setTimeout(() => m.redraw());
+  },
+  onupdate(vnode) {
+    const rect = vnode.dom.getBoundingClientRect();
+    this.width = rect.width;
+    this.height = rect.height;
+    this.canvasController.setDimensions(this.width, this.height);
   },
   view({}) {
     const canvasTopOffset = this.canvasController.getCanvasTopOffset();
@@ -41,7 +54,13 @@ export const Frontend = {
 
     return m(
         '.frontend',
-        {style: {position: 'relative', width: this.width.toString() + 'px'}},
+        {
+          style: {
+            position: 'relative',
+            width: this.width.toString() + 'px',
+            height: 'calc(100% - 100px)'
+          }
+        },
         m(ScrollableContainer,
           {
             width: this.width,
