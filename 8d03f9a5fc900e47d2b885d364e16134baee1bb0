@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "390a978c_19436819",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-10T09:37:10Z",
+      "side": 1,
+      "message": "I\u0027d probably drop this, never seen this in other CLs. We pair all the times in CL, I think that is just part of our natural development cycle.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "8d03f9a5fc900e47d2b885d364e16134baee1bb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bb4ead9_e79af985",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-10T09:37:10Z",
+      "side": 1,
+      "message": "ah, neat trick :)",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 78
+      },
+      "revId": "8d03f9a5fc900e47d2b885d364e16134baee1bb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5444878_629f005e",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-10T09:37:10Z",
+      "side": 1,
+      "message": "For clarity I\u0027d do this at construction time, i.e.\n\nSqliteString result(static_cast\u003cchar*\u003e(sqlite3_malloc(static_cast\u003cint\u003e(str_result.size()))))\nstrncpy(result.get(), str_result.c_str(), str_result.size());\n(*result)[str_result.size() - 1] \u003d \u0027\\0\u0027;\nreturn result;",
+      "range": {
+        "startLine": 60,
+        "startChar": 29,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "8d03f9a5fc900e47d2b885d364e16134baee1bb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "811c2f95_3a5598bf",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-10T09:37:10Z",
+      "side": 1,
+      "message": "I\u0027d use strtol(strtol, nullptr, 10) instead of atoi (here and elsewhere) just for paranoia, because \"man strtol\" says explicitly \n\"stopping at the first character which is not a valid digit in the given base\" while atoi is more ambiguous.",
+      "range": {
+        "startLine": 70,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 28
+      },
+      "revId": "8d03f9a5fc900e47d2b885d364e16134baee1bb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94295e1b_0ca7aaa4",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-10T09:37:10Z",
+      "side": 1,
+      "message": "nit:  IIRC this one needs to be noexecpt (see other examples in our codebase)",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "8d03f9a5fc900e47d2b885d364e16134baee1bb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f773523d_192d5ba3",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-10T09:37:10Z",
+      "side": 1,
+      "message": "since you have a .cc file, please just declare them here and \u003ddefault in the .cc file.\nOtherwise the ctor and dtor will get inlined on every call site.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 60
+      },
+      "revId": "8d03f9a5fc900e47d2b885d364e16134baee1bb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a6178d8_c969ae3b",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-10T09:37:10Z",
+      "side": 1,
+      "message": "nit: move these 4 lines up before the constructors, static methods and type declarations IIRC go above.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "8d03f9a5fc900e47d2b885d364e16134baee1bb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "709ee91f_aeff637b",
+        "filename": "src/trace_processor/query_constraints.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-10T09:37:10Z",
+      "side": 1,
+      "message": "can you move the impl in the .cc file?\nDefinitions should be by default in the .cc file unless it\u0027s a trivial accessor (e.g. like the order_by() below, which is fine) or something performance critical that we want to inline",
+      "range": {
+        "startLine": 51,
+        "startChar": 51,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "8d03f9a5fc900e47d2b885d364e16134baee1bb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "226a90fd_dbbb504f",
+        "filename": "src/trace_processor/query_constraints_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-10T09:37:10Z",
+      "side": 1,
+      "message": "i\u0027d also cover two extra cases where only one of the two is 0",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "8d03f9a5fc900e47d2b885d364e16134baee1bb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
