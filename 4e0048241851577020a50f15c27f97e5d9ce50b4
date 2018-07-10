@@ -25,6 +25,40 @@
     },
     {
       "key": {
+        "uuid": "0bd9d08d_cdcc5993",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-10T13:44:53Z",
+      "side": 1,
+      "message": "Can we call this rootTrackCtx since this is the root one? In other places we can call it trackCtx. Ctx is the conventional name for canvas context objects everywhere, so keeping the \u0027Ctx\u0027 suffix hints that it has the same API.",
+      "revId": "4e0048241851577020a50f15c27f97e5d9ce50b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90c892b6_57ead83c",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-10T13:44:53Z",
+      "side": 1,
+      "message": "I think it will be better to explicitly call this 2 as something like CANVAS_OVERDRAW_FACTOR, so it\u0027s more clear why we\u0027re multiplying by 2.",
+      "revId": "4e0048241851577020a50f15c27f97e5d9ce50b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3892d85_94ae4e74",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 15
