@@ -16,6 +16,24 @@
       "revId": "50de5e4dc22dab1448d9525adb04f67a56b9bc7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd311064_530f8fed",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-10T17:12:46Z",
+      "side": 1,
+      "message": "That\u0027s a good idea, I like it. Less repetition",
+      "parentUuid": "f8aa124b_24011aae",
+      "revId": "50de5e4dc22dab1448d9525adb04f67a56b9bc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

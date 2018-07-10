@@ -34,6 +34,24 @@
       "revId": "738406cd214dbb00a928797f66e8345987c81a50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17c6963d_0529813f",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-10T17:12:46Z",
+      "side": 1,
+      "message": "Thanks, sgtm!",
+      "parentUuid": "e4101e52_05b715ef",
+      "revId": "738406cd214dbb00a928797f66e8345987c81a50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
