@@ -201,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "31bbe640_49efe91f",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-10T16:15:05Z",
+      "side": 1,
+      "message": "This is still a bit confusing, because currently we have a canvasWrapper, which doesn\u0027t actually wrap the whole canvas but is used as the anchor that moves around to position the canvas from, and the canvas has negative top coordinate relative to the canvasWrapper. Talked offline with Micha, and we can make this simpler. \n\nLet\u0027s\n- Rename this to something like getCanvasTopOffset().\n- Store this.scrollOffset as opposed to this.top (which is currently a bit confusing because it is \u0027top\u0027 of canvasWrapper div and not of actual canvas.)\n- Do getCanvasTopOffset() { return this.scrollOffset - this.extraHeightPerSide;}.\n- Make canvasWrapper directly use the value of getCanvasTopOffset() as it\u0027s \u0027top\u0027 style property.",
+      "parentUuid": "382680fb_9b4117ad",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "4e0048241851577020a50f15c27f97e5d9ce50b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3403e23_924078bf",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 15

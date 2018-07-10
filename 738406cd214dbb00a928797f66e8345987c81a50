@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77547f76_2f2dcdd1",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-10T16:15:05Z",
+      "side": 1,
+      "message": "nit: let\u0027s put this at the top of the file, outside the class.",
+      "revId": "738406cd214dbb00a928797f66e8345987c81a50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
