@@ -91,6 +91,30 @@
       "revId": "e188798fc619c14bea325f6981021633cf6252cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174710b6_2af479d0",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-10T19:48:52Z",
+      "side": 1,
+      "message": "We have all sorts of styling algorithms running over this code, I don\u0027t know if I can change this :)",
+      "parentUuid": "616c5627_035b8616",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 77
+      },
+      "revId": "e188798fc619c14bea325f6981021633cf6252cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
