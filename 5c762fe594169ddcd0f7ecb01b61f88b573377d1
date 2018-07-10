@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "c8e15d84_66c69511",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-10T15:53:56Z",
+      "side": 1,
+      "message": "After more discussion with Deep, we decided to not do clipping in the top level context, and will just use max int for now. Will revisit this soon though so it might change.",
+      "parentUuid": "0149af66_111f98f7",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b213c13_c87f3f61",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 14
@@ -426,6 +450,30 @@
     },
     {
       "key": {
+        "uuid": "c7037023_65085d53",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-10T15:53:56Z",
+      "side": 1,
+      "message": "put comment + the max int thing here, thanks!",
+      "parentUuid": "a9783150_cac7b043",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88304d46_56ecff9c",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 14
@@ -446,6 +494,30 @@
       "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb76425_f4fe4a25",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-10T15:53:56Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "88304d46_56ecff9c",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 9
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -496,6 +568,30 @@
     },
     {
       "key": {
+        "uuid": "34206c46_eb12b9b1",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-10T15:53:56Z",
+      "side": 1,
+      "message": "Kind of, except the coordinates are different because of the offset of the track context because of scrolling. I changed it to draw the rect on the native ctx, where we can do that. (you don\u0027t need to worry about dpr because of the scaling factors that are set).",
+      "parentUuid": "3249844e_1f8d6fc5",
+      "range": {
+        "startLine": 66,
+        "startChar": 40,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae267bb4_1b8915a4",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 14
@@ -516,6 +612,30 @@
       "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4452599_61a85fb9",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-10T15:53:56Z",
+      "side": 1,
+      "message": "sgtm!",
+      "parentUuid": "ae267bb4_1b8915a4",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "5c762fe594169ddcd0f7ecb01b61f88b573377d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
