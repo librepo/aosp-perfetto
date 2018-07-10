@@ -16,6 +16,24 @@
       "revId": "10a88576ed3e71fb0e0d62aeee8f9d173de797fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "330afffa_37de22a6",
+        "filename": "ui/src/frontend/home_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-10T10:22:04Z",
+      "side": 1,
+      "message": "Good point! How about this?",
+      "parentUuid": "c83c9155_2999fb61",
+      "revId": "10a88576ed3e71fb0e0d62aeee8f9d173de797fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
