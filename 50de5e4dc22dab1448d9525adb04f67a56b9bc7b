@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8aa124b_24011aae",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-10T16:55:43Z",
+      "side": 1,
+      "message": "final nit: Can we make this \u0027-1 * this.getCanvasTopOffset()\u0027? The -1 is still a bit confusing, and I\u0027d rather trackCanvasContext accept and hold a positive offset, but we can do that as a separate CL.",
+      "revId": "50de5e4dc22dab1448d9525adb04f67a56b9bc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
