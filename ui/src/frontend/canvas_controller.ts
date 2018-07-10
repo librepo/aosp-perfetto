@@ -28,13 +28,32 @@ export class CanvasController {
   private rootTrackContext: TrackCanvasContext;
 
   private scrollOffset = 0;
-  private canvasHeight: number;
+  private canvasHeight = 0;
 
   // Number of additional pixels above/below for compositor scrolling.
-  private extraHeightPerSide: number;
+  private extraHeightPerSide = 0;
 
-  constructor(private width: number, private height: number) {
+  constructor(private width = 1000, private height = 600) {
     this.canvas = document.createElement('canvas');
+
+    const ctx = this.canvas.getContext('2d');
+
+    if (!ctx) {
+      throw new Error('Could not create canvas context');
+    }
+
+    this.ctx = ctx;
+    this.rootTrackContext = new TrackCanvasContext(this.ctx, {
+      left: 0,
+      top: this.extraHeightPerSide,
+      width: this.width,
+      height: Number.MAX_SAFE_INTEGER  // The top context should not clip.
+    });
+  }
+
+  setDimensions(width: number, height: number) {
+    this.width = width;
+    this.height = height;
 
     this.canvasHeight = this.height * CANVAS_OVERDRAW_FACTOR;
     this.extraHeightPerSide = Math.round((this.canvasHeight - this.height) / 2);
@@ -45,21 +64,7 @@ export class CanvasController {
     this.canvas.width = this.width * dpr;
     this.canvas.height = this.canvasHeight * dpr;
 
-    const ctx = this.canvas.getContext('2d');
-
-    if (!ctx) {
-      throw new Error('Could not create canvas context');
-    }
-
-    ctx.scale(dpr, dpr);
-
-    this.ctx = ctx;
-    this.rootTrackContext = new TrackCanvasContext(this.ctx, {
-      left: 0,
-      top: this.extraHeightPerSide,
-      width: this.width,
-      height: Number.MAX_SAFE_INTEGER  // The top context should not clip.
-    });
+    this.ctx.scale(dpr, dpr);
   }
 
   clear(): void {
