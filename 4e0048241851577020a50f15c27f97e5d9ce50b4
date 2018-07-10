@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "93298247_e5e89089",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-10T16:44:36Z",
+      "side": 1,
+      "message": "clearer in the second new version.",
+      "parentUuid": "204aa9d4_6c6830d0",
+      "revId": "4e0048241851577020a50f15c27f97e5d9ce50b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c57688d4_d717e49c",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 15
@@ -222,6 +240,30 @@
       "revId": "4e0048241851577020a50f15c27f97e5d9ce50b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5843949_d76e38ff",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-10T16:44:36Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "31bbe640_49efe91f",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "4e0048241851577020a50f15c27f97e5d9ce50b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
