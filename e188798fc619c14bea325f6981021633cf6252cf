@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af942ce8_4ff6b621",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1142454
+      },
+      "writtenOn": "2018-07-10T19:25:28Z",
+      "side": 1,
+      "message": "Is \"of\" the right word here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 50,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "e188798fc619c14bea325f6981021633cf6252cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a56ce6a_ffdc9430",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1142454
+      },
+      "writtenOn": "2018-07-10T19:25:28Z",
+      "side": 1,
+      "message": "Extremely nitty nit: remove extra space.",
+      "range": {
+        "startLine": 21,
+        "startChar": 61,
+        "endLine": 21,
+        "endChar": 63
+      },
+      "revId": "e188798fc619c14bea325f6981021633cf6252cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7846579d_da3b4129",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1142454
+      },
+      "writtenOn": "2018-07-10T19:25:28Z",
+      "side": 1,
+      "message": "Let\u0027s reword this, as discussed.",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "e188798fc619c14bea325f6981021633cf6252cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "616c5627_035b8616",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142454
+      },
+      "writtenOn": "2018-07-10T19:25:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure what style is preferred here. My personal preference would be to split this across lines.",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 77
+      },
+      "revId": "e188798fc619c14bea325f6981021633cf6252cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
