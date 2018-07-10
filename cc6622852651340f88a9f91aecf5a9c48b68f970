@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92618e33_ab21cac4",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-10T18:10:35Z",
+      "side": 1,
+      "message": "Let\u0027s change this comment to say height * CANVAS_OVERDRAW_FACTOR.",
+      "revId": "cc6622852651340f88a9f91aecf5a9c48b68f970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6aa60c2_37433a43",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-10T18:10:35Z",
+      "side": 1,
+      "message": "nit: Comments end with a period.",
+      "revId": "cc6622852651340f88a9f91aecf5a9c48b68f970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
