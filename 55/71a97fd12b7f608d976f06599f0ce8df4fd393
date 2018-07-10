@@ -1,0 +1,9 @@
+Code-Review+2: Micha Schwab <michaschwab@google.com>
+Code-Review+2: Tim Dresser <tdresser@google.com>
+Presubmit-Ready+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Deepanjan Roy <dproy@google.com>
+Submitted-by: Deepanjan Roy <dproy@google.com>
+Submitted-at: Tue, 10 Jul 2018 18:17:26 +0000
+Reviewed-on: https://android-review.googlesource.com/715104
+Project: platform/external/perfetto
+Branch: refs/heads/master
