@@ -22,6 +22,30 @@
       "revId": "f1070c2d8c8f57428f37d717f0cc495c027cf929",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d1fd5d2_74d3aaea",
+        "filename": "infra/perfetto-ci.appspot.com/static/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-11T12:29:44Z",
+      "side": 1,
+      "message": "I had UI initially then I thought the row might look odd being gcc7, clang, ui, clang-arm so I changed it XD I\u0027ll put it back",
+      "parentUuid": "4e015529_45b4dd9d",
+      "range": {
+        "startLine": 76,
+        "startChar": 26,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "f1070c2d8c8f57428f37d717f0cc495c027cf929",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
