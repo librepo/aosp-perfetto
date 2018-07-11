@@ -22,6 +22,30 @@
       "revId": "33b9106fd3e8869dcf83365fdf163cc0a529d6ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e754ea_74bd0468",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-11T12:37:46Z",
+      "side": 1,
+      "message": "Done. It was an older version yes.",
+      "parentUuid": "4763862a_ae6983f9",
+      "range": {
+        "startLine": 233,
+        "startChar": 54,
+        "endLine": 233,
+        "endChar": 55
+      },
+      "revId": "33b9106fd3e8869dcf83365fdf163cc0a529d6ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
