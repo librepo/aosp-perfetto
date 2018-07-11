@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "570ad3eb_a3b2a56e",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-11T16:05:41Z",
+      "side": 1,
+      "message": "IIRC the cpu on which the cpufreq is seen is irrelevant.  What really matters is the cpu_id within the cpufreq event (see cpu_frequency.proto)",
+      "range": {
+        "startLine": 204,
+        "startChar": 26,
+        "endLine": 204,
+        "endChar": 29
+      },
+      "revId": "67adc7282614038173a03d1ccbe7c0738221be5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8847c9_197a9a5e",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-11T16:05:41Z",
+      "side": 1,
+      "message": "So I expect this argument to be no more, and instead the the CPUid within the loop below",
+      "range": {
+        "startLine": 213,
+        "startChar": 36,
+        "endLine": 213,
+        "endChar": 49
+      },
+      "revId": "67adc7282614038173a03d1ccbe7c0738221be5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f2f0c1_f7fe2f71",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-11T16:05:41Z",
+      "side": 1,
+      "message": "here, to avoid floating points, I\u0027d do something like:\n\nuint64_t time_diff_ns \u003d ts - ts_last_counted;\ncycles \u003d freq * time_diff_ns / 1E9LL;",
+      "range": {
+        "startLine": 225,
+        "startChar": 12,
+        "endLine": 228,
+        "endChar": 57
+      },
+      "revId": "67adc7282614038173a03d1ccbe7c0738221be5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfaeb8c7_f673b4f5",
+        "filename": "src/trace_processor/trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-11T16:05:41Z",
+      "side": 1,
+      "message": "here you need to parse the cpu_id field, which means that you have to move the computation out of the switch/case because you can\u0027t know in which order you\u0027ll see them. Something like:\n- in the switch you only set the fields\n- outside of the switch, if both the cpu_id and state field are non-empty, you do the math.\n\nAlso we should figure out a way to throw trace parsing warnings if the trace is malformed.\nWe don\u0027t want to CHECK/DCHECK because crashing in that case is too strong. I think in the long term the trace processor should have a way to accumulate parsing warnings. for the moment we should just LOG() them",
+      "range": {
+        "startLine": 233,
+        "startChar": 13,
+        "endLine": 233,
+        "endChar": 14
+      },
+      "revId": "67adc7282614038173a03d1ccbe7c0738221be5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3649e9d_ab17ed58",
+        "filename": "src/trace_processor/trace_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-11T16:05:41Z",
+      "side": 1,
+      "message": "can  you add a comment explaining what these field keep the track of? Not immediately obvious by looking at this header.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "67adc7282614038173a03d1ccbe7c0738221be5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5983721d_f748eede",
+        "filename": "src/trace_processor/trace_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-11T16:05:41Z",
+      "side": 1,
+      "message": "I think this could be a uint64_t as well, not sure we care about fractional accuracy",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "67adc7282614038173a03d1ccbe7c0738221be5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
