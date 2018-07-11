@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e015529_45b4dd9d",
+        "filename": "infra/perfetto-ci.appspot.com/static/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-11T12:23:15Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be ui, or is it covering only the wasm part?",
+      "range": {
+        "startLine": 76,
+        "startChar": 26,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "f1070c2d8c8f57428f37d717f0cc495c027cf929",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
