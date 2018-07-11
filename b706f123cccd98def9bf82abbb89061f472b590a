@@ -1,0 +1,254 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3dd074f_8f4bcd9d",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "rename to rootVirtualContext. CanvasController does not need to know about \u0027track\u0027.",
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "682bf864_1635542f",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "Let\u0027s call this canvasHeight.",
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9b213b9_b1932cfd",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "Call this canvasWidth, and move it out and placing it with canvasHeight will make it more readable.",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e254d493_3bb4347c",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "viewport is not the right name for this, since this is never the whole viewport. How about visibleCanvasHeight? We only care about how much height is visible.",
+      "range": {
+        "startLine": 37,
+        "startChar": 36,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d7f7350_e2d44aee",
+        "filename": "ui/src/frontend/child_virtual_context.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "Could you add some top level comment?",
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57bb843f_53a3b17b",
+        "filename": "ui/src/frontend/root_virtual_context.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "rename cc -\u003e canvasController.",
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe5c5be0_b8158f21",
+        "filename": "ui/src/frontend/root_virtual_context.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "actually looks like we cache ctx in cc, because we have to scale it anyway. Let\u0027s implement a getCanvasContext there (which takes care of the null check too.) and get it directly instead of getting it like this. Then we have only one place that throws a \u0027Could not create canvas context\u0027 error.",
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40eb767c_36915dcd",
+        "filename": "ui/src/frontend/root_virtual_context.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "Doesn\u0027t this happen already in the super call?",
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adcb6d8a_8712331d",
+        "filename": "ui/src/frontend/root_virtual_context.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "Add a comment above this function explaining why it\u0027s values are like this.",
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb3fde8e_30a0e32c",
+        "filename": "ui/src/frontend/root_virtual_context.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "Add a comment here explaining why the -1.",
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4081421_c9d4c6a8",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "nit: Delete this space.",
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899066c8_0c49f326",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "nit: Delete extra line.",
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9631183a_df5fdf2a",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "Let\u0027s call left and top, x and y to make it similar with DomRect: https://developer.mozilla.org/en-US/docs/Web/API/DOMRect. \n\ntop usually means y + height if height is negative, which is not what we\u0027re doing here.",
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c642ab_67013d15",
+        "filename": "ui/src/frontend/virtual_canvas_context_unittest.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T18:55:10Z",
+      "side": 1,
+      "message": "(here and elsewhere) rename trackContext -\u003e virtualContext.",
+      "revId": "b706f123cccd98def9bf82abbb89061f472b590a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
