@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "3c73d925_888482bd",
+        "filename": "ui/src/frontend/root_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-11T14:59:33Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "5efc9a28_7dd1256f",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf86ac41_b94f56e6",
         "filename": "ui/src/frontend/root_canvas_context.ts",
         "patchSetId": 12
@@ -47,6 +65,24 @@
       "writtenOn": "2018-07-11T01:57:09Z",
       "side": 1,
       "message": "How about root canvas context take it the whole canvas controller? Then it can ask the canvas controller for its topOffset and height (probably through cc.getCanvasElement.height), and then it does not need to maintain a \u0027canvasHeight\u0027 property, which will need to be updated whenever the canvas is resized.",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a59283db_47f7dd4a",
+        "filename": "ui/src/frontend/root_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-11T14:59:33Z",
+      "side": 1,
+      "message": "Maybe. I don\u0027t like that in that model the relationship between the objects is not very defined: CC creates RCC, passes itself, RCC uses CC for its own tasks. In the current model, the CC is the clear parent, and is responsible for maintaining the RCC. Can we somehow keep the responsibilities clear like this?",
+      "parentUuid": "cf86ac41_b94f56e6",
       "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "1a4435ee_026e731e",
+        "filename": "ui/src/frontend/root_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-11T14:59:33Z",
+      "side": 1,
+      "message": "Do you mean into the VirtualCanvasContext file? If so, SG.",
+      "parentUuid": "f077f9b2_d28580ca",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba4b3d3b_9710fcc5",
         "filename": "ui/src/frontend/virtual_canvas_context.ts",
         "patchSetId": 12
@@ -121,6 +175,24 @@
     },
     {
       "key": {
+        "uuid": "a7f9ed1b_706dc2ea",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-11T14:59:33Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "78d19232_73cff107",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57b53e0f_cbdd8f0d",
         "filename": "ui/src/frontend/virtual_canvas_context.ts",
         "patchSetId": 12
@@ -132,6 +204,24 @@
       "writtenOn": "2018-07-11T01:57:09Z",
       "side": 1,
       "message": "The name \u0027rect\u0027 is not very descriptive. Could we split it up into position \u003d { x, y } and bounds \u003d { width, height }? I\u0027d also add some comments on the position variable make it clear what it is relative to. If it\u0027s awkward to add the comment it as part of a constructor argument we can put it above the constructor and initialize it in the body.\n\n/**\n * Position of the virtual canvas context relative to its parent context.\n */\nprivate position: { x: number, y: number }",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30fce308_66511baf",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-11T14:59:33Z",
+      "side": 1,
+      "message": "I was thinking of boundingRect, which always has those four attributes. Would that help, or would you still prefer splitting it?",
+      "parentUuid": "57b53e0f_cbdd8f0d",
       "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -155,6 +245,24 @@
     },
     {
       "key": {
+        "uuid": "eac16182_f61cb8c0",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-11T14:59:33Z",
+      "side": 1,
+      "message": "Yes. The easiest way for that would be to extend VirtualCanvasContext with a TrackCanvasContext or a ChildCanvasContext which we use for the tracks and which knows that its parent is a RootCanvasContext, which we know has the isOnCanvas method.",
+      "parentUuid": "589bdaea_701e1309",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73ead219_5f88f6a4",
         "filename": "ui/src/frontend/virtual_canvas_context.ts",
         "patchSetId": 12
@@ -166,6 +274,24 @@
       "writtenOn": "2018-07-11T01:57:09Z",
       "side": 1,
       "message": "I think it might be best to just add a this.isOnCanvas() check here. Then we can remove these methods from RootVirtualContext.",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecac66a4_fc47cf8d",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-11T14:59:33Z",
+      "side": 1,
+      "message": "SGTM (we again here have to make sure the ctx is a vctx)",
+      "parentUuid": "73ead219_5f88f6a4",
       "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
