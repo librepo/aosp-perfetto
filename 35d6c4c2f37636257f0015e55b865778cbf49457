@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e4113b9_66f7e691",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-11T14:29:08Z",
+      "side": 1,
+      "message": "Does this work with a from scratch checkout? I think we have to do this right at the end (after downloading the UI deps) otherwise I think we\u0027ll try to invoke node before we download it.",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 0
+      },
+      "revId": "35d6c4c2f37636257f0015e55b865778cbf49457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
