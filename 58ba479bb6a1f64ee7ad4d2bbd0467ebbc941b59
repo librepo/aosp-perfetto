@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e1a85f3_ea9c8e43",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T01:57:09Z",
+      "side": 1,
+      "message": "Why not Infinity?",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5efc9a28_7dd1256f",
+        "filename": "ui/src/frontend/root_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T01:57:09Z",
+      "side": 1,
+      "message": "After all the other changes, we may be able to make this private instead of protected.",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf86ac41_b94f56e6",
+        "filename": "ui/src/frontend/root_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T01:57:09Z",
+      "side": 1,
+      "message": "How about root canvas context take it the whole canvas controller? Then it can ask the canvas controller for its topOffset and height (probably through cc.getCanvasElement.height), and then it does not need to maintain a \u0027canvasHeight\u0027 property, which will need to be updated whenever the canvas is resized.",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "101c1715_bef51452",
+        "filename": "ui/src/frontend/root_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T01:57:09Z",
+      "side": 1,
+      "message": "I don\u0027t think we should be asking for pointIsOnCanvas like this. It should be sufficient to check if the whole bounds of the context overlaps with the canvas, which, if the height is infinity and the width can be assumed to be the width of the canvas, amounts to simply checking if top \u003c canvas.height - extraHeightPerSide or something like that.",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f077f9b2_d28580ca",
+        "filename": "ui/src/frontend/root_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T01:57:09Z",
+      "side": 1,
+      "message": "This should move into the other VirtualCanvasContext class.",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4b3d3b_9710fcc5",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T01:57:09Z",
+      "side": 1,
+      "message": "A top level comment here can be great. Something like this?\n\n/**\n * VirtualCanvasContext is similar to a CanvasRenderingContext2D object, with\n * knowledge of where it is positioned relative to the parent rendering context.\n * The parent rendering context is either another VirtualRenderingContext, or a\n * real CanvasRenderingContext2D.\n *\n * It implements a subset of the CanvasRenderingContext2D API, but it translates\n * all the coordinates to the parent context\u0027s coordinate space by applying\n * appropriate offsets. The user of this context can thus assume a local\n * coordinate space of (0, 0, width, height.) In addition, VirtualCanvasContexts\n * performs strict bounds checking on some drawing, and it allows the user to\n * to query if the virtual context is on the (eventual) backing real canvas, so\n * the user can avoid executing unnecessary drawing logic.\n */",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d19232_73cff107",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T01:57:09Z",
+      "side": 1,
+      "message": "Let\u0027s do some refactoring as part of this CL. Let\u0027s rename this ctx \u0027parentCtx\u0027 to make things more clear.",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b53e0f_cbdd8f0d",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T01:57:09Z",
+      "side": 1,
+      "message": "The name \u0027rect\u0027 is not very descriptive. Could we split it up into position \u003d { x, y } and bounds \u003d { width, height }? I\u0027d also add some comments on the position variable make it clear what it is relative to. If it\u0027s awkward to add the comment it as part of a constructor argument we can put it above the constructor and initialize it in the body.\n\n/**\n * Position of the virtual canvas context relative to its parent context.\n */\nprivate position: { x: number, y: number }",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "589bdaea_701e1309",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T01:57:09Z",
+      "side": 1,
+      "message": "Is there any way to set up the classes so that this runtime typechecking is not necessary?",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73ead219_5f88f6a4",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T01:57:09Z",
+      "side": 1,
+      "message": "I think it might be best to just add a this.isOnCanvas() check here. Then we can remove these methods from RootVirtualContext.",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32ba6d5d_eea3b430",
+        "filename": "ui/src/frontend/virtual_canvas_context_unittest.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-11T01:57:09Z",
+      "side": 1,
+      "message": "The left hand side and the test description should also change. Do a Ctrl-F for \u0027track\u0027 in this file and replace all of that with virtual.",
+      "revId": "58ba479bb6a1f64ee7ad4d2bbd0467ebbc941b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
