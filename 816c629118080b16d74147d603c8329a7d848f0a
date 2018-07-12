@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "27727d15_15bfc6a5",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-12T15:00:55Z",
+      "side": 1,
+      "message": "This is relevant to the bigger point (mentioned in another comment) about whether canvasController should be passed into the RootVirtualContext. I felt the root context could directly pull the y offset from the canvas controller so the canvas controller could act as the single source of truth. This would make it very obvious that the canvas.scrollOffset and rootCanvasContext.boundingRect.y is always the same number (% sign) by design, and there is no way to introduce a bug where they go out of sync. \n\nBut I also understand that having both getContext and getCanvasContext is confusing, and the circular dependency is uncomfortable. For now, I agree with Hector. Let\u0027s remove getCanvasContext and pass it in directly in the constructor. In the future, we might want to extract the scrolling state out of the canvasController so both RootVirtualContext and CanvasController can depend on it without creating a circular dependency, but I won\u0027t worry about that in this CL.",
+      "parentUuid": "94ac9478_c05e396f",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "816c629118080b16d74147d603c8329a7d848f0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f922993_ed26d6ad",
         "filename": "ui/src/frontend/root_virtual_context.ts",
         "patchSetId": 15
@@ -107,6 +131,24 @@
       "writtenOn": "2018-07-12T13:04:02Z",
       "side": 1,
       "message": "I think this causes a BoundingRect allocation on every fillRect (etc)? We should probably try to avoid that. Maybe rather than taking CanvasController RootVirtualContext could have:\nsetCanvasRect({\n  canvasTopOffset,\n  canvasHeight,\n  canvasWidth,\n});\n\nWhich is called on each updateScrollOffset. This gives a natural place to invalidate/update the boundingRect and means we could break the CanvasController -\u003e RootVirtualContext -\u003e CanvasController ownership loop which is nice.",
+      "revId": "816c629118080b16d74147d603c8329a7d848f0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a618184_0523d2c5",
+        "filename": "ui/src/frontend/root_virtual_context.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-12T15:00:55Z",
+      "side": 1,
+      "message": "This is a very valid performance concern that I completely overlooked. As I discussed in the other comment, if we don\u0027t pass in canvasController to the rootVirtualContext anymore, then having a method here that the canvasController can use to set the rect sgtm. Maybe setYOffset or setBoundingRectY, since x, width, and height are always infinity in rootVCtx.",
+      "parentUuid": "9f922993_ed26d6ad",
       "revId": "816c629118080b16d74147d603c8329a7d848f0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
