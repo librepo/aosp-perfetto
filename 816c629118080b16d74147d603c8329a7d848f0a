@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ffdf306_d189ce8f",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-12T13:04:02Z",
+      "side": 1,
+      "message": "nit: readonly or getters if you expect them to change in future.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 22
+      },
+      "revId": "816c629118080b16d74147d603c8329a7d848f0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b912cd68_76dd4da1",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-12T13:04:02Z",
+      "side": 1,
+      "message": "as far I can see the only user of this is RootVirtualContext#constructor, if so it\u0027s probably nicer to pass this ctx directly in the constructor (new RootVirtualContext(this, this.ctx))\nthe reduces the API surface of CanvasController and avoids possible confusion between getCanvasContext and getContext.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "816c629118080b16d74147d603c8329a7d848f0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f922993_ed26d6ad",
+        "filename": "ui/src/frontend/root_virtual_context.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-12T13:04:02Z",
+      "side": 1,
+      "message": "I think this causes a BoundingRect allocation on every fillRect (etc)? We should probably try to avoid that. Maybe rather than taking CanvasController RootVirtualContext could have:\nsetCanvasRect({\n  canvasTopOffset,\n  canvasHeight,\n  canvasWidth,\n});\n\nWhich is called on each updateScrollOffset. This gives a natural place to invalidate/update the boundingRect and means we could break the CanvasController -\u003e RootVirtualContext -\u003e CanvasController ownership loop which is nice.",
+      "revId": "816c629118080b16d74147d603c8329a7d848f0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38d8b434_4015d9d7",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-12T13:04:02Z",
+      "side": 1,
+      "message": "nit: abstract methods together",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 43
+      },
+      "revId": "816c629118080b16d74147d603c8329a7d848f0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
