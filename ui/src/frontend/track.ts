@@ -13,21 +13,26 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+
+import {CpuSlicesFrontend} from '../tracks/cpu_slices/frontend';
+import {OffsetTimeScale, TimeScale} from './time_scale';
 import {TrackShell} from './track_shell';
 import {VirtualCanvasContext} from './virtual_canvas_context';
 
 export const Track = {
-  view({attrs}) {
-
-    if (attrs.trackContext.isOnCanvas()) {
-      attrs.trackContext.fillStyle = '#ccc';
-      attrs.trackContext.fillRect(0, 0, 1000, 73);
-
-      attrs.trackContext.font = '16px Arial';
-      attrs.trackContext.fillStyle = '#000';
-      attrs.trackContext.fillText(attrs.name + ' rendered by canvas', 500, 20);
+  oncreate(vdom) {
+    const domContent = vdom.dom.querySelector('.dom-content');
+    if (!domContent) {
+      throw Error('Could not create Track DOM content container');
     }
-
+    const bcr = domContent.getBoundingClientRect();
+    this.x.setOffset(bcr.left * -1);
+    this.x.setWidth(bcr.width);
+  },
+  view({attrs}) {
+    if (!this.x) {
+      this.x = new OffsetTimeScale(attrs.timeScale, 0, 1000);
+    }
     return m(
         '.track',
         {
@@ -38,8 +43,15 @@ export const Track = {
             width: '100%'
           }
         },
-        m(TrackShell, attrs));
+        m(TrackShell,
+          attrs,
+          m('.dom-content', {style: {width: '100%'}}, m(CpuSlicesFrontend, {
+              name: attrs.name,
+              trackContext: attrs.trackContext,
+              x: this.x
+            }))));
   }
 } as
-    m.Component<
-        {name: string, trackContext: VirtualCanvasContext, top: number}>;
+    m.Component < {name: string, trackContext: VirtualCanvasContext, top: number
+  timeScale: TimeScale
+}, {x: OffsetTimeScale}>;
