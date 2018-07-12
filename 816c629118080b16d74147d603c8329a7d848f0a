@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a7340a4_3644527a",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-12T13:34:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ffdf306_d189ce8f",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 22
+      },
+      "revId": "816c629118080b16d74147d603c8329a7d848f0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b912cd68_76dd4da1",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 15
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-12T13:04:02Z",
       "side": 1,
       "message": "as far I can see the only user of this is RootVirtualContext#constructor, if so it\u0027s probably nicer to pass this ctx directly in the constructor (new RootVirtualContext(this, this.ctx))\nthe reduces the API surface of CanvasController and avoids possible confusion between getCanvasContext and getContext.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "816c629118080b16d74147d603c8329a7d848f0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94ac9478_c05e396f",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-12T13:34:52Z",
+      "side": 1,
+      "message": "Haha I had the same opinion but Deep preferred passing canvasController. You guys should decide :-)",
+      "parentUuid": "b912cd68_76dd4da1",
       "range": {
         "startLine": 77,
         "startChar": 0,
@@ -76,6 +124,30 @@
       "writtenOn": "2018-07-12T13:04:02Z",
       "side": 1,
       "message": "nit: abstract methods together",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 43
+      },
+      "revId": "816c629118080b16d74147d603c8329a7d848f0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff5ab827_da222f23",
+        "filename": "ui/src/frontend/virtual_canvas_context.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-12T13:34:52Z",
+      "side": 1,
+      "message": "Sgtm",
+      "parentUuid": "38d8b434_4015d9d7",
       "range": {
         "startLine": 115,
         "startChar": 0,
