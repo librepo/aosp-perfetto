@@ -22,6 +22,30 @@
       "revId": "7279effc48a15d5fca198251ec1fb83edfba0f63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d04e74ca_6a7504fa",
+        "filename": "src/protozero/protozero_library.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-07-12T22:50:22Z",
+      "side": 1,
+      "message": "\u003e \u003d build_with_chromium for clarity\n\u003e \nDone\n\n\u003e Also add an assert(!defined(invoker.component_build_force_source_set) || !invoker.component_build_force_source_set) in \n\u003e gn/standalone/proto_library.gni\n\u003e \n\u003e That will prevent that the standalone build goes red (see travis) by saying \"you are not making any use of this component_build_force_source_set\n\u003e \n\u003e Or maybe just doing here\n\u003e \n\u003e if(build_with_chromium) {\n\u003e   component_build_force_source_set \u003d true\n\u003e }\n\u003e \n\u003e will be enough, I never remember how variables propagate through blocks in GN\n\nThat\u0027s assuming we want/need this set for \u0027lite\u0027 proto libraries as well, that\u0027s not the case currently: Lite protos still need explicit deps from embedders. Partially because only protozero causes the ODR violation but also due to protozero not doing any reflection/inspection so we can safely include all the pbzero messages in libprotobuf without bloating executable sizes (linker just discards everything unused).",
+      "parentUuid": "53a0b852_cd279301",
+      "range": {
+        "startLine": 35,
+        "startChar": 39,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "7279effc48a15d5fca198251ec1fb83edfba0f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
