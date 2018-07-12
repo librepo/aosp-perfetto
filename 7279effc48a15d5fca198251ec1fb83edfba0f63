@@ -46,6 +46,30 @@
       "revId": "7279effc48a15d5fca198251ec1fb83edfba0f63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "362ed1f6_91fab380",
+        "filename": "src/protozero/protozero_library.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-07-12T22:55:00Z",
+      "side": 1,
+      "message": "Oops, I think I misunderstood where you were going with this. This option only has an effect in component builds according to the docs, it shouldn\u0027t break the standalone build?",
+      "parentUuid": "d04e74ca_6a7504fa",
+      "range": {
+        "startLine": 35,
+        "startChar": 39,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "7279effc48a15d5fca198251ec1fb83edfba0f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
