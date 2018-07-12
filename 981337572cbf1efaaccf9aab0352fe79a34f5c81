@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "060b4e8d_9034a568",
+        "filename": "ui/src/engine/wasm_bridge.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-12T22:25:45Z",
+      "side": 1,
+      "message": "Is this ever set to false?",
+      "revId": "981337572cbf1efaaccf9aab0352fe79a34f5c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63e91a0c_bc46bc3b",
+        "filename": "ui/src/frontend/query_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-12T22:25:45Z",
+      "side": 1,
+      "message": "Love this.",
+      "revId": "981337572cbf1efaaccf9aab0352fe79a34f5c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c26cf16_0182c5b2",
+        "filename": "ui/src/frontend/query_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-12T22:25:45Z",
+      "side": 1,
+      "message": "nit: The inline placeholder\u003dQuery attribute feels a bit odd. Is it possible to have the placeholder with the rest of the attributes?",
+      "revId": "981337572cbf1efaaccf9aab0352fe79a34f5c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5de0cb55_f4ebb001",
+        "filename": "ui/src/frontend/query_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-12T22:25:45Z",
+      "side": 1,
+      "message": "nit: could we call this function something like createLogEntry, so the logEntry function is not confused with LogEntry interface? I\u0027d expect logEntry to be a variable of type LogEntry, but that is not the case here. You could also make this a LogEntryComponent that takes a entry (of type LogEntry) as an attribute.",
+      "revId": "981337572cbf1efaaccf9aab0352fe79a34f5c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4cd41d_d15f8079",
+        "filename": "ui/src/frontend/query_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-12T22:25:45Z",
+      "side": 1,
+      "message": "naming supernit: Log/logEntry makes it sound like it is one row in the table, and I was confused for a minute. It\u0027s also a bit odd that the \u0027logs\u0027 contain the actual query response data, as opposed just some logged metadata about the query execution. Is there a better name for this? I can think of QueryResponse/ResponseData/ResponseRecord, if any of these sound good. Adding a comment above Log/LogEntry to explain what they represent is also fine for now.",
+      "revId": "981337572cbf1efaaccf9aab0352fe79a34f5c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
