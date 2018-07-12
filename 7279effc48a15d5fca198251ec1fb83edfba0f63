@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53a0b852_cd279301",
+        "filename": "src/protozero/protozero_library.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-12T22:33:57Z",
+      "side": 1,
+      "message": "\u003d build_with_chromium for clarity\n\nAlso add an assert(!defined(invoker.component_build_force_source_set) || !invoker.component_build_force_source_set) in \ngn/standalone/proto_library.gni\n\nThat will prevent that the standalone build goes red (see travis) by saying \"you are not making any use of this component_build_force_source_set\n\nOr maybe just doing here\n\nif(build_with_chromium) {\n  component_build_force_source_set \u003d true\n}\n\nwill be enough, I never remember how variables propagate through blocks in GN",
+      "range": {
+        "startLine": 35,
+        "startChar": 39,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "7279effc48a15d5fca198251ec1fb83edfba0f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
