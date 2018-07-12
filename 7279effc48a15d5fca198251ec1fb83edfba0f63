@@ -70,6 +70,30 @@
       "revId": "7279effc48a15d5fca198251ec1fb83edfba0f63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d27c928b_92aae1a4",
+        "filename": "src/protozero/protozero_library.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-07-12T22:57:46Z",
+      "side": 1,
+      "message": "^^^ mentally erase the two previous replies, I\u0027m dumb: you\u0027re saying the option is only present in the chromium/third_party version of proto_library.gni and not perfetto\u0027s; gotcha.",
+      "parentUuid": "362ed1f6_91fab380",
+      "range": {
+        "startLine": 35,
+        "startChar": 39,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "7279effc48a15d5fca198251ec1fb83edfba0f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
