@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2a2972f_89ed19b0",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-13T15:16:54Z",
+      "side": 1,
+      "message": "Can you get the width from the parent instead? Just like parents set the height of the track, parents can also set the width of the track. Is this the only reason we need the second redraw?",
+      "revId": "352e448d0cee48f8a969bf71f94d70848fb6005b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "641823bf_e9d97c95",
+        "filename": "ui/src/frontend/track_shell.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-13T15:16:54Z",
+      "side": 1,
+      "message": "nit: I\u0027d rather make the track shell full width, and absolute position track content on top of it. Float can lead to some frustrating bugs when we add more elements in the future, and everytime we have to adjust the widths of all the involved elements.",
+      "revId": "352e448d0cee48f8a969bf71f94d70848fb6005b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
