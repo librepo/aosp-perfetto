@@ -67,6 +67,10 @@ export class RootVirtualContext extends VirtualCanvasContext {
     this.updateBoundingRect();
   }
 
+  setCanvasHeight(canvasHeight: number): void {
+    this.canvasHeight = canvasHeight;
+  }
+
   getBoundingRect(): BoundingRect {
     return this.boundingRect;
   }
