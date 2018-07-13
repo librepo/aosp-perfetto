@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "877c8161_65ef6387",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-13T17:14:36Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m figuring out the dimensions in another CL.",
+      "parentUuid": "b2a2972f_89ed19b0",
+      "revId": "352e448d0cee48f8a969bf71f94d70848fb6005b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "641823bf_e9d97c95",
         "filename": "ui/src/frontend/track_shell.ts",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "352e448d0cee48f8a969bf71f94d70848fb6005b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ba96a5_e3d5536d",
+        "filename": "ui/src/frontend/track_shell.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-13T17:14:36Z",
+      "side": 1,
+      "message": "Sgtm.",
+      "parentUuid": "641823bf_e9d97c95",
+      "revId": "352e448d0cee48f8a969bf71f94d70848fb6005b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
