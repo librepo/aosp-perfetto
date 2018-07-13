@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a771a2ef_e76333a3",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:27:48Z",
+      "side": 1,
+      "message": "do we really need to exclude it from the android build?\nI think that if you take this out of the if and just make a target nothing would much change (The android bp generator doesn\u0027t pick up targets unless they are in the whitelist IIRC)",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 5
+      },
+      "revId": "928fa952777e0aaba103b532a7d1a82cc1022a37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
