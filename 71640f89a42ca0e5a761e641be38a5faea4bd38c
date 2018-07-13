@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "d01ce563_0bb221e4",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-13T14:39:52Z",
+      "side": 1,
+      "message": "idx-\u003eestimatedCost \u003d cs.iColumn \u003d\u003d Column::kUpid ? 10 : 100;",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bc79059_47fca34d",
         "filename": "src/trace_processor/process_table.cc",
         "patchSetId": 17
@@ -324,6 +347,75 @@
     },
     {
       "key": {
+        "uuid": "fa94928b_00b3a148",
+        "filename": "src/trace_processor/process_table_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-13T14:39:52Z",
+      "side": 1,
+      "message": "Can delete this when below is done.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 3
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b6fa795_135ef07b",
+        "filename": "src/trace_processor/process_table_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-13T14:39:52Z",
+      "side": 1,
+      "message": "Should be able to use the ScopedDb/ScopedStmt classes here",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eda06060_c4d014e6",
+        "filename": "src/trace_processor/process_table_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-13T14:39:52Z",
+      "side": 1,
+      "message": "I\u0027d pull this into the base class. It occupies a lot of space and seems like something you want a lot. Maybe in a function:\nconst char* GetColumnAsText(int colId)",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 73
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a800312_e364a002",
         "filename": "src/trace_processor/process_table_unittest.cc",
         "patchSetId": 17
@@ -363,6 +455,29 @@
         "startChar": 1,
         "endLine": 175,
         "endChar": 3
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "178101d2_482181ce",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-13T14:39:52Z",
+      "side": 1,
+      "message": "ditto as with process_count",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 68
       },
       "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
