@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21cae3b2_6d455fb2",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "either static_cast\u003cint\u003e or Column column",
+      "range": {
+        "startLine": 113,
+        "startChar": 29,
+        "endLine": 113,
+        "endChar": 35
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bc79059_47fca34d",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "I think in these cases we should have\n\ndefault:\n  PERFETTO_FATAL(\"Unknown column %d\", N)",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 5
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40f40264_f9c12a37",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "seems more a DCHECK",
+      "range": {
+        "startLine": 171,
+        "startChar": 10,
+        "endLine": 171,
+        "endChar": 12
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "805b44f0_e24b9273",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "can use \"auto\" in this case because the static_cast makes very clear what the type is",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 181,
+        "endChar": 29
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f03b63_ccf87ab3",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "why not just:\nmin_upid_ \u003d IsOpGt(cs.op) ? constraint_upid + 1 : constraint_upid;\n?\n\nsame below",
+      "range": {
+        "startLine": 187,
+        "startChar": 8,
+        "endLine": 188,
+        "endChar": 36
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b2a4e6_f7bd6611",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "just current_upid_ \u003d desc_ ? max_upid_ : min_upid_",
+      "range": {
+        "startLine": 201,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 7
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd76f8b_f5fafa43",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "current_upid_ +\u003d desc_ : -1 : 1",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 3
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53b7d0ce_64d3419e",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "this function is not wired up, there is no xRowId \u003d ... in the sqlite initialization.\nAlso I\u0027d not have this function at all, and just above do:\n\n.xRowId \u003d [] (sqlite_int64*) { return SQLITE_ERROR; }",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 0
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b056c15b_737033ca",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "ditto, return desc_ ? current_upid_ \u003c min_upid_ : current_upid_ \u003e max_upid_",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 3
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a41d7bd_9d79516d",
+        "filename": "src/trace_processor/process_table.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "not a huge deal but we should uniform \u003csqlite3.h\u003e vs \"sqlite3.h\".\nRight now we have both, and it doesn\u0027t do a huge difference. Maybe in a follow up let\u0027s clean them up. Not sure if the coding style says anything, IMHO this should be \u003csqlite3.h\u003e (purely stylistically, the functional difference is minimal)",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c13ac62a_841a8f83",
+        "filename": "src/trace_processor/process_table.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "nit: for cases where the type is descriptive enough, I prefer to omit the var name. \nIt\u0027s still readable and more compact.\nso here just (const TraceStorage*).\n\nSame below",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cee4d37_13bb3ee0",
+        "filename": "src/trace_processor/process_table.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 48,
+        "startChar": 31,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e166056c_56ce92b3",
+        "filename": "src/trace_processor/process_table.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "these one instead leave, otherwise (int, const char*, int, value*) is too cryptical",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 77
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46a28461_07395b1d",
+        "filename": "src/trace_processor/process_table.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "nit rowId, let\u0027s stick with google var naming conventions and now adopt sqlite ones",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a800312_e364a002",
+        "filename": "src/trace_processor/process_table_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "instead of ASSERT_EQ(strncmp(...)) you can just ASSERT_STREQ, unless you want a partial match, in which case you need strncmp",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c94dfd_2f33f3b8",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-13T14:23:54Z",
+      "side": 1,
+      "message": "add a comment saying that unique_processes_ is always populated with at least one element to reserve the 0th ID as invalid",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 3
+      },
+      "revId": "71640f89a42ca0e5a761e641be38a5faea4bd38c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
