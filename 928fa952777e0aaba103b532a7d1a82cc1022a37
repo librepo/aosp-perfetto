@@ -22,6 +22,30 @@
       "revId": "928fa952777e0aaba103b532a7d1a82cc1022a37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91646252_c4ad85f8",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-13T14:41:03Z",
+      "side": 1,
+      "message": "Discussed offline. We need this because otherwise we get the error:\n\nERROR at //src/trace_processor/BUILD.gn:18:1: Unknown function.\nwasm_lib(\"trace_processor\") {\n^-------\nSee //BUILD.gn:206:7: which caused the file to be included.\n      \"src/trace_processor:lib\",\n\nfrom the Android generator",
+      "parentUuid": "a771a2ef_e76333a3",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 5
+      },
+      "revId": "928fa952777e0aaba103b532a7d1a82cc1022a37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
