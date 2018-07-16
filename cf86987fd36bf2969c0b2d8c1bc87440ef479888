@@ -213,6 +213,47 @@
     },
     {
       "key": {
+        "uuid": "6a83939e_264eaf3f",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-16T20:39:49Z",
+      "side": 1,
+      "message": "See comment about aligning canvas to trackContent edge.",
+      "parentUuid": "b42d0e55_0a4c25a9",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdd8d812_b407b0e6",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-16T20:39:49Z",
+      "side": 1,
+      "message": "Just curious: Why do we need this?",
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44073621_29f5e806",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 3
@@ -254,6 +295,23 @@
         "endLine": 37,
         "endChar": 44
       },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b410ce5_cc575682",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-16T20:39:49Z",
+      "side": 1,
+      "message": "What would be the use case for this? I\u0027m guessing the visible window bound should be directly accessible from some other part of state.",
       "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -307,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "85447924_2b59f9d8",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-16T20:39:49Z",
+      "side": 1,
+      "message": "Re: Hector: Yeah it\u0027s ok if we never have tracks with x offset. I initially thought having nested tracks would be nice but I have changed my mind. It\u0027s not a great user experience because it we lose the notion of a global currently visible window.\n\nRe: Micha: If we never have tracks with x offset, could we just line up the canvas with the left edge of the track content? We don\u0027t need the canvas to be behind the shell area that contains track name. Also, we won\u0027t need offsetTimeScale any more.",
+      "parentUuid": "eb635567_fe2bca26",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5114156c_f252caff",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 3
@@ -348,6 +430,23 @@
         "endLine": 69,
         "endChar": 47
       },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13d66998_0793c453",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-16T20:39:49Z",
+      "side": 1,
+      "message": "Since these are floating point numbers anyway, I\u0027d prefer having Milliseconds as the unit of time. This is the unit of time most commonly used in time apis (e.g. https://developer.mozilla.org/en-US/docs/Web/API/Performance/now)",
       "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
