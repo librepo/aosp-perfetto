@@ -58,11 +58,15 @@ class ProcessTable {
    private:
     sqlite3_vtab_cursor base_;  // Must be first.
 
+    struct UpidFilter {
+      TraceStorage::UniquePid min;
+      TraceStorage::UniquePid max;
+      TraceStorage::UniquePid current;
+      bool desc;
+    };
+
     const TraceStorage* const storage_;
-    TraceStorage::UniquePid min_upid_;
-    TraceStorage::UniquePid max_upid_;
-    TraceStorage::UniquePid current_upid_;
-    bool desc_ = false;
+    UpidFilter upid_filter_;
   };
 
   static inline Cursor* AsCursor(sqlite3_vtab_cursor* cursor) {
