@@ -68,6 +68,29 @@
       "revId": "db76abcdd2ef67c2cb357f8d11971cd77288bafb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e00a6ab_640f5633",
+        "filename": "ui/src/test/dingus.d.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-16T14:32:50Z",
+      "side": 1,
+      "message": "I would have expected the return type to be something like Dingus \u0026 T \u0026 MaybeSomeOtherThings....\n\nDoes this work when we need a particular class instance? For example, if we have f(cc: CanvasController) \u003d\u003e void, will it work if we do f(dingus\u003cCanvasController\u003e())? If it does that\u0027s super cool :)",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 64
+      },
+      "revId": "db76abcdd2ef67c2cb357f8d11971cd77288bafb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
