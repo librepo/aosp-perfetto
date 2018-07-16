@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "87075f65_c88f9c27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-16T18:42:09Z",
+      "side": 1,
+      "message": "nit: Commit messages should be wrapped at 72 chars (we haven\u0027t really been enforcing this so far. See https://source.android.com/setup/contribute/submit-patches#make-your-change) and we have a similar thing from chromium.",
+      "revId": "31704d970a1f0a2c52de02c0c4fa8cb8fe7ffbee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "764c3c56_e988edd6",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 7
@@ -42,6 +59,23 @@
         "endLine": 44,
         "endChar": 36
       },
+      "revId": "31704d970a1f0a2c52de02c0c4fa8cb8fe7ffbee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314ae0f3_1476d4da",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-16T18:42:09Z",
+      "side": 1,
+      "message": "There is a bit of code duplication here (line 36 - 39, line 45-49). Extract to a separate method?",
       "revId": "31704d970a1f0a2c52de02c0c4fa8cb8fe7ffbee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
