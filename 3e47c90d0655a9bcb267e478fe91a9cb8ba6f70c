@@ -34,6 +34,24 @@
       "revId": "3e47c90d0655a9bcb267e478fe91a9cb8ba6f70c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c9e518_5b27e935",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-16T20:12:08Z",
+      "side": 1,
+      "message": "I see. Makes sense :)",
+      "parentUuid": "12964783_5b31dcc0",
+      "revId": "3e47c90d0655a9bcb267e478fe91a9cb8ba6f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
