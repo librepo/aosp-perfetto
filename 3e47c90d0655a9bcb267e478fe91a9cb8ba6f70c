@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e2191ac_24949fcd",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-16T19:32:42Z",
+      "side": 1,
+      "message": "Hmm do you not need to do this.onResize.bind(this) or use arrow functions? Did you check that this is updating the right state?",
+      "revId": "3e47c90d0655a9bcb267e478fe91a9cb8ba6f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
