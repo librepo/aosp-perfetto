@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61396bf8_aac09878",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-16T14:24:10Z",
+      "side": 1,
+      "message": "5 numeric positional arguments is starting to become a bit unmanageable,\nmaybe an alternative pattern for construction, like one of:\n \nGlobalTimeScale.from(timeBounds, pixelBounds);\nnew GlobalTimeScale({\n  startTs: ...\n  endTs: ...\n  ...\n});\nnew GlobalTimeScale([startTs, endTs], [startPx, endPx], offsetPx);\nnew GlobalTimeScale(0 /* foo */, 1000000 /* bar */, 200 /* baz */, 1000 /* etc */);\nGlobalTimeScale.builder().timeBounds() etc",
+      "range": {
+        "startLine": 40,
+        "startChar": 42,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e52efe3_fb55ee25",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-16T14:24:10Z",
+      "side": 1,
+      "message": "nit: great to have a bit more detail here :)",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 79
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4e2c2ca_3a0ca9a0",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-16T14:24:10Z",
+      "side": 1,
+      "message": "nit: Not for the overview box right? Maybe this should be named RootTimeScale or something rather than GlobalTimeScale since it\u0027s not a singleton",
+      "range": {
+        "startLine": 16,
+        "startChar": 60,
+        "endLine": 16,
+        "endChar": 78
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb5a2fd9_06c39682",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-16T14:24:10Z",
+      "side": 1,
+      "message": "Good candidate for unittests :)",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05347ab2_70492e20",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-16T14:24:10Z",
+      "side": 1,
+      "message": "What is pxOffset used for?\nNaively I expected:\ntStart  \u003d position of left bound (e.g. 1234ns)\ntEnd    \u003d position of right bound (e.g. 1234ns+10000ns)\npxStart \u003d 0 (should always zero right?)\npxEnd   \u003d width of canvas (e.g. 1000px)",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44073621_29f5e806",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-16T14:24:10Z",
+      "side": 1,
+      "message": "I think this simplifies to:\n\n(px * (tEnd-tStart))/(pxEnd-pxStart)\n\nbut you better check, I don\u0027t have the best track record with basic math (https://android-review.googlesource.com/c/platform/external/perfetto/+/717728)",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d0e02f_80863777",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-16T14:24:10Z",
+      "side": 1,
+      "message": "This is only needed for x-offset bounds right? Maybe we should just use GlobalTimeScale for now since I think we don\u0027t want to have tracks with x-offsets",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5114156c_f252caff",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-16T14:24:10Z",
+      "side": 1,
+      "message": "Should we do this? It seems surprising - I imagine getting in to a situation where I overdraw (or I\u0027m using this to position dom elements) and everything end up squashed at the ends. I would say this ought to be the responsibility of the virtual ctx.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
