@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f7fb5a23_faf63e92",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-07-16T14:06:57Z",
+      "side": 1,
+      "message": "Yeah the reason I couldn\u0027t do that was because current is an unsigned int so it complains when I add a negative to it. Should I just put it back to a normal if statement?",
+      "parentUuid": "5c10ccd2_7cf3fb26",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 70
+      },
+      "revId": "4f95f421d880a9a59f676cd6ec523fd96a0b4e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8182786f_b0b54f45",
         "filename": "src/trace_processor/thread_table.cc",
         "patchSetId": 7
