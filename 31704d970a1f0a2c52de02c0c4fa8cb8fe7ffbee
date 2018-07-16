@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7c65cd51_328bc6e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-16T19:03:55Z",
+      "side": 1,
+      "message": "Thanks! Why doesn\u0027t it show character numbers here in the browser :( Done.",
+      "parentUuid": "87075f65_c88f9c27",
+      "revId": "31704d970a1f0a2c52de02c0c4fa8cb8fe7ffbee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "764c3c56_e988edd6",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 7
