@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c10ccd2_7cf3fb26",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-16T13:58:32Z",
+      "side": 1,
+      "message": "Yeah I agree, code with side effects in ternary conditionals is tricky to reason about.\nI find more readable as:\n\nupid_filter_.current +\u003d desc ? -1 : +1",
+      "parentUuid": "735d0a83_2d394d59",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 70
+      },
+      "revId": "4f95f421d880a9a59f676cd6ec523fd96a0b4e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8182786f_b0b54f45",
         "filename": "src/trace_processor/thread_table.cc",
         "patchSetId": 7
