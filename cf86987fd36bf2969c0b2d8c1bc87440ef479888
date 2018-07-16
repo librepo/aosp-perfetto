@@ -71,6 +71,54 @@
     },
     {
       "key": {
+        "uuid": "3fed43c7_b179cc1c",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-16T19:30:00Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "d4e2c2ca_3a0ca9a0",
+      "range": {
+        "startLine": 16,
+        "startChar": 60,
+        "endLine": 16,
+        "endChar": 78
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9d2d95_e1849082",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-16T19:30:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2e52efe3_fb55ee25",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 79
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb5a2fd9_06c39682",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 3
@@ -82,6 +130,30 @@
       "writtenOn": "2018-07-16T14:24:10Z",
       "side": 1,
       "message": "Good candidate for unittests :)",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2f411ea_a1aa4112",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-16T19:30:00Z",
+      "side": 1,
+      "message": "Sounds good, will do.",
+      "parentUuid": "fb5a2fd9_06c39682",
       "range": {
         "startLine": 18,
         "startChar": 13,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "b42d0e55_0a4c25a9",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-16T19:30:00Z",
+      "side": 1,
+      "message": "pxStart is the horizontal position that should map to tStart. Since our tracks might have a shell on the left, having pxStart \u003d 0 would result in a significant portion of the content be hidden behind the track shell. Hence we probably want pxStart \u003d 200, pxEnd \u003d width of canvas. If individual tracks have more or less offset, they can manage that offset using OffsetTimescale, but to define the overall mapping between the data you want to visualize and how you want to spread it over the available space I think this is most useful.",
+      "parentUuid": "05347ab2_70492e20",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44073621_29f5e806",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 3
@@ -128,6 +224,30 @@
       "writtenOn": "2018-07-16T14:24:10Z",
       "side": 1,
       "message": "I think this simplifies to:\n\n(px * (tEnd-tStart))/(pxEnd-pxStart)\n\nbut you better check, I don\u0027t have the best track record with basic math (https://android-review.googlesource.com/c/platform/external/perfetto/+/717728)",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57dc108e_8885386e",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-16T19:30:00Z",
+      "side": 1,
+      "message": "Haha, will take a look.",
+      "parentUuid": "44073621_29f5e806",
       "range": {
         "startLine": 37,
         "startChar": 4,
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "eb635567_fe2bca26",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-16T19:30:00Z",
+      "side": 1,
+      "message": "I currently also use it to synchronize DOM content with canvas content. Canvas coordinates are relative to the canvas, which is all the way on the left of the content, whereas track content DOM is offset to the right by the track shell if you use DOM positioning. In that case the TrackContent and the TrackCanvasContent would have two different OffsetTimeScales to map to the same positions on the screen because they have different coordinate systems. The only other option I see here would be to have everything be positioned absolute to the Track instead of to the TrackContent, but that could make some of the DOM layout more complicated and potentially more error-prone. What do you think?",
+      "parentUuid": "72d0e02f_80863777",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5114156c_f252caff",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 3
@@ -174,6 +318,30 @@
       "writtenOn": "2018-07-16T14:24:10Z",
       "side": 1,
       "message": "Should we do this? It seems surprising - I imagine getting in to a situation where I overdraw (or I\u0027m using this to position dom elements) and everything end up squashed at the ends. I would say this ought to be the responsibility of the virtual ctx.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acee0f3e_cb88b14b",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-16T19:30:00Z",
+      "side": 1,
+      "message": "Yeah, sgtm.",
+      "parentUuid": "5114156c_f252caff",
       "range": {
         "startLine": 68,
         "startChar": 0,
