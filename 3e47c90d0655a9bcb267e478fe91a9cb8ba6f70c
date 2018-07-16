@@ -16,6 +16,24 @@
       "revId": "3e47c90d0655a9bcb267e478fe91a9cb8ba6f70c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12964783_5b31dcc0",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-16T19:47:23Z",
+      "side": 1,
+      "message": "Good question. It works fine. I think it works because it\u0027s a locally defined function variable that is defined as arrow function. It wouldn\u0027t work if onResize was defines as a normal class method I think. I hesitate to change it because I want to make sure we use the same handler in the onremove method as here in the oncreate.",
+      "parentUuid": "5e2191ac_24949fcd",
+      "revId": "3e47c90d0655a9bcb267e478fe91a9cb8ba6f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
