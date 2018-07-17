@@ -15,50 +15,25 @@
  */
 
 #include "src/trace_processor/process_table.h"
-#include "src/trace_processor/query_constraints.h"
 
 #include "perfetto/base/logging.h"
+#include "src/trace_processor/query_constraints.h"
+#include "src/trace_processor/sqlite_utils.h"
 
 namespace perfetto {
 namespace trace_processor {
 
 namespace {
 
-inline bool IsOpEq(int op) {
-  return op == SQLITE_INDEX_CONSTRAINT_EQ;
-}
-
-inline bool IsOpGe(int op) {
-  return op == SQLITE_INDEX_CONSTRAINT_GE;
-}
-
-inline bool IsOpGt(int op) {
-  return op == SQLITE_INDEX_CONSTRAINT_GT;
-}
-
-inline bool IsOpLe(int op) {
-  return op == SQLITE_INDEX_CONSTRAINT_LE;
-}
-
-inline bool IsOpLt(int op) {
-  return op == SQLITE_INDEX_CONSTRAINT_LT;
-}
-
-inline ProcessTable* AsTable(sqlite3_vtab* vtab) {
-  return reinterpret_cast<ProcessTable*>(vtab);
-}
+using namespace sqlite_utils;
 
 }  // namespace
 
 ProcessTable::ProcessTable(const TraceStorage* storage) : storage_(storage) {
-  static_assert(offsetof(ProcessTable, base_) == 0,
-                "SQLite base class must be first member of the table");
-  memset(&base_, 0, sizeof(base_));
 }
 
 sqlite3_module ProcessTable::CreateModule() {
-  sqlite3_module module;
-  memset(&module, 0, sizeof(module));
+  sqlite3_module module = Table::CreateModule();
   module.xConnect = [](sqlite3* db, void* raw_args, int, const char* const*,
                        sqlite3_vtab** tab, char**) {
     int res = sqlite3_declare_vtab(db,
@@ -70,40 +45,14 @@ sqlite3_module ProcessTable::CreateModule() {
     if (res != SQLITE_OK)
       return res;
     TraceStorage* storage = static_cast<TraceStorage*>(raw_args);
-    *tab = reinterpret_cast<sqlite3_vtab*>(new ProcessTable(storage));
+    *tab = static_cast<sqlite3_vtab*>(new ProcessTable(storage));
     return SQLITE_OK;
-  };
-  module.xBestIndex = [](sqlite3_vtab* t, sqlite3_index_info* i) {
-    return AsTable(t)->BestIndex(i);
-  };
-  module.xDisconnect = [](sqlite3_vtab* t) {
-    delete AsTable(t);
-    return SQLITE_OK;
-  };
-  module.xOpen = [](sqlite3_vtab* t, sqlite3_vtab_cursor** c) {
-    return AsTable(t)->Open(c);
-  };
-  module.xClose = [](sqlite3_vtab_cursor* c) {
-    delete AsCursor(c);
-    return SQLITE_OK;
-  };
-  module.xFilter = [](sqlite3_vtab_cursor* c, int i, const char* s, int a,
-                      sqlite3_value** v) {
-    return AsCursor(c)->Filter(i, s, a, v);
-  };
-  module.xNext = [](sqlite3_vtab_cursor* c) { return AsCursor(c)->Next(); };
-  module.xEof = [](sqlite3_vtab_cursor* c) { return AsCursor(c)->Eof(); };
-  module.xColumn = [](sqlite3_vtab_cursor* c, sqlite3_context* a, int b) {
-    return AsCursor(c)->Column(a, b);
-  };
-  module.xRowid = [](sqlite3_vtab_cursor*, sqlite_int64*) {
-    return SQLITE_ERROR;
   };
   return module;
 }
 
 int ProcessTable::Open(sqlite3_vtab_cursor** ppCursor) {
-  *ppCursor = reinterpret_cast<sqlite3_vtab_cursor*>(new Cursor(storage_));
+  *ppCursor = static_cast<sqlite3_vtab_cursor*>(new Cursor(storage_));
   return SQLITE_OK;
 }
 
@@ -139,9 +88,6 @@ int ProcessTable::BestIndex(sqlite3_index_info* idx) {
 }
 
 ProcessTable::Cursor::Cursor(const TraceStorage* storage) : storage_(storage) {
-  static_assert(offsetof(Cursor, base_) == 0,
-                "SQLite base class must be first member of the cursor");
-  memset(&base_, 0, sizeof(base_));
 }
 
 int ProcessTable::Cursor::Column(sqlite3_context* context, int N) {
@@ -215,10 +161,6 @@ int ProcessTable::Cursor::Next() {
     ++upid_filter_.current;
   }
   return SQLITE_OK;
-}
-
-int ProcessTable::Cursor::RowId(sqlite_int64* /* pRowid */) {
-  return SQLITE_ERROR;
 }
 
 int ProcessTable::Cursor::Eof() {
