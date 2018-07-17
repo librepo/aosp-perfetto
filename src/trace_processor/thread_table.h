@@ -17,10 +17,11 @@
 #ifndef SRC_TRACE_PROCESSOR_THREAD_TABLE_H_
 #define SRC_TRACE_PROCESSOR_THREAD_TABLE_H_
 
+#include <sqlite3.h>
 #include <limits>
 #include <memory>
 
-#include "sqlite3.h"
+#include "src/trace_processor/table.h"
 #include "src/trace_processor/trace_storage.h"
 
 namespace perfetto {
@@ -28,7 +29,7 @@ namespace trace_processor {
 
 // The implementation of the SQLite table containing each unique process with
 // the metadata for those processes.
-class ThreadTable {
+class ThreadTable : public Table {
  public:
   enum Column { kUtid = 0, kUpid = 1, kName = 2 };
   struct OrderBy {
@@ -40,32 +41,26 @@ class ThreadTable {
   static sqlite3_module CreateModule();
 
   // Implementation for sqlite3_vtab.
-  int BestIndex(sqlite3_index_info*);
-  int Open(sqlite3_vtab_cursor**);
+  int BestIndex(sqlite3_index_info*) override;
+  int Open(sqlite3_vtab_cursor**) override;
 
  private:
   using Constraint = sqlite3_index_info::sqlite3_index_constraint;
 
-  struct IndexInfo {
-    std::vector<OrderBy> order_by;
-    std::vector<Constraint> constraints;
-  };
-
-  class Cursor {
+  class Cursor : public Table::Cursor {
    public:
     Cursor(const TraceStorage*);
 
     // Implementation of sqlite3_vtab_cursor.
-    int Filter(int idxNum, const char* idxStr, int argc, sqlite3_value** argv);
-    int Next();
-    int Eof();
-
-    int Column(sqlite3_context* context, int N);
-    int RowId(sqlite_int64* rowId);
+    int Filter(int idxNum,
+               const char* idxStr,
+               int argc,
+               sqlite3_value** argv) override;
+    int Next() override;
+    int Eof() override;
+    int Column(sqlite3_context* context, int N) override;
 
    private:
-    sqlite3_vtab_cursor base_;  // Must be first.
-
     struct UtidFilter {
       TraceStorage::UniqueTid min;
       TraceStorage::UniqueTid max;
@@ -77,11 +72,6 @@ class ThreadTable {
     UtidFilter utid_filter_;
   };
 
-  static inline Cursor* AsCursor(sqlite3_vtab_cursor* cursor) {
-    return reinterpret_cast<Cursor*>(cursor);
-  }
-
-  sqlite3_vtab base_;  // Must be first.
   const TraceStorage* const storage_;
 };
 }  // namespace trace_processor
