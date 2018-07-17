@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "800a71da_ecd5a6cc",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-17T10:04:35Z",
+      "side": 1,
+      "message": "I\u0027d definitely prefer the if statement version if Primiano\u0027s suggestion doesn\u0027t work.",
+      "parentUuid": "f7fb5a23_faf63e92",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 70
+      },
+      "revId": "4f95f421d880a9a59f676cd6ec523fd96a0b4e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8182786f_b0b54f45",
         "filename": "src/trace_processor/thread_table.cc",
         "patchSetId": 7
