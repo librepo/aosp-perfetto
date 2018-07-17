@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c465aefa_8fa40ade",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-17T01:02:01Z",
+      "side": 1,
+      "message": "Ok! I think the third option works well now that we have tuples in TS. Done!",
+      "parentUuid": "61396bf8_aac09878",
+      "range": {
+        "startLine": 40,
+        "startChar": 42,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e52efe3_fb55ee25",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 3
@@ -112,6 +136,30 @@
         "startChar": 3,
         "endLine": 16,
         "endChar": 79
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d35c697_3e70693a",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-17T01:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fed43c7_b179cc1c",
+      "range": {
+        "startLine": 16,
+        "startChar": 60,
+        "endLine": 16,
+        "endChar": 78
       },
       "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -237,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "e539dbc1_51bc66c6",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-17T01:02:01Z",
+      "side": 1,
+      "message": "Ok, have aligned the canvas like you said. That works too.",
+      "parentUuid": "6a83939e_264eaf3f",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdd8d812_b407b0e6",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 3
@@ -251,6 +323,24 @@
       "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad973165_1bb0cb39",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-17T01:02:01Z",
+      "side": 1,
+      "message": "This type of thing can be quite useful. In the prototype, we used it 1) in the overview timeline to determine how much the brushed area was moved, and 2) to determine the horizontal panning amount.",
+      "parentUuid": "bdd8d812_b407b0e6",
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +391,30 @@
     },
     {
       "key": {
+        "uuid": "0a1d0011_17a84394",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-17T01:02:01Z",
+      "side": 1,
+      "message": "I checked, you are correct! Congratulations :)",
+      "parentUuid": "57dc108e_8885386e",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b410ce5_cc575682",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 3
@@ -312,6 +426,24 @@
       "writtenOn": "2018-07-16T20:39:49Z",
       "side": 1,
       "message": "What would be the use case for this? I\u0027m guessing the visible window bound should be directly accessible from some other part of state.",
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3502ea4_bffbfbba",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-17T01:02:01Z",
+      "side": 1,
+      "message": "That\u0027s true, and to get the current visible window this is not the correct API, but I think accessing the domain of the scale is still useful and very normal for any scale implementation, e.g. https://github.com/d3/d3-scale#continuous_domain",
+      "parentUuid": "1b410ce5_cc575682",
       "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -389,6 +521,30 @@
     },
     {
       "key": {
+        "uuid": "b59578ca_ad5ca455",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-17T01:02:01Z",
+      "side": 1,
+      "message": "Fine by me, at least for now. In the prototype we took advantage of the fact that the canvas was full width, e.g. where we drew the axis for all tracks, but it\u0027s not essential I think.",
+      "parentUuid": "85447924_2b59f9d8",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5114156c_f252caff",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 3
@@ -436,6 +592,30 @@
     },
     {
       "key": {
+        "uuid": "c8b95ba3_e61fa999",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-17T01:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acee0f3e_cb88b14b",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13d66998_0793c453",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 3
@@ -450,6 +630,24 @@
       "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210a350c_9fb85033",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-17T01:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d66998_0793c453",
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
