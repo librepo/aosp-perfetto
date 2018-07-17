@@ -17,11 +17,12 @@
 #ifndef SRC_TRACE_PROCESSOR_SCHED_SLICE_TABLE_H_
 #define SRC_TRACE_PROCESSOR_SCHED_SLICE_TABLE_H_
 
+#include <sqlite3.h>
 #include <limits>
 #include <memory>
 
-#include "sqlite3.h"
 #include "src/trace_processor/query_constraints.h"
+#include "src/trace_processor/table.h"
 #include "src/trace_processor/trace_storage.h"
 
 namespace perfetto {
@@ -29,7 +30,7 @@ namespace trace_processor {
 
 // The implementation of the SQLite table containing slices of CPU time with the
 // metadata for those slices.
-class SchedSliceTable {
+class SchedSliceTable : public Table {
  public:
   enum Column {
     kQuantum = 0,
@@ -153,7 +154,7 @@ class SchedSliceTable {
   };
 
   // Implementation of the SQLite cursor interface.
-  class Cursor {
+  class Cursor : public Table::Cursor {
    public:
     Cursor(const TraceStorage* storage);
 
@@ -162,11 +163,8 @@ class SchedSliceTable {
     int Next();
     int Eof();
     int Column(sqlite3_context* context, int N);
-    int RowId(sqlite_int64* pRowid);
 
    private:
-    sqlite3_vtab_cursor base_;  // Must be first.
-
     const TraceStorage* const storage_;
     std::unique_ptr<FilterState> filter_state_;
   };
@@ -175,7 +173,6 @@ class SchedSliceTable {
     return reinterpret_cast<Cursor*>(cursor);
   }
 
-  sqlite3_vtab base_;  // Must be first.
   const TraceStorage* const storage_;
 };
 

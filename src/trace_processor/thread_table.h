@@ -17,10 +17,11 @@
 #ifndef SRC_TRACE_PROCESSOR_THREAD_TABLE_H_
 #define SRC_TRACE_PROCESSOR_THREAD_TABLE_H_
 
+#include <sqlite3.h>
 #include <limits>
 #include <memory>
 
-#include "sqlite3.h"
+#include "src/trace_processor/table.h"
 #include "src/trace_processor/trace_storage.h"
 
 namespace perfetto {
@@ -28,7 +29,7 @@ namespace trace_processor {
 
 // The implementation of the SQLite table containing each unique process with
 // the metadata for those processes.
-class ThreadTable {
+class ThreadTable : Table {
  public:
   enum Column { kUtid = 0, kUpid = 1, kName = 2 };
   struct OrderBy {
@@ -40,18 +41,13 @@ class ThreadTable {
   static sqlite3_module CreateModule();
 
   // Implementation for sqlite3_vtab.
-  int BestIndex(sqlite3_index_info*);
-  int Open(sqlite3_vtab_cursor**);
+  int BestIndex(sqlite3_index_info*) override;
+  int Open(sqlite3_vtab_cursor**) override;
 
  private:
   using Constraint = sqlite3_index_info::sqlite3_index_constraint;
 
-  struct IndexInfo {
-    std::vector<OrderBy> order_by;
-    std::vector<Constraint> constraints;
-  };
-
-  class Cursor {
+  class Cursor : Table::Cursor {
    public:
     Cursor(const TraceStorage*);
 
