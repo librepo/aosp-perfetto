@@ -16,10 +16,10 @@
 
 #include "src/trace_processor/query_constraints.h"
 
+#include <sqlite3.h>
 #include <string>
 
 #include "include/perfetto/base/string_splitter.h"
-#include "sqlite3.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -61,14 +61,14 @@ void QueryConstraints::AddConstraint(int column, unsigned char op) {
   Constraint c{};
   c.iColumn = column;
   c.op = op;
-  constraints_.emplace_back(c);
+  constraints_.emplace_back(std::move(c));
 }
 
 void QueryConstraints::AddOrderBy(int column, unsigned char desc) {
   OrderBy ob{};
   ob.iColumn = column;
   ob.desc = desc;
-  order_by_.emplace_back(ob);
+  order_by_.emplace_back(std::move(ob));
 }
 
 QueryConstraints::SqliteString QueryConstraints::ToNewSqlite3String() {
@@ -131,7 +131,7 @@ QueryConstraints QueryConstraints::FromString(const char* idxStr) {
     qc.AddOrderBy(col, desc);
   }
 
-  PERFETTO_DCHECK(splitter.Next() == false);
+  PERFETTO_DCHECK(!splitter.Next());
   return qc;
 }
 
