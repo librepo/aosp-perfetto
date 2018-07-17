@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f962f35b_82ac559f",
+        "filename": "ui/src/test/dingus.d.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-17T10:48:48Z",
+      "side": 1,
+      "message": "jsformat unfortunately :( I would put effort into tracking this down but since we\u0027re going to move this out shortly I leave it",
+      "parentUuid": "4759c577_0268c5dd",
+      "range": {
+        "startLine": 20,
+        "startChar": 44,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "db76abcdd2ef67c2cb357f8d11971cd77288bafb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7af7d7cf_3bec31af",
         "filename": "ui/src/test/dingus.d.ts",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "db76abcdd2ef67c2cb357f8d11971cd77288bafb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa3d231b_60c3937d",
+        "filename": "ui/src/test/dingus.d.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-17T10:48:48Z",
+      "side": 1,
+      "message": "I think we pull it via lib.es5.d.ts, see https://github.com/Microsoft/TypeScript/blob/master/lib/lib.es5.d.ts#L1404",
+      "parentUuid": "7af7d7cf_3bec31af",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "db76abcdd2ef67c2cb357f8d11971cd77288bafb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +130,54 @@
       "writtenOn": "2018-07-16T14:32:50Z",
       "side": 1,
       "message": "I would have expected the return type to be something like Dingus \u0026 T \u0026 MaybeSomeOtherThings....\n\nDoes this work when we need a particular class instance? For example, if we have f(cc: CanvasController) \u003d\u003e void, will it work if we do f(dingus\u003cCanvasController\u003e())? If it does that\u0027s super cool :)",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 64
+      },
+      "revId": "db76abcdd2ef67c2cb357f8d11971cd77288bafb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9623c739_4d1409d1",
+        "filename": "ui/src/test/dingus.d.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-17T10:48:48Z",
+      "side": 1,
+      "message": "They are really implementation details I didn\u0027t want to expose as a public API. However that is probably confusing for people reading the code though so I\u0027ve split dingus into the public function (\u0027dingus(optName)\u0027) and the private constructor (\u0027createDingus(optName, optParent, optAccessor)\u0027). Thanks!",
+      "parentUuid": "4b863e7a_62b1f08d",
+      "range": {
+        "startLine": 32,
+        "startChar": 26,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "db76abcdd2ef67c2cb357f8d11971cd77288bafb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a3e3b37_19efee3a",
+        "filename": "ui/src/test/dingus.d.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-17T10:48:48Z",
+      "side": 1,
+      "message": "Yep! I was expecting to have to add T there also but because typescript is structurally typed T is-a Dingus\u003cT\u003e (since Dingus\u003cT\u003e has all Ts properties and then some) :D\n\nI added a test for your example.\n\nWe might need to add T to the signature at some point but we don\u0027t seem to need it right now so I\u0027ll leave it.",
+      "parentUuid": "2e00a6ab_640f5633",
       "range": {
         "startLine": 32,
         "startChar": 42,
