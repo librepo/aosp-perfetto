@@ -65,6 +65,23 @@
     },
     {
       "key": {
+        "uuid": "033b8ba3_f9017fb4",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-17T12:45:05Z",
+      "side": 1,
+      "message": "Since this code will be in the hot path, can we cache some of these values and reduce the number of arithmetic operations here? Since this is a linear scale, conceptually I think we just need to store two values: slope and the offset, and then the conversion code should be one multiplication/division and one addition/subtraction.",
+      "revId": "80c12ce971dee867366566537073364ad48941e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a1ff9a5_55b51989",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 4

@@ -344,6 +344,24 @@
     },
     {
       "key": {
+        "uuid": "c609b498_3e9a84be",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-17T12:45:05Z",
+      "side": 1,
+      "message": "Ah I see what this is! This is px delta to ts delta. The word relative was really not clear to me; I had to look into the prototype code to understand what this is. Can we change the method to something like pxDeltaToTsDuration(pxDelta: pixels): Milliseconds? \n\nI almost wish we could have a more strongly typed time value here like we have TimeDelta and TimeTicks as separate things in Chrome C++ (https://cs.chromium.org/chromium/src/base/time/time.h?q\u003dTimeDelta\u0026sq\u003dpackage:chromium\u0026l\u003d109) but that will be a lot harder (there\u0027s no operator overloading in js so we can\u0027t make the subtraction of two Milliseconds produce a MillisecondDelta.) We should at least change the name here to express clear intent.",
+      "parentUuid": "ad973165_1bb0cb39",
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44073621_29f5e806",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 3
@@ -444,6 +462,24 @@
       "side": 1,
       "message": "That\u0027s true, and to get the current visible window this is not the correct API, but I think accessing the domain of the scale is still useful and very normal for any scale implementation, e.g. https://github.com/d3/d3-scale#continuous_domain",
       "parentUuid": "1b410ce5_cc575682",
+      "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd474be3_a88d8c5e",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-17T12:45:05Z",
+      "side": 1,
+      "message": "supernit: I feel like calling this a domain is a bit of a misnomer. This is a linear scale and we do no bounds checking, so the domain and range are both effectively infinite. I\u0027d rather not include this method so the users don\u0027t end up accidentally relying on this to get visible window.",
+      "parentUuid": "a3502ea4_bffbfbba",
       "revId": "cf86987fd36bf2969c0b2d8c1bc87440ef479888",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
