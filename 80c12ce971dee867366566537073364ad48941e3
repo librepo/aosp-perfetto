@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cf10396_b794f9a5",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-17T10:04:15Z",
+      "side": 1,
+      "message": "naming nit: Please suffix variables, arguments and methods with Ms where they represent ms",
+      "revId": "80c12ce971dee867366566537073364ad48941e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d346eef_34f160ae",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-17T10:04:15Z",
+      "side": 1,
+      "message": "nit: tStartMs (or maybe just startMs up to you)",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "80c12ce971dee867366566537073364ad48941e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f957282_90b7caab",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-17T10:04:15Z",
+      "side": 1,
+      "message": "nit: timeBoundsMs",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "80c12ce971dee867366566537073364ad48941e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a1ff9a5_55b51989",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-17T10:04:15Z",
+      "side": 1,
+      "message": "nit: pxToMs",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "80c12ce971dee867366566537073364ad48941e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "766ba357_ee9872e0",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-17T10:04:15Z",
+      "side": 1,
+      "message": "nit: relativePxToMs",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "80c12ce971dee867366566537073364ad48941e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "520615ec_48af87ca",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-17T10:04:15Z",
+      "side": 1,
+      "message": "I know this is the convention in d3 but in this situation we probably need to be a bit more explicit, xScale or  something.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "80c12ce971dee867366566537073364ad48941e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
