@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23a8afc8_7d213114",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-07-17T10:28:20Z",
+      "side": 1,
+      "message": "If I remember correctly, Primiano told me that std::move isn\u0027t going to do anything useful here because it is a POD struct with int fields. Doesn\u0027t do any harm either though so up to you!",
+      "revId": "17a8734fb3369b2072b2eea92ce8c03e79b54a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7036f440_422bd83b",
+        "filename": "src/trace_processor/query_constraints.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-07-17T10:28:20Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "17a8734fb3369b2072b2eea92ce8c03e79b54a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0996103_17423f7a",
+        "filename": "src/trace_processor/table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-07-17T10:28:20Z",
+      "side": 1,
+      "message": "I don\u0027t know if we need it but could add:\nmodule.xRowid \u003d [](sqlite3_vtab_cursor*, sqlite_int64*) {\n    return SQLITE_ERROR;\n};",
+      "revId": "17a8734fb3369b2072b2eea92ce8c03e79b54a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278d5ccf_0506b0ce",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-07-17T10:28:20Z",
+      "side": 1,
+      "message": "Typo: ToCursor",
+      "revId": "17a8734fb3369b2072b2eea92ce8c03e79b54a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
