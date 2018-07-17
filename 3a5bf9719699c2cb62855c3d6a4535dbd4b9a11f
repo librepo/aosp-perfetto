@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27281b7e_7a352668",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-17T12:54:09Z",
+      "side": 1,
+      "message": "can also all this be delegate to the base class? TO me the only thing we want to pass to the base class is the CREATE TABLE string with the schema",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 4
+      },
+      "revId": "3a5bf9719699c2cb62855c3d6a4535dbd4b9a11f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f74bc572_4f69d317",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-17T12:54:09Z",
+      "side": 1,
+      "message": "likewise here, I think the base class should just have a method like\nAddCustomFunction(\"match\", \u0026DerivedClass::HandlerFunction)",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 13
+      },
+      "revId": "3a5bf9719699c2cb62855c3d6a4535dbd4b9a11f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bba9af80_20e5dd9d",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-17T12:54:09Z",
+      "side": 1,
+      "message": "this also should be handled by the base class, what you really want to pass is just a lambda to create a cursor (maybe in the same initializer function where you pass the CREATE TABLE above), something like\n\nRegisterTable(\"CREATE TABLE ...\", [](TableStorage* storage) { return new Cursor(storage*); }",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 1
+      },
+      "revId": "3a5bf9719699c2cb62855c3d6a4535dbd4b9a11f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288b4b44_8af723c6",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-17T12:54:09Z",
+      "side": 1,
+      "message": "here I\u0027d just have a virtual method overridden by the derived class which just takes the QueryConstraints, so you don\u0027 thave to repeat all the boilerplate.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 44
+      },
+      "revId": "3a5bf9719699c2cb62855c3d6a4535dbd4b9a11f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
