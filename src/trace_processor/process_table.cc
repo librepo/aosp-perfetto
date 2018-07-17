@@ -147,11 +147,11 @@ ProcessTable::Cursor::Cursor(const TraceStorage* storage) : storage_(storage) {
 int ProcessTable::Cursor::Column(sqlite3_context* context, int N) {
   switch (N) {
     case Column::kUpid: {
-      sqlite3_result_int64(context, current_upid_);
+      sqlite3_result_int64(context, upid_filter_.current);
       break;
     }
     case Column::kName: {
-      auto process = storage_->GetProcess(current_upid_);
+      auto process = storage_->GetProcess(upid_filter_.current);
       const auto& name = storage_->GetString(process.name_id);
       sqlite3_result_text(context, name.c_str(),
                           static_cast<int>(name.length()), nullptr);
@@ -172,10 +172,10 @@ int ProcessTable::Cursor::Filter(int /*idxNum*/,
 
   PERFETTO_DCHECK(qc.constraints().size() == static_cast<size_t>(argc));
 
-  min_upid_ = 1;
-  max_upid_ = static_cast<uint32_t>(storage_->process_count());
-  desc_ = false;
-  current_upid_ = min_upid_;
+  upid_filter_.min = 1;
+  upid_filter_.max = static_cast<uint32_t>(storage_->process_count());
+  upid_filter_.desc = false;
+  upid_filter_.current = upid_filter_.min;
 
   for (size_t j = 0; j < qc.constraints().size(); j++) {
     const auto& cs = qc.constraints()[j];
@@ -186,19 +186,22 @@ int ProcessTable::Cursor::Filter(int /*idxNum*/,
       // constraints in the query. Everything between min and max (inclusive)
       // will be returned.
       if (IsOpGe(cs.op) || IsOpGt(cs.op)) {
-        min_upid_ = IsOpGt(cs.op) ? constraint_upid + 1 : constraint_upid;
+        upid_filter_.min =
+            IsOpGt(cs.op) ? constraint_upid + 1 : constraint_upid;
       } else if (IsOpLe(cs.op) || IsOpLt(cs.op)) {
-        max_upid_ = IsOpLt(cs.op) ? constraint_upid - 1 : constraint_upid;
+        upid_filter_.max =
+            IsOpLt(cs.op) ? constraint_upid - 1 : constraint_upid;
       } else if (IsOpEq(cs.op)) {
-        min_upid_ = constraint_upid;
-        max_upid_ = constraint_upid;
+        upid_filter_.min = constraint_upid;
+        upid_filter_.max = constraint_upid;
       }
     }
   }
   for (const auto& ob : qc.order_by()) {
     if (ob.iColumn == Column::kUpid) {
-      desc_ = ob.desc;
-      current_upid_ = desc_ ? max_upid_ : min_upid_;
+      upid_filter_.desc = ob.desc;
+      upid_filter_.current =
+          upid_filter_.desc ? upid_filter_.max : upid_filter_.min;
     }
   }
 
@@ -206,10 +209,10 @@ int ProcessTable::Cursor::Filter(int /*idxNum*/,
 }
 
 int ProcessTable::Cursor::Next() {
-  if (desc_) {
-    --current_upid_;
+  if (upid_filter_.desc) {
+    --upid_filter_.current;
   } else {
-    ++current_upid_;
+    ++upid_filter_.current;
   }
   return SQLITE_OK;
 }
@@ -219,7 +222,8 @@ int ProcessTable::Cursor::RowId(sqlite_int64* /* pRowid */) {
 }
 
 int ProcessTable::Cursor::Eof() {
-  return desc_ ? current_upid_ < min_upid_ : current_upid_ > max_upid_;
+  return upid_filter_.desc ? upid_filter_.current < upid_filter_.min
+                           : upid_filter_.current > upid_filter_.max;
 }
 
 }  // namespace trace_processor
