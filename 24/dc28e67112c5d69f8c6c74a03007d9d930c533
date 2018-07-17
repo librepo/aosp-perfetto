@@ -1,0 +1,8 @@
+Code-Review+2: Isabelle Taylor <taylori@google.com>
+Verified+1: Lalit Maganti <lalitm@google.com>
+Presubmit-Ready+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Lalit Maganti <lalitm@google.com>
+Submitted-at: Tue, 17 Jul 2018 10:54:43 +0000
+Reviewed-on: https://android-review.googlesource.com/718264
+Project: platform/external/perfetto
+Branch: refs/heads/master
