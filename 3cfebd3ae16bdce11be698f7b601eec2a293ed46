@@ -22,6 +22,30 @@
       "revId": "3cfebd3ae16bdce11be698f7b601eec2a293ed46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ffeaae_5b8c43c4",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-18T14:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e855d1ea_fac5500f",
+      "range": {
+        "startLine": 79,
+        "startChar": 28,
+        "endLine": 79,
+        "endChar": 61
+      },
+      "revId": "3cfebd3ae16bdce11be698f7b601eec2a293ed46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
