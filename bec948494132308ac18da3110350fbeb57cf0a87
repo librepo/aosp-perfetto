@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "494fd044_a2e444c8",
+        "filename": "ui/src/frontend/mithril_helpers.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-18T16:13:18Z",
+      "side": 1,
+      "message": "I can see the argument for saving some horizontal space. Adding quietHandler and delegating to that sgtm. Thanks!",
+      "parentUuid": "f2537a1e_e6a034f5",
+      "revId": "bec948494132308ac18da3110350fbeb57cf0a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "318f6dcb_c1b8583a",
         "filename": "ui/src/frontend/mithril_helpers.ts",
         "patchSetId": 6
