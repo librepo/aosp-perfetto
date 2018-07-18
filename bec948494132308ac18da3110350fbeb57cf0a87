@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f2537a1e_e6a034f5",
+        "filename": "ui/src/frontend/mithril_helpers.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-18T15:59:57Z",
+      "side": 1,
+      "message": "So in the demo we actually ended up with both this and the version you mention (see [1][2]),\nI would quite like to have both here also :) There are definitely some situations (as you mention) which require fine grained control but I imagine dispatching single a quiet action will be quite a common use case and Mithril event handlers are often quite indented already\nso the extra horizontal space and reduced nesting we gain is valuable:\n\n// Various options:\nonclick: (e) \u003d\u003e { e.redraw \u003d false; g.dispatch(someAction()); }\nonclick: (e) \u003d\u003e { quietHandler(e); g.dispatch(someAction()); }\nonclick: quietHandler(() \u003d\u003e g.dispatch(someAction())) \nonclick: quietDispatch(someAction())\n\nI\u0027ll go ahead and also add quietHandler in this CL (and refactor quietDispatch to delegate to it)?\n\n[1]: https://github.com/chromy/perfetto/blob/e2e-integration/ui/src/frontend/index.ts#L26\n[2]: https://github.com/chromy/perfetto/blob/e2e-integration/ui/src/frontend/index.ts#L33",
+      "parentUuid": "1cb3c7ca_ff7ead12",
+      "revId": "bec948494132308ac18da3110350fbeb57cf0a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "318f6dcb_c1b8583a",
         "filename": "ui/src/frontend/mithril_helpers.ts",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d27e4e52_6ec6c827",
+        "filename": "ui/src/frontend/mithril_helpers.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-18T15:59:57Z",
+      "side": 1,
+      "message": "Thanks that\u0027s much nicer :)",
+      "parentUuid": "318f6dcb_c1b8583a",
+      "revId": "bec948494132308ac18da3110350fbeb57cf0a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "492fa3ec_5e058fd6",
         "filename": "ui/src/frontend/state_page.ts",
         "patchSetId": 6
@@ -50,6 +86,24 @@
       "revId": "bec948494132308ac18da3110350fbeb57cf0a87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d96a2a8d_bd440317",
+        "filename": "ui/src/frontend/state_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-18T15:59:57Z",
+      "side": 1,
+      "message": "yep! Thanks!",
+      "parentUuid": "492fa3ec_5e058fd6",
+      "revId": "bec948494132308ac18da3110350fbeb57cf0a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
