@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e855d1ea_fac5500f",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-18T14:40:27Z",
+      "side": 1,
+      "message": "nit: Maybe we should mention that this exits without tracing (something like \"Reset guardrail state and exit (for testing)\" )  since this is the only option where that is the case.",
+      "range": {
+        "startLine": 79,
+        "startChar": 28,
+        "endLine": 79,
+        "endChar": 61
+      },
+      "revId": "3cfebd3ae16bdce11be698f7b601eec2a293ed46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
