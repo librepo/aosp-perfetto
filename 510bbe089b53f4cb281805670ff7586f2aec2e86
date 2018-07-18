@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2fa9df8_6924eb18",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-18T15:20:14Z",
+      "side": 0,
+      "message": "Are we using base/global anywhere else? Maybe we can delete that if we should always put global variables in the Globals object here.",
+      "revId": "510bbe089b53f4cb281805670ff7586f2aec2e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

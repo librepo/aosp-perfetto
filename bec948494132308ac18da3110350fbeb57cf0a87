@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cb3c7ca_ff7ead12",
+        "filename": "ui/src/frontend/mithril_helpers.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-18T15:20:14Z",
+      "side": 1,
+      "message": "Hm I feel like this function is doing the job of two different functions: making an event handler quiet and dispatching an action. Would it be better to have a quietHandler function that just makes the handler quiet, and then do the dispatching separately? It is possible some event handler would like to dispatch multiple actions (e.g. on click, open this panel and move the trace to this location), so having a function that just makes the redrawing quiet is independently useful.",
+      "revId": "bec948494132308ac18da3110350fbeb57cf0a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "318f6dcb_c1b8583a",
+        "filename": "ui/src/frontend/mithril_helpers.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-18T15:20:14Z",
+      "side": 1,
+      "message": "Should we create an interface MithrilEvent that includes e.redraw and use that?",
+      "revId": "bec948494132308ac18da3110350fbeb57cf0a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "492fa3ec_5e058fd6",
+        "filename": "ui/src/frontend/state_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-18T15:20:14Z",
+      "side": 1,
+      "message": "Did you mean to delete this file?",
+      "revId": "bec948494132308ac18da3110350fbeb57cf0a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
