@@ -17,6 +17,7 @@ import {State} from '../common/state';
 import {Engine} from '../controller/engine';
 
 type Dispatch = (action: Action) => void;
+import {TrackCreator} from '../tracks/all_tracks';
 
 /**
  * Global accessors for state/dispatch in the frontend.
@@ -53,3 +54,5 @@ class Globals {
 export const gEngines = new Map<string, Engine>();
 
 export const globals = new Globals();
+
+export const gTrackRegistry = new Map<string, TrackCreator>();
