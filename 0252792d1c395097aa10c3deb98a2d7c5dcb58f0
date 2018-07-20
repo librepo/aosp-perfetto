@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e5e9f24c_d276947a",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-20T16:23:20Z",
+      "side": 1,
+      "message": "(Also see the new tests)",
+      "parentUuid": "5d375138_e00a8cfd",
+      "revId": "0252792d1c395097aa10c3deb98a2d7c5dcb58f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a3627c5_66def186",
         "filename": "ui/src/frontend/gridline_helper_unittest.ts",
         "patchSetId": 4
