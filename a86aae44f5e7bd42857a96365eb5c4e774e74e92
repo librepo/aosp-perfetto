@@ -16,6 +16,24 @@
       "revId": "a86aae44f5e7bd42857a96365eb5c4e774e74e92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd801ee3_e78db004",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-20T19:50:18Z",
+      "side": 1,
+      "message": "You can take a look at the old catapult axis implementation for inspiration. This [1] is the code that determines the ticks, and this in turn calls [2]). At a high level, they have an ideal distance of 150 pixels, but has an algorithm to determine \u0027preferred numbers\u0027 that look nicer.\n\nThis implementation is quite sophisticated, and it\u0027s ok if you want to land this basic implementation and want to do a better implementation in a subsequent CL.\n\n[1]: https://github.com/catapult-project/catapult/blob/5b4ef865e888ceb3acde7e4b67cfba20b2b7b42b/tracing/tracing/ui/timeline_viewport.html#L317-L340\n[2]: https://github.com/catapult-project/catapult/blob/643994eea8e5d5421441168190e8499c9cbf7ae8/tracing/tracing/base/math/math.html#L211-L229",
+      "parentUuid": "2076334f_4fab3470",
+      "revId": "a86aae44f5e7bd42857a96365eb5c4e774e74e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
