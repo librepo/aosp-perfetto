@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4be77af2_ccc821af",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-20T15:12:53Z",
+      "side": 1,
+      "message": "Yeah you\u0027re right. Thought about it and came up with a better solution. Thanks!",
+      "parentUuid": "5261033b_4f59eccc",
+      "revId": "4d28649afafb6162ee7abd40e49a5991b7c512a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12f4f31c_0a94a056",
         "filename": "ui/src/frontend/gridline_helper.ts",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "73b679f4_2bbd9bdb",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-20T15:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12f4f31c_0a94a056",
+      "revId": "4d28649afafb6162ee7abd40e49a5991b7c512a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfe53ee1_d3754fb2",
         "filename": "ui/src/frontend/gridline_helper_unittest.ts",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2018-07-20T14:24:50Z",
       "side": 1,
       "message": "The \u0027works\u0027 and \u0027scales\u0027 tests both seem to be doing the same thing. Is there any better grouping (like, step size is never more than something, step size is always a multiple of 10, or whatever constraint over the step size you\u0027re designing for.) If there is no better grouping, I\u0027m happy with simply \u0027gridline returns correct step size.\u0027 and putting them all in one test.",
+      "revId": "4d28649afafb6162ee7abd40e49a5991b7c512a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8be55c4b_234bc6e8",
+        "filename": "ui/src/frontend/gridline_helper_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-20T15:12:53Z",
+      "side": 1,
+      "message": "I tried to label them better in the new version to get across better what I\u0027m trying to do, ptal.",
+      "parentUuid": "bfe53ee1_d3754fb2",
       "revId": "4d28649afafb6162ee7abd40e49a5991b7c512a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
