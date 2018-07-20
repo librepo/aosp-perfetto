@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2076334f_4fab3470",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-20T19:16:16Z",
+      "side": 1,
+      "message": "Ah I see what this method is supposed to do now. Something to consider: Should the step size also depend on pixel width of the track? I expect the ticks to be visually spaced the same when I have a small trace viewer window vs when I maximize it on a widescreen monitor - number of ticks should be proportional to the visual width. The current method doesn\u0027t seem to guarantee that the ticks won\u0027t be visually overcrowded or too sparse.",
+      "revId": "a86aae44f5e7bd42857a96365eb5c4e774e74e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
