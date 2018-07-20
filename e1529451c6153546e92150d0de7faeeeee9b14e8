@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d201468f_87ba8272",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-20T11:26:19Z",
+      "side": 1,
+      "message": "static const char kCreateTableStmt[]",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "e1529451c6153546e92150d0de7faeeeee9b14e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f33b7a0_82d52dcf",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-20T11:26:19Z",
+      "side": 1,
+      "message": "why these are not just passed as argument to RegisterTable, i.e.\n\nTable::Register(db, kCreateTableStmt, \"process\", factory, storage)",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "e1529451c6153546e92150d0de7faeeeee9b14e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a7fb72_9498a2f9",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-20T11:26:19Z",
+      "side": 1,
+      "message": "ditto static cont char x[]",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 30
+      },
+      "revId": "e1529451c6153546e92150d0de7faeeeee9b14e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e0f134f_c488b6a7",
+        "filename": "src/trace_processor/table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-20T11:26:19Z",
+      "side": 1,
+      "message": "Give this a slighlty differnt name, like BestIndexInternal?",
+      "range": {
+        "startLine": 92,
+        "startChar": 11,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "e1529451c6153546e92150d0de7faeeeee9b14e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c63b68_0d427b11",
+        "filename": "src/trace_processor/table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-20T11:26:19Z",
+      "side": 1,
+      "message": "\u003d default",
+      "range": {
+        "startLine": 142,
+        "startChar": 25,
+        "endLine": 142,
+        "endChar": 27
+      },
+      "revId": "e1529451c6153546e92150d0de7faeeeee9b14e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6dabbe9_a3d935a7",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-20T11:26:19Z",
+      "side": 1,
+      "message": "unneeded (see below)",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "e1529451c6153546e92150d0de7faeeeee9b14e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c6ef26_db7208cd",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-20T11:26:19Z",
+      "side": 1,
+      "message": "std::function should be unnecessary if you use a lambda without any bindings, just use a plain old function pointer, something like using X \u003d std::unique_ptr\u003cTable\u003e (*)(const void*)",
+      "range": {
+        "startLine": 44,
+        "startChar": 23,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "e1529451c6153546e92150d0de7faeeeee9b14e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa9dcca3_d2e9dc63",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-20T11:26:19Z",
+      "side": 1,
+      "message": "let\u0027s not use new, this is too easy to leak.\nNot sure why you need this at all (see my other comment) but if you really need it can this be simply a struct {} that you assign using the list initializer?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "e1529451c6153546e92150d0de7faeeeee9b14e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bf0459d_91dc3f1c",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-20T11:26:19Z",
+      "side": 1,
+      "message": "this really needs a comment",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 23
+      },
+      "revId": "e1529451c6153546e92150d0de7faeeeee9b14e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e647918b_a42536be",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-20T11:26:19Z",
+      "side": 1,
+      "message": "why these are virtual at all? They should be just private functions no?",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 51
+      },
+      "revId": "e1529451c6153546e92150d0de7faeeeee9b14e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd41e4d1_927de310",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-20T11:26:19Z",
+      "side": 1,
+      "message": "there should be no need for this, as it\u0027s held by the |map| variable. lsan will shout only if you don\u0027t have pointers referring to heap memory",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 6
+      },
+      "revId": "e1529451c6153546e92150d0de7faeeeee9b14e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
