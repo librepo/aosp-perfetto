@@ -12,4 +12,27 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export class CpuSlicesTrack {}
+import {TrackState} from '../../common/state';
+import {TrackImpl} from '../../frontend/track_impl';
+import {VirtualCanvasContext} from '../../frontend/virtual_canvas_context';
+
+export class CpuSliceTrack extends TrackImpl {
+  static readonly type = 'CpuSliceTrack';
+  static create(trackState: TrackState, width: number): CpuSliceTrack {
+    return new CpuSliceTrack(trackState, width);
+  }
+
+  constructor(trackState: TrackState, width: number) {
+    super(trackState, width);
+  }
+
+  draw(vCtx: VirtualCanvasContext): void {
+    if (vCtx.isOnCanvas()) {
+      vCtx.fillStyle = '#ccc';
+      vCtx.fillRect(0, 0, this.width, this.trackState.height);
+      vCtx.font = '16px Arial';
+      vCtx.fillStyle = '#000';
+      vCtx.fillText('Drawing ' + CpuSliceTrack.name, this.width / 2, 20);
+    }
+  }
+}
