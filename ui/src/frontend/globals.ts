@@ -15,6 +15,7 @@
 import {Action} from '../common/actions';
 import {State} from '../common/state';
 import {Engine} from '../controller/engine';
+import {TrackCreator} from '../tracks/all_tracks';
 
 type Dispatch = (action: Action) => void;
 
@@ -53,3 +54,5 @@ class Globals {
 export const gEngines = new Map<string, Engine>();
 
 export const globals = new Globals();
+
+export const gTrackRegistry = new Map<string, TrackCreator>();
