@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5261033b_4f59eccc",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-20T14:24:50Z",
+      "side": 1,
+      "message": "The step size calculation is a bit more complicated than what I expected (especially the fact that it has a loop.) Could you add a comment here saying what it does at a high level and why this is necessary (something like the \"step size is always between x and y...\"). My instinctive reaction is that this should be possible to do without a loop, but you can convince me otherwise.",
+      "revId": "4d28649afafb6162ee7abd40e49a5991b7c512a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12f4f31c_0a94a056",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-20T14:24:50Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand this code, but it seems we start from a step size of 0.001 and only go up. The most we can go down is 0.001 / 5 / 2. What happens if our range is smaller? Not that we routinely need to inspect things with less that nanosecond precision, but I\u0027d expect this code to scale infinitely.",
+      "revId": "4d28649afafb6162ee7abd40e49a5991b7c512a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfe53ee1_d3754fb2",
+        "filename": "ui/src/frontend/gridline_helper_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-20T14:24:50Z",
+      "side": 1,
+      "message": "The \u0027works\u0027 and \u0027scales\u0027 tests both seem to be doing the same thing. Is there any better grouping (like, step size is never more than something, step size is always a multiple of 10, or whatever constraint over the step size you\u0027re designing for.) If there is no better grouping, I\u0027m happy with simply \u0027gridline returns correct step size.\u0027 and putting them all in one test.",
+      "revId": "4d28649afafb6162ee7abd40e49a5991b7c512a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
