@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3a4b332_2c0e15c2",
+        "filename": "ui/src/base/remote.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-23T16:03:20Z",
+      "side": 1,
+      "message": "nit: Can we call it transferList to keep it same as the postMessage API? https://developer.mozilla.org/en-US/docs/Web/API/MessagePort/postMessage",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "e5ad237d6f736bac06359331b31cd93a7b54baa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61199f8d_e9b59d8b",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-23T16:03:20Z",
+      "side": 1,
+      "message": "Remote seems to have no public methods/members. Would it be better if FrontendProxy owns a Remote object as opposed to extending one? Up to you.",
+      "revId": "e5ad237d6f736bac06359331b31cd93a7b54baa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
