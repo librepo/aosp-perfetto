@@ -26,17 +26,32 @@ export const Track = {
 
     const rectStart = attrs.timeScale.msToPx(sliceStart);
     const rectWidth = attrs.timeScale.msToPx(sliceEnd) - rectStart;
-    const shownStart = rectStart > attrs.width ? attrs.width : rectStart;
-    const shownWidth = rectWidth + (rectStart as number) > attrs.width ?
-        attrs.width :
-        rectWidth;
+
+    let shownStart = rectStart as number;
+    let shownWidth = rectWidth;
+
+    if (shownStart < 0) {
+      shownWidth += shownStart;
+      shownStart = 0;
+    }
+    if (shownStart > attrs.width) {
+      shownStart = attrs.width;
+      shownWidth = 0;
+    }
+    if (shownStart + shownWidth > attrs.width) {
+      shownWidth = attrs.width - shownStart;
+    }
 
     if (attrs.trackContext.isOnCanvas()) {
       attrs.trackContext.fillStyle = '#ccc';
       attrs.trackContext.fillRect(0, 0, attrs.width, 73);
 
       GridlineHelper.drawGridLines(
-          attrs.trackContext, attrs.timeScale, [0, 1000000], attrs.width, 73);
+          attrs.trackContext,
+          attrs.timeScale,
+          [attrs.visibleWindowMs.start, attrs.visibleWindowMs.end],
+          attrs.width,
+          73);
 
       attrs.trackContext.fillStyle = '#c00';
       attrs.trackContext.fillRect(shownStart, 40, shownWidth, 30);
@@ -76,5 +91,6 @@ export const Track = {
   trackContext: VirtualCanvasContext,
   top: number,
   width: number,
-  timeScale: TimeScale
+  timeScale: TimeScale,
+  visibleWindowMs: {start: number, end: number}
 }>;
