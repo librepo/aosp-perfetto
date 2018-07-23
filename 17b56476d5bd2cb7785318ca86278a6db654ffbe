@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ae3a2da_22017b8e",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-23T10:48:20Z",
+      "side": 1,
+      "message": "Normally I\u0027m super against stand alone getInstance() style singletons, but a registry of factories might actually be an appropriate use case, but it\u0027s up to you.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "17b56476d5bd2cb7785318ca86278a6db654ffbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a82324_2ac03ddd",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-23T10:48:20Z",
+      "side": 1,
+      "message": "nit: Can you just omit this altogether? No worries if not.",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "17b56476d5bd2cb7785318ca86278a6db654ffbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5df550d_ddda66cb",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-23T10:48:20Z",
+      "side": 1,
+      "message": "nit: as a name trackVNodes is a bit obscure, maybe something like trackChildren or trackComponents, you could also inline globals.state.tracks and then use tracks here :)",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 21
+      },
+      "revId": "17b56476d5bd2cb7785318ca86278a6db654ffbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a48a16_5ae6af09",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-23T10:48:20Z",
+      "side": 1,
+      "message": "nice :)",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 13
+      },
+      "revId": "17b56476d5bd2cb7785318ca86278a6db654ffbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8217a3c0_0d2b9cb6",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-23T10:48:20Z",
+      "side": 1,
+      "message": "I think you do this check already in TrackRegistry#getCreator so this shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "17b56476d5bd2cb7785318ca86278a6db654ffbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f87a0458_77437aa9",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-23T10:48:20Z",
+      "side": 1,
+      "message": "nit: is this ws extra?",
+      "range": {
+        "startLine": 45,
+        "startChar": 47,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "17b56476d5bd2cb7785318ca86278a6db654ffbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "283adf70_74f6fc31",
+        "filename": "ui/src/frontend/track_content.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-23T10:48:20Z",
+      "side": 1,
+      "message": "Could we merge this with Track? The extra layer of indirection doesn\u0027t seem to buy us much.",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "17b56476d5bd2cb7785318ca86278a6db654ffbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f77e94d4_3dc965b7",
+        "filename": "ui/src/frontend/track_impl.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-23T10:48:20Z",
+      "side": 1,
+      "message": "+1 maybe we could switch around the names a bit so this one is just \u0027Track\u0027 and the Mithril component is called something else (but not in this CL)",
+      "range": {
+        "startLine": 18,
+        "startChar": 16,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "17b56476d5bd2cb7785318ca86278a6db654ffbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5e81247_b5ff5974",
+        "filename": "ui/src/frontend/track_impl.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-23T10:48:20Z",
+      "side": 1,
+      "message": "It might be better to avoid this in the constructor, at the moment the API is a little odd (Since we pass the width in constructor but we also directly set it just before we call draw on every frame). I would probably pass it as an extra argument at draw() time, if and when we need width outside of draw we can make a decision about the best way to expose it in the track API.",
+      "range": {
+        "startLine": 25,
+        "startChar": 46,
+        "endLine": 25,
+        "endChar": 68
+      },
+      "revId": "17b56476d5bd2cb7785318ca86278a6db654ffbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "339a9b79_e9ce396a",
+        "filename": "ui/src/frontend/track_registry.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-23T10:48:20Z",
+      "side": 1,
+      "message": "Maybe this could go with track_impl.ts (which will eventually be track.ts)? I know it seems a bit odd but it would be nice for implementers if they can see everything they have to implement in one file",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "17b56476d5bd2cb7785318ca86278a6db654ffbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edee0777_472a7a3c",
+        "filename": "ui/src/tracks/all_tracks.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-23T10:48:20Z",
+      "side": 1,
+      "message": "This is a great start to decoupling our core code from extensions but I think we can go even further, it would be great to have the property that we can remove/add an extension just by deleting/adding a directory. This also enables a lot of other nice properties (like the ability to eventually have each track as its own bundle that we can load on demand).\n\nAt the moment we have a dependance like this:\n\n/frontend/index.ts -\u003e /tracks/all_tracks.ts -\u003e /tracks/tracks/cpu_slices/\nand also:\n/fronten/track_impl.ts \u003c- /tracks/cpu_slices/*\n\nThis isn\u0027t a problem right now (since we clearly don\u0027t depend on the implementation detail of any track) but maintaining this will require discipline on the part of everyone who adds a track - people will be very tempted to add code here. Instead we could have each track register itself (E.g. in TrackRegistery we could do TrackRegistery.getInstance().register(CpuSliceTrack)).\n\nJust for bundling we would still need a file that imports everything, e.g. all_tracks.ts:\n\n// This file may only contain imports.\nimport \u0027./cpu_counters/frontend\u0027;\nimport \u0027./cpu_slices/frontend\u0027;\netc\nWe could eventually auto-generate this file.\n\nThis article/talk has good content about it: https://medium.com/@cramforce/designing-very-large-javascript-applications-6e013a3291a3 (ctrl-f for \"2017 holiday special problem\")",
+      "revId": "17b56476d5bd2cb7785318ca86278a6db654ffbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cbaf91a_f268ae08",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-23T10:48:20Z",
+      "side": 1,
+      "message": "Should this check be in TrackContent? Putting here seems like it would be easy for implementers  to forget accidentally.",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "17b56476d5bd2cb7785318ca86278a6db654ffbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
