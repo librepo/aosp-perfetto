@@ -13,21 +13,25 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+
+import {TrackState} from '../common/state';
+
+import {TrackImpl} from './track_impl';
+import {trackRegistry} from './track_registry';
 import {TrackShell} from './track_shell';
 import {VirtualCanvasContext} from './virtual_canvas_context';
 
 export const Track = {
+  oninit({attrs}) {
+    // TODO: Since ES6 modules are asynchronous and it is conceivable that we
+    // want to load a track implementation on demand, we should not rely here on
+    // the fact that the track is already registered. We should show some
+    // default content until a track implementation is found.
+    const trackCreator = trackRegistry.getCreator(attrs.trackState.type);
+    this.trackImpl = trackCreator.create(attrs.trackState);
+  },
+
   view({attrs}) {
-    if (attrs.trackContext.isOnCanvas()) {
-      attrs.trackContext.fillStyle = '#ccc';
-      attrs.trackContext.fillRect(0, 0, attrs.width, 73);
-
-      attrs.trackContext.font = '16px Arial';
-      attrs.trackContext.fillStyle = '#000';
-      attrs.trackContext.fillText(
-          attrs.name + ' rendered by canvas', Math.round(attrs.width / 2), 20);
-    }
-
     return m(
         '.track',
         {
@@ -35,14 +39,25 @@ export const Track = {
             position: 'absolute',
             top: attrs.top.toString() + 'px',
             left: 0,
-            width: '100%'
+            width: '100%',
+            height: `${attrs.trackState.height}px`,
           }
         },
         m(TrackShell, attrs));
+  },
+
+  onupdate({attrs}) {
+    // TODO(dproy): Figure out how track implementations should render DOM.
+    if (attrs.trackContext.isOnCanvas()) {
+      this.trackImpl.draw(attrs.trackContext, attrs.width);
+    }
   }
 } as m.Component<{
   name: string,
   trackContext: VirtualCanvasContext,
   top: number,
-  width: number
-}>;
+  width: number,
+  trackState: TrackState,
+},
+                     // TODO(dproy): Fix formatter. This is ridiculous.
+                     {trackImpl: TrackImpl}>;
