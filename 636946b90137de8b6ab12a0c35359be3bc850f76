@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "4b423806_838f12d3",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-23T15:01:55Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 104,
+        "startChar": 13,
+        "endLine": 104,
+        "endChar": 24
+      },
+      "revId": "636946b90137de8b6ab12a0c35359be3bc850f76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "616ad587_54256d16",
+        "filename": "ui/src/frontend/track_impl.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-23T15:01:55Z",
+      "side": 1,
+      "message": "I agree. TrackCanvasRenderer?",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "636946b90137de8b6ab12a0c35359be3bc850f76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88255cf6_6acbdb21",
         "filename": "ui/src/tracks/all_tracks.ts",
         "patchSetId": 9
