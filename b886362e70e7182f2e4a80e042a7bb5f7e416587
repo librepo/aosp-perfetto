@@ -2,6 +2,144 @@
   "comments": [
     {
       "key": {
+        "uuid": "123fbd10_ef8447a7",
+        "filename": "ui/src/frontend/animation.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T17:22:17Z",
+      "side": 1,
+      "message": "Since this is private and only has the one caller might be better to push the contents into start()",
+      "range": {
+        "startLine": 37,
+        "startChar": 27,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b52307c_89ba447b",
+        "filename": "ui/src/frontend/animation.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T17:22:17Z",
+      "side": 1,
+      "message": "This means end is not set if durationMs \u003d\u003d\u003d 0 which is might be surprising durationMs !\u003d\u003d undefined might be better.",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43464ff5_53da8478",
+        "filename": "ui/src/frontend/animation.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T17:22:17Z",
+      "side": 1,
+      "message": "The early out pattern might be nicer here:\n\nif (this.running) {\n  return;\n}",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7373f13b_b0bb0025",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T17:22:17Z",
+      "side": 1,
+      "message": "Do we need a matching teardown in onremove?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 23
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd22d2a2_75fa5bf4",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T17:22:17Z",
+      "side": 1,
+      "message": "These could be const variables in the global scope of this module (be if they need to be on the class they should probably have const and readonly in addition to static)",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ca813b_d209658a",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T17:22:17Z",
+      "side": 1,
+      "message": "I think if there is only one argument you don\u0027t need the ()",
+      "range": {
+        "startLine": 67,
+        "startChar": 48,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69b74880_574c0941",
         "filename": "ui/src/frontend/zoom_content.ts",
         "patchSetId": 11
@@ -16,6 +154,138 @@
       "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e937a17b_db0ec08c",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T17:22:17Z",
+      "side": 1,
+      "message": "here I might do:\nif (ZoomContent.PAN_KEYS.indexOf(e.key) \u003d\u003d\u003d -1) {\n  return;\n}\n\nand save yourself some nesting",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 55
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90569781_b081aa1e",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T17:22:17Z",
+      "side": 1,
+      "message": "Maybe all of these could be extracted to:\nkeyIn(e, ZoomContent.PAN_LEFT_KEYS);\nor something but up to you",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 60
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed72a59f_414be41f",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T17:22:17Z",
+      "side": 1,
+      "message": "I think if there is only one argument you don\u0027t need the ()",
+      "range": {
+        "startLine": 79,
+        "startChar": 44,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab6a1d7d_d23f0ade",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T17:22:17Z",
+      "side": 1,
+      "message": "I started reviewing this but I guess it is just temporary for testing? if so feel free to ignore comments.",
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e078c43a_f2c03f70",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T17:22:17Z",
+      "side": 1,
+      "message": "I think ui/src/frontend/track.ts does this for you :)",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1e9a21b_05138462",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T17:22:17Z",
+      "side": 1,
+      "message": "Does each track need to do this or is this just for testing? If every track needs to do this maybe we should use it into TrackImpl",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 14
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
