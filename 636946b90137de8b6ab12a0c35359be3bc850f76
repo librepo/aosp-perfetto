@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "cab35243_82fdde9c",
+        "filename": "ui/src/frontend/track_impl.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T13:12:15Z",
+      "side": 1,
+      "message": "Thing is this should also eventually render DOM, so I don\u0027t want to call it canvas. Let\u0027s defer naming this. I think once we shuffle around the other objects we might just be able to call it Track.",
+      "parentUuid": "616ad587_54256d16",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "636946b90137de8b6ab12a0c35359be3bc850f76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88255cf6_6acbdb21",
         "filename": "ui/src/tracks/all_tracks.ts",
         "patchSetId": 9
@@ -82,6 +106,30 @@
       "writtenOn": "2018-07-23T14:17:13Z",
       "side": 1,
       "message": "super-nit: statement?",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "636946b90137de8b6ab12a0c35359be3bc850f76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bffe2f4_73c496d9",
+        "filename": "ui/src/tracks/all_tracks.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T13:12:15Z",
+      "side": 1,
+      "message": "whoops. Thanks!",
+      "parentUuid": "88255cf6_6acbdb21",
       "range": {
         "startLine": 16,
         "startChar": 10,
