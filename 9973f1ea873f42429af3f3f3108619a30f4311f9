@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b8ea2472_a31136e6",
+        "filename": "ui/src/base/remote.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T13:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee8b5c7_449bd2c1",
+      "revId": "9973f1ea873f42429af3f3f3108619a30f4311f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2138041c_f0d98643",
         "filename": "ui/src/base/remote.ts",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "9973f1ea873f42429af3f3f3108619a30f4311f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cb98a81_5615c576",
+        "filename": "ui/src/base/remote.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T13:19:55Z",
+      "side": 1,
+      "message": "Done thanks!",
+      "parentUuid": "2138041c_f0d98643",
+      "range": {
+        "startLine": 71,
+        "startChar": 35,
+        "endLine": 71,
+        "endChar": 46
+      },
+      "revId": "9973f1ea873f42429af3f3f3108619a30f4311f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
