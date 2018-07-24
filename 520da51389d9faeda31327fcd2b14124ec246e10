@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d954231f_80789579",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-24T21:45:09Z",
+      "side": 1,
+      "message": "How? The only way I\u0027m aware of doing this is with a single object argument (see https://github.com/Microsoft/TypeScript/issues/467). (Also, lots of editors show these names anyways)",
+      "parentUuid": "1c203d0d_daf49912",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f39fd89d_9d4c295b",
         "filename": "ui/src/frontend/zoom_content.ts",
         "patchSetId": 13
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-24T20:56:25Z",
       "side": 1,
       "message": "Should we make zoom out percentage \u003d 1 / zoom in percentage? Otherwise when if we zoom one step in and one step out we might not end up in the same place.",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d19c77_fb6b1200",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-24T21:45:09Z",
+      "side": 1,
+      "message": "Hm, good question. In HCI, people often advocate for a faster zoom out than a zoom in, up to even three times faster, because during zoom out, you can\u0027t accidentally move things out of the viewport. If we wanted to allow different zoom in versus zoom out speeds while still making sure tapping back works, we could have different durations of the tap animation for zooming in versus zoom out. What do you think?",
+      "parentUuid": "f39fd89d_9d4c295b",
       "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1e85d4ca_061a1a3e",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-24T21:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4481130_ecc5912b",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bb201ed_212ee706",
         "filename": "ui/src/frontend/zoom_content.ts",
         "patchSetId": 13
@@ -67,6 +121,24 @@
       "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd402a3e_e9a3661b",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-24T21:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb201ed_212ee706",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "bd05b851_0fddb53c",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-24T21:45:09Z",
+      "side": 1,
+      "message": "Already done in the last version.",
+      "parentUuid": "c2c8a23d_7a29aa18",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "242e0c44_69a09a08",
         "filename": "ui/src/frontend/zoom_content.ts",
         "patchSetId": 13
@@ -98,6 +188,24 @@
       "writtenOn": "2018-07-24T20:56:25Z",
       "side": 1,
       "message": "Correct me if I\u0027m wrong, but right now you\u0027re moving by a constant delta every animation frame. However, it is not guaranteed that animation frames will execute at constant time intervals, so it seems to me that the distance panned/zoom will not be perfectly proportional to how long the user has pressed down a key. As a result, you will likely see jerky motion even without frame drops. The convention in implementing animations is to receive a timestamp in the requestAnimationFrame callback (see the raf[1] docs), and use that timestamp to calculate how far you should move your visual object. In this case, you should you the timestamp to determine how far you should pan or zoom. \n\n[1] https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "685ad833_44587eee",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-24T21:45:09Z",
+      "side": 1,
+      "message": "Good question. I think the main question here is what you want to happen if it\u0027s janky for a while: If you choose the time-based method, and it hangs for a second, then it\u0027s going to do a huge jump in the next frame. That doesn\u0027t really seem very useful to me, even if it\u0027s more linear with time.\nI have not noticed jerky motion without frame drops, and the frame rate seems pretty constant.\n\nI\u0027m not sure what to do about this, but I hesitate to use time based only. I\u0027d be comfortable using time based if we also add a safeguard for big time jumps. What do you think?",
+      "parentUuid": "242e0c44_69a09a08",
       "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
