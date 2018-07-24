@@ -98,6 +98,24 @@
       "revId": "9973f1ea873f42429af3f3f3108619a30f4311f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "133c3061_7d56d122",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-24T13:46:13Z",
+      "side": 1,
+      "message": "I agree that we want additional type safety here however the overhead of writing an interface per method is significant. I hope we can use mapped types to say the type of RemoteFoo is the same as the type Foo except all the methods return promises I will look in to it as a follow up. \nI\u0027m not sure it is worth typing onmessage, this would mean adding a method requires adding code to three classes for little benefit (if we are already ensuring the RemoteFoo#bar() type matches   Foo#bar())",
+      "parentUuid": "26dab81d_dc1c86cc",
+      "revId": "9973f1ea873f42429af3f3f3108619a30f4311f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
