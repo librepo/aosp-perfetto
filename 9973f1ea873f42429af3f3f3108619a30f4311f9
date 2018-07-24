@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eee8b5c7_449bd2c1",
+        "filename": "ui/src/base/remote.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T06:04:34Z",
+      "side": 1,
+      "message": "nit: Name this deferredRequests to make it clear this is not a member of the type \u0027Deferred\u0027?",
+      "revId": "9973f1ea873f42429af3f3f3108619a30f4311f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2138041c_f0d98643",
+        "filename": "ui/src/base/remote.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T06:04:34Z",
+      "side": 1,
+      "message": "nit: \"back to the original thread / thread that made the remote call / caller thread.\" It\u0027s not always the main thread, right?",
+      "range": {
+        "startLine": 71,
+        "startChar": 35,
+        "endLine": 71,
+        "endChar": 46
+      },
+      "revId": "9973f1ea873f42429af3f3f3108619a30f4311f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26dab81d_dc1c86cc",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T06:04:34Z",
+      "side": 1,
+      "message": "IIUC, we currently don\u0027t have type checking between the remote and the local object. For example, if I change an argument of the |doAction| method on the controller and forget to update the remote invocation of doAction on the proxy on the main thread here, I won\u0027t discover this until I get a runtime error. This can slow down code refactoring. Is there any way we could declare interfaces used by both sides here that will help us catch this at compile time? Vaguely, my thoughts are we can do something like this: \n\n// common/controller.ts:\ninterface DoActionMethod extends RemoteInvocation\u003cvoid\u003e {\n  method: \u0027doAction\u0027,\n  args: {\n    action: Action,\n  },\n  returnType: void,\n}\n\ninterface RemoteInvocation\u003cRetType\u003e {\n  method: string,\n  args: {},\n  returnType: RetType\n}\n\n// base/remote.ts:\n...\nsend\u003cT extends RemoteInvocation\u003cRetType\u003e\u003e(remoteInvocation: RemoteInvocation, transferList: any[]) {\n  const d \u003d Deferred\u003cRetType\u003e();\n  ...\n  this.port.postMessage({reponseId, remoteInvocation, transferList);\n}\n\n// frontend/controller_proxy.ts:\ndoAction(action: Action): {\n  this.remote.send\u003cDoActionMethod\u003e({\u0027doAction\u0027, args: {...}, returnType: void});\n}\n\n// controller/controller.ts:\nController {\n  doAction({action: Action}: DoActionMethod[\u0027args\u0027]) {...}\n}\n...\nport.onReceive({responseId, remoteInvocation, transferList} \u003d\u003e {\n  switch(remoteInvocation.method) {  // Hoping discriminated union [1] will work here.\n     case \u0027doAction\u0027: {\n       const res : DoActionMethod[\u0027returnType\u0027] \u003d controller.doAction(remoteInvocation.args);\n       port.PostMessage({responseId, res});...\n     }\n  }\n});  \n\n\n-----  \n\nWe might have to introduce more boilerplate than before, and I don\u0027t think the current automatic forwarding of calls will work, but if we get better type safety it may be well worth it. I think we want the actions we dispatch for the state to be strongly typed anyway, so I think we\u0027ll have to do something like this there eventually.\n\nAnyway, I\u0027m not entirely sure if something like above will work or if it\u0027s worth the hassle. I\u0027ll leave it to you decide this.\n\n\n[1] https://basarat.gitbooks.io/typescript/docs/types/discriminated-unions.html",
+      "revId": "9973f1ea873f42429af3f3f3108619a30f4311f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
