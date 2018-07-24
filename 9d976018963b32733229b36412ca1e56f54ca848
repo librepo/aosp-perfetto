@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd902c29_514921e6",
+        "filename": "src/trace_processor/thread_table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-07-24T09:44:06Z",
+      "side": 1,
+      "message": "This is my fault, but do you mind fixing this comment to say threads?",
+      "revId": "9d976018963b32733229b36412ca1e56f54ca848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
