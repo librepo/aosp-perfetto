@@ -116,6 +116,24 @@
       "revId": "9973f1ea873f42429af3f3f3108619a30f4311f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a313f44_2191ad0e",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T17:49:47Z",
+      "side": 1,
+      "message": "If we can ensure the RemoteFoo#bar() type always matches Foo#bar (except methods return Promises) I\u0027m happy with it. I just want to change the type of arg for Foo#bar(arg) and get a compile time error in RemoteFoo#bar(arg). Not typing onmessage is totally fine.",
+      "parentUuid": "133c3061_7d56d122",
+      "revId": "9973f1ea873f42429af3f3f3108619a30f4311f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
