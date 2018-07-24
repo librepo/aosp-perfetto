@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c203d0d_daf49912",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T20:56:25Z",
+      "side": 1,
+      "message": "Use named arguments here so it\u0027s clear what this function is when we read the invocation here.\n\nnew ZoomContent(\n  element: ...,\n  contentOffsetX: ...,\n  onPanned: (pannedPx) \u003d\u003e {...},\n  onZoomed: (zoomedPx) \u003d\u003e {...},\n);",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f39fd89d_9d4c295b",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T20:56:25Z",
+      "side": 1,
+      "message": "Should we make zoom out percentage \u003d 1 / zoom in percentage? Otherwise when if we zoom one step in and one step out we might not end up in the same place.",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4481130_ecc5912b",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T20:56:25Z",
+      "side": 1,
+      "message": "Since this also does panning, and it doesn\u0027t directly hold any content (it just executed callbacks on zoom and pan), maybe we could call this ZoomAndPanController/InteractionHandler/InteractionController.",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb201ed_212ee706",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T20:56:25Z",
+      "side": 1,
+      "message": "Could we merge the constructor and init?",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2c8a23d_7a29aa18",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T20:56:25Z",
+      "side": 1,
+      "message": "Should we be detaching these keyboard event listeners?",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "242e0c44_69a09a08",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T20:56:25Z",
+      "side": 1,
+      "message": "Correct me if I\u0027m wrong, but right now you\u0027re moving by a constant delta every animation frame. However, it is not guaranteed that animation frames will execute at constant time intervals, so it seems to me that the distance panned/zoom will not be perfectly proportional to how long the user has pressed down a key. As a result, you will likely see jerky motion even without frame drops. The convention in implementing animations is to receive a timestamp in the requestAnimationFrame callback (see the raf[1] docs), and use that timestamp to calculate how far you should move your visual object. In this case, you should you the timestamp to determine how far you should pan or zoom. \n\n[1] https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
