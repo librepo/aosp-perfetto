@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c74e0fc0_fe55ea19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-07-24T23:37:05Z",
+      "side": 1,
+      "message": "s/that/until/",
+      "revId": "7e42310b4d8a1cba988e5faf54dfe2981609c017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8199aa_8944e8dd",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-07-24T23:37:05Z",
+      "side": 1,
+      "message": "PERFETTO_DCHECK(tracing_session.state !\u003d TracingSession::DISABLING_WAITING_STOP_ACKS)? If I\u0027m understanding this right, this\u0027ll only happen if data sources call this without will_notify_on_stop set (or duplicate calls).",
+      "revId": "7e42310b4d8a1cba988e5faf54dfe2981609c017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94be0f6d_02a16ba2",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-07-24T23:37:05Z",
+      "side": 1,
+      "message": "nit: successfully",
+      "revId": "7e42310b4d8a1cba988e5faf54dfe2981609c017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
