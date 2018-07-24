@@ -28,8 +28,8 @@ test('gridline helper to scale to very small and very large values', () => {
 
 test('gridline helper to always return a reasonable number of steps', () => {
   for (let i = 1; i <= 1000; i++) {
-    const stepSize = GridlineHelper.getStepSize(i);
+    const stepSize = GridlineHelper.getStepSize(i, 15);
     expect(Math.round(i / stepSize)).toBeGreaterThanOrEqual(10);
-    expect(Math.round(i / stepSize)).toBeLessThanOrEqual(25);
+    expect(Math.round(i / stepSize)).toBeLessThanOrEqual(30);
   }
 });
