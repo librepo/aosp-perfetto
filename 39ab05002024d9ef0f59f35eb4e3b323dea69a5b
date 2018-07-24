@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2f2deaa_557ffbb7",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T06:28:32Z",
+      "side": 1,
+      "message": "Maybe out of scope for this CL, but I\u0027m hoping eventually we can type the individual actions. Something like: \n\ninterface IncrementAction extends Action {\n  type: \u0027INCREMENT\u0027,\n  data: {\n    incrementBy: number,\n  }\n}",
+      "revId": "39ab05002024d9ef0f59f35eb4e3b323dea69a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abfe8106_2c7a74b5",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T06:28:32Z",
+      "side": 1,
+      "message": "Should we be creating a new state object here instead of in place modifying the old one? Redux places a lot of emphasis on not mutating the argument: https://redux.js.org/basics/reducers#handling-actions",
+      "revId": "39ab05002024d9ef0f59f35eb4e3b323dea69a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828f942a_b0481029",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-24T06:28:32Z",
+      "side": 1,
+      "message": "super-nit: An method named \u0027init\u0027 returning a State is a bit odd. Maybe initAndGetState()?",
+      "revId": "39ab05002024d9ef0f59f35eb4e3b323dea69a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
