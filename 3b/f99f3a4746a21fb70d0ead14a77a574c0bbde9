@@ -1,0 +1,9 @@
+Verified+1: Primiano Tucci <primiano@google.com>
+Code-Review+2: Isabelle Taylor <taylori@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Primiano Tucci <primiano@google.com>
+Submitted-at: Tue, 24 Jul 2018 12:22:48 +0000
+Reviewed-on: https://android-review.googlesource.com/717727
+Project: platform/external/perfetto
+Branch: refs/heads/master
