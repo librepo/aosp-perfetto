@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69b74880_574c0941",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-24T16:02:45Z",
+      "side": 1,
+      "message": "Oh, somehow removing this didn\u0027t end up in the CL. Removing.",
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
