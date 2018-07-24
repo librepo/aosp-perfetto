@@ -105,6 +105,7 @@ uid_t geteuid() {
 // These constants instead are defined in the header because are used by tests.
 constexpr size_t TracingServiceImpl::kDefaultShmSize;
 constexpr size_t TracingServiceImpl::kMaxShmSize;
+constexpr uint32_t TracingServiceImpl::kDataSourceStopTimeoutMs;
 
 // static
 std::unique_ptr<TracingService> TracingService::CreateInstance(
@@ -381,7 +382,8 @@ bool TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
         tracing_session->delay_to_next_write_period_ms());
   }
 
-  tracing_session->tracing_enabled = true;
+  tracing_session->pending_stop_acks.clear();
+  tracing_session->state = TracingSession::ENABLED;
   PERFETTO_LOG(
       "Enabled tracing, #sources:%zu, duration:%d ms, #buffers:%d, total "
       "buffer size:%zu KB, total sessions:%zu",
@@ -394,7 +396,8 @@ bool TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
 // This is to allow the consumer to freeze the buffers (by stopping the trace)
 // and then drain the buffers. The actual teardown of the TracingSession happens
 // in FreeBuffers().
-void TracingServiceImpl::DisableTracing(TracingSessionID tsid) {
+void TracingServiceImpl::DisableTracing(TracingSessionID tsid,
+                                        bool disable_immediately) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   TracingSession* tracing_session = GetTracingSession(tsid);
   if (!tracing_session) {
@@ -404,10 +407,15 @@ void TracingServiceImpl::DisableTracing(TracingSessionID tsid) {
     return;
   }
 
+  tracing_session->pending_stop_acks.clear();
   for (const auto& data_source_inst : tracing_session->data_source_instances) {
     const ProducerID producer_id = data_source_inst.first;
     const DataSourceInstanceID ds_inst_id = data_source_inst.second.instance_id;
     ProducerEndpointImpl* producer = GetProducer(producer_id);
+    if (data_source_inst.second.will_notify_on_stop) {
+      tracing_session->pending_stop_acks.insert(
+          std::make_pair(producer_id, ds_inst_id));
+    }
     producer->TearDownDataSource(ds_inst_id);
   }
   tracing_session->data_source_instances.clear();
@@ -419,13 +427,80 @@ void TracingServiceImpl::DisableTracing(TracingSessionID tsid) {
     ReadBuffers(tsid, nullptr);
   }
 
-  if (tracing_session->tracing_enabled) {
-    tracing_session->tracing_enabled = false;
+  const TracingSession::State& state = tracing_session->state;
+  if ((state != TracingSession::DISABLED && disable_immediately) ||
+      (state == TracingSession::ENABLED &&
+       tracing_session->pending_stop_acks.empty())) {
+    // Either none of the data sources support stop-acking, or this came
+    // from a FreeBuffers() call, hence with |disable_immediately| = true.
+    // In both cases, disable and notify the consumer immediately.
+    tracing_session->pending_stop_acks.clear();
+    tracing_session->state = TracingSession::DISABLED;
     tracing_session->consumer->NotifyOnTracingDisabled();
+    return;
+  }
+
+  if (state == TracingSession::ENABLED) {
+    PERFETTO_DCHECK(!tracing_session->pending_stop_acks.empty());
+    tracing_session->state = TracingSession::DISABLING_WAITING_STOP_ACKS;
+    auto weak_this = weak_ptr_factory_.GetWeakPtr();
+    auto timeout_ms = override_data_source_test_timeout_ms_for_testing
+                          ? override_data_source_test_timeout_ms_for_testing
+                          : kDataSourceStopTimeoutMs;
+    task_runner_->PostDelayedTask(
+        [weak_this, tsid] {
+          if (weak_this)
+            weak_this->OnDisableTracingTimeout(tsid);
+        },
+        timeout_ms);
+    return;
   }
 
   // Deliberately NOT removing the session from |tracing_session_|, it's still
   // needed to call ReadBuffers(). FreeBuffers() will erase() the session.
+}
+
+void TracingServiceImpl::NotifyDataSourceStopped(
+    ProducerID producer_id,
+    DataSourceInstanceID data_source_id) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  for (auto& kv : tracing_sessions_) {
+    TracingSession& tracing_session = kv.second;
+    auto& pending_stop_acks = tracing_session.pending_stop_acks;
+    if (pending_stop_acks.empty())
+      continue;
+    if (tracing_session.state != TracingSession::DISABLING_WAITING_STOP_ACKS) {
+      PERFETTO_DCHECK(false);
+      continue;
+    }
+    pending_stop_acks.erase(std::make_pair(producer_id, data_source_id));
+    if (!pending_stop_acks.empty())
+      continue;
+
+    // All data source acked the termination.
+    tracing_session.state = TracingSession::DISABLED;
+    tracing_session.consumer->NotifyOnTracingDisabled();
+    // TODO test concurrent sessions.
+  }  // for (tracing_session)
+}
+
+// Always invoked kDataSourceStopTimeoutMs after DisableTracing(). In nominal
+// conditions all data sources should have ack-ed the stop and this will early
+// out.
+void TracingServiceImpl::OnDisableTracingTimeout(TracingSessionID tsid) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  TracingSession* tracing_session = GetTracingSession(tsid);
+  if (!tracing_session ||
+      tracing_session->state != TracingSession::DISABLING_WAITING_STOP_ACKS)
+    return;  // Tracing session was succesfully disabled.
+  PERFETTO_DLOG("Timeout while waiting for ACKs for tracing session %" PRIu64,
+                tsid);
+  PERFETTO_DCHECK(!tracing_session->pending_stop_acks.empty());
+  tracing_session->pending_stop_acks.clear();
+  tracing_session->state = TracingSession::DISABLED;
+  tracing_session->consumer->NotifyOnTracingDisabled();
+  // TODO add generation for short stop/start.
+  // TODO on producer ACK or disabling, fix this.
 }
 
 void TracingServiceImpl::Flush(TracingSessionID tsid,
@@ -876,7 +951,8 @@ void TracingServiceImpl::CreateDataSourceInstance(
   DataSourceInstanceID inst_id = ++last_data_source_instance_id_;
   tracing_session->data_source_instances.emplace(
       producer->id_,
-      DataSourceInstance{inst_id, data_source.descriptor.name()});
+      DataSourceInstance{inst_id, data_source.descriptor.name(),
+                         data_source.descriptor.will_notify_on_stop()});
   PERFETTO_DLOG("Starting data source %s with target buffer %" PRIu16,
                 ds_config.name().c_str(), global_id);
   if (!producer->shared_memory()) {
@@ -1422,6 +1498,12 @@ void TracingServiceImpl::ProducerEndpointImpl::NotifyFlushComplete(
     FlushRequestID id) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   return GetOrCreateShmemArbiter()->NotifyFlushComplete(id);
+}
+
+void TracingServiceImpl::ProducerEndpointImpl::NotifyDataSourceStopped(
+    DataSourceInstanceID data_source_id) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  service_->NotifyDataSourceStopped(id_, data_source_id);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
