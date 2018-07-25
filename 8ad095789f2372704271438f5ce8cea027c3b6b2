@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "61c73101_aea04aff",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T20:21:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c9876b8_46eb30b3",
+      "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "272d45c8_46d00edc",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 18
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8bfe802f_64b7e3c2",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T20:21:28Z",
+      "side": 1,
+      "message": "The problem with that is that I can\u0027t do the same with the onZoomKeyUp/Down and onPan.., or at least I\u0027m not sure I want to, and then it\u0027s inconsistent, which Hector didn\u0027t like (which is why I made this change). I\u0027m against putting the pan and zoom listeners and variables on the class level because then the different interactions and their variables start getting mingled and I like the isolation between pan and zoom.",
+      "parentUuid": "272d45c8_46d00edc",
+      "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ebda108_90d0b2ed",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 18
@@ -47,6 +83,24 @@
       "writtenOn": "2018-07-25T19:59:33Z",
       "side": 1,
       "message": "You need to do {passive: true}, otherwise you\u0027ll break compositor scrolling. Sorry didn\u0027t catch this earlier.",
+      "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f144626b_ed6b1716",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T20:21:28Z",
+      "side": 1,
+      "message": "Done. Just here?",
+      "parentUuid": "8ebda108_90d0b2ed",
       "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
