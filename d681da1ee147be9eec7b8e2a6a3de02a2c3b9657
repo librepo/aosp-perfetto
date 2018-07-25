@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41410d55_743532ca",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T17:48:57Z",
+      "side": 1,
+      "message": "This is still too hard to understand. Here is this function with example comments, without changing any code. This makes it more understandable, but I have two comments about the design choice you\u0027re making here.  \n\n/**\n * Returns the step size of a grid line. The returned step size has two\n * properties:\n *\n * (1) It is 1, 2, or 5, multipled by some integer power of 10.\n * (2) It is as close to possible to |desiredSteps| while fitting at most 1000\n * steps in |range|.\n */\nexport function getGridStepSize(\n    range: Milliseconds, desiredSteps: number): Milliseconds {\n  \n  // First, get the largest multiple of 10 that fits in the range. For example,\n  // if the range is 2345ms, initially stepSize is 1000ms. If the range is\n  // 0.123ms, the initial stepSize is 0.1. Note that by design, the number of\n  // steps that fit in the range is between 1 and 10.\n  const zeros \u003d Math.floor(Math.log10(range));\n  let stepSize \u003d Math.pow(10, zeros);\n\n  // This function first calculates how many steps within the range a certain\n  // stepSize will produce, and returns the difference between that and\n  // desiredSteps. \n  const distToDesired \u003d (evaluatedStepSize: number) \u003d\u003e\n      Math.abs(range / evaluatedStepSize - desiredSteps);\n  \n  // We now check if we can lower distToDesired(stepSize) by subdividing stepSize.\n  // Since we only want step sizes that are 1, 2, or 5 times some power of 10,\n  // we can only divide by 10, 5 and 2. We try these divisors in descending\n  // order. Note that we can only make the step size smaller, not bigger, to\n  // get to the desired stepSize. Also note that we can only subdivide the\n  // initial stepSize up to 100. Since the initial stepSize fits 1 to 10 steps\n  // in |range|, the final stepSize fits 1 to 1000 steps in range. \n  if (distToDesired(stepSize / 10) \u003c distToDesired(stepSize)) {\n    stepSize /\u003d 10;\n  }\n\n  if (distToDesired(stepSize / 5) \u003c distToDesired(stepSize)) {\n    stepSize /\u003d 5;\n  }\n\n  if (distToDesired(stepSize / 2) \u003c distToDesired(stepSize)) {\n    stepSize /\u003d 2;\n  }\n  return stepSize;\n}\n\n----\n\nWith the extra comments, I can immediately see two problems: \n(1) It\u0027s a very odd design choice to fit only 1000 steps in |range| if |desiredSteps| is too big. If you consciously made this decision, it should be explicitly called out. \n(2) You only divide the initial stepSize and never multiply it, so it is not always true that you return a step size as close as possible to |desiredSteps|. For example, say range \u003d 800, and desired steps \u003d 4 (We have too many panels open and side docks the window on a 13\" laptop, so the track width is now 4 * 80 \u003d 320 pixels.) The correct stepSize here that minimizes |distToDesired(stepSize)| should be 200, but we will never get to it since we start with the initial stepSize of 100.\n\nI don\u0027t think there\u0027s any reason to do (1). Sure we will never need more than 1000 steps, but it\u0027s an artificial constraint and I believe the code will actually be easier to understand if we wrote it such that this limitation did not exist.\n\nFor (2), I propose instead of having the goal of trying to get as close as possible to desiredSteps, we should instead have a minimumStepSizePixels (so we can directly guarantee that the text on the axis will never overlap each other), and return the smallest stepSize of the form (1/2/5 * 10^n) that is \u003e\u003d minimumStepSizePixels. What do you think?",
+      "revId": "d681da1ee147be9eec7b8e2a6a3de02a2c3b9657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9096540_d867817a",
+        "filename": "ui/src/frontend/gridline_helper_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T17:48:57Z",
+      "side": 1,
+      "message": "There should be tests for other desired step sizes.",
+      "revId": "d681da1ee147be9eec7b8e2a6a3de02a2c3b9657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
