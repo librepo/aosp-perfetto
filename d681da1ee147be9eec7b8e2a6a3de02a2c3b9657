@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "01d85368_2b385f61",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T22:13:42Z",
+      "side": 1,
+      "message": "Thank you, these are helpful comments! I added them to the code after some changes.\n\nThere is a little bit of a misunderstanding because I used the assumption that the desiredSteps is between say 8 and 50. This is where the number 1000 came from, because I didn\u0027t expect more than a thousand parallel grid lines. To make this mathematically more generic, all we have to do is to change zeros from log10(range) to log10(range / desiredSteps), which is a \"desiredStepSize\". Because we\u0027re a factor off from what we had before, we now have to multiply instead of divide the values, and I don\u0027t think that\u0027s a limitation. I explain this a bit more in the new comments.\n\nAfter making that change, this should scale to any values, and we don\u0027t have the problem of the 1000 any more.\n\nI added some tests for different desiredSteps, including your example.\n\nThe question of whether we should use a minimumStepSize instead of a desiredStepSize is a separate one. I\u0027m not sure. I think there are more considerations than a minimum width for text, so I lean towards this, but I can see the advantage of minimum as well.",
+      "parentUuid": "41410d55_743532ca",
+      "revId": "d681da1ee147be9eec7b8e2a6a3de02a2c3b9657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9096540_d867817a",
         "filename": "ui/src/frontend/gridline_helper_unittest.ts",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "d681da1ee147be9eec7b8e2a6a3de02a2c3b9657",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83955621_2ff9b153",
+        "filename": "ui/src/frontend/gridline_helper_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T22:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9096540_d867817a",
+      "revId": "d681da1ee147be9eec7b8e2a6a3de02a2c3b9657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
