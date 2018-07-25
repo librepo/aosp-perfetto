@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df0ce27d_79a96e9b",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T10:54:05Z",
+      "side": 1,
+      "message": "Just noticed this only has static methods, is this just an abstract class just for namespacing? \n\nThe style guide says to avoid this and export single methods: http://go/tsstyle#container-classes\nas java/typescript has alternative tools for that.\n\nThat way you can do:\nconst gridlineHelper \u003d require(\u0027gridline_helper\u0027);\ngridlineHelper.drawGridLines();\n\nYou don\u0027t have to change this in this CL though, feel free to file a bug on me.\n\nSorry for not catching this in the previous CL.",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
