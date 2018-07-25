@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c9876b8_46eb30b3",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T19:59:33Z",
+      "side": 1,
+      "message": "nit: Can we do constructor({element , contentOffsetX, ... }) the same way we do view({attrs}) in mithril components?",
+      "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "272d45c8_46d00edc",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T19:59:33Z",
+      "side": 1,
+      "message": "nit: I think it was better to leave the implementations in the class body as before, instead of having the definitions in a function called attachMouseEventListeners. Renaming xxLambda to boundXx lgtm, but moving the function definitions inline somewhat decreases readability. You can assign them in the constructor if you were running out of column width. (like this.boundOnMouseMove \u003d this.OnMouseMove.bind(this)).",
+      "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ebda108_90d0b2ed",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T19:59:33Z",
+      "side": 1,
+      "message": "You need to do {passive: true}, otherwise you\u0027ll break compositor scrolling. Sorry didn\u0027t catch this earlier.",
+      "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
