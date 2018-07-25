@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "12d1910c_8fe2ea2e",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T18:01:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b2f2deaa_557ffbb7",
+      "revId": "39ab05002024d9ef0f59f35eb4e3b323dea69a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abfe8106_2c7a74b5",
         "filename": "ui/src/controller/reducer.ts",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-24T06:28:32Z",
       "side": 1,
       "message": "Should we be creating a new state object here instead of in place modifying the old one? Redux places a lot of emphasis on not mutating the argument: https://redux.js.org/basics/reducers#handling-actions",
+      "revId": "39ab05002024d9ef0f59f35eb4e3b323dea69a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0706dbcf_c4a55551",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T18:01:19Z",
+      "side": 1,
+      "message": "State is already immutable in the main thread (since each time we get a copy). Added a todo for here (the INCREMENT action will not last long anyway).",
+      "parentUuid": "abfe8106_2c7a74b5",
       "revId": "39ab05002024d9ef0f59f35eb4e3b323dea69a5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "39ab05002024d9ef0f59f35eb4e3b323dea69a5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd07527c_a0b0ae33",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T18:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828f942a_b0481029",
+      "revId": "39ab05002024d9ef0f59f35eb4e3b323dea69a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
