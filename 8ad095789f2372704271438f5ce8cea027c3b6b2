@@ -104,6 +104,24 @@
       "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06ba790d_a38eeb3e",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T21:02:45Z",
+      "side": 1,
+      "message": "I think so. You should be able to turn on scrolling performance issues (in the devtools renderer panel) and see no coloured boxes on the webpage. If there are still warnings make everything else passive too.",
+      "parentUuid": "f144626b_ed6b1716",
+      "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
