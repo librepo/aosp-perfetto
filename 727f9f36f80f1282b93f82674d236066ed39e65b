@@ -110,6 +110,30 @@
       "revId": "727f9f36f80f1282b93f82674d236066ed39e65b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71c4f16d_20a70f44",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T18:23:19Z",
+      "side": 1,
+      "message": "Sure that\u0027s fine :)",
+      "parentUuid": "d7b6dd09_55b38cf1",
+      "range": {
+        "startLine": 97,
+        "startChar": 25,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "727f9f36f80f1282b93f82674d236066ed39e65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
