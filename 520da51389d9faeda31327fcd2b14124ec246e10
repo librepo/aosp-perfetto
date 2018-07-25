@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5fe1961b_ad90e4e2",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T13:15:14Z",
+      "side": 1,
+      "message": "Sorry for not being clear - I meant by doing a single object argument. We read a lot of code at Google through tools like code search, and through editors like emacs and vim, and they don\u0027t show the names of these arguments like Webstorm/IntelliJ does.",
+      "parentUuid": "d954231f_80789579",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f39fd89d_9d4c295b",
         "filename": "ui/src/frontend/zoom_content.ts",
         "patchSetId": 13
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Hm, good question. In HCI, people often advocate for a faster zoom out than a zoom in, up to even three times faster, because during zoom out, you can\u0027t accidentally move things out of the viewport. If we wanted to allow different zoom in versus zoom out speeds while still making sure tapping back works, we could have different durations of the tap animation for zooming in versus zoom out. What do you think?",
       "parentUuid": "f39fd89d_9d4c295b",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e361bf_95cf48e5",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T13:15:14Z",
+      "side": 1,
+      "message": "It\u0027s true that you can\u0027t move things out of the viewport when zooming out. However, when using trace viewer, we often have a screen full of small slices and I often accidentally zoom out too much and lose sight of a slice. I don\u0027t think zooming out faster is a good idea. \n\nIf we\u0027re zooming at the same speed, I prefer zoom in and out actions to be true inverses of each other.",
+      "parentUuid": "c1d19c77_fb6b1200",
       "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -206,6 +242,24 @@
       "side": 1,
       "message": "Good question. I think the main question here is what you want to happen if it\u0027s janky for a while: If you choose the time-based method, and it hangs for a second, then it\u0027s going to do a huge jump in the next frame. That doesn\u0027t really seem very useful to me, even if it\u0027s more linear with time.\nI have not noticed jerky motion without frame drops, and the frame rate seems pretty constant.\n\nI\u0027m not sure what to do about this, but I hesitate to use time based only. I\u0027d be comfortable using time based if we also add a safeguard for big time jumps. What do you think?",
       "parentUuid": "242e0c44_69a09a08",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86b9fc3_b726ba5b",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T13:15:14Z",
+      "side": 1,
+      "message": "I think if the trace viewer hangs for a second, the experience is already bad enough that it doesn\u0027t matter anymore what we do here; we should instead make sure trace viewer doesn\u0027t hang rather than adding logic to handle slow frame rates. For more realistic 50ms janks, the motion should feel better if it\u0027s time based.\n\nAnother advantage of using time is that the scrolling speed will stay the same regardless of how frequently we execute requestAnimationFrame. Frame rates are not always 16ms - it can be higher on a 120hz/144hz screen, and lower when we present on a 24hz TV.",
+      "parentUuid": "685ad833_44587eee",
       "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
