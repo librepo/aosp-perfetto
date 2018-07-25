@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b0753be_fc15844b",
+        "filename": "ui/src/frontend/animation.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T12:08:07Z",
+      "side": 1,
+      "message": "super-naming nit: it\u0027s not actually recursion, if it was we would eventually run out of stack which would be bad. Maybe just run()?",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be3d93c1_cc0a8ee1",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T12:08:07Z",
+      "side": 1,
+      "message": "I guess -1 here means not set/invalid? If so we can lean on the type system to ensure we don\u0027t accidentally forget to check for that by making the type of these: \nprivate mouseDownPositionX: number|null \u003d null;\n\nThat way typescript will force us to take the possibility they are unset when modifying the code.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7523ad0_08247228",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T12:08:07Z",
+      "side": 1,
+      "message": "boundOnMouseDown might be slightly more common naming \n\n[1]: https://cs.corp.google.com/search/?q\u003df:%5C.%5Bjt%5Ds$+bound.*%3D.*bind\u0026sq\u003dpackage:piper+file://depot/google3+-file:google3/experimental\u0026type\u003dcs\n[2]: https://cs.corp.google.com/search/?q\u003df:%5C.%5Bjt%5Ds$+%5BLl%5Dambda.*%3D.*bind\u0026sq\u003dpackage:piper+file://depot/google3+-file:google3/experimental\u0026type\u003dcs\n\nbut I leave it up to you.",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 36
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55fc080c_05d3fa3a",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T12:08:07Z",
+      "side": 1,
+      "message": "How come these are handled diffrently to onMouseX? Is it to capture directionFactor/tapCancelTimeout etc? Could be better to have everything follow the same pattern.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 65
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a4fc668_01ab16ce",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T12:08:07Z",
+      "side": 1,
+      "message": "Here you could also early out if you want but up to you.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 38
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ea762c_9ab2f382",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T12:08:07Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 38
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d46818_21d3a565",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T12:08:07Z",
+      "side": 1,
+      "message": "If these are just called in one place I would just inline them, [1] is a good article on the pros/cons (obviously it\u0027s a trade off, I wouldn\u0027t inline handleKeyPanning/handleKeyZooming) because then the constructor would be more than a screen full.)\n\n[1]: http://number-none.com/blow/blog/programming/2014/09/26/carmack-on-inlined-code.html",
+      "range": {
+        "startLine": 149,
+        "startChar": 10,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

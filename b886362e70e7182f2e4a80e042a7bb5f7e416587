@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "9a23b74e_e620bc52",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T12:08:07Z",
+      "side": 1,
+      "message": "It\u0027s a close call but (in my mind) the marginal benefit of hiding ZoomContent constants from other code we may introduce in this module isn\u0027t worth the cost of having to break a bunch of lines because of the ZoomContent. prefix.\n\nEncapsulation (in terms of information hiding) is actually better w.r.t. other modules this way.\nAs static members you could do:\nrequire(\u0027./zoom_content\u0027).ZoomContent.ZOOM_OUT_KEYS\nand depend on ZOOM_OUT_KEYS from an outside context.\n\nEven if we had made them private+readonly they would still exist in js:\n(require(\u0027./zoom_content\u0027).ZoomContent as any).ZOOM_OUT_KEYS\n\nAs non-exported const variables you can\u0027t access them from outside the module.\n\nThe situation would be different if we were planning to have many unrelated classes in this module but the module is named zoom_content making them file constants gets most of the benefits of without the cost to readability.",
+      "parentUuid": "9d3f575c_dddfb266",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0ca813b_d209658a",
         "filename": "ui/src/frontend/zoom_content.ts",
         "patchSetId": 11
@@ -392,6 +416,30 @@
       "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11aa2600_073d3366",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T12:08:07Z",
+      "side": 1,
+      "message": "Great thanks! :)",
+      "parentUuid": "54778e7f_b52bd110",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 60
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
