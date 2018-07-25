@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "fdcb0f89_b44cd103",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fe1961b_ad90e4e2",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f39fd89d_9d4c295b",
         "filename": "ui/src/frontend/zoom_content.ts",
         "patchSetId": 13
@@ -105,6 +123,24 @@
       "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd47e126_45048289",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:31:50Z",
+      "side": 1,
+      "message": "Fine by me. Done.",
+      "parentUuid": "91e361bf_95cf48e5",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -263,6 +299,24 @@
       "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "931ddb41_f48a81be",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:31:50Z",
+      "side": 1,
+      "message": "I still think this should have a safeguard (just animationTime \u003d Math.min(timestampMs - lastFrameTimeMs, 100); ) but okay.",
+      "parentUuid": "a86b9fc3_b726ba5b",
+      "revId": "520da51389d9faeda31327fcd2b14124ec246e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

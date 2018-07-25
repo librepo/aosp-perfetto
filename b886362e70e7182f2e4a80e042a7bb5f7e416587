@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "d80ed0f0_4fce0c9f",
+        "filename": "ui/src/frontend/zoom_content.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:31:50Z",
+      "side": 1,
+      "message": "That makes sense. Thanks!",
+      "parentUuid": "9a23b74e_e620bc52",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "b886362e70e7182f2e4a80e042a7bb5f7e416587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0ca813b_d209658a",
         "filename": "ui/src/frontend/zoom_content.ts",
         "patchSetId": 11

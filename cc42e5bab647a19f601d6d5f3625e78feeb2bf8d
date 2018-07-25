@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "500c73ab_15e0c381",
+        "filename": "ui/src/frontend/animation.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:31:50Z",
+      "side": 1,
+      "message": "Done. I still think it\u0027s recursion, just throttled, but I\u0027m fine with run().",
+      "parentUuid": "6b0753be_fc15844b",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be3d93c1_cc0a8ee1",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8709cfe6_c1df732d",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be3d93c1_cc0a8ee1",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7e42fb66_227b7ec4",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7523ad0_08247228",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 36
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55fc080c_05d3fa3a",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 16
@@ -91,6 +163,30 @@
       "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc5b4153_70f7ecf7",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:31:50Z",
+      "side": 1,
+      "message": "Yeah. The pan/zoom listeners are more specific to pan and zoom interactions, so I wanted them to be encapsulated within methods, whereas the mouse event listeners are more generic and just update mouse position, so I thought they could live in class-level methods. I like having the pan and zoom listeners be inline so they can use local variables as you mentioned and so the different interactions are as modular as possible, so I don\u0027t really want to move them. I moved the mouse event listeners to inline-defined functions to make it consistent.",
+      "parentUuid": "55fc080c_05d3fa3a",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 65
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "47a8ce66_599a4bdd",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4fc668_01ab16ce",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 38
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44ea762c_9ab2f382",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 16
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "44cac273_0a430ac8",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44ea762c_9ab2f382",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 38
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4d46818_21d3a565",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 16
@@ -151,6 +295,30 @@
       "writtenOn": "2018-07-25T12:08:07Z",
       "side": 1,
       "message": "If these are just called in one place I would just inline them, [1] is a good article on the pros/cons (obviously it\u0027s a trade off, I wouldn\u0027t inline handleKeyPanning/handleKeyZooming) because then the constructor would be more than a screen full.)\n\n[1]: http://number-none.com/blow/blog/programming/2014/09/26/carmack-on-inlined-code.html",
+      "range": {
+        "startLine": 149,
+        "startChar": 10,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "cc42e5bab647a19f601d6d5f3625e78feeb2bf8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac83149_9f7f26ac",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:31:50Z",
+      "side": 1,
+      "message": "Thank you, that was an interesting read. I think the idea of discouraging partial update calls by using inline functions is a good one. But I think it doesn\u0027t apply very much for functions that are very clearly initialization functions, unlike the functions that he is talking about in the tick() method of a 60fps game. I think \"attachMouseEventListeners\" is clear enough that we don\u0027t need to worry about these issues. In addition, since the function is bigger now that I moved the onMouseX functions inline, it might be \"big enough\" now. What do you think?",
+      "parentUuid": "d4d46818_21d3a565",
       "range": {
         "startLine": 149,
         "startChar": 10,
