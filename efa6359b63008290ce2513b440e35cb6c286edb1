@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f799e25c_8c43ee1c",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T16:07:00Z",
+      "side": 1,
+      "message": "No problem, thanks! Done.",
+      "parentUuid": "df0ce27d_79a96e9b",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a56e1cd_51729e84",
         "filename": "ui/src/frontend/gridline_helper.ts",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "be4c5020_f40d7d1f",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T16:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a56e1cd_51729e84",
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eda8d4ee_0ab3029a",
         "filename": "ui/src/frontend/gridline_helper.ts",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "397af818_75d07fff",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T16:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eda8d4ee_0ab3029a",
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +159,48 @@
     },
     {
       "key": {
+        "uuid": "2f3914b9_7e8ac581",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T16:07:00Z",
+      "side": 1,
+      "message": "Was using only in tests. Removed default value.",
+      "parentUuid": "87b1301e_4b228201",
+      "range": {
+        "startLine": 48,
+        "startChar": 42,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bc91441_493c64e3",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T16:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e970078_3b592f1f",
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9158e62_5f77a967",
         "filename": "ui/src/frontend/gridline_helper.ts",
         "patchSetId": 2
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "1cbabe85_72c9e659",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T16:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9158e62_5f77a967",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 12
+      },
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2eb9b78_f98ad514",
         "filename": "ui/src/frontend/gridline_helper.ts",
         "patchSetId": 2
@@ -133,6 +259,24 @@
       "writtenOn": "2018-07-25T13:50:49Z",
       "side": 1,
       "message": "I don\u0027t think I understand these three if statements. For example, why do we have a new division by 10 now?",
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d24d33e1_f37268f9",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T16:07:00Z",
+      "side": 1,
+      "message": "Before, I obtained the value more procedurally, because I knew the desired number of steps. Now, to make it more general, I made it more abstract, where we compare the distance of the number of steps to the desired number of steps, and where we have to be more flexible with possible desired number of steps, which also causes us to have to scan more possible solutions.",
+      "parentUuid": "e2eb9b78_f98ad514",
       "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
