@@ -22,6 +22,120 @@
       "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a56e1cd_51729e84",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T13:50:49Z",
+      "side": 1,
+      "message": "The number 80 should be extracted to constant.",
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eda8d4ee_0ab3029a",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T13:50:49Z",
+      "side": 1,
+      "message": "This comment needs updating.",
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87b1301e_4b228201",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T13:50:49Z",
+      "side": 1,
+      "message": "Is there any place where we use this default value? I\u0027d omit the default value otherwise.",
+      "range": {
+        "startLine": 48,
+        "startChar": 42,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e970078_3b592f1f",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T13:50:49Z",
+      "side": 1,
+      "message": "I don\u0027t really understand the relationship between desiredSteps and the actual number of steps returned. You should talk about it in the function level comment.",
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9158e62_5f77a967",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T13:50:49Z",
+      "side": 1,
+      "message": "nit: Call this stepSize.",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 12
+      },
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2eb9b78_f98ad514",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-25T13:50:49Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand these three if statements. For example, why do we have a new division by 10 now?",
+      "revId": "efa6359b63008290ce2513b440e35cb6c286edb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
