@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "c9bc6eab_f23a2454",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-25T11:03:39Z",
+      "side": 1,
+      "message": "Not only. This is iterating over all tracing sessions (which is not great, but in practice we\u0027re never going to have those  many and is not worth maintaining a datadsource-to-session index). at this line we don\u0027t even know if a given tracing session in the loop is related at all with the data source. So a tracing sesssion could be disabled for other reasons.",
+      "parentUuid": "5b8199aa_8944e8dd",
+      "revId": "7e42310b4d8a1cba988e5faf54dfe2981609c017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94be0f6d_02a16ba2",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 5
@@ -50,6 +68,24 @@
       "revId": "7e42310b4d8a1cba988e5faf54dfe2981609c017",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b49e8c0b_8cfdc56c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-25T11:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94be0f6d_02a16ba2",
+      "revId": "7e42310b4d8a1cba988e5faf54dfe2981609c017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
