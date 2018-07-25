@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7511c8cb_8333dc50",
+        "filename": "ui/src/frontend/time_axis.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-25T12:18:30Z",
+      "side": 1,
+      "message": "should this be floored to match drawGridlines?",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 44
+      },
+      "revId": "727f9f36f80f1282b93f82674d236066ed39e65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
