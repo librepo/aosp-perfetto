@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "52a5842c_0a7c4d56",
+        "filename": "ui/src/frontend/time_axis.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:47:01Z",
+      "side": 1,
+      "message": "Sure. I think we can just match it exactly including the 0.5.",
+      "parentUuid": "7511c8cb_8333dc50",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 44
+      },
+      "revId": "727f9f36f80f1282b93f82674d236066ed39e65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5462506_f1a82626",
         "filename": "ui/src/frontend/viewer_page.ts",
         "patchSetId": 2
@@ -53,6 +77,30 @@
       "writtenOn": "2018-07-25T14:01:05Z",
       "side": 1,
       "message": "This number should be extracted to a constant somewhere, especially so if it is shared between here and track code. You can either put the constant in track.ts and import it from there, or put it in a new frontend/constants.ts file.",
+      "range": {
+        "startLine": 97,
+        "startChar": 25,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "727f9f36f80f1282b93f82674d236066ed39e65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b6dd09_55b38cf1",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-25T15:47:01Z",
+      "side": 1,
+      "message": "Yeah, there is already a TODO for that in line 50. Can we do that in a separate CL?",
+      "parentUuid": "b5462506_f1a82626",
       "range": {
         "startLine": 97,
         "startChar": 25,
