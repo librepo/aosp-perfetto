@@ -87,9 +87,15 @@ export function forwardRemoteCalls(
     }
 
     const result = handler[method].apply(handler, args);
+    const transferList = [];
+
+    if (result instanceof MessagePort) {
+      transferList.push(result);
+    }
+
     port.postMessage({
       id,
       result,
-    });
+    }, transferList);
   };
 }

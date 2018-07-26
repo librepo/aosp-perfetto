@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {TrackState} from '../common/state';
+import {TrackConfig} from '../common/state';
 import {dingus} from '../test/dingus';
 
 import {TrackCreator, TrackImpl} from './track_impl';
@@ -27,7 +27,7 @@ class MockTrackImpl extends TrackImpl {
 function mockTrackCreator(type: string): TrackCreator {
   return {
     type,
-    create: () => new MockTrackImpl(dingus<TrackState>()),
+    create: () => new MockTrackImpl(dingus<TrackConfig>()),
   };
 }
 

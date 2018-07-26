@@ -14,7 +14,7 @@
 
 import * as m from 'mithril';
 
-import {TrackState} from '../common/state';
+import {TrackConfig} from '../common/state';
 
 import {Milliseconds, TimeScale} from './time_scale';
 import {TrackImpl} from './track_impl';
@@ -28,8 +28,8 @@ export const Track = {
     // want to load a track implementation on demand, we should not rely here on
     // the fact that the track is already registered. We should show some
     // default content until a track implementation is found.
-    const trackCreator = trackRegistry.getCreator(attrs.trackState.type);
-    this.trackImpl = trackCreator.create(attrs.trackState);
+    const trackCreator = trackRegistry.getCreator(attrs.trackConfig.type);
+    this.trackImpl = trackCreator.create(attrs.trackConfig);
   },
 
   view({attrs}) {
@@ -47,11 +47,11 @@ export const Track = {
             top: attrs.top.toString() + 'px',
             left: 0,
             width: '100%',
-            height: `${attrs.trackState.height}px`,
+            height: `${attrs.trackConfig.height}px`,
           }
         },
         m(TrackShell,
-          {name: attrs.trackState.name},
+          {name: attrs.trackConfig.name},
           // TODO(dproy): Move out DOM Content from the track class.
           m('.marker',
             {
@@ -63,7 +63,7 @@ export const Track = {
                 background: '#aca'
               }
             },
-            attrs.trackState.name + ' DOM Content')));
+            attrs.trackConfig.name + ' DOM Content')));
   },
 
   onupdate({attrs}) {
@@ -73,11 +73,11 @@ export const Track = {
     }
   }
 } as m.Component<{
-  trackContext: VirtualCanvasContext,
-  top: number,
-  width: number,
-  timeScale: TimeScale,
-  trackState: TrackState,
+  trackContext: VirtualCanvasContext;
+  top: number;
+  width: number;
+  timeScale: TimeScale;
+  trackConfig: TrackConfig;
 },
-                     // TODO(dproy): Fix formatter. This is ridiculous.
-                     {trackImpl: TrackImpl}>;
+  // TODO(dproy): Fix formatter. This is ridiculous.
+  {trackImpl: TrackImpl}>;
