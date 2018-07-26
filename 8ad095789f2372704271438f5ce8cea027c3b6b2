@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "ade23b16_bea30ff5",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-26T15:24:48Z",
+      "side": 1,
+      "message": "Ok, I switched the mouse event listeners back to the .bind method.",
+      "parentUuid": "d62fb2f2_82e0726b",
+      "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ebda108_90d0b2ed",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 18
@@ -140,6 +158,24 @@
       "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22294b25_f36d5776",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-26T15:24:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06ba790d_a38eeb3e",
+      "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
