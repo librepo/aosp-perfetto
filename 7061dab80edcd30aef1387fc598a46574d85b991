@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "540fa0b6_d27c6616",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-26T14:43:35Z",
+      "side": 1,
+      "message": "s/Move/Make?",
+      "revId": "7061dab80edcd30aef1387fc598a46574d85b991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78318d8d_e072a096",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-26T14:43:35Z",
+      "side": 1,
+      "message": "yay!",
+      "revId": "7061dab80edcd30aef1387fc598a46574d85b991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
