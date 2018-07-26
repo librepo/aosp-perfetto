@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {TrackState} from '../../common/state';
+import {TrackConfig} from '../../common/state';
 import {GridlineHelper} from '../../frontend/gridline_helper';
 import {Milliseconds, TimeScale} from '../../frontend/time_scale';
 import {TrackImpl} from '../../frontend/track_impl';
@@ -21,12 +21,12 @@ import {VirtualCanvasContext} from '../../frontend/virtual_canvas_context';
 
 class CpuSliceTrack extends TrackImpl {
   static readonly type = 'CpuSliceTrack';
-  static create(trackState: TrackState): CpuSliceTrack {
-    return new CpuSliceTrack(trackState);
+  static create(trackConfig: TrackConfig): CpuSliceTrack {
+    return new CpuSliceTrack(trackConfig);
   }
 
-  constructor(trackState: TrackState) {
-    super(trackState);
+  constructor(trackConfig: TrackConfig) {
+    super(trackConfig);
   }
 
   draw(vCtx: VirtualCanvasContext, width: number, timeScale: TimeScale): void {
@@ -49,7 +49,7 @@ class CpuSliceTrack extends TrackImpl {
 
     vCtx.font = '16px Arial';
     vCtx.fillStyle = '#000';
-    vCtx.fillText(this.trackState.name + ' rendered by canvas', shownStart, 60);
+    vCtx.fillText(this.trackConfig.name + ' rendered by canvas', shownStart, 60);
   }
 }
 

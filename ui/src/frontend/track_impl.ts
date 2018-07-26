@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {TrackState} from '../common/state';
+import {TrackConfig} from '../common/state';
 
 import {TimeScale} from './time_scale';
 import {VirtualCanvasContext} from './virtual_canvas_context';
@@ -31,7 +31,7 @@ export interface TrackCreator {
   // case we ever minify our code.
   readonly type: string;
 
-  create(TrackState: TrackState): TrackImpl;
+  create(trackConfig: TrackConfig): TrackImpl;
 }
 
 // TODO(dproy): TrackImpl is not a great name. We can change this to something
@@ -41,7 +41,7 @@ export interface TrackCreator {
  * The abstract class that needs to be implemented by all tracks.
  */
 export abstract class TrackImpl {
-  constructor(protected trackState: TrackState) {}
+  constructor(protected trackConfig: TrackConfig) {}
   abstract draw(
       vCtx: VirtualCanvasContext, width: number, timeScale: TimeScale): void;
 }

@@ -59,20 +59,20 @@ export const ScrollingTrackDisplay = {
     const childTracks: m.Children[] = [];
 
     let trackYOffset = 0;
-    for (const trackState of Object.values(tracks)) {
+    for (const trackConfig of Object.values(tracks)) {
       childTracks.push(m(Track, {
         trackContext: new ChildVirtualContext(ctx, {
           y: trackYOffset,
           x: 0,
           width: this.width,
-          height: trackState.height,
+          height: trackConfig.height,
         }),
         top: trackYOffset,
         width: this.width,
         timeScale: attrs.timeScale,
-        trackState,
+        trackConfig,
       }));
-      trackYOffset += trackState.height;
+      trackYOffset += trackConfig.height;
     }
 
     return m(
