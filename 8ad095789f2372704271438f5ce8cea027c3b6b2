@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "d62fb2f2_82e0726b",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-26T10:25:49Z",
+      "side": 1,
+      "message": "Sorry, I should not have brought up consistency. :)\nI was more worried about having to do so much jumping around to figure out what is happening, the previous way (with this.boundOnMouseMove \u003d this.OnMouseMove.bind(this)) at construction) is better.",
+      "parentUuid": "8bfe802f_64b7e3c2",
+      "revId": "8ad095789f2372704271438f5ce8cea027c3b6b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ebda108_90d0b2ed",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 18
