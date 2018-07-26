@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "335c6efd_fd240385",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-26T13:13:11Z",
+      "side": 1,
+      "message": "(Sorry if this wording is from my own comment before) The stepSize is not close to |desiredSteps|, the number of steps in range is. Rephrase:\n\n\"(2) The number steps in |range| produced by |stepSize| is as close as possible to |desiredSteps|.\"",
+      "revId": "5a970a0cde1db74c4b4ec5347bc7778adec4c046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d76cd172_ad218205",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-26T13:13:11Z",
+      "side": 1,
+      "message": "We can be more explicit about the minimization here and reduce the amount of comment required. How about this:\n\nFirst rename stepSize to const initialStepSize. Then in here:\n\n\n// We know that |initialStepSize| is a power of 10, and initialStepSize \u003c\u003d desiredStepSize \u003c\u003d 10 * initialStepSize.\n// There are four possible candidates for final step size: 1, 2, 5 or 10 * initialStepSize. We pick the candidate that minimizes distToDesired(stepSize).\n\nconst stepSizeMultipliers \u003d [2, 5, 10];\n\nlet minimalDistance \u003d distToDesired(initialStepSize);\nlet minimizingStepSize \u003d initialStepSize;\n\nfor (let multiplier of stepSizeMultipliers) {\n  const newStepSize \u003d multiplier * initialStepSize;\n  const newDistance \u003d distToDesired(newStepSize);\n  if (newDistance \u003c minimalDistance) {\n    minimalDistance \u003d newDistance;\n    minimizingStepSize \u003d newStepSize;\n  }\n}\nreturn minimzingStepSize;",
+      "revId": "5a970a0cde1db74c4b4ec5347bc7778adec4c046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
