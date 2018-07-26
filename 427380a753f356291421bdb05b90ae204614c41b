@@ -94,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "ce9b2e21_40c6e457",
+        "filename": "ui/src/common/registry.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-26T17:16:47Z",
+      "side": 1,
+      "message": "s/creator/registrant/?",
+      "range": {
+        "startLine": 35,
+        "startChar": 26,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "427380a753f356291421bdb05b90ae204614c41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "421dbe79_44b373be",
         "filename": "ui/src/common/registry_unittest.ts",
         "patchSetId": 2
@@ -117,6 +140,52 @@
     },
     {
       "key": {
+        "uuid": "7ff1b5e6_8b17cd34",
+        "filename": "ui/src/common/registry_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-26T17:16:47Z",
+      "side": 1,
+      "message": "s/track/registrant/?",
+      "range": {
+        "startLine": 23,
+        "startChar": 31,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "427380a753f356291421bdb05b90ae204614c41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b7fa538_620f24d5",
+        "filename": "ui/src/controller/track_controller_registry.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-26T17:16:47Z",
+      "side": 1,
+      "message": "s/TrackCreator/TrackControllerCreator/?",
+      "range": {
+        "startLine": 20,
+        "startChar": 38,
+        "endLine": 20,
+        "endChar": 50
+      },
+      "revId": "427380a753f356291421bdb05b90ae204614c41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c013014_161cb41f",
         "filename": "ui/src/frontend/track.ts",
         "patchSetId": 2
@@ -133,6 +202,53 @@
         "startChar": 0,
         "endLine": 34,
         "endChar": 19
+      },
+      "revId": "427380a753f356291421bdb05b90ae204614c41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99fb4a43_617dd9e1",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-26T17:16:47Z",
+      "side": 1,
+      "message": ":( I\u0027ll look into what we can do about the formatter. Sorry!",
+      "parentUuid": "9c013014_161cb41f",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "427380a753f356291421bdb05b90ae204614c41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27ee40de_10039981",
+        "filename": "ui/src/tracks/cpu_counters/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-26T17:16:47Z",
+      "side": 1,
+      "message": "This type should be common to both frontend and controller side classes. Maybe we can declare it as a constant in a file like cpu_counters/common.ts (const CPU_COUNTER_TRACK_TYPE \u003d \u0027CpuCounterTrack\u0027), then do\nstatic readonly type \u003d CPU_COUNTER_TRACK_TYPE.\n\nWDYT?",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 41
       },
       "revId": "427380a753f356291421bdb05b90ae204614c41b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
