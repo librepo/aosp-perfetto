@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3bc66859_21e23efa",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-26T16:51:05Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "335c6efd_fd240385",
+      "revId": "5a970a0cde1db74c4b4ec5347bc7778adec4c046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d76cd172_ad218205",
         "filename": "ui/src/frontend/gridline_helper.ts",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "5a970a0cde1db74c4b4ec5347bc7778adec4c046",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ef2927_4820722d",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-26T16:51:05Z",
+      "side": 1,
+      "message": "Oh that\u0027s a great idea! Well done, thanks! This will be very useful in the future when we want to change the possible step sizes, which we will need for time scales in the range of minutes and hours, and we want to show grid lines for multiples of 60 for example.",
+      "parentUuid": "d76cd172_ad218205",
+      "revId": "5a970a0cde1db74c4b4ec5347bc7778adec4c046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
