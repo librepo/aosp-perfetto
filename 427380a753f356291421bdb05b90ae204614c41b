@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "0d69c1a0_0609d121",
+        "filename": "ui/src/common/registry.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-26T17:03:48Z",
+      "side": 1,
+      "message": "typo: I think this should be \"registrant\" (http://www.dictionary.com/browse/registrant).",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "427380a753f356291421bdb05b90ae204614c41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89bf1589_1509d385",
+        "filename": "ui/src/common/registry.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-26T17:03:48Z",
+      "side": 1,
+      "message": "This looks like a sketchy variable name. \"type\" is not listed as reserved JS keyword, but is still used to register type aliases: https://flow.org/en/docs/types/aliases/",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "427380a753f356291421bdb05b90ae204614c41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e27977f5_5720819c",
+        "filename": "ui/src/common/registry.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-26T17:03:48Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 10
+      },
+      "revId": "427380a753f356291421bdb05b90ae204614c41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff5587b_87fd8864",
+        "filename": "ui/src/common/registry.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-26T17:03:48Z",
+      "side": 1,
+      "message": "Same typo.",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "427380a753f356291421bdb05b90ae204614c41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "421dbe79_44b373be",
+        "filename": "ui/src/common/registry_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-26T17:03:48Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "427380a753f356291421bdb05b90ae204614c41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c013014_161cb41f",
         "filename": "ui/src/frontend/track.ts",
         "patchSetId": 2
