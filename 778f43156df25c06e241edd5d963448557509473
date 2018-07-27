@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91b504cd_72b7cf57",
+        "filename": "ui/src/engine/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-27T14:26:22Z",
+      "side": 0,
+      "message": "Prettier knows never to do this.",
+      "revId": "778f43156df25c06e241edd5d963448557509473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
