@@ -21,64 +21,32 @@
 
 #include <bitset>
 #include <condition_variable>
+#include <functional>
 #include <map>
 #include <memory>
 #include <mutex>
 #include <set>
 #include <string>
-#include <vector>
 
 #include "gtest/gtest_prod.h"
-#include "perfetto/base/scoped_file.h"
 #include "perfetto/base/task_runner.h"
+#include "perfetto/base/utils.h"
 #include "perfetto/base/weak_ptr.h"
-#include "perfetto/protozero/message_handle.h"
-#include "perfetto/traced/data_source_types.h"
-#include "src/traced/probes/ftrace/ftrace_sink.h"
+#include "src/traced/probes/ftrace/ftrace_config.h"
 
 namespace perfetto {
 
-namespace protos {
-namespace pbzero {
-class FtraceEventBundle;
-class FtraceStats;
-class FtraceCpuStats;
-}  // namespace pbzero
-}  // namespace protos
-
-struct FtraceCpuStats {
-  uint64_t cpu;
-  uint64_t entries;
-  uint64_t overrun;
-  uint64_t commit_overrun;
-  uint64_t bytes_read;
-  double oldest_event_ts;
-  double now_ts;
-  uint64_t dropped_events;
-  uint64_t read_events;
-
-  void Write(protos::pbzero::FtraceCpuStats*) const;
-};
-
-struct FtraceStats {
-  std::vector<FtraceCpuStats> cpu_stats;
-
-  void Write(protos::pbzero::FtraceStats*) const;
-};
-
-constexpr size_t kMaxSinks = 32;
-constexpr size_t kMaxCpus = 64;
+class CpuReader;
+class EventFilter;
+class FtraceConfigMuxer;
+class FtraceController;
+class FtraceDataSource;
+class FtraceProcfs;
+class ProtoTranslationTable;
+struct FtraceStats;
 
 // Method of last resort to reset ftrace state.
 void HardResetFtraceState();
-
-class CpuReader;
-class EventFilter;
-class FtraceConfig;
-class FtraceController;
-class FtraceConfigMuxer;
-class FtraceProcfs;
-class ProtoTranslationTable;
 
 // Utility class for controlling ftrace.
 class FtraceController {
@@ -86,11 +54,20 @@ class FtraceController {
   static std::unique_ptr<FtraceController> Create(base::TaskRunner*);
   virtual ~FtraceController();
 
-  std::unique_ptr<FtraceSink> CreateSink(FtraceConfig, FtraceSink::Delegate*);
-
   void DisableAllEvents();
   void WriteTraceMarker(const std::string& s);
   void ClearTrace();
+
+  bool AddDataSource(FtraceDataSource*) PERFETTO_WARN_UNUSED_RESULT;
+  void RemoveDataSource(FtraceDataSource*);
+  void DumpFtraceStats(FtraceStats*);
+
+  base::WeakPtr<FtraceController> GetWeakPtr() {
+    return weak_factory_.GetWeakPtr();
+  }
+
+  using OnMetadataCallback = std::function<void()>;
+  void set_on_metadata_callback(OnMetadataCallback cb) { on_metadata_ = cb; }
 
  protected:
   // Protected for testing.
@@ -98,9 +75,6 @@ class FtraceController {
                    std::unique_ptr<ProtoTranslationTable>,
                    std::unique_ptr<FtraceConfigMuxer>,
                    base::TaskRunner*);
-
-  // Write
-  void DumpFtraceStats(FtraceStats*);
 
   // Called to read data from the staging pipe for the given |cpu| and parse it
   // into the sinks. Protected and virtual for testing.
@@ -110,7 +84,6 @@ class FtraceController {
   virtual uint64_t NowMs() const;
 
  private:
-  friend FtraceSink;
   friend class TestFtraceController;
   FRIEND_TEST(FtraceControllerIntegrationTest, EnableDisableEvent);
 
@@ -129,9 +102,6 @@ class FtraceController {
 
   uint32_t GetDrainPeriodMs();
 
-  void Register(FtraceSink*);
-  void Unregister(FtraceSink*);
-
   void StartIfNeeded();
   void StopIfNeeded();
 
@@ -149,8 +119,10 @@ class FtraceController {
   bool atrace_running_ = false;
   base::TaskRunner* task_runner_ = nullptr;
   std::map<size_t, std::unique_ptr<CpuReader>> cpu_readers_;
-  std::set<FtraceSink*> sinks_;
-  base::WeakPtrFactory<FtraceController> weak_factory_;
+  std::set<FtraceDataSource*> data_sources_;
+  OnMetadataCallback on_metadata_;
+  bool did_post_on_metadata_callback_ = false;
+  base::WeakPtrFactory<FtraceController> weak_factory_;  // Keep last.
   PERFETTO_THREAD_CHECKER(thread_checker_)
 };
 
