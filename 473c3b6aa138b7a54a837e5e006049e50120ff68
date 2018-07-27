@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75404156_5524332d",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-27T17:15:18Z",
+      "side": 1,
+      "message": "It\u0027s recommended to not store a vnode this way. https://mithril.js.org/components.html#avoid-creating-component-instances-outside-views. You should create it inside view.",
+      "revId": "473c3b6aa138b7a54a837e5e006049e50120ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efbe12e3_b8da1012",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-27T17:15:18Z",
+      "side": 1,
+      "message": "You could make the handles their own mithril component and pass them the event handlers as attrs.",
+      "revId": "473c3b6aa138b7a54a837e5e006049e50120ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9abd27b_0ae3e62e",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-27T17:15:18Z",
+      "side": 1,
+      "message": "The brush could be its own mithril component? You can declare the new components in the file and not export it if putting them in their own file feels awkward.",
+      "revId": "473c3b6aa138b7a54a837e5e006049e50120ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
