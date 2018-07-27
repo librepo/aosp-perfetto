@@ -13,3 +13,25 @@
 // limitations under the License.
 
 export interface Action { type: string; }
+
+export function openTrace(url: string) {
+  return {
+    type: 'OPEN_TRACE',
+    url,
+  };
+};
+
+export function addTrack(engineId: string, trackKind: string) {
+  return {
+    type: 'ADD_TRACK',
+    engineId,
+    trackKind,
+  };
+};
+
+export function navigate(route: string) {
+  return {
+    type: 'NAVIGATE',
+    route,
+  };
+};

@@ -14,8 +14,6 @@
 
 import {Action} from '../common/actions';
 import {State} from '../common/state';
-import {Engine} from '../controller/engine';
-
 import {ControllerProxy} from './controller_proxy';
 
 type Dispatch = (action: Action) => void;
@@ -61,8 +59,5 @@ class Globals {
     this._controller = undefined;
   }
 }
-
-// TODO(hjd): Temporary while bringing up controller worker.
-export const gEngines = new Map<string, Engine>();
 
 export const globals = new Globals();

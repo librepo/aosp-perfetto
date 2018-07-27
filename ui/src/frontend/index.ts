@@ -12,15 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import '../tracks/all_tracks';
+import '../tracks/all_frontend';
 
 import * as m from 'mithril';
 
 import {forwardRemoteCalls, Remote} from '../base/remote';
-import {ObjectById, TrackState} from '../common/state';
 import {State} from '../common/state';
-import {warmupWasmEngineWorker} from '../controller/wasm_engine_proxy';
-
+import {warmupWasmEngineWorker, createWasmEngineWorkerPort} from '../controller/wasm_engine_proxy';
 import {ControllerProxy} from './controller_proxy';
 import {globals} from './globals';
 import {HomePage} from './home_page';
@@ -42,40 +40,32 @@ function createController(): ControllerProxy {
 class FrontendApi {
   updateState(state: State) {
     globals.state = state;
-    m.redraw();
-  }
-}
-
-function getDemoTracks(): ObjectById<TrackState> {
-  const tracks: {[key: string]: TrackState;} = {};
-  for (let i = 0; i < 10; i++) {
-    let trackType;
-    // The track type strings here are temporary. They will be supplied by the
-    // controller side track implementation.
-    if (i % 2 === 0) {
-      trackType = 'CpuSliceTrack';
+    console.log(state);
+    if (state.route && state.route !== m.route.get()) {
+      m.route.set(state.route);
     } else {
-      trackType = 'CpuCounterTrack';
+      m.redraw();
     }
-    tracks[i] = {
-      id: i.toString(),
-      type: trackType,
-      height: 100,
-      kind: `Track ${i}`,
-    };
   }
-  return tracks;
+
+  /**
+   * Creates a new trace processor wasm engine (backed by a worker running
+   * engine_bundle.js) and returns a MessagePort for talking to it.
+   * This indirection is due to workers not being able create workers in
+   * Chrome which is tracked at: crbug.com/31666
+   * TODO(hjd): Remove this once the fix has landed.
+   */
+  createWasmEnginePort(): MessagePort {
+    return createWasmEngineWorkerPort();
+  }
 }
 
 async function main() {
-  globals.state = {i: 0, tracks: getDemoTracks()};
-
   const controller = createController();
   const channel = new MessageChannel();
-  await controller.initAndGetState(channel.port1);
   forwardRemoteCalls(channel.port2, new FrontendApi());
-
   globals.controller = controller;
+  globals.state = await controller.initAndGetState(channel.port1);
   globals.dispatch = controller.dispatch.bind(controller);
   warmupWasmEngineWorker();
 
@@ -90,6 +80,9 @@ async function main() {
     '/viewer': ViewerPage,
     '/query/:trace': QueryPage,
   });
+
+  (window as any).m = m;
+  (window as any).globals = globals;
 }
 
 main();
