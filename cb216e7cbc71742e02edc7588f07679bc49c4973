@@ -1,0 +1,711 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e09e836_a74cbd64",
+        "filename": "src/trace_processor/process_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "nit new TraceStorage(), take the habit of putting () next to new.\nIn most cases makes no difference. But, if the thing you are new-ing is a struct with no initializers, makes the difference between default initializing and not initializing them.",
+      "range": {
+        "startLine": 38,
+        "startChar": 42,
+        "endLine": 38,
+        "endChar": 43
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3e7f6f8_76fe899f",
+        "filename": "src/trace_processor/process_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "nit: for consistency either you do \u0026* also here, or do .get() also on |db|\nboth work for me",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d84ede9_744d1d3f",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "I\u0027d probably move the UniqueTid/Pid types outside of TraceStorage, just in the perfetto::trace_processor namespace, so we don\u0027t have to write every time TraceStorage:: .\nIt\u0027s fine to do that either in another cl or this one, as you prefer",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8f7eefc_264de197",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "I\u0027d move this up, style-wise we tend to prefer early returns instead of having to follow if () blocks. So I\u0027d do something like:\n\nauto pair_it \u003d ...\nif (pair_it.first !\u003d pair_it.second)\n  return std::prev(pair_it.second)-\u003esecond;  // Already existing\n\n// If none exist, assign a new utid and store it.\nTraceStorage::Thread new_thread;\n...\n\n\nAlso don\u0027t you have to update the name if the thread already exists, got a utid, but has no name?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3799a741_37278ebf",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "not sure I follow this, the DCHECK seems unrelated to th ecomment above? Or maybe I\u0027m misinterpreting it. should this be \u003e\u003d 1 instead of \u003c\u003d?\n\nWhat I was expecting here is sometihing like:\n\nThread* thread \u003d nullptr\nif (pair.first \u003d\u003d pair.second) {\n  thread \u003d CreateNewUniqueThread();\n} else {\n  thread \u003d std::prev(...)\n}",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 73
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd075e49_32c9b1ea",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "isn\u0027t the return below going to have an invalid memory access if first \u003d\u003d second?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 44
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ce03c6_65ae8aa6",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "a bit confused by this, let\u0027s talk offline one sec",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 7
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1069fa86_7ebeaf1a",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "ditto: move this above, and I think we want to set the name in all cases, even if already existing",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9be8fec_e5dcfcb4",
+        "filename": "src/trace_processor/process_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "+explicit (explicit ProcessTracker(...)), given that the ctor has only one argument.\nImplicit conversion of single-argument ctor is a horrendous legacy of c++.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b44c6199_a028185c",
+        "filename": "src/trace_processor/process_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "I think you can avoid copy-pasting this and just use\nusing UniqueProcessIterator \u003d decltype(pids_)::const_iterator;",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "707507d5_e90f0855",
+        "filename": "src/trace_processor/process_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "Just double checking, you want only bounds, not exact matchin here, right?\nI think that UPR is fine if you want to return, say, upids [3,4,5], but not [3,5] (without 4).\nBut maybe this is what you want",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c098b42_5972d178",
+        "filename": "src/trace_processor/process_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "add const here (TPC* const context_) to make explicit the fact that this is set by the ctor.\nAlso delete the copy/assignment ctors so this isn\u0027t magically copiable",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5fb60bd_d4c3c875",
+        "filename": "src/trace_processor/sched_slice_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "()",
+      "range": {
+        "startLine": 40,
+        "startChar": 42,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c2296e7_bda01421",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "dcheck cpu \u003c maxcpus?",
+      "range": {
+        "startLine": 33,
+        "startChar": 54,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45ad3e3a_4f0d7d58",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "what is 1?",
+      "range": {
+        "startLine": 49,
+        "startChar": 48,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57df3c7_43e95aaa",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "add \\n after this",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86a126b9_749a9a3e",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "is this include needed here?",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de619562_56e11112",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "Context can be forward declared",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 55
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd0b451_c2f74957",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "add some comments to explain what this class does",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c19697_ef5b125b",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "+explicit",
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d094db14_0a172064",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "move the timestamp up, so the uint32_t get packed and you gain some little bytes, also move the string up. I\u0027d do in order:\n\nuint64_t timstamp;\nStringId prev_name_id;\nall the other uint32_t\n\nso you maximize the packing",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a41992_1be3d019",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "delete copy/assignment ctors",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 9
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93727357_9823cad4",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "+const",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec935bf_687834bd",
+        "filename": "src/trace_processor/trace_processor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "+explicit",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac33bcf7_2f1dfa02",
+        "filename": "src/trace_processor/trace_processor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "no need to add the argument name in the declaration if you can infer from the type  (ditto for args below, sorry realized on ly now)",
+      "range": {
+        "startLine": 44,
+        "startChar": 34,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91d4bf74_ce9273fb",
+        "filename": "src/trace_processor/trace_processor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "delete empty blank lines? not sure this and line 60 add too much value",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90edb709_b6dd3aed",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "this is going to be easy to forget to maintain.\nWe can use the trick of a private copy assignment constructor and then just do:\n\n*this \u003d TraceStorage();\n\n\nin fact when you do unique_processes_.clear() you are already forgetting the initial emplace_back() to reserve 0 :)",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 43
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8e8bde8_9a97b65c",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "\u003d 0, realized only now, same below",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e46656f_0f59235b",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "\u003d 0 both",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6b1aad8_4b5ea81c",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "do we evver call this with value \u003e 1? If not would remove value and just ++ below",
+      "range": {
+        "startLine": 119,
+        "startChar": 32,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "357a0d39_b0bef77e",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-27T14:39:42Z",
+      "side": 1,
+      "message": "Dcheck should be fine, same below",
+      "range": {
+        "startLine": 128,
+        "startChar": 13,
+        "endLine": 128,
+        "endChar": 14
+      },
+      "revId": "cb216e7cbc71742e02edc7588f07679bc49c4973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
