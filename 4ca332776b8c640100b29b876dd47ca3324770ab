@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c60b8e2_e70ae8ac",
+        "filename": "ui/src/base/remote.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-27T14:34:20Z",
+      "side": 1,
+      "message": "I don\u0027t mind this.",
+      "parentUuid": "f3fef6af_f9564b6c",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "4ca332776b8c640100b29b876dd47ca3324770ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50b81225_454d4f5c",
         "filename": "ui/src/frontend/canvas_controller.ts",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2018-07-27T14:26:22Z",
       "side": 1,
       "message": "There\u0027s really no way of putting the parenthesis in the second line here using prettier.",
+      "revId": "4ca332776b8c640100b29b876dd47ca3324770ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcce577d_beea918d",
+        "filename": "ui/src/frontend/canvas_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-27T14:34:20Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "parentUuid": "50b81225_454d4f5c",
       "revId": "4ca332776b8c640100b29b876dd47ca3324770ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
