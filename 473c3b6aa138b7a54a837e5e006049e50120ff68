@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6abb39a9_e77ff3d0",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-30T17:58:24Z",
+      "side": 1,
+      "message": "I was aware that this is how it works, and the reason for this recommendation is that \"This means components created dynamically via a factory will always be re-created from scratch\", and that you should avoid recreating VNodes over and over again because the cost of a diff is lower than the cost of a creation from scratch.\nHowever, in this case, I know that this is a static template that depends on *nothing*. It hence never needs to be recreated or changed. I figured since the cost of storing is lower than the cost of diffing, this should be more efficient than doing a diff every time.\n\nI agree this does not seem like the perfect place to do this, but I don\u0027t think it\u0027s for the reasons described on that page. We can chat about this. Reorganizing it into multiple components might also make it clearer.",
+      "parentUuid": "75404156_5524332d",
+      "revId": "473c3b6aa138b7a54a837e5e006049e50120ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efbe12e3_b8da1012",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2d4fcd90_045eefd6",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-30T17:58:24Z",
+      "side": 1,
+      "message": "Ok!",
+      "parentUuid": "efbe12e3_b8da1012",
+      "revId": "473c3b6aa138b7a54a837e5e006049e50120ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9abd27b_0ae3e62e",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2018-07-27T17:15:18Z",
       "side": 1,
       "message": "The brush could be its own mithril component? You can declare the new components in the file and not export it if putting them in their own file feels awkward.",
+      "revId": "473c3b6aa138b7a54a837e5e006049e50120ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72b55252_d08304e2",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-30T17:58:24Z",
+      "side": 1,
+      "message": "Ok. There won\u0027t be much left of the timeline component but I think that\u0027s fine.",
+      "parentUuid": "e9abd27b_0ae3e62e",
       "revId": "473c3b6aa138b7a54a837e5e006049e50120ff68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
