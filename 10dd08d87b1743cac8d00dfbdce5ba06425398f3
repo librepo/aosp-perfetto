@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b6afda7_1be1b556",
+        "filename": "ui/src/base/logging.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-30T21:51:13Z",
+      "side": 1,
+      "message": "+1",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da36932e_51d5a8f1",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-30T21:51:13Z",
+      "side": 1,
+      "message": "Do we need this live in the state? If we could make sure id is always assigned from the controller, we can have a global generateNextId() function there.",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0841e898_f4556f08",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-30T21:51:13Z",
+      "side": 1,
+      "message": "nit: rename to addTrackActions?",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aaa1d4f_031c3286",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-30T21:51:13Z",
+      "side": 1,
+      "message": "Bikeshed: Not super big fan of this name, and also this seems to forward almost everything to the wrapped track controller anyway except the constructor which looks up the proper track controller implementation. Maybe TrackController could be an abstract class and you could have a createTrackController method separately that does the registry lookup?",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f94afb91_36cde317",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-30T21:51:13Z",
+      "side": 1,
+      "message": "Have you thought about how track controllers will modify the state? Will they expose a reducer?\n\nI wonder if track controllers can be pure reducers and not have to keep any extra state. Not sure if that will work. The onBoundsChange method on track controller could be implemented as a state/action update just like everything else.",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "727886cd_b0851f85",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-30T21:51:13Z",
+      "side": 1,
+      "message": "TODO: Strongly type the actions?",
+      "range": {
+        "startLine": 17,
+        "startChar": 50,
+        "endLine": 17,
+        "endChar": 53
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e26ae680_e062c637",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-30T21:51:13Z",
+      "side": 1,
+      "message": "Is it ok that this is a shallow copy? Mostly curious - maybe we don\u0027t need a deep copy but wanted to make sure that you noticed.",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
