@@ -22,6 +22,30 @@
       "revId": "7eb609cbfd476a0f0aa783890be89ccb61a94fd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a2aa7e5_962cce48",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-30T13:07:54Z",
+      "side": 1,
+      "message": "Thanks! Much appreciated :)",
+      "parentUuid": "35bff9e2_503394f4",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "revId": "7eb609cbfd476a0f0aa783890be89ccb61a94fd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
