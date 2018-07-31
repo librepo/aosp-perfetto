@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "25223d59_b11a9af5",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-07-31T19:11:50Z",
+      "side": 1,
+      "message": "For posterity: padding made this work by accident for 2 fds.",
+      "parentUuid": "77ac304f_cc33001d",
+      "range": {
+        "startLine": 427,
+        "startChar": 65,
+        "endLine": 427,
+        "endChar": 66
+      },
+      "revId": "b8be02e61fea122f70ca33a848e721530fb8f25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94e9705c_540f6ebd",
         "filename": "src/ipc/unix_socket.h",
         "patchSetId": 5
