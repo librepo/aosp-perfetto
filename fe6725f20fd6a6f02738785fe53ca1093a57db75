@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c921daf_f7d7f7b2",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:23:38Z",
+      "side": 1,
+      "message": "nit: we have two booleans (four states) but only three states we care about.\nThis could be \n\nlet state: \u0027draggingStart\u0027 | \u0027draggingEnd\u0027 | \u0027notDragging\u0027 \u003d \u0027notDragging\u0027;\n\nor something which would simplify the conditionals below",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 28
+      },
+      "revId": "fe6725f20fd6a6f02738785fe53ca1093a57db75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18b37e1a_d17809b6",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:23:38Z",
+      "side": 1,
+      "message": "nit: early out, if (!draggingStart \u0026\u0026 !draggingEnd) return;\nor: if (state \u003d\u003d\u003d \u0027noDragging\u0027) return;",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 41
+      },
+      "revId": "fe6725f20fd6a6f02738785fe53ca1093a57db75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f25455f_5a509dc9",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:23:38Z",
+      "side": 1,
+      "message": "If you want to be fancy you could do:\n[draggingStart, draggingEnd] \u003d [draggingEnd, draggingStart];",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 37
+      },
+      "revId": "fe6725f20fd6a6f02738785fe53ca1093a57db75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "729e5f33_f8440875",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:23:38Z",
+      "side": 1,
+      "message": "Is this needed and correct now (after the grid stuff)?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 41
+      },
+      "revId": "fe6725f20fd6a6f02738785fe53ca1093a57db75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89665617_9fe4d095",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:23:38Z",
+      "side": 1,
+      "message": "Is this needed and correct now (after the grid stuff)?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 13
+      },
+      "revId": "fe6725f20fd6a6f02738785fe53ca1093a57db75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
