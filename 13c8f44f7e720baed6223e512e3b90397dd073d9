@@ -93,6 +93,30 @@
       "revId": "13c8f44f7e720baed6223e512e3b90397dd073d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d6ca63b_5a9309a3",
+        "filename": "src/ipc/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-07-31T13:40:26Z",
+      "side": 1,
+      "message": "Actually, I prefer that to be two overloads.\n\nOtherwise the max_files and fd_vec are inconsistent, in that there is special logic for max_files \u003d\u003d 2 and fd_vec \u003d\u003d nullptr;",
+      "parentUuid": "336eb937_fd98f30e",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 80
+      },
+      "revId": "13c8f44f7e720baed6223e512e3b90397dd073d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
