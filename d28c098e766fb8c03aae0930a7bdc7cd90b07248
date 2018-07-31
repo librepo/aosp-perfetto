@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8db50000_b667ffbf",
+        "filename": "src/trace_processor/process_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-31T09:13:21Z",
+      "side": 1,
+      "message": "Why is this (and below) virtual? Is it for testing? If so, add a comment otherwise remove.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "d28c098e766fb8c03aae0930a7bdc7cd90b07248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e8aff7_05a48f3b",
+        "filename": "src/trace_processor/sched_slice_table_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-07-31T09:13:21Z",
+      "side": 1,
+      "message": "Generally it\u0027s preferred to use the destructor rather than TearDown for gtest tests (see https://github.com/google/googletest/blob/master/googletest/docs/faq.md)",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "d28c098e766fb8c03aae0930a7bdc7cd90b07248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
