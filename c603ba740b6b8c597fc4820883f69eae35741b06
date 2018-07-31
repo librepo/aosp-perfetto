@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f0722dd2_068472b8",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T15:24:41Z",
+      "side": 1,
+      "message": "We needed it since it was otherwise also triggering the pan interactions from the PanAndZoomHandler, which it shouldn\u0027t. I removed these here and instead passed a smaller element to the PanAndZoomHandler from the ViewerPage.",
+      "parentUuid": "9fabb132_a42dc554",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 128,
+        "endChar": 23
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2db40c82_6301e985",
         "filename": "ui/src/frontend/scrolling_track_display.ts",
         "patchSetId": 9
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "4a23e4fb_bd159850",
+        "filename": "ui/src/frontend/scrolling_track_display.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T15:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2db40c82_6301e985",
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c5523aa_43805b23",
         "filename": "ui/src/frontend/time_axis.ts",
         "patchSetId": 9
@@ -56,6 +98,24 @@
       "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67453bb3_2f838f21",
+        "filename": "ui/src/frontend/time_axis.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T15:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5523aa_43805b23",
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "042e21c1_17519488",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T15:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c90f3c38_92597ac6",
+      "revId": "473c3b6aa138b7a54a837e5e006049e50120ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efbe12e3_b8da1012",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 5
@@ -87,6 +105,24 @@
       "revId": "473c3b6aa138b7a54a837e5e006049e50120ff68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a159745_94502ead",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T15:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d4fcd90_045eefd6",
+      "revId": "473c3b6aa138b7a54a837e5e006049e50120ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
