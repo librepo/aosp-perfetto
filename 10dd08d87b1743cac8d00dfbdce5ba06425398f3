@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "79297969_3efe80fe",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "It is hard:\n- If we say it is the callers job to specify id in the action then main thread/controller thread must synchronize on the nextValidId which is hard.\n- If the reducer has a function (i.e. generateNextId) to get the next valid id we\u0027re breaking the no side effects rule.\n- Deciding the valid id on load is error prone, id\u0027s can appear in many places in the state if we forget one when doing max(engines.keys()) etc we will have a difficult bug which only reproduces on reload. (Also the id\u0027s are keys in objects so at the moment they are strings).",
+      "parentUuid": "015f6072_35ab38f4",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfd78d0d_0e32f5d4",
         "filename": "ui/src/controller/engine.ts",
         "patchSetId": 7
@@ -83,6 +101,30 @@
       "writtenOn": "2018-07-31T08:32:25Z",
       "side": 1,
       "message": "isn\u0027t this just result.longValues[0] ?\n\n(bit confused about this, doesn\u0027t rawQueryResultToRows already return an array? why do you need to spread em?)",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 66
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "622a4de4_e9753f22",
+        "filename": "ui/src/controller/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "The alternative is:\nreturn +result.columns![0].longValues![0];\nWhich depends on both the order and type of the columns.\n\nrawQueryResultToRows is an iterator/generator so we don\u0027t have to convert the whole giant proto to js objects when we only need the first row but in this case there is only one row.",
+      "parentUuid": "bfd78d0d_0e32f5d4",
       "range": {
         "startLine": 49,
         "startChar": 4,
@@ -118,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "f1a1c7ec_4dcf0e0b",
+        "filename": "ui/src/controller/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e42708f_2a6ee1a5",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77b23863_b40af7b1",
         "filename": "ui/src/controller/engine.ts",
         "patchSetId": 7
@@ -129,6 +195,30 @@
       "writtenOn": "2018-07-31T08:32:25Z",
       "side": 1,
       "message": "same here, if result.longValues[0] doesn\u0027t work, it feels that the query result object is missing some nice accessor.",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 58
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "564f7b45_88b7aa7c",
+        "filename": "ui/src/controller/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "RawQueryResult is a proto so we can\u0027t add methods there I think.\nrawQueryResultToRows was my attempt a nice assessor, what did you have in mind?\nI could write rawQueryResultFirstRow/rawQueryResultOnlyOneRow or something\n\nThe alternative would be:\nconst end \u003d +result.columns![0].longValues![0];\nconst start \u003d +result.columns![1].longValues![1];",
+      "parentUuid": "77b23863_b40af7b1",
       "range": {
         "startLine": 58,
         "startChar": 21,
@@ -164,6 +254,30 @@
     },
     {
       "key": {
+        "uuid": "af710049_ae5299e1",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9afb82b6_072d7645",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 12
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0841e898_f4556f08",
         "filename": "ui/src/controller/index.ts",
         "patchSetId": 7
@@ -187,6 +301,30 @@
     },
     {
       "key": {
+        "uuid": "e79cc46a_9f4f6bc2",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0841e898_f4556f08",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4aaa1d4f_031c3286",
         "filename": "ui/src/controller/index.ts",
         "patchSetId": 7
@@ -204,6 +342,24 @@
     },
     {
       "key": {
+        "uuid": "20183640_037464b6",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "I also don\u0027t like the name. I was trying to hide some of the complexity (around waiting for the engine to be ready for example) from the TrackController in future this also needs to manage listening to the state and checking for bounds updates etc. e.g.\n\nonStateUpdated() {\n  if (/* bounds did update */) this.trackController.onBoundsChange(newBounds);\n  if (/* config did update */) this.trackController.onConfigChange(newConfig);\n}\n\nNot sure what a good solution is here, it\u0027s not ideal to demand people inherit from a abstract class to implement an interface and I would like to try to avoid it.",
+      "parentUuid": "4aaa1d4f_031c3286",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f94afb91_36cde317",
         "filename": "ui/src/controller/index.ts",
         "patchSetId": 7
@@ -215,6 +371,24 @@
       "writtenOn": "2018-07-30T21:51:13Z",
       "side": 1,
       "message": "Have you thought about how track controllers will modify the state? Will they expose a reducer?\n\nI wonder if track controllers can be pure reducers and not have to keep any extra state. Not sure if that will work. The onBoundsChange method on track controller could be implemented as a state/action update just like everything else.",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1260002_dbf05aba",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "At the moment I would expose to the controllers dedicated callbacks for the things they want to change which (under the hoods as an implementation detail) will dispatch actions.\n\nThere are a couple of nested issues:\n\n- Can TrackControllers be reducers?\nI don\u0027t think so as:\n  They own a (stateful) connection to the database/engine and the outstanding requests etc\n  Many TrackControllers must all \u0027handle\u0027 a single boundsChange action\n  More generally the idea of pure track controllers sounds like a painful model for people \n  adding new tracks. I would like a model where we say: \"You want to add a track? Great! \n  Implement this interface and this function for rendering and we will handle: deeplinking, \n  selection, searching, filtering etc\" Without them having to know about the state, redux,\n  the worker thread etc.\n   \n- Can TrackControllers dispatch actions on the state?\n  At the moment I don\u0027t see a pressing need for them to do so. In the beginning I imagine\n  they will have a few specific things they want to tweak in the state (e.g. track height).\n  We can expose this via a dedicated strongly typed interface. Maybe we discover they end up \n  wanting to send all sorts of actions, if and when that happens we can pass them a dispatch \n  function.\n\n- Can extensions (including tracks) Add new actions/reducers and if so how:\n  Again at the moment I don\u0027t see a pressing need for this. Especially at the beginning I would prefer a tight API we can relax/extend as needed rather than a laissez faire API which we can never take back. The semantics of adding new actions/reducers are quite complicated (if two extensions add the same reducer which takes priority? do we do both? etc)",
+      "parentUuid": "f94afb91_36cde317",
       "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -267,6 +441,30 @@
     },
     {
       "key": {
+        "uuid": "8340417a_a28f84fd",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "Kind of a weird API though :(\nLike:\nreducer(oldState, shallowCopyOfOldState, action)",
+      "parentUuid": "c633a73b_b84cefc9",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e26ae680_e062c637",
         "filename": "ui/src/controller/reducer.ts",
         "patchSetId": 7
@@ -278,6 +476,24 @@
       "writtenOn": "2018-07-30T21:51:13Z",
       "side": 1,
       "message": "Is it ok that this is a shallow copy? Mostly curious - maybe we don\u0027t need a deep copy but wanted to make sure that you noticed.",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b033dbab_c6201d6d",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "Yes, we only copy the things we modify in each case: statement. This seems to be the redux idiom.",
+      "parentUuid": "e26ae680_e062c637",
       "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -307,6 +523,30 @@
     },
     {
       "key": {
+        "uuid": "e971c74c_c6e74e96",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620852b0_c7d7913b",
+      "range": {
+        "startLine": 18,
+        "startChar": 17,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bac5b5c2_a877b57e",
         "filename": "ui/src/controller/wasm_engine_proxy.ts",
         "patchSetId": 7
@@ -318,6 +558,30 @@
       "writtenOn": "2018-07-31T08:32:25Z",
       "side": 1,
       "message": "this feels more a \"get\" at this point",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a36491_d6e07a63",
+        "filename": "ui/src/controller/wasm_engine_proxy.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "It\u0027s like \"take and start creating a new one in the background for the next person\", I renamed to takeWasmEngineWorkerPort how is that?",
+      "parentUuid": "bac5b5c2_a877b57e",
       "range": {
         "startLine": 32,
         "startChar": 16,
@@ -353,6 +617,30 @@
     },
     {
       "key": {
+        "uuid": "bab63d22_5def39cf",
+        "filename": "ui/src/controller/wasm_engine_proxy.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "This was kind of intended to work like:\n\n- Whenever you call createWasmEngineWorkerPort you get a port.\n- If you call warmupWasmEngineWorker: from then on there is always a port \u0027warm\u0027 ready to be used.\n\nThat said always called warmupWasmEngineWorker so this complexity was a bit of a waste. Changed it so that you must call warmupWasmEngineWorker exactly once.",
+      "parentUuid": "e0214eb1_aa972710",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65ba28b1_103fad54",
         "filename": "ui/src/frontend/globals.ts",
         "patchSetId": 7
@@ -373,6 +661,30 @@
       "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3035e2f4_39b3a26b",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65ba28b1_103fad54",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -399,6 +711,30 @@
     },
     {
       "key": {
+        "uuid": "293b75ad_e25628e2",
+        "filename": "ui/src/frontend/home_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0a26256_5f2a430e",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4da7410e_02199e26",
         "filename": "ui/src/frontend/home_page.ts",
         "patchSetId": 7
@@ -422,6 +758,30 @@
     },
     {
       "key": {
+        "uuid": "0d99bbfa_70511179",
+        "filename": "ui/src/frontend/home_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "4da7410e_02199e26",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3763e775_e577b5ca",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 7
@@ -433,6 +793,30 @@
       "writtenOn": "2018-07-31T08:32:25Z",
       "side": 1,
       "message": "this is too generically named and uncommented, I can\u0027t tell what it does",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d37e29_4d5c01f8",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "Deep is doing this for real in another CL.",
+      "parentUuid": "3763e775_e577b5ca",
       "range": {
         "startLine": 51,
         "startChar": 3,
@@ -468,6 +852,30 @@
     },
     {
       "key": {
+        "uuid": "bc73d5a3_d84cdf9f",
+        "filename": "ui/src/tracks/cpu_counters/controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "no, we just don\u0027t use them currently but they are required by the interface.",
+      "parentUuid": "871b2bae_f7263f2b",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "355d4961_4bf9d0d0",
         "filename": "ui/src/tracks/cpu_slices/controller.ts",
         "patchSetId": 7
@@ -479,6 +887,30 @@
       "writtenOn": "2018-07-31T08:32:25Z",
       "side": 1,
       "message": "why doesn\u0027t rawQueryResultToRows(rawResult) return just the result array? I guess I still can\u0027t figure out the rationale behind the ..., but it\u0027s used so widely that it feels there is something missing in the result object",
+      "range": {
+        "startLine": 55,
+        "startChar": 23,
+        "endLine": 55,
+        "endChar": 54
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f524428b_61256563",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T14:31:28Z",
+      "side": 1,
+      "message": "rawQueryResultToRows returns an iterator/generator.",
+      "parentUuid": "355d4961_4bf9d0d0",
       "range": {
         "startLine": 55,
         "startChar": 23,
