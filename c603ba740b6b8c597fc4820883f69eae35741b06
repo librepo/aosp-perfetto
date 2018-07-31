@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "91a1bfd0_9aeb1bec",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T16:02:17Z",
+      "side": 1,
+      "message": "Okay. I\u0027ll leave the SVG but I\u0027ll remove the path? It\u0027s good to have a placeholder so you know where things go.",
+      "parentUuid": "7110b874_f1deb327",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fabb132_a42dc554",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 9
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3b5a2735_55e14ccd",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T16:02:17Z",
+      "side": 1,
+      "message": "Should we allow that, though? You could get all kinds of interactions between event listeners if they all listen everywhere. It feels quite natural as is.",
+      "parentUuid": "526d4840_c143167d",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 61
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c46a0c0_e70303e5",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 9
@@ -106,6 +154,30 @@
       "writtenOn": "2018-07-31T15:26:54Z",
       "side": 1,
       "message": "How come we don\u0027t add/remove the body mouseup/mousemove listeners on mousedown/up on the handles?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 68
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caf9520e_1ff20e5e",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T16:02:17Z",
+      "side": 1,
+      "message": "The different between mousedown+mousemove and mouse up is that the first group is linked to the intent of changing the brush, whereas mouseup is linked to a LACK of intent, which is a much less specific action and can hence be harder to capture. In addition, getting the brush timeline stuck in brush mode because the mouseup event happened outside the event is a very frustrating user experience.\nIn general, I am for defensive interaction handling: Only trigger when the user intent is explicit and clear (e.g. mousedown/mousemove on the element), and stop doing things generously, e.g. when the intent is not clear any more or when *any* mouseup event has occurred.",
+      "parentUuid": "8c46a0c0_e70303e5",
       "range": {
         "startLine": 138,
         "startChar": 0,
@@ -135,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "198fa86b_9668b458",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T16:02:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d1ae174_852a9176",
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e2955e4_327588b6",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 9
@@ -155,6 +245,30 @@
       "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f9b02b_ee294c81",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T16:02:17Z",
+      "side": 1,
+      "message": "Oh yeah, that works! Cool.",
+      "parentUuid": "8e2955e4_327588b6",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 5
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -239,6 +353,30 @@
       "writtenOn": "2018-07-31T15:26:54Z",
       "side": 1,
       "message": "What is contentOffset?",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c00de5a0_9c6ffd59",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T16:02:17Z",
+      "side": 1,
+      "message": "contentOffsetX is how far the track contents are offset to the right by the track shell etc. These should be reorganized and centralized, and there is a TODO for that in ViewerPage.",
+      "parentUuid": "6fdb9459_5faf97d1",
       "range": {
         "startLine": 32,
         "startChar": 9,
