@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6757bcd3_0cc7af84",
+        "filename": "ui/src/base/logging.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:42:14Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "2b6afda7_1be1b556",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da36932e_51d5a8f1",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 7
@@ -105,6 +123,24 @@
       "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02ee1728_44ffafba",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:42:14Z",
+      "side": 1,
+      "message": "In the back of my mind when writing the code I was like \"We should just UUID all the things\" but then I resisted :P",
+      "parentUuid": "021d3b4f_126df001",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
