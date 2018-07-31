@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e8b1aa0_88009a33",
+        "filename": "src/ipc/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T12:47:45Z",
+      "side": 1,
+      "message": "int* send_fds, size_t num_fds\n\nvector here is overkill, still involves heap allocations. REalistically here you\u0027ll need just a pre-determined number",
+      "range": {
+        "startLine": 162,
+        "startChar": 12,
+        "endLine": 162,
+        "endChar": 38
+      },
+      "revId": "13c8f44f7e720baed6223e512e3b90397dd073d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "005c75a4_ebd30446",
+        "filename": "src/ipc/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T12:47:45Z",
+      "side": 1,
+      "message": "just extend the overload above with\n\nScopedFile* \u003d nullptr, size_t max_files \u003d 1\n\nso it will keep working with the existing cases",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 80
+      },
+      "revId": "13c8f44f7e720baed6223e512e3b90397dd073d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
