@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a10600a3_b247832d",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-07-31T19:11:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c88b1606_88ccd2cd",
+      "range": {
+        "startLine": 335,
+        "startChar": 40,
+        "endLine": 335,
+        "endChar": 45
+      },
+      "revId": "b8be02e61fea122f70ca33a848e721530fb8f25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6b2461a_9e5e4044",
         "filename": "src/ipc/unix_socket.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3a9cbcee_643c9bd9",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-07-31T19:11:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e6b2461a_9e5e4044",
+      "range": {
+        "startLine": 337,
+        "startChar": 5,
+        "endLine": 337,
+        "endChar": 6
+      },
+      "revId": "b8be02e61fea122f70ca33a848e721530fb8f25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52f2263b_26e27253",
         "filename": "src/ipc/unix_socket.cc",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "b8be02e61fea122f70ca33a848e721530fb8f25d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "208e8e5e_dc298122",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-07-31T19:11:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52f2263b_26e27253",
+      "range": {
+        "startLine": 425,
+        "startChar": 5,
+        "endLine": 425,
+        "endChar": 6
+      },
+      "revId": "b8be02e61fea122f70ca33a848e721530fb8f25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "e8db7a0e_c795824b",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-07-31T19:11:24Z",
+      "side": 1,
+      "message": "The CHECK for this is right below?",
+      "parentUuid": "3ef84286_9fb44a5c",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 26
+      },
+      "revId": "b8be02e61fea122f70ca33a848e721530fb8f25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77ac304f_cc33001d",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-07-31T19:11:24Z",
+      "side": 1,
+      "message": "Yeah. I am confused as to why this worked.",
+      "parentUuid": "842605e8_e2daada5",
+      "range": {
+        "startLine": 427,
+        "startChar": 65,
+        "endLine": 427,
+        "endChar": 66
+      },
+      "revId": "b8be02e61fea122f70ca33a848e721530fb8f25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94e9705c_540f6ebd",
         "filename": "src/ipc/unix_socket.h",
         "patchSetId": 5
@@ -137,6 +257,30 @@
       "revId": "b8be02e61fea122f70ca33a848e721530fb8f25d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8219729b_ab9b101f",
+        "filename": "src/ipc/unix_socket.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-07-31T19:11:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94e9705c_540f6ebd",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "b8be02e61fea122f70ca33a848e721530fb8f25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
