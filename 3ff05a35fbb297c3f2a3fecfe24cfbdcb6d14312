@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fca3abdb_eab958b7",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T19:48:59Z",
+      "side": 1,
+      "message": "Why is this now any?",
+      "revId": "3ff05a35fbb297c3f2a3fecfe24cfbdcb6d14312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
