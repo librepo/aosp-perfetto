@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "021d3b4f_126df001",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T16:56:40Z",
+      "side": 1,
+      "message": "there is also an option D: use UUID that are guaranteed to be stateless and non colliding.\nBut honestly keeping a nextId in the state seems very pragmatic.",
+      "parentUuid": "79297969_3efe80fe",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfd78d0d_0e32f5d4",
         "filename": "ui/src/controller/engine.ts",
         "patchSetId": 7
@@ -125,6 +143,30 @@
       "side": 1,
       "message": "The alternative is:\nreturn +result.columns![0].longValues![0];\nWhich depends on both the order and type of the columns.\n\nrawQueryResultToRows is an iterator/generator so we don\u0027t have to convert the whole giant proto to js objects when we only need the first row but in this case there is only one row.",
       "parentUuid": "bfd78d0d_0e32f5d4",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 66
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a80fb9_03e999f4",
+        "filename": "ui/src/controller/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T16:56:40Z",
+      "side": 1,
+      "message": "\u003e The alternative is:\n\u003e return +result.columns![0].longValues![0];\n\u003e Which depends on both the order and type of the columns.\n\nbut in this case you have exactly one row and one column, so should work here (imho more readable than the triple dots for this specific case)\n\n\u003e rawQueryResultToRows is an iterator/generator so we don\u0027t have to convert the whole giant proto to js objects when we only need the first row but in this case there is only one row.\n\nahhh got it, mabye in a future cl call it iterQueryResult / iterateQueryResults",
+      "parentUuid": "622a4de4_e9753f22",
       "range": {
         "startLine": 49,
         "startChar": 4,
@@ -219,6 +261,30 @@
       "side": 1,
       "message": "RawQueryResult is a proto so we can\u0027t add methods there I think.\nrawQueryResultToRows was my attempt a nice assessor, what did you have in mind?\nI could write rawQueryResultFirstRow/rawQueryResultOnlyOneRow or something\n\nThe alternative would be:\nconst end \u003d +result.columns![0].longValues![0];\nconst start \u003d +result.columns![1].longValues![1];",
       "parentUuid": "77b23863_b40af7b1",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 58
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c48fcaaf_7c346b6a",
+        "filename": "ui/src/controller/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T16:56:40Z",
+      "side": 1,
+      "message": "\u003e RawQueryResult is a proto so we can\u0027t add methods there I think.\n\nAh right sorry I forgot\n\n\u003e rawQueryResultToRows was my attempt a nice assessor, what did you have in mind?\n\u003e I could write rawQueryResultFirstRow/rawQueryResultOnlyOneRow or something\n\nnah I think % naming, makes a lot of sense. sorry didn\u0027t realize it was an iterator.\n\n\u003e \n\u003e The alternative would be:\n\u003e const end \u003d +result.columns![0].longValues![0];\n\nIMHO this is more readable than [...x][0], but mabe I\u0027m more biased because I didn\u0027t understand the iterator\n\n\u003e const start \u003d +result.columns![1].longValues![1];\nI suppose the last is a [0], i.e. +result.columns![1].longValues![0];\n\nwhich for this specific case (not a select *, you know precisely the results) is not bad.\n up to you",
+      "parentUuid": "564f7b45_88b7aa7c",
       "range": {
         "startLine": 58,
         "startChar": 21,
@@ -360,6 +426,24 @@
     },
     {
       "key": {
+        "uuid": "1e1b5d1e_2264c472",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T16:56:40Z",
+      "side": 1,
+      "message": "IMHO is just a naming thing, mabe this one is the TrackController, and TrackController is more of a TrackController{Abstract,Base,Interface} ?",
+      "parentUuid": "20183640_037464b6",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f94afb91_36cde317",
         "filename": "ui/src/controller/index.ts",
         "patchSetId": 7
@@ -453,6 +537,30 @@
       "side": 1,
       "message": "Kind of a weird API though :(\nLike:\nreducer(oldState, shallowCopyOfOldState, action)",
       "parentUuid": "c633a73b_b84cefc9",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dbb0a47_6c3fa398",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T16:56:40Z",
+      "side": 1,
+      "message": "it\u0027s more reducer(oldState, newState, action) no?\nThat\u0027s what immer does which I find quite clean. The reality is that in most cases I bet you will just not care about the oldState.",
+      "parentUuid": "8340417a_a28f84fd",
       "range": {
         "startLine": 17,
         "startChar": 16,
@@ -594,6 +702,30 @@
     },
     {
       "key": {
+        "uuid": "415ac664_fdeab153",
+        "filename": "ui/src/controller/wasm_engine_proxy.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T16:56:40Z",
+      "side": 1,
+      "message": "aaaaaaaa sorry completely misunderstood the semantic. got it but if you added a comment saying precisely this, this would have been way clearer.",
+      "parentUuid": "32a36491_d6e07a63",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0214eb1_aa972710",
         "filename": "ui/src/controller/wasm_engine_proxy.ts",
         "patchSetId": 7
@@ -629,6 +761,30 @@
       "side": 1,
       "message": "This was kind of intended to work like:\n\n- Whenever you call createWasmEngineWorkerPort you get a port.\n- If you call warmupWasmEngineWorker: from then on there is always a port \u0027warm\u0027 ready to be used.\n\nThat said always called warmupWasmEngineWorker so this complexity was a bit of a waste. Changed it so that you must call warmupWasmEngineWorker exactly once.",
       "parentUuid": "e0214eb1_aa972710",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65d4b6f6_823f41f8",
+        "filename": "ui/src/controller/wasm_engine_proxy.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T16:56:40Z",
+      "side": 1,
+      "message": "yeah sorry compltely misunderstood the rational of the warmed one. makes sense, just copy the \"take and start creating a new one in the background for the next person\" in the form of a comment :)",
+      "parentUuid": "bab63d22_5def39cf",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -876,6 +1032,30 @@
     },
     {
       "key": {
+        "uuid": "ade8cf36_d96ac6a3",
+        "filename": "ui/src/tracks/cpu_counters/controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T16:56:40Z",
+      "side": 1,
+      "message": "ah got it, I thought it was reling on some arcane TS feature under the hoods",
+      "parentUuid": "bc73d5a3_d84cdf9f",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "355d4961_4bf9d0d0",
         "filename": "ui/src/tracks/cpu_slices/controller.ts",
         "patchSetId": 7
@@ -911,6 +1091,30 @@
       "side": 1,
       "message": "rawQueryResultToRows returns an iterator/generator.",
       "parentUuid": "355d4961_4bf9d0d0",
+      "range": {
+        "startLine": 55,
+        "startChar": 23,
+        "endLine": 55,
+        "endChar": 54
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb324b6_a787a8f6",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T16:56:40Z",
+      "side": 1,
+      "message": "oh right, in this case (given the select *) makes perfect sense. I think it\u0027s just a naming, if this was called \"iter\"-something  would have been way clearer",
+      "parentUuid": "f524428b_61256563",
       "range": {
         "startLine": 55,
         "startChar": 23,
