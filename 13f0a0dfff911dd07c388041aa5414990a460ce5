@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfc7c548_72fa880d",
+        "filename": "src/traced/probes/ftrace/ftrace_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-07-31T12:21:19Z",
+      "side": 1,
+      "message": "This could use a comment (what do we mean by concurrency?)",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8768bf81_7f59d269",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-07-31T12:21:19Z",
+      "side": 1,
+      "message": "s/methods/method/",
+      "range": {
+        "startLine": 179,
+        "startChar": 12,
+        "endLine": 179,
+        "endChar": 19
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93bbd9ae_29be536c",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-07-31T12:21:19Z",
+      "side": 1,
+      "message": "Does this change the rate at which metadata is captured today? I\u0027m just wondering if it\u0027s necessary to post this at every read cycle.",
+      "range": {
+        "startLine": 184,
+        "startChar": 26,
+        "endLine": 184,
+        "endChar": 34
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7bac3d6_0e91df5e",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-07-31T12:21:19Z",
+      "side": 1,
+      "message": "Yes, because the destructor synchronously joins the worker threads (in StopIfNeeded) before |this| becomes invalid. Access to shared rw-data is protected by |lock_|.",
+      "range": {
+        "startLine": 269,
+        "startChar": 38,
+        "endLine": 269,
+        "endChar": 42
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e8b4e2_a1a2adad",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-07-31T12:21:19Z",
+      "side": 1,
+      "message": "typo: should",
+      "range": {
+        "startLine": 308,
+        "startChar": 44,
+        "endLine": 308,
+        "endChar": 49
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aebc0325_90d701d5",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-07-31T12:21:19Z",
+      "side": 1,
+      "message": "This callback is a slightly mysterious since the metadata comes from the data sources instead of the controller. I wonder if we should call it something else, or somehow supply the metadata as a part of the callback?",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8bb2d3_5314f2d3",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-07-31T12:21:19Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6053dee2_e413d659",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-07-31T12:21:19Z",
+      "side": 1,
+      "message": "++year",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033dcb6a_c941ec58",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-07-31T12:21:19Z",
+      "side": 1,
+      "message": "typo: instantiated.",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 28
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c3aaf35_3fbb6861",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-07-31T12:21:19Z",
+      "side": 1,
+      "message": "uber-nit: mutable_metadata() to match protobuf.",
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2170bf0_dc89a700",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-07-31T12:21:19Z",
+      "side": 1,
+      "message": "s/and//",
+      "range": {
+        "startLine": 257,
+        "startChar": 8,
+        "endLine": 257,
+        "endChar": 11
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
