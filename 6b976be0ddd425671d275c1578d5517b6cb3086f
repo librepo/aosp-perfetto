@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00a9ac06_193947c4",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:30:40Z",
+      "side": 1,
+      "message": "This leaks id to the Track which is not ideal as id is an implementation detail.\nIt\u0027s not a big deal but the track can\u0027t do anything useful with the id so it\u0027s a bit confusing, I would kind of expect TrackData to be totally up to the track, if we want to ship some metadata I would probably wrap the TrackData and unwrap it before setting on the track.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "6b976be0ddd425671d275c1578d5517b6cb3086f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d330eb1_9d51d4af",
+        "filename": "ui/src/frontend/track_component.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:30:40Z",
+      "side": 1,
+      "message": "nit: I would just make this updateTrack or renderTrack or something.",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "6b976be0ddd425671d275c1578d5517b6cb3086f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6887f84_8ade437f",
+        "filename": "ui/src/frontend/track_data_store.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:30:40Z",
+      "side": 1,
+      "message": "This file does not seem to provide much extra behaviour over a map, maybe we could use a Map for now until we have a need for this?",
+      "revId": "6b976be0ddd425671d275c1578d5517b6cb3086f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f300a0_f685aea6",
+        "filename": "ui/src/frontend/track_data_store.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:30:40Z",
+      "side": 1,
+      "message": "nit: + readonly",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 9
+      },
+      "revId": "6b976be0ddd425671d275c1578d5517b6cb3086f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "861a9754_2f9c3cc9",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:30:40Z",
+      "side": 1,
+      "message": "Early out, if (!this.trackData) return;",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 25
+      },
+      "revId": "6b976be0ddd425671d275c1578d5517b6cb3086f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dcf396b_55f0b291",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T17:30:40Z",
+      "side": 1,
+      "message": "x axis bounds checking? I would say yes (obviously not this CL).",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 55
+      },
+      "revId": "6b976be0ddd425671d275c1578d5517b6cb3086f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
