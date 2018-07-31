@@ -33,6 +33,24 @@
       "revId": "3ff05a35fbb297c3f2a3fecfe24cfbdcb6d14312",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adfd30f4_0e98ed95",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T23:17:47Z",
+      "side": 1,
+      "message": "to be frank, given that we write the state only on one side (worker) and replicate it on the other side (ui) I question whether we should do any copy at all and instead not just directly change the state here.\nMost of the \"immutable state\" school comes (I think) from the case where everything is in one thread, so you don\u0027t want the controller to change some piece of state while the ui is holding onto that. But this doesn\u0027t apply to us, because the UI always receives a new copy of the full state tree.\n\nIn our case the only thing that an immutable (or quasi-immutable) state does is guaranteeing that a reducer sees always the old state even if you update it in the middle (i.e. state changes from reducers take effect only when the reducer returns).\nDo we really need all this? Honestly feels like we are not looking to the old state at all from the reducers. \nThe controller look at the state, but they cannot touch it (IIRC they can touch it only via reducers)",
+      "parentUuid": "d83a61a0_37b34664",
+      "revId": "3ff05a35fbb297c3f2a3fecfe24cfbdcb6d14312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
