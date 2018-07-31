@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "89c5376a_c1496d8c",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T17:41:12Z",
+      "side": 1,
+      "message": "Ok, sounds good.",
+      "parentUuid": "7c921daf_f7d7f7b2",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 28
+      },
+      "revId": "fe6725f20fd6a6f02738785fe53ca1093a57db75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18b37e1a_d17809b6",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "fe6725f20fd6a6f02738785fe53ca1093a57db75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2406900_97762c72",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T17:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18b37e1a_d17809b6",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 41
+      },
+      "revId": "fe6725f20fd6a6f02738785fe53ca1093a57db75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f88d6a83_7dff6824",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T17:41:12Z",
+      "side": 1,
+      "message": "Yeah that works, but I find the original easier to understand. Irrelevant with the new state thing though.",
+      "parentUuid": "7f25455f_5a509dc9",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 37
+      },
+      "revId": "fe6725f20fd6a6f02738785fe53ca1093a57db75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "729e5f33_f8440875",
         "filename": "ui/src/frontend/viewer_page.ts",
         "patchSetId": 11
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4ed26450_0c0816b2",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T17:41:12Z",
+      "side": 1,
+      "message": "You\u0027re right, we don\u0027t need it any more. Good catch!",
+      "parentUuid": "729e5f33_f8440875",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 41
+      },
+      "revId": "fe6725f20fd6a6f02738785fe53ca1093a57db75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89665617_9fe4d095",
         "filename": "ui/src/frontend/viewer_page.ts",
         "patchSetId": 11
@@ -114,6 +210,30 @@
       "revId": "fe6725f20fd6a6f02738785fe53ca1093a57db75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b2f147_34ea3f1c",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T17:41:12Z",
+      "side": 1,
+      "message": "This element is not needed for templating, and is just here to scope the content and to scope the area we do pan and zoom on. Should be unaffected by the grid stuff.",
+      "parentUuid": "89665617_9fe4d095",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 13
+      },
+      "revId": "fe6725f20fd6a6f02738785fe53ca1093a57db75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
