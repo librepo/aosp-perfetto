@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d7e9ee16_92d995d4",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-31T16:56:04Z",
+      "side": 1,
+      "message": "we haven\u0027t really decided we will use svg for this. Leaving this may be more confusing.",
+      "parentUuid": "91a1bfd0_9aeb1bec",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fabb132_a42dc554",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 9
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Should we allow that, though? You could get all kinds of interactions between event listeners if they all listen everywhere. It feels quite natural as is.",
       "parentUuid": "526d4840_c143167d",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 61
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb6d830c_100c92f8",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-31T16:56:04Z",
+      "side": 1,
+      "message": "I want this to work: https://drive.google.com/corp/drive/u/0/folders/0B2iKPCdgCtAlWmtnNjRuekQ4dTQ",
+      "parentUuid": "3b5a2735_55e14ccd",
       "range": {
         "startLine": 137,
         "startChar": 0,
