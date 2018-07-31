@@ -16,6 +16,23 @@
       "revId": "3ff05a35fbb297c3f2a3fecfe24cfbdcb6d14312",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d83a61a0_37b34664",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-07-31T21:04:46Z",
+      "side": 1,
+      "message": "These are shallow copies, I don\u0027t know if we\u0027re happy with that. With this, we can very easily accidentally change the old state (example: https://jsfiddle.net/michaschwab/ywxmj042/1/).",
+      "revId": "3ff05a35fbb297c3f2a3fecfe24cfbdcb6d14312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
