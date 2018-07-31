@@ -14,6 +14,9 @@
 
 import * as m from 'mithril';
 
+import {swapTrackOrder} from '../common/actions';
+import {TrackState} from '../common/state';
+
 import {CanvasController} from './canvas_controller';
 import {CanvasWrapper} from './canvas_wrapper';
 import {ChildVirtualContext} from './child_virtual_context';
@@ -54,12 +57,27 @@ export const ScrollingTrackDisplay = {
     const ctx = this.canvasController.getContext();
 
     this.canvasController.clear();
-    const tracks = globals.state.tracks;
 
-    const childTracks: m.Children[] = [];
+    const tracks = globals.state.tracks;
+    const trackValues = Object.values(tracks);
+    trackValues.sort((a, b) => {
+      return a.order - b.order;
+    });
+
+    const onReorder = (trackState: TrackState, delta: number) => {
+      const oldIndex = trackValues.indexOf(trackState);
+      const newIndex = oldIndex + delta;
+      if (!trackValues[newIndex]) {
+        return;
+      }
+
+      globals.dispatch(swapTrackOrder(trackState.id, trackValues[newIndex].id));
+    };
 
     let trackYOffset = 0;
-    for (const trackState of Object.values(tracks)) {
+    const childTracks: m.Children[] = [];
+
+    for (const trackState of trackValues) {
       childTracks.push(m(TrackComponent, {
         trackContext: new ChildVirtualContext(ctx, {
           y: trackYOffset,
@@ -72,6 +90,7 @@ export const ScrollingTrackDisplay = {
         timeScale: attrs.timeScale,
         trackState,
         visibleWindowMs: attrs.visibleWindowMs,
+        onReorder
       }));
       trackYOffset += trackState.height;
     }
@@ -82,7 +101,7 @@ export const ScrollingTrackDisplay = {
           style: {
             position: 'relative',
             width: '100%',
-            height: 'calc(100% - 105px)',
+            height: 'calc(100% - 163px)',
             overflow: 'hidden'
           }
         },

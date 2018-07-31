@@ -44,10 +44,11 @@ export function rootReducer(state: State, action: any): State {
         id,
         engineId: action.engineId,
         kind: action.trackKind,
-        name: 'Cpu Track',
+        name: `Cpu Track ${nextState.nextId - 1}`,
         // TODO(hjd): Should height be part of published information.
         height: 73,
         cpu: action.cpu,
+        order: nextState.nextId * 100
       };
       return nextState;
     }
@@ -64,6 +65,18 @@ export function rootReducer(state: State, action: any): State {
       return nextState;
     }
 
+    case 'TRACK_ORDER_SWAP':
+      const nextState = {...state};  // Creates a shallow (!) copy.
+      if (!state.tracks[action.trackId1] || !state.tracks[action.trackId2]) {
+        break;
+      }
+      // Have to save the order since it is overwritten by writing the new order
+      // on nextState because it is only a shallow copy.
+      const tempOrder = state.tracks[action.trackId1].order;
+      nextState.tracks[action.trackId1].order =
+          state.tracks[action.trackId2].order;
+      nextState.tracks[action.trackId2].order = tempOrder;
+      return nextState;
     default:
       break;
   }

@@ -32,8 +32,8 @@ export const TrackComponent = {
   },
 
   view({attrs}) {
-    const sliceStart: Milliseconds = 100000;
-    const sliceEnd: Milliseconds = 400000;
+    const sliceStart: Milliseconds = 1100000;
+    const sliceEnd: Milliseconds = 1400000;
 
     const rectStart = attrs.timeScale.msToPx(sliceStart);
     const rectWidth = attrs.timeScale.msToPx(sliceEnd) - rectStart;
@@ -58,11 +58,56 @@ export const TrackComponent = {
               width: '200px',
               'border-right': '1px solid #666',
               height: '100%',
+              'z-index': '100',
+              position: 'relative',
             }
           },
           m('h1',
             {style: {margin: 0, 'font-size': '1.5em'}},
-            attrs.trackState.kind)),
+            attrs.trackState.name),
+          m('.reorder-icons',
+            m('a.move-up',
+              {
+                onclick: () => {
+                  attrs.onReorder(attrs.trackState, -1);
+                },
+                style: {
+                  position: 'absolute',
+                  right: '10px',
+                  top: '10px',
+                  color: '#fff',
+                  'font-weight': 'bold',
+                  'text-align': 'center',
+                  cursor: 'pointer',
+                  background: '#ced0e7',
+                  'border-radius': '12px',
+                  display: 'block',
+                  width: '24px',
+                  height: '24px',
+                }
+              },
+              '⇧'),
+            m('a.move-down',
+              {
+                onclick: () => {
+                  attrs.onReorder(attrs.trackState, +1);
+                },
+                style: {
+                  position: 'absolute',
+                  right: '10px',
+                  bottom: '10px',
+                  color: '#fff',
+                  'font-weight': 'bold',
+                  'text-align': 'center',
+                  cursor: 'pointer',
+                  background: '#ced0e7',
+                  'border-radius': '12px',
+                  display: 'block',
+                  width: '24px',
+                  height: '24px',
+                }
+              },
+              '⇩'))),
         m('.track-content',
           {
             style: {
@@ -84,7 +129,7 @@ export const TrackComponent = {
                 background: '#aca'
               }
             },
-            attrs.trackState.kind + ' DOM Content')));
+            attrs.trackState.name + ' DOM Content')));
   },
 
   onupdate({attrs}) {
@@ -104,6 +149,7 @@ export const TrackComponent = {
   timeScale: TimeScale,
   trackState: TrackState,
   visibleWindowMs: {start: number, end: number},
+  onReorder: (trackState: TrackState, delta: number) => void,
 },
                               // TODO(dproy): Fix formatter. This is ridiculous.
                               {track: Track}>;

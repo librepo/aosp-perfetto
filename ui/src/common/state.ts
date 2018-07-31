@@ -24,6 +24,7 @@ export interface TrackState {
   engineId: string;
   height: number;
   kind: string;
+  order: number;
   name: string;
   // TODO(hjd): This needs to be nested into track kind spesific state.
   cpu: number;
