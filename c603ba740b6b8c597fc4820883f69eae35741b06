@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7110b874_f1deb327",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T15:26:54Z",
+      "side": 1,
+      "message": "nit: let\u0027s not add this for now",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fabb132_a42dc554",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 9
@@ -46,6 +69,92 @@
       "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "526d4840_c143167d",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T15:26:54Z",
+      "side": 1,
+      "message": "Does this mean when dragging you have to keep your mouse within the element? It seems like we should allow the mouse to leave the element.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 61
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c46a0c0_e70303e5",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T15:26:54Z",
+      "side": 1,
+      "message": "How come we don\u0027t add/remove the body mouseup/mousemove listeners on mousedown/up on the handles?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 68
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1ae174_852a9176",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T15:26:54Z",
+      "side": 1,
+      "message": "We should also set this in onupdate",
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e2955e4_327588b6",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T15:26:54Z",
+      "side": 1,
+      "message": "Can you just this in m(\u0027.brush-handle\u0027, {onmousedown: attrs.onMouseDown})?",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 5
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
@@ -116,6 +225,29 @@
       "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fdb9459_5faf97d1",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-07-31T15:26:54Z",
+      "side": 1,
+      "message": "What is contentOffset?",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "c603ba740b6b8c597fc4820883f69eae35741b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
