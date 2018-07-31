@@ -36,6 +36,116 @@
     },
     {
       "key": {
+        "uuid": "015f6072_35ab38f4",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "I guess that if the NextId is not persisted, then if you reload the page and add a new track, the next id will restart from 0. But mabye the controller, upon start, can decide that nextId \u003d max(ids) + 1. Honestly not a huge deal, both work for me.",
+      "parentUuid": "da36932e_51d5a8f1",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd78d0d_0e32f5d4",
+        "filename": "ui/src/controller/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "isn\u0027t this just result.longValues[0] ?\n\n(bit confused about this, doesn\u0027t rawQueryResultToRows already return an array? why do you need to spread em?)",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 66
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e42708f_2a6ee1a5",
+        "filename": "ui/src/controller/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "uh this has a bit of a cryptic name, maybe getTraceTimeBounds(), getTraceTimes()",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b23863_b40af7b1",
+        "filename": "ui/src/controller/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "same here, if result.longValues[0] doesn\u0027t work, it feels that the query result object is missing some nice accessor.",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 58
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9afb82b6_072d7645",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "transition(To)?\notherwise feels like some sort of std::move (I\u0027m too Stockholmed by C++ I guess)",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 12
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0841e898_f4556f08",
         "filename": "ui/src/controller/index.ts",
         "patchSetId": 7
@@ -116,6 +226,29 @@
     },
     {
       "key": {
+        "uuid": "c633a73b_b84cefc9",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "given that in this function everything starts with\n\"\"\"const nextState \u003d {...state};\"\"\"\nshouldn\u0027t this be done with the caller and this function instead being:\n\nreducer(oldState, state, action) ?",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e26ae680_e062c637",
         "filename": "ui/src/controller/reducer.ts",
         "patchSetId": 7
@@ -127,6 +260,213 @@
       "writtenOn": "2018-07-30T21:51:13Z",
       "side": 1,
       "message": "Is it ok that this is a shallow copy? Mostly curious - maybe we don\u0027t need a deep copy but wanted to make sure that you noticed.",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "620852b0_c7d7913b",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "is this a function type? if so call this PublishFunction or PublishFn",
+      "range": {
+        "startLine": 18,
+        "startChar": 17,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bac5b5c2_a877b57e",
+        "filename": "ui/src/controller/wasm_engine_proxy.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "this feels more a \"get\" at this point",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0214eb1_aa972710",
+        "filename": "ui/src/controller/wasm_engine_proxy.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "uh this is a bit confusing,\nif the warmWasmWorkerPort is null, you return a new port but don\u0027t set the warmWasmWorkerPort.\nOtherwise you overwrite warmWasmWorkerPort with a new object?\nI think the intentions of this function should be clarified and documented, what I\u0027d have expected here was:\n\nexport function createWasmEngineWorkerPort(): MessagePort {\n  if (warmWasmWorkerPort  \u003d\u003d\u003d null)\n    warmWasmWorkerPort \u003d createNewWasmEngineWorkerPort()\n   return warmWasmWorkerPort;\n}",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ba28b1_103fad54",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "this is a bit cryptical, add a comment plz.",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a26256_5f2a430e",
+        "filename": "ui/src/frontend/home_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "not a huge fan of naming a type by the framework it wraps. Can this be UIEvent (maybe in a follow up cl)?",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4da7410e_02199e26",
+        "filename": "ui/src/frontend/home_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "a bit confused here, why you touch the controller from the UI thread? SHouldn\u0027t the interaction work in the direction:\ndispatch -\u003e [worker thread] -\u003e controller?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3763e775_e577b5ca",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "this is too generically named and uncommented, I can\u0027t tell what it does",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "871b2bae_f7263f2b",
+        "filename": "ui/src/tracks/cpu_counters/controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "where do these variables go? is there some ts magic?",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355d4961_4bf9d0d0",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T08:32:25Z",
+      "side": 1,
+      "message": "why doesn\u0027t rawQueryResultToRows(rawResult) return just the result array? I guess I still can\u0027t figure out the rationale behind the ..., but it\u0027s used so widely that it feels there is something missing in the result object",
+      "range": {
+        "startLine": 55,
+        "startChar": 23,
+        "endLine": 55,
+        "endChar": 54
+      },
       "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
