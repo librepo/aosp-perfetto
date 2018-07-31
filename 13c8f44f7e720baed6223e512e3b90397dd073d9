@@ -117,6 +117,30 @@
       "revId": "13c8f44f7e720baed6223e512e3b90397dd073d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e97b8915_27d9d4a5",
+        "filename": "src/ipc/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-07-31T15:54:08Z",
+      "side": 1,
+      "message": "\u003e Actually, I prefer that to be two overloads.\n\u003e \n\u003e Otherwise the max_files and fd_vec are inconsistent, in that there is special logic for max_files \u003d\u003d 2 and fd_vec \u003d\u003d nullptr;\n\nNot really, in my mind:\nif vec \u003d\u003d nullptr, do nothing, regardless of max_files.\nif vec !\u003d nullptr look at max_files, which happens to be 1 by default.",
+      "parentUuid": "5d6ca63b_5a9309a3",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 80
+      },
+      "revId": "13c8f44f7e720baed6223e512e3b90397dd073d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
