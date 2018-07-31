@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c90f3c38_92597ac6",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-31T11:47:15Z",
+      "side": 1,
+      "message": "Ah I see. Makes sense. Current CL lgtm.",
+      "parentUuid": "6abb39a9_e77ff3d0",
+      "revId": "473c3b6aa138b7a54a837e5e006049e50120ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efbe12e3_b8da1012",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 5
