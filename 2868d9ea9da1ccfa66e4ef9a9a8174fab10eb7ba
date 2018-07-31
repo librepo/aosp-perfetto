@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "671d971d_3bf4175a",
+        "filename": "ui/src/frontend/track_collection_component.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-31T11:15:07Z",
+      "side": 1,
+      "message": "nit: Make collectionHeader it\u0027s own mithril component and set onclick on it. The less manual manipulation of DOM we do the less chances of error there is (e.g. forgetting to remove the event listener in onremove when we move/refactor code etc). It can be a local mithril component in this file. You don\u0027t have to make a separate file.",
+      "revId": "2868d9ea9da1ccfa66e4ef9a9a8174fab10eb7ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "565ce78c_24dbfbc9",
+        "filename": "ui/src/frontend/track_collection_component.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-31T11:15:07Z",
+      "side": 1,
+      "message": "When it\u0027s collapsed, it\u0027s better to not render the tracks at all, as opposed to rendering them with 0 height.",
+      "revId": "2868d9ea9da1ccfa66e4ef9a9a8174fab10eb7ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
