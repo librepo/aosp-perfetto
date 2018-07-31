@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7cfc8382_23692add",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-07-31T11:23:35Z",
+      "side": 1,
+      "message": "Ah forgot that we need to keep generating IDs after reload. This lgtm. Could we add a comment here about that?",
+      "parentUuid": "015f6072_35ab38f4",
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfd78d0d_0e32f5d4",
         "filename": "ui/src/controller/engine.ts",
         "patchSetId": 7
