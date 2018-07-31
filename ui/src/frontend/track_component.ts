@@ -16,10 +16,34 @@ import * as m from 'mithril';
 
 import {TrackState} from '../common/state';
 
+import {globals} from './globals';
 import {Milliseconds, TimeScale} from './time_scale';
 import {Track} from './track';
 import {trackRegistry} from './track_registry';
 import {VirtualCanvasContext} from './virtual_canvas_context';
+
+interface TrackComponentAttrs {
+  trackContext: VirtualCanvasContext;
+  top: number;
+  width: number;
+  timeScale: TimeScale;
+  trackState: TrackState;
+  visibleWindowMs: {start: number, end: number};
+}
+
+function oncreateAndUpdate(attrs: TrackComponentAttrs, track: Track) {
+  // TODO(dproy): Figure out how track implementations should render DOM.
+  const trackData = globals.trackDataStore.getTrackData(attrs.trackState.id);
+  if (trackData !== undefined) track.setData(trackData);
+
+  if (attrs.trackContext.isOnCanvas()) {
+    track.renderCanvas(
+        attrs.trackContext,
+        attrs.width,
+        attrs.timeScale,
+        attrs.visibleWindowMs);
+  }
+}
 
 export const TrackComponent = {
   oninit({attrs}) {
@@ -27,11 +51,12 @@ export const TrackComponent = {
     // want to load a track implementation on demand, we should not rely here on
     // the fact that the track is already registered. We should show some
     // default content until a track implementation is found.
-    const trackCreator = trackRegistry.get(attrs.trackState.type);
+    const trackCreator = trackRegistry.get(attrs.trackState.kind);
     this.track = trackCreator.create(attrs.trackState);
   },
 
   view({attrs}) {
+
     const sliceStart: Milliseconds = 100000;
     const sliceEnd: Milliseconds = 400000;
 
@@ -62,7 +87,7 @@ export const TrackComponent = {
           },
           m('h1',
             {style: {margin: 0, 'font-size': '1.5em'}},
-            attrs.trackState.kind)),
+            attrs.trackState.name)),
         m('.track-content',
           {
             style: {
@@ -87,23 +112,12 @@ export const TrackComponent = {
             attrs.trackState.kind + ' DOM Content')));
   },
 
+
+  oncreate({attrs}): void {
+    oncreateAndUpdate(attrs, this.track);
+  },
+
   onupdate({attrs}) {
-    // TODO(dproy): Figure out how track implementations should render DOM.
-    if (attrs.trackContext.isOnCanvas()) {
-      this.track.renderCanvas(
-          attrs.trackContext,
-          attrs.width,
-          attrs.timeScale,
-          attrs.visibleWindowMs);
-    }
+    oncreateAndUpdate(attrs, this.track);
   }
-} as m.Component<{
-  trackContext: VirtualCanvasContext,
-  top: number,
-  width: number,
-  timeScale: TimeScale,
-  trackState: TrackState,
-  visibleWindowMs: {start: number, end: number},
-},
-                              // TODO(dproy): Fix formatter. This is ridiculous.
-                              {track: Track}>;
+} as m.Component<TrackComponentAttrs, {track: Track}>;
