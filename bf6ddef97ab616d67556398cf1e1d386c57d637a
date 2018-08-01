@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "663811d2_abb7d44d",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T12:36:48Z",
+      "side": 1,
+      "message": "Let\u0027s introduce the track order as a separate field in the State (that way as we add nesting etc) we don\u0027t have to keep messing with the definition of a track).\n\nSo we have something like:\n\nState {\n  tracks: ObjectById\u003cTrackState\u003e;\n  displayedTracks: string[]; // Where the string is the id of a track.\n}",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "bf6ddef97ab616d67556398cf1e1d386c57d637a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c3ca50a_3db7def3",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T12:36:48Z",
+      "side": 1,
+      "message": "If we have: displayedTracks: TrackId[];\n\nThis action could have two arguments:\nactions.trackId: string // the track which is moving\nactions.direction: \u0027up\u0027|\u0027down\u0027; // the direction the track is moving",
+      "range": {
+        "startLine": 70,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "bf6ddef97ab616d67556398cf1e1d386c57d637a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb380562_4be1f86a",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 3
@@ -13,6 +59,52 @@
       "writtenOn": "2018-07-31T21:10:49Z",
       "side": 1,
       "message": "There is some weird stuff going on because the Engine Controllers CL is outdated. I did not change this file in this CL.",
+      "revId": "bf6ddef97ab616d67556398cf1e1d386c57d637a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d23839ec_b357901e",
+        "filename": "ui/src/frontend/scrolling_track_display.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T12:36:48Z",
+      "side": 1,
+      "message": "Hopefully we can avoid scrolling_track_display knowing about this, see other comments.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 6
+      },
+      "revId": "bf6ddef97ab616d67556398cf1e1d386c57d637a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e68ff8b_75bf290d",
+        "filename": "ui/src/frontend/scrolling_track_display.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T12:36:48Z",
+      "side": 1,
+      "message": "We could make this:\nfor (const id of state.displayedTracks) {\n  const trackState \u003d state.tracks[id];\n  // ...\n}",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 40
+      },
       "revId": "bf6ddef97ab616d67556398cf1e1d386c57d637a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -33,6 +125,29 @@
       "revId": "bf6ddef97ab616d67556398cf1e1d386c57d637a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be470b84_5e52379e",
+        "filename": "ui/src/frontend/track_component.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T12:36:48Z",
+      "side": 1,
+      "message": "I hope we can get away without this indirection if we introduce displayedTracks.\nThen here we can do:\n\nimport {quietDispatch} from \u0027./mithril_helpers\u0027;\n\nonclick: quietDispatch(moveTrack(attrs.trackState.id, \u0027up\u0027));\nor\nonclick: quietDispatch(moveTrack(attrs.trackState.id, \u0027down\u0027));",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 56
+      },
+      "revId": "bf6ddef97ab616d67556398cf1e1d386c57d637a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
