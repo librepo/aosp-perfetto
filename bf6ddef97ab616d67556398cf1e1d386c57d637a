@@ -113,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "de757285_f68a78f2",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-01T20:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb380562_4be1f86a",
+      "revId": "bf6ddef97ab616d67556398cf1e1d386c57d637a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d23839ec_b357901e",
         "filename": "ui/src/frontend/scrolling_track_display.ts",
         "patchSetId": 3
