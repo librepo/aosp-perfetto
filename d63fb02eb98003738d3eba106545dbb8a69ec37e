@@ -140,6 +140,30 @@
       "revId": "d63fb02eb98003738d3eba106545dbb8a69ec37e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "906d5df4_f319ddcf",
+        "filename": "src/heapprofd/record_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T17:53:57Z",
+      "side": 1,
+      "message": "Ah makes sense nvm then.",
+      "parentUuid": "58d815d0_70de20c7",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "d63fb02eb98003738d3eba106545dbb8a69ec37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
