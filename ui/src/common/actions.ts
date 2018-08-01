@@ -45,3 +45,11 @@ export function navigate(route: string) {
     route,
   };
 }
+
+export function swapTrackOrder(trackId1: string, trackId2: string) {
+  return {
+    type: 'TRACK_ORDER_SWAP',
+    trackId1,
+    trackId2,
+  };
+}
