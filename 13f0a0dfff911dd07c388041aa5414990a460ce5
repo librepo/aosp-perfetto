@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "46941f3b_9dc32785",
+        "filename": "src/traced/probes/ftrace/ftrace_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:35:11Z",
+      "side": 1,
+      "message": "I realized that after this cleanup I don\u0027t actually need this. The outer bound on #tracing session is sufficient. removed this.",
+      "parentUuid": "dfc7c548_72fa880d",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8768bf81_7f59d269",
         "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "517c337a_2969c8b8",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8768bf81_7f59d269",
+      "range": {
+        "startLine": 179,
+        "startChar": 12,
+        "endLine": 179,
+        "endChar": 19
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93bbd9ae_29be536c",
         "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2018-07-31T12:21:19Z",
       "side": 1,
       "message": "Does this change the rate at which metadata is captured today? I\u0027m just wondering if it\u0027s necessary to post this at every read cycle.",
+      "range": {
+        "startLine": 184,
+        "startChar": 26,
+        "endLine": 184,
+        "endChar": 34
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891d1110_81cadfce",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:35:11Z",
+      "side": 1,
+      "message": "Now this happens only once per polling cycle (usually 100-500ms, depends on the trace config) which doesn\u0027t seem too bad.",
+      "parentUuid": "93bbd9ae_29be536c",
       "range": {
         "startLine": 184,
         "startChar": 26,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e5e70017_82fb6bc0",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:35:11Z",
+      "side": 1,
+      "message": "Ahh right. I realized only now that weak_this is passed only because we can\u0027t derive the weak pointer from another thread. Added a comment to explain this.",
+      "parentUuid": "c7bac3d6_0e91df5e",
+      "range": {
+        "startLine": 269,
+        "startChar": 38,
+        "endLine": 269,
+        "endChar": 42
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22e8b4e2_a1a2adad",
         "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
         "patchSetId": 8
@@ -105,6 +201,30 @@
       "writtenOn": "2018-07-31T12:21:19Z",
       "side": 1,
       "message": "typo: should",
+      "range": {
+        "startLine": 308,
+        "startChar": 44,
+        "endLine": 308,
+        "endChar": 49
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd15bdee_40187726",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:35:11Z",
+      "side": 1,
+      "message": "this was a todo I was supposed to check before sending this out\nI did now, it was right :)",
+      "parentUuid": "22e8b4e2_a1a2adad",
       "range": {
         "startLine": 308,
         "startChar": 44,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "5ba05f24_31e00861",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:35:11Z",
+      "side": 1,
+      "message": "ah you are definitely right, I realized a bunch of things by re-looking at this.\nThis ended up in this state as an artifact of several refactoring passes.\n\n1) Naming, yes, this is really OnFtraceDataWrittenIntoDataSourceBuffers()\n2) There is no need to post a callback. Now we handle everything in one function an know precisely when we reach the end of the iteration. Reusing the same task. That makes also lifetime easier.",
+      "parentUuid": "aebc0325_90d701d5",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b8bb2d3_5314f2d3",
         "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
         "patchSetId": 8
@@ -160,6 +304,30 @@
       "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd0ec350_79ef4966",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b8bb2d3_5314f2d3",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "19c61ac1_9f0ec090",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6053dee2_e413d659",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "033dcb6a_c941ec58",
         "filename": "src/traced/probes/ftrace/ftrace_data_source.h",
         "patchSetId": 8
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "256c4d34_f6536755",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "033dcb6a_c941ec58",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 28
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c3aaf35_3fbb6861",
         "filename": "src/traced/probes/ftrace/ftrace_data_source.h",
         "patchSetId": 8
@@ -223,6 +439,24 @@
       "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c898e844_77b0ed0b",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c3aaf35_3fbb6861",
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -246,6 +480,30 @@
       "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60fe458c_68ae16e8",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2170bf0_dc89a700",
+      "range": {
+        "startLine": 257,
+        "startChar": 8,
+        "endLine": 257,
+        "endChar": 11
+      },
+      "revId": "13f0a0dfff911dd07c388041aa5414990a460ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
