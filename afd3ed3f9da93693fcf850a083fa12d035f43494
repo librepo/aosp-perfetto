@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2cc58b1_5fdf533d",
+        "filename": "ui/src/frontend/animation.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T21:41:04Z",
+      "side": 1,
+      "message": "makes sense, done.",
+      "parentUuid": "ba7ff9d6_c3616fc9",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "afd3ed3f9da93693fcf850a083fa12d035f43494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d13fdea_51d71384",
         "filename": "ui/src/frontend/animation.ts",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2018-08-01T21:15:08Z",
       "side": 1,
       "message": "There are some issues with this. Here you don\u0027t guarantee that the animation continues if it is called again using start, and instead you seem to let it expire and then restart it over and over again, setting tLastFrame to zero every time. That seems to rely too heavily on the right frequency of key events triggering the animation to restart at the correct time, and also yields in a wrong tStart.\nI looked at how often the onAnimationStep function is called, and found that the previous implementation was at 17ms more than 95% of the time, whereas this implementation jumps between 0 and 17ms with about 50% each, see https://screenshot.googleplex.com/x0GCoCgMxn5. This does not even account possible skipped frames because an input event arrived to late.\nI tried out setting this.tEnd \u003d nowMs + durationMs; before the return, and it seems to fix this problem.",
+      "revId": "afd3ed3f9da93693fcf850a083fa12d035f43494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc0ecb8_d3023cfa",
+        "filename": "ui/src/frontend/animation.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T21:41:04Z",
+      "side": 1,
+      "message": "\u003e There are some issues with this. Here you don\u0027t guarantee that the animation continues if it is called again using start, and instead you seem to let it expire and then restart it over and over again, setting tLastFrame to zero every time. That seems to rely too heavily on the right frequency of key events triggering the animation to restart at the correct time, and also yields in a wrong tStart.\n\nAhh I misunderstood the original intentions then, sorry.\n\n\u003e I looked at how often the onAnimationStep function is called, and found that the previous implementation was at 17ms more than 95% of the time, whereas this implementation jumps between 0 and 17ms with about 50% each, see https://screenshot.googleplex.com/x0GCoCgMxn5. This does not even account possible skipped frames because an input event arrived to late.\n\nyeah makes sense.\n\n\u003e I tried out setting this.tEnd \u003d nowMs + durationMs; before the return, and it seems to fix this problem.\n\nDone",
+      "parentUuid": "8d13fdea_51d71384",
       "revId": "afd3ed3f9da93693fcf850a083fa12d035f43494",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "beac86a3_84b2f002",
+        "filename": "ui/src/frontend/animation.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T21:41:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "176dff5d_9bb28174",
+      "revId": "afd3ed3f9da93693fcf850a083fa12d035f43494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbd6b006_d7a75588",
         "filename": "ui/src/frontend/animation.ts",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2018-08-01T21:15:08Z",
       "side": 1,
       "message": "This is a neat function!",
+      "revId": "afd3ed3f9da93693fcf850a083fa12d035f43494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14397491_89f23e97",
+        "filename": "ui/src/frontend/animation.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T21:41:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fbd6b006_d7a75588",
       "revId": "afd3ed3f9da93693fcf850a083fa12d035f43494",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
