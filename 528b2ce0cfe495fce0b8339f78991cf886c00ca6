@@ -22,6 +22,30 @@
       "revId": "528b2ce0cfe495fce0b8339f78991cf886c00ca6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f1fee6e_e390e2fd",
+        "filename": "src/heapprofd/record_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-01T15:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "012d9a67_245afc3c",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "528b2ce0cfe495fce0b8339f78991cf886c00ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

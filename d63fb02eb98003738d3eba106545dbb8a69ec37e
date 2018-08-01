@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7a5ffb3_f3a3793b",
+        "filename": "src/heapprofd/record_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-01T15:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f0f339c_7a068b53",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "d63fb02eb98003738d3eba106545dbb8a69ec37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03213a38_9d9d5e40",
         "filename": "src/heapprofd/record_reader.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cf7f6490_605be4c8",
+        "filename": "src/heapprofd/record_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-01T15:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03213a38_9d9d5e40",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 1
+      },
+      "revId": "d63fb02eb98003738d3eba106545dbb8a69ec37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b8c20ee_88cb9b7a",
         "filename": "src/heapprofd/record_reader.h",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2018-08-01T15:14:48Z",
       "side": 1,
       "message": "Is this useful to expose to callers? If the only values this can return are:\n\u003d\u003d0 -\u003e The pipe is closed now, don\u0027t call Read again.\n \u003e0 -\u003e You need to call Read again.\n\nMaybe this could be boolean:\ntrue  -\u003e There is more data, you should call Read again.\nfalse -\u003e There is no more data, stop calling Read.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "d63fb02eb98003738d3eba106545dbb8a69ec37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58d815d0_70de20c7",
+        "filename": "src/heapprofd/record_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-01T15:28:33Z",
+      "side": 1,
+      "message": "There also is -1, something went wrong, check errno.",
+      "parentUuid": "2b8c20ee_88cb9b7a",
       "range": {
         "startLine": 31,
         "startChar": 2,
