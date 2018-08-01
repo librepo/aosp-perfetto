@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10497ee0_756c36b6",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:51:44Z",
+      "side": 0,
+      "message": "I remembered at the end, this is actually needed.\nTHe first assignment above to control_buf_line is needed to give room to the msg header (it overestimates the size for alingment), so that CMSG_FIRSTHDR doesn\u0027t return nullptr.  \nThe final one is used to pad back to the actual size of the control message.\nOther code internal in google seems to do the same",
+      "range": {
+        "startLine": 338,
+        "startChar": 3,
+        "endLine": 338,
+        "endChar": 44
+      },
+      "revId": "37a1543bfe3a0d7e910f080332291fa85be19b0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

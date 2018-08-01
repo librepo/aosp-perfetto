@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8892ab8_19a6caf0",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:51:44Z",
+      "side": 1,
+      "message": "can you turn this into a CHECK?",
+      "range": {
+        "startLine": 454,
+        "startChar": 8,
+        "endLine": 454,
+        "endChar": 23
+      },
+      "revId": "cf9a258f69480a646a10f3e8e2cbe9757ad8cf40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

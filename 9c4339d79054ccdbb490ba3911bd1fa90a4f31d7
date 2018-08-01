@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eff2f4a_b7167812",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T08:51:44Z",
+      "side": 1,
+      "message": "make this a CHECK plz.\nIf there is any kernel which unbundles the two FDs into two separate headers, that would cause us to keep leaking file descriptors",
+      "range": {
+        "startLine": 451,
+        "startChar": 17,
+        "endLine": 451,
+        "endChar": 18
+      },
+      "revId": "9c4339d79054ccdbb490ba3911bd1fa90a4f31d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
