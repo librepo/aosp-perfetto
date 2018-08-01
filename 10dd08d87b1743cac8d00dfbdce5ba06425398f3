@@ -233,6 +233,30 @@
     },
     {
       "key": {
+        "uuid": "7c1bbb59_ce1b2fc2",
+        "filename": "ui/src/controller/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T16:45:23Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "56a80fb9_03e999f4",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 66
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e42708f_2a6ee1a5",
         "filename": "ui/src/controller/engine.ts",
         "patchSetId": 7
@@ -348,6 +372,30 @@
       "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab81fa1_825628f2",
+        "filename": "ui/src/controller/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T16:45:23Z",
+      "side": 1,
+      "message": "Makes send, done!",
+      "parentUuid": "c48fcaaf_7c346b6a",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 58
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -816,6 +864,30 @@
     },
     {
       "key": {
+        "uuid": "8ffe8921_2971538b",
+        "filename": "ui/src/controller/wasm_engine_proxy.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T16:45:23Z",
+      "side": 1,
+      "message": "No worries, done :)",
+      "parentUuid": "415ac664_fdeab153",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0214eb1_aa972710",
         "filename": "ui/src/controller/wasm_engine_proxy.ts",
         "patchSetId": 7
@@ -875,6 +947,30 @@
       "side": 1,
       "message": "yeah sorry compltely misunderstood the rational of the warmed one. makes sense, just copy the \"take and start creating a new one in the background for the next person\" in the form of a comment :)",
       "parentUuid": "bab63d22_5def39cf",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdc0d56e_8f287808",
+        "filename": "ui/src/controller/wasm_engine_proxy.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T16:45:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "65d4b6f6_823f41f8",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -1075,6 +1171,30 @@
     },
     {
       "key": {
+        "uuid": "a1b2b41f_16a07382",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T16:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27d37e29_4d5c01f8",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "871b2bae_f7263f2b",
         "filename": "ui/src/tracks/cpu_counters/controller.ts",
         "patchSetId": 7
@@ -1134,6 +1254,30 @@
       "side": 1,
       "message": "ah got it, I thought it was reling on some arcane TS feature under the hoods",
       "parentUuid": "bc73d5a3_d84cdf9f",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2438573a_5e63083b",
+        "filename": "ui/src/tracks/cpu_counters/controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T16:45:23Z",
+      "side": 1,
+      "message": "this is the magic syntax where args become members:  :)\n\nhttps://www.typescriptlang.org/play/#src\u003dclass%20Greeter%20%7B%0D%0A%20%20%20%20constructor(private%20readonly%20foo%3A%20string%2C%20private%20readonly%20bar%3A%20number)%20%7B%0D%0A%20%20%20%20%7D%0D%0A%7D",
+      "parentUuid": "ade8cf36_d96ac6a3",
       "range": {
         "startLine": 29,
         "startChar": 16,
@@ -1214,6 +1358,30 @@
       "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ace32de_22d62515",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T16:45:23Z",
+      "side": 1,
+      "message": "renamed to rawQueryResultIter :)",
+      "parentUuid": "adb324b6_a787a8f6",
+      "range": {
+        "startLine": 55,
+        "startChar": 23,
+        "endLine": 55,
+        "endChar": 54
+      },
+      "revId": "10dd08d87b1743cac8d00dfbdce5ba06425398f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

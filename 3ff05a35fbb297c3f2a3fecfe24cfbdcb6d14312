@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d11b0fd4_2c32f987",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T16:45:23Z",
+      "side": 1,
+      "message": "Couldn\u0027t figure out how to typecheck this neatly, have left myself a TODO to fix this in a follow up.",
+      "parentUuid": "fca3abdb_eab958b7",
+      "revId": "3ff05a35fbb297c3f2a3fecfe24cfbdcb6d14312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d83a61a0_37b34664",
         "filename": "ui/src/controller/reducer.ts",
         "patchSetId": 10
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "to be frank, given that we write the state only on one side (worker) and replicate it on the other side (ui) I question whether we should do any copy at all and instead not just directly change the state here.\nMost of the \"immutable state\" school comes (I think) from the case where everything is in one thread, so you don\u0027t want the controller to change some piece of state while the ui is holding onto that. But this doesn\u0027t apply to us, because the UI always receives a new copy of the full state tree.\n\nIn our case the only thing that an immutable (or quasi-immutable) state does is guaranteeing that a reducer sees always the old state even if you update it in the middle (i.e. state changes from reducers take effect only when the reducer returns).\nDo we really need all this? Honestly feels like we are not looking to the old state at all from the reducers. \nThe controller look at the state, but they cannot touch it (IIRC they can touch it only via reducers)",
       "parentUuid": "d83a61a0_37b34664",
+      "revId": "3ff05a35fbb297c3f2a3fecfe24cfbdcb6d14312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11fd37d7_7a42626a",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-01T16:45:23Z",
+      "side": 1,
+      "message": "@Micha:\nYeah sucks but a preemptive deep-copy is too expensive :( \nI think we\u0027ll end up using some library like Immer but I didn\u0027t want to make this CL any bigger.\n\n@Priminao:\nI think one advantage (for the controller) is O(1) change detection rather than O(# tree nodes) change detection.\n\nSay you are interested in changes to some subtree, to tell if it changed you can do\noldSubtree \u003d\u003d\u003d newSubtree where as if the state is not immutable you have to do deepEqual(oldSubtree, newSubtree). Unclear whether it is worth it though.",
+      "parentUuid": "adfd30f4_0e98ed95",
       "revId": "3ff05a35fbb297c3f2a3fecfe24cfbdcb6d14312",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
