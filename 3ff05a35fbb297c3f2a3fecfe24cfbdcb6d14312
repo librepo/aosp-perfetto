@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e6871754_1e16a097",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-01T17:14:33Z",
+      "side": 1,
+      "message": "Ok!",
+      "parentUuid": "d11b0fd4_2c32f987",
+      "revId": "3ff05a35fbb297c3f2a3fecfe24cfbdcb6d14312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d83a61a0_37b34664",
         "filename": "ui/src/controller/reducer.ts",
         "patchSetId": 10
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "@Micha:\nYeah sucks but a preemptive deep-copy is too expensive :( \nI think we\u0027ll end up using some library like Immer but I didn\u0027t want to make this CL any bigger.\n\n@Priminao:\nI think one advantage (for the controller) is O(1) change detection rather than O(# tree nodes) change detection.\n\nSay you are interested in changes to some subtree, to tell if it changed you can do\noldSubtree \u003d\u003d\u003d newSubtree where as if the state is not immutable you have to do deepEqual(oldSubtree, newSubtree). Unclear whether it is worth it though.",
       "parentUuid": "adfd30f4_0e98ed95",
+      "revId": "3ff05a35fbb297c3f2a3fecfe24cfbdcb6d14312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11fb7cbc_fd7117c8",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-01T17:14:33Z",
+      "side": 1,
+      "message": "I think it should either be a deep copy or no copy at all. I can see the value in what Primiano is saying.\nMy concern here is from a bug I experienced when implementing track swapping by changing their order because I did not realize I had a shallow copy. Please see what happened to me here: https://jsfiddle.net/michaschwab/ywxmj042/6/\nBecause there is a \"nextState\" variable, I thought I can just set its values based off of the old state without realizing that I\u0027m overwriting it as I do this. It makes sense if you are aware of this, but I think it\u0027s too misleading to have a new state variable that in effect is just the old one. At least if we don\u0027t have a copy, it\u0027s clear that there will be interactions, whereas here the side effects are not obvious.\nThe fact that I ran into this issue this quickly (it\u0027s literally the first time I\u0027m using our reducers) and the fact that it can easily cause practical problems (reordering did not work) I would say this is not a good thing to do.",
+      "parentUuid": "11fd37d7_7a42626a",
       "revId": "3ff05a35fbb297c3f2a3fecfe24cfbdcb6d14312",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
