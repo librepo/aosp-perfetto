@@ -22,6 +22,30 @@
       "revId": "b9467b4163753672d7c9ea18e03f47a7b5230ebd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "397ed188_250bc86b",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-01T18:13:03Z",
+      "side": 1,
+      "message": "I did copy from chromium\u0027s trace_event.h and I thought that the deal was the fact that __COUNTER__ is a number and you can\u0027t just concatenate a string with a number.\nBut apparently I\u0027m wrong and works great without. Fixed.\nI never remember all the preprocessor rules",
+      "parentUuid": "994accd8_31979717",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 75
+      },
+      "revId": "b9467b4163753672d7c9ea18e03f47a7b5230ebd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
