@@ -45,11 +45,12 @@ export function rootReducer(state: State, action: any): State {
         id,
         engineId: action.engineId,
         kind: action.trackKind,
-        name: 'Cpu Track',
+        name: `Cpu Track ${nextState.nextId - 1}`,
         // TODO(hjd): Should height be part of published information?
         height: 73,
-        cpu: action.cpu,
+        cpu: action.cpu
       };
+      nextState.displayedTrackIds.push(id);
       return nextState;
     }
 
@@ -64,6 +65,24 @@ export function rootReducer(state: State, action: any): State {
       };
       return nextState;
     }
+
+    case 'MOVE_TRACK':
+      const nextState = {...state};  // Creates a shallow (!) copy.
+      if (!state.displayedTrackIds.includes(action.trackId) ||
+          !action.direction) {
+        break;
+      }
+      const oldIndex = state.displayedTrackIds.indexOf(action.trackId);
+      const newIndex = action.direction === 'up' ? oldIndex - 1 : oldIndex + 1;
+      const swappedTrackId = state.displayedTrackIds[newIndex];
+
+      if (!swappedTrackId) {
+        break;
+      }
+      nextState.displayedTrackIds[newIndex] = action.trackId;
+      nextState.displayedTrackIds[oldIndex] = swappedTrackId;
+
+      return nextState;
 
     default:
       break;
