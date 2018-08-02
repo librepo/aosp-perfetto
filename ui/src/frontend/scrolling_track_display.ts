@@ -54,12 +54,12 @@ export const ScrollingTrackDisplay = {
     const ctx = this.canvasController.getContext();
 
     this.canvasController.clear();
-    const tracks = globals.state.tracks;
-
-    const childTracks: m.Children[] = [];
 
     let trackYOffset = 0;
-    for (const trackState of Object.values(tracks)) {
+    const childTracks: m.Children[] = [];
+
+    for (const id of globals.state.displayedTrackIds) {
+      const trackState = globals.state.tracks[id];
       childTracks.push(m(TrackComponent, {
         trackContext: new ChildVirtualContext(ctx, {
           y: trackYOffset,
@@ -71,7 +71,7 @@ export const ScrollingTrackDisplay = {
         width: this.width,
         timeScale: attrs.timeScale,
         trackState,
-        visibleWindowMs: attrs.visibleWindowMs,
+        visibleWindowMs: attrs.visibleWindowMs
       }));
       trackYOffset += trackState.height;
     }
