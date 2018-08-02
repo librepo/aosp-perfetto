@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39b01221_20a5987e",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-02T23:18:07Z",
+      "side": 1,
+      "message": "Can you play around with the UI and make sure this doesn\u0027t lead to synchronous layouts? Take a devtools trace and check. https://gist.github.com/paulirish/5d52fb081b3570c81e3a",
+      "revId": "fe1691d77fad023b374da85603a1bac9fecdc58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f8b547e_f52ad7cb",
+        "filename": "ui/src/frontend/track_position_helper.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-02T23:18:07Z",
+      "side": 1,
+      "message": "getTrackYStartOnCanvas is only called in one file so I don\u0027t see the point to extracting it out. It decreases readablity. Besides, it\u0027s a one line function, which is a separate function only because I didn\u0027t want to put a giant comment in the middle of another function.\n\nYou can make a track_constants.js file since TRACK_SHELL_WIDTH is used in multiple places.",
+      "revId": "fe1691d77fad023b374da85603a1bac9fecdc58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
