@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "813a599d_26375065",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-02T18:02:56Z",
+      "side": 1,
+      "message": "nit: no need to Title Case all words",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "23b21da08b715676b9453336cf2a7cc7f7daa071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657a69cd_e4a2f58d",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-02T18:02:56Z",
+      "side": 1,
+      "message": "nit: I think you can do this below in m(\u0027.brushes\u0027, {onmousedown: this.mouseDownListener.bind(this)})?",
+      "revId": "23b21da08b715676b9453336cf2a7cc7f7daa071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffa96136_0ffa95b1",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-02T18:02:56Z",
+      "side": 1,
+      "message": "nit: removeEventListener",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 23
+      },
+      "revId": "23b21da08b715676b9453336cf2a7cc7f7daa071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
