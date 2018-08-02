@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4387ded9_1e158b42",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-02T16:35:17Z",
+      "side": 1,
+      "message": "nit: I\u0027d rename the states to something like draggingEndHandle/draggingRightHandle. I looked at this and I was confused and thought this means on mouse down we end the drag.",
+      "revId": "4f0211b692ec6e8fddb11ddd9df1d7cf1e8455fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
