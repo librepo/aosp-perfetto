@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4857e9fe_d2ac76f2",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-02T17:13:55Z",
+      "side": 0,
+      "message": "+100 🔥",
+      "revId": "64f2b4dce29f43d396f7be0f53245ba2a14d8881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

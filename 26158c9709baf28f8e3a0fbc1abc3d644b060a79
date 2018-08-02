@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c5f20c8_1c5bce8e",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-02T17:13:55Z",
+      "side": 1,
+      "message": "Curious: Since this function is already marked async, do we still still to use Promise\u003cBlob\u003e as return type, or could we just do Blob?",
+      "range": {
+        "startLine": 41,
+        "startChar": 48,
+        "endLine": 41,
+        "endChar": 61
+      },
+      "revId": "26158c9709baf28f8e3a0fbc1abc3d644b060a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bcab493_3eec54aa",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-02T17:13:55Z",
+      "side": 1,
+      "message": "Sigh this makes me want to use UUIDs more. I\u0027ll eventually forget to increment the next id on the next state.",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "26158c9709baf28f8e3a0fbc1abc3d644b060a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ae3dc3_ad401444",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-02T17:13:55Z",
+      "side": 1,
+      "message": "nit: Could we have these route strings as constants somewhere in common/ we can import them from?",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "26158c9709baf28f8e3a0fbc1abc3d644b060a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
