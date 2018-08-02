@@ -16,6 +16,24 @@
       "revId": "4f0211b692ec6e8fddb11ddd9df1d7cf1e8455fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6a0459a_a23da6a7",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-02T17:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4387ded9_1e158b42",
+      "revId": "4f0211b692ec6e8fddb11ddd9df1d7cf1e8455fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
