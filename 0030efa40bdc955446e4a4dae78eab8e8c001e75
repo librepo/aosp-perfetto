@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "2d79c37c_f3d377fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-02T17:55:07Z",
+      "side": 1,
+      "message": "sounds like keyboard events, maybe Add reorder track buttons or something.",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "0030efa40bdc955446e4a4dae78eab8e8c001e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c44288b6_05d3d3ec",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-02T17:55:07Z",
+      "side": 1,
+      "message": "nit: id",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 47
+      },
+      "revId": "0030efa40bdc955446e4a4dae78eab8e8c001e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73e3f2a7_98beff11",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-02T17:55:07Z",
+      "side": 1,
+      "message": "Could you add a test for this in reducer_unittest.ts please",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 22
+      },
+      "revId": "0030efa40bdc955446e4a4dae78eab8e8c001e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "746461a6_022b2dad",
         "filename": "ui/src/controller/reducer.ts",
         "patchSetId": 5
@@ -34,6 +103,23 @@
       "revId": "0030efa40bdc955446e4a4dae78eab8e8c001e75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ab80f22_9ad4bdb8",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-02T17:55:07Z",
+      "side": 1,
+      "message": "This should be throw new Error() I think, if we\u0027re hitting either of these it\u0027s a bug we want to fix.",
+      "revId": "0030efa40bdc955446e4a4dae78eab8e8c001e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
