@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "f19b0efb_d2e0fa3f",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-02T22:04:49Z",
+      "side": 1,
+      "message": "+1, async + Promise seems a bit odd, as async itself returns a promise. So this becomes effectively a Promise\u003cPromise\u003cBlob\u003e\u003e\n\nCan you just return the blob in both cases? I think is just a matter of adding an await to the last return",
+      "parentUuid": "3c5f20c8_1c5bce8e",
+      "range": {
+        "startLine": 41,
+        "startChar": 48,
+        "endLine": 41,
+        "endChar": 61
+      },
+      "revId": "26158c9709baf28f8e3a0fbc1abc3d644b060a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be55a6d4_cd525f9d",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-02T22:04:49Z",
+      "side": 1,
+      "message": "Hmm imho transition should not be async.\nIf this is async it means that your state can change, and some other state transition can happen while you are in the middle of this async.\nImho this should be\n\nfetchTrace(...).then((x) \u003d\u003e {dispatch(TraceLoaded(x)})\n\notherwise if you say cancel the loading, but then receive the trace you initially requessted, you will end up transitioning in any case in here.",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 26
+      },
+      "revId": "26158c9709baf28f8e3a0fbc1abc3d644b060a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bcab493_3eec54aa",
         "filename": "ui/src/controller/reducer.ts",
         "patchSetId": 2
