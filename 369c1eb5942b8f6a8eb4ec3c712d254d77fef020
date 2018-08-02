@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aecb2fda_22af2c08",
+        "filename": "ui/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-02T07:36:00Z",
+      "side": 1,
+      "message": "This I overdid a bit, we don\u0027t need all these weights, I think the right subset is:\n\n\u003clink href\u003d\u0027//fonts.googleapis.com/css?family\u003dRaleway:100,400|Google+Sans:100,400,500|Inconsolata|Material+Icons\u0027 rel\u003d\u0027stylesheet\u0027 type\u003d\u0027text/css\u0027\u003e",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 100
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8cb68ca_9f3b2bf3",
+        "filename": "ui/perfetto.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-02T07:36:00Z",
+      "side": 1,
+      "message": "I\u0027d also\n\noverflow: hidden;\nuser-select: none;\n-webkit-tap-highlight-color: none;\ntouch-action: none;\n\nIf we want any of thse we should enable them on the elements we care about",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3dc3c97_a9575294",
+        "filename": "ui/perfetto.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-02T07:36:00Z",
+      "side": 1,
+      "message": "use the relative one",
+      "range": {
+        "startLine": 193,
+        "startChar": 25,
+        "endLine": 193,
+        "endChar": 75
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a43905d_9c70f157",
+        "filename": "ui/perfetto.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-02T07:36:00Z",
+      "side": 1,
+      "message": "delete this",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 22
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c21015_c9c5d201",
+        "filename": "ui/src/frontend/nav.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-02T07:36:00Z",
+      "side": 1,
+      "message": "nav.ts is IMHO too generic, there can be various navs.\nHow about sidebar.ts? That should be totally unambiguous",
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd352f9_6410c7d0",
+        "filename": "ui/src/frontend/nav.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-02T07:36:00Z",
+      "side": 1,
+      "message": "I\u0027d add all the other sections, even if they are non functional right now, just for the sake of visualizing the full picture for ourselves",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42708a4_99294d0d",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-02T07:36:00Z",
+      "side": 1,
+      "message": "isn\u0027t there an innerWidth / clientWidth or similar you can use here?\nI\u0027m honestly not a fan at all about the fact that we are passing sizes as attributes of the components. Components should just adapt to their actual size, which is given by the layout.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 60
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1ce25fc_16ab9017",
+        "filename": "ui/src/frontend/pages.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-02T07:36:00Z",
+      "side": 1,
+      "message": "why this is not in css?",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
