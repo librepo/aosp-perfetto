@@ -111,6 +111,24 @@
     },
     {
       "key": {
+        "uuid": "56b289b0_09013801",
+        "filename": "ui/src/frontend/nav.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-02T18:04:40Z",
+      "side": 1,
+      "message": "I would consider just inlining this into page.ts",
+      "parentUuid": "e3c21015_c9c5d201",
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbd352f9_6410c7d0",
         "filename": "ui/src/frontend/nav.ts",
         "patchSetId": 4
