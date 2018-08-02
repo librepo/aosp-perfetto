@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d92b09ac_c3c8bccc",
+        "filename": "src/heapprofd/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-02T09:30:01Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 63
+      },
+      "revId": "5f5db08622d6cd53191787e445b7d7c61785484f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
