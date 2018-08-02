@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63a47528_6fb01be3",
+        "filename": "ui/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-02T19:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aecb2fda_22af2c08",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 100
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8cb68ca_9f3b2bf3",
         "filename": "ui/perfetto.css",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d8e490c_66404bcb",
+        "filename": "ui/perfetto.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-02T19:39:59Z",
+      "side": 1,
+      "message": "Done. It\u0027s a bit surprising to me to default disable user selection but it makes things much easier.",
+      "parentUuid": "f8cb68ca_9f3b2bf3",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1e56574d_a1e163f6",
+        "filename": "ui/perfetto.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-02T19:39:59Z",
+      "side": 1,
+      "message": "It didn\u0027t exist yet in the project, did it? I created it in the assets folder.",
+      "parentUuid": "c3dc3c97_a9575294",
+      "range": {
+        "startLine": 193,
+        "startChar": 25,
+        "endLine": 193,
+        "endChar": 75
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a43905d_9c70f157",
         "filename": "ui/perfetto.css",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c83d730_5faf25f5",
+        "filename": "ui/perfetto.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-02T19:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a43905d_9c70f157",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 22
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -129,6 +225,24 @@
     },
     {
       "key": {
+        "uuid": "5279c9dd_f930f54b",
+        "filename": "ui/src/frontend/nav.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-02T19:39:59Z",
+      "side": 1,
+      "message": "Primiano, SGTM, done. Hector, this file is quite large after adding all the links. Leave it separate now?",
+      "parentUuid": "56b289b0_09013801",
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbd352f9_6410c7d0",
         "filename": "ui/src/frontend/nav.ts",
         "patchSetId": 4
@@ -152,6 +266,30 @@
     },
     {
       "key": {
+        "uuid": "33c6dc08_57ff5098",
+        "filename": "ui/src/frontend/nav.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-02T19:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd352f9_6410c7d0",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b42708a4_99294d0d",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 4
@@ -163,6 +301,30 @@
       "writtenOn": "2018-08-02T07:36:00Z",
       "side": 1,
       "message": "isn\u0027t there an innerWidth / clientWidth or similar you can use here?\nI\u0027m honestly not a fan at all about the fact that we are passing sizes as attributes of the components. Components should just adapt to their actual size, which is given by the layout.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 60
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7abb16c8_506847a0",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-02T19:39:59Z",
+      "side": 1,
+      "message": "I think that\u0027s a good idea in most cases. But I think that\u0027s better done in a separate CL.",
+      "parentUuid": "b42708a4_99294d0d",
       "range": {
         "startLine": 30,
         "startChar": 8,
@@ -195,6 +357,30 @@
       "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14f8f872_9b16a631",
+        "filename": "ui/src/frontend/pages.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-02T19:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1ce25fc_16ab9017",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
