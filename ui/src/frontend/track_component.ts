@@ -14,8 +14,10 @@
 
 import * as m from 'mithril';
 
+import {moveTrack} from '../common/actions';
 import {TrackState} from '../common/state';
 
+import {quietDispatch} from './mithril_helpers';
 import {Milliseconds, TimeScale} from './time_scale';
 import {Track} from './track';
 import {trackRegistry} from './track_registry';
@@ -27,7 +29,7 @@ export const TrackComponent = {
     // want to load a track implementation on demand, we should not rely here on
     // the fact that the track is already registered. We should show some
     // default content until a track implementation is found.
-    const trackCreator = trackRegistry.get(attrs.trackState.type);
+    const trackCreator = trackRegistry.get(attrs.trackState.kind);
     this.track = trackCreator.create(attrs.trackState);
   },
 
@@ -64,7 +66,18 @@ export const TrackComponent = {
           },
           m('h1',
             {style: {margin: 0, 'font-size': '1.5em'}},
-            attrs.trackState.kind)),
+            attrs.trackState.name),
+          m('.reorder-icons',
+            m(TrackMoveButton, {
+              direction: 'up',
+              trackId: attrs.trackState.id,
+              top: 10,
+            }),
+            m(TrackMoveButton, {
+              direction: 'down',
+              trackId: attrs.trackState.id,
+              top: 40,
+            }))),
         m('.track-content',
           {
             style: {
@@ -86,7 +99,7 @@ export const TrackComponent = {
                 background: '#aca'
               }
             },
-            attrs.trackState.kind + ' DOM Content')));
+            attrs.trackState.name + ' DOM Content')));
   },
 
   onupdate({attrs}) {
@@ -109,3 +122,36 @@ export const TrackComponent = {
 },
                               // TODO(dproy): Fix formatter. This is ridiculous.
                               {track: Track}>;
+
+const TrackMoveButton = {
+  view({attrs}) {
+    const content = attrs.direction === 'up' ? '⇧' : '⇩';
+    return m(
+        'button',
+        {
+          onclick: quietDispatch(moveTrack(attrs.trackId, attrs.direction)),
+          style: {
+            position: 'absolute',
+            right: '10px',
+            top: `${attrs.top}px`,
+            color: '#fff',
+            'font-weight': 'bold',
+            'text-align': 'center',
+            cursor: 'pointer',
+            background: '#ced0e7',
+            'border-radius': '12px',
+            display: 'block',
+            width: '24px',
+            height: '24px',
+            border: 'none',
+            outline: 'none',
+          }
+        },
+        content);
+  }
+} as m.Component<{
+  direction: 'up' | 'down',
+  trackId: string,
+  top: number,
+},
+                        {}>;
