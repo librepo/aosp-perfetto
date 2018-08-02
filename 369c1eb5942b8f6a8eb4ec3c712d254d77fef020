@@ -337,6 +337,30 @@
     },
     {
       "key": {
+        "uuid": "6c4de113_fd72c033",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-02T20:47:52Z",
+      "side": 1,
+      "message": "(also, timeScale is not a component).",
+      "parentUuid": "7abb16c8_506847a0",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 60
+      },
+      "revId": "369c1eb5942b8f6a8eb4ec3c712d254d77fef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1ce25fc_16ab9017",
         "filename": "ui/src/frontend/pages.ts",
         "patchSetId": 4
