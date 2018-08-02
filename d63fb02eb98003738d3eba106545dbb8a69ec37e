@@ -164,6 +164,30 @@
       "revId": "d63fb02eb98003738d3eba106545dbb8a69ec37e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dbc8306_ebf207b6",
+        "filename": "src/heapprofd/record_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-02T09:26:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "906d5df4_f319ddcf",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "d63fb02eb98003738d3eba106545dbb8a69ec37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
