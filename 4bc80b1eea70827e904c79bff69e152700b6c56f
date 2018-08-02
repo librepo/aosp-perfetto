@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "410cceb3_9d61ff28",
+        "filename": "ui/src/frontend/track_component.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-02T17:13:21Z",
+      "side": 1,
+      "message": "I feel like we are spreading the position and offsetrect information of tracks too much. We have the track height everywhere, we have the track position on canvas here, we have the trackYstart in the top level, we have the offsetLeft in the top level, and more. How about we create a TrackPositionHelper or similar as a central place to handle all track position and size information?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 1
+      },
+      "revId": "4bc80b1eea70827e904c79bff69e152700b6c56f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
