@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d4f2903_92fd7107",
+        "filename": "ui/src/frontend/drag_gesture_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-03T23:32:05Z",
+      "side": 1,
+      "message": "I\u0027d probably pass a struct here like:\n{\n  absX, absY           // absolute coords\n  relX, relY,    // relative to the mousedown\n  deltaX, deltaY // delta from last mouseMove\n}\n\nso the client can pick what they want and you don\u0027t have to do your own tracking in the other class",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "4f2de42d62227f8595272ec3d68b706c56a7903e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1dd8e3f_4f9bf492",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-03T23:32:05Z",
+      "side": 1,
+      "message": "i\u0027d probably do this math in the gesture handler and use deltaX/Y here",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "4f2de42d62227f8595272ec3d68b706c56a7903e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
