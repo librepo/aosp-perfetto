@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "970e1430_06cbc3c0",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-03T14:59:02Z",
+      "side": 1,
+      "message": "Ah you\u0027re right, we don\u0027t need it any more after this change. Good catch! Done.",
+      "parentUuid": "2dd0cede_311e4a31",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "fe1691d77fad023b374da85603a1bac9fecdc58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39b01221_20a5987e",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 5
@@ -57,6 +81,24 @@
       "revId": "fe1691d77fad023b374da85603a1bac9fecdc58d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "868fe692_57fd9226",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-03T14:59:02Z",
+      "side": 1,
+      "message": "Sounds good. Thanks for looking into this!",
+      "parentUuid": "5905f528_45db2c7c",
+      "revId": "fe1691d77fad023b374da85603a1bac9fecdc58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -107,6 +149,30 @@
     },
     {
       "key": {
+        "uuid": "ad3c994a_e5b5b896",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-03T14:59:02Z",
+      "side": 1,
+      "message": "As discussed, we won\u0027t need to know the element sizes much any more once we mostly just use canvas drawing as opposed to DOM. We\u0027ll figure that out in a future CL?",
+      "parentUuid": "1119a1a5_56ec38dd",
+      "range": {
+        "startLine": 40,
+        "startChar": 79,
+        "endLine": 40,
+        "endChar": 80
+      },
+      "revId": "fe1691d77fad023b374da85603a1bac9fecdc58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6987d13_cab593a3",
         "filename": "ui/src/frontend/track_position_helper.ts",
         "patchSetId": 5
@@ -124,6 +190,24 @@
     },
     {
       "key": {
+        "uuid": "14e04f5d_21fa079d",
+        "filename": "ui/src/frontend/track_position_helper.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-03T14:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6987d13_cab593a3",
+      "revId": "fe1691d77fad023b374da85603a1bac9fecdc58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f8b547e_f52ad7cb",
         "filename": "ui/src/frontend/track_position_helper.ts",
         "patchSetId": 5
@@ -138,6 +222,24 @@
       "revId": "fe1691d77fad023b374da85603a1bac9fecdc58d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dfd99ca_2f58bcfe",
+        "filename": "ui/src/frontend/track_position_helper.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1320214
+      },
+      "writtenOn": "2018-08-03T14:59:02Z",
+      "side": 1,
+      "message": "Just exported the TRACK_SHELL_WIDTH constant from track_component for now.",
+      "parentUuid": "9f8b547e_f52ad7cb",
+      "revId": "fe1691d77fad023b374da85603a1bac9fecdc58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
