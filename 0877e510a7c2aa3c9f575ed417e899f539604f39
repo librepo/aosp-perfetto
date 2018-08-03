@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fec5104e_c9755c64",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-08-03T12:57:15Z",
+      "side": 1,
+      "message": "For now I think this is fine but in the long run that makes sense.",
+      "parentUuid": "25c9d32c_df24600a",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "0877e510a7c2aa3c9f575ed417e899f539604f39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0400cddb_3e1335df",
         "filename": "tools/install-build-deps",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-03T12:27:51Z",
       "side": 1,
       "message": "Or maybe this should be test_data?",
+      "range": {
+        "startLine": 149,
+        "startChar": 15,
+        "endLine": 149,
+        "endChar": 29
+      },
+      "revId": "0877e510a7c2aa3c9f575ed417e899f539604f39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03be039_b262dcfe",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-08-03T12:57:15Z",
+      "side": 1,
+      "message": "I prefer test_data. That way we can also add in any other test data here.",
+      "parentUuid": "0400cddb_3e1335df",
       "range": {
         "startLine": 149,
         "startChar": 15,
