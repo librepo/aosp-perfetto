@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7bf5b2c3_8ffdacc4",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-03T13:19:34Z",
+      "side": 1,
+      "message": "aaaa I thought that in TS you just write \"async : Foo\" and is implicitly Promise\u003cFoo\u003e, instead it\u0027s explicit.",
+      "parentUuid": "14d9b01e_05073563",
+      "range": {
+        "startLine": 41,
+        "startChar": 48,
+        "endLine": 41,
+        "endChar": 61
+      },
+      "revId": "26158c9709baf28f8e3a0fbc1abc3d644b060a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be55a6d4_cd525f9d",
         "filename": "ui/src/controller/index.ts",
         "patchSetId": 2
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "Yeah we should fix this somehow.\nLet\u0027s discuss offline, plumbing this via the state sounds painful and low utility.\nI won\u0027t fix this in this CL since the method is already async.",
       "parentUuid": "be55a6d4_cd525f9d",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 26
+      },
+      "revId": "26158c9709baf28f8e3a0fbc1abc3d644b060a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebbf0a2d_e82b3c84",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-03T13:19:34Z",
+      "side": 1,
+      "message": "yeah sure, let\u0027s deal with this in a followup",
+      "parentUuid": "61cbf37b_a142b424",
       "range": {
         "startLine": 73,
         "startChar": 20,
