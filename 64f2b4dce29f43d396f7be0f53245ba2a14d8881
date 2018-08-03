@@ -16,6 +16,24 @@
       "revId": "64f2b4dce29f43d396f7be0f53245ba2a14d8881",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e0cea4b_efa432a9",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-03T12:24:00Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "4857e9fe_d2ac76f2",
+      "revId": "64f2b4dce29f43d396f7be0f53245ba2a14d8881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

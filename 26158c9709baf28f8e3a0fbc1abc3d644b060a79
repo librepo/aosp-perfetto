@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "14d9b01e_05073563",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-03T12:24:00Z",
+      "side": 1,
+      "message": "- The async so the type of an async function must be Promise\u003cT\u003e [1]\n  So this is Promise\u003cBlob\u003e not Promise\u003cPromise\u003cBlob\u003e\u003e.\n\n- return await foo(); is an presubmit error (as the await doesn\u0027t do anything)[2] as\n  async functions automatically wrap plain return values in Promises.\n\n(So the return Promise.resolve(source); can just be return source; which I fixed).\n\n[1]:\n../../ui/src/controller/index.ts(41,49): error TS1064: The return type of an async function or method must be the global Promise\u003cT\u003e type.\n\n\n[2]:\nUnnecessary \u0027await\u0027. (no-return-await)\n  44 |   }\n  45 |   const repsonse \u003d await fetch(source);\n\u003e 46 |   return await repsonse.blob();\n     |         ^\n  47 | }\n  48 | \n  49 | type EngineControllerState \u003d \u0027init\u0027|\u0027waiting_for_file\u0027|\u0027loading\u0027|\u0027ready\u0027;",
+      "parentUuid": "f19b0efb_d2e0fa3f",
+      "range": {
+        "startLine": 41,
+        "startChar": 48,
+        "endLine": 41,
+        "endChar": 61
+      },
+      "revId": "26158c9709baf28f8e3a0fbc1abc3d644b060a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be55a6d4_cd525f9d",
         "filename": "ui/src/controller/index.ts",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "writtenOn": "2018-08-02T22:04:49Z",
       "side": 1,
       "message": "Hmm imho transition should not be async.\nIf this is async it means that your state can change, and some other state transition can happen while you are in the middle of this async.\nImho this should be\n\nfetchTrace(...).then((x) \u003d\u003e {dispatch(TraceLoaded(x)})\n\notherwise if you say cancel the loading, but then receive the trace you initially requessted, you will end up transitioning in any case in here.",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 26
+      },
+      "revId": "26158c9709baf28f8e3a0fbc1abc3d644b060a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61cbf37b_a142b424",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-03T12:24:00Z",
+      "side": 1,
+      "message": "Yeah we should fix this somehow.\nLet\u0027s discuss offline, plumbing this via the state sounds painful and low utility.\nI won\u0027t fix this in this CL since the method is already async.",
+      "parentUuid": "be55a6d4_cd525f9d",
       "range": {
         "startLine": 73,
         "startChar": 20,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "276c3c1a_80fa3d1d",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-03T12:24:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2bcab493_3eec54aa",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "26158c9709baf28f8e3a0fbc1abc3d644b060a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84ae3dc3_ad401444",
         "filename": "ui/src/controller/reducer.ts",
         "patchSetId": 2
@@ -106,6 +178,30 @@
       "writtenOn": "2018-08-02T17:13:55Z",
       "side": 1,
       "message": "nit: Could we have these route strings as constants somewhere in common/ we can import them from?",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "26158c9709baf28f8e3a0fbc1abc3d644b060a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb8a329a_a038928f",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-03T12:24:00Z",
+      "side": 1,
+      "message": "I will do in a follow up.",
+      "parentUuid": "84ae3dc3_ad401444",
       "range": {
         "startLine": 35,
         "startChar": 24,
