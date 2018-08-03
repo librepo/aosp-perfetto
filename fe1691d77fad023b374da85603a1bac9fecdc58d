@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "5905f528_45db2c7c",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-03T00:27:06Z",
+      "side": 1,
+      "message": "Nevermind I did, and there are lots of synchronous layouts, even on the horizontal scrolling. No need to block on this for this CL because I don\u0027t have a solution for you, but we should figure out either (a) if we can avoid invalidating the layout, or (b) if we can\u0027t avoid layouts, then not call getBoundingClientRect() on every on update",
+      "parentUuid": "39b01221_20a5987e",
+      "revId": "fe1691d77fad023b374da85603a1bac9fecdc58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa73d0bc_30ed7093",
         "filename": "ui/src/frontend/overview_timeline.ts",
         "patchSetId": 5
@@ -53,6 +71,30 @@
       "writtenOn": "2018-08-02T23:24:56Z",
       "side": 1,
       "message": "shouldn\u0027t we trigger a redraw after this?\nI was discussing this with Hector jsut today, I think the following will happen here:\n\n1) view() is called inthe first place. No dom exists, so you can\u0027t possibly know any width. You\u0027ll create vdom elements here (thankfully they don\u0027t depend on width anymore)\n2) The actual dom elements will be created from the vdom\n3) oncreate will be called\n\nso at this point the timeScale is set to the right value, but the dom doesn\u0027t reflect it.\ndon\u0027t we need to kick a redraw after this point? but then how do we avoid loops?\n\nWhat I was proposing to hector was the following.\nIMHO there are only two cases in which the width changes and we need to re-render because of that:\n1) When the component is created (oncreate is perfect for that)\n2) When the dom element is resized. This one should use ResizeObserver (and if we want to be neat fall back on listening for the whole window.onresize for other browsers).\n\nWhat I\u0027d do here is creating a helper class (this seems a genera problem) that works as follows:\n\nIn the component, like this, you simply do\noncreate(vnode) {\n  this.redrawOnResize \u003d new RedrawOnResize(this, vnode.dom)\n}\n\nthen:\nclass RedrawOnResize {\n  ctor(component, dom) {\n    this.dom \u003d dom;\n    this.component \u003d component;\n    // Since this is called from oncreate, kick in the first redraw immediately.\n    component.redraw();\n    if (window.ResizeObserver) {\n       this.obs \u003d new ResizeObserver(component.redraw.bind(component));\n       this.obs.observe(dom);\n    } else {\n      // you have to remember to remove this, maybe using the MutationObserver?\n      // maybe let\u0027s not care about this for now\n      document.body.addEventListener(\u0027resize\u0027, component.redraw.bind(component)));\n    }\n  }\n}\n\nWDYT?",
+      "range": {
+        "startLine": 40,
+        "startChar": 79,
+        "endLine": 40,
+        "endChar": 80
+      },
+      "revId": "fe1691d77fad023b374da85603a1bac9fecdc58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1119a1a5_56ec38dd",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-03T00:27:06Z",
+      "side": 1,
+      "message": "+1 something like RedrawOnResize. Encapsulates the resize observer adding and removing logic nicely.\n\nI really dislike the fact that we have to call redraw multiple times. I don\u0027t like the fact that the same state can generate two different things on two different redraws. But I\u0027ve realized doing this properly is way too hard and will introduce too much complexity for benefits I don\u0027t understand other than it\u0027s theoretically pleasing.",
+      "parentUuid": "aa73d0bc_30ed7093",
       "range": {
         "startLine": 40,
         "startChar": 79,
