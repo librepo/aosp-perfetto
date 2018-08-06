@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "154b52f6_c3238b6d",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "Is this syntax or just a left over comment?",
+      "range": {
+        "startLine": 18,
+        "startChar": 22,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d60002a_cd425432",
+        "filename": "ui/src/assets/topbar.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "nit: left over?",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ca3b0f_b0f2c06c",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "nit: Url to match the stuff named CpuX",
+      "range": {
+        "startLine": 17,
+        "startChar": 29,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb569b43_a6a4fcfa",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "Ah, we both did a clean up here. https://android-review.googlesource.com/c/platform/external/perfetto/+/726296 \nshould have realised.",
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce6344af_d9574cd6",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "This is done already in OPEN_TRACE_FROM_URL I think",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e77033_cf68186a",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "We should make this global, otherwise we\u0027re dropping the expanded state on the floor on page navigations.",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7fdc205_33607ad0",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "We shouldn\u0027t use m.route.link because of our controller thread situation, we should always dispatch a navigation action instead",
+      "range": {
+        "startLine": 114,
+        "startChar": 39,
+        "endLine": 114,
+        "endChar": 51
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "979ecfec_07755779",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "this should be quietDispatch(onInputElementFileSelectionChanged) to avoid double redraws",
+      "range": {
+        "startLine": 131,
+        "startChar": 41,
+        "endLine": 131,
+        "endChar": 75
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f9cbff2_bed0f96c",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "You could put this method on the component and avoid passing a ref to the state.",
+      "range": {
+        "startLine": 27,
+        "startChar": 42,
+        "endLine": 27,
+        "endChar": 61
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc4b598_ad1a7cb7",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "This will be handled automatically for you if you use the {onkeydown: ...} syntax below.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 15
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09b5cc57_1b7f5452",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "This will be handled automatically for you if you use the {onkeyup: ...} syntax below.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c43b29_d6504cb3",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "nit: I think these can go below: e.g.\n\nm(\u0027input[...]\u0027, {onblur: clearOmniboxResults, onkeydown: ..})",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 72
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e7b2a0_0e023c55",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "nit: this.mode",
+      "range": {
+        "startLine": 96,
+        "startChar": 24,
+        "endLine": 96,
+        "endChar": 35
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e9cbb1e_c2745a28",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "nit: think this can also be written:\nm(\u0027.omnibox\u0027, {class: (commandMode \u003d\u003d\u003d command) \u0026\u0026 \u0027.command-mode\u0027})\nwhich might be nicer",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 56
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e13f48e6_2d34c9fb",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "nit: this can also be written:\nm(\u0027input[type\u003dtext]\u0027, {placeholder: this.mode});\nwhich might be nicer",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 76
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90448709_b45bd7d3",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "nit: this.mode",
+      "range": {
+        "startLine": 99,
+        "startChar": 54,
+        "endLine": 99,
+        "endChar": 65
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43d8b85a_5649871f",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T13:32:54Z",
+      "side": 1,
+      "message": "nit: you can omit the type prams if they are both the defaults",
+      "range": {
+        "startLine": 103,
+        "startChar": 32,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "4a4e8d294c90e89256632b2fc6a1b5c9fc809be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
