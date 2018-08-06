@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b0cc04d_7b4ff4f8",
+        "filename": "src/ipc/unix_socket.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T08:50:21Z",
+      "side": 1,
+      "message": "just checking you actually wanted this change as it seems unrelated.",
+      "range": {
+        "startLine": 346,
+        "startChar": 20,
+        "endLine": 346,
+        "endChar": 46
+      },
+      "revId": "de162ffecd764b881615f7f637df8d14b4c5d627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd85e3b7_1cf873f2",
+        "filename": "src/trace_processor/trace_processor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T08:50:21Z",
+      "side": 1,
+      "message": "yay error messages!",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 42
+      },
+      "revId": "de162ffecd764b881615f7f637df8d14b4c5d627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49e0c45c_f052b3d0",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T08:50:21Z",
+      "side": 1,
+      "message": "We should unify this impl and the one in https://android-review.googlesource.com/c/platform/external/perfetto/+/723245",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 4
+      },
+      "revId": "de162ffecd764b881615f7f637df8d14b4c5d627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
