@@ -48,6 +48,8 @@ void TraceProcessor::LoadTrace(BlobReader* reader,
   LoadTraceChunk(callback);
 }
 
+TraceProcessor::~TraceProcessor() = default;
+
 void TraceProcessor::ExecuteQuery(
     const protos::RawQueryArgs& args,
     std::function<void(protos::RawQueryResult)> callback) {

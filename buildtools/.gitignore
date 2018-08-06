@@ -16,3 +16,4 @@ ndk/
 nodejs/
 protobuf/
 sqlite/
+test_data/
