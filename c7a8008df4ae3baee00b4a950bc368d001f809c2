@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d34297dd_63655ba8",
+        "filename": "src/trace_processor/file_reader.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-06T10:43:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "c7a8008df4ae3baee00b4a950bc368d001f809c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
