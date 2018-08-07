@@ -16,6 +16,24 @@
       "revId": "166db02bdcbe5692983a455ee762691b89e93293",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b6f539_eef2c506",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-07T13:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aa0dff5_6117f800",
+      "revId": "166db02bdcbe5692983a455ee762691b89e93293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
