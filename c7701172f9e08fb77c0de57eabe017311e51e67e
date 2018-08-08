@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b6773c7_2eaa7515",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T08:31:08Z",
+      "side": 1,
+      "message": "startPx \u003d Math.min(Math.max(0, startPx), this.width);\nendPx \u003d Math.min(Math.max(0, endPx), this.width);\n\nIt\u0027s as readable (if not more) and takes only 2 lines instead of 12 ;)",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 113,
+        "endChar": 7
+      },
+      "revId": "c7701172f9e08fb77c0de57eabe017311e51e67e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
