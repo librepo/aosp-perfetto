@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2b3cf29_a4a8aa2a",
+        "filename": "buildtools/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T10:21:32Z",
+      "side": 1,
+      "message": "can you call this android-libcore? \"core\" is a very mysterious name",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 5
+      },
+      "revId": "475bd7e2d47df4dc362d73b103aab9220301982b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee50044b_74488bd4",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T10:21:32Z",
+      "side": 1,
+      "message": "nit: libunwindstack",
+      "range": {
+        "startLine": 51,
+        "startChar": 27,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "475bd7e2d47df4dc362d73b103aab9220301982b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f9c99ca_b09c83e5",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T10:21:32Z",
+      "side": 1,
+      "message": "FWIW chromium uses\n    \"_7ZIP_ST\",\n    \"_7Z_NO_METHODS_FILTERS\",\n    \"_LZMA_PROB32\",\n\nwhatever it does, I\u0027d probably match that :)",
+      "range": {
+        "startLine": 613,
+        "startChar": 15,
+        "endLine": 613,
+        "endChar": 23
+      },
+      "revId": "475bd7e2d47df4dc362d73b103aab9220301982b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f870672_70d08cae",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T10:21:32Z",
+      "side": 1,
+      "message": "yup, perfect :)",
+      "range": {
+        "startLine": 712,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 40
+      },
+      "revId": "475bd7e2d47df4dc362d73b103aab9220301982b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f85c21_b8998e8b",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T10:21:32Z",
+      "side": 1,
+      "message": "add a comment, saying that these are deps for libunwindstack, used by src/profiling",
+      "revId": "475bd7e2d47df4dc362d73b103aab9220301982b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
