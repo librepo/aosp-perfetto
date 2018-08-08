@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4e91f37_50eab3ab",
+        "filename": "src/trace_processor/json_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-08-08T09:49:28Z",
+      "side": 1,
+      "message": "nit: Make this a named constant?",
+      "range": {
+        "startLine": 136,
+        "startChar": 26,
+        "endLine": 136,
+        "endChar": 30
+      },
+      "revId": "3c2d25be3d26c7427651797e8d89d043f440165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76f2dfc5_54d00c9d",
+        "filename": "src/trace_processor/json_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-08-08T09:49:28Z",
+      "side": 1,
+      "message": "nit: Add spaces around \"\u0026\"",
+      "range": {
+        "startLine": 220,
+        "startChar": 60,
+        "endLine": 220,
+        "endChar": 65
+      },
+      "revId": "3c2d25be3d26c7427651797e8d89d043f440165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a1f5b4_4c11054d",
+        "filename": "src/trace_processor/json_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-08-08T09:49:28Z",
+      "side": 1,
+      "message": "sizeof(StringId)?",
+      "range": {
+        "startLine": 222,
+        "startChar": 66,
+        "endLine": 222,
+        "endChar": 74
+      },
+      "revId": "3c2d25be3d26c7427651797e8d89d043f440165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "666ec7df_94968d03",
+        "filename": "src/trace_processor/json_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-08-08T09:49:28Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 225,
+        "startChar": 49,
+        "endLine": 225,
+        "endChar": 50
+      },
+      "revId": "3c2d25be3d26c7427651797e8d89d043f440165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
