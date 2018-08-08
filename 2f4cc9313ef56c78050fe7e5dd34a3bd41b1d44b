@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "248ef131_73194a36",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T10:13:58Z",
+      "side": 1,
+      "message": "we should have \nbase::test_utils::OpenTestDataFile(\"test/data/...\")\n\nwhich internally:\n- checks if getenv(\"TEST_DATA_ROOT\") is set\n- if it\u0027s not set, it assumes you are in out/xxx, so it goes two levels up form the current executable (stat(/proc/self/exe) on linux, _NSGetExecutablePath on mac",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "2f4cc9313ef56c78050fe7e5dd34a3bd41b1d44b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76d37371_e5f69285",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T10:13:58Z",
+      "side": 1,
+      "message": "name it with the timestamp, like test-data-20180808.zip, so that the next time we update it we don\u0027t call it xxx-2 .zip :)",
+      "range": {
+        "startLine": 150,
+        "startChar": 58,
+        "endLine": 150,
+        "endChar": 59
+      },
+      "revId": "2f4cc9313ef56c78050fe7e5dd34a3bd41b1d44b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
