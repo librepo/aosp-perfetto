@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3ed27cfd_c28aea1b",
+        "filename": "buildtools/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-08T10:34:22Z",
+      "side": 1,
+      "message": "Done in follow up.",
+      "parentUuid": "d2b3cf29_a4a8aa2a",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 5
+      },
+      "revId": "475bd7e2d47df4dc362d73b103aab9220301982b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee50044b_74488bd4",
         "filename": "buildtools/BUILD.gn",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "475bd7e2d47df4dc362d73b103aab9220301982b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd807b16_aef3a45a",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-08T10:34:22Z",
+      "side": 1,
+      "message": "Done in follow up.",
+      "parentUuid": "ee50044b_74488bd4",
+      "range": {
+        "startLine": 51,
+        "startChar": 27,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "475bd7e2d47df4dc362d73b103aab9220301982b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a2ce5526_9d3ebeef",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-08T10:34:22Z",
+      "side": 1,
+      "message": "I matched the ones Android uses. I think that\u0027s more appropriate as we are building the one from the Android tree, for Android.",
+      "parentUuid": "9f9c99ca_b09c83e5",
+      "range": {
+        "startLine": 613,
+        "startChar": 15,
+        "endLine": 613,
+        "endChar": 23
+      },
+      "revId": "475bd7e2d47df4dc362d73b103aab9220301982b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f870672_70d08cae",
         "filename": "buildtools/BUILD.gn",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "708eeea6_48375015",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-08T10:34:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f870672_70d08cae",
+      "range": {
+        "startLine": 712,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 40
+      },
+      "revId": "475bd7e2d47df4dc362d73b103aab9220301982b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52f85c21_b8998e8b",
         "filename": "tools/install-build-deps",
         "patchSetId": 1
@@ -108,6 +204,24 @@
       "revId": "475bd7e2d47df4dc362d73b103aab9220301982b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e1b99f_83688df9",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-08T10:34:22Z",
+      "side": 1,
+      "message": "Done in follow up.",
+      "parentUuid": "52f85c21_b8998e8b",
+      "revId": "475bd7e2d47df4dc362d73b103aab9220301982b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
