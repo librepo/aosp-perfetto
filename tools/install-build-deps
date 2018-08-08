@@ -152,6 +152,13 @@ BUILD_DEPS_HOST = [
    '3219e26f2e249bb46b7d688478208c7ec138fea4',
    'all'
   ),
+
+  # Example traces for regression tests.
+  ('buildtools/test_data.zip',
+   'https://storage.googleapis.com/perfetto/test-data-20180808.zip',
+   'hector needs to upload this',
+   'all',
+  ),
 ]
 
 # Dependencies required to build Android code.
