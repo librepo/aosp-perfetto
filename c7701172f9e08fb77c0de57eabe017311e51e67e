@@ -46,6 +46,30 @@
       "revId": "c7701172f9e08fb77c0de57eabe017311e51e67e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3799a190_2cd47c61",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T19:18:07Z",
+      "side": 1,
+      "message": "maybe I got used, but everytime I see a min(max(..,..),..) my brain short circuits into a :\n\"ah this is a clamp(min, x, max) and it\u0027s just sad that in 2018 no language has a builtin for that\"",
+      "parentUuid": "fd0c708c_c8619457",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 113,
+        "endChar": 7
+      },
+      "revId": "c7701172f9e08fb77c0de57eabe017311e51e67e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
