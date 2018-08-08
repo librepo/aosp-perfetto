@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6986b681_9b4c96b0",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T19:01:23Z",
+      "side": 1,
+      "message": "add a comment or name better? this is a little bit generic :)",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec91b94_793228cf",
+        "filename": "ui/src/frontend/light_redrawer.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T19:01:23Z",
+      "side": 1,
+      "message": "why not calling this RafScheduler? imho gives more hints about what it does than \"light redrawer\".",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82de450f_29192d27",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T19:01:23Z",
+      "side": 1,
+      "message": "this seems to be called only by updateDimensionsFromDom, can this be inlined in there? splitting the function (unless you are going to use it somewhere else in an upcoming cl) seems to just add layers that hurt code readability.",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11d537cc_7c36d5a7",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T19:01:23Z",
+      "side": 1,
+      "message": "PanelState? PanelStruct sounds a bit too c++y :)",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82698b32_53d57f3c",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T19:01:23Z",
+      "side": 1,
+      "message": "iirc everything is overflow:hidden by default in the top level css rule",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 27
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6296c9c3_c4cd649d",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T19:01:23Z",
+      "side": 1,
+      "message": "out of curiosity, given then the panels are just going to be laid out one after the other, can they just be the (default) position:static  ?",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "199e2d53_b35bce7a",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T19:01:23Z",
+      "side": 1,
+      "message": "isn\u0027t this handled by mithril by virtu of not keping re-adding the panelComponents?",
+      "range": {
+        "startLine": 195,
+        "startChar": 5,
+        "endLine": 195,
+        "endChar": 35
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a77fd1_21a99913",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T19:01:23Z",
+      "side": 1,
+      "message": "I think this is solving the problem at the wrong layer (especially when you touch the state from th frontend, which will be clobbered the next time the controller sends a new state).\nI think here you are just trying to get around the fact that the controller speaks about \"tracks\" and you want panels here.\n\nI think the right thing to do, in the next cls, is just fixing that (the controller knows about panels), so you don\u0027t need to create this shadow track-to-panel map.\nFor the moment, in this cl, just assume \"1 track in the state\" \u003d\u003d \"1 panel here\" and get rid of this extra map.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 0
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7911ffd0_8311b119",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T19:01:23Z",
+      "side": 1,
+      "message": "can this be in the css?",
+      "range": {
+        "startLine": 251,
+        "startChar": 13,
+        "endLine": 251,
+        "endChar": 41
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de0200a4_54805766",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T19:01:23Z",
+      "side": 1,
+      "message": "can this be in the css?",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a486f515_4fe2f635",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-08T19:01:23Z",
+      "side": 1,
+      "message": "you did :)",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
