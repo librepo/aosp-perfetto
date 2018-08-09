@@ -140,6 +140,29 @@
     },
     {
       "key": {
+        "uuid": "7860c483_6cf88c2c",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-09T10:23:12Z",
+      "side": 1,
+      "message": "How come we do this? It is safe to directly read getBoundingClientRect from oncreate/onupdate",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 53
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "199e2d53_b35bce7a",
         "filename": "ui/src/frontend/scrolling_panel_container.ts",
         "patchSetId": 11
@@ -249,6 +272,23 @@
         "endLine": 86,
         "endChar": 43
       },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17cf1caa_52c927a9",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-09T10:23:12Z",
+      "side": 1,
+      "message": "I think this ctx.save()/ctx.restore() is not needed. We already do a save/restore when preparing the clip. We should avoid depending on this code existing in every panel.",
       "revId": "37a39d5570345143600b75f26caa3799a712af30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
