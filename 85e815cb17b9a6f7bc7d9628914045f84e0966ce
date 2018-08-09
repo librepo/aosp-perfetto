@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6000e285_261ce030",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T00:06:22Z",
+      "side": 1,
+      "message": "this seems redundant, afaik e.target should always be set",
+      "range": {
+        "startLine": 47,
+        "startChar": 33,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "85e815cb17b9a6f7bc7d9628914045f84e0966ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "626e1e67_3baa5907",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T00:06:22Z",
+      "side": 1,
+      "message": "why do you attach the event to the outer element (.timeline-content) and here check that you are within the inner one (.brushes)? If you just attach to .brushes you don\u0027t need this check, as the browser wouldn\u0027t possibly fire it outside",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 48,
+        "endChar": 55
+      },
+      "revId": "85e815cb17b9a6f7bc7d9628914045f84e0966ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "679cec6d_baf5765d",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T00:06:22Z",
+      "side": 1,
+      "message": "layerX/Y seems to be an un-specced / undocumented api. can we really depend on that?",
+      "range": {
+        "startLine": 51,
+        "startChar": 18,
+        "endLine": 51,
+        "endChar": 24
+      },
+      "revId": "85e815cb17b9a6f7bc7d9628914045f84e0966ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37b6daee_b56effce",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T00:06:22Z",
+      "side": 1,
+      "message": "why don\u0027t you query the inner element instead of doing this reverse math that needs to be kept in sync with the css?",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 42
+      },
+      "revId": "85e815cb17b9a6f7bc7d9628914045f84e0966ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "344373e2_2638a03e",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T00:06:22Z",
+      "side": 1,
+      "message": "why don\u0027t you just repaint the latest queryResponse, these double checks are very hard to reason about, seems you are optimizing for painting the canvas just once. Don\u0027t think really matters, in a while this will be part of the container canvas and be painted all the times whenever we need a redraw of the canvas.\n\nAlso feels like you are always putting the response in one fixed slot of the state, but then keep checking to see if that matches the right trace. It seems the clean thing to do is putting the response in a non-fixed key that matches the trace id, so you can drop this check here.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 63
+      },
+      "revId": "85e815cb17b9a6f7bc7d9628914045f84e0966ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b97b6d_c46b1322",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T00:06:22Z",
+      "side": 1,
+      "message": "math.round(...) ?",
+      "range": {
+        "startLine": 105,
+        "startChar": 19,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "85e815cb17b9a6f7bc7d9628914045f84e0966ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d04896_cc979c53",
+        "filename": "ui/src/frontend/overview_timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T00:06:22Z",
+      "side": 1,
+      "message": "+units suffix",
+      "range": {
+        "startLine": 108,
+        "startChar": 16,
+        "endLine": 108,
+        "endChar": 20
+      },
+      "revId": "85e815cb17b9a6f7bc7d9628914045f84e0966ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "970270c1_33328754",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T00:06:22Z",
+      "side": 1,
+      "message": "this one seems really overkill. you put the response in a fixed bit of the state and later check that it matches the trace. IMHO instead you should just put the response in a different key, like \"overview-data-$trace-id\", and generate a trace id on the controller side every time you open a trace (hash of the contents or a randomly genrated id)",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "85e815cb17b9a6f7bc7d9628914045f84e0966ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cea82cb_92481411",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T00:06:22Z",
+      "side": 1,
+      "message": "drop this",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 54
+      },
+      "revId": "85e815cb17b9a6f7bc7d9628914045f84e0966ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e16fafb_a54f0e0c",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T00:06:22Z",
+      "side": 1,
+      "message": "add a TODO, we should check/uniform the time units here",
+      "range": {
+        "startLine": 155,
+        "startChar": 29,
+        "endLine": 155,
+        "endChar": 32
+      },
+      "revId": "85e815cb17b9a6f7bc7d9628914045f84e0966ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3807ea93_5b2697fd",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T00:06:22Z",
+      "side": 1,
+      "message": "drop the log",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 37
+      },
+      "revId": "85e815cb17b9a6f7bc7d9628914045f84e0966ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5101288_e7b2bcf6",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T00:06:22Z",
+      "side": 1,
+      "message": "add the units duration_ns, or whatever this is",
+      "range": {
+        "startLine": 167,
+        "startChar": 19,
+        "endLine": 167,
+        "endChar": 20
+      },
+      "revId": "85e815cb17b9a6f7bc7d9628914045f84e0966ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
