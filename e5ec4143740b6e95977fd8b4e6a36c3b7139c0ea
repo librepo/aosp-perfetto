@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76ee065d_158bbc1f",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T22:54:18Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 28,
+        "startChar": 54,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "e5ec4143740b6e95977fd8b4e6a36c3b7139c0ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880a9f44_d65e80ed",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T22:54:18Z",
+      "side": 1,
+      "message": "You can avoid these nested queries and ask sql to do them for you, just change the top-level query to be:\n\nselect upid, utid, thread.name, count(slices.ts), max(slices.depth) from thread inner join slices using(utid) group by utid",
+      "range": {
+        "startLine": 114,
+        "startChar": 17,
+        "endLine": 127,
+        "endChar": 39
+      },
+      "revId": "e5ec4143740b6e95977fd8b4e6a36c3b7139c0ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d248384_26c6d207",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T22:54:18Z",
+      "side": 1,
+      "message": "this seems an unnecessary layering violation. Why don\u0027t you just send back the maxDepth and let the frontend do the math? Seems very odd that the controller needs to know about track height and padding",
+      "range": {
+        "startLine": 128,
+        "startChar": 13,
+        "endLine": 129,
+        "endChar": 72
+      },
+      "revId": "e5ec4143740b6e95977fd8b4e6a36c3b7139c0ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
