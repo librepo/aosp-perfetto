@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5b8e812_3ccfff65",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-09T14:11:09Z",
+      "side": 1,
+      "message": "Ah I was supposed to delete this. Thanks!",
+      "parentUuid": "6986b681_9b4c96b0",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aec91b94_793228cf",
         "filename": "ui/src/frontend/light_redrawer.ts",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-08T19:01:23Z",
       "side": 1,
       "message": "why not calling this RafScheduler? imho gives more hints about what it does than \"light redrawer\".",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b9d6b70_ce9186e5",
+        "filename": "ui/src/frontend/light_redrawer.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-09T14:11:09Z",
+      "side": 1,
+      "message": "Renamed to RafScheduler.",
+      "parentUuid": "aec91b94_793228cf",
       "range": {
         "startLine": 19,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b34230b1_5c0da9f2",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-09T14:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82de450f_29192d27",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11d537cc_7c36d5a7",
         "filename": "ui/src/frontend/scrolling_panel_container.ts",
         "patchSetId": 11
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "58ecca39_16826155",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-09T14:11:09Z",
+      "side": 1,
+      "message": "Renamed to PanelAttrs, for panel attributes. Didn\u0027t use \u0027state\u0027 because the mithril component uses it as part of its attributes, not state.",
+      "parentUuid": "11d537cc_7c36d5a7",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82698b32_53d57f3c",
         "filename": "ui/src/frontend/scrolling_panel_container.ts",
         "patchSetId": 11
@@ -105,6 +201,30 @@
       "writtenOn": "2018-08-08T19:01:23Z",
       "side": 1,
       "message": "iirc everything is overflow:hidden by default in the top level css rule",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 27
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78ab9d12_0f754d67",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-09T14:11:09Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "82698b32_53d57f3c",
       "range": {
         "startLine": 77,
         "startChar": 6,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "49284a22_5d2b5c0b",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-09T14:11:09Z",
+      "side": 1,
+      "message": "It works with position: static, except the canvas now gets shows on top (positioned elements are always shown on top of static elements no matter what the order) so we would have to use z-index on the canvas. I thought we might have some margins in between panels someday, and since the coordinates need to stay in sync between the canvas and the DOM I figured it would be easiest to absolute position everything instead of keeping the margin values in sync between css and js.",
+      "parentUuid": "6296c9c3_c4cd649d",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7860c483_6cf88c2c",
         "filename": "ui/src/frontend/scrolling_panel_container.ts",
         "patchSetId": 11
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "72af9cd5_ba7ae3cf",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-09T14:11:09Z",
+      "side": 1,
+      "message": "Reading getBoundingClientRect is fine, it\u0027s the m.redraw call that\u0027s a problem. The docs says calling m.redraw() during a lifecycle method results in undefined behavior: https://mithril.js.org/redraw.html. Updated the comment to make this clear, and also pulled the redraw call out of the function because it was confusing to have a function called updateDimensions also call redraw. Thanks!",
+      "parentUuid": "7860c483_6cf88c2c",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 53
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "199e2d53_b35bce7a",
         "filename": "ui/src/frontend/scrolling_panel_container.ts",
         "patchSetId": 11
@@ -174,6 +342,30 @@
       "writtenOn": "2018-08-08T19:01:23Z",
       "side": 1,
       "message": "isn\u0027t this handled by mithril by virtu of not keping re-adding the panelComponents?",
+      "range": {
+        "startLine": 195,
+        "startChar": 5,
+        "endLine": 195,
+        "endChar": 35
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16bcacb7_5153f542",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-09T14:11:09Z",
+      "side": 1,
+      "message": "We put the JS panel objects in a map. They need to be removed.",
+      "parentUuid": "199e2d53_b35bce7a",
       "range": {
         "startLine": 195,
         "startChar": 5,
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "0eba838d_0f66557a",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-09T14:11:09Z",
+      "side": 1,
+      "message": "Ah I was using this for testing. Deleted.",
+      "parentUuid": "7911ffd0_8311b119",
+      "range": {
+        "startLine": 251,
+        "startChar": 13,
+        "endLine": 251,
+        "endChar": 41
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de0200a4_54805766",
         "filename": "ui/src/frontend/track_panel.ts",
         "patchSetId": 11
@@ -252,6 +468,30 @@
       "revId": "37a39d5570345143600b75f26caa3799a712af30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc776d3_bc842aa8",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-09T14:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de0200a4_54805766",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "3d4475cb_1c130730",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-09T14:11:09Z",
+      "side": 1,
+      "message": "Whoops. Removed comment.",
+      "parentUuid": "a486f515_4fe2f635",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17cf1caa_52c927a9",
         "filename": "ui/src/frontend/track_panel.ts",
         "patchSetId": 11
@@ -289,6 +553,24 @@
       "writtenOn": "2018-08-09T10:23:12Z",
       "side": 1,
       "message": "I think this ctx.save()/ctx.restore() is not needed. We already do a save/restore when preparing the clip. We should avoid depending on this code existing in every panel.",
+      "revId": "37a39d5570345143600b75f26caa3799a712af30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b143c4b_1f970c73",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-09T14:11:09Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "17cf1caa_52c927a9",
       "revId": "37a39d5570345143600b75f26caa3799a712af30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
