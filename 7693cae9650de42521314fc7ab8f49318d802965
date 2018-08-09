@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2bd04c7_76c169de",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T16:21:54Z",
+      "side": 1,
+      "message": "dupe",
+      "range": {
+        "startLine": 293,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 26
+      },
+      "revId": "7693cae9650de42521314fc7ab8f49318d802965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
