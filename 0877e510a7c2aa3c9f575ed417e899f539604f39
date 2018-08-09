@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1b8e32ad_704ee269",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-09T09:05:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec5104e_c9755c64",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "0877e510a7c2aa3c9f575ed417e899f539604f39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0400cddb_3e1335df",
         "filename": "tools/install-build-deps",
         "patchSetId": 4
@@ -93,6 +117,30 @@
       "revId": "0877e510a7c2aa3c9f575ed417e899f539604f39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d037b26_df5c5f7b",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-09T09:05:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a03be039_b262dcfe",
+      "range": {
+        "startLine": 149,
+        "startChar": 15,
+        "endLine": 149,
+        "endChar": 29
+      },
+      "revId": "0877e510a7c2aa3c9f575ed417e899f539604f39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
