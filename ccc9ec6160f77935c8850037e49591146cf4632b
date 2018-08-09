@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a56081ee_ca8adc09",
+        "filename": "ui/deploy",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T10:54:33Z",
+      "side": 1,
+      "message": "not sure you meant to commit this ? :)\nmaybe by default we can push to -v $USER --no-promote, unless you pass \"--prod\" to the script",
+      "range": {
+        "startLine": 58,
+        "startChar": 54,
+        "endLine": 58,
+        "endChar": 71
+      },
+      "revId": "ccc9ec6160f77935c8850037e49591146cf4632b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69b9b838_26266a0c",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T10:54:33Z",
+      "side": 1,
+      "message": "i\u0027d probably keep this off by default and enable where we need it.",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 21
+      },
+      "revId": "ccc9ec6160f77935c8850037e49591146cf4632b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e1abbaa_0ad10c2d",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T10:54:33Z",
+      "side": 1,
+      "message": "nit stray newline",
+      "range": {
+        "startLine": 86,
+        "startChar": 24,
+        "endLine": 86,
+        "endChar": 25
+      },
+      "revId": "ccc9ec6160f77935c8850037e49591146cf4632b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b1707bb_872e28a3",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T10:54:33Z",
+      "side": 1,
+      "message": "stray newline",
+      "revId": "ccc9ec6160f77935c8850037e49591146cf4632b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c27ded2_8bfe82f9",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T10:54:33Z",
+      "side": 1,
+      "message": "remove this?",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 49
+      },
+      "revId": "ccc9ec6160f77935c8850037e49591146cf4632b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f2d40af_d1a8adf5",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T10:54:33Z",
+      "side": 1,
+      "message": "you should probably check the SHA at this point, and rejected if doesn\u0027t match (unles syou are doing that somewhere else)",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 25
+      },
+      "revId": "ccc9ec6160f77935c8850037e49591146cf4632b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee8e2aa_8fe26422",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T10:54:33Z",
+      "side": 1,
+      "message": "imho would be great to make this part of the state at the moment we load the trace. There are other places where I feel having a uuid for the trace would help.",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 24
+      },
+      "revId": "ccc9ec6160f77935c8850037e49591146cf4632b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e39fab7_ec986577",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T10:54:33Z",
+      "side": 1,
+      "message": "In future here I\u0027d first to see if the trace is already uploaded (in case you re-share) and return immediately if it is",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 37
+      },
+      "revId": "ccc9ec6160f77935c8850037e49591146cf4632b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46c99963_475b5ede",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T10:54:33Z",
+      "side": 1,
+      "message": "not sure we need to keep more than the last one?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 34
+      },
+      "revId": "ccc9ec6160f77935c8850037e49591146cf4632b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43d0567_9f8b3a11",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-09T10:54:33Z",
+      "side": 1,
+      "message": "discusse offline, seems a bit of a premature refactoring right now",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 16
+      },
+      "revId": "ccc9ec6160f77935c8850037e49591146cf4632b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
