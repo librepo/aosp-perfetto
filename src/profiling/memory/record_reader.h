@@ -22,26 +22,33 @@
 
 #include <stdint.h>
 
+#include "perfetto/base/utils.h"
+
 namespace perfetto {
 
 class RecordReader {
  public:
-  RecordReader(std::function<void(size_t, std::unique_ptr<uint8_t[]>)>
-                   callback_function);
-  ssize_t Read(int fd);
+  struct ReceiveBuffer {
+    uint8_t* data;
+    size_t size;
+  };
+
+  struct Record {
+    std::unique_ptr<uint8_t[]> data;
+    size_t size = 0;
+  };
+
+  ReceiveBuffer BeginReceive();
+  bool EndReceive(size_t recv_size, Record* record) PERFETTO_WARN_UNUSED_RESULT;
 
  private:
-  void MaybeFinishAndReset();
   void Reset();
-  bool done();
-  size_t read_idx();
-  ssize_t ReadRecordSize(int fd);
-  ssize_t ReadRecord(int fd);
 
-  std::function<void(size_t, std::unique_ptr<uint8_t[]>)> callback_function_;
-  size_t read_idx_;
-  uint64_t record_size_;
-  std::unique_ptr<uint8_t[]> buf_;
+  // if < sizeof(uint64_t) we are still filling the record_size_,
+  // otherwise we are filling |buf_|
+  size_t read_idx_ = 0;
+  alignas(uint64_t) uint8_t record_size_buf_[sizeof(uint64_t)];
+  Record record_;
 };
 
 }  // namespace perfetto
