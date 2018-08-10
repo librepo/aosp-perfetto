@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58ca3cce_7c6f6a0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-10T10:46:26Z",
+      "side": 1,
+      "message": "typo\n\nAlso this CL title could be a bit more descriptive, something like:\n\nprofiling: refactor RecordReader and decouple it from UnixSocket",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faca5ee4_79e11c5a",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-10T10:46:26Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be\nreinterpret_cast\u003cuint8_t*\u003e(\u0026record_size) + read_idx_ ? If the recv gets fragmented, you keep starting from the beginning here.\n\nalso honestly I never remember all the compiler aliasing rules. I\u0027d probably make record size just a uint8_t header_[sizeof(uint64_t)] (so you avoid the casts) and do a memcpy(\u0026uint64_var, record_size_) at the end once you have all the bytes.\n\nAt that point you can use record_size_ as a state variable, to tell whether you are still receiving the header, or you are filling the buffer",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5dfdfa8_9415b111",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-10T10:46:26Z",
+      "side": 1,
+      "message": "I\u0027d put some DCHECKs here to make it more readable.\nSomething like:\n\nif (record_size_ \u003d\u003d 0)\n  DCHECK(rsize \u003c\u003d sizeof(uint64_t))\nelse\n  DCHECK(buf_)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "434d419a_c32f4c45",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-10T10:46:26Z",
+      "side": 1,
+      "message": "not that it makes a practical difference, but at the end we normalized for uint8_t* everywhere in the codebase, to reduce the likeliness of having to cast",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8557d01a_325de03d",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-10T10:46:26Z",
+      "side": 1,
+      "message": "\u003d 0",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "572f04a9_e834a55b",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-10T10:46:26Z",
+      "side": 1,
+      "message": "add a comment saying // if \u003c sizeof(uint64_t) we are still filling the record_size_, otherwise we are filling the |buf_|",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02ef3bb4_cf219a3a",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-10T10:46:26Z",
+      "side": 1,
+      "message": "are you really going to receive records bigger than 4GB? I think uint32_t should be enough.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b36c813_16ef1b33",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-10T10:46:26Z",
+      "side": 1,
+      "message": "why don\u0027t you just use a Record here? You can use the .size() to make the code below more readable.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7b75a1d_31378f3f",
+        "filename": "src/profiling/memory/record_reader_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-10T10:46:26Z",
+      "side": 1,
+      "message": "I\u0027dd add a test where the uint64_t is not received in one go",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

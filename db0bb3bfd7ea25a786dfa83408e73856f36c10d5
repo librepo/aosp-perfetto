@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e590766_90b3ffb4",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-10T10:46:26Z",
+      "side": 1,
+      "message": "honestly I think you should move the UnixSocket to base, rather than depending on src/ipc",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "db0bb3bfd7ea25a786dfa83408e73856f36c10d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
