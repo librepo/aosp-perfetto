@@ -92,14 +92,12 @@ int SliceTable::Cursor::Column(sqlite3_context* context, int col) {
                            static_cast<sqlite3_int64>(slices.utids()[row_]));
       break;
     case Column::kCategory:
-      sqlite3_result_text(context,
-                          storage_->GetString(slices.cats()[row_]).c_str(), -1,
+      sqlite3_result_text(context, storage_->GetString(slices.cats()[row_]), -1,
                           nullptr);
       break;
     case Column::kName:
-      sqlite3_result_text(context,
-                          storage_->GetString(slices.names()[row_]).c_str(), -1,
-                          nullptr);
+      sqlite3_result_text(context, storage_->GetString(slices.names()[row_]),
+                          -1, nullptr);
       break;
     case Column::kDepth:
       sqlite3_result_int64(context,
