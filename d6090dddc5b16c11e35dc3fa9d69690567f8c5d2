@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9e75fa81_865738a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-10T11:35:02Z",
+      "side": 1,
+      "message": "I don\u0027t see the typo.\n\nIt never took a UnixSocket, it took a raw socket before this change.",
+      "parentUuid": "58ca3cce_7c6f6a0f",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faca5ee4_79e11c5a",
         "filename": "src/profiling/memory/record_reader.cc",
         "patchSetId": 17
@@ -45,6 +69,30 @@
       "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac4c4ed6_ce21b48d",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-10T11:35:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "faca5ee4_79e11c5a",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "57095677_9c200f10",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-10T11:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5dfdfa8_9415b111",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "434d419a_c32f4c45",
         "filename": "src/profiling/memory/record_reader.h",
         "patchSetId": 17
@@ -91,6 +163,30 @@
       "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c2ea204_541b3acb",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-10T11:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434d419a_c32f4c45",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "668e8955_e490dfa0",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-10T11:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8557d01a_325de03d",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "572f04a9_e834a55b",
         "filename": "src/profiling/memory/record_reader.h",
         "patchSetId": 17
@@ -137,6 +257,30 @@
       "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bac8ad1_06d6693b",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-10T11:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "572f04a9_e834a55b",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "434fff62_4d3e3185",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-10T11:35:02Z",
+      "side": 1,
+      "message": "AFAICT the maximum alignment size is 64 bit. So by using 64 bit, we are making the alignment on the client easier for sending the whole stack in one go.",
+      "parentUuid": "02ef3bb4_cf219a3a",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b36c813_16ef1b33",
         "filename": "src/profiling/memory/record_reader.h",
         "patchSetId": 17
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "8f7efe7a_2a576652",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-10T11:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b36c813_16ef1b33",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7b75a1d_31378f3f",
         "filename": "src/profiling/memory/record_reader_unittest.cc",
         "patchSetId": 17
@@ -206,6 +398,30 @@
       "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "908188ab_ad5fd36b",
+        "filename": "src/profiling/memory/record_reader_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-10T11:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7b75a1d_31378f3f",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "d6090dddc5b16c11e35dc3fa9d69690567f8c5d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
