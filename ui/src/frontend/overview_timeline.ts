@@ -48,6 +48,9 @@ export const OverviewTimeline = {
       const heightPerProcess = this.contentRect.height / processes.length;
       const index = Math.floor(y / heightPerProcess);
       this.hoveredProcess = processes[index];
+      if (!this.hoveredProcess) {
+        return;
+      }
       const hoveredMs = this.timeScale.pxToMs(e.layerX);
 
       const loadTimesMs = Object.keys(this.hoveredProcess.loadByTime)
@@ -162,12 +165,11 @@ export const OverviewTimeline = {
             {
               style: {
                 display: this.hoveredLoad === null ? 'none' : 'block',
-                left:
-                    `${
-                       this.hoveredLoad === null ?
-                           0 :
-                           this.timeScale.msToPx(this.hoveredLoad.timeMs) - 100
-                     }px`,
+                left: `${
+                         this.hoveredLoad === null ?
+                             0 :
+                             this.timeScale.msToPx(this.hoveredLoad.timeMs)
+                       }px`,
                 top: `${
                         this.hoveredProcess === null ?
                             0 :
