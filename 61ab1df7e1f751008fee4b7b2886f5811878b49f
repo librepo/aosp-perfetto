@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "98a1cddc_230eef63",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-08-13T16:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee28cb10_12f6eae2",
+      "range": {
+        "startLine": 27,
+        "startChar": 61,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89cefa42_ba33474d",
         "filename": "src/trace_processor/trace_sorter.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5b47b15_20fe32d3",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-08-13T16:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89cefa42_ba33474d",
+      "range": {
+        "startLine": 37,
+        "startChar": 62,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "378437af_1ae0917e",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-08-13T16:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78ea7eaa_8e1c78da",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 80
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "656aa3a6_dc560a7e",
         "filename": "src/trace_processor/trace_sorter.h",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "570d9c89_f89a9283",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-08-13T16:58:18Z",
+      "side": 1,
+      "message": "I realised the std::greater was only necessary for an older version of my logic. The default asc order actually works perfectly well.",
+      "parentUuid": "656aa3a6_dc560a7e",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
