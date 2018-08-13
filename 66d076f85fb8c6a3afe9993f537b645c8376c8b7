@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e79e7a59_26d18aaa",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "make this an explicit ctor, don\u0027t use structs (see my other comment).\nalso std::move the blobview",
+      "range": {
+        "startLine": 28,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 76
+      },
+      "revId": "66d076f85fb8c6a3afe9993f537b645c8376c8b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0b99ed_dabd9b65",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "this is nice and readable, but I\u0027d move it as-is in the MaybeFlushEvents method.\nTo me MaybeFlushEvents(bool force_flush) should look like \n{\n  uint64_t window_size_ns \u003d window_size_ms_ * 1000000;\n  while(!events_.empty()) {\n    uint64_t oldest_timestamp \u003d events_.begin()-\u003efirst;\n    uint64_t most_recent_timestamp \u003d events_.rbegin()-\u003efirst;\n    if (most_recent_timestamp - oldest_timestamp \u003c window_size_ns \u0026\u0026 !force_flush)\n      break;\n\n     ... parser-\u003e...\n  }\n\n}",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 4
+      },
+      "revId": "66d076f85fb8c6a3afe9993f537b645c8376c8b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80b93c39_bfecb671",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "I think this code can be the same implementation of (Maybe)FlushEvents, adding a bool force argument to that,",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 3
+      },
+      "revId": "66d076f85fb8c6a3afe9993f537b645c8376c8b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

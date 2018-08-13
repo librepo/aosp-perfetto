@@ -2,6 +2,322 @@
   "comments": [
     {
       "key": {
+        "uuid": "b07059c8_a2bf752c",
+        "filename": "src/trace_processor/chunk_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "ChunkedTraceReader mabye? ChunkReader IMHO sounds too similar to BlobReader",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c69c7c8_66ec4d13",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "can the TBV have an inline .data() method that internally computes buffer.get() + offset?",
+      "range": {
+        "startLine": 44,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 54
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ae74be8_755af914",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "this (and the like) should be size_t",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a44ae5b_82dd9d60",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "add a helper method to TraceBlobView, like view.offset_of(fld.data())",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 79
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b689f1a1_8b85ed2e",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "ditto here, view.data()",
+      "range": {
+        "startLine": 62,
+        "startChar": 22,
+        "endLine": 62,
+        "endChar": 54
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a25221f_de55f0fa",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "and here and everywhere else below",
+      "range": {
+        "startLine": 67,
+        "startChar": 48,
+        "endLine": 67,
+        "endChar": 78
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e1ce7d_4a414415",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "nit: remove this extra \\n",
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "287b0446_f0d04846",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "I\u0027d probably make this a function in ProtoDecoder (Field FindField(uint32_t field_id)), so that you don\u0027t have to remember to call Reset() here (I\u0027d make the method auto-reset the reader state)",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06ea4a24_cf1bbb80",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "nit +[], shared_ptr\u003cuint8_t[]\u003e, otherwise it will get deleted with the wrong \"operator delete\"",
+      "range": {
+        "startLine": 62,
+        "startChar": 24,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8307d206_61f3a458",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "I\u0027d cache the raw ptr here, do something like:\n- call the shared_ptr shared_buf\n- do uint8_t* buf \u003d shared_buf.get() and use it below.\n\nI never remember if the shared_ptr\u0027s get() has a trivial accessor or does some checks",
+      "range": {
+        "startLine": 65,
+        "startChar": 54,
+        "endLine": 65,
+        "endChar": 66
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92152098_68f728a6",
+        "filename": "src/trace_processor/proto_trace_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "and extracts boundaries of trace packets (or subfields, for the case of ftrace) with their timestamps.",
+      "range": {
+        "startLine": 32,
+        "startChar": 49,
+        "endLine": 32,
+        "endChar": 62
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a6ceb7f_1c7ddc3c",
+        "filename": "src/trace_processor/proto_trace_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "+const",
+      "range": {
+        "startLine": 56,
+        "startChar": 24,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f287c229_ffdf9d00",
+        "filename": "src/trace_processor/trace_blob_view.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "+ stdint.h (for uint64_t) and  stddef.h (for size_t)",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ab7754_d6817603",
+        "filename": "src/trace_processor/trace_blob_view.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "I\u0027d add an explicit constructor here that takes the three arguments, to avoid ending up in some weird uninitialized state.\nOnce you add that, you\u0027ll need to also add  explicit move ctors (all 4 of them).\nstd::move()-ing a shareD_ptr is generally faster than copying that (that requires temporarily incrementing and decrementing the refcount).\nI\u0027d keep copy ctors deleted, unless we really need them (i.e. can you either pass the TBW as a const\u0026 ref or by std::move()? I think should cover all the cases you have)\nI\u0027d define them of them inline in the header, as they are quite trivial",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee28cb10_12f6eae2",
         "filename": "src/trace_processor/trace_sorter.cc",
         "patchSetId": 4
@@ -96,6 +412,29 @@
     },
     {
       "key": {
+        "uuid": "af630855_e916ecf1",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "This looks a bit more MaybeFlushEvents (and maybe you want a bool force for the EOF case?)",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78ea7eaa_8e1c78da",
         "filename": "src/trace_processor/trace_sorter.cc",
         "patchSetId": 4
@@ -143,6 +482,75 @@
     },
     {
       "key": {
+        "uuid": "0fbdd97b_cfae000e",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "can we make this window_size_ns and use nanoseconds everywhere? Otherwise things will get quite confusing",
+      "range": {
+        "startLine": 28,
+        "startChar": 31,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ad29848_6a9ff8b2",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "remove this and call the function: set_window_ms_for_testing",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b503a681_b423dea9",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "add an explicit inine ctor to this so fields don\u0027t risk to stay uninitialized, and so that you can std::move the blobview",
+      "range": {
+        "startLine": 46,
+        "startChar": 31,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "656aa3a6_dc560a7e",
         "filename": "src/trace_processor/trace_sorter.h",
         "patchSetId": 4
@@ -187,6 +595,29 @@
       "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d60afe9_3b6cffa8",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-13T18:02:05Z",
+      "side": 1,
+      "message": "nit, move this up to line 51. method declarations should go above fields",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 21
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
