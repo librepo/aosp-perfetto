@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee28cb10_12f6eae2",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-08-13T15:29:20Z",
+      "side": 1,
+      "message": "Can you use initializer here? (i.e. {})",
+      "range": {
+        "startLine": 27,
+        "startChar": 61,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89cefa42_ba33474d",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-08-13T15:29:20Z",
+      "side": 1,
+      "message": "Ditto above.",
+      "range": {
+        "startLine": 37,
+        "startChar": 62,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78ea7eaa_8e1c78da",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-08-13T15:29:20Z",
+      "side": 1,
+      "message": "Can this logic be factored out to make it more easily understandable.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 80
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "656aa3a6_dc560a7e",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-08-13T15:29:20Z",
+      "side": 1,
+      "message": "Perhaps by making use of using declarations we can make this better?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "61ab1df7e1f751008fee4b7b2886f5811878b49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
