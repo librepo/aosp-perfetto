@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "624bd79d_c70ce582",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T15:45:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b028efd_3bb050cc",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb471f9c_e6a3fa09",
         "filename": "src/profiling/memory/record_reader.cc",
         "patchSetId": 21
@@ -449,6 +473,30 @@
     },
     {
       "key": {
+        "uuid": "63340e10_ce36b0aa",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T15:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aae6ab4b_a113ed8c",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 4
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "438d618f_fe6b6857",
         "filename": "src/profiling/memory/record_reader.cc",
         "patchSetId": 21
@@ -510,6 +558,24 @@
       "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6c765cd_5458f3b9",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T15:45:34Z",
+      "side": 1,
+      "message": "That\u0027s not necessary even if we reuse this. The point for KillConnection is that we don\u0027t want to initialize a big buffer, so EndReceive returns before allocating the buffer, so there is nothing to reset here.",
+      "parentUuid": "f69b5c0f_3be32fcc",
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
