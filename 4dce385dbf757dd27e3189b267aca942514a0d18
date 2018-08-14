@@ -22,6 +22,30 @@
       "revId": "4dce385dbf757dd27e3189b267aca942514a0d18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1e389f9_8b6db498",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:36:05Z",
+      "side": 1,
+      "message": "good idea. done + added test",
+      "parentUuid": "ccf7ae6d_7d42bfa3",
+      "range": {
+        "startLine": 319,
+        "startChar": 33,
+        "endLine": 319,
+        "endChar": 49
+      },
+      "revId": "4dce385dbf757dd27e3189b267aca942514a0d18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
