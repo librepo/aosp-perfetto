@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83df45bc_5359d6d2",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "here I\u0027d perhaps memset(record_size_buf_, 0, sizeof(...)) just for sake of debuggability",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb471f9c_e6a3fa09",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "add a PERFETTO_DCHECK(read_idx_ \u003c record_.size() + sizeof(record_size_buf_))",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b89b4f25_e65e6131",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "record_.size is already a size_t, this cast is unneded. Either you cast all the expression, or just read_idx_ itself",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ba61f62_ba62eb10",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "I think all this becomes a little bit more readable if you extract:\nconst size_t buf_off \u003d read_idx_  - sizeof(record_size_buf);\nreturn { record_.data.get() + buf_off, record_.size - buf_off}",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e1428d_0a2b05e6",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "I\u0027d add a comment like // Still receiving the header",
+      "range": {
+        "startLine": 37,
+        "startChar": 23,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "687f8de8_dc9f06b8",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "\u003c\u003d sizeof(uint64_t) - read_idx_",
+      "range": {
+        "startLine": 38,
+        "startChar": 49,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e907359f_c7cca4db",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "+ \"\u0026\u0026 recv_size \u003c\u003d record_.size\"",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "132e0649_68443d3b",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "static_assert(sizeof(read_size_buf_) \u003d\u003d sizeof(record_.size), \"sizes mismatch\")",
+      "range": {
+        "startLine": 42,
+        "startChar": 24,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c2f7dd_8e255e6a",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "add some protection against a malcious client sending an intolerably large frame.\nI\u0027d make the return value an enum {Noop \u003d 0, ReceivedFrame, KillConnection} and return KillConnection if the record_size_ is \u003e kMaxRecordSize(say 8MB?)",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 4
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "438d618f_fe6b6857",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "+ return false (or Noop)",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f69b5c0f_3be32fcc",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "I\u0027d also reset() the buf, in case you reuse this later for kKillConnection.",
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ccceccd_f5cb8060",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "nit |record_size_buf_|",
+      "range": {
+        "startLine": 47,
+        "startChar": 52,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d7605f_28b9a76e",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:00:21Z",
+      "side": 1,
+      "message": "|buf_| -\u003e |record_.data|",
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
