@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccf7ae6d_7d42bfa3",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-08-14T11:51:00Z",
+      "side": 1,
+      "message": "nit: we can use min_it here to eek out a bit more performance.",
+      "range": {
+        "startLine": 319,
+        "startChar": 33,
+        "endLine": 319,
+        "endChar": 49
+      },
+      "revId": "4dce385dbf757dd27e3189b267aca942514a0d18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
