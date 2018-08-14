@@ -425,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "aae6ab4b_a113ed8c",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:48:12Z",
+      "side": 1,
+      "message": "Oh, nevermind. Of course this protects against very large mallocs.",
+      "parentUuid": "ad40d8b4_dfc2eaca",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 4
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "438d618f_fe6b6857",
         "filename": "src/profiling/memory/record_reader.cc",
         "patchSetId": 21
