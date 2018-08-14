@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "599d9ab7_d5e22fe8",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:04:39Z",
+      "side": 1,
+      "message": "don\u0027t you need .track to be position:relative in order to use position:absolute here?",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 27
+      },
+      "revId": "3d14ff9b9f23cfc13ad6b4dcaa865c5494797348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d92c7dad_7a9f8ef6",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:04:39Z",
+      "side": 1,
+      "message": "I\u0027d probably make just 1row, 2cols (\"title ctls\") and make let the ctls layout one below the other , or next to each other just depending on the height of the track (so in very compressed tracks, we increase the width of \"ctls\" and they are next to each other)",
+      "range": {
+        "startLine": 234,
+        "startChar": 7,
+        "endLine": 236,
+        "endChar": 23
+      },
+      "revId": "3d14ff9b9f23cfc13ad6b4dcaa865c5494797348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7955321_bf9b13a1",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-14T14:04:39Z",
+      "side": 1,
+      "message": "don\u0027t yoyu need to set the grid-area here (and below)?",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "3d14ff9b9f23cfc13ad6b4dcaa865c5494797348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
