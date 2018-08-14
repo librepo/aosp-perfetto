@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b028efd_3bb050cc",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:42:32Z",
+      "side": 1,
+      "message": "Not sure how I would do that here, I think introducing a new branch for read_idx_ \u003d\u003d 0 and then doing that adds more confusion than it actually helps.",
+      "parentUuid": "83df45bc_5359d6d2",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb471f9c_e6a3fa09",
         "filename": "src/profiling/memory/record_reader.cc",
         "patchSetId": 21
@@ -45,6 +69,30 @@
       "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a5ad26c_e11e7c8d",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb471f9c_e6a3fa09",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6dc7b5f6_93d673da",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:42:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b89b4f25_e65e6131",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ba61f62_ba62eb10",
         "filename": "src/profiling/memory/record_reader.cc",
         "patchSetId": 21
@@ -91,6 +163,30 @@
       "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e8a3d4_0f42b862",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba61f62_ba62eb10",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4206db1d_d16c281b",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e1428d_0a2b05e6",
+      "range": {
+        "startLine": 37,
+        "startChar": 23,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "687f8de8_dc9f06b8",
         "filename": "src/profiling/memory/record_reader.cc",
         "patchSetId": 21
@@ -137,6 +257,30 @@
       "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8614f127_3f15a56f",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "687f8de8_dc9f06b8",
+      "range": {
+        "startLine": 38,
+        "startChar": 49,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "182f6cdb_ccdedc85",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e907359f_c7cca4db",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "132e0649_68443d3b",
         "filename": "src/profiling/memory/record_reader.cc",
         "patchSetId": 21
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "2ba3912e_4e6c187f",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "132e0649_68443d3b",
+      "range": {
+        "startLine": 42,
+        "startChar": 24,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79c2f7dd_8e255e6a",
         "filename": "src/profiling/memory/record_reader.cc",
         "patchSetId": 21
@@ -197,6 +389,30 @@
       "writtenOn": "2018-08-14T14:00:21Z",
       "side": 1,
       "message": "add some protection against a malcious client sending an intolerably large frame.\nI\u0027d make the return value an enum {Noop \u003d 0, ReceivedFrame, KillConnection} and return KillConnection if the record_size_ is \u003e kMaxRecordSize(say 8MB?)",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 4
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad40d8b4_dfc2eaca",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:42:32Z",
+      "side": 1,
+      "message": "I do not understand what this is protecting against. If a malicious client wants to send large amounts of data, they can do it either way. Many smaller chunks are actually even worse for the server, as it results in many new[] calls.",
+      "parentUuid": "79c2f7dd_8e255e6a",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -229,6 +445,30 @@
       "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80c8a403_d6cdaede",
+        "filename": "src/profiling/memory/record_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:42:32Z",
+      "side": 1,
+      "message": "No, this is incorrect. We want to go through the if on line 48 here as well, to not fail for zero length records.",
+      "parentUuid": "438d618f_fe6b6857",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +512,30 @@
     },
     {
       "key": {
+        "uuid": "e16c1a67_d1691f44",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ccceccd_f5cb8060",
+      "range": {
+        "startLine": 47,
+        "startChar": 52,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4d7605f_28b9a76e",
         "filename": "src/profiling/memory/record_reader.h",
         "patchSetId": 21
@@ -286,6 +550,24 @@
       "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b2ef17f_226b0556",
+        "filename": "src/profiling/memory/record_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-14T14:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4d7605f_28b9a76e",
+      "revId": "9d814ac6d2667132ca12c9ab8d4dca43de0d5a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
