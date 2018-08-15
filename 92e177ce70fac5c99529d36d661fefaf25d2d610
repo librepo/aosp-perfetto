@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7327bf87_64808875",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-08-15T13:43:21Z",
+      "side": 1,
+      "message": "Mayb add a comment about window_size_ns \u003d\u003d 0 behaviour (seen in tests).",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 63
+      },
+      "revId": "92e177ce70fac5c99529d36d661fefaf25d2d610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
