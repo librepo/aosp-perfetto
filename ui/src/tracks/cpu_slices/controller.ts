@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {rawQueryResultIter} from '../../common/protos';
+import {fromNs} from '../../common/time';
 import {
   Engine,
   PublishFn,
@@ -23,13 +23,7 @@ import {
   trackControllerRegistry
 } from '../../controller/track_controller_registry';
 
-import {TRACK_KIND} from './common';
-
-// Need this because some values in query result is string|number.
-function convertToNumber(x: string|number): number {
-  // tslint:disable-next-line:ban Temporary. parseInt banned by style guide.
-  return typeof x === 'number' ? x : parseInt(x, 10);
-}
+import {CpuSliceTrackData, TRACK_KIND} from './common';
 
 // TODO(hjd): Too much bolierplate here. Prehaps TrackController/Track
 // should be an interface and we provide a TrackControllerBase/TrackBase
@@ -47,39 +41,66 @@ class CpuSliceTrackController extends TrackController {
   // TODO: This publish function should be better typed to only accept
   // CpuSliceTrackData. Perhaps we can do PublishFn<T>.
   private publish: PublishFn;
+  private busy = false;
 
   constructor(cpu: number, engine: Engine, publish: PublishFn) {
     super();
     this.cpu = cpu;
     this.engine = engine;
     this.publish = publish;
-    this.init();
   }
 
-  async init() {
-    const query = `select * from sched where cpu = ${this.cpu} limit 1000;`;
-    const rawResult = await this.engine.rawQuery({'sqlQuery': query});
-    // TODO(hjd): Remove.
-    const result = [...rawQueryResultIter(rawResult)];
-    const slices = [];
+  onBoundsChange(start: number, end: number, resolution: number) {
+    // TODO: we should really call TraceProcessor.Interrupt() at this point.
+    if (this.busy) return;
+    const LIMIT = 5000;
 
-    // Hacking time for now. http://bit.ly/2LNElLB
-    // TODO: We're currently not setting the maxVisible window anywhere. Should
-    // there even be a max visible window? Should it be the job of track
-    // controllers to tell us what the max visible window is?
-    if (result.length === 0) return;
-    const firstTimestamp = convertToNumber(result[0].ts);
+    // TODO: "ts >= start - dur" needs to be optimized, right now it causes a
+    // full table scan.
+    const query = 'select ts,dur,utid from sched ' +
+        `where cpu = ${this.cpu} ` +
+        `and ts >= ${Math.round(start * 1e9)} - dur ` +
+        `and ts <= ${Math.round(end * 1e9)} ` +
+        `and dur >= ${Math.round(resolution * 1e9)} ` +
+        `order by ts ` +
+        `limit ${LIMIT};`;
 
-    for (const row of result) {
-      const start = convertToNumber(row.ts) - firstTimestamp;
-      const end = start + convertToNumber(row.dur);
-      slices.push({start, end, title: 'Placeholder'});
-    }
-    this.publish({slices});
-  }
+    if (this.cpu === 0) console.log('QUERY', query);
 
-  onBoundsChange(_start: number, _end: number): void {
-    // TODO: Implement.
+    this.busy = true;
+    const promise = this.engine.rawQuery({'sqlQuery': query});
+
+    promise.then(rawResult => {
+      this.busy = false;
+      if (rawResult.error) {
+        throw new Error(`Query error "${query}": ${rawResult.error}`);
+      }
+      if (this.cpu === 0) console.log('QUERY DONE', query);
+
+      const numRows = +rawResult.numRecords;
+
+      const slices: CpuSliceTrackData = {
+        start,
+        end,
+        resolution,
+        starts: new Float64Array(numRows),
+        ends: new Float64Array(numRows),
+        utids: new Uint32Array(numRows),
+      };
+
+      for (let row = 0; row < numRows; row++) {
+        const cols = rawResult.columns;
+        const startSec = fromNs(+cols[0].longValues![row]);
+        slices.starts[row] = startSec;
+        slices.ends[row] = startSec + fromNs(+cols[1].longValues![row]);
+        slices.utids[row] = +cols[2].longValues![row];
+      }
+      if (numRows === LIMIT) {
+        slices.end = slices.ends[slices.ends.length - 1];
+      }
+
+      this.publish(slices);
+    });
   }
 }
 
