@@ -91,6 +91,30 @@
       "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9a1e61_aba73200",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-16T13:14:01Z",
+      "side": 1,
+      "message": "actuall s/string/stringid/",
+      "parentUuid": "629748e8_39560a62",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
