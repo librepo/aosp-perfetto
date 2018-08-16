@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afae3fcd_cfb815ce",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-16T13:13:35Z",
+      "side": 1,
+      "message": "this seems a bit too aggressive. even if this happens (we have more field) don\u0027t think it changes the validity of the code above. I\u0027d probably remove it",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 43
+      },
+      "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd17a4e_7ea5d34f",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-16T13:13:35Z",
+      "side": 1,
+      "message": "const auto\u0026, otherwise you end up making a copy of the vector",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc59f139_e88684a1",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-16T13:13:35Z",
+      "side": 1,
+      "message": "instead of doing a lower-bound operations all the time, can we just assume that we call this function monotonically and keep track of the last iterator we used?",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 53
+      },
+      "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "629748e8_39560a62",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-16T13:13:35Z",
+      "side": 1,
+      "message": "I think we should have a generalized counters, as follows:\n\n\nstd::unordered_map\u003cstring, CounterData\u003e counter_;\nstruct CounterData {\n  std::deque\u003cuint64_t\u003e timestamps;\n  std::deque\u003cdouble\u003e values;\n}",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
