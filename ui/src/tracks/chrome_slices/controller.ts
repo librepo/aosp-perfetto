@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {assertExists} from '../../base/logging';
-import {rawQueryResultIter} from '../../common/protos';
+import {fromNs} from '../../common/time';
 import {
   Engine,
   PublishFn,
@@ -24,13 +24,7 @@ import {
   trackControllerRegistry
 } from '../../controller/track_controller_registry';
 
-import {ChromeSlice, TRACK_KIND} from './common';
-
-// Need this because some values in query result is string|number.
-function convertToNumber(x: string|number): number {
-  // tslint:disable-next-line:ban Temporary. parseInt banned by style guide.
-  return typeof x === 'number' ? x : parseInt(x, 10);
-}
+import {ChromeSliceTrackData, TRACK_KIND} from './common';
 
 // TODO(hjd): Too much bolierplate here. Prehaps TrackController/Track
 // should be an interface and we provide a TrackControllerBase/TrackBase
@@ -51,45 +45,74 @@ class ChromeSliceTrackController extends TrackController {
   // TODO: This publish function should be better typed to only accept
   // CpuSliceTrackData. Perhaps we can do PublishFn<T>.
   private publish: PublishFn;
+  private busy = false;
 
   constructor(
       private engine: Engine, private utid: number, publish: PublishFn) {
     super();
     this.publish = publish;
-    this.init();
   }
 
-  async init() {
-    const query =
-        `select ts, dur, name, cat, depth from slices where utid = ${
-                                                                     this.utid
-                                                                   };`;
-    const rawResult = await this.engine.rawQuery({'sqlQuery': query});
-    // TODO(dproy): Remove.
-    const result = [...rawQueryResultIter(rawResult)];
-    const slices: ChromeSlice[] = [];
+  onBoundsChange(start: number, end: number, resolution: number) {
+    // TODO: we should really call TraceProcessor.Interrupt() at this point.
+    if (this.busy) return;
+    const LIMIT = 10000;
 
-    // TODO: We need better time origin handling.
-    if (result.length === 0) return;
-    const firstTimestamp = convertToNumber(result[0].ts);
+    const query = `select ts,dur,depth,cat,name from slices ` +
+        `where utid = ${this.utid} ` +
+        `and ts >= ${Math.round(start * 1e9)} - dur ` +
+        `and ts <= ${Math.round(end * 1e9)} ` +
+        `and dur >= ${Math.round(resolution * 1e9)} ` +
+        `order by ts ` +
+        `limit ${LIMIT};`;
 
-    for (const row of result) {
-      const start = convertToNumber(row.ts) - firstTimestamp;
-      const end = start + convertToNumber(row.dur);
-      slices.push({
+    this.busy = true;
+    console.log(query);
+    this.engine.rawQuery({'sqlQuery': query}).then(rawResult => {
+      this.busy = false;
+      if (rawResult.error) {
+        throw new Error(`Query error "${query}": ${rawResult.error}`);
+      }
+
+      const numRows = +rawResult.numRecords;
+      console.log('RES', numRows);
+
+      const slices: ChromeSliceTrackData = {
         start,
         end,
-        title: (row.name as string),
-        category: (row.cat as string),
-        depth: convertToNumber(row.depth)
-      });
-    }
+        resolution,
+        strings: [],
+        starts: new Float64Array(numRows),
+        ends: new Float64Array(numRows),
+        depths: new Uint16Array(numRows),
+        titles: new Uint16Array(numRows),
+        categories: new Uint16Array(numRows),
+      };
 
-    this.publish({slices});
-  }
+      const stringIndexes = new Map<string, number>();
+      function internString(str: string) {
+        let idx = stringIndexes.get(str);
+        if (idx !== undefined) return idx;
+        idx = slices.strings.length;
+        slices.strings.push(str);
+        stringIndexes.set(str, idx);
+        return idx;
+      }
 
-  onBoundsChange(_start: number, _end: number): void {
-    // TODO: Implement.
+      for (let row = 0; row < numRows; row++) {
+        const cols = rawResult.columns;
+        const startSec = fromNs(+cols[0].longValues![row]);
+        slices.starts[row] = startSec;
+        slices.ends[row] = startSec + fromNs(+cols[1].longValues![row]);
+        slices.depths[row] = +cols[2].longValues![row];
+        slices.categories[row] = internString(cols[3].stringValues![row]);
+        slices.titles[row] = internString(cols[4].stringValues![row]);
+      }
+      if (numRows === LIMIT) {
+        slices.end = slices.ends[slices.ends.length - 1];
+      }
+      this.publish(slices);
+    });
   }
 }
 
