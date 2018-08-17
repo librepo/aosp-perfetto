@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "1dfb5834_a3b22c95",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-17T12:16:10Z",
+      "side": 1,
+      "message": "Yup makes sense. sorry I wrote this comment before realizing that everything could have beeen std::move-d",
+      "parentUuid": "f11cafb9_0a8d250d",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "d119d341d74aa9dae2af479d6a3522c25e175015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "daa45b1b_59288e88",
         "filename": "src/trace_processor/proto_trace_tokenizer.cc",
         "patchSetId": 10
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "That makes sense, but I guess that also means that we shouldn\u0027t be assuming that timestamps are unique. So the map in the TraceSorter of timestamp to TimestampedTracePiece will have to be a multimap?",
       "parentUuid": "daa45b1b_59288e88",
+      "range": {
+        "startLine": 90,
+        "startChar": 56,
+        "endLine": 90,
+        "endChar": 60
+      },
+      "revId": "d119d341d74aa9dae2af479d6a3522c25e175015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "557fb711_2a76c316",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-17T12:16:10Z",
+      "side": 1,
+      "message": "ahh right, yes, that should be a multimap (we can fix in a separate CL)",
+      "parentUuid": "0ac5ee36_b8290412",
       "range": {
         "startLine": 90,
         "startChar": 56,
