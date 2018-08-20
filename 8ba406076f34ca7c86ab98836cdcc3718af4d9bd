@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6436ecac_67526d2a",
+        "filename": "ui/src/controller/app_controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-20T21:19:52Z",
+      "side": 1,
+      "message": "Does the state of the app controller never change? Can you call the state type null or \u0027null\u0027? Calling it \u0027init\u0027 makes it seem like it will change to some non-init state eventually.",
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f2e0e4_4474e298",
+        "filename": "ui/src/controller/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-20T21:19:52Z",
+      "side": 1,
+      "message": "Just to clarify my understanding: this state has nothing to do with the global state that we modify only with the reducer?",
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024dc5ba_931585a3",
+        "filename": "ui/src/controller/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-20T21:19:52Z",
+      "side": 1,
+      "message": "Does this mean if any controller changes its state, we will rerun all the controllers?",
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7789019_287ee627",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-20T21:19:52Z",
+      "side": 1,
+      "message": "If something a controller in the controller tree calls \u0027dispatch\u0027 in its \u0027run\u0027 method, we\u0027re synchronously changing the global state here. Does this mean in the same iteration of \u0027runControllerTree\u0027, all the controllers running after the controller that calls dispatch will get the new updated state? It feels to me like we should ensure all the controllers are receiving the same global state in the same run.",
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab097ffe_cb6c357b",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-20T21:19:52Z",
+      "side": 1,
+      "message": "Can you explain why sending update to frontend is asynchronous like this? Why does the frontend receive the new state with a 32ms delay instead of immediately? Does this mean if I click a button to pin/hide a track, I will have a 32ms delay?",
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d136a27d_c0335c7c",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-20T21:19:52Z",
+      "side": 1,
+      "message": "Should this be 100 for 10Hz?",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 10
+      },
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
