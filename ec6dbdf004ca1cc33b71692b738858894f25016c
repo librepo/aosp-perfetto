@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05ea9171_85d404ad",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-20T22:56:02Z",
+      "side": 1,
+      "message": "Just on Android or generally?",
+      "revId": "ec6dbdf004ca1cc33b71692b738858894f25016c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3cb5c9_dd725b4c",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-20T22:56:02Z",
+      "side": 1,
+      "message": "Sad times :(",
+      "revId": "ec6dbdf004ca1cc33b71692b738858894f25016c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
