@@ -53,6 +53,29 @@
     },
     {
       "key": {
+        "uuid": "fd88a62c_68d078b6",
+        "filename": "ui/src/controller/engine.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-21T07:44:04Z",
+      "side": 1,
+      "message": "Maybe:\n\nselect min(ts), max(ts) from (select ts from slices union all select ts from sched);\n\nor: (faster but more queries)\n\nselect max(ts) from (select max(ts) as ts from sched union all select max(ts) as ts from slices);\nselect min(ts) from (select min(ts) as ts from sched union all select min(ts) as ts from slices);",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7789019_287ee627",
         "filename": "ui/src/controller/globals.ts",
         "patchSetId": 10
@@ -87,6 +110,185 @@
     },
     {
       "key": {
+        "uuid": "8ed782a3_6035c1a8",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-21T07:44:04Z",
+      "side": 1,
+      "message": "Yeah, doesn\u0027t this mean three frames of latency on every interaction?",
+      "parentUuid": "ab097ffe_cb6c357b",
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3764d1f5_98f05f5c",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-21T07:44:04Z",
+      "side": 1,
+      "message": "Should this be private? It seems bad for people to call this randomly.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4da744d_46cd2748",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-21T07:44:04Z",
+      "side": 1,
+      "message": "The possibility of loops seems high.",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c419c13_68e85b2c",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-21T07:44:04Z",
+      "side": 1,
+      "message": "We don\u0027t need this right?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "827b16b0_86469df8",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-21T07:44:04Z",
+      "side": 1,
+      "message": "It seems quite unexpected for this to read the route then do a navigate sometimes. What if there is more than one PermalinkController? Also if we\u0027re in this if statement we should not let the user interact with the UI until we\u0027re done loading which may take many seconds if the trace fields are big - this is awkward to achieve from here. Eventually there will be several ways to get the initial state:\n\nui.perfetto.dev -\u003e blank state\nui.perfetto.dev/?permalink\u003dblahblah -\u003e read state from the permalink\nui.perfetto.dev/?trace\u003duuid -\u003e blank state but pull the trace file with uuid from the logs servers\nui.perfetto.dev/?stream\u003dPixel2 -\u003e  blank state but connect to the device with the given name\netc\n\nIt seems better handle all possibilities in one place probably either frontend/index.html or controller/index.html",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c2e92f3_155fb371",
+        "filename": "ui/src/controller/query_controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-21T07:44:04Z",
+      "side": 1,
+      "message": "I think this is the cause of a couple of bugs related to reloading from permalinks.\nWe can\u0027t delete a controller from the controller after publishing, then on reload we won\u0027t create the controller in the first place.",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 59
+      },
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdccb810_51e27151",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-21T07:44:04Z",
+      "side": 1,
+      "message": "Could we do this in the thing that makes the action?\nCurrently this violates a nice property: you can get to the exact same state by replaying all the actions. This will make it harder to implement things like collaborating on the same trace, undo/redo etc.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa2380e_d62a2068",
+        "filename": "ui/src/controller/reducer.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-21T07:44:04Z",
+      "side": 1,
+      "message": "It seems like this breaks permalinking, when we reload the state we\u0027ll falsely say the engine is ready when it\u0027s not?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 0
+      },
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d136a27d_c0335c7c",
         "filename": "ui/src/frontend/frontend_local_state.ts",
         "patchSetId": 10
@@ -103,6 +305,29 @@
         "startChar": 7,
         "endLine": 49,
         "endChar": 10
+      },
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beb67fa0_38f3e67c",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-21T07:44:04Z",
+      "side": 1,
+      "message": "Why do we have so many of these? Can\u0027t we just have publishPanelData?\nAt the moment everytime you add a new feature you end up plumbing one of these which seems sad.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 20
       },
       "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
