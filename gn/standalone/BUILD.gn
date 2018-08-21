@@ -49,8 +49,8 @@ config("c++11") {
 }
 
 # This is needed to compile libunwindstack.
-config("c++17") {
-  cflags_cc = [ "-std=c++17" ]
+config("c++14") {
+  cflags_cc = [ "-std=c++14" ]
 }
 
 config("visibility_hidden") {
@@ -126,9 +126,11 @@ config("default") {
       "--sysroot=$android_compile_sysroot",
       "-isystem$android_compile_sysroot/$android_compile_sysroot_subdir",
       "-isystem$android_compile_sysroot",
-      "-DANDROID",
-      "-D__ANDROID_API__=21",
       "--target=$android_abi_target",
+    ]
+    defines = [
+      "ANDROID",
+      "__ANDROID_API__=26",
     ]
     cflags_cc += [
       "-I$android_ndk_root/sources/cxx-stl/llvm-libc++/include",
