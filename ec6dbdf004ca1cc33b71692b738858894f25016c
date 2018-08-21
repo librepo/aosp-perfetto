@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "69b866dc_89d66c40",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-21T00:45:49Z",
+      "side": 1,
+      "message": "Hmm, on some compilers. The one I have encountered is the one in the NDK, but maybe worth putting there generally? libprotobuf does \"tautological\" comparisons on 64 bit to deal with overflows on 32 bit.",
+      "parentUuid": "05ea9171_85d404ad",
+      "revId": "ec6dbdf004ca1cc33b71692b738858894f25016c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3cb5c9_dd725b4c",
         "filename": "gn/standalone/BUILD.gn",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "ec6dbdf004ca1cc33b71692b738858894f25016c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "735c604b_da46c2d8",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-08-21T00:45:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b3cb5c9_dd725b4c",
+      "revId": "ec6dbdf004ca1cc33b71692b738858894f25016c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
