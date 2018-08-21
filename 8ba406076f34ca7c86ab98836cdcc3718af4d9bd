@@ -477,6 +477,30 @@
     },
     {
       "key": {
+        "uuid": "7daae8c2_8e39048f",
+        "filename": "ui/src/controller/query_controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-21T17:53:56Z",
+      "side": 1,
+      "message": "Yeah just what you said/ Lets do it later\n\n\n(I write a query:\nhttps://screenshot.googleplex.com/RbjiEjkFVKc\n\nThen I make a permalink:\nhttps://primiano-dot-perfetto-ui.appspot.com/#!/?s\u003d692560edf417e2bfed1e50ea8ad4b54b57d1b7461e2a18baad345d72bbc88c\n\nAnd now I don\u0027t see the query:\nhttps://screenshot.googleplex.com/NWa4goCJwZ3\n)",
+      "parentUuid": "9384aef5_e01963b3",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 59
+      },
+      "revId": "8ba406076f34ca7c86ab98836cdcc3718af4d9bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdccb810_51e27151",
         "filename": "ui/src/controller/reducer.ts",
         "patchSetId": 10
