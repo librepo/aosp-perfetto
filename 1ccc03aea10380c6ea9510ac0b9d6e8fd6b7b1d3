@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ba71531_941c8b89",
+        "filename": "ui/src/frontend/panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-23T15:54:15Z",
+      "side": 1,
+      "message": "hmm not a huge fan of this.\nI\u0027d like to move (in future CLs) in a direction where Panels are just mithril components, with added abstract methods on top, to avoid the need of wrapping. This makes it more difficult.",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aecb3b2_196b10ce",
+        "filename": "ui/src/frontend/panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-23T15:54:15Z",
+      "side": 1,
+      "message": "What is the actual use of this id? It seems to be used only by the panel_container? Can we just keep track of that there?",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d3f7aad_92f80ac1",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-23T15:54:15Z",
+      "side": 1,
+      "message": "is it still the case? I don\u0027t see anthing in updateDimensionsFromDom() that calls a m.redraw",
+      "range": {
+        "startLine": 170,
+        "startChar": 7,
+        "endLine": 170,
+        "endChar": 46
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9d0ea58_3351d0ba",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-23T15:54:15Z",
+      "side": 1,
+      "message": "in (hopefully near) future would be nice if panels were just mithril components that we add as children of this from the caller site. IMHO that would drop quite a lot of complexity.",
+      "range": {
+        "startLine": 209,
+        "startChar": 24,
+        "endLine": 209,
+        "endChar": 36
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71918cd4_52bb76ef",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-23T15:54:15Z",
+      "side": 1,
+      "message": "given that you iterate above, might be faster to do this math in the existing loop, rather than kicking a new loop with a new lambda",
+      "range": {
+        "startLine": 213,
+        "startChar": 24,
+        "endLine": 213,
+        "endChar": 71
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41d99ddc_59190123",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-23T15:54:15Z",
+      "side": 1,
+      "message": "hmm not convinced we need a ScrollingPanelContainer class. This file seems to contain a mixture of:\n1) generic things that should belong just to the PanelContainer  (trackpanelbyid and the like)\n2) decisions that should belong to the ViewerPage for now (the fact that we have a flamechart, a header and the like)\n\nHonestly feels like that most of the logic in here and top_panel_container should be in the ViewerPage, which decides where to layout things.\n\nFrom the name this looks like a generic class you should use when you want a scrolling container. In reality instead this is a very specialized thing that decides what should be shown by the centeral part of the viewer page.",
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df378c29_9a83f8ab",
+        "filename": "ui/src/frontend/top_panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-23T15:54:15Z",
+      "side": 1,
+      "message": "ditto, imho this should be just be in viewer_page",
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
