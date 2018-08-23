@@ -18,11 +18,10 @@
 
 #include <string>
 
-#include "perfetto/base/logging.h"
 #include "perfetto/base/string_view.h"
 #include "perfetto/base/utils.h"
 #include "perfetto/protozero/proto_decoder.h"
-#include "src/trace_processor/blob_reader.h"
+#include "perfetto/protozero/proto_utils.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/sched_tracker.h"
 #include "src/trace_processor/trace_processor_context.h"
@@ -37,6 +36,7 @@ using protozero::ProtoDecoder;
 using protozero::proto_utils::kFieldTypeLengthDelimited;
 using protozero::proto_utils::ParseVarInt;
 using protozero::proto_utils::MakeTagVarInt;
+using protozero::proto_utils::MakeTagLengthDelimited;
 
 namespace {
 
@@ -56,21 +56,66 @@ inline bool FindIntField(ProtoDecoder* decoder, uint64_t* field_value) {
 
 }  // namespace
 
-ProtoTraceParser::ProtoTraceParser(BlobReader* reader,
-                                   TraceProcessorContext* context)
-    : reader_(reader), context_(context) {}
+ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
+    : context_(context) {}
 
 ProtoTraceParser::~ProtoTraceParser() = default;
 
-bool ProtoTraceParser::ParseNextChunk() {
-  if (!buffer_)
-    buffer_.reset(new uint8_t[chunk_size_]);
+bool ProtoTraceParser::Parse(std::unique_ptr<uint8_t[]> data, size_t size) {
+  size_t off = 0;
+  if (!partial_buf_.empty()) {
+    // It takes ~5 bytes for a proto preamble + the varint size.
+    const size_t kHeaderBytes = 5;
+    if (partial_buf_.size() < kHeaderBytes) {
+      off = std::min(kHeaderBytes - partial_buf_.size(), size);
+      partial_buf_.insert(partial_buf_.end(), data.get(), data.get() + off);
+      if (partial_buf_.size() < kHeaderBytes)
+        return true;
+    }
+    constexpr uint8_t kTracePacketTag =
+        MakeTagLengthDelimited(protos::Trace::kPacketFieldNumber);
+    const uint8_t* pos = &*partial_buf_.begin();
+    uint8_t tag = *pos;
+    uint64_t field_size = 0;
+    const uint8_t* next = ParseVarInt(++pos, &*partial_buf_.end(), &field_size);
+    bool parse_failed = next == pos;
+    pos = next;
+    if (tag != kTracePacketTag || field_size == 0 || parse_failed) {
+      PERFETTO_ELOG("Failed parsing a TracePacket from the partial buffer");
+      return false;  // Unrecoverable error, stop parsing.
+    }
 
-  uint32_t read = reader_->Read(offset_, chunk_size_, buffer_.get());
-  if (read == 0)
-    return false;
+    // At this point we know how big the TracePacket is. There is a good chance
+    // that this new buffer has enough data to complete it. Move the remaining
+    // data into the |partial_buf_| and, if we have enough data, parse it.
+    size_t hdr_size = static_cast<size_t>(pos - &*partial_buf_.begin());
+    size_t size_incl_header = static_cast<size_t>(field_size + hdr_size);
+    PERFETTO_DCHECK(size_incl_header > partial_buf_.size());
+    size_t size_missing = size_incl_header - partial_buf_.size();
+    size_t size_copy = std::min(size_missing, size - off);
+    partial_buf_.insert(partial_buf_.end(), data.get() + off,
+                        data.get() + off + size_copy);
+    off += size_copy;
 
-  ProtoDecoder decoder(buffer_.get(), read);
+    // Unlucky case: we consumed all |data| but it wasn't enough for a
+    // full packet.
+    if (partial_buf_.size() < size_incl_header)
+      return true;
+    PERFETTO_DCHECK(partial_buf_.size() == size_incl_header);
+    std::unique_ptr<uint8_t[]> buf(new uint8_t[size_incl_header]);
+    memcpy(buf.get(), partial_buf_.data(), size_incl_header);
+    partial_buf_.erase(partial_buf_.begin(),
+                       partial_buf_.begin() + ptrdiff_t(size_incl_header));
+    ParseInternal(std::move(buf), 0, size_incl_header);
+  }
+  ParseInternal(std::move(data), off, size - off);
+  return true;
+}
+
+void ProtoTraceParser::ParseInternal(std::unique_ptr<uint8_t[]> data,
+                                     size_t off,
+                                     size_t size) {
+  ProtoDecoder decoder(data.get() + off, size);
   for (auto fld = decoder.ReadField(); fld.id != 0; fld = decoder.ReadField()) {
     if (fld.id != protos::Trace::kPacketFieldNumber) {
       PERFETTO_ELOG("Non-trace packet field found in root Trace proto");
@@ -79,12 +124,13 @@ bool ProtoTraceParser::ParseNextChunk() {
     ParsePacket(fld.data(), fld.size());
   }
 
-  if (decoder.offset() == 0) {
-    PERFETTO_ELOG("The trace file seems truncated, interrupting parsing");
-    return false;
+  const size_t leftover = static_cast<size_t>(size - decoder.offset());
+  if (leftover > 0) {
+    PERFETTO_DCHECK(partial_buf_.empty());
+    partial_buf_.clear();
+    partial_buf_.insert(partial_buf_.end(), data.get() + off + decoder.offset(),
+                        data.get() + off + decoder.offset() + leftover);
   }
-  offset_ += decoder.offset();
-  return true;
 }
 
 void ProtoTraceParser::ParsePacket(const uint8_t* data, size_t length) {
@@ -196,13 +242,13 @@ void ProtoTraceParser::ParseFtraceEventBundle(const uint8_t* data,
   PERFETTO_DCHECK(decoder.IsEndOfBuffer());
 }
 
-PERFETTO_ALWAYS_INLINE void ProtoTraceParser::ParseFtraceEvent(
-    uint32_t cpu,
-    const uint8_t* data,
-    size_t length) {
-  ProtoDecoder decoder(data, length);
+PERFETTO_ALWAYS_INLINE
+void ProtoTraceParser::ParseFtraceEvent(uint32_t cpu,
+                                        const uint8_t* data,
+                                        size_t length) {
   constexpr auto kTimestampFieldNumber =
       protos::FtraceEvent::kTimestampFieldNumber;
+  ProtoDecoder decoder(data, length);
   uint64_t timestamp;
   bool timestamp_found = false;
 
@@ -237,11 +283,11 @@ PERFETTO_ALWAYS_INLINE void ProtoTraceParser::ParseFtraceEvent(
   PERFETTO_DCHECK(decoder.IsEndOfBuffer());
 }
 
-PERFETTO_ALWAYS_INLINE void ProtoTraceParser::ParseSchedSwitch(
-    uint32_t cpu,
-    uint64_t timestamp,
-    const uint8_t* data,
-    size_t length) {
+PERFETTO_ALWAYS_INLINE
+void ProtoTraceParser::ParseSchedSwitch(uint32_t cpu,
+                                        uint64_t timestamp,
+                                        const uint8_t* data,
+                                        size_t length) {
   ProtoDecoder decoder(data, length);
   uint32_t prev_pid = 0;
   uint32_t prev_state = 0;
