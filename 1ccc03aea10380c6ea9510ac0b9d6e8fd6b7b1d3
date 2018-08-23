@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "e09709ea_dc566fcc",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-23T22:42:24Z",
+      "side": 1,
+      "message": "nit: Is width 100% required here?",
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40113dc5_dcd10a2f",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-23T22:42:24Z",
+      "side": 1,
+      "message": "nit: Maybe fixed/pinned? It doesn\u0027t have to be top",
+      "range": {
+        "startLine": 275,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 4
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2b2c19a_e4c3c851",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-23T22:42:24Z",
+      "side": 1,
+      "message": "nit: Is width 100% required here?",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 14
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ba71531_941c8b89",
         "filename": "ui/src/frontend/panel.ts",
         "patchSetId": 2
@@ -96,6 +159,29 @@
     },
     {
       "key": {
+        "uuid": "8bcca8b7_d0466fb3",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-23T22:42:24Z",
+      "side": 1,
+      "message": "nit: assertExists\u003cHTMLElement\u003e",
+      "range": {
+        "startLine": 98,
+        "startChar": 68,
+        "endLine": 99,
+        "endChar": 17
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d3f7aad_92f80ac1",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 2
@@ -136,6 +222,29 @@
         "startChar": 7,
         "endLine": 170,
         "endChar": 46
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0449d3a5_afd121ad",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-23T22:42:24Z",
+      "side": 1,
+      "message": "I think we could just do this unconditionally, it\u0027s fine to removeEventListener a non-existent function and this would avoid possible bugs where people are toggling doesScroll.",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 27
       },
       "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -237,6 +346,29 @@
     },
     {
       "key": {
+        "uuid": "a1035be8_1fd82eeb",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-23T22:42:24Z",
+      "side": 1,
+      "message": "attrs.panels.map(panel \u003d\u003e m(PanelComponent, {panel, key: panel.id})));\nmight be nice if it fits",
+      "range": {
+        "startLine": 238,
+        "startChar": 11,
+        "endLine": 238,
+        "endChar": 26
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41d99ddc_59190123",
         "filename": "ui/src/frontend/scrolling_panel_container.ts",
         "patchSetId": 2
@@ -283,6 +415,75 @@
       "writtenOn": "2018-08-23T15:54:15Z",
       "side": 1,
       "message": "ditto, imho this should be just be in viewer_page",
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be029e4_e8ed70bf",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-23T22:42:24Z",
+      "side": 1,
+      "message": "nit: dom.querySelector(...)",
+      "range": {
+        "startLine": 113,
+        "startChar": 32,
+        "endLine": 114,
+        "endChar": 49
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0652ffb6_34f91ac4",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-23T22:42:24Z",
+      "side": 1,
+      "message": "nit: lets remove these commas if the formatter is going to do this",
+      "range": {
+        "startLine": 162,
+        "startChar": 41,
+        "endLine": 162,
+        "endChar": 42
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f48684d_90e9473d",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-23T22:42:24Z",
+      "side": 1,
+      "message": "nit: dito",
+      "range": {
+        "startLine": 163,
+        "startChar": 30,
+        "endLine": 163,
+        "endChar": 31
+      },
       "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
