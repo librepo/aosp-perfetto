@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "760c6496_408480d2",
+        "filename": "ui/src/frontend/panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-23T17:00:08Z",
+      "side": 1,
+      "message": "If that future mithril panel has abstract methods on top, it will have to be an abstract class anyway. I don\u0027t understand how this makes that more difficult.",
+      "parentUuid": "6ba71531_941c8b89",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2aecb3b2_196b10ce",
         "filename": "ui/src/frontend/panel.ts",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-23T15:54:15Z",
       "side": 1,
       "message": "What is the actual use of this id? It seems to be used only by the panel_container? Can we just keep track of that there?",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec093d6_26e54dee",
+        "filename": "ui/src/frontend/panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-23T17:00:08Z",
+      "side": 1,
+      "message": "https://mithril.js.org/keys.html\n\nWe use this id as a key for the PanelComponent that renders the dom of the panel. It\u0027s easier if panels are born with one instead of PanelContainers trying to assign an id afterwards. Ensures in a much more simple way that each panel has a unique id. I was using keys like `track-${trackState.id}` and \u0027flamegraphpanel\u0027 before, but coming up with a key for each panel is annoying and distracting. It would have been simplest if key could be a js object and I could just pass in the panel instance as a key, but keys must be strings or numbers.",
+      "parentUuid": "2aecb3b2_196b10ce",
       "range": {
         "startLine": 18,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "049805e4_94648cde",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-23T17:00:08Z",
+      "side": 1,
+      "message": "Fixed comment - I was referring to the m.redraw in the setTimeout callback. Forgot that I had pulled it out of updateDimensionsFromDom. Thanks!",
+      "parentUuid": "6d3f7aad_92f80ac1",
+      "range": {
+        "startLine": 170,
+        "startChar": 7,
+        "endLine": 170,
+        "endChar": 46
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9d0ea58_3351d0ba",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "642d22b7_927875a9",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-23T17:00:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b9d0ea58_3351d0ba",
+      "range": {
+        "startLine": 209,
+        "startChar": 24,
+        "endLine": 209,
+        "endChar": 36
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e1b63529_81653f22",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-23T17:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71918cd4_52bb76ef",
+      "range": {
+        "startLine": 213,
+        "startChar": 24,
+        "endLine": 213,
+        "endChar": 71
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41d99ddc_59190123",
         "filename": "ui/src/frontend/scrolling_panel_container.ts",
         "patchSetId": 2
@@ -128,6 +248,24 @@
       "writtenOn": "2018-08-23T15:54:15Z",
       "side": 1,
       "message": "hmm not convinced we need a ScrollingPanelContainer class. This file seems to contain a mixture of:\n1) generic things that should belong just to the PanelContainer  (trackpanelbyid and the like)\n2) decisions that should belong to the ViewerPage for now (the fact that we have a flamechart, a header and the like)\n\nHonestly feels like that most of the logic in here and top_panel_container should be in the ViewerPage, which decides where to layout things.\n\nFrom the name this looks like a generic class you should use when you want a scrolling container. In reality instead this is a very specialized thing that decides what should be shown by the centeral part of the viewer page.",
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0399c197_d740c46d",
+        "filename": "ui/src/frontend/scrolling_panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-23T17:00:08Z",
+      "side": 1,
+      "message": "You\u0027re right - this is a very specialized thing that only exists once per page. Will calling it ScrollingPanelView or something like that make this easier to interpret in the short run? I want to wait until we make panels mithril components and simplify this more before putting it all in viewer page and making that viewer page really big, but if you feel strongly about merging them now I can do it in this CL.\n\nPanelContainer can\u0027t know about tracks, so trackpanelbyid can\u0027t go in there. If panels are mithril components, we can probably make mithril do this bookkeeping and delete all that logic.",
+      "parentUuid": "41d99ddc_59190123",
       "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
