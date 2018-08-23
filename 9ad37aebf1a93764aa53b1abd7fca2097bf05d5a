@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa9c6c95_3af63a60",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-08-23T17:30:43Z",
+      "side": 1,
+      "message": "Not a point for this CL, but we will need to consider what we should do when we retrieve a field trace (which will have GUID and related fields).",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa45f088_136a79f1",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-08-23T17:30:43Z",
+      "side": 1,
+      "message": "Can we avoid doing the insert/erase cycle by moving this to the if-condition below, in the else branch just copying the header and then just copying the body straight into buf without having to copy everything into partial_buf_?\n\nConsidering that we almost always expect the full packet to be in the data, it would make sense to optimize for this path.",
+      "range": {
+        "startLine": 95,
+        "startChar": 58,
+        "endLine": 97,
+        "endChar": 54
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "773d04c2_27c6d5d6",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-08-23T17:30:43Z",
+      "side": 1,
+      "message": "Does stat/checkign file-size make sense for stdin?",
+      "range": {
+        "startLine": 131,
+        "startChar": 17,
+        "endLine": 131,
+        "endChar": 38
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c99c8c6_7683f0ae",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-08-23T17:30:43Z",
+      "side": 1,
+      "message": "Wow we\u0027re into some pretty esoteric C++ now :P",
+      "range": {
+        "startLine": 137,
+        "startChar": 48,
+        "endLine": 145,
+        "endChar": 37
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
