@@ -22,6 +22,30 @@
       "revId": "4636fefc9bfddb891b7c3b129315dd11a2b1de0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45a58e13_659c33a0",
+        "filename": "ui/src/frontend/pages.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-23T16:07:25Z",
+      "side": 1,
+      "message": "We call createPage on all top-level mithril component, so the component returned here is the the topmost component in the page. See here in viewer_page for example: http://cs/android/external/perfetto/ui/src/frontend/viewer_page.ts?l\u003d178\u0026rcl\u003d4d6f9fe8a697bf46357719690bda224d26116557 \n\nLet me know if I\u0027m not understanding this correctly here.",
+      "parentUuid": "f7c497dc_3a33df77",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 6
+      },
+      "revId": "4636fefc9bfddb891b7c3b129315dd11a2b1de0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
