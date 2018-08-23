@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7c497dc_3a33df77",
+        "filename": "ui/src/frontend/pages.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-23T15:58:43Z",
+      "side": 1,
+      "message": "hmm this I find quite confusing, why we need all this in pages.ts, which is sort of in the middle of the component hierarchy?",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 6
+      },
+      "revId": "4636fefc9bfddb891b7c3b129315dd11a2b1de0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
