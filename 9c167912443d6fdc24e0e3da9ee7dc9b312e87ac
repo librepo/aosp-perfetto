@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d2b9432_09ee1080",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-24T18:01:52Z",
+      "side": 1,
+      "message": "This is awkward. Should I put getHeight in state?",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 64
+      },
+      "revId": "9c167912443d6fdc24e0e3da9ee7dc9b312e87ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
