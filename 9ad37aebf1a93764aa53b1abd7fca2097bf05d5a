@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c39e044d_c6c17d28",
+        "filename": "src/trace_processor/json_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-24T06:16:13Z",
+      "side": 1,
+      "message": "Should this be a CHECK? or cause JsonTraceParser::Parse to return false?",
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa9c6c95_3af63a60",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 4
@@ -41,6 +58,52 @@
         "startChar": 58,
         "endLine": 97,
         "endChar": 54
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922842ff_86615553",
+        "filename": "src/trace_processor/trace_processor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-24T06:16:13Z",
+      "side": 1,
+      "message": "nit: maybe memcpy as it\u0027s not necessarily a string",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 11
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4b2fc48_233540e9",
+        "filename": "src/trace_processor/trace_processor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-24T06:16:13Z",
+      "side": 1,
+      "message": "I think we need to either null terminate buf or do std:min(kPreambleLen, sizeof(buf))",
+      "range": {
+        "startLine": 69,
+        "startChar": 49,
+        "endLine": 69,
+        "endChar": 61
       },
       "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -91,6 +154,75 @@
       "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6cc4eba_4cc67611",
+        "filename": "src/trace_processor/wasm_bridge.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-24T06:16:13Z",
+      "side": 1,
+      "message": "Could this just be a char* instead of a unique_ptr? It looks like both consumers copy the buffer in any case so the copy on line 66 seems extra.",
+      "range": {
+        "startLine": 67,
+        "startChar": 27,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de707ce8_5c8a9476",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-24T06:16:13Z",
+      "side": 1,
+      "message": "I think we could use the aysnc FileReader here, but I can do that as a follow up.",
+      "range": {
+        "startLine": 121,
+        "startChar": 25,
+        "endLine": 121,
+        "endChar": 39
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d6aca47_edc93e06",
+        "filename": "ui/src/controller/wasm_engine_proxy.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-24T06:16:13Z",
+      "side": 1,
+      "message": "nit: warmupWasmEngine",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
