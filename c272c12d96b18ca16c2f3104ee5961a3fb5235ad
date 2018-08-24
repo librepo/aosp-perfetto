@@ -51,6 +51,23 @@
       "revId": "c272c12d96b18ca16c2f3104ee5961a3fb5235ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e369685c_2f47293a",
+        "filename": "iorap_example.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-08-24T22:11:12Z",
+      "side": 1,
+      "message": "Not sure I understand what this is measuring?\n\nThe current timestamp is written to trace_marker before the fork/exec.\nThen this line appears to read that value (from L82) after perfetto fetches the \u0027print\u0027 ftrace event and passes it back to this process.\n\nMaybe I\u0027m not understanding something but it looks like it\u0027s measuring time to start the thread on L108, not time to fork+exec ?\n\nPerhaps is there something in perfetto-cmd that is also injecting trace_marker events and its somehow reading that?",
+      "revId": "c272c12d96b18ca16c2f3104ee5961a3fb5235ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
