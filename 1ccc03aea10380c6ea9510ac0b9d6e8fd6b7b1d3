@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ce756724_9f79f296",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-24T18:33:59Z",
+      "side": 1,
+      "message": "Looks like it\u0027s not. Thanks!",
+      "parentUuid": "e09709ea_dc566fcc",
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40113dc5_dcd10a2f",
         "filename": "ui/src/assets/perfetto.scss",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "99fabbcb_067c32af",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-24T18:33:59Z",
+      "side": 1,
+      "message": "Done. Changed to pinned.",
+      "parentUuid": "40113dc5_dcd10a2f",
+      "range": {
+        "startLine": 275,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 4
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2b2c19a_e4c3c851",
         "filename": "ui/src/assets/perfetto.scss",
         "patchSetId": 2
@@ -62,6 +104,30 @@
       "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7efb4f07_157e7c4c",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-24T18:33:59Z",
+      "side": 1,
+      "message": "Nope. Done.",
+      "parentUuid": "a2b2c19a_e4c3c851",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 14
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -170,6 +236,30 @@
       "writtenOn": "2018-08-23T22:42:24Z",
       "side": 1,
       "message": "nit: assertExists\u003cHTMLElement\u003e",
+      "range": {
+        "startLine": 98,
+        "startChar": 68,
+        "endLine": 99,
+        "endChar": 17
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88699b19_f4cbe1e9",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-24T18:33:59Z",
+      "side": 1,
+      "message": "Doesn\u0027t work because dom.querySelector retuns Element, which is not assignable to HTMLElement. I need HTMLElement because Element does not have property \u0027style\u0027.",
+      "parentUuid": "8bcca8b7_d0466fb3",
       "range": {
         "startLine": 98,
         "startChar": 68,
@@ -369,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "f1f7b70c_3cba7b2a",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-24T18:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1035be8_1fd82eeb",
+      "range": {
+        "startLine": 238,
+        "startChar": 11,
+        "endLine": 238,
+        "endChar": 26
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41d99ddc_59190123",
         "filename": "ui/src/frontend/scrolling_panel_container.ts",
         "patchSetId": 2
@@ -444,6 +558,30 @@
     },
     {
       "key": {
+        "uuid": "6a97df14_c35b3746",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-24T18:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be029e4_e8ed70bf",
+      "range": {
+        "startLine": 113,
+        "startChar": 32,
+        "endLine": 114,
+        "endChar": 49
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0652ffb6_34f91ac4",
         "filename": "ui/src/frontend/viewer_page.ts",
         "patchSetId": 2
@@ -467,6 +605,30 @@
     },
     {
       "key": {
+        "uuid": "45040a67_019f0f68",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-24T18:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0652ffb6_34f91ac4",
+      "range": {
+        "startLine": 162,
+        "startChar": 41,
+        "endLine": 162,
+        "endChar": 42
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f48684d_90e9473d",
         "filename": "ui/src/frontend/viewer_page.ts",
         "patchSetId": 2
@@ -487,6 +649,30 @@
       "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42f60702_d02bd67a",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-24T18:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f48684d_90e9473d",
+      "range": {
+        "startLine": 163,
+        "startChar": 30,
+        "endLine": 163,
+        "endChar": 31
+      },
+      "revId": "1ccc03aea10380c6ea9510ac0b9d6e8fd6b7b1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
