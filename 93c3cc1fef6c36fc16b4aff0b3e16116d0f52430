@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c771caf2_8220c91d",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-24T18:43:53Z",
+      "side": 1,
+      "message": "This should be done by the PanelContainer, not every individual panel. I put it here because I needed to access dom.boundingClientRect().width and there was no way to access the parent div if view returned undefined/null. I\u0027m thinking if a panel needs to know its width, it should either\n(1) render a div with width \u003d 100% and measure that width. \n(2) render a div that does nothing, but at least now we can do dom.parentElement.getBoundingClientRect().width.\n\nLeaning towards (1) personally.",
+      "revId": "93c3cc1fef6c36fc16b4aff0b3e16116d0f52430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
