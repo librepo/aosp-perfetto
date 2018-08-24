@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "01cbdc30_778a4bdc",
+        "filename": "src/trace_processor/json_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-24T14:32:54Z",
+      "side": 1,
+      "message": "Ah fair point. fixed (and returning just start in the \"no data yet\" case at the end)",
+      "parentUuid": "c39e044d_c6c17d28",
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa9c6c95_3af63a60",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2018-08-23T17:30:43Z",
       "side": 1,
       "message": "Not a point for this CL, but we will need to consider what we should do when we retrieve a field trace (which will have GUID and related fields).",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b335742d_1ba6f5db",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-24T14:32:54Z",
+      "side": 1,
+      "message": "Yeah.\nHonestly, given that the GUID is always at the beginning, the likeliness of hitting this path is extremely low.\nWe can hit that only if you push the trace with one push() per byte. Otherwise they end up being skipped below in ParseInternal",
+      "parentUuid": "aa9c6c95_3af63a60",
       "range": {
         "startLine": 83,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "6ee12dd5_3cb512a2",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-24T14:32:54Z",
+      "side": 1,
+      "message": "ah brilliant, great idea. done.",
+      "parentUuid": "fa45f088_136a79f1",
+      "range": {
+        "startLine": 95,
+        "startChar": 58,
+        "endLine": 97,
+        "endChar": 54
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "922842ff_86615553",
         "filename": "src/trace_processor/trace_processor.cc",
         "patchSetId": 4
@@ -76,6 +142,30 @@
       "writtenOn": "2018-08-24T06:16:13Z",
       "side": 1,
       "message": "nit: maybe memcpy as it\u0027s not necessarily a string",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 11
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd5ff028_d6c8fa99",
+        "filename": "src/trace_processor/trace_processor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-24T14:32:54Z",
+      "side": 1,
+      "message": "very good point. done",
+      "parentUuid": "922842ff_86615553",
       "range": {
         "startLine": 66,
         "startChar": 4,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "d8e25f07_6dcd4e2f",
+        "filename": "src/trace_processor/trace_processor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-24T14:32:54Z",
+      "side": 1,
+      "message": "right. done (null term)",
+      "parentUuid": "d4b2fc48_233540e9",
+      "range": {
+        "startLine": 69,
+        "startChar": 49,
+        "endLine": 69,
+        "endChar": 61
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "773d04c2_27c6d5d6",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 4
@@ -122,6 +236,30 @@
       "writtenOn": "2018-08-23T17:30:43Z",
       "side": 1,
       "message": "Does stat/checkign file-size make sense for stdin?",
+      "range": {
+        "startLine": 131,
+        "startChar": 17,
+        "endLine": 131,
+        "endChar": 38
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88edb4ad_b1206c48",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-24T14:32:54Z",
+      "side": 1,
+      "message": "actually turns out that the stdin thing cannot work with AIO, dropped all the stdin stuff.",
+      "parentUuid": "773d04c2_27c6d5d6",
       "range": {
         "startLine": 131,
         "startChar": 17,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "fe028ffb_147c94a8",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-24T14:32:54Z",
+      "side": 1,
+      "message": "It\u0027s actually just C (but yeah a bit of a less conventional IO syscall)",
+      "parentUuid": "2c99c8c6_7683f0ae",
+      "range": {
+        "startLine": 137,
+        "startChar": 48,
+        "endLine": 145,
+        "endChar": 37
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6cc4eba_4cc67611",
         "filename": "src/trace_processor/wasm_bridge.cc",
         "patchSetId": 4
@@ -168,6 +330,30 @@
       "writtenOn": "2018-08-24T06:16:13Z",
       "side": 1,
       "message": "Could this just be a char* instead of a unique_ptr? It looks like both consumers copy the buffer in any case so the copy on line 66 seems extra.",
+      "range": {
+        "startLine": 67,
+        "startChar": 27,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68da721b_0cd719f6",
+        "filename": "src/trace_processor/wasm_bridge.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-24T14:32:54Z",
+      "side": 1,
+      "message": "in the case of the shell, we don\u0027t copy, we pass the buffer along. Also as soon as I rebase Isabelle\u0027s CL that buffer will become the underlying buffer pinned by TraceBlobView.\nThe copy here is quite unfortunate. I think at some point wasm will come up with a way to move blobs into c++. see https://github.com/WebAssembly/design/issues/1162.\nAdded a TODO",
+      "parentUuid": "b6cc4eba_4cc67611",
       "range": {
         "startLine": 67,
         "startChar": 27,
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "a1ebbe6b_9a8e0a00",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-24T14:32:54Z",
+      "side": 1,
+      "message": "Ah fair point. This is going to keep the controller thread blocked during the load, which is not the end of the world but, yeah, we could avoid, agreed.",
+      "parentUuid": "de707ce8_5c8a9476",
+      "range": {
+        "startLine": 121,
+        "startChar": 25,
+        "endLine": 121,
+        "endChar": 39
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d6aca47_edc93e06",
         "filename": "ui/src/controller/wasm_engine_proxy.ts",
         "patchSetId": 4
@@ -223,6 +433,30 @@
       "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b496b8ed_87bd9183",
+        "filename": "ui/src/controller/wasm_engine_proxy.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-24T14:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d6aca47_edc93e06",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "9ad37aebf1a93764aa53b1abd7fca2097bf05d5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
