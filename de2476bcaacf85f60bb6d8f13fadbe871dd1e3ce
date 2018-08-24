@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8532ae6a_dbfa3157",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-24T08:15:32Z",
+      "side": 0,
+      "message": "honestly thinking twice I think this should be just \u0026\u0026 !is_android\n\nWhen building for android, each target is going to be duplicated, the host one will see is_android\u003dfalse and the target one will see is_android\u003dtrue",
+      "range": {
+        "startLine": 118,
+        "startChar": 23,
+        "endLine": 118,
+        "endChar": 61
+      },
+      "revId": "de2476bcaacf85f60bb6d8f13fadbe871dd1e3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
