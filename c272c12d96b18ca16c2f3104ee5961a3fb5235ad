@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c57bcb11_7cb53944",
+        "filename": "iorap_example.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-08-24T20:51:03Z",
+      "side": 1,
+      "message": "execve time for a trivial process seems like it could be as high as ~20ms today\n\n  sailfish:/ # time /system/bin/true\n      0m00.06s real     0m00.02s user     0m00.01s system",
+      "revId": "c272c12d96b18ca16c2f3104ee5961a3fb5235ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4d070a2_2db0b7a5",
+        "filename": "iorap_example.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-08-24T20:51:03Z",
+      "side": 1,
+      "message": "FWIW this isn\u0027t safe in real code. Once the child process writes enough data to its stdout, the pipe buffer hits the maximum size and the child process will block. However because the parent process is also blocked this is a deadlock.",
+      "revId": "c272c12d96b18ca16c2f3104ee5961a3fb5235ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
