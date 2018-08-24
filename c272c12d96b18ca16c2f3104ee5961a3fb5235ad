@@ -68,6 +68,24 @@
       "revId": "c272c12d96b18ca16c2f3104ee5961a3fb5235ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c2568b_267ae8ef",
+        "filename": "iorap_example.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-08-24T23:05:46Z",
+      "side": 1,
+      "message": "Thanks for explaining offline:\n\n\u003e There is a thread that, before the fork even, writes constantly the timestamp to the marker\n\u003e Those writes will be dropped on the floor until ftrace is enabled\n\u003e So by measuring (time of first timestamp seen in ftrace) - (time before the fork) you get the end to end latency\n\u003e Essentially what I want to see is the earliest event that we would be able to record in ftrace",
+      "parentUuid": "e369685c_2f47293a",
+      "revId": "c272c12d96b18ca16c2f3104ee5961a3fb5235ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
