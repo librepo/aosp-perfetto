@@ -22,6 +22,53 @@
       "revId": "9c167912443d6fdc24e0e3da9ee7dc9b312e87ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ca25550_1eb0d78e",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-25T07:29:28Z",
+      "side": 1,
+      "message": "this should be just Panel right?",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 98,
+        "endChar": 29
+      },
+      "revId": "9c167912443d6fdc24e0e3da9ee7dc9b312e87ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2da992d5_76f85995",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-25T07:29:28Z",
+      "side": 1,
+      "message": "It\u0027s a bit odd to use the state for something that the container needs.\nI\u0027d keep the state for things that are only needed by the panel itself.\nThis doesn\u0027t seem too bad, maybe we just need some nice wrapper for the bind",
+      "parentUuid": "8d2b9432_09ee1080",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 64
+      },
+      "revId": "9c167912443d6fdc24e0e3da9ee7dc9b312e87ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

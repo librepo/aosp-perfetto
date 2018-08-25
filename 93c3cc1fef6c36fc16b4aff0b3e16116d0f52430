@@ -16,6 +16,70 @@
       "revId": "93c3cc1fef6c36fc16b4aff0b3e16116d0f52430",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "420d6669_81240005",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-25T07:29:28Z",
+      "side": 1,
+      "message": "\u003e This should be done by the PanelContainer, not every individual panel\nAgree\n\n\u003e Leaning towards (1) personally.\nAgree as well, although I don\u0027t have a strong opinion yet on who decides / how to compute width height. I\u0027ll leave to figure out that to you and hjd while I\u0027m out",
+      "parentUuid": "c771caf2_8220c91d",
+      "revId": "93c3cc1fef6c36fc16b4aff0b3e16116d0f52430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5c790f_23a8174a",
+        "filename": "ui/src/frontend/panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-25T07:29:28Z",
+      "side": 1,
+      "message": "maybe I\u0027d put this as last argument, so if one doesn\u0027t care about the canvas can just omit that. hard to think that one will not need the ctx instead :)",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "93c3cc1fef6c36fc16b4aff0b3e16116d0f52430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b78549f7_43da83a5",
+        "filename": "ui/src/frontend/panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-08-25T07:29:28Z",
+      "side": 1,
+      "message": "nit, maybe assertIsPanel",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "93c3cc1fef6c36fc16b4aff0b3e16116d0f52430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
