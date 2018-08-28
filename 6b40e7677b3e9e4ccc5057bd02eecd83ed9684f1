@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ec4a868_9b460eea",
+        "filename": "ui/src/frontend/raf_scheduler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-28T13:53:42Z",
+      "side": 1,
+      "message": "I\u0027m finding the naming a bit tough: there four prefixes: \"canvas\", \"dom\", \"full\", and \"\" (as in start()/stop()) and scheduleCanvasRedraw, etc are a bit of a mouthful (especially when we invoke them as globals.rafScheduler.scheduleCanvasRedraw()).\n\nHow keeping the public api to the following pattern:\n\"\" -\u003e canvas/light redraw\n\"full\" -\u003e dom/full redraw\n\nSo\n\n  addCanvasRedrawCallback                -\u003e addRedrawCallback\n  removeCanvasRedrawCallback             -\u003e removeRedrawCallback\n  scheduleOneRedraw/scheduleCanvasRedraw -\u003e scheduleRedraw\n                                         -\u003e scheduleFullRedraw\n\n\n\n\n\n\n\nsyncRedraw/canvasRedraw -\u003e syncCanvasRedraw\ndomRedrawCallback -\u003e syncDomRedraw",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "6b40e7677b3e9e4ccc5057bd02eecd83ed9684f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff5668a4_cfbf6d84",
+        "filename": "ui/src/frontend/raf_scheduler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-28T13:53:42Z",
+      "side": 1,
+      "message": "lets set this to (_: number) \u003d\u003e {}; in the constructor that way we don\u0027t need to check for undefined ever.",
+      "range": {
+        "startLine": 29,
+        "startChar": 43,
+        "endLine": 29,
+        "endChar": 54
+      },
+      "revId": "6b40e7677b3e9e4ccc5057bd02eecd83ed9684f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4c67bff_28c0e192",
+        "filename": "ui/src/frontend/raf_scheduler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-28T13:53:42Z",
+      "side": 1,
+      "message": "I think we don\u0027t need this, see below.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "6b40e7677b3e9e4ccc5057bd02eecd83ed9684f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd0fb1dd_a284e32b",
+        "filename": "ui/src/frontend/raf_scheduler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-28T13:53:42Z",
+      "side": 1,
+      "message": "How making this a setter and calling the property to match canvasRedraw (so domRedraw)?\nWe could have:\nset domRedraw(cb: RedrawCallback|null) { this._domRedraw \u003d cb || (_: number) \u003d\u003e {}; };\nand drop the unsetDomRedrawCallback",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "revId": "6b40e7677b3e9e4ccc5057bd02eecd83ed9684f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b9889be_72d42019",
+        "filename": "ui/src/frontend/raf_scheduler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-28T13:53:42Z",
+      "side": 1,
+      "message": "(_: number) \u003d\u003e {};",
+      "range": {
+        "startLine": 62,
+        "startChar": 29,
+        "endLine": 62,
+        "endChar": 38
+      },
+      "revId": "6b40e7677b3e9e4ccc5057bd02eecd83ed9684f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "684f4ad1_ffcb3f79",
+        "filename": "ui/src/frontend/raf_scheduler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-28T13:53:42Z",
+      "side": 1,
+      "message": "- This lost the \u0027sync\u0027 part of the name which it would be nice to keep.\n- This method should be private now.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "6b40e7677b3e9e4ccc5057bd02eecd83ed9684f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf775d5_98511744",
+        "filename": "ui/src/frontend/raf_scheduler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-28T13:53:42Z",
+      "side": 1,
+      "message": "I would stick with force \u003d true, this way makes it harder to distinguish between when maybeScheduleAnimationFrame is called from onAnimationFrame vs. the other call sites.\n\nThis would allow us to remove this.requestedCanvasRedraw. We would still need requestedFullRedraw as you currently have it.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 35
+      },
+      "revId": "6b40e7677b3e9e4ccc5057bd02eecd83ed9684f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e7458b_2038e1f9",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-28T13:53:42Z",
+      "side": 1,
+      "message": "Is this needed? The one on the left is commented out. Unless this fixes something lets just leave a TODO here we have to sort out resizing still.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "6b40e7677b3e9e4ccc5057bd02eecd83ed9684f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
