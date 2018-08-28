@@ -17,7 +17,7 @@ import * as m from 'mithril';
 import {assertExists} from '../base/logging';
 
 import {globals} from './globals';
-import {Panel} from './panel';
+import {assertIsPanel, getPanelHeight, PanelVNode} from './panel';
 
 /**
  * If the panel container scrolls, the backing canvas height is
@@ -55,14 +55,14 @@ function renderPanelCanvas(
     ctx: CanvasRenderingContext2D,
     width: number,
     yStartOnCanvas: number,
-    panel: Panel) {
+    panel: PanelVNode) {
   ctx.save();
   ctx.translate(0, yStartOnCanvas);
   const clipRect = new Path2D();
-  clipRect.rect(0, 0, width, panel.getHeight());
+  clipRect.rect(0, 0, width, panel.tag.getHeight(panel));
   ctx.clip(clipRect);
 
-  panel.renderCanvas(ctx);
+  panel.tag.renderCanvas.bind(panel.state)(ctx, panel);
 
   ctx.restore();
 }
@@ -75,9 +75,11 @@ function redrawAllPanelCavases(vnode: PanelContainerVnode) {
   const canvasYStart = state.scrollTop - getCanvasOverdrawHeightPerSide(vnode);
 
   let panelYStart = 0;
-  for (const panel of vnode.attrs.panels) {
+  for (const panel of vnode.state.panels) {
     const yStartOnCanvas = panelYStart - canvasYStart;
-    const panelHeight = panel.getHeight();
+    // .bind makes variable of type 'any' :(
+    // https://basarat.gitbooks.io/typescript/docs/tips/bind.html
+    const panelHeight: number = (panel.tag.getHeight.bind(panel.state))(panel);
     const panelYBoundsOnCanvas = {
       start: yStartOnCanvas,
       end: yStartOnCanvas + panelHeight,
@@ -101,30 +103,13 @@ function repositionCanvas(vnodeDom: PanelContainerVnodeDom) {
   canvas.style.transform = `translateY(${canvasYStart}px)`;
 }
 
-const PanelComponent = {
-  view({attrs}) {
-    return m('.panel', {
-      style: {height: `${attrs.panel.getHeight()}px`},
-    });
-  },
-
-  oncreate({dom, attrs}) {
-    attrs.panel.updateDom(dom as HTMLElement);
-  },
-
-  onupdate({dom, attrs}) {
-    attrs.panel.updateDom(dom as HTMLElement);
-  }
-
-} as m.Component<{panel: Panel}>;
-
 interface PanelContainerState {
   parentWidth: number;
   parentHeight: number;
   scrollTop: number;
   canvasOverdrawFactor: number;
   ctx: CanvasRenderingContext2D|null;
-  panels: Panel[];
+  panels: PanelVNode[];
 
   // We store these functions so we can remove them.
   onResize: () => void;
@@ -133,7 +118,7 @@ interface PanelContainerState {
 }
 
 interface PanelContainerAttrs {
-  panels: Panel[];
+  panels: m.Vnode[];
   doesScroll: boolean;
 }
 
@@ -151,8 +136,8 @@ export const PanelContainer = {
     this.canvasOverdrawFactor =
         vnode.attrs.doesScroll ? SCROLLING_CANVAS_OVERDRAW_FACTOR : 1;
     this.ctx = null;
-    this.canvasRedrawer = () => redrawAllPanelCavases(vnode);
     this.panels = [];
+    this.canvasRedrawer = () => redrawAllPanelCavases(vnode);
     globals.rafScheduler.addRedrawCallback(this.canvasRedrawer);
   },
 
@@ -203,8 +188,9 @@ export const PanelContainer = {
   },
 
   view({attrs}) {
+    this.panels = attrs.panels.map(vnode => assertIsPanel(vnode));
     const totalHeight =
-        attrs.panels.reduce((sum, panel) => sum + panel.getHeight(), 0);
+        this.panels.reduce((sum, panel) => sum + getPanelHeight(panel), 0);
     const canvasHeight = this.parentHeight * this.canvasOverdrawFactor;
 
     // In the scrolling case, since the canvas is overdrawn and continuously
@@ -223,7 +209,13 @@ export const PanelContainer = {
             height: `${canvasHeight}px`,
           }
         }),
-        attrs.panels.map(panel => m(PanelComponent, {panel, key: panel.id})));
+        this.panels.map(
+            panel =>
+                m('.panel',
+                  {
+                    style: {height: `${getPanelHeight(panel)}px`},
+                  },
+                  panel)));
   },
 
   onupdate(vnodeDom: PanelContainerVnodeDom) {
