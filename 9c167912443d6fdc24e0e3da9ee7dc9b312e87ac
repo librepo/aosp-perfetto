@@ -69,6 +69,54 @@
       "revId": "9c167912443d6fdc24e0e3da9ee7dc9b312e87ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2b31f21_7d1eda8d",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-28T12:28:39Z",
+      "side": 1,
+      "message": "Panel is an interface and not an abstract class. We can\u0027t call things on \u0027Panel\u0027.",
+      "parentUuid": "3ca25550_1eb0d78e",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 98,
+        "endChar": 29
+      },
+      "revId": "9c167912443d6fdc24e0e3da9ee7dc9b312e87ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7759c77_518ecc3b",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-08-28T12:28:39Z",
+      "side": 1,
+      "message": "That sgtm - thanks!. I added a getPanelHeight helper function.",
+      "parentUuid": "2da992d5_76f85995",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 64
+      },
+      "revId": "9c167912443d6fdc24e0e3da9ee7dc9b312e87ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
