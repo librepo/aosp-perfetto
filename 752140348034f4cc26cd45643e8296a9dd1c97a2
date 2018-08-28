@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cebd3a7_6461a7df",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-28T14:07:33Z",
+      "side": 1,
+      "message": "nit: do you need this?",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "752140348034f4cc26cd45643e8296a9dd1c97a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c96a08_f07ed7e3",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-28T14:07:33Z",
+      "side": 1,
+      "message": "We need to figure out how to add methods to the components, I don\u0027t think we can ask others to do this. When I tried previously I ran into some type trouble, maybe with one of the other ways to write the mirthil components it will be simpler.",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 64
+      },
+      "revId": "752140348034f4cc26cd45643e8296a9dd1c97a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "855b7585_4ec95d4c",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-28T14:07:33Z",
+      "side": 1,
+      "message": "nit: getPanelHeight(panel)?",
+      "range": {
+        "startLine": 82,
+        "startChar": 32,
+        "endLine": 82,
+        "endChar": 79
+      },
+      "revId": "752140348034f4cc26cd45643e8296a9dd1c97a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f33e23a_fe7671ba",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-28T14:07:33Z",
+      "side": 1,
+      "message": "I\u0027m surprised this works. Doesn\u0027t this mean we end up with a new set of panels which don\u0027t have the state the previous ones did?",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 66
+      },
+      "revId": "752140348034f4cc26cd45643e8296a9dd1c97a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
