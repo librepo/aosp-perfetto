@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a040ff90_af7fe544",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-08-28T09:46:14Z",
+      "side": 1,
+      "message": "Not that it matters hugely, but the client could still emit this marker inside another field (e.g., a string). I think that just means we shouldn\u0027t use the markers for anything when we care about stream integrity.",
+      "range": {
+        "startLine": 53,
+        "startChar": 14,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "c28b06d2451091b9b654dcb88f12752764213fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb15a16_c4d7b558",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-08-28T09:46:14Z",
+      "side": 1,
+      "message": "typo: and",
+      "range": {
+        "startLine": 707,
+        "startChar": 23,
+        "endLine": 707,
+        "endChar": 26
+      },
+      "revId": "c28b06d2451091b9b654dcb88f12752764213fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf5e3bc_85e27097",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-08-28T09:46:14Z",
+      "side": 1,
+      "message": "If we have two TracingServiceImpls with different uids, I think this will always end up using the first uid. Maybe just make this non-static since the overhead is very minimal (or initialize it in the constructor)?",
+      "range": {
+        "startLine": 1164,
+        "startChar": 41,
+        "endLine": 1164,
+        "endChar": 45
+      },
+      "revId": "c28b06d2451091b9b654dcb88f12752764213fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
