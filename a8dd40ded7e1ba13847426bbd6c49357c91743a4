@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "770fbb7e_5c5558bd",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:43:29Z",
+      "side": 1,
+      "message": "- Should this live at src/trace_processor:libtraceprocessor and be added to the group above\n  like trace_processor_shell?.\n- libtrace_processor or libtraceprocessor?\n- I think gn might add the lib automatically (see static_library(\u0027ipc\u0027) for example).",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 39
+      },
+      "revId": "a8dd40ded7e1ba13847426bbd6c49357c91743a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
