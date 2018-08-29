@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcf0fd97_a9c67261",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:15:57Z",
+      "side": 1,
+      "message": "Is this deliberately overridable? Otherwise you could put this next to the condition below I think",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "68abbe9f2f61cbd28a3f04f3a65e05a85ec60c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5861c5c4_87764273",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:15:57Z",
+      "side": 1,
+      "message": "Should you use the relative form: ../../../build_overrides/build.gni\nin case we ever include this file in the chrome build where we are not the root gn?",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 10
+      },
+      "revId": "68abbe9f2f61cbd28a3f04f3a65e05a85ec60c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12be3897_92de8895",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:15:57Z",
+      "side": 1,
+      "message": "unneeded see below",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "68abbe9f2f61cbd28a3f04f3a65e05a85ec60c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ff49076_22ba4617",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:15:57Z",
+      "side": 1,
+      "message": "unneeded, we\u0027re in the src directory",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "68abbe9f2f61cbd28a3f04f3a65e05a85ec60c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd8fc7b1_2bb30107",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:15:57Z",
+      "side": 1,
+      "message": "dito and below in a couple of places",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "68abbe9f2f61cbd28a3f04f3a65e05a85ec60c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6348c18_06018278",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:15:57Z",
+      "side": 1,
+      "message": "PERFETTO_LOG",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 14
+      },
+      "revId": "68abbe9f2f61cbd28a3f04f3a65e05a85ec60c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f327ea2a_5761e4ad",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:15:57Z",
+      "side": 1,
+      "message": "I see how we ended up here, none of the implementations in libunwindstacks/Maps.h\nquite work for us but it hurts to be replicating the design problems in a another project and file. Specifically the third copy of the dev/ashmem stuff seems like it will\nlead to problems and the memory management is kind of painful. How open are the libunwind folks to changes and how much extra stuff are we going to add to this later? Maybe this could live in libunwindstacks/Maps.h and/or we could extract some common thing for the dev/ashmem stuff.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "68abbe9f2f61cbd28a3f04f3a65e05a85ec60c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b09af8_68ea0e61",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:15:57Z",
+      "side": 1,
+      "message": "What happens if the remote process has died by this point, ReadFileDescriptor returns false?",
+      "range": {
+        "startLine": 59,
+        "startChar": 33,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "68abbe9f2f61cbd28a3f04f3a65e05a85ec60c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70074cfa_d1a891fa",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:15:57Z",
+      "side": 1,
+      "message": "base::StartsWith(name, \"/dev/\") \u0026\u0026 !base::StartsWith(name, \"/dev/ashmem\")\nmight be clearer for all that it duplicates a bit of work.",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 48
+      },
+      "revId": "68abbe9f2f61cbd28a3f04f3a65e05a85ec60c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f27645ab_bf85bc03",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:15:57Z",
+      "side": 1,
+      "message": "I was going to suggest this should use the Add method but I see this is how all the implementations do it :(",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 68
+      },
+      "revId": "68abbe9f2f61cbd28a3f04f3a65e05a85ec60c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6e789eb_a155ff6c",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:15:57Z",
+      "side": 1,
+      "message": "Does this leak the MapInfo memory?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "68abbe9f2f61cbd28a3f04f3a65e05a85ec60c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09632d48_c8a06050",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-29T14:15:57Z",
+      "side": 1,
+      "message": "This seems unused now, I assume we\u0027ll use it later though.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 15
+      },
+      "revId": "68abbe9f2f61cbd28a3f04f3a65e05a85ec60c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
