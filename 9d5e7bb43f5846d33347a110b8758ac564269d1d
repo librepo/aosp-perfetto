@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7efedede_ca01132c",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-30T10:40:13Z",
+      "side": 1,
+      "message": "nit: maybe if (argc \u003d\u003d 1) {...} else { return 1; }\n\nor something otherwise:\n\n./profiller my_path_to_socket -v or something could silently look like it was working but actually be reading the environment variable.",
+      "revId": "9d5e7bb43f5846d33347a110b8758ac564269d1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
