@@ -12,22 +12,28 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-let nextPanelId = 0;
+import * as m from 'mithril';
 
-export abstract class Panel {
-  // Each panel has a unique string id. This is suitable for use as a mithril
-  // component key.
-  readonly id: string;
+export abstract class Panel<Attrs = {}> implements
+    m.Component<Attrs, Panel<Attrs>> {
+  // TODO: Height should be kept at the panel container level to ensure we
+  // do a full redraw if a panel's height changes. Otherwise DOM and canvas
+  // won't be in sync.
+  abstract getHeight(vnode: PanelVNode<Attrs>): number;
+  abstract renderCanvas(
+      ctx: CanvasRenderingContext2D, vnode: PanelVNode<Attrs>): void;
+  abstract view(vnode: m.Vnode<Attrs, this>): m.Children|null|void;
+}
 
-  constructor() {
-    this.id = 'panel-id-' + (nextPanelId++).toString();
+
+export interface PanelVNode<Attrs = {}> extends m.Vnode<Attrs, Panel<Attrs>> {}
+
+export function assertIsPanel<Attrs>(vnode: m.Vnode<Attrs>): PanelVNode<Attrs> {
+  const tag = vnode.tag as {};
+  if (typeof tag === 'function' && 'prototype' in tag &&
+      tag.prototype instanceof Panel) {
+    return vnode as PanelVNode<Attrs>;
   }
 
-  abstract renderCanvas(ctx: CanvasRenderingContext2D): void;
-  abstract updateDom(dom: HTMLElement): void;
-
-  // TODO: If a panel changes its height, we need to call m.redraw. Instead of
-  // getHeight, we can have an setHeight method in the abstract class that does
-  // that redraw call.
-  abstract getHeight(): number;
+  throw Error('This is not a panel vnode.');
 }
