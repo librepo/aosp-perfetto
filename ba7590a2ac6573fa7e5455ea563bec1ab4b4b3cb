@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2325d4cf_90387ff5",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-30T17:58:01Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 62,
+        "startChar": 33,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "ba7590a2ac6573fa7e5455ea563bec1ab4b4b3cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
