@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63c5f9f1_1ac60548",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-31T10:59:01Z",
+      "side": 1,
+      "message": "I\u0027m confused about this.\nMy expectation was:\nbuild_standalone -\u003e use this source_set\nbuild_chromium -\u003e this never gets built\nbuild_android -\u003e gen_android_bp will replace all deps on this target with the appropriate shared libs\n\nGiven that I would expect us never to actually compile the code via gn when build_standalone \u003d\u003d false - so how come we need the source_set/shared_library shenanigans?",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 45
+      },
+      "revId": "62f4d29a9b37c24af6abfa33f64a475f4b5e50af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e041d313_1e569479",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-31T10:59:01Z",
+      "side": 1,
+      "message": "nit: could this be unique_ptr?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "62f4d29a9b37c24af6abfa33f64a475f4b5e50af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fba8440e_8cd16863",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-31T10:59:01Z",
+      "side": 1,
+      "message": "nit: This could have a comment about libunwindstack\u0027s memory management:\n// unwindstack::RegsX::Read returns a raw ptr which we are expected to free.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "62f4d29a9b37c24af6abfa33f64a475f4b5e50af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be5439aa_c8c29a8c",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-31T10:59:01Z",
+      "side": 1,
+      "message": "Should this be a PERFETTO_FATAL? this seems fairly unrecoverable.",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "62f4d29a9b37c24af6abfa33f64a475f4b5e50af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "672915a0_306d75d4",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-31T10:59:01Z",
+      "side": 1,
+      "message": "Is this correct if somebody bumps the number of attempts (attempt \u003c 3)?\n\nYou could write it as:\n  for () {\n    if (attempt \u003e 0) {\n      // ...reset stuff\n    }\n    // ... \n  }\nmaybe",
+      "range": {
+        "startLine": 185,
+        "startChar": 57,
+        "endLine": 185,
+        "endChar": 70
+      },
+      "revId": "62f4d29a9b37c24af6abfa33f64a475f4b5e50af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d833972_fa94b828",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-31T10:59:01Z",
+      "side": 1,
+      "message": "Could this just be:\n  if (error_code \u003d\u003d unwindstack::ERROR_INVALID_MAP \u0026\u0026 attempt \u003d\u003d 0) {\n    ...\n  } else {\n    break;\n  }\n?",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 5
+      },
+      "revId": "62f4d29a9b37c24af6abfa33f64a475f4b5e50af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066a4a11_a24e4175",
+        "filename": "src/profiling/memory/unwinding_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-31T10:59:01Z",
+      "side": 1,
+      "message": "nit: If error is at runtime we could disable the test on Android:\n\n  #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)\n  #define MAYBE_DoUnwind DoUnwind\n  #else\n  #define MAYBE_DoUnwind DISABLED_DoUnwind\n  #endif\n  TEST(UnwindingTest, MAYBE_DoUnwind) {\n\nThat we can check it still compiles and people are less likely to break the code by accident.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 46
+      },
+      "revId": "62f4d29a9b37c24af6abfa33f64a475f4b5e50af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6ac64eb_e05b1522",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-08-31T10:59:01Z",
+      "side": 1,
+      "message": "nit: two newlines",
+      "revId": "62f4d29a9b37c24af6abfa33f64a475f4b5e50af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
