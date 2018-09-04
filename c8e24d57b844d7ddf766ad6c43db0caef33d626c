@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "81813438_d3f61ad7",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-04T08:29:01Z",
+      "side": 1,
+      "message": "|off| no longer exists in the code because we manipulate the data pointer directly.",
+      "parentUuid": "19f9a735_55ae6135",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 72
+      },
+      "revId": "c8e24d57b844d7ddf766ad6c43db0caef33d626c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe4f6a9b_875c1ef8",
         "filename": "src/trace_processor/proto_trace_tokenizer.cc",
         "patchSetId": 21
