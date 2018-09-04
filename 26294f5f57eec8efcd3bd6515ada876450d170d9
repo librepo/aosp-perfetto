@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8df3047a_aa461ddd",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-04T07:58:57Z",
+      "side": 1,
+      "message": "not sure you need this?",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 16
+      },
+      "revId": "26294f5f57eec8efcd3bd6515ada876450d170d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
