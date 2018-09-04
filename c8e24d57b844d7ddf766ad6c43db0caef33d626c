@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19f9a735_55ae6135",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-04T08:15:48Z",
+      "side": 1,
+      "message": "? Not sure which part. I think it still reflects the current state of affairs?",
+      "parentUuid": "edae499b_9f3457ac",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 72
+      },
+      "revId": "c8e24d57b844d7ddf766ad6c43db0caef33d626c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe4f6a9b_875c1ef8",
         "filename": "src/trace_processor/proto_trace_tokenizer.cc",
         "patchSetId": 21
@@ -45,6 +69,30 @@
       "revId": "c8e24d57b844d7ddf766ad6c43db0caef33d626c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23cb8f5a_9ddcb0e2",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-04T08:15:48Z",
+      "side": 1,
+      "message": "Nope, there is a std::move() below which will invalidate |buf|. Added a comment",
+      "parentUuid": "fe4f6a9b_875c1ef8",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "c8e24d57b844d7ddf766ad6c43db0caef33d626c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "12fc3f43_69414214",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-04T08:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3114dac3_46ae2f8b",
+      "range": {
+        "startLine": 212,
+        "startChar": 48,
+        "endLine": 212,
+        "endChar": 57
+      },
+      "revId": "c8e24d57b844d7ddf766ad6c43db0caef33d626c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0af98340_4b38ab09",
         "filename": "src/trace_processor/trace_blob_view.h",
         "patchSetId": 21
@@ -82,6 +154,30 @@
       "writtenOn": "2018-08-31T12:16:46Z",
       "side": 1,
       "message": "I\u0027m not quite sure what this line means?",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 47
+      },
+      "revId": "c8e24d57b844d7ddf766ad6c43db0caef33d626c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2740ad3f_4defbab4",
+        "filename": "src/trace_processor/trace_blob_view.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-04T08:15:48Z",
+      "side": 1,
+      "message": "It\u0027s a (ugly TBH) but pragmatic pattern to implement move assignment ctors.\nEssentially a move-assignment ctor needs to do two things:\n1) Destroy local state, if any (this is to deref the rcbuf_ if set)\n2) Initialize the new state (as if we were constructing the object from scratch). This line is a placement-new move ctor: it invokes the move ctor on the existing object.\nadded a comment",
+      "parentUuid": "0af98340_4b38ab09",
       "range": {
         "startLine": 104,
         "startChar": 8,
@@ -114,6 +210,30 @@
       "revId": "c8e24d57b844d7ddf766ad6c43db0caef33d626c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6236cff3_7986db3a",
+        "filename": "src/trace_processor/trace_processor.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-04T08:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc33f655_cc6274e7",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 25
+      },
+      "revId": "c8e24d57b844d7ddf766ad6c43db0caef33d626c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
