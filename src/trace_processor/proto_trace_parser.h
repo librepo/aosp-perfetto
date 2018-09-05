@@ -21,6 +21,7 @@
 #include <memory>
 
 #include "src/trace_processor/trace_blob_view.h"
+#include "src/trace_processor/trace_storage.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -39,11 +40,24 @@ class ProtoTraceParser {
                                  TraceBlobView);
   void ParseProcessTree(TraceBlobView);
   void ParseSchedSwitch(uint32_t cpu, uint64_t timestamp, TraceBlobView);
+  void ParsePrint(uint32_t cpu, uint64_t timestamp, TraceBlobView);
   void ParseThread(TraceBlobView);
   void ParseProcess(TraceBlobView);
 
  private:
+  struct Slice {
+    StringId name_id;
+    uint64_t start_ts;
+    uint64_t end_ts;
+  };
+  using SlicesStack = std::vector<Slice>;
+
+  // static inline void MaybeCloseStack(uint64_t end_ts, SlicesStack&);
+  static inline std::tuple<uint64_t, uint64_t> GetStackHashes(
+      const SlicesStack&);
+
   TraceProcessorContext* context_;
+  std::unordered_map<UniquePid, SlicesStack> process_slice_stack_;
 };
 
 }  // namespace trace_processor
