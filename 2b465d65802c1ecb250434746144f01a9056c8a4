@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdec8a63_0c37c328",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-05T12:34:24Z",
+      "side": 1,
+      "message": "I guess this is going to go away after you rebase on top of Deep\u0027s CL to make everything a mithril component",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 1
+      },
+      "revId": "2b465d65802c1ecb250434746144f01a9056c8a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
