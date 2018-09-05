@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "edbb7c07_7c712a7c",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-09-05T16:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3f4b858_bfad4535",
+      "revId": "d2982addb993a71f13c315385a0a05efa65aa67c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beb42cf8_70bf0fc8",
         "filename": "src/profiling/memory/bookkeeping.h",
         "patchSetId": 1
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "7d992bb5_2949c181",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-09-05T16:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beb42cf8_70bf0fc8",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "d2982addb993a71f13c315385a0a05efa65aa67c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e3113d7_afa6eb61",
         "filename": "src/profiling/memory/bookkeeping.h",
         "patchSetId": 1
@@ -73,6 +115,24 @@
       "revId": "d2982addb993a71f13c315385a0a05efa65aa67c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc5d10b_af4e8f79",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-09-05T16:49:13Z",
+      "side": 1,
+      "message": "The whole class is private within the surrounding class\u0027 namespace, this way we can access the members from the outer class. I do not think making the members private and writing accessors adds anything.",
+      "parentUuid": "1e3113d7_afa6eb61",
+      "revId": "d2982addb993a71f13c315385a0a05efa65aa67c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -96,6 +156,30 @@
       "revId": "d2982addb993a71f13c315385a0a05efa65aa67c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a90167_e6bc078a",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-09-05T16:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6de93af_1692024f",
+      "range": {
+        "startLine": 78,
+        "startChar": 49,
+        "endLine": 78,
+        "endChar": 55
+      },
+      "revId": "d2982addb993a71f13c315385a0a05efa65aa67c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
