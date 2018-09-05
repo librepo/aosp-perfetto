@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e035ccd8_b4a2a86b",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-05T12:33:42Z",
+      "side": 1,
+      "message": "I don\u0027t think we use this from anywhere but index right? I would rather not expose this to everyone if we don\u0027t currently need to.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "ef0bd4fe283df6ff0de601ad5d0473ef3b41fc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d303bc9d_a0a07800",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-05T12:33:42Z",
+      "side": 1,
+      "message": "We should not depend on globals here since we can avoid it, here we can pass in something which holds the state in the constructor which makes it easier to test this class.\n\nThe natural thing to pass in would be Globals\n(e.g.\nconstructor(private defaultRoute: string, ..., private globals: Globals) {\n)\n\nBut it might be better to pass in narrow interfaces, which globals happens to implement:\n(e.g.\n// state.ts\ninterface Store {\n  state: State;\n}\n\n// router.ts\nconstructor(private defaultRoute: string, ..., private store: Store,\n  private dispatch: DispatchFn) {\n)\n\nThis prevents the dependency graph growing too tangled.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "ef0bd4fe283df6ff0de601ad5d0473ef3b41fc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60e6955f_ca25e480",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-05T12:33:42Z",
+      "side": 1,
+      "message": "nit: TODO(name) or TODO(bug)",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "ef0bd4fe283df6ff0de601ad5d0473ef3b41fc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "155f9a5e_1d78f0b1",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-05T12:33:42Z",
+      "side": 1,
+      "message": "Is this a public method? I think other components should probably directly do:\nglobals.dispatch(navigate(nextRoute));\nThat way ui driven navigations and for controller driven navigations use as much the same code path as possible.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "ef0bd4fe283df6ff0de601ad5d0473ef3b41fc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "536caa44_994a91b6",
+        "filename": "ui/src/frontend/router_jsdomtest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-05T12:33:42Z",
+      "side": 1,
+      "message": "I would probably just do \u0027#!/a\u0027 in the test. If someone oneday typoed the ROUTE_PREFIX so it was \u0027@!/\u0027 (or something) you actually want that to break all the tests.",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "ef0bd4fe283df6ff0de601ad5d0473ef3b41fc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
