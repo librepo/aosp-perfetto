@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6458c480_3ac75821",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-05T10:02:08Z",
+      "side": 1,
+      "message": "what\u0027s the benefit of assigning these vars here as opposite to inline in their declarations? The latter seems to involve less LOCs (and perhaps we can avoid the ctor completely)",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "c4eb76ea8ec60d107d0b3b632663978be49d340d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66cd095_da70190e",
+        "filename": "ui/src/frontend/panel.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-05T10:02:08Z",
+      "side": 1,
+      "message": "If we are doing this in css, I don\u0027t think we need to keep track of this in the panel state. We can just keep this in a panel container variable (see my other comment)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "c4eb76ea8ec60d107d0b3b632663978be49d340d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7890354a_7464e1b5",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-05T10:02:08Z",
+      "side": 1,
+      "message": "I think this should be passed here, not kept in the panel state",
+      "range": {
+        "startLine": 62,
+        "startChar": 29,
+        "endLine": 62,
+        "endChar": 52
+      },
+      "revId": "c4eb76ea8ec60d107d0b3b632663978be49d340d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c3b3517_caaba478",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-05T10:02:08Z",
+      "side": 1,
+      "message": "I think we should be able to use only the panels in the attrs (also having two \"panels\" one in the attrs and one in the state is going to be confusing)",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 44
+      },
+      "revId": "c4eb76ea8ec60d107d0b3b632663978be49d340d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
