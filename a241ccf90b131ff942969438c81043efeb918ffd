@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fac31b51_e635da93",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-06T17:09:37Z",
+      "side": 1,
+      "message": "this could be inlined below?",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 46
+      },
+      "revId": "a241ccf90b131ff942969438c81043efeb918ffd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17cc203c_852cbb48",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-06T17:09:37Z",
+      "side": 1,
+      "message": "timestamps are ns right? shouldn\u0027t this be 1e9?",
+      "range": {
+        "startLine": 90,
+        "startChar": 43,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "a241ccf90b131ff942969438c81043efeb918ffd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97ccb652_50d97ff2",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-06T17:09:37Z",
+      "side": 1,
+      "message": "I think round is unnecessary given the cast",
+      "range": {
+        "startLine": 94,
+        "startChar": 31,
+        "endLine": 94,
+        "endChar": 49
+      },
+      "revId": "a241ccf90b131ff942969438c81043efeb918ffd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
