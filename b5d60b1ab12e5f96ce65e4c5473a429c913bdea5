@@ -211,6 +211,30 @@
       "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83d38cbd_3b7a29e9",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-06T10:18:18Z",
+      "side": 1,
+      "message": "yeah let\u0027s move this to another CL, for now having cycles is great.\nAgree with what you say. IMHO the counters table should look like:\n\n[ Timestamp ][  Counter Name ][ Counter Value ][  Context  ][ Context type  ]\n\nWhere Context is an int64 which can contain either the cpu number or the upid and context type is a string/enum that tells what the previous number is (\"cpu\", \"upid\", etc).\n\nStorage wise, I agree, I think this should be a \nstd::unordered_map\u003cCounterContext, CounterValues\u003e\n\nwhere\n\nstruct CounterContext { \n  int64_t num;   // The actual cpu id or upid\n  enum|string type;  \"upid\", \"cpuid\", etc\n}\n\nstruct CounterValues { \n  StringID counter_name_id;\n  std::deque\u003cuint64_t\u003e timestamps;\n  std::deque\u003cdouble\u003e values;\n}",
+      "parentUuid": "d84e4935_b99498d1",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

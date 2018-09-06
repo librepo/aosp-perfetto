@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7511cbd2_df052462",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-06T10:18:18Z",
+      "side": 1,
+      "message": "do we really need to do a lower_bound here? Can\u0027t we keep track also of the last index we processed in |frequencies|? given that now they should be in order?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "bef64ea69c445ec753b64abff1bcd955e7251e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9dd44c0_76175191",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-06T10:18:18Z",
+      "side": 1,
+      "message": "an here I think we should just move that index forward until we hit end_ns no?",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 53
+      },
+      "revId": "bef64ea69c445ec753b64abff1bcd955e7251e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b4868e4_5186e19a",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-06T10:18:18Z",
+      "side": 1,
+      "message": "given that these are in order can this be a \n\nstd::deque\u003cstd::pair\u003cuint64_t /*timestamp*/, uint32_t /*freq*/\u003e\u003e ? trees are super slow and I think now we are guaranteed to see everything in order",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "bef64ea69c445ec753b64abff1bcd955e7251e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
