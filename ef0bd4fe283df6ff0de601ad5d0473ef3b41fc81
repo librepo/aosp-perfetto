@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b83c15a8_33b78c97",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-06T16:20:57Z",
+      "side": 1,
+      "message": "Done. It was a bit awkward to plumb router to FrontendApi because I didn\u0027t want to put a public method on it that should not be used by the controller remote, so I made router a module local instead. ptal at index.",
+      "parentUuid": "e035ccd8_b4a2a86b",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "ef0bd4fe283df6ff0de601ad5d0473ef3b41fc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d303bc9d_a0a07800",
         "filename": "ui/src/frontend/router.ts",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-05T12:33:42Z",
       "side": 1,
       "message": "We should not depend on globals here since we can avoid it, here we can pass in something which holds the state in the constructor which makes it easier to test this class.\n\nThe natural thing to pass in would be Globals\n(e.g.\nconstructor(private defaultRoute: string, ..., private globals: Globals) {\n)\n\nBut it might be better to pass in narrow interfaces, which globals happens to implement:\n(e.g.\n// state.ts\ninterface Store {\n  state: State;\n}\n\n// router.ts\nconstructor(private defaultRoute: string, ..., private store: Store,\n  private dispatch: DispatchFn) {\n)\n\nThis prevents the dependency graph growing too tangled.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "ef0bd4fe283df6ff0de601ad5d0473ef3b41fc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "063b03bd_4ee58295",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-06T16:20:57Z",
+      "side": 1,
+      "message": "Done. Passing in dispatch in constructor now, and replaced getRootComponent with \u0027resolve\u0027 method that takes in a route string. index passes in the route string from global.state, so the router does not need access to globals.",
+      "parentUuid": "d303bc9d_a0a07800",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "66d7c6a1_2f3f0d81",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-06T16:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e6955f_ca25e480",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "ef0bd4fe283df6ff0de601ad5d0473ef3b41fc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "155f9a5e_1d78f0b1",
         "filename": "ui/src/frontend/router.ts",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2018-09-05T12:33:42Z",
       "side": 1,
       "message": "Is this a public method? I think other components should probably directly do:\nglobals.dispatch(navigate(nextRoute));\nThat way ui driven navigations and for controller driven navigations use as much the same code path as possible.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "ef0bd4fe283df6ff0de601ad5d0473ef3b41fc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45476fd0_65178fc0",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-06T16:20:57Z",
+      "side": 1,
+      "message": "Done. Taking in dispatch in constructor, and passing in the route from state in currentRootComponent now. Renamed currentRootComponent -\u003e resolve.",
+      "parentUuid": "155f9a5e_1d78f0b1",
       "range": {
         "startLine": 65,
         "startChar": 0,
@@ -114,6 +210,30 @@
       "revId": "ef0bd4fe283df6ff0de601ad5d0473ef3b41fc81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14a13fc_eb5c5af7",
+        "filename": "ui/src/frontend/router_jsdomtest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-06T16:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "536caa44_994a91b6",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "ef0bd4fe283df6ff0de601ad5d0473ef3b41fc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
