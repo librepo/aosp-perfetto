@@ -65,8 +65,7 @@ void TraceSorter::MaybeFlushEvents() {
   for (; it != events_.end(); it++) {
     uint64_t cur_timestamp = it->first;
 
-    // Only flush if there is an event older than the window size or
-    // if we are force flushing.
+    // Only flush if there is an event older than the window size.
     if (most_recent_timestamp - cur_timestamp < window_size_ns_)
       break;
     MoveToTraceParser(context_->proto_parser.get(), &it);
