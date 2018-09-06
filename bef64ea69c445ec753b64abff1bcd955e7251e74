@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5842d8dd_193598e9",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-06T11:33:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7511cbd2_df052462",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "bef64ea69c445ec753b64abff1bcd955e7251e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9dd44c0_76175191",
         "filename": "src/trace_processor/sched_tracker.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1dfb4f68_7c6fb135",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-06T11:33:53Z",
+      "side": 1,
+      "message": "Upper bound is the first element greater than end_ns. So we stop there and then line 101 after the for loop adds the last cycles.",
+      "parentUuid": "e9dd44c0_76175191",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 53
+      },
+      "revId": "bef64ea69c445ec753b64abff1bcd955e7251e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b4868e4_5186e19a",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "bef64ea69c445ec753b64abff1bcd955e7251e74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c28d2f64_1187ed72",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-06T11:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b4868e4_5186e19a",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "bef64ea69c445ec753b64abff1bcd955e7251e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
