@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5de9b718_8afb0217",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-06T09:56:06Z",
+      "side": 1,
+      "message": "Have removed from all places.",
+      "parentUuid": "afae3fcd_cfb815ce",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 43
+      },
+      "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bd17a4e_7ea5d34f",
         "filename": "src/trace_processor/sched_tracker.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "099bd7e2_39a516c4",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-06T09:56:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bd17a4e_7ea5d34f",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc59f139_e88684a1",
         "filename": "src/trace_processor/sched_tracker.cc",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "762beca3_9186a34c",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-06T09:56:06Z",
+      "side": 1,
+      "message": "Hmm I guess we could. If we make that assumption then we should probably discard events that might appear out of order (if the window size is too small for example). Will add in a new CL if we decide it\u0027s necessary.",
+      "parentUuid": "dc59f139_e88684a1",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 53
+      },
+      "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -115,6 +187,30 @@
       "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84e4935_b99498d1",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-06T09:56:06Z",
+      "side": 1,
+      "message": "Will implement in a different CL as discussed. Below is the problem I was having for reference:\n\nI think we will always want to retrieve cpu_frequency events by the cpu they are changing. If I just put them all under a StringId of \"CpuFreq\" that is going to be slow to find the events on a certain cpu.\n\nAlternatively I could store them in a class like SlicesPerCpu (or perhaps change that one) Then a separate map for non cpu specific counters. \nHmm I\u0027m starting to like that better... Let me know what you think.",
+      "parentUuid": "7e9a1e61_aba73200",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "b5d60b1ab12e5f96ce65e4c5473a429c913bdea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
