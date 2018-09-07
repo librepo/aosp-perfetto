@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "a229389d_3563e320",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-07T10:27:16Z",
+      "side": 1,
+      "message": "ahh ack.\nthanks for fixing the variable name.",
+      "parentUuid": "d86e4d9c_6127bf48",
+      "range": {
+        "startLine": 90,
+        "startChar": 43,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "a241ccf90b131ff942969438c81043efeb918ffd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97ccb652_50d97ff2",
         "filename": "src/trace_processor/sched_tracker.cc",
         "patchSetId": 8
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "The cast truncates it, so I rounded first to get a more accurate number. This was affecting some of my tests because I was using small numbers but I guess in practice the number of cycles is super large so the difference is negligible. Would prefer to leave it like this for testing, but I can remove it if you think it will affect performance.",
       "parentUuid": "97ccb652_50d97ff2",
+      "range": {
+        "startLine": 94,
+        "startChar": 31,
+        "endLine": 94,
+        "endChar": 49
+      },
+      "revId": "a241ccf90b131ff942969438c81043efeb918ffd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab8aa14f_6c4dfc45",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-07T10:27:16Z",
+      "side": 1,
+      "message": "ah got it. ack..",
+      "parentUuid": "12c92f47_b4b365d1",
       "range": {
         "startLine": 94,
         "startChar": 31,
