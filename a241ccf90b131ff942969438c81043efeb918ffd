@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e888db2_4b2fe6dd",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-07T08:47:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fac31b51_e635da93",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 46
+      },
+      "revId": "a241ccf90b131ff942969438c81043efeb918ffd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17cc203c_852cbb48",
         "filename": "src/trace_processor/sched_tracker.cc",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "570d45cf_e0c8debf",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-07T08:47:32Z",
+      "side": 1,
+      "message": "So this was something I was confused about. When I had it as 1e9 I was off by an order of magnitude compared to Alie\u0027s script. \nHer script uses MCycles, and with the code as it now I can divide the cycles output by 1e6 to convert to MCycles and the results are the same (for the few that have the same duration anyway).\nI can\u0027t figure out what assumption I made that is wrong, because you\u0027re right that logically I would have thought we have to divide by 1e9 here.",
+      "parentUuid": "17cc203c_852cbb48",
+      "range": {
+        "startLine": 90,
+        "startChar": 43,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "a241ccf90b131ff942969438c81043efeb918ffd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97ccb652_50d97ff2",
         "filename": "src/trace_processor/sched_tracker.cc",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2018-09-06T17:09:37Z",
       "side": 1,
       "message": "I think round is unnecessary given the cast",
+      "range": {
+        "startLine": 94,
+        "startChar": 31,
+        "endLine": 94,
+        "endChar": 49
+      },
+      "revId": "a241ccf90b131ff942969438c81043efeb918ffd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12c92f47_b4b365d1",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-07T08:47:32Z",
+      "side": 1,
+      "message": "The cast truncates it, so I rounded first to get a more accurate number. This was affecting some of my tests because I was using small numbers but I guess in practice the number of cycles is super large so the difference is negligible. Would prefer to leave it like this for testing, but I can remove it if you think it will affect performance.",
+      "parentUuid": "97ccb652_50d97ff2",
       "range": {
         "startLine": 94,
         "startChar": 31,
