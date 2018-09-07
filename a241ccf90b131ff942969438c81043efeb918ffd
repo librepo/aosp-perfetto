@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d86e4d9c_6127bf48",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-07T09:04:45Z",
+      "side": 1,
+      "message": "Lalit remembered that we investigated this at some point and found that the frequencies were in kHz. So it make sense to divide by 1e6 :)",
+      "parentUuid": "570d45cf_e0c8debf",
+      "range": {
+        "startLine": 90,
+        "startChar": 43,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "a241ccf90b131ff942969438c81043efeb918ffd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97ccb652_50d97ff2",
         "filename": "src/trace_processor/sched_tracker.cc",
         "patchSetId": 8
