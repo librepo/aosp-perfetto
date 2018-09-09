@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c0080fde_e1318fb7",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2018-09-09T16:20:52Z",
+      "side": 1,
+      "message": "Note that the number of bytes from the synchronization_marker to the start of the next TracePacket needs to be known in advance and shouldn\u0027t change as the trace format evolves. (If it does change, we\u0027ll need to change the GUID.) The presence of optional_trusted_uid below appears to violate this requirement. Can we put optional_trusted_uid first?",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "c28b06d2451091b9b654dcb88f12752764213fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a040ff90_af7fe544",
         "filename": "src/tracing/core/packet_stream_validator.cc",
         "patchSetId": 2
