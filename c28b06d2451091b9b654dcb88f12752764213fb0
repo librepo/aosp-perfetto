@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f3c98773_2cfbbb20",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-09T16:36:08Z",
+      "side": 1,
+      "message": "My plan is actually to guarantee that the offset from the current TracePacket (the one that contains the marker) and the marker itself is constant, not the next, i.e.\n\n[TracePacket](marker)(optional_trusted)... [TracePacket](ftrace)\n|------------| -\u003e This offset is constant.\n\nThere is a test in this CL that guarantees precisely this. The test uses the marker to partition the trace, parses it in partitions (as I suspect you want to do in DCTV) and deep-compares it against the trace processed in whole block. \nCan you take a look at that ResynchronizeTraceStreamUsingSyncMarker test and see if it matches what you had in mind?",
+      "parentUuid": "c0080fde_e1318fb7",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "c28b06d2451091b9b654dcb88f12752764213fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a040ff90_af7fe544",
         "filename": "src/tracing/core/packet_stream_validator.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-28T09:46:14Z",
       "side": 1,
       "message": "Not that it matters hugely, but the client could still emit this marker inside another field (e.g., a string). I think that just means we shouldn\u0027t use the markers for anything when we care about stream integrity.",
+      "range": {
+        "startLine": 53,
+        "startChar": 14,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "c28b06d2451091b9b654dcb88f12752764213fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48f22103_648621ff",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-09T16:36:08Z",
+      "side": 1,
+      "message": "oh yeah you are right, this check is quite pointless.\nYeah the reality is that the marker cannot be trusted. On the other side, pragmatically I think it\u0027s hard to abuse that for anything other than causing the trace parsing to fail.",
+      "parentUuid": "a040ff90_af7fe544",
       "range": {
         "startLine": 53,
         "startChar": 14,
