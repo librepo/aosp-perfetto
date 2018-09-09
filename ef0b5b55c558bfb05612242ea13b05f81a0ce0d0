@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c32aac5_e5b22046",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-09T13:24:46Z",
+      "side": 1,
+      "message": "this logic is off by one, fixing myself on a patchset on top",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "ef0b5b55c558bfb05612242ea13b05f81a0ce0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
