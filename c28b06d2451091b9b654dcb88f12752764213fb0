@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "adf40e07_78b861ca",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1043335
+      },
+      "writtenOn": "2018-09-10T15:31:22Z",
+      "side": 1,
+      "message": "Sounds good. A lot of engineering sadness over the years has come from some parts of the system thinking a technically-variable part of the system is fixed and other parts not getting the memo. :-) A constant byte count to the end does sound more robust.",
+      "parentUuid": "d8d2c614_9ee19ec8",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "c28b06d2451091b9b654dcb88f12752764213fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a040ff90_af7fe544",
         "filename": "src/tracing/core/packet_stream_validator.cc",
         "patchSetId": 2
