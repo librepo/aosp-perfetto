@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1bd98b2_569098d8",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-10T09:52:01Z",
+      "side": 1,
+      "message": "I think we can avoid this. See below.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "77196c6bb84f3f1205afbf1026bef4c0e094befb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c808b0b7_3ebf4c2b",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-10T09:52:01Z",
+      "side": 1,
+      "message": "Can you pass the router via the constructor() here?",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "77196c6bb84f3f1205afbf1026bef4c0e094befb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b72eb595_890c24de",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-10T09:52:01Z",
+      "side": 1,
+      "message": "Can we construct the Router first and pass it into FrontendApi?",
+      "range": {
+        "startLine": 127,
+        "startChar": 17,
+        "endLine": 127,
+        "endChar": 28
+      },
+      "revId": "77196c6bb84f3f1205afbf1026bef4c0e094befb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
