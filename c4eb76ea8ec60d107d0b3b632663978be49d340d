@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a2e8fbb_482b3446",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-10T12:21:57Z",
+      "side": 1,
+      "message": "Meant to clean that up sorry. Inlined.",
+      "parentUuid": "6458c480_3ac75821",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "c4eb76ea8ec60d107d0b3b632663978be49d340d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b66cd095_da70190e",
         "filename": "ui/src/frontend/panel.ts",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "c4eb76ea8ec60d107d0b3b632663978be49d340d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3b58da0_4627209f",
+        "filename": "ui/src/frontend/panel.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-10T12:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b66cd095_da70190e",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "c4eb76ea8ec60d107d0b3b632663978be49d340d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "095893cc_227e94dc",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-10T12:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7890354a_7464e1b5",
+      "range": {
+        "startLine": 62,
+        "startChar": 29,
+        "endLine": 62,
+        "endChar": 52
+      },
+      "revId": "c4eb76ea8ec60d107d0b3b632663978be49d340d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c3b3517_caaba478",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 14
@@ -82,6 +154,30 @@
       "writtenOn": "2018-09-05T10:02:08Z",
       "side": 1,
       "message": "I think we should be able to use only the panels in the attrs (also having two \"panels\" one in the attrs and one in the state is going to be confusing)",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 44
+      },
+      "revId": "c4eb76ea8ec60d107d0b3b632663978be49d340d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d547487_5c2eb845",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-10T12:21:57Z",
+      "side": 1,
+      "message": "We receive a new vnode with new attrs everytime, and the canvas redrawer function doesn\u0027t get that fresh vnode since it gets registered one. We could either (1) reregister the canvasRedrawer function on every mithril redraw with the new vnode, or (2) store the new attrs in the state, which the canvasRedrawer does have access to. I chose (2). \n\nI store attrs directly now instead of just panels, to avoid the confusion of two \u0027panels\u0027 variable. I removed vnode from the arguments of |redrawAllPanelCavases| (now called redrawCanvas), because that vnode was stale and misleading.",
+      "parentUuid": "8c3b3517_caaba478",
       "range": {
         "startLine": 130,
         "startChar": 1,
