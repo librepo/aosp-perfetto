@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "d8d2c614_9ee19ec8",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-10T13:54:25Z",
+      "side": 1,
+      "message": "\u003e \u003e My plan is actually to guarantee that the offset from the current TracePacket\n\u003e \n\u003e I thought about that idea being sufficient, but doesn\u0027t the varint encoding of the TracePacket length break this model?\n\nIt works as long as the TracePacket containing the marker is \u003c 0x80 bytes, which should be true for a long while (and the test is there to catch that).\n\nHaving said this, I think your proposal (i.e. making the split point just *after* the end of the marker) seems just more intuitive (as opposite to \"the split point is -5 bytes from the beginning of the marker) and the cost of that is practically the same.\nUnless I\u0027m missing something I\u0027ll change the order and update the test.",
+      "parentUuid": "c4e443a3_505c0200",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "c28b06d2451091b9b654dcb88f12752764213fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a040ff90_af7fe544",
         "filename": "src/tracing/core/packet_stream_validator.cc",
         "patchSetId": 2
