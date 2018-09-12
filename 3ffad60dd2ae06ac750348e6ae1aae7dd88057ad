@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45fc5c80_ee92aef3",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-12T17:22:36Z",
+      "side": 1,
+      "message": "FYI if we add a cpu event for every cpu at ts 0 then they are output in the queries which makes things look messy (especially because it goes up to cpu 127). There might be some real times when cpu freq is set to 0 so we don\u0027t want to just filter them out. Instead I\u0027ve just initialized the CounterValue in the map without actually pushing any freq events.",
+      "revId": "3ffad60dd2ae06ac750348e6ae1aae7dd88057ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
