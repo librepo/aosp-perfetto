@@ -34,7 +34,7 @@ class ProcessTable : public Table {
 
   static void RegisterTable(sqlite3* db, const TraceStorage* storage);
 
-  ProcessTable(const TraceStorage*);
+  ProcessTable(sqlite3* db, const TraceStorage*);
 
   // Table implementation.
   std::unique_ptr<Table::Cursor> CreateCursor() override;
