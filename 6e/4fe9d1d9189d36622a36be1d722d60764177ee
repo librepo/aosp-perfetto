@@ -1,0 +1,8 @@
+Verified+1: Hector Dearman <hjd@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Presubmit-Ready+1: Deepanjan Roy <dproy@google.com>
+Submitted-by: Deepanjan Roy <dproy@google.com>
+Submitted-at: Wed, 12 Sep 2018 21:47:24 +0000
+Reviewed-on: https://android-review.googlesource.com/755288
+Project: platform/external/perfetto
+Branch: refs/heads/master
