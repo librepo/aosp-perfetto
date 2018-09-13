@@ -22,6 +22,30 @@
       "revId": "9e6f916c1efa33a9948d00e0518e7d531936b368",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09fabf6a_f4b7ba88",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-09-13T21:20:34Z",
+      "side": 1,
+      "message": "I didn\u0027t think adding to the string_table repeated field was possible once I\u0027m adding the TraceEvent nested messages to the bundle?",
+      "parentUuid": "328bf75e_6605c2fd",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 57
+      },
+      "revId": "9e6f916c1efa33a9948d00e0518e7d531936b368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
