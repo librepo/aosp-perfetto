@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3de15359_dc3e634f",
+        "filename": "src/base/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-13T10:17:35Z",
+      "side": 1,
+      "message": "Should this not go in the base target?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "4c6864cf3689a0cd3e8f531c562df7294908a464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdd9c678_5a2cc029",
+        "filename": "src/base/sock_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-13T10:17:35Z",
+      "side": 1,
+      "message": "welp: til",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "4c6864cf3689a0cd3e8f531c562df7294908a464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5198c4b_d41d9ecd",
+        "filename": "src/base/sock_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-13T10:17:35Z",
+      "side": 1,
+      "message": "How come we need this now and not previously?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 64
+      },
+      "revId": "4c6864cf3689a0cd3e8f531c562df7294908a464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
