@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5d5e494e_00183409",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-13T22:31:52Z",
+      "side": 1,
+      "message": "hmm not a huge fan of this. Why cpufreq cannot be just a counter?",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "3ffad60dd2ae06ac750348e6ae1aae7dd88057ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45fc5c80_ee92aef3",
         "filename": "src/trace_processor/trace_storage.cc",
         "patchSetId": 3
