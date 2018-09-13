@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "328bf75e_6605c2fd",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-13T21:16:05Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be in the bundle message? Feels a bit odd to put the string_table in the event itself (unless makes the c++ code more awkward)",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 57
+      },
+      "revId": "9e6f916c1efa33a9948d00e0518e7d531936b368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
