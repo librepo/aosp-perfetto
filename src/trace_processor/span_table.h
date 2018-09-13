@@ -1,0 +1,115 @@
+/*
+ * Copyright (C) 2018 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef SRC_TRACE_PROCESSOR_SPAN_TABLE_H_
+#define SRC_TRACE_PROCESSOR_SPAN_TABLE_H_
+
+#include <sqlite3.h>
+#include <array>
+#include <deque>
+#include <memory>
+
+#include "src/trace_processor/scoped_db.h"
+#include "src/trace_processor/table.h"
+
+namespace perfetto {
+namespace trace_processor {
+
+class SpanTable : public Table {
+ public:
+  struct Column {
+    std::string name;
+    std::string type;
+  };
+
+  SpanTable(sqlite3*, const TraceStorage*);
+
+  static void RegisterTable(sqlite3* db, const TraceStorage* storage);
+
+  // Table implementation.
+  std::string CreateTableStmt(int argc, const char* const* argv) override;
+  std::unique_ptr<Table::Cursor> CreateCursor() override;
+  int BestIndex(const QueryConstraints& qc, BestIndexInfo* info) override;
+
+ private:
+  class FilterState {
+   public:
+    FilterState(sqlite3_stmt* t1_stmt, sqlite3_stmt* t2_stmt);
+
+    int Next();
+    int Eof();
+    int Column(sqlite3_context* context, int N);
+
+   private:
+    struct Freq {
+      uint64_t ts = 0;
+      uint64_t dur = 0;
+      uint64_t freq = 0;
+    };
+    struct Sched {
+      uint64_t ts = 0;
+      uint64_t dur = 0;
+      uint64_t utid = 0;
+    };
+
+    uint64_t ts_ = 0;
+    uint64_t dur_ = 0;
+    uint32_t cpu_ = 0;
+    Freq freq_to_ret_;
+    Sched sched_to_ret_;
+
+    std::array<Freq, base::kMaxCpus> freq_;
+    std::array<Sched, base::kMaxCpus> sched_;
+
+    uint64_t latest_t1_ts_ = 0;
+    uint64_t latest_t2_ts_ = 0;
+
+    ScopedStmt t1_stmt_;
+    ScopedStmt t2_stmt_;
+
+    int i_ = 0;
+  };
+
+  class Cursor : public Table::Cursor {
+   public:
+    Cursor(sqlite3* db);
+    ~Cursor() override;
+
+    // Methods to be implemented by derived table classes.
+    int Filter(const QueryConstraints& qc, sqlite3_value** argv) override;
+    int Next() override;
+    int Eof() override;
+    int Column(sqlite3_context* context, int N) override;
+
+   private:
+    sqlite3* const db_;
+    std::unique_ptr<FilterState> filter_state_;
+  };
+
+  struct TableDefenition {
+    std::string name;
+    std::vector<Column> cols;
+  };
+
+  TableDefenition t1_;
+  TableDefenition t2_;
+  sqlite3* const db_;
+};
+
+}  // namespace trace_processor
+}  // namespace perfetto
+
+#endif  // SRC_TRACE_PROCESSOR_SPAN_TABLE_H_
