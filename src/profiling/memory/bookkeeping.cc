@@ -26,30 +26,47 @@ MemoryBookkeeping::Node* MemoryBookkeeping::Node::GetOrCreateChild(
   return child;
 }
 
-void MemoryBookkeeping::RecordMalloc(const std::vector<CodeLocation>& locs,
-                                     uint64_t address,
-                                     uint64_t size) {
-  Node* node = &root_;
+void HeapDump::RecordMalloc(const std::vector<CodeLocation>& locs,
+                            uint64_t address,
+                            uint64_t size,
+                            uint64_t sequence_number) {
+  auto it = allocations_.find(address);
+  if (it != allocations_.end()) {
+    if (it->second.sequence_number > sequence_number)
+      return;
+    else
+      // Clean up previous allocation.
+      ApplyFree(it->second.sequence_number + 1, address);
+  }
+
+  MemoryBookkeeping::Node* node = &bookkeeper_->root_;
   node->cum_size_ += size;
-  for (const MemoryBookkeeping::CodeLocation& loc : locs) {
-    node = node->GetOrCreateChild(InternCodeLocation(loc));
+  for (const CodeLocation& loc : locs) {
+    node = node->GetOrCreateChild(bookkeeper_->InternCodeLocation(loc));
     node->cum_size_ += size;
   }
 
-  allocations_.emplace(address, std::make_pair(size, node));
+  allocations_.emplace(address, Allocation(size, sequence_number, node));
+  AddPending(sequence_number, 0);
 }
 
-void MemoryBookkeeping::RecordFree(uint64_t address) {
+void HeapDump::RecordFree(uint64_t address, uint64_t sequence_number) {
+  AddPending(sequence_number, address);
+}
+
+void HeapDump::ApplyFree(uint64_t sequence_number, uint64_t address) {
   auto leaf_it = allocations_.find(address);
   if (leaf_it == allocations_.end())
     return;
 
-  std::pair<uint64_t, Node*> value = leaf_it->second;
-  uint64_t size = value.first;
-  Node* node = value.second;
+  const Allocation& value = leaf_it->second;
+  if (value.sequence_number > sequence_number)
+    return;
+  uint64_t size = value.alloc_size;
+  MemoryBookkeeping::Node* node = value.node;
 
   bool delete_prev = false;
-  Node* prev = nullptr;
+  MemoryBookkeeping::Node* prev = nullptr;
   while (node != nullptr) {
     if (delete_prev)
       node->children_.Remove(*prev);
@@ -62,10 +79,29 @@ void MemoryBookkeeping::RecordFree(uint64_t address) {
   allocations_.erase(leaf_it);
 }
 
+void HeapDump::AddPending(uint64_t sequence_number, uint64_t address) {
+  if (sequence_number != consistent_sequence_number_ + 1) {
+    pending_.emplace(sequence_number, address);
+    return;
+  }
+
+  if (address)
+    ApplyFree(sequence_number, address);
+  consistent_sequence_number_++;
+
+  auto it = pending_.upper_bound(0);
+  while (it != pending_.end() && it->first == consistent_sequence_number_ + 1) {
+    if (it->second)
+      ApplyFree(it->first, it->second);
+    consistent_sequence_number_++;
+    it = pending_.erase(it);
+  }
+}
+
 uint64_t MemoryBookkeeping::GetCumSizeForTesting(
     const std::vector<CodeLocation>& locs) {
   Node* node = &root_;
-  for (const MemoryBookkeeping::CodeLocation& loc : locs) {
+  for (const CodeLocation& loc : locs) {
     node = node->children_.Get(InternCodeLocation(loc));
     if (node == nullptr)
       return 0;
