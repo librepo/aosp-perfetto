@@ -20,6 +20,9 @@
 #include <unwindstack/Maps.h>
 #include <unwindstack/Unwinder.h>
 #include "perfetto/base/scoped_file.h"
+#include "src/profiling/memory/bookkeeping.h"
+#include "src/profiling/memory/bounded_queue.h"
+#include "src/profiling/memory/transport_data.h"
 
 namespace perfetto {
 
@@ -62,10 +65,38 @@ class StackMemory : public unwindstack::Memory {
 
 size_t RegSize(unwindstack::ArchEnum arch);
 
+struct UnwindingRecord {
+  pid_t pid;
+  size_t size;
+  std::unique_ptr<uint8_t[]> data;
+  std::weak_ptr<ProcessMetadata> metadata;
+};
+
+struct FreeRecord {
+  size_t size;
+  std::unique_ptr<uint8_t[]> free_data;
+};
+
+struct AllocRecord {
+  AllocMetadata alloc_metadata;
+  std::vector<unwindstack::FrameData> frames;
+};
+
+struct BookkeepingRecord {
+  AllocRecord alloc_record;
+  FreeRecord free_record;
+};
+
 bool DoUnwind(void* mem,
               size_t sz,
               ProcessMetadata* metadata,
-              std::vector<unwindstack::FrameData>* out);
+              AllocRecord* out);
+
+void UnwindingMainLoop(BoundedQueue<UnwindingRecord>* input_queue,
+                       BoundedQueue<BookkeepingRecord>* output_queue);
+
+void BookkeepingMainLoop(MemoryBookkeeping* bookkeeping,
+                         BoundedQueue<BookkeepingRecord>* input_queue);
 
 }  // namespace perfetto
 
