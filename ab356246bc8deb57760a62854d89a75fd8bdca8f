@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0da2eb2a_8b3dda22",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-09-14T13:32:51Z",
+      "side": 1,
+      "message": "Any idea how often we emit one of these? I\u0027m just wondering how frequently we\u0027re rebuilding the string table.",
+      "revId": "ab356246bc8deb57760a62854d89a75fd8bdca8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
