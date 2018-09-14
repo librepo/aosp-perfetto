@@ -16,6 +16,24 @@
       "revId": "ab356246bc8deb57760a62854d89a75fd8bdca8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68aa15ce_c8c258f0",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-09-14T22:42:50Z",
+      "side": 1,
+      "message": "Right now we just emit one per thread per tracing session (unless we flush). Seems to work :). We could also have some max N events per bundle, but I don\u0027t know if that would change anything right now.",
+      "parentUuid": "0da2eb2a_8b3dda22",
+      "revId": "ab356246bc8deb57760a62854d89a75fd8bdca8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
