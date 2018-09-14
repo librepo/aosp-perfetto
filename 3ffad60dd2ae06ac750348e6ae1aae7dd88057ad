@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc624370_3e283c4e",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-14T09:18:11Z",
+      "side": 1,
+      "message": "When there is a query on the counters table with a constraint on ref we won\u0027t know whether the type of it unless they also have a constraint on ref type. That means that the results from the query won\u0027t make much sense. I think queries on the counters table are not very intuitive because of the ref type specification. This way we can hide away all that complexity and as an added (minor) bonus give the columns more specific names. \n\nIt\u0027s worth noting that the added complexity to the code is only a few small parts - passing the name through, registering a different table and setting different min and max values for the ref. \nMost of the changes in this CL are required to make the counters table work for more than just cpufreq, regardless of whether we separate it into a different table or not.",
+      "parentUuid": "5d5e494e_00183409",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "3ffad60dd2ae06ac750348e6ae1aae7dd88057ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45fc5c80_ee92aef3",
         "filename": "src/trace_processor/trace_storage.cc",
         "patchSetId": 3
