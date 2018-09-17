@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fec38a9_26ceee00",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T17:00:31Z",
+      "side": 1,
+      "message": "|O_CLOEXEC",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "7314760abf005635b14f7c7a388d01cd9c8df44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00c214b7_cb205779",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T17:00:31Z",
+      "side": 1,
+      "message": "nit: left over?",
+      "revId": "7314760abf005635b14f7c7a388d01cd9c8df44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d6c2d0_f26b8b8d",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T17:00:31Z",
+      "side": 1,
+      "message": "nit: left over?",
+      "revId": "7314760abf005635b14f7c7a388d01cd9c8df44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
