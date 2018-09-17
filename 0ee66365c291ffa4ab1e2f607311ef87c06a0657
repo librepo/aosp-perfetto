@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41c15bc7_8ea4c86e",
+        "filename": "src/trace_processor/string_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-17T20:58:14Z",
+      "side": 1,
+      "message": "this argument seems always unused. shouldn\u0027t we drop it?",
+      "range": {
+        "startLine": 31,
+        "startChar": 25,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "0ee66365c291ffa4ab1e2f607311ef87c06a0657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
