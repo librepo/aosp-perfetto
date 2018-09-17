@@ -112,4 +112,43 @@ void SocketPool::Return(base::ScopedFile sock) {
   }
 }
 
+uint8_t* GetThreadStackBase() {
+  pthread_t t = pthread_self();
+  pthread_attr_t attr;
+  if (pthread_getattr_np(t, &attr) != 0) {
+    return nullptr;
+  }
+  uint8_t* x;
+  size_t s;
+  if (pthread_attr_getstack(&attr, reinterpret_cast<void**>(&x), &s) != 0)
+    return nullptr;
+  pthread_attr_destroy(&attr);
+  return x + s;
+}
+
+uint8_t* GetMainThreadStackBase() {
+  FILE* maps = fopen("/proc/self/maps", "r");
+  if (maps == nullptr) {
+    PERFETTO_ELOG("heapprofd fopen failed %d", errno);
+    return nullptr;
+  }
+  while (!feof(maps)) {
+    char line[1024];
+    char* data = fgets(line, sizeof(line), maps);
+    if (data != nullptr && strstr(data, "[stack]")) {
+      char* sep = strstr(data, "-");
+      if (sep == nullptr)
+        continue;
+      sep++;
+      fclose(maps);
+      return reinterpret_cast<uint8_t*>(strtoll(sep, nullptr, 16));
+    }
+  }
+  fclose(maps);
+  PERFETTO_ELOG("heapprofd reading stack failed");
+  return nullptr;
+}
+
+Client::Client() : main_thread_stack_base_(GetMainThreadStackBase()) {}
+
 }  // namespace perfetto
