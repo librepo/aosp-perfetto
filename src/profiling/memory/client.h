@@ -81,6 +81,24 @@ class SocketPool {
   size_t dead_sockets_ = 0;
 };
 
+uint8_t* GetMainThreadStackBase();
+uint8_t* GetThreadStackBase();
+
+class Client {
+ public:
+  Client(std::vector<base::ScopedFile> sockets);
+  Client(const std::string& sock_name, size_t conns);
+  void Malloc(uint64_t alloc_size, uint64_t alloc_address);
+  void Free(uint64_t alloc_address);
+
+ private:
+  uint8_t* GetStackBase();
+
+  SocketPool socket_pool_;
+  FreePage free_page_;
+  uint8_t* const main_thread_stack_base_;
+};
+
 }  // namespace perfetto
 
 #endif  // SRC_PROFILING_MEMORY_CLIENT_H_
