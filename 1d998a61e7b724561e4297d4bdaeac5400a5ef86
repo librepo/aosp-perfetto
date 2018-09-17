@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d553d5c_48b0d4b2",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:29:11Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "1d998a61e7b724561e4297d4bdaeac5400a5ef86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adadc0c9_c3f96a3e",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:29:11Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "1d998a61e7b724561e4297d4bdaeac5400a5ef86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b32a3d_adce9549",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:29:11Z",
+      "side": 1,
+      "message": "nit: Get",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "1d998a61e7b724561e4297d4bdaeac5400a5ef86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9906b86_99d248c5",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:29:11Z",
+      "side": 1,
+      "message": "nit: Close",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "1d998a61e7b724561e4297d4bdaeac5400a5ef86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eea608d_3b29f0b0",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:29:11Z",
+      "side": 1,
+      "message": "Is this likely? Seems like this could be a CHECK.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "1d998a61e7b724561e4297d4bdaeac5400a5ef86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16e26779_73a4c090",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:29:11Z",
+      "side": 1,
+      "message": "I think for this one you could use lock_guard.",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "1d998a61e7b724561e4297d4bdaeac5400a5ef86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0639e3be_98a08a19",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:29:11Z",
+      "side": 1,
+      "message": "I think you should release the lock here? Otherwise when the thread in when Borrow is notified it immediately sleeps again because wait has to re-acquire the lock.[1]\n\n[1]: https://en.cppreference.com/w/cpp/thread/condition_variable",
+      "revId": "1d998a61e7b724561e4297d4bdaeac5400a5ef86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
