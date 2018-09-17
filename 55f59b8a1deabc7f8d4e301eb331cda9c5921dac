@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68b73da7_cc626db5",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-17T19:15:21Z",
+      "side": 1,
+      "message": "why the special logic here? Can\u0027t we keep the existing one?\nI\u0027d just create upfront the thread in the ctor, so that it has always utid 1, and if you really care, update its name at the end of parsing.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "55f59b8a1deabc7f8d4e301eb331cda9c5921dac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fc302ce_ca71d572",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-17T19:15:21Z",
+      "side": 1,
+      "message": "I\u0027d remove this and add a call to UpdateThread/Process(0, \"idle\") to the tracker\u0027s ctor.",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "55f59b8a1deabc7f8d4e301eb331cda9c5921dac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
