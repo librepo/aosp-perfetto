@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31fb831f_ffdbd423",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:49:52Z",
+      "side": 1,
+      "message": "Could you use the const in base?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "71ab560e5892d650b772fb0be7509399aae3bbe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd7e96d3_8d018b7e",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:49:52Z",
+      "side": 1,
+      "message": "nit: maybe PERFETTO_DCHECK(offset_ % 2 \u003d\u003d 0)? It\u0027s a postcondition of this method that in leaves offset % 2 \u003d\u003d 0.",
+      "revId": "71ab560e5892d650b772fb0be7509399aae3bbe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c858e9d5_768ce403",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:49:52Z",
+      "side": 1,
+      "message": "- If it is a requirement this happens under the lock we should assert we\u0027ve got the lock here.\n- Either way could have a comment (\"This is called with and without the lock so can\u0027t.../Caller must acquire the lock...\")",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "71ab560e5892d650b772fb0be7509399aae3bbe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f30fe96f_4dfe8212",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:49:52Z",
+      "side": 1,
+      "message": "Does this mean we end up returning a closed socket to the pool?",
+      "revId": "71ab560e5892d650b772fb0be7509399aae3bbe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e95f4483_fb871c2e",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:49:52Z",
+      "side": 1,
+      "message": "2, also could do with a comment (\"Now that we\u0027ve sent the data reset offset to just below the header\" or something)",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 13
+      },
+      "revId": "71ab560e5892d650b772fb0be7509399aae3bbe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65603488_5ab1e802",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:49:52Z",
+      "side": 1,
+      "message": "nit: newline between C++ and C headers",
+      "revId": "71ab560e5892d650b772fb0be7509399aae3bbe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97112d25_48949d25",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T10:49:52Z",
+      "side": 1,
+      "message": "nit: maybe: \"Can be called on any thread.\" it\u0027s a bit more explicit.",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "71ab560e5892d650b772fb0be7509399aae3bbe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
