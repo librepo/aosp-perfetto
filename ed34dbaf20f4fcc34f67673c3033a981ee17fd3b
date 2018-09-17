@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1ab70f_50657b35",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-17T10:25:26Z",
+      "side": 1,
+      "message": "This is automatically false so no need to specify.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 66
+      },
+      "revId": "ed34dbaf20f4fcc34f67673c3033a981ee17fd3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e0fec9b_348c083c",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-17T10:25:26Z",
+      "side": 1,
+      "message": "I would store the value of this (maybe in the constructor?) so as to avoid hashing the string every call to PushCounter.",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 50
+      },
+      "revId": "ed34dbaf20f4fcc34f67673c3033a981ee17fd3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "209d4862_de8330c0",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-17T10:25:26Z",
+      "side": 1,
+      "message": "Add a comment specifying what a counter is (i.e. a value attached to a timestamp) and give examples of the sort of things which may be considered counters.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "ed34dbaf20f4fcc34f67673c3033a981ee17fd3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2a530ab_5dbbd380",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-17T10:25:26Z",
+      "side": 1,
+      "message": "Comment here.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 46
+      },
+      "revId": "ed34dbaf20f4fcc34f67673c3033a981ee17fd3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c75d1c77_41fc11ae",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-17T10:25:26Z",
+      "side": 1,
+      "message": "Put this below nestable slices to be consistent.",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 0
+      },
+      "revId": "ed34dbaf20f4fcc34f67673c3033a981ee17fd3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9b99d7_b2b5381c",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-17T10:25:26Z",
+      "side": 1,
+      "message": "Add a comment here?",
+      "range": {
+        "startLine": 286,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 21
+      },
+      "revId": "ed34dbaf20f4fcc34f67673c3033a981ee17fd3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
