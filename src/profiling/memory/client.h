@@ -80,6 +80,21 @@ class SocketPool {
   size_t available_sockets_;
 };
 
+uint8_t* GetMainThreadStackBase();
+uint8_t* GetThreadStackBase();
+
+class Client {
+ public:
+  Client();
+  void SendStack(uint64_t alloc_size, uint64_t alloc_address);
+
+ private:
+  uint8_t* GetStackBase();
+
+  SocketPool socket_pool_;
+  uint8_t* const main_thread_stack_base_;
+};
+
 }  // namespace perfetto
 
 #endif  // SRC_PROFILING_MEMORY_CLIENT_H_
