@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78b50b4d_98a687fd",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-17T20:54:08Z",
+      "side": 1,
+      "message": "add a todo we need to work out the cost better, in a later cl is fine. It\u0027s quite important when doing join queries.\nhere you are telling SQLite that a query on the counters is always as expensive as a full table scan, which is not quite true. we should find a way to approximate the cost depending on the constraints. A query that has a \u003d constraint on the ref, or has a timestamp bound,  is definitely less expensive than a full table scan.\n(right now it\u0027s true given that we don\u0027t do anything for constraints or sorting)",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eb84837_5043f75e",
+        "filename": "src/trace_processor/sched_slice_table_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-17T20:54:08Z",
+      "side": 1,
+      "message": "I think this shoudl be just deleted given that we don\u0027t have cycles anymore in here. We shoudl add some test once we have back the span join",
+      "range": {
+        "startLine": 369,
+        "startChar": 28,
+        "endLine": 369,
+        "endChar": 51
+      },
+      "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e37fd969_83dab132",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-17T20:54:08Z",
+      "side": 1,
+      "message": "add a TODO, we should fix this soon.",
+      "range": {
+        "startLine": 83,
+        "startChar": 20,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237a552d_2258a4df",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-17T20:54:08Z",
+      "side": 1,
+      "message": "I guess at some point this should be moved to another tracker, doesn\u0027t seem to belong to \"sched\".\nMind adding a todo?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6a8fb5_d456b8f7",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-17T20:54:08Z",
+      "side": 1,
+      "message": "I think this is explicitly about \"cpufreq\".\nYou\u0027ll need another one for idle states, right?",
+      "range": {
+        "startLine": 78,
+        "startChar": 43,
+        "endLine": 78,
+        "endChar": 50
+      },
+      "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e36f76a_5cf5516f",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-17T20:54:08Z",
+      "side": 1,
+      "message": "nit: kUpid, kCpuId",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
