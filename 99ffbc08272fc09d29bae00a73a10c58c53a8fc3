@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f544f770_cb6a010d",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-17T11:19:31Z",
+      "side": 1,
+      "message": "This seems like this will cause a bug eventually when we get deadlocked on all the sockets dieing. Maybe we should CHECK(dead_sockets_ !\u003d sockets_.size()) or something.",
+      "revId": "99ffbc08272fc09d29bae00a73a10c58c53a8fc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
