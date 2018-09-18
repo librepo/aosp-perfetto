@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a354c8b_dfd04547",
+        "filename": "src/trace_processor/counters_table_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-18T10:49:42Z",
+      "side": 1,
+      "message": "Comment saying what this field is.",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "4e743027f18342b1c13f410679df202f3a574154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82a3a4d9_49c3f296",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-18T10:49:42Z",
+      "side": 1,
+      "message": "Primiano: did we decide to compute delta\u0027s upfront?",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "4e743027f18342b1c13f410679df202f3a574154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
