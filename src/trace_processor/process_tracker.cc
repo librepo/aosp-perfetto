@@ -24,7 +24,11 @@ namespace perfetto {
 namespace trace_processor {
 
 ProcessTracker::ProcessTracker(TraceProcessorContext* context)
-    : context_(context){};
+    : context_(context) {
+  // Setup process/thread names for the idle process.
+  UpdateThreadName(0, 0, "idle");
+  UpdateProcess(0, "idle");
+}
 
 ProcessTracker::~ProcessTracker() = default;
 
