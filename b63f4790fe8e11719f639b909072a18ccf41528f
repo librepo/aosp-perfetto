@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "67bb5efb_f2fa8c81",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-18T10:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b50b4d_98a687fd",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6eb84837_5043f75e",
         "filename": "src/trace_processor/sched_slice_table_unittest.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cffd986_935a440a",
+        "filename": "src/trace_processor/sched_slice_table_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-18T10:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eb84837_5043f75e",
+      "range": {
+        "startLine": 369,
+        "startChar": 28,
+        "endLine": 369,
+        "endChar": 51
+      },
+      "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ecb16b55_6c961854",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-18T10:04:39Z",
+      "side": 1,
+      "message": "Yes, I have a CL nearly done that adds this.",
+      "parentUuid": "e37fd969_83dab132",
+      "range": {
+        "startLine": 83,
+        "startChar": 20,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "237a552d_2258a4df",
         "filename": "src/trace_processor/sched_tracker.h",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2018-09-17T20:54:08Z",
       "side": 1,
       "message": "I guess at some point this should be moved to another tracker, doesn\u0027t seem to belong to \"sched\".\nMind adding a todo?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "969276b6_10b550b0",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-18T10:04:39Z",
+      "side": 1,
+      "message": "I was thinking it might be best to rename this class. Since both PushCounter and PushSchedSwitch do the same thing really - Maybe something to do with staging? Or just EventTracker?",
+      "parentUuid": "237a552d_2258a4df",
       "range": {
         "startLine": 64,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7c021fe0_374db7a0",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-18T10:04:39Z",
+      "side": 1,
+      "message": "My next CL does change this but I think it\u0027s possible to make it generic for all counter events. If I have a unordered_map\u003cstd::pair\u003cuint64_t /*ref*/, StringId\u003e, Counter\u003e\u003e And that stores the last event for every ref and name_id combination.",
+      "parentUuid": "7c6a8fb5_d456b8f7",
+      "range": {
+        "startLine": 78,
+        "startChar": 43,
+        "endLine": 78,
+        "endChar": 50
+      },
+      "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e36f76a_5cf5516f",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda5bd2c_76cddcd1",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-18T10:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e36f76a_5cf5516f",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "b63f4790fe8e11719f639b909072a18ccf41528f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
