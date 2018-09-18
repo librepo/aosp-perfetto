@@ -99,7 +99,6 @@ void SchedSliceTable::RegisterTable(sqlite3* db, const TraceStorage* storage) {
                                    "cpu UNSIGNED INT, "
                                    "dur UNSIGNED BIG INT, "
                                    "utid UNSIGNED INT, "
-                                   "cycles UNSIGNED BIG INT, "
                                    "PRIMARY KEY(cpu, ts)"
                                    ") WITHOUT ROWID;");
 }
@@ -163,11 +162,6 @@ int SchedSliceTable::Cursor::Column(sqlite3_context* context, int N) {
     }
     case Column::kUtid: {
       sqlite3_result_int64(context, slices.utids()[row]);
-      break;
-    }
-    case Column::kCycles: {
-      sqlite3_result_int64(context,
-                           static_cast<sqlite3_int64>(slices.cycles()[row]));
       break;
     }
   }
@@ -262,8 +256,6 @@ int SchedSliceTable::FilterState::CompareSlicesOnColumn(
       return Compare(sl.cpus()[f_idx], sl.cpus()[s_idx], ob.desc);
     case SchedSliceTable::Column::kUtid:
       return Compare(sl.utids()[f_idx], sl.utids()[s_idx], ob.desc);
-    case SchedSliceTable::Column::kCycles:
-      return Compare(sl.cycles()[f_idx], sl.cycles()[s_idx], ob.desc);
   }
   PERFETTO_FATAL("Unexpected column %d", ob.iColumn);
 }
