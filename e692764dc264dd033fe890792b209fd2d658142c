@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e22ce199_bd374ae0",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-18T09:10:05Z",
+      "side": 1,
+      "message": "I think this condition can\u0027t possibly occur?\n\ntick_period_ms_ gets set to max int and we never lower it to zero in the loop because of:\n  \"if (ms \u0026\u0026...\"",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 38
+      },
+      "revId": "e692764dc264dd033fe890792b209fd2d658142c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2984118_adea818a",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-18T09:10:05Z",
+      "side": 1,
+      "message": "nit: these brackets seem odd, especially as we do the same thing below without brackets.",
+      "range": {
+        "startLine": 116,
+        "startChar": 14,
+        "endLine": 116,
+        "endChar": 15
+      },
+      "revId": "e692764dc264dd033fe890792b209fd2d658142c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
