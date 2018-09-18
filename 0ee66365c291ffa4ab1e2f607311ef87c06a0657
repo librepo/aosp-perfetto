@@ -22,6 +22,30 @@
       "revId": "0ee66365c291ffa4ab1e2f607311ef87c06a0657",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d64ef1_40ad5053",
+        "filename": "src/trace_processor/string_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-18T09:25:33Z",
+      "side": 1,
+      "message": "I just put in this CL to avoid churn but it will be used in the SPAN JOIN table.",
+      "parentUuid": "41c15bc7_8ea4c86e",
+      "range": {
+        "startLine": 31,
+        "startChar": 25,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "0ee66365c291ffa4ab1e2f607311ef87c06a0657",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
