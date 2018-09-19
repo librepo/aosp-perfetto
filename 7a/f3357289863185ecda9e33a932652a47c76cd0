@@ -1,0 +1,9 @@
+Presubmit-Ready+1: Hector Dearman <hjd@google.com>
+Code-Review+2: Lalit Maganti <lalitm@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Verified+1: Primiano Tucci <primiano@google.com>
+Submitted-by: Primiano Tucci <primiano@google.com>
+Submitted-at: Wed, 19 Sep 2018 16:53:59 +0000
+Reviewed-on: https://android-review.googlesource.com/761958
+Project: platform/external/perfetto
+Branch: refs/heads/master
