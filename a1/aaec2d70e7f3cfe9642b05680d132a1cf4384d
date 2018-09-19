@@ -1,0 +1,13 @@
+Autosubmit+1: Florian Mayer <fmayer@google.com>
+Autosubmit+1: Primiano Tucci <primiano@google.com>
+Verified+1: Primiano Tucci <primiano@google.com>
+Verified+1: Florian Mayer <fmayer@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Code-Review+2: Isabelle Taylor <taylori@google.com>
+Presubmit-Ready+1: Primiano Tucci <primiano@google.com>
+Presubmit-Ready+1: Florian Mayer <fmayer@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Wed, 19 Sep 2018 18:08:28 +0000
+Reviewed-on: https://android-review.googlesource.com/761562
+Project: platform/external/perfetto
+Branch: refs/heads/master
