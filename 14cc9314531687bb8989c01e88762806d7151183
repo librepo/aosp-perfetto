@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b6e0f51_515541d2",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-19T14:35:55Z",
+      "side": 1,
+      "message": "Neat :)",
+      "revId": "14cc9314531687bb8989c01e88762806d7151183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "717f743c_9afa44ad",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-19T14:35:55Z",
+      "side": 1,
+      "message": "nit: Early return and save an indent below?",
+      "revId": "14cc9314531687bb8989c01e88762806d7151183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
