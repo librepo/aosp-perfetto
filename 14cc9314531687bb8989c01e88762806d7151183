@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4b26c101_bc6b1f36",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-19T15:00:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b6e0f51_515541d2",
+      "revId": "14cc9314531687bb8989c01e88762806d7151183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "717f743c_9afa44ad",
         "filename": "ui/src/controller/index.ts",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "14cc9314531687bb8989c01e88762806d7151183",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a9ddf91_004e1bda",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-19T15:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "717f743c_9afa44ad",
+      "revId": "14cc9314531687bb8989c01e88762806d7151183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
