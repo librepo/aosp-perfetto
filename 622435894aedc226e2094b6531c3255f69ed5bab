@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1e22365_728eb40a",
+        "filename": "src/trace_processor/table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T14:30:49Z",
+      "side": 1,
+      "message": "should we really delete twice?",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "622435894aedc226e2094b6531c3255f69ed5bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
