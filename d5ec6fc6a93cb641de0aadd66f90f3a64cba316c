@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c1a10073_884ea09e",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-19T14:06:31Z",
+      "side": 1,
+      "message": "Clearly my reliance on Java \u003d\u003d C++ knowledge has failed me on this API. Done :P",
+      "parentUuid": "3cfb2bad_cbb7497d",
+      "revId": "d5ec6fc6a93cb641de0aadd66f90f3a64cba316c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e36fb65_207ac937",
         "filename": "src/trace_processor/span_operator_table.cc",
         "patchSetId": 14
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a115bd75_3c393fe6",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-19T14:06:31Z",
+      "side": 1,
+      "message": "For now yes. There\u0027s a check on this elsewhere. In a follow up, I will generify this.",
+      "parentUuid": "0e36fb65_207ac937",
+      "revId": "d5ec6fc6a93cb641de0aadd66f90f3a64cba316c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fded2be9_d7d334bd",
         "filename": "src/trace_processor/span_operator_table.cc",
         "patchSetId": 14
@@ -50,6 +86,24 @@
       "revId": "d5ec6fc6a93cb641de0aadd66f90f3a64cba316c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70bc65cf_95826318",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-19T14:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fded2be9_d7d334bd",
+      "revId": "d5ec6fc6a93cb641de0aadd66f90f3a64cba316c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
