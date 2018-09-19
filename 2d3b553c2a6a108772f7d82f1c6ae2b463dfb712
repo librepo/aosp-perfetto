@@ -1,0 +1,849 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9495dcf8_031e7072",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "sstream spews a lot code [1]. Just go for sprintf, it\u0027s also more readable.\n\n\n[1] https://plus.google.com/102343723488741641917/posts/ATVhEHRJrsU",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd18707c_5ea32ab3",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "I\u0027d bump this to 1024. We never know how this will compose in future. This function isn\u0027t in a fastpath (I believe), so 100 or 1024 isn\u0027t a huge deal.",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b8d81d_d2043fe2",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "\u003dnullptr, otherwise if you have an error you are possibly left with an undefined value passed to the scopedstmt",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54dadc56_3e835506",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "just put this in one statement, you don\u0027t seem to use col_count anywhere else",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 34
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753e13e2_06797ab7",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "maybe spew an ELOG here instead, so we get to see that in release as well",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a804a0_65ae9edf",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "maybe cast them to const char* here, so this becomes more readable",
+      "range": {
+        "startLine": 71,
+        "startChar": 17,
+        "endLine": 71,
+        "endChar": 47
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38b39feb_96b63789",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "I\u0027d just:\n\nif (!name || !type || !*name || !*type) {\nELOG(some error)\nreturn {}\n}",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 16
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "191bcb4c_015ecf73",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "Isn\u0027t string processing in C++ lovely?",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d540b27_733a67e5",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "do you really want to sort them? why not outputting them in the same order they are defined in the original schema?",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 60
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "835aca73_11fadfb3",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "maybe ELOG",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 14
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d34974db_7cd6fe19",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "just reserve a big (~4k?) string and sprintf (or use std::string + std::to_string(int) ...)",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 23
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8995e358_19f49566",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "DLOG maybe?",
+      "range": {
+        "startLine": 146,
+        "startChar": 11,
+        "endLine": 146,
+        "endChar": 12
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4543ae5d_82c23fa8",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "hmm add a TODO here. we should figure out the cost estimation, or some further JOINs might become awkward (because here you always return an implicit fixed cost)\nSomehow we should propagate the bestindex and return some cost estimation.\nFine for this CL but add a todo",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 19
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a20a7a7_ddf54403",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 164,
+        "startChar": 7,
+        "endLine": 164,
+        "endChar": 19
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1d12fad_032b7d71",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "add a TODO, if there are constraints on the column you should pass them down to the right tables",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 3
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e814bae_8433b91f",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "\u003dnullptr",
+      "range": {
+        "startLine": 174,
+        "startChar": 23,
+        "endLine": 174,
+        "endChar": 24
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9947692e_8706cea1",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "put t1_stmt into a scopedStmt or the day we change this code and add some early return it will be leaked.",
+      "range": {
+        "startLine": 177,
+        "startChar": 14,
+        "endLine": 177,
+        "endChar": 15
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee00be3_1019b21f",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "\u003dnullptr",
+      "range": {
+        "startLine": 189,
+        "startChar": 23,
+        "endLine": 189,
+        "endChar": 24
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a532011f_f3db3ead",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "ditto, scopedstmt",
+      "range": {
+        "startLine": 192,
+        "startChar": 14,
+        "endLine": 192,
+        "endChar": 15
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb317d2_d27803f2",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "and std::move them here (make it so FilterState takes  ScopedStmt as args)",
+      "range": {
+        "startLine": 194,
+        "startChar": 46,
+        "endLine": 194,
+        "endChar": 62
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5158dc68_a70581ca",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "take ScopedStmt",
+      "range": {
+        "startLine": 215,
+        "startChar": 36,
+        "endLine": 216,
+        "endChar": 58
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031fc2f7_fd68ab14",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "add a kColTs in the anon namespace and use it here",
+      "range": {
+        "startLine": 224,
+        "startChar": 54,
+        "endLine": 224,
+        "endChar": 55
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea5b0686_ac58e319",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "kMax, otherwise this will funnily hit some max() macro definition at some point",
+      "range": {
+        "startLine": 239,
+        "startChar": 21,
+        "endLine": 239,
+        "endChar": 24
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28cb4a5_2b9e7399",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "+ALWAYS_INLINE",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 3
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "541a3af1_e277f74d",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be cached? After you make the initial queries this value shouldn\u0027t change right?",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 45
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c42b7711_9ea43c60",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "const \u0026",
+      "range": {
+        "startLine": 275,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 15
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b30a626_ddb85f05",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "hmm I think these should be an enum value computed when you first parse the table. Doing string comparisons on each \"next\" is overkill. After all columns don\u0027t change no?",
+      "range": {
+        "startLine": 277,
+        "startChar": 7,
+        "endLine": 277,
+        "endChar": 34
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb6a1da8_1052ebf0",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "just add kU64Max in the anon namespace",
+      "range": {
+        "startLine": 292,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 66
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da84231d_0339e6f5",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "+ALWAYS_INLINE",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 1
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "274ad8b3_cef8ad23",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "note for the future: if you could guarantee that you never sqlite3_step() the cursor before accessing the values here, you could avoid string copies and pass through the const char* obtained in ExtractNext",
+      "range": {
+        "startLine": 374,
+        "startChar": 5,
+        "endLine": 375,
+        "endChar": 73
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c6d94a_e9336bf9",
+        "filename": "src/trace_processor/span_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "make this \nconstexpr auto kSqliteTransient \u003d reinterpret_cast\u003csqlite3_destructor_type\u003e(SQLITE_TRANSIENT)",
+      "range": {
+        "startLine": 375,
+        "startChar": 26,
+        "endLine": 375,
+        "endChar": 71
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a30e28e_43b2b1d5",
+        "filename": "src/trace_processor/span_table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "I\u0027d probably pick a slighly different name (like span_operator_table). I susepct at some point we might want a SpanTable as base class of sched/slices etc to factor the common properties of \"tables that have td and dur\"",
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a4868ec_4e5cfdb2",
+        "filename": "src/trace_processor/span_table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "+ // One for each column",
+      "range": {
+        "startLine": 75,
+        "startChar": 31,
+        "endLine": 75,
+        "endChar": 32
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba36ea8_0a0afd1b",
+        "filename": "src/trace_processor/span_table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "fine but for now add an error if the join column is !\u003d cpu",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 45
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c15e10e0_fad06b4b",
+        "filename": "src/trace_processor/span_table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "nit: reorder,  the const ones first (in the same order of the ctor) and then the unique_ptr",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 28
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdc81556_bc126bd2",
+        "filename": "src/trace_processor/span_table_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "JoinTwoSpanTables?\n\nI\u0027d probably add also some other test in th next CLs for cases like same column names etc",
+      "range": {
+        "startLine": 61,
+        "startChar": 22,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53697194_d5c95972",
+        "filename": "src/trace_processor/span_table_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:25:08Z",
+      "side": 1,
+      "message": "shouldn\u0027t you have 2 extra rows, like\n[160, 160+10] [160+10, 160+100] ?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 52
+      },
+      "revId": "2d3b553c2a6a108772f7d82f1c6ae2b463dfb712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
