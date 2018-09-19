@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "63eb5db9_5438d418",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T18:26:47Z",
+      "side": 1,
+      "message": "be consistent, either you use read_write everywhere or read_only everywhere",
+      "range": {
+        "startLine": 113,
+        "startChar": 36,
+        "endLine": 113,
+        "endChar": 45
+      },
+      "revId": "a10f457d20a28ce7b59bada0de42ad89034ac91c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed06954c_e53266fe",
+        "filename": "src/trace_processor/window_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T18:26:47Z",
+      "side": 1,
+      "message": "add a comment separating the operator columns from the output ones",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "a10f457d20a28ce7b59bada0de42ad89034ac91c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45314a4c_e6aafa4d",
+        "filename": "src/trace_processor/window_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T18:26:47Z",
+      "side": 1,
+      "message": "quantum_ts",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "a10f457d20a28ce7b59bada0de42ad89034ac91c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d24002_56f6adbe",
+        "filename": "src/trace_processor/window_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T18:26:47Z",
+      "side": 1,
+      "message": "window_operator_table for consistency with the other?",
+      "revId": "a10f457d20a28ce7b59bada0de42ad89034ac91c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "27e61690_cfb8738b",
         "filename": "src/trace_processor/window_table.h",
         "patchSetId": 4
