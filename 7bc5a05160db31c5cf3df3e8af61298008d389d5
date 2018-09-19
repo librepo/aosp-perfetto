@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d7bd6e7_91f4abd0",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-19T12:19:22Z",
+      "side": 1,
+      "message": "Delete this?",
+      "revId": "7bc5a05160db31c5cf3df3e8af61298008d389d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
