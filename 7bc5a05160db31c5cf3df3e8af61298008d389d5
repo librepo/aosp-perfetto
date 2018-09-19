@@ -16,6 +16,24 @@
       "revId": "7bc5a05160db31c5cf3df3e8af61298008d389d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8af0b2_15ba2435",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-19T12:46:40Z",
+      "side": 1,
+      "message": "oops, thanks! :)",
+      "parentUuid": "6d7bd6e7_91f4abd0",
+      "revId": "7bc5a05160db31c5cf3df3e8af61298008d389d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
