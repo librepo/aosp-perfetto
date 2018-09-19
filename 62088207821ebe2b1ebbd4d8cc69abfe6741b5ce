@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ea8ea6c_34a34aa5",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T14:18:22Z",
+      "side": 1,
+      "message": "just // clang-format off and exclude from presubmit",
+      "range": {
+        "startLine": 417,
+        "startChar": 3,
+        "endLine": 417,
+        "endChar": 4
+      },
+      "revId": "62088207821ebe2b1ebbd4d8cc69abfe6741b5ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
