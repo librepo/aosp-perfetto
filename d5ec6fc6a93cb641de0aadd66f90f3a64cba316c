@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cfb2bad_cbb7497d",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-19T13:39:59Z",
+      "side": 1,
+      "message": "Isn\u0027t this unnecessary? Surely substr works fine if you give it npos",
+      "revId": "d5ec6fc6a93cb641de0aadd66f90f3a64cba316c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e36fb65_207ac937",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-19T13:39:59Z",
+      "side": 1,
+      "message": "So we can only join on cpus?",
+      "revId": "d5ec6fc6a93cb641de0aadd66f90f3a64cba316c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fded2be9_d7d334bd",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-19T13:39:59Z",
+      "side": 1,
+      "message": "Add comment. What is pull_table and other_table?",
+      "revId": "d5ec6fc6a93cb641de0aadd66f90f3a64cba316c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
