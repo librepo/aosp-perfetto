@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f53796ee_7d552b48",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:41:05Z",
+      "side": 1,
+      "message": "i \u003c len?",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "revId": "22534f665a9ae2635a6cf162bf50a25896143261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59491c0a_4bd29c0b",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:41:05Z",
+      "side": 1,
+      "message": "just use a temporary char[32] and strcpy into that, to get the null terminator.\n(In future we should have a StringView.toInt())",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 71
+      },
+      "revId": "22534f665a9ae2635a6cf162bf50a25896143261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c22940_c1690c79",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:41:05Z",
+      "side": 1,
+      "message": "I think this should be a double (or at least int64)",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 40
+      },
+      "revId": "22534f665a9ae2635a6cf162bf50a25896143261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11473ab1_2a9ac47a",
+        "filename": "src/trace_processor/sched_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:41:05Z",
+      "side": 1,
+      "message": "CounterKey",
+      "range": {
+        "startLine": 86,
+        "startChar": 39,
+        "endLine": 86,
+        "endChar": 53
+      },
+      "revId": "22534f665a9ae2635a6cf162bf50a25896143261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d46224_5a45ae0b",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-19T08:41:05Z",
+      "side": 1,
+      "message": "can you add some comments here. What is the uint64 argument? Is that the \"ref\" (cpu, utid, etc?)\nI\u0027d probably introduce a\nstruct CounterKey {\n  uint64_t ref;  // cpu, utid, ...\n  StringId name; // \"cpufreq\"\n  operator\u003d\u003d() { ...}\n\n  struct Hasher{\n    operator() ...\n  }\n}",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 27
+      },
+      "revId": "22534f665a9ae2635a6cf162bf50a25896143261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
