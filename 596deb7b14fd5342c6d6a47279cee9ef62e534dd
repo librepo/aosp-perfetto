@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddc4f695_03dde77c",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-20T22:57:14Z",
+      "side": 1,
+      "message": "this seems unnecessary, in the worst case the new thread record is going to have name_id \u003d 0 anyways no?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "596deb7b14fd5342c6d6a47279cee9ef62e534dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ffcf365_f170d042",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-20T22:57:14Z",
+      "side": 1,
+      "message": "ahh right, I though it was bound to the process, instead it\u0027s the thread.",
+      "range": {
+        "startLine": 48,
+        "startChar": 46,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "596deb7b14fd5342c6d6a47279cee9ef62e534dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
