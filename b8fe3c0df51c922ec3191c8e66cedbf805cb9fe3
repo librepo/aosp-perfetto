@@ -22,6 +22,30 @@
       "revId": "b8fe3c0df51c922ec3191c8e66cedbf805cb9fe3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d5b55c7_97838bce",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-09-20T15:06:17Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "a97c3fa1_5f63bc36",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 4
+      },
+      "revId": "b8fe3c0df51c922ec3191c8e66cedbf805cb9fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
