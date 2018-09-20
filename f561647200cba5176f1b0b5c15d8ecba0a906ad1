@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "452f0d34_d387dc3f",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-20T14:31:43Z",
+      "side": 1,
+      "message": "I don\u0027t know enough of JS/TS, but isn\u0027t accessing .data going to do a map lookup every time?\n\nShouldn\u0027t we keep the current model where you do once\nconst data \u003d this.data\nand then use data in the function?",
+      "range": {
+        "startLine": 71,
+        "startChar": 20,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "f561647200cba5176f1b0b5c15d8ecba0a906ad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
