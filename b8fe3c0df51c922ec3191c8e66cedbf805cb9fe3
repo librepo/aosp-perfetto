@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a97c3fa1_5f63bc36",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-20T14:43:21Z",
+      "side": 1,
+      "message": "nit: 2 space tabs",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 4
+      },
+      "revId": "b8fe3c0df51c922ec3191c8e66cedbf805cb9fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

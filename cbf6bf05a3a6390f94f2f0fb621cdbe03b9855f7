@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdba0c39_66d9c60c",
+        "filename": "ui/src/frontend/perf.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-20T14:43:21Z",
+      "side": 1,
+      "message": "nit: extra comma",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 6
+      },
+      "revId": "cbf6bf05a3a6390f94f2f0fb621cdbe03b9855f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
