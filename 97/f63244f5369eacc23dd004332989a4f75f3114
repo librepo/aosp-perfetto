@@ -1,0 +1,8 @@
+Presubmit-Ready+1: Deepanjan Roy <dproy@google.com>
+Verified+1: Primiano Tucci <primiano@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Submitted-by: Primiano Tucci <primiano@google.com>
+Submitted-at: Thu, 20 Sep 2018 22:13:29 +0000
+Reviewed-on: https://android-review.googlesource.com/763107
+Project: platform/external/perfetto
+Branch: refs/heads/master
