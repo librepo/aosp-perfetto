@@ -54,6 +54,7 @@ TEST_F(HeapprofdIntegrationTest, MAYBE_EndToEnd) {
   base::TestTaskRunner task_runner;
   auto done = task_runner.CreateCheckpoint("done");
   SocketListener listener(
+      {},  // We don't care about the sampling rate.
       [&done](UnwindingRecord r) {
         // TODO(fmayer): Test symbolization and result of unwinding.
         BookkeepingRecord bookkeeping_record;
