@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a43d2191_49ed6600",
+        "filename": "include/perfetto/base/basic_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-20T22:49:32Z",
+      "side": 1,
+      "message": "ifdef guards or will fail on windows, which means you need some alternative type for the ones below",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "f0f274e4ff0ab8d3eba0648035afa3117248ddea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237555d2_7977a112",
+        "filename": "include/perfetto/base/basic_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-20T22:49:32Z",
+      "side": 1,
+      "message": "just move to base/utils.h, not worth a file for 2 typedefs",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 53
+      },
+      "revId": "f0f274e4ff0ab8d3eba0648035afa3117248ddea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7090fd16_1c433096",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-20T22:49:32Z",
+      "side": 1,
+      "message": "utils",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "f0f274e4ff0ab8d3eba0648035afa3117248ddea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67b5b342_6a3afed0",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-20T22:49:32Z",
+      "side": 1,
+      "message": "you are already in base now, but maybe call the function slightly different (like SockSend, SockRecv) so they don\u0027t look like overloads of the identically named class methods",
+      "range": {
+        "startLine": 423,
+        "startChar": 21,
+        "endLine": 423,
+        "endChar": 31
+      },
+      "revId": "f0f274e4ff0ab8d3eba0648035afa3117248ddea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
