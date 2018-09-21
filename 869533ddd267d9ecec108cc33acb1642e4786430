@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23ec1e68_bf8ace10",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T09:39:24Z",
+      "side": 1,
+      "message": "can you do this conditionally only if (build_standalone) ?",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "869533ddd267d9ecec108cc33acb1642e4786430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d09a95a6_905b2576",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T09:39:24Z",
+      "side": 1,
+      "message": "- in build_config.h introduce a \n\n#if !PERFETTO_BUILDFLAG(PERFETTO_CHROMIUM_BUILD) \u0026\u0026  !PERFETTO_BUILDFLAG(PERFETTO_BUILD_WITH_ANDROID)\n#define PERFETTO_BUILDFLAG_DEFINE_PERFETTO_STANDALONE_BUILD() 1\n#else\n#define PERFETTO_BUILDFLAG_DEFINE_PERFETTO_STANDALONE_BUILD() 0\n#endif\n\nand then here (after build_Confg.h) do\n\n#if PERFETTO_BUILDFLAG(PERFETTO_STANDALONE_BUILD) \n\nsame for the functions below. Maybe factor them in an anonymous namespace function, and impl differently depending on the build config.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "869533ddd267d9ecec108cc33acb1642e4786430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
