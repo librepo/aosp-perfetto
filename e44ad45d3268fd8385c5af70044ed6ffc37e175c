@@ -22,6 +22,30 @@
       "revId": "e44ad45d3268fd8385c5af70044ed6ffc37e175c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f5ed71c_7e0b5176",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-09-21T13:07:44Z",
+      "side": 1,
+      "message": "Will fix in a follow up when I add the history persist to avoid a presubmit round trip.",
+      "parentUuid": "46183cd4_9f4c57cf",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 5
+      },
+      "revId": "e44ad45d3268fd8385c5af70044ed6ffc37e175c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
