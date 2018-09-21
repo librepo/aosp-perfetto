@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "392f33a0_910effe5",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T10:26:05Z",
+      "side": 1,
+      "message": "given that this is signed shouldn\u0027t this be std::numeric_limits\u003cint_64t\u003e::min() ? (i.e. -0xffffff)",
+      "range": {
+        "startLine": 148,
+        "startChar": 20,
+        "endLine": 148,
+        "endChar": 22
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1705750b_75ea4516",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T10:26:05Z",
+      "side": 1,
+      "message": "this is fine, as long as you:\n\n1) Add a final kNumColumns to enum Column\n2) here static_assert(filter_column.size() \u003d\u003d kNumColumns, \"columns mismatch\")",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 77
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be34d77c_711a3898",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T10:26:05Z",
+      "side": 1,
+      "message": "not: just realized that the casing is wrong, these should be:\nkCpuId\nkUpid",
+      "range": {
+        "startLine": 163,
+        "startChar": 40,
+        "endLine": 163,
+        "endChar": 46
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec1467d6_6bc3ff4b",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T10:26:05Z",
+      "side": 1,
+      "message": "Watch out for hjd\u0027s CL, he figured this is utid/kUTID",
+      "range": {
+        "startLine": 165,
+        "startChar": 31,
+        "endLine": 165,
+        "endChar": 45
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a368496_88193264",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T10:26:05Z",
+      "side": 1,
+      "message": "converting to std::String just for a comparison is a bit overkill. I\u0027d\n\nauto* str \u003d reinterpret_cast\u003cconst char*\u003e(sqlite3_value_text(argv[i])));\n\nif (!strcmp(type, \"cpu\")) {\n... \n} ...",
+      "range": {
+        "startLine": 160,
+        "startChar": 11,
+        "endLine": 166,
+        "endChar": 11
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88332887_07abede4",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T10:26:05Z",
+      "side": 1,
+      "message": "can you add before a \nDCHECK(row_filter_.empty()) ?\nIf at any point that\u0027s not empty, the bools are not guaranteed to be all true anymore",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 13
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5adaa502_277dc982",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T10:26:05Z",
+      "side": 1,
+      "message": "I\u0027d just make all these \u0026\u003d",
+      "range": {
+        "startLine": 200,
+        "startChar": 21,
+        "endLine": 200,
+        "endChar": 23
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42518421_07d58fda",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T10:26:05Z",
+      "side": 1,
+      "message": "same here, and I\u0027d remove instead the if above. The compiler could emit faster vector instructions if you get rid of the conditional",
+      "range": {
+        "startLine": 207,
+        "startChar": 23,
+        "endLine": 207,
+        "endChar": 24
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4599fae8_900eec17",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T10:26:05Z",
+      "side": 1,
+      "message": "inline in the header?",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 1
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f910436d_f6edbc63",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T10:26:05Z",
+      "side": 1,
+      "message": "all good but maybe let\u0027s add some comments",
+      "range": {
+        "startLine": 279,
+        "startChar": 33,
+        "endLine": 279,
+        "endChar": 58
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b10437b_16d4359b",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T10:26:05Z",
+      "side": 1,
+      "message": "I think if you make next_row_id_index_ a ptrdiff_t you can skip all these casts.",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 1
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d9b6303_2ccf382d",
+        "filename": "src/trace_processor/counters_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T10:26:05Z",
+      "side": 1,
+      "message": "I think these are leftovers, you want only the ones in FilterState right?",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 32
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
