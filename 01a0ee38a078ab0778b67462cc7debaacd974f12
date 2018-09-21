@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f9ed701_57237889",
+        "filename": "include/perfetto/base/sock_utils.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || ANDROID || MAC  (same below) or this will break windows on chromium again",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "01a0ee38a078ab0778b67462cc7debaacd974f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0753139b_00b234f8",
+        "filename": "include/perfetto/base/utils.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "discussed offline, just use ScopedSource, looks like you can do the same without introducing a new level of abstraction.",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "01a0ee38a078ab0778b67462cc7debaacd974f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

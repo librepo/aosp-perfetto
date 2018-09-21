@@ -1,0 +1,987 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f76c902a_298509d1",
+        "filename": "include/perfetto/base/sock_utils.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "i guess you need to rebase this cl",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 32
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda2e263_319ae249",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "callstack?",
+      "range": {
+        "startLine": 31,
+        "startChar": 61,
+        "endLine": 31,
+        "endChar": 65
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f25a3048_a67a4fa5",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "By making up this seq number, aren\u0027t you going to potentially unblock a sequence that shouldn\u0027t have been blocked? Can you pass second.sequence_number itself and relax the check to be \u003e\u003d instead of \u003e?",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 46
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7cd8e5_758035f6",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "I\u0027d just move AllPendingFree in here, and call Record(kSkip, ...) in the other place. \nToo many XXXFree, especially if two are identical",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1616b4eb_01ed322a",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "Commit?",
+      "range": {
+        "startLine": 54,
+        "startChar": 15,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d8deba5_46c661a9",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "!\u003d kSkip",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 13
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cef2d307_04b4c8ba",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "// At this point some other pending frees might be eligible to be committed.",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 2
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4bcc2e4_8bf4fa0b",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "!\u003d skip",
+      "range": {
+        "startLine": 77,
+        "startChar": 18,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cfe458c_b4440c96",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "I think this could be way more readable and compact with something like:\n----\n  if (sequence_number !\u003d sequence_number_ + 1) {\n    pending_.emplace(sequence_number, address);\n    return;\n  }\n\n  // Commit the current free and any other pending free that is\n  // contiguous in the pending list.\n  for(auto it \u003d pending_.begin();;) {\n    sequence_number_++;\n    if (address !\u003d kSkip)\n        CommitFree(sequence_number_, address);\n    if (it \u003d\u003d pending_.end() || it-\u003efirst !\u003d sequence_number_ + 1)\n      break;\n    address \u003d it-\u003esecond;\n    it \u003d pending_.erase(it);\n  }\n---",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d42911_e3737617",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "can these be just uint32_t, given that you should know what is the interned db they came from.\n- Avoid to keep one pointer in InternedString, reducing the size of each allocation metadata.\n- Mainly, you avoid having yet another lifetime to worry about.\n- Reduce complexity.\n\nIn all honesty there are quite a number of raw pointer going on here. Lifetime is going to bite us.",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 32
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb9c6f7c_6fb740cf",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "maybe GlobalCallstackTrie helps a bit more to remember what this class does.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a02b38_47a3ec8f",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "I think this is more a HeapTracker, as you keep the ongoing state of each client.\nIf you call this HeapDump, how are you going to call then the snapshot you serialize in the trace? :)\n\nAlso plz add a comment saying that this is the heap snapshot for one client (As opposite to the GlobalStackTrie which is global)",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5570621f_1531228e",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "plz add a comment and make it explicit how memory ownership works.\nDoes Callsites own HeapDump? if not who guarantees that Callsites isn\u0027t destroyed before HeapDump?",
+      "range": {
+        "startLine": 114,
+        "startChar": 20,
+        "endLine": 114,
+        "endChar": 30
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b285518a_55a3af13",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "\"after the current id\", took a bit to understand this",
+      "range": {
+        "startLine": 152,
+        "startChar": 25,
+        "endLine": 152,
+        "endChar": 26
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bcf2450_64c69ea3",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "to maintain the contiguity of the sequence",
+      "range": {
+        "startLine": 154,
+        "startChar": 7,
+        "endLine": 154,
+        "endChar": 69
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99566d17_b8d539d4",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "in general in this doc I think that \"committed into |allocations_|\" helps to understand more the logic",
+      "range": {
+        "startLine": 159,
+        "startChar": 21,
+        "endLine": 159,
+        "endChar": 28
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e263245d_76fff8d8",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "just AddPendingFree(n, kSkip) in the .cc file, and use kSkip in comparison, so the .cc code is more readable without having to jump back to the .h file.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 3
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70b64b80_2c4b7d02",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "Committs a free operation into |allocations_|",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 4
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e0e76de_233c12b1",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "nit add newline",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 2
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fd9a21e_8dce49b2",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "what is pending operation? in the sense, how that maps to a uint64_t? THat is just the address right?",
+      "range": {
+        "startLine": 174,
+        "startChar": 24,
+        "endLine": 174,
+        "endChar": 41
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "209ec371_058145af",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "pending_frees_",
+      "range": {
+        "startLine": 181,
+        "startChar": 30,
+        "endLine": 181,
+        "endChar": 39
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c226702b_d70b23eb",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "\u003cuint64_t /*seq_id*/, uint64_t /*allocation address*/\u003e  is imho more readable than the comment in the top",
+      "range": {
+        "startLine": 181,
+        "startChar": 10,
+        "endLine": 181,
+        "endChar": 30
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eedc9a2_17caa9ff",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "nit: add newline",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5deb76a9_1b7fad60",
+        "filename": "src/profiling/memory/bounded_queue.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "don\u0027t you have to notify the full_cv_?",
+      "range": {
+        "startLine": 65,
+        "startChar": 24,
+        "endLine": 65,
+        "endChar": 25
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91de700a_37f53753",
+        "filename": "src/profiling/memory/bounded_queue.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "ny prtclr rsn t nt cll ths jst \"mutex_\"? :)",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbefec9f_5f34ad10",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "needs rebase?",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f455602_963213de",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "ConnectPool?",
+      "range": {
+        "startLine": 71,
+        "startChar": 30,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc20be58_061d1d08",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "{}, same below",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63eda93f_294c3ac2",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "PLOG",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34e6e6f1_4e4fc87e",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "this should be unneeded. Add a static_assert(sizeof(...)) instead",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 15
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c031bc7f_b5eb4d04",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "see comment in the .h file, this can be written more clearly",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 36
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0308d4e_fd9a11ab",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "FlushLocked",
+      "range": {
+        "startLine": 124,
+        "startChar": 15,
+        "endLine": 124,
+        "endChar": 21
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8421ba8_c5faabcb",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "add a TODO, you should have a timeout. if the service hangs here you don\u0027t want to stall the clients forever",
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b3d7211_417eb7f7",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "just inline all of these",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d573d70_5d4d39b0",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "I\u0027d put this on top as\nCHECK(avail + dead \u003c size)",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 35
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ac751a2_85c1390a",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "const ?",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 5
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4dfd8c8_e34d0dde",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "as we discussed offline pthread_attr_getstack() implmentation for the main thread in bionic seems malloc-safe, just call pthread_attr_getstack() and cache it yourself.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 1
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fbd435b_cf50a9d4",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "I\u0027d do:\nif (IsMainThread()) {\n  // Explain why caching this\n  if (!main_thread_stack_base_)\n    main_thread_stack_base_ \u003d GetThreadStackBase();\n  return main_thread_stack_base_;\n}\nreturn GetThreadStackBase();",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 35
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4595f3e_8f79b4cb",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "oh it took me a while to figure out how this works only after looking at the .cc\nThis can be made way more clear especially considering that htis is part of the wire protocol (honstly you should have a separate header to make explicit what\u0027s part of the wire protocol, right now it\u0027s just encoded in various .cc files).\n\nTo me this is really\n\nstruct FreePage {\n  constexpr kEntries \u003d ...;\n  struct Entry{ uint64_t addr; uint64_t seq; }\n  std::mutex mutex_;\n  Entry entries[kEntries]\n  size_t index_;\n}",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 34
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b08c4a89_6bf1ae1b",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "If this protects both free_page and offset_ put it above them, just for clarity",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9295a74b_6dc4b90c",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "\u003d 0. Also add a comment. offset of what in what? can\u0027t trivially guess form the arguments",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f1e247c_df504e15",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "nit ordering.\nctors/dtors first, than the rest",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 20
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c244980a_d2bd6b40",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T16:17:50Z",
+      "side": 1,
+      "message": "mutex_",
+      "range": {
+        "startLine": 83,
+        "startChar": 14,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
