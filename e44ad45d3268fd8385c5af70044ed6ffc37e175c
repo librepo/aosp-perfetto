@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46183cd4_9f4c57cf",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-21T12:52:01Z",
+      "side": 1,
+      "message": "not a huge deal but you could define\n\nusing ScopedLine \u003d std::unique_ptr\u003cchar*\u003e\nor\nusing ScopedLine \u003d std::unique_ptr\u003cchar*, FreeLine\u003e\n\nand avoid to call FreeLine below.\n\nbut not a huge deal anyways",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 5
+      },
+      "revId": "e44ad45d3268fd8385c5af70044ed6ffc37e175c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
