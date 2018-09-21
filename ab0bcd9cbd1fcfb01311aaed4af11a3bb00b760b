@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "970e4b64_13039433",
+        "filename": "src/trace_processor/counters_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-21T12:56:34Z",
+      "side": 1,
+      "message": "kRefType + 1 is better because it will catch refactors better.",
+      "range": {
+        "startLine": 40,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "ab0bcd9cbd1fcfb01311aaed4af11a3bb00b760b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a3f21c_3081b512",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-21T12:56:34Z",
+      "side": 1,
+      "message": "Isn\u0027t this going to cause GCC to fail again?",
+      "range": {
+        "startLine": 245,
+        "startChar": 20,
+        "endLine": 245,
+        "endChar": 38
+      },
+      "revId": "ab0bcd9cbd1fcfb01311aaed4af11a3bb00b760b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
