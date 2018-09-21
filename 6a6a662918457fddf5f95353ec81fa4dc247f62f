@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "53b6e886_0247ee80",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T12:52:59Z",
+      "side": 1,
+      "message": "Done. Though we should maybe rethink in the future because cpu and utid are never going to be negative. But ref could be used for other things in the future that are negative I guess.",
+      "parentUuid": "392f33a0_910effe5",
+      "range": {
+        "startLine": 148,
+        "startChar": 20,
+        "endLine": 148,
+        "endChar": 22
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1705750b_75ea4516",
         "filename": "src/trace_processor/counters_table.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b4a7af0_eabe13f8",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T12:52:59Z",
+      "side": 1,
+      "message": "If I\u0027m adding that to the enum then I should just use the value from the enum right?",
+      "parentUuid": "1705750b_75ea4516",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 77
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3f0ba864_2460a736",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T12:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be34d77c_711a3898",
+      "range": {
+        "startLine": 163,
+        "startChar": 40,
+        "endLine": 163,
+        "endChar": 46
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec1467d6_6bc3ff4b",
         "filename": "src/trace_processor/counters_table.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337127c9_d7be18db",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T12:52:59Z",
+      "side": 1,
+      "message": "Ack. Will merge once their CL is in.",
+      "parentUuid": "ec1467d6_6bc3ff4b",
+      "range": {
+        "startLine": 165,
+        "startChar": 31,
+        "endLine": 165,
+        "endChar": 45
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "21f74045_f90e8f9b",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T12:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a368496_88193264",
+      "range": {
+        "startLine": 160,
+        "startChar": 11,
+        "endLine": 166,
+        "endChar": 11
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88332887_07abede4",
         "filename": "src/trace_processor/counters_table.cc",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "9583b83d_a46b23ed",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T12:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88332887_07abede4",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 13
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5adaa502_277dc982",
         "filename": "src/trace_processor/counters_table.cc",
         "patchSetId": 2
@@ -151,6 +295,30 @@
       "writtenOn": "2018-09-21T10:26:05Z",
       "side": 1,
       "message": "I\u0027d just make all these \u0026\u003d",
+      "range": {
+        "startLine": 200,
+        "startChar": 21,
+        "endLine": 200,
+        "endChar": 23
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d11f45f7_eab4b250",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T12:52:59Z",
+      "side": 1,
+      "message": "I can\u0027t do that because it\u0027s a vector of bools rather than ints... should I change that? Or write it out the long way? But for this first filtering I don\u0027t have to care about the value in row_filter[i] anyway.",
+      "parentUuid": "5adaa502_277dc982",
       "range": {
         "startLine": 200,
         "startChar": 21,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "7c1df18d_ab445207",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T12:52:59Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "42518421_07d58fda",
+      "range": {
+        "startLine": 207,
+        "startChar": 23,
+        "endLine": 207,
+        "endChar": 24
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4599fae8_900eec17",
         "filename": "src/trace_processor/counters_table.cc",
         "patchSetId": 2
@@ -206,6 +398,30 @@
       "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a3fb70_94c2b87e",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T12:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4599fae8_900eec17",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 1
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "1ffd21e4_2b0e7f19",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T12:52:59Z",
+      "side": 1,
+      "message": "May have over-commented now :D",
+      "parentUuid": "f910436d_f6edbc63",
+      "range": {
+        "startLine": 279,
+        "startChar": 33,
+        "endLine": 279,
+        "endChar": 58
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b10437b_16d4359b",
         "filename": "src/trace_processor/counters_table.cc",
         "patchSetId": 2
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "6ee878e6_320d0354",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T12:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b10437b_16d4359b",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 1
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d9b6303_2ccf382d",
         "filename": "src/trace_processor/counters_table.h",
         "patchSetId": 2
@@ -275,6 +539,30 @@
       "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20fc995c_4bd5df7d",
+        "filename": "src/trace_processor/counters_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T12:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d9b6303_2ccf382d",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 32
+      },
+      "revId": "6a6a662918457fddf5f95353ec81fa4dc247f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
