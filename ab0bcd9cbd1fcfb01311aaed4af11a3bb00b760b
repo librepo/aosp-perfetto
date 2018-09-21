@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "54937e26_23f9ace4",
+        "filename": "src/trace_processor/counters_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T13:03:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "970e4b64_13039433",
+      "range": {
+        "startLine": 40,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "ab0bcd9cbd1fcfb01311aaed4af11a3bb00b760b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3a3f21c_3081b512",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ab0bcd9cbd1fcfb01311aaed4af11a3bb00b760b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ab0847_bda0e9dd",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-09-21T13:03:19Z",
+      "side": 1,
+      "message": "Oh good catch, I think I accidentally ignored that change when rebasing.",
+      "parentUuid": "b3a3f21c_3081b512",
+      "range": {
+        "startLine": 245,
+        "startChar": 20,
+        "endLine": 245,
+        "endChar": 38
+      },
+      "revId": "ab0bcd9cbd1fcfb01311aaed4af11a3bb00b760b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
