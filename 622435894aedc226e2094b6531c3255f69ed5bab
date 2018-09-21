@@ -22,6 +22,30 @@
       "revId": "622435894aedc226e2094b6531c3255f69ed5bab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "863dacbb_5fcff7d3",
+        "filename": "src/trace_processor/table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-21T09:43:40Z",
+      "side": 1,
+      "message": "It does make sense because in both cases sqlite3_vtab will be destroyed.",
+      "parentUuid": "f1e22365_728eb40a",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "622435894aedc226e2094b6531c3255f69ed5bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
