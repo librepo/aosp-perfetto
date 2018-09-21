@@ -43,7 +43,7 @@ using UniqueTid = uint32_t;
 // StringId is an offset into |string_pool_|.
 using StringId = size_t;
 
-enum RefType { kUPID = 0, kCPU_ID = 1 };
+enum RefType { kUpid = 0, kCpuId = 1 };
 
 // Stores a data inside a trace file in a columnar form. This makes it efficient
 // to read or search across a single field of the trace (e.g. all the thread
@@ -220,7 +220,7 @@ class TraceStorage {
   }
 
   Thread* GetMutableThread(UniqueTid utid) {
-    PERFETTO_DCHECK(utid < unique_threads_.size());
+    PERFETTO_DCHECK(utid >= 0 && utid < unique_threads_.size());
     return &unique_threads_[utid];
   }
 
@@ -242,7 +242,7 @@ class TraceStorage {
 
   const Thread& GetThread(UniqueTid utid) const {
     // Allow utid == 0 for idle thread retrieval.
-    PERFETTO_DCHECK(utid < unique_threads_.size());
+    PERFETTO_DCHECK(utid >= 0 && utid < unique_threads_.size());
     return unique_threads_[utid];
   }
 
