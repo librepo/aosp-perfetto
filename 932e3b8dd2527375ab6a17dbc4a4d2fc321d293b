@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a44339fc_e475f3fd",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-24T15:30:45Z",
+      "side": 1,
+      "message": "Not quite. Otherwise, we will stop taking ts into account when creating the sorted row vector.",
+      "parentUuid": "92d3106f_e856b42b",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 0
+      },
+      "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01270f4d_ef10ddb4",
         "filename": "src/trace_processor/span_operator_table.cc",
         "patchSetId": 3
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "f3a722cb_640b39be",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-24T15:30:45Z",
+      "side": 1,
+      "message": "Added in header.",
+      "parentUuid": "97624107_3f2cc4d0",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 1
+      },
+      "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79827480_b42f7692",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-24T15:30:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01270f4d_ef10ddb4",
+      "range": {
+        "startLine": 161,
+        "startChar": 43,
+        "endLine": 161,
+        "endChar": 60
+      },
+      "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc852b8e_3c2b7fd8",
         "filename": "src/trace_processor/span_operator_table.cc",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e1ff446_12aac00a",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-24T15:30:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc852b8e_3c2b7fd8",
+      "range": {
+        "startLine": 162,
+        "startChar": 43,
+        "endLine": 162,
+        "endChar": 71
+      },
+      "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1cc8b0e9_db3fd8f4",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-24T15:30:45Z",
+      "side": 1,
+      "message": "We filter this out in Table::BestIndex.",
+      "parentUuid": "413950c5_19e0b0a1",
+      "range": {
+        "startLine": 191,
+        "startChar": 55,
+        "endLine": 191,
+        "endChar": 56
+      },
+      "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ae60f77_a37159d2",
         "filename": "src/trace_processor/span_operator_table.cc",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1581262a_bebce454",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-24T15:30:45Z",
+      "side": 1,
+      "message": "This check is actually checking if the index is relevant to the current table (given by is_t1). I\u0027ve pulled the check out to make it clearer.",
+      "parentUuid": "4ae60f77_a37159d2",
+      "range": {
+        "startLine": 203,
+        "startChar": 37,
+        "endLine": 203,
+        "endChar": 38
+      },
+      "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
