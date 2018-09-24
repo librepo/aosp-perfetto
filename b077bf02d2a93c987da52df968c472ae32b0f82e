@@ -22,6 +22,30 @@
       "revId": "b077bf02d2a93c987da52df968c472ae32b0f82e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e81ac26_d21c072f",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-24T14:24:01Z",
+      "side": 1,
+      "message": "Unfortunately not. Otherwise SQLITE attempts to change this value on every row returned by the cursor (which can take a very long time for large traces)",
+      "parentUuid": "c81da0a3_1f69f9ac",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "b077bf02d2a93c987da52df968c472ae32b0f82e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
