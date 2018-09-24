@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "577955a4_ccbe1c82",
+        "filename": "src/trace_processor/span_operator_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:03:56Z",
+      "side": 1,
+      "message": "add a comment specifying what the uint64_T is?",
+      "range": {
+        "startLine": 139,
+        "startChar": 15,
+        "endLine": 139,
+        "endChar": 23
+      },
+      "revId": "bbe6299bc7911d9579ce2581a0b7dac5c7f2e0ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7f9e00a_1dae3029",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:03:56Z",
+      "side": 1,
+      "message": "add a DCHECK(!return_values_.empty() || children_have_more_)",
+      "revId": "0efb88301e387d964b623da2d0f6b5780b8e6a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f7c8773_6bf9ab29",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:03:56Z",
+      "side": 1,
+      "message": "hmm this variable name is really vague. Can we name it with something more related to what it does.\nIn all honesty the all SetupReturnForJoinValue() is a bit hard to follow as a logic",
+      "range": {
+        "startLine": 362,
+        "startChar": 2,
+        "endLine": 362,
+        "endChar": 16
+      },
+      "revId": "0efb88301e387d964b623da2d0f6b5780b8e6a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a24a167_779b30cb",
+        "filename": "src/trace_processor/span_operator_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:03:56Z",
+      "side": 1,
+      "message": "add a comment saying what\u0027s the int64_t arg",
+      "range": {
+        "startLine": 138,
+        "startChar": 7,
+        "endLine": 138,
+        "endChar": 63
+      },
+      "revId": "0efb88301e387d964b623da2d0f6b5780b8e6a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "435eecff_2f30a5fd",
+        "filename": "src/trace_processor/span_operator_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:03:56Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be int64_t?",
+      "range": {
+        "startLine": 139,
+        "startChar": 15,
+        "endLine": 139,
+        "endChar": 16
+      },
+      "revId": "0efb88301e387d964b623da2d0f6b5780b8e6a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
