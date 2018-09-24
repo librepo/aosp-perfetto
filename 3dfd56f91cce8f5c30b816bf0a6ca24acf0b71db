@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94c388b4_3ffd2f99",
+        "filename": "src/trace_processor/window_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:11:39Z",
+      "side": 1,
+      "message": "can you add some comments here? Not immediate to me why if there is one constraint on the row_id we want set \"return_first\"",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 7
+      },
+      "revId": "3dfd56f91cce8f5c30b816bf0a6ca24acf0b71db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00819ef_f404088d",
+        "filename": "src/trace_processor/window_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:11:39Z",
+      "side": 1,
+      "message": "i think this is reall filter_type_ not return_type_ (same for the enum name)",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "3dfd56f91cce8f5c30b816bf0a6ca24acf0b71db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f8a3ddd_7e8ed304",
+        "filename": "src/trace_processor/window_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:11:39Z",
+      "side": 1,
+      "message": "how about row_id_?",
+      "range": {
+        "startLine": 156,
+        "startChar": 31,
+        "endLine": 156,
+        "endChar": 32
+      },
+      "revId": "3dfd56f91cce8f5c30b816bf0a6ca24acf0b71db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ea816a_08f11ad5",
+        "filename": "src/trace_processor/window_operator_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:11:39Z",
+      "side": 1,
+      "message": "add some comments, also I think this is FilterType really",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "3dfd56f91cce8f5c30b816bf0a6ca24acf0b71db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
