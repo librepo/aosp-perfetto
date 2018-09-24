@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d4f36541_71cba487",
+        "filename": "include/perfetto/base/sock_utils.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-09-24T13:21:13Z",
+      "side": 1,
+      "message": "This does not get built with Chromium.",
+      "parentUuid": "3f9ed701_57237889",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "01a0ee38a078ab0778b67462cc7debaacd974f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0753139b_00b234f8",
         "filename": "include/perfetto/base/utils.h",
         "patchSetId": 42
@@ -45,6 +69,30 @@
       "revId": "01a0ee38a078ab0778b67462cc7debaacd974f12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a4f555_ff64bc01",
+        "filename": "include/perfetto/base/utils.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-09-24T13:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0753139b_00b234f8",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "01a0ee38a078ab0778b67462cc7debaacd974f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
