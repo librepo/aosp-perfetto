@@ -22,6 +22,30 @@
       "revId": "cbf4766fa3dff863ba9f16335aa226c8007b1fac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85fd01e8_4d1591e4",
+        "filename": "src/trace_processor/window_operator_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-24T11:35:00Z",
+      "side": 1,
+      "message": "Removed in a subsequent CL so leaving for now.",
+      "parentUuid": "cacfb656_5dbe3c7c",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 14
+      },
+      "revId": "cbf4766fa3dff863ba9f16335aa226c8007b1fac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
