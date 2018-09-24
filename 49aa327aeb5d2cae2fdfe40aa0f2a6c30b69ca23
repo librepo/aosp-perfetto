@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54277a24_0b957768",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T09:47:26Z",
+      "side": 1,
+      "message": "I\u0027d probably also \"drop table if exists window_...\", same with span_.\nI guess this can break if you remove and later re-add a track?",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "49aa327aeb5d2cae2fdfe40aa0f2a6c30b69ca23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
