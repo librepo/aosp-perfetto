@@ -46,6 +46,23 @@
       "revId": "e44ad45d3268fd8385c5af70044ed6ffc37e175c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38bd53c3_a4077feb",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2018-09-24T13:16:45Z",
+      "side": 1,
+      "message": "Since GetLine() is using \"new char[1024]\" under this compiler define, we need this method to use delete[], not free().  I\u0027ve put up a fix for this: https://android-review.googlesource.com/c/platform/external/perfetto/+/765284",
+      "revId": "e44ad45d3268fd8385c5af70044ed6ffc37e175c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
