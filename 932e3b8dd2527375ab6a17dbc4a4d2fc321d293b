@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92d3106f_e856b42b",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:20:59Z",
+      "side": 1,
+      "message": "hmm isn\u0027t this more genericaly:\nif (size \u003e 0 \u0026\u0026 [0] \u003d\u003d kTimestamp \u0026\u0026 !descc)\n  pop_front()?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 0
+      },
+      "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01270f4d_ef10ddb4",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:20:59Z",
+      "side": 1,
+      "message": "GetTableAndColumnIndex(int joined_column_idx)",
+      "range": {
+        "startLine": 161,
+        "startChar": 43,
+        "endLine": 161,
+        "endChar": 60
+      },
+      "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97624107_3f2cc4d0",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:20:59Z",
+      "side": 1,
+      "message": "add a comment plz",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 1
+      },
+      "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc852b8e_3c2b7fd8",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:20:59Z",
+      "side": 1,
+      "message": "CHECK that raw_index \u003e\u003d kReservedCols?",
+      "range": {
+        "startLine": 162,
+        "startChar": 43,
+        "endLine": 162,
+        "endChar": 71
+      },
+      "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "413950c5_19e0b0a1",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:20:59Z",
+      "side": 1,
+      "message": "I think you might need to skip the !usable constraints (unless we filter out before hand somewhere else)?",
+      "range": {
+        "startLine": 191,
+        "startChar": 55,
+        "endLine": 191,
+        "endChar": 56
+      },
+      "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae60f77_a37159d2",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-24T14:20:59Z",
+      "side": 1,
+      "message": "how about the false case? shouldn\u0027t we looking in the other table?",
+      "range": {
+        "startLine": 203,
+        "startChar": 37,
+        "endLine": 203,
+        "endChar": 38
+      },
+      "revId": "932e3b8dd2527375ab6a17dbc4a4d2fc321d293b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
