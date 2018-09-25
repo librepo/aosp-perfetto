@@ -235,7 +235,7 @@ void ProtoTraceParser::ParseCpuFreq(uint64_t timestamp, TraceBlobView view) {
     }
   }
   context_->sched_tracker->PushCounter(timestamp, new_freq, cpu_freq_name_id_,
-                                       cpu_affected, RefType::kCPU_ID);
+                                       cpu_affected, RefType::kCpuId);
 
   PERFETTO_DCHECK(decoder.IsEndOfBuffer());
 }
@@ -307,7 +307,7 @@ void ProtoTraceParser::ParsePrint(uint32_t,
     case 'C': {
       StringId name_id = context_->storage->InternString(point.name);
       context_->sched_tracker->PushCounter(timestamp, point.value, name_id,
-                                           utid, RefType::kUTID);
+                                           utid, RefType::kUtid);
     }
   }
   PERFETTO_DCHECK(decoder.IsEndOfBuffer());
