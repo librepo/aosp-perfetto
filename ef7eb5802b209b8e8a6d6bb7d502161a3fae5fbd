@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "0fd2c2a0_a0a9c77b",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f83dfbad_58360382",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 46
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc7cd8e5_758035f6",
         "filename": "src/profiling/memory/bookkeeping.cc",
         "patchSetId": 47
@@ -1400,6 +1424,30 @@
       "side": 1,
       "message": "Doesn\u0027t this change the padding after the record, depending on kRegisterSize? We do not need padding after this structure because we will not put it in arrays.",
       "parentUuid": "34e6e6f1_4e4fc87e",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 15
+      },
+      "revId": "ef7eb5802b209b8e8a6d6bb7d502161a3fae5fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3525f238_387e7128",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "Hmm yeah but pragma pack also changes the alignment guarantees.\nI think that pragma pack is the equivalent of alignas(1).\nI am not even sure it recursively applies to its members.\nIs it a problem if you send more data than necessary? \nAlso shouldn\u0027t this class live in the wire format header?",
+      "parentUuid": "1ccdc7ba_63fd1276",
       "range": {
         "startLine": 88,
         "startChar": 0,

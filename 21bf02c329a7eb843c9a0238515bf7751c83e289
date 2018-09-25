@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01044cd5_d104c4ee",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "\\n\n// Keep the sequence tracker consistent.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e2424ee_b726af7e",
+        "filename": "src/profiling/memory/bounded_queue.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "doesn\u0027t make a difference, but for consistency I\u0027d notify_one. Otherwise one day somebody will spend time questioning \"hmmm why we notify all here, and one above?\".\nAlso scope the mutex as above\n{\n  lock\n  capacity_\n}\nnotify_one()",
+      "range": {
+        "startLine": 66,
+        "startChar": 13,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7da1f9c3_b096c233",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "I think you want to continue in this case?, not emplace_Back an invalid socket",
+      "range": {
+        "startLine": 80,
+        "startChar": 65,
+        "endLine": 80,
+        "endChar": 66
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda4517b_f967a8b7",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "this should live in the wire protocol header, also still not sure about the pragma pack (see the reply to your comment)",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e98f7c0d_0a7d7417",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "hmm this is violating aliasing rules,\nJust write a FreePageHeader and memcpy into the first record if you really want to do it in this way (also move the static_assert here from the .h file)\nHowever, this still seems a hack.\nIMHO the right way to approach this is to do:\n\nstruct FreePageData {\n  FreePageHeader header;\n  Entry entries[k...]\n}",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 77
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4da9e91d_feb6753a",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "I think it\u0027s slighly easier to reason about if you clear offset_ here and not in FlushLocked",
+      "range": {
+        "startLine": 112,
+        "startChar": 21,
+        "endLine": 112,
+        "endChar": 22
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26f80a41_8233119d",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "move to ::Add",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 14
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9af8e3a_fe3f2d4b",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "just pass pthread_self() here?",
+      "range": {
+        "startLine": 168,
+        "startChar": 25,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa86416_27e32423",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "discussed offline, do a sendmsg with a scatter send where you send the header separately.\nalloca seems too fragile anyways",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 36
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "052a7477_f95f385c",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "given that you are going to hit this quite frequently (on every malloc) I\u0027d just make it a std::array, so you avoid of having all the checks for expansion in the fastpath",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31fc737c_890305c8",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "can this be in the anonymous namespace of the .cc file?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18b49f0f_b8017761",
+        "filename": "src/profiling/memory/client_unittest.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-25T11:00:10Z",
+      "side": 1,
+      "message": "maybe you could also test that stack really grows in the right direction?",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
