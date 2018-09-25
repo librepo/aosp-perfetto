@@ -67,5 +67,10 @@ TEST(SocketPoolTest, MultipleBlocked) {
   t2.join();
 }
 
+TEST(ClientTest, GetThreadStackBase) {
+  std::thread th([] { ASSERT_NE(GetThreadStackBase(), nullptr); });
+  th.join();
+}
+
 }  // namespace
 }  // namespace perfetto
