@@ -425,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "584d1c59_b5fc0e07",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-09-26T16:35:58Z",
+      "side": 1,
+      "message": "For posterity, if there is ever a problem with the sendmsg:\n\nWhat we can also do is get the current register data + frame pointer, and then call a new noinline function that puts the header to send on the stack into its stackframe, and then sends to stackbase.\n\nThen we will need to figure out how to do this understandable wrt the wire protocol.",
+      "parentUuid": "95abe662_51cb6c0f",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 36
+      },
+      "revId": "21bf02c329a7eb843c9a0238515bf7751c83e289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "052a7477_f95f385c",
         "filename": "src/profiling/memory/client.h",
         "patchSetId": 51
