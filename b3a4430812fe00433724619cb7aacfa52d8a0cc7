@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "002449f0_a38752cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T20:08:46Z",
+      "side": 1,
+      "message": "nit: processor",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "b3a4430812fe00433724619cb7aacfa52d8a0cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc72899_767a8d37",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T20:08:46Z",
+      "side": 1,
+      "message": "you don\u0027t seem to use any sqlite code in benchmark.cc, shouldn\u0027t this come automatically from :lib ?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 32
+      },
+      "revId": "b3a4430812fe00433724619cb7aacfa52d8a0cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff63a3b2_3ed09485",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T20:08:46Z",
+      "side": 1,
+      "message": "same here, you should need only trace_processor:lite because you depend on the raw_query.pb.h",
+      "range": {
+        "startLine": 188,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 41
+      },
+      "revId": "b3a4430812fe00433724619cb7aacfa52d8a0cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "304efc1b_9ec7302a",
+        "filename": "src/trace_processor/trace_database_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T20:08:46Z",
+      "side": 1,
+      "message": "I think here we want a fixed 128K chunk, like the shell does.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 63
+      },
+      "revId": "b3a4430812fe00433724619cb7aacfa52d8a0cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
