@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80918fc3_4e3e2b07",
+        "filename": "src/trace_processor/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T20:42:06Z",
+      "side": 1,
+      "message": "to be honest, these methods seem an unnecessary hop. If you expose the cursor_ with a getter you can just call them straight away from the lambdas above, just change ToCursor to return raw_cursor().cursor()",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 1
+      },
+      "revId": "a91e171eb116e8f77e6fe3271f051a86576541fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86659600_769f34a4",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T20:42:06Z",
+      "side": 1,
+      "message": "+explicit",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 5
+      },
+      "revId": "a91e171eb116e8f77e6fe3271f051a86576541fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc412e69_8120489a",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T20:42:06Z",
+      "side": 1,
+      "message": "I don\u0027t think you need these, just call the cursor_ in the lambdas",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "a91e171eb116e8f77e6fe3271f051a86576541fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed59553_a369c199",
+        "filename": "src/trace_processor/window_operator_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T20:42:06Z",
+      "side": 1,
+      "message": "I don\u0027t think this is going to do what you want, seems misleading. Reset it to 0 and initialize in the ctor if you want to set this to window_start_.",
+      "range": {
+        "startLine": 85,
+        "startChar": 27,
+        "endLine": 85,
+        "endChar": 40
+      },
+      "revId": "a91e171eb116e8f77e6fe3271f051a86576541fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
