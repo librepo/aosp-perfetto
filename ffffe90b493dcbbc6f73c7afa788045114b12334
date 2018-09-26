@@ -99,6 +99,24 @@
       "revId": "ffffe90b493dcbbc6f73c7afa788045114b12334",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb00d8ce_771f5751",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T19:55:10Z",
+      "side": 1,
+      "message": "\u003e Which toolchain are you using?\n\nPrecisely the same that you \u0026 hand hand-craft from chrome. \nSee https://android.googlesource.com/platform/external/perfetto/+/master/tools/install-build-deps#119\n\n\u003e Looks like your toolchain might bundle _only_ the former?\nI think both and we were implicitly using the former?\n\n\u003e We want to stop bundling the former. \nSG, I think none of this is blocking that. I haven\u0027t figure out yet the shenanigans to have these target become fuzzer targets in chrome. And when I do, they are just going to use the chrome\u0027s fuzzer_test template an none of this stuff (the whole buildtools/ is used only in standalone builds). In essence, something similar to what we do with protobuf already:\n\nhttps://android.googlesource.com/platform/external/perfetto.git/+/master/gn/proto_library.gni",
+      "parentUuid": "ebfd0caa_05476193",
+      "revId": "ffffe90b493dcbbc6f73c7afa788045114b12334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
