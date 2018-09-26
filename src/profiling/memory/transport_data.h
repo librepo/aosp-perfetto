@@ -22,17 +22,44 @@
 
 #include <inttypes.h>
 #include <unwindstack/Elf.h>
+#include <unwindstack/MachineArm.h>
+#include <unwindstack/MachineArm64.h>
+#include <unwindstack/MachineMips.h>
+#include <unwindstack/MachineMips64.h>
+#include <unwindstack/MachineX86.h>
+#include <unwindstack/MachineX86_64.h>
 
 namespace perfetto {
 
+// Types needed for the wire format used for communication between the client
+// and heapprofd. The basic format of a record is
+// record size (uint64_t) | record type (RecordType = uint64_t) | record
+// If record type is malloc, the record format is AllocMetdata | raw stack.
+// If the record type is free, the record is a sequence of FreePageEntry.
+
 // Use uint64_t to make sure the following data is aligned as 64bit is the
 // strongest alignment requirement.
+
+// C++11 std::max is not constexpr.
+constexpr size_t constexpr_max(size_t x, size_t y) {
+  return x > y ? x : y;
+}
+
+constexpr size_t kMaxRegisterDataSize = constexpr_max(
+    constexpr_max(constexpr_max(unwindstack::ARM_REG_LAST * sizeof(uint32_t),
+                                unwindstack::ARM64_REG_LAST * sizeof(uint64_t)),
+                  unwindstack::X86_REG_LAST * sizeof(uint32_t)),
+    unwindstack::X86_64_REG_LAST * sizeof(uint64_t));
+
+constexpr size_t kFreePageSize = 1024;
+
 enum class RecordType : uint64_t {
   Free = 0,
   Malloc = 1,
 };
 
 struct AllocMetadata {
+  uint64_t sequence_number;
   // Size of the allocation that was made.
   uint64_t alloc_size;
   // Pointer returned by malloc(2) for this allocation.
@@ -44,7 +71,34 @@ struct AllocMetadata {
   // CPU architecture of the client. This determines the size of the
   // register data that follows this struct.
   unwindstack::ArchEnum arch;
+  char register_data[kMaxRegisterDataSize];
 };
+
+struct FreePageEntry {
+  uint64_t sequence_number;
+  uint64_t addr;
+};
+
+struct FreeMetadata {
+  uint64_t num_entries;
+  FreePageEntry entries[kFreePageSize];
+};
+
+struct WireMessage {
+  RecordType record_type;
+
+  AllocMetadata* alloc_header;
+  FreeMetadata* free_header;
+
+  char* payload;
+  size_t payload_size;
+};
+
+bool SendWireMessage(int sock, const WireMessage& msg);
+
+// Receive and parse message received over the wire.
+// buf has to outlive out.
+bool ReceiveWireMessage(char* buf, size_t size, WireMessage* out);
 
 }  // namespace perfetto
 
