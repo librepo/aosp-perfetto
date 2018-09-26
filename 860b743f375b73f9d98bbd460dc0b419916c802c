@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "daf5d027_fb342b91",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T10:09:53Z",
+      "side": 1,
+      "message": "same here (and in vmstate), no need to intern all the times.\nInstead of a vector of char*, have a vector of string[id] build in the ctor, which maps enum values to corresponding string ids.\nso meminfo_string_id[2] \u003d InternString(meminfo_strs_[2])",
+      "range": {
+        "startLine": 228,
+        "startChar": 16,
+        "endLine": 228,
+        "endChar": 68
+      },
+      "revId": "860b743f375b73f9d98bbd460dc0b419916c802c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "651229a2_0087eb07",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T10:09:53Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 247,
+        "startChar": 17,
+        "endLine": 247,
+        "endChar": 67
+      },
+      "revId": "860b743f375b73f9d98bbd460dc0b419916c802c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "609ed831_e5500d5c",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T10:09:53Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 275,
+        "startChar": 23,
+        "endLine": 275,
+        "endChar": 75
+      },
+      "revId": "860b743f375b73f9d98bbd460dc0b419916c802c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
