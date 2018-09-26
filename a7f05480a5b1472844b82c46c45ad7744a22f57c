@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e54af574_33e5035a",
+        "filename": "src/trace_processor/slice_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T08:50:37Z",
+      "side": 1,
+      "message": "ulong for consistency with before",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "a7f05480a5b1472844b82c46c45ad7744a22f57c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ce26b1_bc136d87",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T08:50:37Z",
+      "side": 1,
+      "message": "Declare the copy ctor and assignment, so it\u0027s explicit that this class is copiable, and define \u003ddefault them in the .cc file, so we don\u0027t get code spilling everywhere for something that is not a fastpath",
+      "range": {
+        "startLine": 107,
+        "startChar": 65,
+        "endLine": 107,
+        "endChar": 66
+      },
+      "revId": "a7f05480a5b1472844b82c46c45ad7744a22f57c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7935d812_c0aa5ae8",
+        "filename": "src/trace_processor/thread_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T08:50:37Z",
+      "side": 1,
+      "message": "ulong? be consistent with the types of utid and upid. I think they should be all ulongs",
+      "range": {
+        "startLine": 42,
+        "startChar": 43,
+        "endLine": 43,
+        "endChar": 48
+      },
+      "revId": "a7f05480a5b1472844b82c46c45ad7744a22f57c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2439c69a_1d34c0ab",
+        "filename": "src/trace_processor/window_operator_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T08:50:37Z",
+      "side": 1,
+      "message": "do\nconst bool kHidden \u003d true before, and here use kHidden instead of true, so it\u0027s more readable",
+      "range": {
+        "startLine": 39,
+        "startChar": 52,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "a7f05480a5b1472844b82c46c45ad7744a22f57c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
