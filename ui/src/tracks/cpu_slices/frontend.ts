@@ -21,6 +21,7 @@ import {trackRegistry} from '../../frontend/track_registry';
 
 import {Config, CPU_SLICE_TRACK_KIND, Data} from './common';
 
+// TODO(hjd): De-dupe this from ChromeSliceTrack, CpuSliceTrack and VsyncTrack.
 const MARGIN_TOP = 5;
 const RECT_HEIGHT = 30;
 
