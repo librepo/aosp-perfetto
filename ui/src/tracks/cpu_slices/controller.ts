@@ -59,6 +59,7 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
         and dur >= ${resolutionNs}
         limit ${LIMIT};`;
     const rawResult = await this.query(query);
+    this.busy = false;
 
     const numRows = +rawResult.numRecords;
 
@@ -71,8 +72,8 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
       utids: new Uint32Array(numRows),
     };
 
+    const cols = rawResult.columns;
     for (let row = 0; row < numRows; row++) {
-      const cols = rawResult.columns;
       const startSec = fromNs(+cols[0].longValues![row]);
       slices.starts[row] = startSec;
       slices.ends[row] = startSec + fromNs(+cols[1].longValues![row]);
@@ -82,7 +83,6 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
       slices.end = slices.ends[slices.ends.length - 1];
     }
     this.publish(slices);
-    this.busy = false;
   }
 
   private async query(query: string) {
