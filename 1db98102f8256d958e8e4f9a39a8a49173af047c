@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd3eca97_eb58cc8c",
+        "filename": "ui/src/tracks/vsync/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T19:02:13Z",
+      "side": 1,
+      "message": "I think you want also to clip timestamps to the visible window",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "1db98102f8256d958e8e4f9a39a8a49173af047c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb95830_d6e290ef",
+        "filename": "ui/src/tracks/vsync/frontend.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T19:02:13Z",
+      "side": 1,
+      "message": "as discussed offline let\u0027s just pick two colors, instead of black/white.\nblack makes too much contrast, and white gives too much the sense of \"nothing is happening\"",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "1db98102f8256d958e8e4f9a39a8a49173af047c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
