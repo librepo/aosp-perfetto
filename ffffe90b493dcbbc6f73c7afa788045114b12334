@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7fa78ffe_101acba9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T19:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14a7ce9c_29ad0461",
+      "range": {
+        "startLine": 9,
+        "startChar": 43,
+        "endLine": 9,
+        "endChar": 53
+      },
+      "revId": "ffffe90b493dcbbc6f73c7afa788045114b12334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e206610_8dc6de36",
         "filename": "buildtools/BUILD.gn",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2018-09-26T19:01:16Z",
       "side": 1,
       "message": "(out of interest, why do you need this now when you didn\u0027t need it previously?)",
+      "revId": "ffffe90b493dcbbc6f73c7afa788045114b12334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8a2c0c_e953f128",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-26T19:07:11Z",
+      "side": 1,
+      "message": "I was as surprised as you when I realized that I needed this.\nI honestly have no idea, but I just know that worked.\nIt is covered by our CI  (http://perfetto-ci.appspot.com), and just to be sure that thing is working, I just tried locally (see below).\nI guess that somehow that library is built into the clang libraries when using just -sanitize\u003dfuzzer?\n\n$ git co HEAD^\n\n$ git log -1\ncommit 09a2951f46c3fc8c5febe3920c249d848772117f\nAuthor: Lalit Maganti \u003clalitm@google.com\u003e\nDate:   Wed Sep 26 16:35:28 2018\n\n$ ninja -C out/fuzz/ fuzzers\n\n$ out/fuzz/cpu_reader_fuzzer\nINFO: Seed: 1168831777\nINFO: Loaded 2 modules   (51257 inline 8-bit counters): 25371 [0x7f6883171fb0, 0x7f68831782cb), 25886 [0x8c28f0, 0x8c8e0e),\nINFO: Loaded 2 PC tables (51257 PCs): 25371 [0x7f68831782d0,0x7f68831db480), 25886 [0x8c8e10,0x92dff0),\nINFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes\nINFO: A corpus is not provided, starting from an empty corpus\n#2      INITED cov: 106 ft: 107 corp: 1/1b lim: 4 exec/s: 0 rss: 38Mb",
+      "parentUuid": "5e206610_8dc6de36",
       "revId": "ffffe90b493dcbbc6f73c7afa788045114b12334",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
