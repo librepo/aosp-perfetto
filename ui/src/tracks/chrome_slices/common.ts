@@ -14,13 +14,13 @@
 
 export const SLICE_TRACK_KIND = 'ChromeSliceTrack';
 
-export interface Config {
+export interface ChromeSliceTrackConfig {
   maxDepth: number;
   upid: number;
   utid: number;
 }
 
-export interface Data {
+export interface ChromeSliceTrackData {
   start: number;
   end: number;
   resolution: number;

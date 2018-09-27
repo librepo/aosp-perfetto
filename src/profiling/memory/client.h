@@ -22,27 +22,33 @@
 #include <mutex>
 #include <vector>
 
+#include <pthread.h>
+
 #include "perfetto/base/scoped_file.h"
 #include "src/profiling/memory/transport_data.h"
 
 namespace perfetto {
 
-class BorrowedSocket;
+class SocketPool;
 
-class SocketPool {
+// Cache for frees that have been observed. It is infeasible to send every
+// free separately, so we batch and send the whole buffer once it is full.
+class FreePage {
  public:
-  friend class BorrowedSocket;
-  SocketPool(std::vector<base::ScopedFile> sockets);
+  FreePage();
 
-  BorrowedSocket Borrow();
+  // Add address to buffer. Flush if necessary using a socket borrowed from
+  // pool.
+  // Can be called from any thread. Must not hold mtx_.`
+  void Add(const uint64_t addr, uint64_t sequence_number, SocketPool* pool);
 
  private:
-  void Return(base::ScopedFile fd);
-  std::mutex mutex_;
-  std::condition_variable cv_;
-  std::vector<base::ScopedFile> sockets_;
-  size_t available_sockets_;
-  size_t dead_sockets_ = 0;
+  // Needs to be called holding mtx_.
+  void Flush(SocketPool* pool);
+
+  std::vector<uint64_t> free_page_;
+  std::mutex mtx_;
+  size_t offset_;
 };
 
 // Socket borrowed from a SocketPool. Gets returned once it goes out of scope.
@@ -58,57 +64,53 @@ class BorrowedSocket {
 
   BorrowedSocket(base::ScopedFile fd, SocketPool* socket_pool)
       : fd_(std::move(fd)), socket_pool_(socket_pool) {}
-
-  ~BorrowedSocket() {
-    if (socket_pool_ != nullptr)
-      socket_pool_->Return(std::move(fd_));
-  }
-
-  int operator*() { return get(); }
-
-  int get() { return *fd_; }
-
-  void Close() { fd_.reset(); }
+  int operator*();
+  int get();
+  void Close();
+  ~BorrowedSocket();
 
  private:
   base::ScopedFile fd_;
   SocketPool* socket_pool_ = nullptr;
 };
 
-// Cache for frees that have been observed. It is infeasible to send every
-// free separately, so we batch and send the whole buffer once it is full.
-class FreePage {
+class SocketPool {
  public:
-  FreePage();
+  friend class BorrowedSocket;
+  SocketPool(std::vector<base::ScopedFile> sockets);
 
-  // Add address to buffer. Flush if necessary using a socket borrowed from
-  // pool.
-  // Can be called from any thread. Must not hold mutex_.`
-  void Add(const uint64_t addr, uint64_t sequence_number, SocketPool* pool);
+  BorrowedSocket Borrow();
 
  private:
-  struct FreePageHeader {
-    uint64_t size;
-    RecordType record_type;
-  };
-
-  static constexpr size_t kFreePageSize =
-      (base::kPageSize - sizeof(FreePageHeader)) / sizeof(FreePageEntry);
-
-  struct FreePageData {
-    FreePageHeader header;
-    FreePageEntry entries[kFreePageSize];
-  };
-
-  // Needs to be called holding mutex_.
-  void FlushLocked(SocketPool* pool);
-
-  FreePageData free_page_;
-  std::mutex mutex_;
-  size_t offset_ = 0;
+  void Return(base::ScopedFile fd);
+  std::mutex mtx_;
+  std::condition_variable cv_;
+  std::vector<base::ScopedFile> sockets_;
+  size_t available_sockets_;
+  size_t dead_sockets_ = 0;
 };
 
-const char* GetThreadStackBase();
+char* GetMainThreadStackBase();
+char* GetThreadStackBase();
+
+class PThreadKey {
+ public:
+  PThreadKey(const PThreadKey&) = delete;
+  PThreadKey& operator=(const PThreadKey&) = delete;
+
+  PThreadKey(void (*destructor)(void*))
+      : valid_(pthread_key_create(&key_, destructor) == 0) {}
+  ~PThreadKey() {
+    if (valid_)
+      pthread_key_delete(key_);
+  }
+  bool valid() { return valid_; }
+  pthread_key_t get() { return key_; }
+
+ private:
+  pthread_key_t key_;
+  bool valid_;
+};
 
 class Client {
  public:
@@ -116,13 +118,18 @@ class Client {
   Client(const std::string& sock_name, size_t conns);
   void RecordMalloc(uint64_t alloc_size, uint64_t alloc_address);
   void RecordFree(uint64_t alloc_address);
+  bool ShouldSampleAlloc(uint64_t alloc_size, void* (*malloc)(size_t));
+
+  ClientConfiguration client_config_for_testing() { return client_config_; }
 
  private:
-  const char* GetStackBase();
+  char* GetStackBase();
 
+  ClientConfiguration client_config_;
+  PThreadKey pthread_key_;
   SocketPool socket_pool_;
   FreePage free_page_;
-  const char* main_thread_stack_base_ = nullptr;
+  char* const main_thread_stack_base_;
   std::atomic<uint64_t> sequence_number_{0};
 };
 

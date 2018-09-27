@@ -14,7 +14,7 @@
 
 export const CPU_SLICE_TRACK_KIND = 'CpuSliceTrack';
 
-export interface Data {
+export interface CpuSliceTrackData {
   start: number;
   end: number;
   resolution: number;
@@ -25,4 +25,4 @@ export interface Data {
   utids: Uint32Array;
 }
 
-export interface Config { cpu: number; }
+export interface CpuSliceTrackConfig { cpu: number; }

@@ -23,7 +23,7 @@
 
 #include "perfetto/base/logging.h"
 
-// Transport messages between threads. Single-producer / single-consumer.
+// Transport messages between threads. Multiple-producer / multiple-consumer.
 //
 // This has to outlive both the consumer and the producer who have to
 // negotiate termination separately, if needed. This is currently only used
@@ -38,7 +38,7 @@ class BoundedQueue {
   }
 
   void Add(T item) {
-    std::unique_lock<std::mutex> l(mutex_);
+    std::unique_lock<std::mutex> l(mtx_);
     if (deque_.size() == capacity_)
       full_cv_.wait(l, [this] { return deque_.size() < capacity_; });
     deque_.emplace_back(std::move(item));
@@ -47,7 +47,7 @@ class BoundedQueue {
   }
 
   T Get() {
-    std::unique_lock<std::mutex> l(mutex_);
+    std::unique_lock<std::mutex> l(mtx_);
     if (elements_ == 0)
       empty_cv_.wait(l, [this] { return !deque_.empty(); });
     T item(std::move(deque_.front()));
@@ -61,11 +61,8 @@ class BoundedQueue {
 
   void SetCapacity(size_t capacity) {
     PERFETTO_CHECK(capacity > 0);
-    {
-      std::lock_guard<std::mutex> l(mutex_);
-      capacity_ = capacity;
-    }
-    full_cv_.notify_one();
+    std::lock_guard<std::mutex> l(mtx_);
+    capacity_ = capacity;
   }
 
  private:
@@ -75,7 +72,7 @@ class BoundedQueue {
   std::deque<T> deque_;
   std::condition_variable full_cv_;
   std::condition_variable empty_cv_;
-  std::mutex mutex_;
+  std::mutex mtx_;
 };
 
 #endif  // SRC_PROFILING_MEMORY_BOUNDED_QUEUE_H_

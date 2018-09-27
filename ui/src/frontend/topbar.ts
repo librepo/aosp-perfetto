@@ -89,14 +89,13 @@ function onKeyUp(e: Event) {
 }
 
 
-class Omnibox implements m.ClassComponent {
-  oncreate(vnode: m.VnodeDOM) {
+const Omnibox: m.Component = {
+  oncreate(vnode) {
     const txt = vnode.dom.querySelector('input') as HTMLInputElement;
     txt.addEventListener('blur', clearOmniboxResults);
     txt.addEventListener('keydown', onKeyDown);
     txt.addEventListener('keyup', onKeyUp);
-  }
-
+  },
   view() {
     const msgTTL = globals.state.status.timestamp + 3 - Date.now() / 1e3;
     let enginesAreBusy = false;
@@ -132,10 +131,10 @@ class Omnibox implements m.ClassComponent {
         `.omnibox${commandMode ? '.command-mode' : ''}`,
         m(`input[placeholder=${placeholder[mode]}]`),
         m('.omnibox-results', results));
-  }
-}
+  },
+};
 
-export class Topbar implements m.ClassComponent {
+export const Topbar: m.Component = {
   view() {
     const progBar = [];
     const engine: EngineConfig = globals.state.engines['0'];
@@ -143,6 +142,7 @@ export class Topbar implements m.ClassComponent {
         (engine !== undefined && !engine.ready)) {
       progBar.push(m('.progress'));
     }
+
     return m('.topbar', m(Omnibox), ...progBar);
-  }
-}
+  },
+};

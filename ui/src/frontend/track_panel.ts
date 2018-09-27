@@ -32,11 +32,8 @@ function isPinned(id: string) {
   return globals.state.pinnedTracks.indexOf(id) !== -1;
 }
 
-interface TrackShellAttrs {
-  trackState: TrackState;
-}
-class TrackShell implements m.ClassComponent<TrackShellAttrs> {
-  view({attrs}: m.CVnode<TrackShellAttrs>) {
+const TrackShell = {
+  view({attrs}) {
     return m(
         '.track-shell',
         m('h1', attrs.trackState.name),
@@ -52,14 +49,11 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
           action: toggleTrackPinned(attrs.trackState.id),
           i: isPinned(attrs.trackState.id) ? 'star' : 'star_border',
         }));
-  }
-}
+  },
+} as m.Component<{trackState: TrackState}>;
 
-interface TrackContentAttrs {
-  track: Track;
-}
-class TrackContent implements m.ClassComponent<TrackContentAttrs> {
-  view({attrs}: m.CVnode<TrackContentAttrs>) {
+const TrackContent = {
+  view({attrs}) {
     return m('.track-content', {
       onmousemove: (e: MouseEvent) => {
         attrs.track.onMouseMove({x: e.layerX, y: e.layerY});
@@ -71,27 +65,19 @@ class TrackContent implements m.ClassComponent<TrackContentAttrs> {
       },
     }, );
   }
-}
+} as m.Component<{track: Track}>;
 
-interface TrackComponentAttrs {
-  trackState: TrackState;
-  track: Track;
-}
-class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
-  view({attrs}: m.CVnode<TrackComponentAttrs>) {
+const TrackComponent = {
+  view({attrs}) {
     return m('.track', [
       m(TrackShell, {trackState: attrs.trackState}),
       m(TrackContent, {track: attrs.track})
     ]);
   }
-}
+} as m.Component<{trackState: TrackState, track: Track}>;
 
-interface TrackButtonAttrs {
-  action: Action;
-  i: string;
-}
-class TrackButton implements m.ClassComponent<TrackButtonAttrs> {
-  view({attrs}: m.CVnode<TrackButtonAttrs>) {
+const TrackButton = {
+  view({attrs}) {
     return m(
         'i.material-icons.track-button',
         {
@@ -99,7 +85,11 @@ class TrackButton implements m.ClassComponent<TrackButtonAttrs> {
         },
         attrs.i);
   }
-}
+} as m.Component<{
+  action: Action,
+  i: string,
+},
+                    {}>;
 
 interface TrackPanelAttrs {
   id: string;
@@ -131,7 +121,6 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    ctx.save();
     ctx.translate(TRACK_SHELL_WIDTH, 0);
     drawGridLines(
         ctx,
@@ -140,6 +129,5 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
         size.height);
 
     this.track.renderCanvas(ctx);
-    ctx.restore();
   }
 }

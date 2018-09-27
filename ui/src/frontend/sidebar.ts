@@ -175,7 +175,7 @@ function dispatchCreatePermalink(e: Event) {
   globals.dispatch(createPermalink());
 }
 
-export class Sidebar implements m.ClassComponent {
+export const Sidebar: m.Component = {
   view() {
     const vdomSections = [];
     for (const section of SECTIONS) {
@@ -206,5 +206,5 @@ export class Sidebar implements m.ClassComponent {
         m('header', 'Perfetto'),
         m('input[type=file]', {onchange: onInputElementFileSelectionChanged}),
         ...vdomSections);
-  }
-}
+  },
+};

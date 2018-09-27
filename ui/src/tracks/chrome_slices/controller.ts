@@ -13,14 +13,20 @@
 // limitations under the License.
 
 import {fromNs} from '../../common/time';
+import {globals} from '../../controller/globals';
 import {
   TrackController,
   trackControllerRegistry
 } from '../../controller/track_controller';
 
-import {Config, Data, SLICE_TRACK_KIND} from './common';
+import {
+  ChromeSliceTrackConfig,
+  ChromeSliceTrackData,
+  SLICE_TRACK_KIND
+} from './common';
 
-class ChromeSliceTrackController extends TrackController<Config, Data> {
+class ChromeSliceTrackController extends
+    TrackController<ChromeSliceTrackConfig> {
   static readonly kind = SLICE_TRACK_KIND;
   private busy = false;
 
@@ -41,7 +47,7 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
         `limit ${LIMIT};`;
 
     this.busy = true;
-    this.engine.query(query).then(rawResult => {
+    this.engine.rawQuery({'sqlQuery': query}).then(rawResult => {
       this.busy = false;
       if (rawResult.error) {
         throw new Error(`Query error "${query}": ${rawResult.error}`);
@@ -49,7 +55,7 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
 
       const numRows = +rawResult.numRecords;
 
-      const slices: Data = {
+      const slices: ChromeSliceTrackData = {
         start,
         end,
         resolution,
@@ -83,7 +89,7 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       if (numRows === LIMIT) {
         slices.end = slices.ends[slices.ends.length - 1];
       }
-      this.publish(slices);
+      globals.publish('TrackData', {id: this.trackId, data: slices});
     });
   }
 }

@@ -29,12 +29,8 @@ async function copyToClipboard(text: string): Promise<void> {
   }
 }
 
-interface CodeSampleAttrs {
-  text: string;
-}
-
-class CodeSample implements m.ClassComponent<CodeSampleAttrs> {
-  view({attrs}: m.CVnode<CodeSampleAttrs>) {
+const CodeSample: m.Component<{text: string}, {}> = {
+  view({attrs}) {
     return m(
         '.example-code',
         m('code', attrs.text),
@@ -43,8 +39,8 @@ class CodeSample implements m.ClassComponent<CodeSampleAttrs> {
             onclick: () => copyToClipboard(attrs.text),
           },
           'Copy to clipboard'), );
-  }
-}
+  },
+};
 
 export const RecordPage = createPage({
   view() {

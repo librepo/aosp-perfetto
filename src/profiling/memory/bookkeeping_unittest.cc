@@ -36,8 +36,8 @@ std::vector<CodeLocation> stack2() {
 
 TEST(BookkeepingTest, Basic) {
   uint64_t sequence_number = 1;
-  GlobalCallstackTrie c;
-  HeapTracker hd(&c);
+  Callsites c;
+  HeapDump hd(&c);
 
   hd.RecordMalloc(stack(), 1, 5, sequence_number++);
   hd.RecordMalloc(stack2(), 2, 2, sequence_number++);
@@ -48,12 +48,12 @@ TEST(BookkeepingTest, Basic) {
   ASSERT_EQ(c.GetCumSizeForTesting({{"map1", "fun1"}}), 0);
 }
 
-TEST(BookkeepingTest, TwoHeapTrackers) {
+TEST(BookkeepingTest, TwoHeapDumps) {
   uint64_t sequence_number = 1;
-  GlobalCallstackTrie c;
-  HeapTracker hd(&c);
+  Callsites c;
+  HeapDump hd(&c);
   {
-    HeapTracker hd2(&c);
+    HeapDump hd2(&c);
 
     hd.RecordMalloc(stack(), 1, 5, sequence_number++);
     hd2.RecordMalloc(stack2(), 2, 2, sequence_number++);
@@ -64,8 +64,8 @@ TEST(BookkeepingTest, TwoHeapTrackers) {
 
 TEST(BookkeepingTest, ReplaceAlloc) {
   uint64_t sequence_number = 1;
-  GlobalCallstackTrie c;
-  HeapTracker hd(&c);
+  Callsites c;
+  HeapDump hd(&c);
 
   hd.RecordMalloc(stack(), 1, 5, sequence_number++);
   hd.RecordMalloc(stack2(), 1, 2, sequence_number++);
@@ -74,8 +74,8 @@ TEST(BookkeepingTest, ReplaceAlloc) {
 }
 
 TEST(BookkeepingTest, OutOfOrder) {
-  GlobalCallstackTrie c;
-  HeapTracker hd(&c);
+  Callsites c;
+  HeapDump hd(&c);
 
   hd.RecordMalloc(stack(), 1, 5, 1);
   hd.RecordMalloc(stack2(), 1, 2, 0);
