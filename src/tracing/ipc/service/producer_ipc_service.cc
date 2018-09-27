@@ -213,7 +213,7 @@ void ProducerIPCService::RemoteProducer::OnDisconnect() {}
 
 // Invoked by the |core_service_| business logic when it wants to start a new
 // data source.
-void ProducerIPCService::RemoteProducer::StartDataSource(
+void ProducerIPCService::RemoteProducer::CreateDataSourceInstance(
     DataSourceInstanceID dsid,
     const DataSourceConfig& cfg) {
   if (!async_producer_commands.IsBound()) {
@@ -229,7 +229,7 @@ void ProducerIPCService::RemoteProducer::StartDataSource(
   async_producer_commands.Resolve(std::move(cmd));
 }
 
-void ProducerIPCService::RemoteProducer::StopDataSource(
+void ProducerIPCService::RemoteProducer::TearDownDataSourceInstance(
     DataSourceInstanceID dsid) {
   if (!async_producer_commands.IsBound()) {
     PERFETTO_DLOG(

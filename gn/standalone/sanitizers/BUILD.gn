@@ -88,7 +88,7 @@ config("sanitizers_cflags") {
     defines += [ "UNDEFINED_SANITIZER" ]
   }
   if (use_libfuzzer) {
-    cflags += [ "-fsanitize=fuzzer-no-link" ]
+    cflags += [ "-fsanitize=fuzzer" ]
     if (is_asan) {
       cflags += [
         "-mllvm",

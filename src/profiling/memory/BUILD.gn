@@ -15,23 +15,9 @@
 import("../../../gn/perfetto.gni")
 import("//build_overrides/build.gni")
 
-source_set("wire_protocol") {
-  public_configs = [ "../../../buildtools:libunwindstack_config" ]
-  deps = [
-    "../../../buildtools:libunwindstack",
-    "../../../gn:default_deps",
-    "../../base",
-  ]
-  sources = [
-    "wire_protocol.cc",
-    "wire_protocol.h",
-  ]
-}
-
 source_set("daemon") {
   public_configs = [ "../../../buildtools:libunwindstack_config" ]
   deps = [
-    ":wire_protocol",
     "../../../buildtools:libunwindstack",
     "../../../gn:default_deps",
     "../../base",
@@ -54,7 +40,6 @@ source_set("daemon") {
 source_set("client") {
   public_configs = [ "../../../buildtools:libunwindstack_config" ]
   deps = [
-    ":wire_protocol",
     "../../../buildtools:libunwindstack",
     "../../../gn:default_deps",
     "../../base",
@@ -62,6 +47,8 @@ source_set("client") {
   sources = [
     "client.cc",
     "client.h",
+    "sampler.cc",
+    "sampler.h",
   ]
 }
 
@@ -71,7 +58,6 @@ source_set("unittests") {
   deps = [
     ":client",
     ":daemon",
-    ":wire_protocol",
     "../../../gn:default_deps",
     "../../../gn:gtest_deps",
     "../../base",
@@ -83,6 +69,7 @@ source_set("unittests") {
     "client_unittest.cc",
     "heapprofd_integrationtest.cc",
     "record_reader_unittest.cc",
+    "sampler_unittest.cc",
     "socket_listener_unittest.cc",
     "string_interner_unittest.cc",
     "unwinding_unittest.cc",

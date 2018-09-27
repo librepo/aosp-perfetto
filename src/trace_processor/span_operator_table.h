@@ -74,10 +74,23 @@ class SpanOperatorTable : public Table {
 
   // Represents possible values of a SQLite joined table.
   struct Value {
-    Table::ColumnType type;
+    enum Type {
+      kText = 0,
+      kULong = 1,
+      kUInt = 2,
+    };
+
+    Type type;
     std::string text_value;
     uint64_t ulong_value;
     uint32_t uint_value;
+  };
+
+  // Stores the definition of a column
+  struct ColumnDefinition {
+    std::string name;
+    std::string type_name;
+    Value::Type type = Value::Type::kText;
   };
 
   SpanOperatorTable(sqlite3*, const TraceStorage*);
@@ -85,7 +98,7 @@ class SpanOperatorTable : public Table {
   static void RegisterTable(sqlite3* db, const TraceStorage* storage);
 
   // Table implementation.
-  Table::Schema CreateSchema(int argc, const char* const* argv) override;
+  std::string CreateTableStmt(int argc, const char* const* argv) override;
   std::unique_ptr<Table::Cursor> CreateCursor() override;
   int BestIndex(const QueryConstraints& qc, BestIndexInfo* info) override;
 
@@ -95,7 +108,7 @@ class SpanOperatorTable : public Table {
   // Contains the definition of the child tables.
   struct TableDefinition {
     std::string name;
-    std::vector<Table::Column> cols;
+    std::vector<ColumnDefinition> cols;
     std::string join_col_name;
   };
 

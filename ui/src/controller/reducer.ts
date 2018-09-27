@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {defaultTraceTime, State} from '../common/state';
+import {createEmptyState, State} from '../common/state';
 
 // TODO(hjd): Type check this better.
 // tslint:disable-next-line no-any
@@ -25,15 +25,9 @@ export function rootReducer(state: State, action: any): State {
     }
 
     case 'OPEN_TRACE_FROM_FILE': {
-      const nextState = {...state};
-      nextState.traceTime = {...defaultTraceTime};
-      nextState.visibleTraceTime = {...defaultTraceTime};
-      const id = `${nextState.nextId++}`;
-      // Reset displayed tracks.
-      nextState.pinnedTracks = [];
-      nextState.scrollingTracks = [];
-      nextState.engines[id] = {
-        id,
+      const nextState = createEmptyState();
+      nextState.engines[action.id] = {
+        id: action.id,
         ready: false,
         source: action.file,
       };
@@ -43,15 +37,9 @@ export function rootReducer(state: State, action: any): State {
     }
 
     case 'OPEN_TRACE_FROM_URL': {
-      const nextState = {...state};
-      nextState.traceTime = {...defaultTraceTime};
-      nextState.visibleTraceTime = {...defaultTraceTime};
-      const id = `${nextState.nextId++}`;
-      // Reset displayed tracks.
-      nextState.pinnedTracks = [];
-      nextState.scrollingTracks = [];
-      nextState.engines[id] = {
-        id,
+      const nextState = createEmptyState();
+      nextState.engines[action.id] = {
+        id: action.id,
         ready: false,
         source: action.url,
       };

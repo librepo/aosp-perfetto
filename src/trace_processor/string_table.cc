@@ -35,13 +35,12 @@ void StringTable::RegisterTable(sqlite3* db, const TraceStorage* storage) {
   Table::Register<StringTable>(db, storage, "strings");
 }
 
-Table::Schema StringTable::CreateSchema(int, const char* const*) {
-  return Schema(
-      {
-          Table::Column(Column::kStringId, "id", ColumnType::kUlong),
-          Table::Column(Column::kString, "str", ColumnType::kString),
-      },
-      {Column::kStringId});
+std::string StringTable::CreateTableStmt(int, const char* const*) {
+  return "CREATE TABLE x("
+         "id UNSIGNED BIG INT, "
+         "str STRING,"
+         "PRIMARY KEY(id)"
+         ") WITHOUT ROWID;";
 }
 
 std::unique_ptr<Table::Cursor> StringTable::CreateCursor() {

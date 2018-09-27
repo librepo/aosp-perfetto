@@ -57,8 +57,9 @@ void FakeProducer::OnDisconnect() {
   FAIL() << "Producer unexpectedly disconnected from the service";
 }
 
-void FakeProducer::StartDataSource(DataSourceInstanceID,
-                                   const DataSourceConfig& source_config) {
+void FakeProducer::CreateDataSourceInstance(
+    DataSourceInstanceID,
+    const DataSourceConfig& source_config) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   trace_writer_ = endpoint_->CreateTraceWriter(
       static_cast<BufferID>(source_config.target_buffer()));
@@ -74,7 +75,7 @@ void FakeProducer::StartDataSource(DataSourceInstanceID,
   }
 }
 
-void FakeProducer::StopDataSource(DataSourceInstanceID) {
+void FakeProducer::TearDownDataSourceInstance(DataSourceInstanceID) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   trace_writer_.reset();
 }
