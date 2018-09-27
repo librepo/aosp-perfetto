@@ -1,0 +1,590 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75d4c83d_b9303d89",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 59
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "not a huge deal, but given that we called it wire_protocol [1] in the IPC layer would be nice to be consistent naming-wise (same for the cc/h files)\n\n[1] src/ipc/wire_protocol.proto",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a63a0430_5aaa603a",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "not: add curly around multiline if - else",
+      "range": {
+        "startLine": 37,
+        "startChar": 52,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f363c632_88255ab8",
+        "filename": "src/profiling/memory/bounded_queue.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "This is not true, fix the comment.",
+      "range": {
+        "startLine": 26,
+        "startChar": 39,
+        "endLine": 26,
+        "endChar": 54
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb18d55_a4255137",
+        "filename": "src/profiling/memory/bounded_queue.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "notify_all given that you have multiple writers (honestly notify_all everywhere at this point),\nthe following can happen:\n\n- Queue is full\n- writer A and B suspend on the full_cv_\n- Reader X does two Get()s, one after the other.\n- The first Get does a notify_one()\n- The 2nd Get() doesn\u0027t get notified because you only notify when you go from capacity to capacity - 1\n- A wakes up\n- B doesn\u0027t\n\n\nTBH this is why a hand-rolled multi-threaded queue makes me nervous. I am not even 100% sure notify_all will be enough to make this safe for a multi-writer single-reader case.",
+      "range": {
+        "startLine": 57,
+        "startChar": 15,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a612848e_a4db9eeb",
+        "filename": "src/profiling/memory/bounded_queue.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "nit: stray \\n ?",
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e66e611_e17c1019",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "CHECK(dead_sockets_ + available_sockets_ \u003c sockets_.size())",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2744668e_b052b062",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "add an ascii diagram here showing where main is, where stackbase and stacktop are. Ever time I have to reason on this function I spend 5 mins just to reconstruct that picture on my mind.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 2
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1645fb0_a5b5e177",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "nit, just msg{}",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 184,
+        "endChar": 20
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8265af5_e82f56d3",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "looks like this could be entirely declared in the anonymous namespace of th .cc file, you don\u0027t use it in here at all",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4752a7_77758b4e",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "comment who creates this and its lifetime",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 14
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eab52b7_355d3356",
+        "filename": "src/profiling/memory/heapprofd_integrationtest.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "add a TODO",
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d05ba48_bf2e090e",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "some comments that explains how the pipeline of threads works here would really really help",
+      "range": {
+        "startLine": 35,
+        "startChar": 41,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c66062_7a59505a",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "maybe a bit more readable if you move this down, so you first init callsites_queue/thread and then the unwinder queue/threads",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 51
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "509119d9_d5aef267",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "bookkeeping_thread?",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d29631ce_721e3d04",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "wait so the queue is not a single-reader-single-writer ?",
+      "range": {
+        "startLine": 49,
+        "startChar": 45,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb86b487_2c39e61e",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "kUnwinderThreads, so the compiler can optimize the %",
+      "range": {
+        "startLine": 54,
+        "startChar": 49,
+        "endLine": 54,
+        "endChar": 71
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85511c08_23ddbb51",
+        "filename": "src/profiling/memory/socket_listener.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "nit curly braces around multiline ifs",
+      "range": {
+        "startLine": 99,
+        "startChar": 26,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8505b45a_37b527dd",
+        "filename": "src/profiling/memory/socket_listener.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "never been a fan for variables that change names along the way. Either call both callsites[_] or bookkeping[_]",
+      "range": {
+        "startLine": 34,
+        "startChar": 43,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34b613e_97856e9f",
+        "filename": "src/profiling/memory/socket_listener.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "nothing seems to be using this. Also, layering-wise, feels very unexpected for a SocketListener to know about the callstack trie",
+      "range": {
+        "startLine": 67,
+        "startChar": 23,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb09a94_f145ee2e",
+        "filename": "src/profiling/memory/transport_data.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "{}",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c978d0f_f0e6eab4",
+        "filename": "src/profiling/memory/transport_data.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "you could really pack these two, but only if you make total_size count itself, otherwise it\u0027s a mess.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 45
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579b7996_b081cf44",
+        "filename": "src/profiling/memory/transport_data.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "base::ArraySize(iovecs)",
+      "range": {
+        "startLine": 62,
+        "startChar": 21,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c42835c_156e58c2",
+        "filename": "src/profiling/memory/transport_data.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "base::ArraySize(iovecs) - 1",
+      "range": {
+        "startLine": 66,
+        "startChar": 21,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "debbc63f_e0576e78",
+        "filename": "src/profiling/memory/transport_data.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "why not just a union of the 4 structs??",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 42
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0296cc83_c4c6326c",
+        "filename": "src/profiling/memory/transport_data.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "nit |buf| has to outlive |out|",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 6
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ab00b8e_b508de82",
+        "filename": "src/profiling/memory/transport_data.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-09-27T10:10:10Z",
+      "side": 1,
+      "message": "what happens if buf is not big enough?",
+      "range": {
+        "startLine": 101,
+        "startChar": 24,
+        "endLine": 101,
+        "endChar": 46
+      },
+      "revId": "2120aeb6dc07c2cb901865dfaec04f01f603b584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
