@@ -68,6 +68,29 @@
       "revId": "860b743f375b73f9d98bbd460dc0b419916c802c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37e5828d_ccab8c42",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-09-27T09:44:55Z",
+      "side": 1,
+      "message": "\u003d 0\n\nWe don\u0027t want this uninitialized in some future revision of this code.",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 21
+      },
+      "revId": "860b743f375b73f9d98bbd460dc0b419916c802c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
