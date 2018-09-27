@@ -58,6 +58,10 @@ struct FreePageEntry {
   uint64_t addr;
 };
 
+struct ClientConfiguration {
+  double rate;
+};
+
 }  // namespace perfetto
 
 #endif  // SRC_PROFILING_MEMORY_TRANSPORT_DATA_H_
