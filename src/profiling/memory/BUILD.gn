@@ -103,3 +103,18 @@ executable("heapprofd") {
     "main.cc",
   ]
 }
+
+source_set("malloc_hooks") {
+  deps = [
+    ":client",
+    "../../../gn:default_deps",
+    "../../base",
+  ]
+  cflags = [
+    "-isystem",
+    rebase_path("../../../buildtools/bionic/libc", root_build_dir),
+  ]
+  sources = [
+    "malloc_hooks.cc",
+  ]
+}
