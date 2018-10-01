@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e8cf842_06ea6e81",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T19:07:12Z",
+      "side": 0,
+      "message": "can we  keep this async and have some PromiseErrorWrapper(this.update(...)) to do the catch for cases like this?",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 40
+      },
+      "revId": "5cfa93810a407da48fe72b9e11df6e2bb7f17d9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
