@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8de549ed_40b3c6b0",
+        "filename": ".travis.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-01T16:16:57Z",
+      "side": 1,
+      "message": "nit: TODO(bug number)",
+      "range": {
+        "startLine": 69,
+        "startChar": 63,
+        "endLine": 69,
+        "endChar": 64
+      },
+      "revId": "7ba27c160922e6d6da6f82c55e66419103c18f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
