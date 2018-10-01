@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c441a242_7b08c68e",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T18:27:04Z",
+      "side": 1,
+      "message": "mabe add a TODO saying that this wrapping is very temporary and needed for the migration",
+      "revId": "4e06a57d43f13852f545850842760eff71651a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c48240f_2843c418",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T18:27:04Z",
+      "side": 1,
+      "message": "StateActions ? StateMutations?",
+      "revId": "4e06a57d43f13852f545850842760eff71651a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bc1b0e8_682d3e09",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T18:27:04Z",
+      "side": 1,
+      "message": "draft is a bit hard to grasp (I understand you inherited this from immer)\nhow about calling this just state, or if you really want to be pedantic nextState ? (I\u0027d probably just go for state)",
+      "range": {
+        "startLine": 129,
+        "startChar": 11,
+        "endLine": 129,
+        "endChar": 16
+      },
+      "revId": "4e06a57d43f13852f545850842760eff71651a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f8cc9d_1094c255",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T18:27:04Z",
+      "side": 1,
+      "message": "you shouldn\u0027t need these anymore, immer should take care of this, right?",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 51
+      },
+      "revId": "4e06a57d43f13852f545850842760eff71651a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc309cef_42bc1998",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T18:27:04Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 51
+      },
+      "revId": "4e06a57d43f13852f545850842760eff71651a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43c5cc7a_0c976081",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T18:27:04Z",
+      "side": 1,
+      "message": "for readability move this up before you use it in the functions?",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 37
+      },
+      "revId": "4e06a57d43f13852f545850842760eff71651a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4416c35f_013af9f4",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T18:27:04Z",
+      "side": 1,
+      "message": "add a comment clarifying what is the rationale of this extra layer.\nAlso, naming-wise, \"Model\" is imho a bit too generic, let\u0027s find another name?\nNow there is a Model and a State, but in reality they are almost the same thing ~:\nState: the raw state as a JSObject\nModel: the wrapper with nice accessors.\n\ndon\u0027t have any good ideas right now, let\u0027s discuss on IM or just come back to this after I review the rest.\n\nEDIT\n\ndo we really need this extra layer? Could this be just a method in globals?\nThere seem to be a bit to many layer of indirection to keep track of when we do state edits.",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 20
+      },
+      "revId": "4e06a57d43f13852f545850842760eff71651a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e39d7d9_6d3631c1",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T18:27:04Z",
+      "side": 1,
+      "message": "applyAction?",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 10
+      },
+      "revId": "4e06a57d43f13852f545850842760eff71651a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9908c911_acf29fc8",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T18:27:04Z",
+      "side": 1,
+      "message": "here I got lost, can we haz some comments?",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 3
+      },
+      "revId": "4e06a57d43f13852f545850842760eff71651a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b10be4a_3bbef9fb",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T18:27:04Z",
+      "side": 1,
+      "message": "maybe add some comments to each of these pieces of black magic to make them a bit less obscure?",
+      "revId": "4e06a57d43f13852f545850842760eff71651a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
