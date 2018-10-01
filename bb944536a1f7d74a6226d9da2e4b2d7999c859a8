@@ -143,6 +143,29 @@
     },
     {
       "key": {
+        "uuid": "6f35d3db_7ff1c14a",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-01T09:18:33Z",
+      "side": 1,
+      "message": "nit: maybe a note out the intended use of this? (e.g. you should definitely not set this in a Westworld config otherwise you will have a bad time) Really the only thing that touches this should be Consumer implementers.",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 36
+      },
+      "revId": "bb944536a1f7d74a6226d9da2e4b2d7999c859a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6865ca37_5c4b7aef",
         "filename": "protos/perfetto/ipc/producer_port.proto",
         "patchSetId": 6
@@ -219,6 +242,52 @@
       "side": 1,
       "message": "right. done.",
       "parentUuid": "0a2f3817_8b17f3f3",
+      "revId": "bb944536a1f7d74a6226d9da2e4b2d7999c859a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06caa107_d460f8cf",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-01T09:18:33Z",
+      "side": 1,
+      "message": "nit: setup",
+      "range": {
+        "startLine": 204,
+        "startChar": 23,
+        "endLine": 204,
+        "endChar": 28
+      },
+      "revId": "bb944536a1f7d74a6226d9da2e4b2d7999c859a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96496a15_d529f4fc",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-01T09:18:33Z",
+      "side": 1,
+      "message": "nit: setup",
+      "range": {
+        "startLine": 223,
+        "startChar": 31,
+        "endLine": 223,
+        "endChar": 36
+      },
       "revId": "bb944536a1f7d74a6226d9da2e4b2d7999c859a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
