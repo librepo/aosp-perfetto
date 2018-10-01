@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ae84689_49aa8121",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T12:48:16Z",
+      "side": 1,
+      "message": "put it in ~/.config/perfetto, i.e. \nstd::string(homedir) + \"/.config/perfetto/trace_processor_shell_history\"\n\nwhich also means you have to mkdir the two intermediate dirs.\nsomething like:\nif (open_fails) {\n  mkdir(config, 0755);\n  mkdir(config_perfetto, 0755);\n  open(path, O_CREAT)\n}",
+      "range": {
+        "startLine": 61,
+        "startChar": 33,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "449eb4505a365c39249ca1d126e83a2113d7986d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
