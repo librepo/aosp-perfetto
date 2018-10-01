@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "581d03c6_ff6030c8",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T17:08:05Z",
+      "side": 1,
+      "message": "maybe isQuantized, summary is a bit vague",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5daa16b_24738985",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T17:08:05Z",
+      "side": 1,
+      "message": "1e9 might be a bit more readable",
+      "range": {
+        "startLine": 59,
+        "startChar": 44,
+        "endLine": 59,
+        "endChar": 53
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f69052dd_31a17580",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T17:08:05Z",
+      "side": 1,
+      "message": "generateSummary / computeSummary? (or *Quantized)",
+      "range": {
+        "startLine": 81,
+        "startChar": 16,
+        "endLine": 81,
+        "endChar": 23
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba25da6a_392ffb98",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T17:08:05Z",
+      "side": 1,
+      "message": "unrelated to this CL can you add a TODO to either get rid of this limit, or have some visible UI indication that we are truncating data if we detect that we hit the limit?",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 122,
+        "endChar": 23
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa0acb8f_0fc9e634",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T17:08:05Z",
+      "side": 1,
+      "message": "can you use the track hue here? the black track creates adds so much drama.",
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f0b994_e6250439",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T17:08:05Z",
+      "side": 1,
+      "message": "can you use the track hue here? the black track creates adds so much drama.",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 27
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a60cb989_f75bfa80",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T17:08:05Z",
+      "side": 1,
+      "message": "maybe move this to renderCanvas and pass as argument?",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad25559_6549a951",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T17:08:05Z",
+      "side": 1,
+      "message": "probably timeToPx should math.floor? Not sure we ever want decimal pixels, I never thought that timeToPx did return pixels",
+      "range": {
+        "startLine": 160,
+        "startChar": 45,
+        "endLine": 160,
+        "endChar": 53
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
