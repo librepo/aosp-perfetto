@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e43c26d3_67755981",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T12:41:56Z",
+      "side": 1,
+      "message": "Add another \"Bug: 116547204\" line then",
+      "range": {
+        "startLine": 11,
+        "startChar": 13,
+        "endLine": 11,
+        "endChar": 22
+      },
+      "revId": "4ba232a4d2190d5a795e6502f8602bcfeaadb87e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d35a73_e68b9a0a",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T12:41:56Z",
+      "side": 1,
+      "message": "if (PERFETTO_UNLIKELY(key \u003e\u003d meminfo_strs_id.size())) {\n  PERFETTO_ELOG(...)\n  return;\n}\n\nsame below",
+      "range": {
+        "startLine": 245,
+        "startChar": 49,
+        "endLine": 245,
+        "endChar": 71
+      },
+      "revId": "4ba232a4d2190d5a795e6502f8602bcfeaadb87e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ba8d31_eceb685c",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T12:41:56Z",
+      "side": 1,
+      "message": "not sure this is *that* likely, given that rather few packets have the timestamps in the packet.\nI\u0027d just leave this as a standard if",
+      "range": {
+        "startLine": 156,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 21
+      },
+      "revId": "4ba232a4d2190d5a795e6502f8602bcfeaadb87e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
