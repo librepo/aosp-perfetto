@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09295e2c_e536094b",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-10-01T11:13:02Z",
+      "side": 1,
+      "message": "Here and below, the strings interned in the constructor aren\u0027t being used.",
+      "range": {
+        "startLine": 291,
+        "startChar": 23,
+        "endLine": 291,
+        "endChar": 75
+      },
+      "revId": "6c401b8f65e33d3bd44c0b8ea4a56f743096a8a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454ba0ef_5c14f046",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-10-01T11:13:02Z",
+      "side": 1,
+      "message": "Inline these.",
+      "range": {
+        "startLine": 137,
+        "startChar": 49,
+        "endLine": 139,
+        "endChar": 40
+      },
+      "revId": "6c401b8f65e33d3bd44c0b8ea4a56f743096a8a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "700f2465_2c2d8891",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-10-01T11:13:02Z",
+      "side": 1,
+      "message": "PERFETTO_LIKELY",
+      "range": {
+        "startLine": 156,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 21
+      },
+      "revId": "6c401b8f65e33d3bd44c0b8ea4a56f743096a8a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
