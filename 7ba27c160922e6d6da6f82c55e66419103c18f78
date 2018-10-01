@@ -22,6 +22,30 @@
       "revId": "7ba27c160922e6d6da6f82c55e66419103c18f78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ad49d3f_c18b7d0d",
+        "filename": ".travis.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-01T16:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8de549ed_40b3c6b0",
+      "range": {
+        "startLine": 69,
+        "startChar": 63,
+        "endLine": 69,
+        "endChar": 64
+      },
+      "revId": "7ba27c160922e6d6da6f82c55e66419103c18f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
