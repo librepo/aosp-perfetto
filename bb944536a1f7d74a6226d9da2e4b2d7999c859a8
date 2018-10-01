@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "278a56be_d8f7389e",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T08:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea48bf83_19b87cc5",
+      "range": {
+        "startLine": 72,
+        "startChar": 56,
+        "endLine": 72,
+        "endChar": 62
+      },
+      "revId": "bb944536a1f7d74a6226d9da2e4b2d7999c859a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45ddc642_f06274f5",
         "filename": "include/perfetto/tracing/core/producer.h",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ea202085_2596f334",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T08:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45ddc642_f06274f5",
+      "range": {
+        "startLine": 85,
+        "startChar": 54,
+        "endLine": 85,
+        "endChar": 60
+      },
+      "revId": "bb944536a1f7d74a6226d9da2e4b2d7999c859a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a55a4f73_9e285e7d",
         "filename": "include/perfetto/tracing/core/tracing_service.h",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2018-09-27T17:17:30Z",
       "side": 1,
       "message": "Did/Were we going to rename this to StopTracing?",
+      "range": {
+        "startLine": 137,
+        "startChar": 17,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "bb944536a1f7d74a6226d9da2e4b2d7999c859a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6648920a_bb1529d3",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T08:48:17Z",
+      "side": 1,
+      "message": "Did on the producer side, on the consumer side is harder because the method name is part of the ABI. I could rename this function in the API, but that would get us to the inconsistent state where the API methods names don\u0027t match the ABI method names on the wire-protocol, which IMHO makes everything less code searchable.\n\nOn the producer side they had already the right (Start/Stop) names",
+      "parentUuid": "a55a4f73_9e285e7d",
       "range": {
         "startLine": 137,
         "startChar": 17,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "504948fb_154cd701",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T08:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6865ca37_5c4b7aef",
+      "range": {
+        "startLine": 122,
+        "startChar": 33,
+        "endLine": 122,
+        "endChar": 38
+      },
+      "revId": "bb944536a1f7d74a6226d9da2e4b2d7999c859a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a2f3817_8b17f3f3",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 6
@@ -105,6 +201,24 @@
       "writtenOn": "2018-09-27T17:17:30Z",
       "side": 1,
       "message": "Description says this is a no-op if we already started, so should we return here?",
+      "revId": "bb944536a1f7d74a6226d9da2e4b2d7999c859a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1e16b07_dbfdb502",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-01T08:48:17Z",
+      "side": 1,
+      "message": "right. done.",
+      "parentUuid": "0a2f3817_8b17f3f3",
       "revId": "bb944536a1f7d74a6226d9da2e4b2d7999c859a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
