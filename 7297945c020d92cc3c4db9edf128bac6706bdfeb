@@ -2,6 +2,144 @@
   "comments": [
     {
       "key": {
+        "uuid": "4f2a7ad5_04a59496",
+        "filename": "src/profiling/memory/sampler.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:19:22Z",
+      "side": 1,
+      "message": "rename this",
+      "range": {
+        "startLine": 24,
+        "startChar": 45,
+        "endLine": 24,
+        "endChar": 51
+      },
+      "revId": "7297945c020d92cc3c4db9edf128bac6706bdfeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270ba6fc_0809b736",
+        "filename": "src/profiling/memory/sampler.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:19:22Z",
+      "side": 1,
+      "message": "\"inspired by\"",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "7297945c020d92cc3c4db9edf128bac6706bdfeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90864026_ac0589e3",
+        "filename": "src/profiling/memory/sampler.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:19:22Z",
+      "side": 1,
+      "message": "how do you guarantee that the totals match?\nDon\u0027t you have to store the size of allocations seen so far, in order to attribute them to the sampled one?",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "7297945c020d92cc3c4db9edf128bac6706bdfeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6567cfb_8e1ec692",
+        "filename": "src/profiling/memory/sampler.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:19:22Z",
+      "side": 1,
+      "message": "add some comments saying that this applies a Poisson sampling, add also some links to doc/bugs that explains how it works.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "7297945c020d92cc3c4db9edf128bac6706bdfeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69bb4213_86d0034c",
+        "filename": "src/profiling/memory/sampler.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:19:22Z",
+      "side": 1,
+      "message": "document what is the return value here",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 8
+      },
+      "revId": "7297945c020d92cc3c4db9edf128bac6706bdfeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9db62cce_97c21922",
+        "filename": "src/profiling/memory/sampler.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:19:22Z",
+      "side": 1,
+      "message": "document what the return value is",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "7297945c020d92cc3c4db9edf128bac6706bdfeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e375409b_2fdc02d6",
         "filename": "src/profiling/memory/sampler.h",
         "patchSetId": 22
