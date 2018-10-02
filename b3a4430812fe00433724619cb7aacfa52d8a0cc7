@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "286dead6_b931a8b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-02T15:38:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "002449f0_a38752cc",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "b3a4430812fe00433724619cb7aacfa52d8a0cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbc72899_767a8d37",
         "filename": "src/trace_processor/BUILD.gn",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "29ce2e58_2c71f033",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-02T15:38:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc72899_767a8d37",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 32
+      },
+      "revId": "b3a4430812fe00433724619cb7aacfa52d8a0cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff63a3b2_3ed09485",
         "filename": "src/trace_processor/BUILD.gn",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "b3a4430812fe00433724619cb7aacfa52d8a0cc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6fe7bfe_4da3b5b3",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-02T15:38:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff63a3b2_3ed09485",
+      "range": {
+        "startLine": 188,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 41
+      },
+      "revId": "b3a4430812fe00433724619cb7aacfa52d8a0cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +178,30 @@
       "side": 1,
       "message": "I think testing multiple sizes may be a good thing given that we\u0027ve had off by one errors re. this in the past.",
       "parentUuid": "304efc1b_9ec7302a",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 63
+      },
+      "revId": "b3a4430812fe00433724619cb7aacfa52d8a0cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ce58d3c_25d0fa52",
+        "filename": "src/trace_processor/trace_database_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-02T15:38:10Z",
+      "side": 1,
+      "message": "Good point, probably for a perf test we should use a fixed block size otherwise it will be more flaky than benchmarks normally are. We have more coverage of random buffer sizes from the integration tests where I copied this from.",
+      "parentUuid": "cf19f778_3d025d0d",
       "range": {
         "startLine": 41,
         "startChar": 2,
