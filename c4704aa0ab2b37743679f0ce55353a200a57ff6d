@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b3792f45_e73d1351",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-02T14:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "581d03c6_ff6030c8",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5daa16b_24738985",
         "filename": "ui/src/tracks/cpu_slices/controller.ts",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5088a4e_d51d47cc",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-02T14:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5daa16b_24738985",
+      "range": {
+        "startLine": 59,
+        "startChar": 44,
+        "endLine": 59,
+        "endChar": 53
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cc8fd4d6_4294f589",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-02T14:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f69052dd_31a17580",
+      "range": {
+        "startLine": 81,
+        "startChar": 16,
+        "endLine": 81,
+        "endChar": 23
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba25da6a_392ffb98",
         "filename": "ui/src/tracks/cpu_slices/controller.ts",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "72a4e479_c54a16a5",
+        "filename": "ui/src/tracks/cpu_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-02T14:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba25da6a_392ffb98",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 122,
+        "endChar": 23
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa0acb8f_0fc9e634",
         "filename": "ui/src/tracks/cpu_slices/frontend.ts",
         "patchSetId": 2
@@ -108,6 +204,24 @@
       "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c1397f_135c274f",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-02T14:11:03Z",
+      "side": 1,
+      "message": "I\u0027m going through my Goth-ui phase :P (Done)",
+      "parentUuid": "fa0acb8f_0fc9e634",
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "072f3762_9879a0b6",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-02T14:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84f0b994_e6250439",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 27
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a60cb989_f75bfa80",
         "filename": "ui/src/tracks/cpu_slices/frontend.ts",
         "patchSetId": 2
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "e0d8c2fc_27c27bf1",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-02T14:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a60cb989_f75bfa80",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bad25559_6549a951",
         "filename": "ui/src/tracks/cpu_slices/frontend.ts",
         "patchSetId": 2
@@ -168,6 +330,30 @@
       "writtenOn": "2018-10-01T17:08:05Z",
       "side": 1,
       "message": "probably timeToPx should math.floor? Not sure we ever want decimal pixels, I never thought that timeToPx did return pixels",
+      "range": {
+        "startLine": 160,
+        "startChar": 45,
+        "endLine": 160,
+        "endChar": 53
+      },
+      "revId": "c4704aa0ab2b37743679f0ce55353a200a57ff6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3004c245_d5fda170",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-02T14:11:03Z",
+      "side": 1,
+      "message": "Hmm actually the floor produces some not so nice artifacts (although it does make the lines super sharp) reverted for now, probably have to think a bit more about this.",
+      "parentUuid": "bad25559_6549a951",
       "range": {
         "startLine": 160,
         "startChar": 45,
