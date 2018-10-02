@@ -48,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "32f3ef80_a642dd8a",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-10-02T10:16:51Z",
+      "side": 1,
+      "message": "Should we handle equals constraint?",
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a6e5f6c_20fd592b",
         "filename": "src/trace_processor/sched_slice_table.cc",
         "patchSetId": 7
