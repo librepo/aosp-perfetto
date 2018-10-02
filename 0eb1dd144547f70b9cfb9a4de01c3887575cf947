@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05c11bd5_1fd57c6c",
+        "filename": "src/profiling/memory/wire_protocol.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-02T11:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e33e6e2_921e9464",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "0eb1dd144547f70b9cfb9a4de01c3887575cf947",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ab5f8dd_e5d7fccc",
         "filename": "src/profiling/memory/wire_protocol.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b1501595_859257cf",
+        "filename": "src/profiling/memory/wire_protocol.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-02T11:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab5f8dd_e5d7fccc",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "0eb1dd144547f70b9cfb9a4de01c3887575cf947",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bb07b79_785ecd32",
         "filename": "src/profiling/memory/wire_protocol_unittest.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2018-10-02T09:53:18Z",
       "side": 1,
       "message": "maybe use a pattern where each octect is different (same below)",
+      "range": {
+        "startLine": 83,
+        "startChar": 31,
+        "endLine": 83,
+        "endChar": 46
+      },
+      "revId": "0eb1dd144547f70b9cfb9a4de01c3887575cf947",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e19470_379db36a",
+        "filename": "src/profiling/memory/wire_protocol_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-02T11:09:03Z",
+      "side": 1,
+      "message": "Hmm but this way it\u0027s easier to see the distinct parts of the metadata header, right?\n\nEverything that\u0027s 1 is the sequence number, 2 the size, etc.",
+      "parentUuid": "9bb07b79_785ecd32",
       "range": {
         "startLine": 83,
         "startChar": 31,
