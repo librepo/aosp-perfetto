@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "99ef4eb3_16b3a00e",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T12:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e710cd_c4074d55",
+      "range": {
+        "startLine": 243,
+        "startChar": 7,
+        "endLine": 243,
+        "endChar": 41
+      },
+      "revId": "2521ff7ef3e3d948d225389c096c2c3c75776b8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6552e843_e042f5b8",
         "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-28T10:08:35Z",
       "side": 1,
       "message": "Should this condition also(/instead) be a DCHECK?\nThis can happen if the user calls SetupConfig and doesn\u0027t check the return value which seems like a bug.",
+      "range": {
+        "startLine": 282,
+        "startChar": 13,
+        "endLine": 282,
+        "endChar": 36
+      },
+      "revId": "2521ff7ef3e3d948d225389c096c2c3c75776b8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "781256ae_b5810ca2",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T12:43:17Z",
+      "side": 1,
+      "message": "true, actually both of them should trigger a DCHECK",
+      "parentUuid": "6552e843_e042f5b8",
       "range": {
         "startLine": 282,
         "startChar": 13,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1266a93b_c96a3c4e",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T12:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12b027fc_3b1ec7f3",
+      "range": {
+        "startLine": 337,
+        "startChar": 13,
+        "endLine": 337,
+        "endChar": 19
+      },
+      "revId": "2521ff7ef3e3d948d225389c096c2c3c75776b8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d9746ef_b5e9fdca",
         "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-09-28T10:08:35Z",
       "side": 1,
       "message": "This seems like it could be a DCHECK as well, if we failed to AddDataSource we shouldn\u0027t StartDataSource.",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 17
+      },
+      "revId": "2521ff7ef3e3d948d225389c096c2c3c75776b8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83e5f57e_8cad9b9f",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T12:43:17Z",
+      "side": 1,
+      "message": "right, done",
+      "parentUuid": "2d9746ef_b5e9fdca",
       "range": {
         "startLine": 319,
         "startChar": 2,
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "bdb2ade1_8a821eb2",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T12:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19225cfc_13c29395",
+      "revId": "2521ff7ef3e3d948d225389c096c2c3c75776b8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6062fe7_a7b1e63d",
         "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
         "patchSetId": 2
@@ -122,6 +236,30 @@
       "writtenOn": "2018-09-28T10:08:35Z",
       "side": 1,
       "message": "Do we want to do this if ftrace-\u003eStartDataSource(this); fails?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "2521ff7ef3e3d948d225389c096c2c3c75776b8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "419e75a0_790fdc63",
+        "filename": "src/traced/probes/ftrace/ftrace_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T12:43:17Z",
+      "side": 1,
+      "message": "well spotted, not really",
+      "parentUuid": "a6062fe7_a7b1e63d",
       "range": {
         "startLine": 51,
         "startChar": 0,
@@ -154,6 +292,30 @@
       "revId": "2521ff7ef3e3d948d225389c096c2c3c75776b8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e684dff_c0ae973f",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T12:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "243a709c_3c6b2af2",
+      "range": {
+        "startLine": 204,
+        "startChar": 23,
+        "endLine": 204,
+        "endChar": 28
+      },
+      "revId": "2521ff7ef3e3d948d225389c096c2c3c75776b8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
