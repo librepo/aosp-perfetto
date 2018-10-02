@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "5931b4fd_d34e6303",
+        "filename": "src/profiling/memory/sampler.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-02T17:01:45Z",
+      "side": 1,
+      "message": "Ok, turns out there are (at least) two heap profilers in Chromium, but neither of them does this.\n\n//src/base/sampling_heap_profiler:\n\nAllocFn [1] passes size to PoissonAllocationSampler::RecordAlloc [2]. That adds it to g_accumulated_bytes (negative of our interval_to_next_sample_), and, if that is \u003c 0, calls DoRecordAlloc [3], again passing through size. None of these change size.\n\n\n[1] https://cs.chromium.org/chromium/src/base/sampling_heap_profiler/poisson_allocation_sampler.cc?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d138\n[2] https://cs.chromium.org/chromium/src/base/sampling_heap_profiler/poisson_allocation_sampler.cc?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d385\n[3] https://cs.chromium.org/chromium/src/base/sampling_heap_profiler/poisson_allocation_sampler.cc?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d398\n\n//src/components/services/heap_profiling/ essentially does the same thing, just that it scales it by sz_multiplier.",
+      "parentUuid": "e58380a5_bdf995d9",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "7297945c020d92cc3c4db9edf128bac6706bdfeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6567cfb_8e1ec692",
         "filename": "src/profiling/memory/sampler.h",
         "patchSetId": 22
