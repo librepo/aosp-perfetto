@@ -164,6 +164,30 @@
       "revId": "0eb1dd144547f70b9cfb9a4de01c3887575cf947",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d278ab_6959097e",
+        "filename": "src/profiling/memory/wire_protocol_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-02T13:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d73cf22_6e60a4e1",
+      "range": {
+        "startLine": 83,
+        "startChar": 31,
+        "endLine": 83,
+        "endChar": 46
+      },
+      "revId": "0eb1dd144547f70b9cfb9a4de01c3887575cf947",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
