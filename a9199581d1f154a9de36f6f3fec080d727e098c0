@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ba35aed_8d64fd66",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T16:20:49Z",
+      "side": 1,
+      "message": "why this send? not sure is necessary but at very least comment it if it is.",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 51
+      },
+      "revId": "a9199581d1f154a9de36f6f3fec080d727e098c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a04a9a8_48c77e03",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T16:20:49Z",
+      "side": 1,
+      "message": "add a comment of the semantic of rate? is 0 a valid value?",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "a9199581d1f154a9de36f6f3fec080d727e098c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
