@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e33e6e2_921e9464",
+        "filename": "src/profiling/memory/wire_protocol.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:53:18Z",
+      "side": 1,
+      "message": "maybe if/then/else given the clang optimization",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "0eb1dd144547f70b9cfb9a4de01c3887575cf947",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ab5f8dd_e5d7fccc",
+        "filename": "src/profiling/memory/wire_protocol.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:53:18Z",
+      "side": 1,
+      "message": "maybe do this in the beginning, so you don\u0027t forget next time you add a new case statement?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "0eb1dd144547f70b9cfb9a4de01c3887575cf947",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb07b79_785ecd32",
+        "filename": "src/profiling/memory/wire_protocol_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:53:18Z",
+      "side": 1,
+      "message": "maybe use a pattern where each octect is different (same below)",
+      "range": {
+        "startLine": 83,
+        "startChar": 31,
+        "endLine": 83,
+        "endChar": 46
+      },
+      "revId": "0eb1dd144547f70b9cfb9a4de01c3887575cf947",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
