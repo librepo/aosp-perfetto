@@ -140,6 +140,30 @@
       "revId": "0eb1dd144547f70b9cfb9a4de01c3887575cf947",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d73cf22_6e60a4e1",
+        "filename": "src/profiling/memory/wire_protocol_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T12:51:17Z",
+      "side": 1,
+      "message": "yeah given that bytes are atomic I usually do\nheader: A1A2A3A4\nseq: B1B2B3B4\n...",
+      "parentUuid": "18e19470_379db36a",
+      "range": {
+        "startLine": 83,
+        "startChar": 31,
+        "endLine": 83,
+        "endChar": 46
+      },
+      "revId": "0eb1dd144547f70b9cfb9a4de01c3887575cf947",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
