@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cd437a3_367590c7",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T14:00:14Z",
+      "side": 1,
+      "message": "Hmm you need a key to index the permalink, that\u0027s why it\u0027s generated here, otherwise you end up generating an empty key?",
+      "range": {
+        "startLine": 123,
+        "startChar": 3,
+        "endLine": 123,
+        "endChar": 76
+      },
+      "revId": "d3bc7ac6474a7c2f0c5c9d890a67854e77ed1350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dec27d0e_811d7984",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T14:00:14Z",
+      "side": 1,
+      "message": "same here I guess",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 74
+      },
+      "revId": "d3bc7ac6474a7c2f0c5c9d890a67854e77ed1350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
