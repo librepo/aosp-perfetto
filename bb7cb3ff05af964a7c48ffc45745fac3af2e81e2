@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df411731_b143348d",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-02T13:47:53Z",
+      "side": 1,
+      "message": "nit (here and elsewhere): The type of args is an interface, so semicolon should be used, just like you did for the reqTrackData method above. I wonder if there is a way to make tslint --fix handle this.",
+      "revId": "bb7cb3ff05af964a7c48ffc45745fac3af2e81e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
