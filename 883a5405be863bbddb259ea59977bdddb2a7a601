@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6adf9087_593ca6f3",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "put in the default: section?",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 53
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef2f5a52_8e4ef354",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "s/Find/Get/\nFrom the name I thought it was searching the bounds in the storage, which is not the case.",
+      "range": {
+        "startLine": 87,
+        "startChar": 30,
+        "endLine": 87,
+        "endChar": 34
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a6e5f6c_20fd592b",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "this instead is a proper Find :)",
+      "range": {
+        "startLine": 110,
+        "startChar": 30,
+        "endLine": 110,
+        "endChar": 34
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f73374e9_e72a0ed2",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "I think this will fail on 32 bit, because you can\u0027t implicitl cast a uint32_t to ptrdiff_t.\ntake a uint32_t here for consistenc and cast it below",
+      "range": {
+        "startLine": 129,
+        "startChar": 37,
+        "endLine": 129,
+        "endChar": 46
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "370612ec_7d748a27",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "this is beautifully readable, nice jobs with function names",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 69
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb8a2e3_56ea271e",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "!qc.constraints.empty() \u0026\u0026 HasOnlyTsConstraints(qc)",
+      "range": {
+        "startLine": 221,
+        "startChar": 29,
+        "endLine": 226,
+        "endChar": 3
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574ca5ff_eaaf5c6b",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "I think something is missing in this comment :)",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8089cac_7b14c8a1",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "there is very little point inlining these. You don\u0027t make any direct use of EOF in the .cc file (where the derived type would be known). In all the other cases, this would go still through vtable dispatch, so just move this and the others in the .cc file",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0bf1533_965575a4",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "add a comment saying that for desc_ queries this is the offset from max_idx_, not min_idx_",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad1e12b_3d1868cb",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "move the overloaded arg last?",
+      "range": {
+        "startLine": 123,
+        "startChar": 17,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f74dbaed_b699342b",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "I think the ALWAYS_INLINE are unnecessary here, this is a template defined in a header, hard to not be inline",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 22
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e97ad3_d78be28b",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "Dcheck maybe?",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db8e7beb_f8557e58",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "don\u0027t you need one also for doubles?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 21
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c258c7c_71f02596",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:11:54Z",
+      "side": 1,
+      "message": "ditto, remove this",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 22
+      },
+      "revId": "883a5405be863bbddb259ea59977bdddb2a7a601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
