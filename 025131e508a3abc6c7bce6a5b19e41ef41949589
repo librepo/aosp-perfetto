@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "187f729d_35f8afae",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:46:13Z",
+      "side": 1,
+      "message": "mabye in a separate CL let\u0027s remove the default arguments so we don\u0027t accidentally do a non-blocking send in tests?\nActually who is doing non-blocking sends at this point? Feels like (maybe in a different CL) we should get rid of that and make all sends blocking?\n\nAlso I\u0027d add a comment her ein the headers saying: don\u0027t pass kNonBlocking, is broken",
+      "range": {
+        "startLine": 193,
+        "startChar": 33,
+        "endLine": 193,
+        "endChar": 62
+      },
+      "revId": "025131e508a3abc6c7bce6a5b19e41ef41949589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15278b18_60c43bce",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:46:13Z",
+      "side": 1,
+      "message": "nit: make the in/output arg last",
+      "range": {
+        "startLine": 67,
+        "startChar": 18,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "025131e508a3abc6c7bce6a5b19e41ef41949589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2122e5e_8c9f88f4",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:46:13Z",
+      "side": 1,
+      "message": "Shift ? (as in array.shift())",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 11
+      },
+      "revId": "025131e508a3abc6c7bce6a5b19e41ef41949589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2175be3f_d3c66769",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:46:13Z",
+      "side": 1,
+      "message": "nit: ancillary",
+      "range": {
+        "startLine": 109,
+        "startChar": 21,
+        "endLine": 109,
+        "endChar": 31
+      },
+      "revId": "025131e508a3abc6c7bce6a5b19e41ef41949589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f16d1938_c2a8b97a",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:46:13Z",
+      "side": 1,
+      "message": "add a link to a bug",
+      "range": {
+        "startLine": 467,
+        "startChar": 10,
+        "endLine": 467,
+        "endChar": 11
+      },
+      "revId": "025131e508a3abc6c7bce6a5b19e41ef41949589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed314a50_524fde9c",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:46:13Z",
+      "side": 1,
+      "message": "just add on top of this .cc a \nconstexpr auto kBlocking \u003d UnixSocket::BlockingMode::kBlocking;\nso all these lines are more compact",
+      "range": {
+        "startLine": 118,
+        "startChar": 37,
+        "endLine": 118,
+        "endChar": 72
+      },
+      "revId": "025131e508a3abc6c7bce6a5b19e41ef41949589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db7ac80d_984451ff",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:46:13Z",
+      "side": 1,
+      "message": "_EQ(\u0026hello[1]) ?",
+      "range": {
+        "startLine": 643,
+        "startChar": 9,
+        "endLine": 643,
+        "endChar": 33
+      },
+      "revId": "025131e508a3abc6c7bce6a5b19e41ef41949589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fdd06f5_bf638599",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:46:13Z",
+      "side": 1,
+      "message": "also expect_EQ(hdr.msg_iov[1], \u0026world[0]) ?",
+      "range": {
+        "startLine": 644,
+        "startChar": 29,
+        "endLine": 644,
+        "endChar": 30
+      },
+      "revId": "025131e508a3abc6c7bce6a5b19e41ef41949589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc41bbee_54f75c6c",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:46:13Z",
+      "side": 1,
+      "message": "assert that you actually read one byte here?",
+      "range": {
+        "startLine": 749,
+        "startChar": 50,
+        "endLine": 749,
+        "endChar": 52
+      },
+      "revId": "025131e508a3abc6c7bce6a5b19e41ef41949589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd352c58_97793fab",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-02T09:46:13Z",
+      "side": 1,
+      "message": "interrupt send?",
+      "range": {
+        "startLine": 750,
+        "startChar": 55,
+        "endLine": 750,
+        "endChar": 69
+      },
+      "revId": "025131e508a3abc6c7bce6a5b19e41ef41949589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
