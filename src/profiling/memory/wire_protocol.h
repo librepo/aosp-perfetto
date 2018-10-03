@@ -80,9 +80,6 @@ struct FreePageEntry {
 };
 
 struct ClientConfiguration {
-  // On average, sample one allocation every rate bytes,
-  // If rate == 1, sample every allocation.
-  // Must be >= 1.
   double rate;
 };
 
