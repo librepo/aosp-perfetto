@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "442cc1dc_d17d57a9",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-03T12:12:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd7687b_dd5b3cc7",
+      "range": {
+        "startLine": 77,
+        "startChar": 75,
+        "endLine": 77,
+        "endChar": 76
+      },
+      "revId": "b0e43d04cf7a88198112211349124e6d5fb9a009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0b0b5f0_3a5d67f9",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 5
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "31618a06_30bb889e",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-03T12:12:28Z",
+      "side": 1,
+      "message": "This gets called on initialization, so it can use malloc.",
+      "parentUuid": "ea4d3ff8_c87a7dec",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "b0e43d04cf7a88198112211349124e6d5fb9a009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db53da09_c631f926",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-03T12:12:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0b0b5f0_3a5d67f9",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 12
+      },
+      "revId": "b0e43d04cf7a88198112211349124e6d5fb9a009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48f6cab8_d1f7d736",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "b0e43d04cf7a88198112211349124e6d5fb9a009",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc62bdaf_c7ab6cfe",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-03T12:12:28Z",
+      "side": 1,
+      "message": "fgets() reads in at most one less than size characters from stream\n       and stores them into the buffer pointed to by s.  Reading stops after\n       an EOF or a newline.  If a newline is read, it is stored into the\n       buffer.  A terminating null byte (\u0027\\0\u0027) is stored after the last\n       character in the buffer.",
+      "parentUuid": "48f6cab8_d1f7d736",
+      "range": {
+        "startLine": 85,
+        "startChar": 48,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "b0e43d04cf7a88198112211349124e6d5fb9a009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ef5b06d6_99888d44",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-03T12:12:28Z",
+      "side": 1,
+      "message": "What do you mean? This gets passed through to the sampler.",
+      "parentUuid": "44046681_42dc4ce0",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 18
+      },
+      "revId": "b0e43d04cf7a88198112211349124e6d5fb9a009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5db58c4b_d8226916",
         "filename": "src/profiling/memory/client.h",
         "patchSetId": 5
@@ -131,6 +251,24 @@
       "revId": "b0e43d04cf7a88198112211349124e6d5fb9a009",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6e9df07_f5758e36",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-03T12:12:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5db58c4b_d8226916",
+      "revId": "b0e43d04cf7a88198112211349124e6d5fb9a009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
