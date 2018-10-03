@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ce2e0a92_81b2a26d",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-03T17:44:02Z",
+      "side": 1,
+      "message": "Actually turned out I could access the canvas through ctx.canvas, I don\u0027t need to storing dom. Only storing attrs still.",
+      "parentUuid": "2d57a956_3aa24e5d",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 23
+      },
+      "revId": "13154f5b7dee1f504d3ec8805598ccc39e2e8d42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be3801fc_50ca43ab",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "be3801fc_50ca43ab",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "13154f5b7dee1f504d3ec8805598ccc39e2e8d42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf085133_3387cc58",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-03T17:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a78d8d88_5bb6a1c2",
       "range": {
         "startLine": 94,
         "startChar": 33,
@@ -190,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "98631d31_1480a459",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-03T17:44:02Z",
+      "side": 1,
+      "message": "I made canvasOverdrawFactor dynamic and thought I\u0027m done, but then I realized I need to add/remove the scroll event listeners. Actually shelving fixing that bug for another CL.",
+      "parentUuid": "417c3872_54100259",
+      "range": {
+        "startLine": 162,
+        "startChar": 45,
+        "endLine": 162,
+        "endChar": 59
+      },
+      "revId": "13154f5b7dee1f504d3ec8805598ccc39e2e8d42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c11623b_802fdd9a",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 1
@@ -234,6 +306,30 @@
       "revId": "13154f5b7dee1f504d3ec8805598ccc39e2e8d42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b57bcf43_64a6f226",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-03T17:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75b27a01_41f928e0",
+      "range": {
+        "startLine": 212,
+        "startChar": 27,
+        "endLine": 212,
+        "endChar": 56
+      },
+      "revId": "13154f5b7dee1f504d3ec8805598ccc39e2e8d42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
