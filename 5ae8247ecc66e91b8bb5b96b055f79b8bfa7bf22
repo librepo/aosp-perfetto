@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae3beb9d_58542627",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:07:20Z",
+      "side": 1,
+      "message": "at this point we could probably refactor out a resetTraceState() with the common bits of these two",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 4
+      },
+      "revId": "5ae8247ecc66e91b8bb5b96b055f79b8bfa7bf22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eab9b061_101a366e",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:07:20Z",
+      "side": 1,
+      "message": "what I would say here is more \"why this exists\".\nSomething like: When we are on the frontend side, we don\u0027t really want to execute the actions above, we just want to serialize them and marshal their arguments, send them over to the controller side and have them being executed there. This piece of magic takes care of turning each action into a function that returns the marshaled args.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 51
+      },
+      "revId": "5ae8247ecc66e91b8bb5b96b055f79b8bfa7bf22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
