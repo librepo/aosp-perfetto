@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bf61192_5350b34d",
+        "filename": "BUILD.gn",
+        "patchSetId": 26
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "In order to minimize binary and memory impact, I\u0027d consider having one libheapprofd which contains client+daemon code, and have the daemon just call \"heapprofd_Main\", in the same way we do for traced.\nOtherwise you\u0027ll have the same translation units built twice.",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 3
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "522a8afb_e0ba7568",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "did you check this with cferris/enh?",
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d579d31a_61bb96b3",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "are you using this?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa45ee9e_a140574e",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "are you using this?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15a38dc2_34890b2e",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "ideally this should be in a header used by both client and daemon. Add a todo at least",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a46bb86_b0782735",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "I\u0027d probably add the _ here, so you HEAPPROFD_ADD_PREFIX(malloc) not (_malloc)",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc20cbe_f28e0b0b",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "can you just add \nextern \"C\" __attribute__((visibility(\"default\")))\nto HEAPPROFD_PREFIX?\n\nmaybe call that HEAPROFD_API at that point or something similar",
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89222a87_421fb9cf",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "just use extern \"C\" (see comment above)",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dc753da_5f192b48",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "this and g_dispatch should be std::atomic pointers",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab0c88f_186b185c",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "you need some linearity guarantee here. You want to make sure that other threads can see the g_client pointer only after all the writes of the ctor have been committed. \nI think that there are two ways to achieve this\n\n1) make this a release-store and all other acceses to g_client below and acquire-load\n2) Do:\n\nClient* cli \u003d new perfetto::Client(...)\n__sync_synchronize();\ng_client \u003d cli;\n\nat that point other threads will either see a nullptr or see a pointer that points to initialized memory",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 10
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a1be510_5c140a79",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "I am not sure you\u0027ll ever be able to do this safely w.r.t. races.\nIMHO the only thing you can do is .Shutdown() the client, so its ops become noops, but I suspect you can\u0027t remove that in a safe way. \nYou can\u0027t prevent that a thread is in a state where it did read the g_Client ptr and is about to access it, while you do this delete here.\nThe only way to do this is to lock accesses to g_client and its alls behind a mutex, but I don\u0027t think you want to do that.\n\nYou need a thread-safe Shutdown() method on the Client class",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b225a23_65e144b9",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "all these should be load(memory_order_relaxed) and g_dispatch should be a std::atomic",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 121,
+        "endChar": 19
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dedb0ffa_b25273c6",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 26
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T08:50:02Z",
+      "side": 1,
+      "message": "make the args a list, like:\nadditional_args \u003d {\n    \"heapprofd_client\": [\n        (\"include_dirs\", [\"bionic/libc\"]),\n    ],\n}",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 214,
+        "endChar": 23
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
