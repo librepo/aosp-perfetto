@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "e66ebcf4_dac7c91c",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T12:18:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc62bdaf_c7ab6cfe",
+      "range": {
+        "startLine": 85,
+        "startChar": 48,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "b0e43d04cf7a88198112211349124e6d5fb9a009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44046681_42dc4ce0",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 5
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "What do you mean? This gets passed through to the sampler.",
       "parentUuid": "44046681_42dc4ce0",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 18
+      },
+      "revId": "b0e43d04cf7a88198112211349124e6d5fb9a009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81640d32_1f796e73",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-03T12:18:48Z",
+      "side": 1,
+      "message": "ah ok, for a moment I thought that oyu had another key_create in the sampler. nvm",
+      "parentUuid": "ef5b06d6_99888d44",
       "range": {
         "startLine": 168,
         "startChar": 6,
