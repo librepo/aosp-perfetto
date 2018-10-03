@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2d57a956_3aa24e5d",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-03T17:07:25Z",
+      "side": 1,
+      "message": "I\u0027m not currently holding on to the dom element at all, but I could, and that would make the other method signature simpler as you mentioned in other comments. I\u0027ll do that.\n\nI need both attrs.doesScroll and attrs.panels in renderCanvas.",
+      "parentUuid": "80979786_9673bf57",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 23
+      },
+      "revId": "13154f5b7dee1f504d3ec8805598ccc39e2e8d42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be3801fc_50ca43ab",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a78d8d88_5bb6a1c2",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-03T17:07:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be3801fc_50ca43ab",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "13154f5b7dee1f504d3ec8805598ccc39e2e8d42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98f211d4_169c6f5e",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-10-03T16:53:15Z",
       "side": 1,
       "message": "I think we always call these two methods together, could we combine them?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 38
+      },
+      "revId": "13154f5b7dee1f504d3ec8805598ccc39e2e8d42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f8fa886_08fa7b69",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-03T17:07:25Z",
+      "side": 1,
+      "message": "There\u0027s one place where it\u0027s not called together: In the onscroll listener. updateCanvasDimensions is quite a bit heavier that reposition, so I don\u0027t want to call updateCanvasDimensions in onscroll.",
+      "parentUuid": "98f211d4_169c6f5e",
       "range": {
         "startLine": 156,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "417c3872_54100259",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-03T17:07:25Z",
+      "side": 1,
+      "message": "Ack. You\u0027re right - dynamic switching between scrolling/non-scrolling is still a bug. Will fix in a separate CL.",
+      "parentUuid": "87646f41_6789ea6b",
+      "range": {
+        "startLine": 162,
+        "startChar": 45,
+        "endLine": 162,
+        "endChar": 59
+      },
+      "revId": "13154f5b7dee1f504d3ec8805598ccc39e2e8d42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c11623b_802fdd9a",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2018-10-03T16:53:15Z",
       "side": 1,
       "message": "Could this one also be dom (as opposed to vnodeDom)? That would make this more like the other methods that just take dom.",
+      "range": {
+        "startLine": 212,
+        "startChar": 27,
+        "endLine": 212,
+        "endChar": 56
+      },
+      "revId": "13154f5b7dee1f504d3ec8805598ccc39e2e8d42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75b27a01_41f928e0",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-03T17:07:25Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "5c11623b_802fdd9a",
       "range": {
         "startLine": 212,
         "startChar": 27,
