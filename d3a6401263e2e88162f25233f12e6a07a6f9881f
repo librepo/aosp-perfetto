@@ -22,6 +22,30 @@
       "revId": "d3a6401263e2e88162f25233f12e6a07a6f9881f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb05c836_888401c0",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T10:09:26Z",
+      "side": 1,
+      "message": "Oh, sorry about that.",
+      "parentUuid": "daf00ea9_d77bce71",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 19
+      },
+      "revId": "d3a6401263e2e88162f25233f12e6a07a6f9881f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "12a9d82f6dba7ca9dbb882961d9750a4220f656d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b256676_b7a48421",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T10:09:26Z",
+      "side": 1,
+      "message": "Or a socket for instance (which you can also write(2) to). Done in next PS.",
+      "parentUuid": "24b7e3b9_fa6ca596",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "12a9d82f6dba7ca9dbb882961d9750a4220f656d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
