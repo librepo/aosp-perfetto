@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24b7e3b9_fa6ca596",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-04T10:06:29Z",
+      "side": 1,
+      "message": "if (wr \u003d\u003d 0) \n  break\n\nit should never happen but i suspect can happen if we ever write to some special block device that does custom handling",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "12a9d82f6dba7ca9dbb882961d9750a4220f656d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
