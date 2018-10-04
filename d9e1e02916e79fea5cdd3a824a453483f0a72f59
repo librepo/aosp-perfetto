@@ -91,6 +91,29 @@
       "revId": "d9e1e02916e79fea5cdd3a824a453483f0a72f59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec78720_2900aa81",
+        "filename": "src/base/event.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T17:29:24Z",
+      "side": 1,
+      "message": "Maybe drain as much as possible and not just 16 bytes here? Also the event.h file should document that the implementation might wake up once for a sequence of Notify calls.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 60
+      },
+      "revId": "d9e1e02916e79fea5cdd3a824a453483f0a72f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
