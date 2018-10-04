@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "917e36b7_2c94fa63",
+        "filename": "BUILD.gn",
+        "patchSetId": 26
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "The problem with this is that it will duplicate the code of the daemon as it will be built for arm and aarch64. If we go down this route we need a library for the shared code, not for all code.\n\nAdded TODO to investigate impact of this.",
+      "parentUuid": "6bf61192_5350b34d",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 3
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "522a8afb_e0ba7568",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 26
@@ -39,6 +63,24 @@
       "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26aae52e_87ed67b7",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "I CC-ed and emailed Chris to check this.",
+      "parentUuid": "522a8afb_e0ba7568",
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "a56e0222_8777e96b",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d579d31a_61bb96b3",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa45ee9e_a140574e",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 26
@@ -85,6 +151,30 @@
       "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a02d80ae_75a4fb0b",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa45ee9e_a140574e",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "59e8842f_873401f8",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15a38dc2_34890b2e",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a46bb86_b0782735",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 26
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "53fdec46_0f787018",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "That makes it pretty awkward to supply -DHEAPPROFD_PREFIX\u003dmalloc_debug_ or similar.",
+      "parentUuid": "9a46bb86_b0782735",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcc20cbe_f28e0b0b",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 26
@@ -148,6 +286,24 @@
       "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "859e3d7b_1cb3ab0d",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "I don\u0027t see how that will add to readability. The way it is now it  is obvious the the block between the two pragmas is exported as C functions, and the rest isn\u0027t.\n\n__BEGIN_DECLS is about consistency with malloc hooks and malloc debug, but I do not have strong opinions on this.",
+      "parentUuid": "dcc20cbe_f28e0b0b",
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "42ccad73_342d7336",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89222a87_421fb9cf",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dc753da_5f192b48",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 26
@@ -194,6 +374,30 @@
       "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12b7922_6b96ce15",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc753da_5f192b48",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "c57fb24c_298d3276",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bab0c88f_186b185c",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 10
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a1be510_5c140a79",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 26
@@ -240,6 +468,30 @@
       "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480abcad_608ae132",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a1be510_5c140a79",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -266,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "f299c839_4ca4c06e",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b225a23_65e144b9",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 121,
+        "endChar": 19
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dedb0ffa_b25273c6",
         "filename": "tools/gen_android_bp",
         "patchSetId": 26
@@ -286,6 +562,30 @@
       "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "651e577d_bb69aca2",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 26
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T11:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dedb0ffa_b25273c6",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 214,
+        "endChar": 23
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
