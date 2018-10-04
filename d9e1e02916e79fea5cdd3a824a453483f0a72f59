@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1026cac6_33c44fb5",
+        "filename": "include/perfetto/base/event.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T14:22:55Z",
+      "side": 1,
+      "message": "Clarify which threads this can be called from?",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "d9e1e02916e79fea5cdd3a824a453483f0a72f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "205228fd_cbb0d5b3",
+        "filename": "src/base/event.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T14:22:55Z",
+      "side": 1,
+      "message": "PERFETTO_EINTR",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 56
+      },
+      "revId": "d9e1e02916e79fea5cdd3a824a453483f0a72f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eaca1c6_4e8f8fd6",
+        "filename": "src/base/event.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T14:22:55Z",
+      "side": 1,
+      "message": "PERFETTO_EINTR",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "d9e1e02916e79fea5cdd3a824a453483f0a72f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71f2dc59_31fa95a6",
+        "filename": "src/base/event.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T14:22:55Z",
+      "side": 1,
+      "message": "If this happens, we just drop the notify, correct?\n\nWon\u0027t this lead to all sort of weird behaviour?\n\nAFAICT this should never™ happen once you do the EINTR mentioned earlier, maybe clarify that in a comment and DCHECK?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "d9e1e02916e79fea5cdd3a824a453483f0a72f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
