@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2ea15d6f_7968b9ca",
+        "filename": "include/perfetto/base/event.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-04T19:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1026cac6_33c44fb5",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "d9e1e02916e79fea5cdd3a824a453483f0a72f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "205228fd_cbb0d5b3",
         "filename": "src/base/event.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-04T14:22:55Z",
       "side": 1,
       "message": "PERFETTO_EINTR",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 56
+      },
+      "revId": "d9e1e02916e79fea5cdd3a824a453483f0a72f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b19db4_f0a415f8",
+        "filename": "src/base/event.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-04T19:58:43Z",
+      "side": 1,
+      "message": "it\u0027s non blocking",
+      "parentUuid": "205228fd_cbb0d5b3",
       "range": {
         "startLine": 57,
         "startChar": 16,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "36dfac03_c7e0fbd3",
+        "filename": "src/base/event.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-04T19:58:43Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "9eaca1c6_4e8f8fd6",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "d9e1e02916e79fea5cdd3a824a453483f0a72f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71f2dc59_31fa95a6",
         "filename": "src/base/event.cc",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8edf928f_3e8e39ef",
+        "filename": "src/base/event.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-04T19:58:43Z",
+      "side": 1,
+      "message": "It can happen if something closes the FD.\nAck for DCHECK",
+      "parentUuid": "71f2dc59_31fa95a6",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "d9e1e02916e79fea5cdd3a824a453483f0a72f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ec78720_2900aa81",
         "filename": "src/base/event.cc",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2018-10-04T17:29:24Z",
       "side": 1,
       "message": "Maybe drain as much as possible and not just 16 bytes here? Also the event.h file should document that the implementation might wake up once for a sequence of Notify calls.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 60
+      },
+      "revId": "d9e1e02916e79fea5cdd3a824a453483f0a72f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75952073_7f3da21e",
+        "filename": "src/base/event.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-04T19:58:43Z",
+      "side": 1,
+      "message": "\u003e Maybe drain as much as possible and not just 16 bytes here? \nnot going to change this, this is has been used by our task runners for ages, too risky.\nThe reality is that in any case this must be used together with select, so the caller has not other option than Clear()-ing until select stops complaining. And, like waitable_event, this can have spurious wakeups. \nFixed comment",
+      "parentUuid": "4ec78720_2900aa81",
       "range": {
         "startLine": 73,
         "startChar": 2,
