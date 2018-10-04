@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3099b906_4a6eaa03",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T23:47:45Z",
+      "side": 1,
+      "message": "Can you also add for each function if its expected to be blocking or non-blocking so I know if I have to queue-then-call or just call them?",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d435da0_1681bdc0",
         "filename": "include/perfetto/public/consumer_api.h",
         "patchSetId": 3
@@ -31,6 +48,47 @@
       "side": 1,
       "message": "Only one (regardless of the session parallelism).\nWe need one thread in order to do all our async calls to the IPC back and forth.\nWe could in theory share it (we don\u0027t do any blocking calls on that thread) but that would make the API way more complex, because we\u0027d need to expose you our TaskRunner (sort of a looper) and we\u0027d have to share that.\nThat thread is going to be idle 99% of the times and just be woken up by state changes.",
       "parentUuid": "0d435da0_1681bdc0",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee9d719_a5df9c91",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T23:47:45Z",
+      "side": 1,
+      "message": "Discussed offline, lets stick with a background thread for now.",
+      "parentUuid": "931c89c5_f541dbf1",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "418d98c9_4786968e",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T23:47:45Z",
+      "side": 1,
+      "message": "If I understand correctly , then traced-\u003eiorapd is zero-copy via the memfd? Once it is \u0027kTraceEnded\u0027 then I can access all data immediately, there is no blocking?",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 30
+      },
       "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -84,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "5b2391cd_e397a3c8",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T23:47:45Z",
+      "side": 1,
+      "message": "\u003e If we do that at StartTracing() time that would create back activation latency problems.\n\nThat makes sense if it was just \"StartTracing()\" without first \"Enable()\" . Why is it adding latency for a hypothetical (\"Enable() StartTracing() StopTracing() StartTracing()\") ?\n\nI suppose we could just immediately call Destroy, then Enable after we processed the trace but it could add some latency if activities kept launching one after the other? Maybe its not a problem, do you have gut feeling on appx #ms overhead?",
+      "parentUuid": "d3bc07e7_84061051",
+      "range": {
+        "startLine": 74,
+        "startChar": 24,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "903926af_2545326a",
         "filename": "include/perfetto/public/consumer_api.h",
         "patchSetId": 3
@@ -113,6 +195,24 @@
       "side": 1,
       "message": "You can do both, wait until the trace is captured (or something fails).\nSynchronous blocking: just pass a wait_ms time \u003e 0 to ReadTrace, it will block until the trace is available (or the timeout is reached).\nAsync: You can poll() the handle (it\u0027s an eventfd) and it will notified when the trace is ended or failed",
       "parentUuid": "903926af_2545326a",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1978efb1_f9661f27",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T23:47:45Z",
+      "side": 1,
+      "message": "Discussed offline, we can modify this very simply:\n\nAll state transitions get callbacks (no eventfd). Trying to read buffers immediately fails unless state is in the \u0027buffers are ready\u0027 mode, then it\u0027s ok. Make Poll+Read calls non-blocking.\n\nIn iorapd layer we will queue anyway so the consumer background thread in perfetto will not get blocked.",
+      "parentUuid": "8a8529a8_7e70b56b",
       "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -283,6 +383,46 @@
     },
     {
       "key": {
+        "uuid": "9856d61b_ca7fc270",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T23:47:45Z",
+      "side": 1,
+      "message": "unless you want us to destroy this every time we collect a trace (and then create a new session) , it could be good to reuse sessions again.\n\nIn that case it should also have a way to clear the memfd (for example PerfettoConsumer_DiscardTrace -\u003e MADVISE_DONTNEED) so we aren\u0027t paying memory for it until the next subsequent trace.\n----------------------------------------------------------------------------\n\nIf we have to create new traces every time, that might be ok although I was really imagining that to be the rare case (like set up a pool which rarely changes in size), IIUC the way it is now we\u0027d have to destroy/create sessions nonstop.",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b6d67e7_c9baeb01",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T23:47:45Z",
+      "side": 1,
+      "message": "Minor debugging point:\n\nMaybe needs a counter or a way to set a custom name? Too bad there doesn\u0027t appear to be a way to rename these after the fact AFAIK?\n\nIt would\u0027ve been nice for readability to have the name perfetto_trace_$Package_name but I suppose that\u0027s something I\u0027ll have to add to dumpsys instead of relying on /proc/$pid/maps.",
+      "range": {
+        "startLine": 134,
+        "startChar": 34,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afa9ca97_1ff5f5ae",
         "filename": "src/tracing/api_impl/consumer_api.cc",
         "patchSetId": 3
@@ -315,6 +455,24 @@
       "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983cc832_834cb95e",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T23:47:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db15b360_7a025920",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
