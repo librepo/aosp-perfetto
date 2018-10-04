@@ -22,6 +22,30 @@
       "revId": "643b9dac07e6655bd75777262d6ce724e8582f9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a23759b9_e4b62eb9",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-04T14:32:31Z",
+      "side": 1,
+      "message": "We don\u0027t want to replace the whole state though (for example we shouldn\u0027t kill any config editor ui changes you have made). I think eventually we don\u0027t really want to clear anything here, we want keep both traces loaded and have some ui for switching between them/adding tracks from both to the same view etc.",
+      "parentUuid": "36c6c69b_32069608",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "643b9dac07e6655bd75777262d6ce724e8582f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
