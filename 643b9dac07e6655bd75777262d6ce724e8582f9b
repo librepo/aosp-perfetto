@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36c6c69b_32069608",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-04T14:27:01Z",
+      "side": 1,
+      "message": "thinking more, shouldn\u0027t this be just createEmptyState ?\nThis might be harder to maintain as we add more state things.",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "643b9dac07e6655bd75777262d6ce724e8582f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
