@@ -1,0 +1,9 @@
+Code-Review+2: Deepanjan Roy <dproy@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Verified+1: Hector Dearman <hjd@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Primiano Tucci <primiano@google.com>
+Submitted-at: Thu, 04 Oct 2018 21:48:43 +0000
+Reviewed-on: https://android-review.googlesource.com/778394
+Project: platform/external/perfetto
+Branch: refs/heads/master
