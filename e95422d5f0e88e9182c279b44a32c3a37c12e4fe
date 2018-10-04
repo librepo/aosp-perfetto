@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d435da0_1681bdc0",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T20:45:50Z",
+      "side": 1,
+      "message": "Does this spawn any threads under the hood I have to worry about?",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfe9a43f_d79dd63d",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T20:45:50Z",
+      "side": 1,
+      "message": "Does this handle multiple concurrent EnableTracings?\n\nI think from a theoretical standpoint we would:\n\n  1) Connect to perfetto once with one config.\n  2) Each time an activity starts up, enable tracing.\n  3) When the activity stops, disable tracing.\n\n2/3 can interleave",
+      "range": {
+        "startLine": 74,
+        "startChar": 24,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "903926af_2545326a",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T20:45:50Z",
+      "side": 1,
+      "message": "Is there some way to wait until state changes (e.g. synchronous blocking call or async callback)?",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "effe32bd_484a18fb",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T20:45:50Z",
+      "side": 1,
+      "message": "The state can also be part of the TraceBuffer?",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bb1b608_6540fa20",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T20:45:50Z",
+      "side": 1,
+      "message": "How to enter these two modes?\n\n(in a real scenario I\u0027d need to have a way to \u0027interrupt\u0027 a blocking call, e.g. to abort and shutdown: this could be easily done with select with an extra pipe fd).",
+      "range": {
+        "startLine": 91,
+        "startChar": 31,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46c453e4_f274ba97",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T20:45:50Z",
+      "side": 1,
+      "message": "tracing",
+      "range": {
+        "startLine": 95,
+        "startChar": 68,
+        "endLine": 95,
+        "endChar": 74
+      },
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788c61ec_5ca9d16e",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T20:45:50Z",
+      "side": 1,
+      "message": "What does this function do that the regular file descriptor doesn\u0027t do already?",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
