@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1d9d80f_ddc0f350",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-04T10:13:09Z",
+      "side": 1,
+      "message": "can this just be a std::array\u003ckMaxCpus]\nunordered_map is way slower than an array",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 85,
+        "endChar": 20
+      },
+      "revId": "46dae5dc501854ef9941da4e61fa9533cf49f8aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d369f01_ac52c0e9",
+        "filename": "src/trace_processor/sched_tracker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-04T10:13:09Z",
+      "side": 1,
+      "message": "/*cpu*/",
+      "range": {
+        "startLine": 85,
+        "startChar": 29,
+        "endLine": 85,
+        "endChar": 30
+      },
+      "revId": "46dae5dc501854ef9941da4e61fa9533cf49f8aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8e0528c_aab8eb3c",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-04T10:13:09Z",
+      "side": 1,
+      "message": "I\u0027d probably keep duration here and pass 0 in the call site",
+      "range": {
+        "startLine": 83,
+        "startChar": 74,
+        "endLine": 83,
+        "endChar": 75
+      },
+      "revId": "46dae5dc501854ef9941da4e61fa9533cf49f8aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9beb82a8_84fc28e4",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-04T10:13:09Z",
+      "side": 1,
+      "message": "set_slice_duration",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "46dae5dc501854ef9941da4e61fa9533cf49f8aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ecf089_3ce9e104",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-04T10:13:09Z",
+      "side": 1,
+      "message": "set_counter_delta",
+      "range": {
+        "startLine": 174,
+        "startChar": 9,
+        "endLine": 174,
+        "endChar": 23
+      },
+      "revId": "46dae5dc501854ef9941da4e61fa9533cf49f8aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
