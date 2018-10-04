@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "291f5cb4_e202e910",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-04T20:47:05Z",
+      "side": 1,
+      "message": "Should we Notify here?",
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69ef5588_adcb65c3",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-04T20:47:05Z",
+      "side": 1,
+      "message": "Dito here.",
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17bc679f_fa17afe0",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-04T20:47:05Z",
+      "side": 1,
+      "message": "This looks like we\u0027re trying to make sure we destroy endpoint on the task runner thread, but aren\u0027t we already on the task_runner thread in all callers of DestroyConnection?",
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e45b6ec_bee9829e",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-04T20:47:05Z",
+      "side": 1,
+      "message": "Bit confused about this even after the comment, after the std::move(*event) below isn\u0027t this event reset already? It doesn\u0027t seem to be captured/used by the PostTask",
+      "range": {
+        "startLine": 286,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 30
+      },
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "385d25b4_066fc15b",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-04T20:47:05Z",
+      "side": 1,
+      "message": "Should this be behind the lock? TracingController::Destroy could touch sessions_ while we are accessing it here.",
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29a7b41d_142fe527",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-04T20:47:05Z",
+      "side": 1,
+      "message": "Should this be behind the lock? TracingController::Destroy could be called at the same time which could invalidate |it| between here and it-\u003esecond-\u003eStartTracing();",
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "222a7531_5063539f",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-04T20:47:05Z",
+      "side": 1,
+      "message": "Should we return here?",
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

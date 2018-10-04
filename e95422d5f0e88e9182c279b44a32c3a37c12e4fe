@@ -136,6 +136,29 @@
       "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6410ac94_9c6549d1",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-04T20:47:05Z",
+      "side": 1,
+      "message": "How come this one is shared_ptr? It looks like TracingSession ctor is the only user and they seem to take a copy.",
+      "range": {
+        "startLine": 270,
+        "startChar": 7,
+        "endLine": 270,
+        "endChar": 17
+      },
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
