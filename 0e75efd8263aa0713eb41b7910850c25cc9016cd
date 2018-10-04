@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "093c6721_8b5d9f8e",
+        "filename": "BUILD.gn",
+        "patchSetId": 26
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-04T12:39:20Z",
+      "side": 1,
+      "message": "Also if you check src/profiling/memory/BUILD.gn, the only code shared by client and server is wire_protocol\n\nhttps://android.googlesource.com/platform/external/perfetto/+/c6c6b778a6538a9ff7ee1ab8be255aec6768cf2a/src/profiling/memory/BUILD.gn",
+      "parentUuid": "917e36b7_2c94fa63",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 3
+      },
+      "revId": "0e75efd8263aa0713eb41b7910850c25cc9016cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "522a8afb_e0ba7568",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 26
