@@ -139,6 +139,23 @@
     },
     {
       "key": {
+        "uuid": "afa9ca97_1ff5f5ae",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-04T20:56:16Z",
+      "side": 1,
+      "message": "How many threads exactly are there here? I would like to keep the client side as simple as possible, more threading will be more complexity. I\u0027m not sure if any parts of iorapd should be a blackbox.",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6410ac94_9c6549d1",
         "filename": "src/tracing/api_impl/consumer_api.cc",
         "patchSetId": 3
