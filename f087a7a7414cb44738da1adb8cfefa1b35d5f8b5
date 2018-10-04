@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69c7dee4_1105cbd3",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-04T14:36:30Z",
+      "side": 1,
+      "message": "Could we use generic types here to get rid of the any? Would this work? \n\nsetConfigControl\u003cC extends keyof ConfigEditorConfig\u003e(\n  state: StateDraft,\n  args: {name: C; value: ConfigEditorConfig[C];}): void\n\n\nI\u0027m following https://www.typescriptlang.org/docs/handbook/advanced-types.html#index-types",
+      "range": {
+        "startLine": 185,
+        "startChar": 19,
+        "endLine": 185,
+        "endChar": 25
+      },
+      "revId": "f087a7a7414cb44738da1adb8cfefa1b35d5f8b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e305bb32_62041762",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-04T14:36:30Z",
+      "side": 1,
+      "message": "Would ConfigEditorState be better since the ConfigController has no internal state anyway?",
+      "revId": "f087a7a7414cb44738da1adb8cfefa1b35d5f8b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c6bc167_f7391c2b",
+        "filename": "ui/src/controller/config_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-04T14:36:30Z",
+      "side": 1,
+      "message": "Add a TODO here that this shouldn\u0027t be \u0027TrackData\u0027 once we unify the datastores?",
+      "range": {
+        "startLine": 130,
+        "startChar": 22,
+        "endLine": 130,
+        "endChar": 31
+      },
+      "revId": "f087a7a7414cb44738da1adb8cfefa1b35d5f8b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "120fa647_20881758",
+        "filename": "ui/src/controller/config_controller_jsdomtest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-04T14:36:30Z",
+      "side": 1,
+      "message": "Tangential comment: Is there any chance this could be something like \"calls[0].args[0]\"? I know if differs from the python implementation, but I forget every time what the second index is.",
+      "range": {
+        "startLine": 97,
+        "startChar": 14,
+        "endLine": 97,
+        "endChar": 23
+      },
+      "revId": "f087a7a7414cb44738da1adb8cfefa1b35d5f8b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
