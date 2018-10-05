@@ -15,7 +15,14 @@
 deploy:
 	gcloud app deploy app.yaml --project perfetto-ci
 
-test:
-	dev_appserver.py .
 
-.PHONY: deploy test
+testdeploy:
+	gcloud app deploy app.yaml --project perfetto-ci --version testing --no-promote
+
+test:
+	dev_appserver.py \
+		--appidentity_email_address appengine-testing-devserver@perfetto-ci.iam.gserviceaccount.com \
+		--appidentity_private_key_path ~/Downloads/perfetto-devappserver.pem \
+		app.yaml
+
+.PHONY: deploy test testdeploy
