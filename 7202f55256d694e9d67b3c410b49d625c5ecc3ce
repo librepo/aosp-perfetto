@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e8bed4e_6bbc2abb",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-05T15:21:26Z",
+      "side": 1,
+      "message": "shoudln\u0027t all the other classes below be nested under record page?\nI imagine somebody else will have a \"label *\" rule at some point",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "7202f55256d694e9d67b3c410b49d625c5ecc3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63897793_b61cb7f7",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-05T15:21:26Z",
+      "side": 1,
+      "message": "honestly this looks very weird on my macbook pro retina (https://screenshot.googleplex.com/biz4rYGY6EB). Just leave it to default?",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "7202f55256d694e9d67b3c410b49d625c5ecc3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f15a8f_91efd765",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-05T15:21:26Z",
+      "side": 1,
+      "message": "I think you can avoid the any here if in ConfigEditorConfig you add\n\nexport interface ConfigEditorConfig {\n  [key:string]: number | boolean | string | string[];\n  durationSeconds: number;\n  bufferSizeMb: number;\n...\n\nand then here you do\n    state.configEditor[args.name] \u003d args.value;\n\n\nsimilar below",
+      "range": {
+        "startLine": 185,
+        "startChar": 41,
+        "endLine": 185,
+        "endChar": 44
+      },
+      "revId": "7202f55256d694e9d67b3c410b49d625c5ecc3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "887d15dc_1fc88ada",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-05T15:21:26Z",
+      "side": 1,
+      "message": "this a bit palindrome, how about recordConfig ?",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "7202f55256d694e9d67b3c410b49d625c5ecc3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27f30de7_7d626bef",
+        "filename": "ui/src/controller/app_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-05T15:21:26Z",
+      "side": 1,
+      "message": "Config is a bit too generic imho, sounds like a settings page, how about RecordSettingsController? RecordConfigController? RecordTraceController?",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "7202f55256d694e9d67b3c410b49d625c5ecc3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a21547_d8e67117",
+        "filename": "ui/src/controller/app_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-05T15:21:26Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "7202f55256d694e9d67b3c410b49d625c5ecc3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5be02043_a8cf0255",
+        "filename": "ui/src/controller/config_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-05T15:21:26Z",
+      "side": 1,
+      "message": "I think you can just\nbtoa(String.fromCharCode.apply(null, buffer));",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "7202f55256d694e9d67b3c410b49d625c5ecc3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "588661ad_ce517c09",
+        "filename": "ui/src/controller/config_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-05T15:21:26Z",
+      "side": 1,
+      "message": "I think this is not really necessary unless one wants to do filtering based by producer name. By default we should match all data sources just by name if you don\u0027t specify the producer.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "7202f55256d694e9d67b3c410b49d625c5ecc3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f69d89b_4b275c4f",
+        "filename": "ui/src/controller/config_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-05T15:21:26Z",
+      "side": 1,
+      "message": "put single quotes around this, \u0027${...}\u0027",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 45
+      },
+      "revId": "7202f55256d694e9d67b3c410b49d625c5ecc3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5affc9fe_b1228f42",
+        "filename": "ui/src/controller/config_controller_jsdomtest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-05T15:21:26Z",
+      "side": 1,
+      "message": "I get this:\n\n$ ninja -C out/mac_debug ui\nninja: Entering directory `out/mac_debug\u0027\n[1/16] ACTION //ui:transpile_all_ts(//gn/standalone/toolchain:gcc_like)\nFAILED: obj/ui/frontend/index.js obj/ui/engine/index.js obj/ui/controller/index.js\npython ../../gn/standalone/build_tool_wrapper.py --path\u003d../../buildtools/nodejs/bin node ../../ui/node_modules/.bin/tsc --project ../../ui --outDir obj/ui\n../../ui/src/controller/config_controller_jsdomtest.ts(15,1): error TS6133: \u0027dingus\u0027 is declared but its value is never read.\n../../ui/src/controller/config_controller_jsdomtest.ts(21,3): error TS6133: \u0027ConfigController\u0027 is declared but its value is never read.\n../../ui/src/controller/config_controller_jsdomtest.ts(26,1): error TS6133: \u0027App\u0027 is declared but its value is never read.\nninja: build stopped: subcommand failed.",
+      "range": {
+        "startLine": 1,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 6
+      },
+      "revId": "7202f55256d694e9d67b3c410b49d625c5ecc3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
