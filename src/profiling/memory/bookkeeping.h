@@ -82,6 +82,10 @@ class GlobalCallstackTrie {
     Node(InternedCodeLocation location, Node* parent)
         : parent_(parent), location_(std::move(location)) {}
 
+    const InternedCodeLocation& interned_code_location() const {
+      return location_;
+    }
+
    private:
     Node* GetOrCreateChild(const InternedCodeLocation& loc);
 
@@ -123,6 +127,7 @@ class HeapTracker {
                     uint64_t size,
                     uint64_t sequence_number);
   void RecordFree(uint64_t address, uint64_t sequence_number);
+  void Dump();
 
  private:
   static constexpr uint64_t kNoopFree = 0;
