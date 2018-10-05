@@ -51,6 +51,7 @@ class HeapprofdIntegrationTest : public ::testing::Test {
 
 TEST_F(HeapprofdIntegrationTest, MAYBE_EndToEnd) {
   GlobalCallstackTrie callsites;
+  BookkeepingActor bookkeeping_actor(&callsites);
 
   base::TestTaskRunner task_runner;
   auto done = task_runner.CreateCheckpoint("done");
@@ -63,10 +64,10 @@ TEST_F(HeapprofdIntegrationTest, MAYBE_EndToEnd) {
         // libunwindstack is behaving a bit weirdly.
         BookkeepingRecord bookkeeping_record;
         ASSERT_TRUE(HandleUnwindingRecord(&r, &bookkeeping_record));
-        HandleBookkeepingRecord(&bookkeeping_record);
+        //        HandleBookkeepingRecord(&bookkeeping_record);
         done();
       },
-      &callsites);
+      &bookkeeping_actor);
 
   auto sock = base::UnixSocket::Listen(kSocketName, &listener, &task_runner);
   if (!sock->is_listening()) {
