@@ -22,6 +22,30 @@
       "revId": "c6881fc252b1c12a06fe0b3dee435f25258f41ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c48c47d0_b0240fdc",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T17:07:16Z",
+      "side": 1,
+      "message": "\u003e nit: I\u0027m guessing this should say something like \"Safe to call regardless of the handle\u0027s current state\"\n\nDone.\n\n\u003e nit: regarding the \u0027call this twice\u0027, unless there\u0027s a guarantee handles are monotonically increasing, it\u0027s usually poor practice to call close more than once on anything.\n\nAgree (it\u0027s up to you). FWIW handles are monotonic now (i switched to int64_t) to help debugging and avoid these sort of bugs.",
+      "parentUuid": "f9373210_10f10425",
+      "range": {
+        "startLine": 150,
+        "startChar": 17,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "c6881fc252b1c12a06fe0b3dee435f25258f41ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
