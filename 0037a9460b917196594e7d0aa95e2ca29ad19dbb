@@ -2,6 +2,126 @@
   "comments": [
     {
       "key": {
+        "uuid": "391fce71_c0897551",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T15:15:36Z",
+      "side": 1,
+      "message": "(Comment ask): Can you remark which states here will automatically transition to other states? It seems like these are temporary, and the rest of transitions only happen on user action?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b3a547d_4aab92da",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T15:15:36Z",
+      "side": 1,
+      "message": "Nit: This is redundant now with the state callbacks. Not sure if you wanted to remove that in a follow-up?",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 55
+      },
+      "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62ea4cf3_f9d93cea",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T15:15:36Z",
+      "side": 1,
+      "message": "(Comment ask): Can you enumerate the states this is legal to call from? IIUC it\u0027s only callable from kConfigured state? What happens if it\u0027s called from any other states?",
+      "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96b478c0_218fc897",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T15:15:36Z",
+      "side": 1,
+      "message": "Nit: Ok to not have state here for consistency (other functions are void).",
+      "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a7b558_27ec1a27",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T15:15:36Z",
+      "side": 1,
+      "message": "nit: must",
+      "range": {
+        "startLine": 118,
+        "startChar": 40,
+        "endLine": 118,
+        "endChar": 46
+      },
+      "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb29518_b9c4199b",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T15:15:36Z",
+      "side": 1,
+      "message": "(Comment ask): Is it always safe to call this regardless of what state the handle is in?",
+      "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd8cd732_78739d50",
         "filename": "src/tracing/api_impl/consumer_api.cc",
         "patchSetId": 10
