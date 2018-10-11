@@ -32,10 +32,10 @@ class SocketListener : public base::UnixSocket::EventListener {
  public:
   SocketListener(ClientConfiguration client_config,
                  std::function<void(UnwindingRecord)> fn,
-                 GlobalCallstackTrie* callsites)
+                 BookkeepingActor* bookkeeping_actor)
       : client_config_(client_config),
         callback_function_(std::move(fn)),
-        callsites_(callsites) {}
+        bookkeeping_actor_(bookkeeping_actor) {}
   void OnDisconnect(base::UnixSocket* self) override;
   void OnNewIncomingConnection(
       base::UnixSocket* self,
@@ -69,7 +69,7 @@ class SocketListener : public base::UnixSocket::EventListener {
   std::map<base::UnixSocket*, Entry> sockets_;
   std::map<pid_t, std::weak_ptr<ProcessMetadata>> process_metadata_;
   std::function<void(UnwindingRecord)> callback_function_;
-  GlobalCallstackTrie* callsites_;
+  BookkeepingActor* const bookkeeping_actor_;
 };
 
 }  // namespace perfetto
