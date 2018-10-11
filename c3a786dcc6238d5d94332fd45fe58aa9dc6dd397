@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d0e4fa5_fbfd3c1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T21:29:13Z",
+      "side": 1,
+      "message": "nit: Can also add \u0027Bug: 115601774\u0027",
+      "revId": "c3a786dcc6238d5d94332fd45fe58aa9dc6dd397",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
