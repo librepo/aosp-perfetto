@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9373210_10f10425",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T16:44:08Z",
+      "side": 1,
+      "message": "nit: I\u0027m guessing this should say something like \"Safe to call regardless of the handle\u0027s current state\"\n\nnit: regarding the \u0027call this twice\u0027, unless there\u0027s a guarantee handles are monotonically increasing, it\u0027s usually poor practice to call close more than once on anything.",
+      "range": {
+        "startLine": 150,
+        "startChar": 17,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "c6881fc252b1c12a06fe0b3dee435f25258f41ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
