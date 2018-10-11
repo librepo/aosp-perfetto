@@ -19,6 +19,9 @@
 #include <memory>
 #include <vector>
 
+#include <signal.h>
+
+#include "perfetto/base/event.h"
 #include "perfetto/base/unix_socket.h"
 #include "src/profiling/memory/bounded_queue.h"
 #include "src/profiling/memory/socket_listener.h"
@@ -31,7 +34,13 @@ namespace {
 constexpr size_t kUnwinderQueueSize = 1000;
 constexpr size_t kBookkeepingQueueSize = 1000;
 constexpr size_t kUnwinderThreads = 5;
-constexpr double kSamplingRate = 1;
+constexpr double kSamplingRate = 512e4;
+
+base::Event* g_dump_evt = nullptr;
+
+void DumpSignalHandler(int) {
+  g_dump_evt->Notify();
+}
 
 // We create kUnwinderThreads unwinding threads and one bookeeping thread.
 // The bookkeeping thread is singleton in order to avoid expensive and
@@ -59,12 +68,33 @@ constexpr double kSamplingRate = 1;
 //           |Bookkeeping Thread|
 //           +------------------+
 int HeapprofdMain(int argc, char** argv) {
+  base::UnixTaskRunner task_runner;
+  BoundedQueue<BookkeepingRecord> bookkeeping_queue(kBookkeepingQueueSize);
+  // If we set this up before launching any threads, we do not use a std::atomic
+  // for g_dump_evt.
+  base::Event dump_evt;
+  g_dump_evt = &dump_evt;
+
+  struct sigaction action = {};
+  action.sa_handler = DumpSignalHandler;
+  PERFETTO_CHECK(sigaction(SIGUSR1, &action, nullptr) != -1);
+  task_runner.AddFileDescriptorWatch(
+      dump_evt.fd(), [&bookkeeping_queue, &dump_evt] {
+        PERFETTO_LOG("Triggering dump.");
+        dump_evt.Clear();
+
+        BookkeepingRecord rec = {};
+        rec.record_type = BookkeepingRecordType::Dump;
+        bookkeeping_queue.Add(std::move(rec));
+      });
+
   GlobalCallstackTrie callsites;
   std::unique_ptr<base::UnixSocket> sock;
 
-  BoundedQueue<BookkeepingRecord> callsites_queue(kBookkeepingQueueSize);
-  std::thread bookkeeping_thread(
-      [&callsites_queue] { BookkeepingMainLoop(&callsites_queue); });
+  BookkeepingActor bookkeeping_actor(&callsites, "/data/local/tmp/heap_dump");
+  std::thread bookkeeping_thread([&bookkeeping_actor, &bookkeeping_queue] {
+    bookkeeping_actor.Run(&bookkeeping_queue);
+  });
 
   std::array<BoundedQueue<UnwindingRecord>, kUnwinderThreads> unwinder_queues;
   for (size_t i = 0; i < kUnwinderThreads; ++i)
@@ -72,8 +102,8 @@ int HeapprofdMain(int argc, char** argv) {
   std::vector<std::thread> unwinding_threads;
   unwinding_threads.reserve(kUnwinderThreads);
   for (size_t i = 0; i < kUnwinderThreads; ++i) {
-    unwinding_threads.emplace_back([&unwinder_queues, &callsites_queue, i] {
-      UnwindingMainLoop(&unwinder_queues[i], &callsites_queue);
+    unwinding_threads.emplace_back([&unwinder_queues, &bookkeeping_queue, i] {
+      UnwindingMainLoop(&unwinder_queues[i], &bookkeeping_queue);
     });
   }
 
@@ -82,13 +112,12 @@ int HeapprofdMain(int argc, char** argv) {
         std::move(r));
   };
   SocketListener listener({kSamplingRate}, std::move(on_record_received),
-                          &callsites);
+                          &bookkeeping_actor);
 
-  base::UnixTaskRunner read_task_runner;
   if (argc == 2) {
     // Allow to be able to manually specify the socket to listen on
     // for testing and sideloading purposes.
-    sock = base::UnixSocket::Listen(argv[1], &listener, &read_task_runner);
+    sock = base::UnixSocket::Listen(argv[1], &listener, &task_runner);
   } else if (argc == 1) {
     // When running as a service launched by init on Android, the socket
     // is created by init and passed to the application using an environment
@@ -104,7 +133,7 @@ int HeapprofdMain(int argc, char** argv) {
       PERFETTO_FATAL(
           "Invalid ANDROID_SOCKET_heapprofd. Expected decimal integer.");
     sock = base::UnixSocket::Listen(base::ScopedFile(raw_fd), &listener,
-                                    &read_task_runner);
+                                    &task_runner);
   } else {
     PERFETTO_FATAL("Invalid number of arguments. %s [SOCKET]", argv[0]);
   }
@@ -113,7 +142,7 @@ int HeapprofdMain(int argc, char** argv) {
     PERFETTO_FATAL("Failed to initialize socket: %s",
                    strerror(sock->last_error()));
 
-  read_task_runner.Run();
+  task_runner.Run();
   return 0;
 }
 }  // namespace
