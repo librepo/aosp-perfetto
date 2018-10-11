@@ -39,20 +39,13 @@ class FileDescriptorMaps : public unwindstack::Maps {
 };
 
 struct ProcessMetadata {
-  ProcessMetadata(pid_t p,
-                  base::ScopedFile maps_fd,
-                  base::ScopedFile mem,
-                  GlobalCallstackTrie* callsites)
-      : pid(p),
-        maps(std::move(maps_fd)),
-        mem_fd(std::move(mem)),
-        heap_dump(callsites) {
+  ProcessMetadata(pid_t p, base::ScopedFile maps_fd, base::ScopedFile mem)
+      : pid(p), maps(std::move(maps_fd)), mem_fd(std::move(mem)) {
     PERFETTO_CHECK(maps.Parse());
   }
   pid_t pid;
   FileDescriptorMaps maps;
   base::ScopedFile mem_fd;
-  HeapTracker heap_dump;
 };
 
 // Overlays size bytes pointed to by stack for addresses in [sp, sp + size).
@@ -89,9 +82,16 @@ struct AllocRecord {
   std::vector<unwindstack::FrameData> frames;
 };
 
+enum class BookkeepingRecordType {
+  Dump = 0,
+  Malloc = 1,
+  Free = 2,
+};
+
 struct BookkeepingRecord {
+  pid_t pid;
   // TODO(fmayer): Use a union.
-  std::weak_ptr<ProcessMetadata> metadata;
+  BookkeepingRecordType record_type;
   AllocRecord alloc_record;
   FreeRecord free_record;
 };
@@ -99,12 +99,34 @@ struct BookkeepingRecord {
 bool DoUnwind(WireMessage*, ProcessMetadata* metadata, AllocRecord* out);
 
 bool HandleUnwindingRecord(UnwindingRecord* rec, BookkeepingRecord* out);
-void HandleBookkeepingRecord(BookkeepingRecord* rec);
 
 void UnwindingMainLoop(BoundedQueue<UnwindingRecord>* input_queue,
                        BoundedQueue<BookkeepingRecord>* output_queue);
 
-void BookkeepingMainLoop(BoundedQueue<BookkeepingRecord>* input_queue);
+struct BookkeepingData {
+  BookkeepingData(GlobalCallstackTrie* callsites) : heap_tracker(callsites) {}
+
+  HeapTracker heap_tracker;
+  uint64_t ref_count = 0;
+};
+
+class BookkeepingActor {
+ public:
+  BookkeepingActor(GlobalCallstackTrie* callsites, std::string file_name)
+      : callsites_(callsites), file_name_(file_name) {}
+
+  void Run(BoundedQueue<BookkeepingRecord>* input_queue);
+  void AddSocket(pid_t pid);
+  void RemoveSocket(pid_t pid);
+  void HandleBookkeepingRecord(BookkeepingRecord* rec);
+
+ private:
+  GlobalCallstackTrie* const callsites_;
+
+  std::map<pid_t, BookkeepingData> bookkeeping_data_;
+  std::mutex bookkeeping_mutex_;
+  std::string file_name_;
+};
 
 }  // namespace perfetto
 
