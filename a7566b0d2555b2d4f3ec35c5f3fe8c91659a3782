@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3fb6eb41_7ef13dec",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T19:07:42Z",
+      "side": 1,
+      "message": "yeah but in that case mmap will fail and return MAP_FAILED, and we hit the same condition.",
+      "parentUuid": "26cd71ad_d1f40d83",
+      "range": {
+        "startLine": 205,
+        "startChar": 39,
+        "endLine": 205,
+        "endChar": 55
+      },
+      "revId": "a7566b0d2555b2d4f3ec35c5f3fe8c91659a3782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b9fe5f5_0e5de468",
         "filename": "src/tracing/api_impl/consumer_api.cc",
         "patchSetId": 15
@@ -36,6 +60,24 @@
       "writtenOn": "2018-10-11T18:57:46Z",
       "side": 1,
       "message": "I think we can race StartTracing and Destroy since we don\u0027t hold the lock while we post the task. If thread 1 executes 330-338 then thread 2 executes 375-383 then thread 1 executes 339 we\u0027ll get a use after free since the Destroy PostTask happens before the StartTracing PostTask.",
+      "revId": "a7566b0d2555b2d4f3ec35c5f3fe8c91659a3782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ae4a4b1_a861f583",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T19:07:42Z",
+      "side": 1,
+      "message": "amazing debugging. yes you are right. fixed extending the lock here and in destroy",
+      "parentUuid": "6b9fe5f5_0e5de468",
       "revId": "a7566b0d2555b2d4f3ec35c5f3fe8c91659a3782",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
