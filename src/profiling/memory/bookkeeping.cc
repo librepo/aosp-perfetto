@@ -16,6 +16,9 @@
 
 #include "src/profiling/memory/bookkeeping.h"
 
+#include <inttypes.h>
+
+#include "perfetto/base/file_utils.h"
 #include "perfetto/base/logging.h"
 
 namespace perfetto {
@@ -83,6 +86,24 @@ void HeapTracker::CommitFree(uint64_t sequence_number, uint64_t address) {
   if (value.sequence_number > sequence_number)
     return;
   allocations_.erase(leaf_it);
+}
+
+void HeapTracker::Dump(int fd) {
+  // TODO(fmayer): This should dump protocol buffers into the perfetto service.
+  // For now, output a text file compatible with flamegraph.pl.
+  for (const auto& p : allocations_) {
+    const Allocation& alloc = p.second;
+    const auto callstack = alloc.node->callstack();
+    for (auto it = callstack.begin(); it != callstack.end(); ++it) {
+      std::string data;
+      if (it != callstack.begin())
+        data += ";";
+      data += it->function_name.str();
+      base::WriteAll(fd, data.c_str(), data.size());
+    }
+    std::string data = " " + std::to_string(alloc.alloc_size) + "\n";
+    base::WriteAll(fd, data.c_str(), data.size());
+  }
 }
 
 uint64_t GlobalCallstackTrie::GetCumSizeForTesting(
