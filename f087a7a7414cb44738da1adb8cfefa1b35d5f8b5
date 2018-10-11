@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "69702198_224ee1f4",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-11T10:28:47Z",
+      "side": 1,
+      "message": "I think the type/proxy stuff below doesn\u0027t handle type parameters correctly :( Left my self a todo to work out what is wrong and come back to this.",
+      "parentUuid": "69c7dee4_1105cbd3",
+      "range": {
+        "startLine": 185,
+        "startChar": 19,
+        "endLine": 185,
+        "endChar": 25
+      },
+      "revId": "f087a7a7414cb44738da1adb8cfefa1b35d5f8b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e305bb32_62041762",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2018-10-04T14:36:30Z",
       "side": 1,
       "message": "Would ConfigEditorState be better since the ConfigController has no internal state anyway?",
+      "revId": "f087a7a7414cb44738da1adb8cfefa1b35d5f8b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c25f02e_8c607b44",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-11T10:28:47Z",
+      "side": 1,
+      "message": "Changed the name to RecordConfig and renamed everything to be RecordX rather than a mix of RecordX and ConfigX",
+      "parentUuid": "e305bb32_62041762",
       "revId": "f087a7a7414cb44738da1adb8cfefa1b35d5f8b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "8c8212c7_61ca74c2",
+        "filename": "ui/src/controller/config_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-11T10:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c6bc167_f7391c2b",
+      "range": {
+        "startLine": 130,
+        "startChar": 22,
+        "endLine": 130,
+        "endChar": 31
+      },
+      "revId": "f087a7a7414cb44738da1adb8cfefa1b35d5f8b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "120fa647_20881758",
         "filename": "ui/src/controller/config_controller_jsdomtest.ts",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2018-10-04T14:36:30Z",
       "side": 1,
       "message": "Tangential comment: Is there any chance this could be something like \"calls[0].args[0]\"? I know if differs from the python implementation, but I forget every time what the second index is.",
+      "range": {
+        "startLine": 97,
+        "startChar": 14,
+        "endLine": 97,
+        "endChar": 23
+      },
+      "revId": "f087a7a7414cb44738da1adb8cfefa1b35d5f8b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13cdcbea_52e0d2e4",
+        "filename": "ui/src/controller/config_controller_jsdomtest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-11T10:28:47Z",
+      "side": 1,
+      "message": "Yeah :( I\u0027ve been meaning to create a more sensible API, added a todo.",
+      "parentUuid": "120fa647_20881758",
       "range": {
         "startLine": 97,
         "startChar": 14,
