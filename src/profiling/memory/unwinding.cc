@@ -194,26 +194,30 @@ bool HandleUnwindingRecord(UnwindingRecord* rec, BookkeepingRecord* out) {
   if (!ReceiveWireMessage(reinterpret_cast<char*>(rec->data.get()), rec->size,
                           &msg))
     return false;
-  switch (msg.record_type) {
-    case RecordType::Malloc: {
-      std::shared_ptr<ProcessMetadata> metadata = rec->metadata.lock();
-      if (!metadata)
-        // Process has already gone away.
-        return false;
+  if (msg.record_type == RecordType::Malloc) {
+    std::shared_ptr<ProcessMetadata> metadata = rec->metadata.lock();
+    if (!metadata) {
+      // Process has already gone away.
+      return false;
+    }
 
-      out->metadata = std::move(rec->metadata);
-      out->free_record = {};
-      return DoUnwind(&msg, metadata.get(), &out->alloc_record);
+    out->pid = rec->pid;
+    out->record_type = BookkeepingRecordType::Malloc;
+    if (!DoUnwind(&msg, metadata.get(), &out->alloc_record)) {
+      return false;
     }
-    case RecordType::Free: {
-      // We need to keep this alive, because msg.free_header is a pointer into
-      // this.
-      out->metadata = std::move(rec->metadata);
-      out->free_record.free_data = std::move(rec->data);
-      out->free_record.metadata = msg.free_header;
-      out->alloc_record = {};
-      return true;
-    }
+    return true;
+  } else if (msg.record_type == RecordType::Free) {
+    out->record_type = BookkeepingRecordType::Free;
+    out->pid = rec->pid;
+    // We need to keep this alive, because msg.free_header is a pointer into
+    // this.
+    out->free_record.free_data = std::move(rec->data);
+    out->free_record.metadata = msg.free_header;
+    return true;
+  } else {
+    PERFETTO_DCHECK(false);
+    return false;
   }
 }
 
@@ -228,13 +232,39 @@ __attribute__((noreturn)) void UnwindingMainLoop(
   }
 }
 
-void HandleBookkeepingRecord(BookkeepingRecord* rec) {
-  std::shared_ptr<ProcessMetadata> metadata = rec->metadata.lock();
-  if (!metadata)
-    // Process has already gone away.
-    return;
+void BookkeepingActor::HandleBookkeepingRecord(BookkeepingRecord* rec) {
+  BookkeepingData* bookkeeping_data = nullptr;
+  if (rec->pid != 0) {
+    std::lock_guard<std::mutex> l(bookkeeping_mutex_);
+    auto it = bookkeeping_data_.find(rec->pid);
+    if (it == bookkeeping_data_.end()) {
+      PERFETTO_DCHECK(false);
+      return;
+    }
+    bookkeeping_data = &it->second;
+  }
 
-  if (rec->free_record.free_data) {
+  if (rec->record_type == BookkeepingRecordType::Dump) {
+    PERFETTO_LOG("Dumping heaps");
+    auto it = bookkeeping_data_.begin();
+    while (it != bookkeeping_data_.end()) {
+      std::string dump_file_name = file_name_ + "." + std::to_string(it->first);
+      PERFETTO_LOG("Dumping %d to %s", it->first, dump_file_name.c_str());
+      base::ScopedFile fd =
+          base::OpenFile(dump_file_name, O_WRONLY | O_CREAT, 0755);
+      if (fd)
+        it->second.heap_tracker.Dump(fd.get());
+      else
+        PERFETTO_DLOG("Failed to open %s", dump_file_name.c_str());
+      // Garbage collect for processes that already went away.
+      if (it->second.ref_count == 0) {
+        std::lock_guard<std::mutex> l(bookkeeping_mutex_);
+        it = bookkeeping_data_.erase(it);
+      } else {
+        ++it;
+      }
+    }
+  } else if (rec->record_type == BookkeepingRecordType::Free) {
     FreeRecord& free_rec = rec->free_record;
     FreePageEntry* entries = free_rec.metadata->entries;
     uint64_t num_entries = free_rec.metadata->num_entries;
@@ -242,21 +272,41 @@ void HandleBookkeepingRecord(BookkeepingRecord* rec) {
       return;
     for (size_t i = 0; i < num_entries; ++i) {
       const FreePageEntry& entry = entries[i];
-      metadata->heap_dump.RecordFree(entry.addr, entry.sequence_number);
+      bookkeeping_data->heap_tracker.RecordFree(entry.addr,
+                                                entry.sequence_number);
     }
-  } else {
+  } else if (rec->record_type == BookkeepingRecordType::Malloc) {
     AllocRecord& alloc_rec = rec->alloc_record;
     std::vector<CodeLocation> code_locations;
     for (unwindstack::FrameData& frame : alloc_rec.frames)
       code_locations.emplace_back(frame.map_name, frame.function_name);
-    metadata->heap_dump.RecordMalloc(code_locations,
-                                     alloc_rec.alloc_metadata.alloc_address,
-                                     alloc_rec.alloc_metadata.alloc_size,
-                                     alloc_rec.alloc_metadata.sequence_number);
+    bookkeeping_data->heap_tracker.RecordMalloc(
+        code_locations, alloc_rec.alloc_metadata.alloc_address,
+        alloc_rec.alloc_metadata.alloc_size,
+        alloc_rec.alloc_metadata.sequence_number);
+  } else {
+    PERFETTO_DCHECK(false);
   }
 }
 
-__attribute__((noreturn)) void BookkeepingMainLoop(
+void BookkeepingActor::AddSocket(pid_t pid) {
+  std::lock_guard<std::mutex> l(bookkeeping_mutex_);
+  auto p = bookkeeping_data_.emplace(pid, callsites_);
+  auto it = p.first;
+  it->second.ref_count++;
+}
+
+void BookkeepingActor::RemoveSocket(pid_t pid) {
+  std::lock_guard<std::mutex> l(bookkeeping_mutex_);
+  auto it = bookkeeping_data_.find(pid);
+  if (it == bookkeeping_data_.end()) {
+    PERFETTO_DCHECK(false);
+    return;
+  }
+  it->second.ref_count--;
+}
+
+__attribute__((noreturn)) void BookkeepingActor::Run(
     BoundedQueue<BookkeepingRecord>* input_queue) {
   for (;;) {
     BookkeepingRecord rec = input_queue->Get();
