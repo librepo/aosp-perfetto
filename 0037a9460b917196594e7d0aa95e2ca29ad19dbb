@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd8cd732_78739d50",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T15:08:34Z",
+      "side": 1,
+      "message": "Great, thank you!",
+      "range": {
+        "startLine": 143,
+        "startChar": 44,
+        "endLine": 143,
+        "endChar": 61
+      },
+      "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

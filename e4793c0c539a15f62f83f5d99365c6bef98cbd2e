@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15a34d8e_aac65844",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T15:08:34Z",
+      "side": 1,
+      "message": "(Comments ask) Is this some kind of bug when this happens, is it recoverable/unrecoverable?",
+      "revId": "e4793c0c539a15f62f83f5d99365c6bef98cbd2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eee861fe_f13a45ea",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T15:08:34Z",
+      "side": 1,
+      "message": "(Comments ask) Can you add a remark for the above error states which are terminal? It seems like this one might not be.\n\nFor the other ones it seems like we might have to retry by starting a new connection, again not too sure.",
+      "revId": "e4793c0c539a15f62f83f5d99365c6bef98cbd2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df9af8ab_82bb11aa",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T15:08:34Z",
+      "side": 1,
+      "message": "(Comments ask) To be clear, it skips kConfigured and goes straight to kTracing?",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "revId": "e4793c0c539a15f62f83f5d99365c6bef98cbd2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7f9ad2e_21a0ea1f",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T15:08:34Z",
+      "side": 1,
+      "message": "Can you please also add a void* userdata, otherwise I will need on my side to keep a map of handle-\u003euserdata ?",
+      "revId": "e4793c0c539a15f62f83f5d99365c6bef98cbd2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b97081dc_4a1c1284",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-10-11T15:08:34Z",
+      "side": 1,
+      "message": "Userdata can be passed here as 4th parameter.",
+      "revId": "e4793c0c539a15f62f83f5d99365c6bef98cbd2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
