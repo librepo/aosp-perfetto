@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4474ebb6_15de21e7",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T16:27:30Z",
+      "side": 1,
+      "message": "Done. added also a state diagram.",
+      "parentUuid": "391fce71_c0897551",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b3a547d_4aab92da",
         "filename": "include/perfetto/public/consumer_api.h",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-11T15:15:36Z",
       "side": 1,
       "message": "Nit: This is redundant now with the state callbacks. Not sure if you wanted to remove that in a follow-up?",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 55
+      },
+      "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02f7e351_34256af2",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T16:27:30Z",
+      "side": 1,
+      "message": "ah no right, this is actually incorrect. Now the handle is just an integer.",
+      "parentUuid": "7b3a547d_4aab92da",
       "range": {
         "startLine": 77,
         "startChar": 3,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "75729886_28935ee9",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T16:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62ea4cf3_f9d93cea",
+      "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96b478c0_218fc897",
         "filename": "include/perfetto/public/consumer_api.h",
         "patchSetId": 10
@@ -79,6 +145,24 @@
       "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "287440d0_9010b112",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T16:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96b478c0_218fc897",
+      "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -102,6 +186,30 @@
       "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32d21940_0f008731",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T16:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a7b558_27ec1a27",
+      "range": {
+        "startLine": 118,
+        "startChar": 40,
+        "endLine": 118,
+        "endChar": 46
+      },
+      "revId": "0037a9460b917196594e7d0aa95e2ca29ad19dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
