@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d07f67b7_28c38e85",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "added a clarification, all of them are non-blocking",
+      "parentUuid": "3099b906_4a6eaa03",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d435da0_1681bdc0",
         "filename": "include/perfetto/public/consumer_api.h",
         "patchSetId": 3
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "394d9448_0346b5ae",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7ee9d719_a5df9c91",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "418d98c9_4786968e",
         "filename": "include/perfetto/public/consumer_api.h",
         "patchSetId": 3
@@ -83,6 +119,30 @@
       "writtenOn": "2018-10-04T23:47:45Z",
       "side": 1,
       "message": "If I understand correctly , then traced-\u003eiorapd is zero-copy via the memfd? Once it is \u0027kTraceEnded\u0027 then I can access all data immediately, there is no blocking?",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "897dd4d4_43194bae",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "Correct. There is never blocking.\nIf you try to access data (i.e. call ReadTrace) too early you get a null buffer and the actual state. Otherwise you get a valid buffer, which is valid until you call Destroy().",
+      "parentUuid": "418d98c9_4786968e",
       "range": {
         "startLine": 49,
         "startChar": 5,
@@ -166,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "b8410be3_a63239be",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "Yeah that would make sense, but requires some internal reshuffling.\nLet\u0027s do that as a follow up, for now you\u0027ll need to Destroy/recreate.\nAdded a todo for now and a note about the above temporary limitation.",
+      "parentUuid": "5b2391cd_e397a3c8",
+      "range": {
+        "startLine": 74,
+        "startChar": 24,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "903926af_2545326a",
         "filename": "include/perfetto/public/consumer_api.h",
         "patchSetId": 3
@@ -219,6 +303,24 @@
     },
     {
       "key": {
+        "uuid": "8afd3bd4_e9246305",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "Done. Switched to callback only",
+      "parentUuid": "1978efb1_f9661f27",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "effe32bd_484a18fb",
         "filename": "include/perfetto/public/consumer_api.h",
         "patchSetId": 3
@@ -248,6 +350,24 @@
       "side": 1,
       "message": "Not sure I fully get what you mean.\nWe could copy a snapshot there if it\u0027s handy for you.",
       "parentUuid": "effe32bd_484a18fb",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e468cea1_5275d653",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "Added stat eto TraceBuffer, so if you call ReadTrace too early (before the Ended  state) you can tell what was the state.",
+      "parentUuid": "eabf3232_133218fe",
       "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -289,6 +409,30 @@
       "side": 1,
       "message": "\u003e How to enter these two modes?\n\nBy just passing a zero vs non-zero wait_ms argument.\n\u003e0 will block, \u003d0 will be the equivalent of O_NONBLOCK + read() on a file.\n\n\n\u003e (in a real scenario I\u0027d need to have a way to \u0027interrupt\u0027 a blocking call, e.g. to abort and shutdown: this could be easily done with select with an extra pipe fd).\n\nI think you just want to select() on the handles. See the attached \"Many\" example",
       "parentUuid": "2bb1b608_6540fa20",
+      "range": {
+        "startLine": 91,
+        "startChar": 31,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b8606d9_7a175604",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "Removed blocking mode as discussed offline. Switched to callback + always nonblocking",
+      "parentUuid": "d3b82771_754973c0",
       "range": {
         "startLine": 91,
         "startChar": 31,
@@ -394,6 +538,24 @@
       "writtenOn": "2018-10-04T23:47:45Z",
       "side": 1,
       "message": "unless you want us to destroy this every time we collect a trace (and then create a new session) , it could be good to reuse sessions again.\n\nIn that case it should also have a way to clear the memfd (for example PerfettoConsumer_DiscardTrace -\u003e MADVISE_DONTNEED) so we aren\u0027t paying memory for it until the next subsequent trace.\n----------------------------------------------------------------------------\n\nIf we have to create new traces every time, that might be ok although I was really imagining that to be the rare case (like set up a pool which rarely changes in size), IIUC the way it is now we\u0027d have to destroy/create sessions nonstop.",
+      "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04976768_6864e485",
+        "filename": "include/perfetto/public/consumer_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "ACK let\u0027s do that (recycling sessions) as a followup.",
+      "parentUuid": "9856d61b_ca7fc270",
       "revId": "e95422d5f0e88e9182c279b44a32c3a37c12e4fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true

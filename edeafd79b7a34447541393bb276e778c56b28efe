@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "73c7a8b6_e4c9b600",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "oh good point, yes. done",
+      "parentUuid": "291f5cb4_e202e910",
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69ef5588_adcb65c3",
         "filename": "src/tracing/api_impl/consumer_api.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2734c45_10668273",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69ef5588_adcb65c3",
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e34820c0_2a7e963c",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "yes. It\u0027s not about the thread, I can\u0027t destroy while I am on a callback. SO i need to destroy deferred. added a comment.",
+      "parentUuid": "17bc679f_fa17afe0",
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e45b6ec_bee9829e",
         "filename": "src/tracing/api_impl/consumer_api.cc",
         "patchSetId": 4
@@ -64,6 +118,30 @@
       "writtenOn": "2018-10-04T20:47:05Z",
       "side": 1,
       "message": "Bit confused about this even after the comment, after the std::move(*event) below isn\u0027t this event reset already? It doesn\u0027t seem to be captured/used by the PostTask",
+      "range": {
+        "startLine": 286,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 30
+      },
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "692ba4c0_254d2822",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "yeah sorry this is a leftover before I changed things. changed.",
+      "parentUuid": "0e45b6ec_bee9829e",
       "range": {
         "startLine": 286,
         "startChar": 2,
@@ -110,6 +188,24 @@
     },
     {
       "key": {
+        "uuid": "25fe67d6_2e747334",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a7b41d_142fe527",
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "222a7531_5063539f",
         "filename": "src/tracing/api_impl/consumer_api.cc",
         "patchSetId": 4
@@ -121,6 +217,24 @@
       "writtenOn": "2018-10-04T20:47:05Z",
       "side": 1,
       "message": "Should we return here?",
+      "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78a4f289_f4d65a84",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-11T11:19:40Z",
+      "side": 1,
+      "message": "removed the blocking code.",
+      "parentUuid": "222a7531_5063539f",
       "revId": "edeafd79b7a34447541393bb276e778c56b28efe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
