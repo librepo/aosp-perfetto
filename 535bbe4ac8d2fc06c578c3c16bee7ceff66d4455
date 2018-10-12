@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4b2bff8_dd60d0f9",
+        "filename": "tools/trace_to_text/ftrace_event_formatter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2872,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-10-12T11:17:37Z",
+      "side": 1,
+      "message": "trailing semi-colon",
+      "range": {
+        "startLine": 2872,
+        "startChar": 3,
+        "endLine": 2872,
+        "endChar": 4
+      },
+      "revId": "535bbe4ac8d2fc06c578c3c16bee7ceff66d4455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "558d1aef_aefd0b50",
+        "filename": "tools/trace_to_text/ftrace_event_formatter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2891,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-10-12T11:17:37Z",
+      "side": 1,
+      "message": "trailing semi-colon",
+      "range": {
+        "startLine": 2891,
+        "startChar": 3,
+        "endLine": 2891,
+        "endChar": 4
+      },
+      "revId": "535bbe4ac8d2fc06c578c3c16bee7ceff66d4455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f3239f9_7882dd7e",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-10-12T11:17:37Z",
+      "side": 1,
+      "message": "Don\u0027t need the braces.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 5
+      },
+      "revId": "535bbe4ac8d2fc06c578c3c16bee7ceff66d4455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
