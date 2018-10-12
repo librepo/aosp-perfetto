@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de166559_a0f7c8db",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-10-12T15:20:42Z",
+      "side": 1,
+      "message": "Maybe remove this since it won\u0027t necessarily be true depending on the constraints right?",
+      "revId": "614c290394a44383de1daad8336f7e9533e32d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
