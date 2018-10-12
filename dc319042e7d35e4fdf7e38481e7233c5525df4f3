@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c20e5ec_6bd61811",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 38
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-12T09:27:03Z",
+      "side": 1,
+      "message": "by looking at the code it seems that wire_protocol doesn\u0027t use UnixSocket anymore. You can probably remove the #include in wire_protocol.cc and the dep here",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415356b7_d7b9ea4b",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 38
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-12T09:27:03Z",
+      "side": 1,
+      "message": "Add a comment saying that this will export publicly visible symbols",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 28
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7b774ee_dabf8de5",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-12T09:27:03Z",
+      "side": 1,
+      "message": "add a comment saying this is the real malloc function pointers?",
+      "range": {
+        "startLine": 30,
+        "startChar": 40,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a12489d_f10b0a33",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-12T09:27:03Z",
+      "side": 1,
+      "message": "instead of these and keep repeating .load(read_order) etc etc, I\u0027d just make here two inline accessors that decide the order, something like:\n\ninline Client* GetClient() { return g_client.load(relaxed); }\n...",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a12fa05_4f5bdc37",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-12T09:27:03Z",
+      "side": 1,
+      "message": "shouldn\u0027t you always be in a state where Client is !\u003d nullptr?",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 13
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce8128d_09663824",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-12T09:27:03Z",
+      "side": 1,
+      "message": "pointer can be nullptr (in which case realloc \u003d\u003d malloc), I think this should be (client \u0026\u0026 pointer)",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 13
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45ee8faa_d164268a",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-12T09:27:03Z",
+      "side": 1,
+      "message": "note that if size \u003d\u003d 0, realloc means just free, in which case you should not sample / record any allocation",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 15
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09444303_e8a251e4",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-12T09:27:03Z",
+      "side": 1,
+      "message": "nit:braces",
+      "range": {
+        "startLine": 176,
+        "startChar": 71,
+        "endLine": 176,
+        "endChar": 72
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64d3c585_189e5d64",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-12T09:27:03Z",
+      "side": 1,
+      "message": "ditto braces",
+      "range": {
+        "startLine": 186,
+        "startChar": 71,
+        "endLine": 186,
+        "endChar": 72
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff123e1a_148912a8",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-12T09:27:03Z",
+      "side": 1,
+      "message": "note for next CL, feels like client should have a MaybeRecordMalloc() which does ShouldSamle + Record to avoid the double call in these sites",
+      "range": {
+        "startLine": 187,
+        "startChar": 12,
+        "endLine": 187,
+        "endChar": 24
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759d0104_be678d28",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-12T09:27:03Z",
+      "side": 1,
+      "message": "this should invoke SampleAlloc as well",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 63
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
