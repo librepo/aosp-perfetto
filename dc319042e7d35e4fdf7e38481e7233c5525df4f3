@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "4dacd73c_a4cdc39d",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-12T10:27:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7b774ee_dabf8de5",
+      "range": {
+        "startLine": 30,
+        "startChar": 40,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a12489d_f10b0a33",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 38
@@ -91,6 +115,30 @@
       "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0471c1ee_460d9cea",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-12T10:27:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a12489d_f10b0a33",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "5b4e89d9_c16d1277",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-12T10:27:13Z",
+      "side": 1,
+      "message": "No, I just forgot to put (std::nothrow) to the new perfetto::Client. We do not want to segfault if that new fails for some reason.",
+      "parentUuid": "4a12fa05_4f5bdc37",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 13
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ce8128d_09663824",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 38
@@ -137,6 +209,30 @@
       "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f2e4c87_12293472",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-12T10:27:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ce8128d_09663824",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 13
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "49f5f283_b3d38b98",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-12T10:27:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45ee8faa_d164268a",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 15
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09444303_e8a251e4",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 38
@@ -183,6 +303,30 @@
       "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0825b7_ae05c811",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-12T10:27:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09444303_e8a251e4",
+      "range": {
+        "startLine": 176,
+        "startChar": 71,
+        "endLine": 176,
+        "endChar": 72
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "971758c6_1d1bc963",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-12T10:27:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d3c585_189e5d64",
+      "range": {
+        "startLine": 186,
+        "startChar": 71,
+        "endLine": 186,
+        "endChar": 72
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff123e1a_148912a8",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 38
@@ -232,6 +400,30 @@
     },
     {
       "key": {
+        "uuid": "60a7c1fe_e3f33213",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-12T10:27:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ff123e1a_148912a8",
+      "range": {
+        "startLine": 187,
+        "startChar": 12,
+        "endLine": 187,
+        "endChar": 24
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "759d0104_be678d28",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 38
@@ -252,6 +444,30 @@
       "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ced35d2a_f4272f96",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-12T10:27:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "759d0104_be678d28",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 63
+      },
+      "revId": "dc319042e7d35e4fdf7e38481e7233c5525df4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
