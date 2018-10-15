@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d632df9_cf4c32b4",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-15T09:19:21Z",
+      "side": 1,
+      "message": "fine but move this up to the caller (few lines above).\nAlso I\u0027d expand a bit the comment to explain what happens: \"when we load a permalink, the state gives already a set of tracks. In this case we don\u0027t want to override that and re-list he tracks.\n\nFurther Q, can we make the if() check more permalink-specific (something link if(state.permalink !\u003d\u003d undefined)) ? Checking for the existance of tracks might bite us in future",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 74
+      },
+      "revId": "f74c264eb7f6a9ab72bf30b90f5f0fda58b4062e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
