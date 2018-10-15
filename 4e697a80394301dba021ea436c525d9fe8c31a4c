@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dd0360c_9750a40b",
+        "filename": "tools/trace_to_text/ftrace_event_formatter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2888,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-15T09:11:53Z",
+      "side": 1,
+      "message": "do this in the else part, so you avoid a useless string initialization for each ftrace event?",
+      "range": {
+        "startLine": 2888,
+        "startChar": 14,
+        "endLine": 2888,
+        "endChar": 29
+      },
+      "revId": "4e697a80394301dba021ea436c525d9fe8c31a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc07318_d0fb6547",
+        "filename": "tools/trace_to_text/ftrace_event_formatter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2902,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-15T09:11:53Z",
+      "side": 1,
+      "message": "cache the iterator, so yo don\u0027t do the lookup twice. Do\nauto it \u003d find(pid)\nif (it !\u003d end()\n  tgid \u003d it.second",
+      "range": {
+        "startLine": 2900,
+        "startChar": 2,
+        "endLine": 2902,
+        "endChar": 3
+      },
+      "revId": "4e697a80394301dba021ea436c525d9fe8c31a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3701754_72a810cc",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-15T09:11:53Z",
+      "side": 1,
+      "message": "maybe proc_dump / thread_dump so make it explicit these contin the final output strings",
+      "range": {
+        "startLine": 192,
+        "startChar": 27,
+        "endLine": 192,
+        "endChar": 37
+      },
+      "revId": "4e697a80394301dba021ea436c525d9fe8c31a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d21e2e76_3cceb236",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-15T09:11:53Z",
+      "side": 1,
+      "message": "nit: the preferred pattern in these cases is to \"continue\" when we don\u0027t match, so you reduce one nesting level, i.e:\n\nif (!has_process_tree())\n  continue;\n\nfor (processrs : process_tree).....",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 36
+      },
+      "revId": "4e697a80394301dba021ea436c525d9fe8c31a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d931181_31e2a5a9",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-15T09:11:53Z",
+      "side": 1,
+      "message": "std::move, although in reality will still do a copy because protobuf doesn\u0027t support yet move semantic (At least the library version that we use)",
+      "range": {
+        "startLine": 217,
+        "startChar": 38,
+        "endLine": 217,
+        "endChar": 44
+      },
+      "revId": "4e697a80394301dba021ea436c525d9fe8c31a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f0f5a91_ad846469",
+        "filename": "tools/trace_to_text/process_formatter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-15T09:11:53Z",
+      "side": 1,
+      "message": "what is this? seems a quite arbitrary number. Can you make it 00000000 ?",
+      "range": {
+        "startLine": 26,
+        "startChar": 57,
+        "endLine": 26,
+        "endChar": 67
+      },
+      "revId": "4e697a80394301dba021ea436c525d9fe8c31a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "532c1671_7473c405",
+        "filename": "tools/trace_to_text/process_formatter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-15T09:11:53Z",
+      "side": 1,
+      "message": "honestly feels like these could be inlined in the .h",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "4e697a80394301dba021ea436c525d9fe8c31a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd09fd44_66660ffc",
+        "filename": "tools/trace_to_text/process_formatter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-15T09:11:53Z",
+      "side": 1,
+      "message": "maybe in a separate CL, but can we start wrapping all these under a trace_to_text namespace (not just this file, all the t2t sources), otherwise we start polluting the perfetto namespace too much",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "4e697a80394301dba021ea436c525d9fe8c31a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
