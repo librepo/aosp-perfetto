@@ -22,6 +22,30 @@
       "revId": "f74c264eb7f6a9ab72bf30b90f5f0fda58b4062e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63194124_57415e4c",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-16T15:29:33Z",
+      "side": 1,
+      "message": "- Moved up.\n- I think checking permalink !\u003d\u003d undefined is not quite right, if we start creating a permalink then later click load trace we\u0027ll never load tracks for that trace.",
+      "parentUuid": "3d632df9_cf4c32b4",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 74
+      },
+      "revId": "f74c264eb7f6a9ab72bf30b90f5f0fda58b4062e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
