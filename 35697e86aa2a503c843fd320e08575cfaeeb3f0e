@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "859e8a14_d054429b",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "elsewhere I used the mixin:\n\n@include transition(0.3s);\n\nFor the sake of having one place where we define all the easing and the default times.\nAlthough not sure it adds that much honestly.",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 36
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a1c0582_614b8ca6",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "not sure this is a real TODO, realistically you won\u0027t be able to do that much. Maybe just leave the comment?",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 129,
+        "endChar": 16
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d979d62d_0ef42e5d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "this list honestl is somewhat arbitrary. Should we just nuke it?",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 29
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7327dfd_b9355620",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "I feel that add all makes sense only for atrace. FOr ftrace is too much.\nCan we instead have some sort of \"classes\" like: \"sched\" (which enables sched_*), \"I/O\" (ext4 and f2fs), \"power\" which enables cpufreq and cpuidle?",
+      "range": {
+        "startLine": 426,
+        "startChar": 12,
+        "endLine": 426,
+        "endChar": 20
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c6a978_9f61e1ba",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "Long trace mode",
+      "range": {
+        "startLine": 561,
+        "startChar": 20,
+        "endLine": 561,
+        "endChar": 46
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3483af7d_50450100",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "Periodically flush into file every",
+      "range": {
+        "startLine": 569,
+        "startChar": 22,
+        "endLine": 569,
+        "endChar": 39
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59fec407_65176c01",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "Record process\u003c\u003ethread associations",
+      "range": {
+        "startLine": 594,
+        "startChar": 20,
+        "endLine": 594,
+        "endChar": 36
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604c9edb_309296bd",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "remove this toggle, too much clutter. Also this really works reliably only when using a dedicated buffer.",
+      "range": {
+        "startLine": 600,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 16
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b3471f_ac0e9524",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "can we add a separator with a label saying\n\"Advanced ftrace configuration\" ?",
+      "range": {
+        "startLine": 644,
+        "startChar": 12,
+        "endLine": 644,
+        "endChar": 24
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc46694e_3afc7876",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "Kernel-\u003eUser drain period",
+      "range": {
+        "startLine": 646,
+        "startChar": 22,
+        "endLine": 646,
+        "endChar": 41
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "466b451f_9d6359a3",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "100ms, 500ms, 1000ms",
+      "range": {
+        "startLine": 652,
+        "startChar": 24,
+        "endLine": 654,
+        "endChar": 45
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a569b617_cb1802af",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "\"(per-cpu)\" (I think)",
+      "range": {
+        "startLine": 660,
+        "startChar": 40,
+        "endLine": 660,
+        "endChar": 41
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df903734_ef593645",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "1024 4096 8192",
+      "range": {
+        "startLine": 666,
+        "startChar": 24,
+        "endLine": 666,
+        "endChar": 28
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ffc6a1_211724df",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "(/proc poller)",
+      "range": {
+        "startLine": 673,
+        "startChar": 29,
+        "endLine": 673,
+        "endChar": 30
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926a3641_3fedbd70",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "/proc/stat polling",
+      "range": {
+        "startLine": 682,
+        "startChar": 22,
+        "endLine": 682,
+        "endChar": 41
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e4bb02_759f1a95",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "/proc/meminfo polling",
+      "range": {
+        "startLine": 703,
+        "startChar": 22,
+        "endLine": 703,
+        "endChar": 29
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1865e2f2_4108944c",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "/proc/vmstat polling",
+      "range": {
+        "startLine": 723,
+        "startChar": 22,
+        "endLine": 723,
+        "endChar": 42
+      },
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df949150_a853dcbf",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:54:29Z",
+      "side": 1,
+      "message": "this one has some layout bug, showing you offline",
+      "revId": "35697e86aa2a503c843fd320e08575cfaeeb3f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
