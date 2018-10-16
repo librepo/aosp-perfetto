@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6af555d_289066fd",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T09:30:20Z",
+      "side": 1,
+      "message": "PLOG ?",
+      "range": {
+        "startLine": 186,
+        "startChar": 17,
+        "endLine": 186,
+        "endChar": 18
+      },
+      "revId": "9b22f4440fff42e92eb9325f4c48c9a96b43b9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15c0d6f6_8d85de4d",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T09:30:20Z",
+      "side": 1,
+      "message": "auto it_and_inserted \u003d ..",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 56
+      },
+      "revId": "9b22f4440fff42e92eb9325f4c48c9a96b43b9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f21982_709f5adb",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T09:30:20Z",
+      "side": 1,
+      "message": "BookkeepingData* bk \u003d \u0026p.first\u003esecond \nIMHO makes this more readable",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 9
+      },
+      "revId": "9b22f4440fff42e92eb9325f4c48c9a96b43b9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf6f4714_48e69383",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T09:30:20Z",
+      "side": 1,
+      "message": "nit: socket",
+      "range": {
+        "startLine": 204,
+        "startChar": 51,
+        "endLine": 204,
+        "endChar": 57
+      },
+      "revId": "9b22f4440fff42e92eb9325f4c48c9a96b43b9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a0c929e_0b273c7d",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T09:30:20Z",
+      "side": 1,
+      "message": "where does this live? If this lives on another thread how can you access it safely on the bobokeeping thread?",
+      "range": {
+        "startLine": 213,
+        "startChar": 41,
+        "endLine": 213,
+        "endChar": 50
+      },
+      "revId": "9b22f4440fff42e92eb9325f4c48c9a96b43b9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cdcc47c_3d7e4f10",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T09:30:20Z",
+      "side": 1,
+      "message": "You are not adding any socket here. Isn\u0027t this: NotifyClientConnected / NotifyClientDisconnected ?",
+      "range": {
+        "startLine": 221,
+        "startChar": 7,
+        "endLine": 221,
+        "endChar": 22
+      },
+      "revId": "9b22f4440fff42e92eb9325f4c48c9a96b43b9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "836bdb02_df448d17",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T09:30:20Z",
+      "side": 1,
+      "message": "can\u0027t really parse this",
+      "range": {
+        "startLine": 224,
+        "startChar": 47,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "9b22f4440fff42e92eb9325f4c48c9a96b43b9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fe9c835_cdaa7fe7",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T09:30:20Z",
+      "side": 1,
+      "message": "nit: +() (i.e. new Event())",
+      "range": {
+        "startLine": 75,
+        "startChar": 30,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "revId": "9b22f4440fff42e92eb9325f4c48c9a96b43b9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd1e953_41bff27f",
+        "filename": "src/profiling/memory/queue_messages.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T09:30:20Z",
+      "side": 1,
+      "message": "why the above is a weak_ptr and this is a raw ptr?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "9b22f4440fff42e92eb9325f4c48c9a96b43b9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
