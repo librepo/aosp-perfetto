@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce1b51ac_d0d7de70",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:36:21Z",
+      "side": 1,
+      "message": "can sql_query ever be empty? shouldn\u0027t this be !sql_query.empty() \u0026\u0026 back() \u003d\u003d \u0027\\n\u0027 ?",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 17
+      },
+      "revId": "353c00505c9b9b76f2c32fee218f8d10ce1b1778",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27bb7fc1_95599670",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-16T08:36:21Z",
+      "side": 1,
+      "message": "More than one query generated result rows. This is unsupported.",
+      "range": {
+        "startLine": 274,
+        "startChar": 25,
+        "endLine": 274,
+        "endChar": 52
+      },
+      "revId": "353c00505c9b9b76f2c32fee218f8d10ce1b1778",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
