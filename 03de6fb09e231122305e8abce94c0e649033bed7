@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "587a846e_9621c1db",
+        "filename": "ui/src/tracks/process_summary/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-16T17:33:53Z",
+      "side": 1,
+      "message": "rawResult should have a field with the actual time the query took to execute (as opposed to execute time + queueing time) might be interesting to look at that.",
+      "range": {
+        "startLine": 102,
+        "startChar": 10,
+        "endLine": 102,
+        "endChar": 19
+      },
+      "revId": "03de6fb09e231122305e8abce94c0e649033bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
