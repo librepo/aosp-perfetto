@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8797b90_865e2978",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-17T14:09:19Z",
+      "side": 1,
+      "message": "nit: Maybe this could be:\n\nif (!blah) {\n  PERFETTO_PLOG(\"Failed to set timeout for %s\", sock_name.c_str());\n  continue;\n}",
+      "revId": "1a3dfa83c0bd584fa98ea7e55c33b8d4fab99ead",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
