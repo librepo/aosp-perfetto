@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f9fc7ed_4cef3c6b",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-17T19:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0a7e94b_bc937fa3",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40b28cee_bf86218f",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 4
@@ -36,6 +60,24 @@
       "writtenOn": "2018-10-17T13:47:29Z",
       "side": 1,
       "message": "nit: is this unused now?",
+      "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c045d1_6732ca47",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-17T19:53:33Z",
+      "side": 1,
+      "message": "Yup. Removed. Thanks!",
+      "parentUuid": "40b28cee_bf86218f",
       "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "b995f647_0cebcc1c",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-17T19:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc64888_a9f3bb4d",
+      "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fcc3c8e_65876661",
         "filename": "ui/src/tracks/process_summary/controller.ts",
         "patchSetId": 4
@@ -70,6 +130,30 @@
       "writtenOn": "2018-10-17T13:47:29Z",
       "side": 1,
       "message": "nit: could we fix is at track creation time? Other tracks also use the window_${this.trackId} pattern and we don\u0027t want to replicate this logic everywhere. Alternatively we could have a method on TrackController which gets a unique table name for track with a given prefix (this.tableName(\u0027window\u0027) or something) which does this under the hoods.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96d08f4d_25e5e59d",
+        "filename": "ui/src/tracks/process_summary/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-17T19:53:33Z",
+      "side": 1,
+      "message": "Went the tableName route. Done.",
+      "parentUuid": "6fcc3c8e_65876661",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "f4d6dbe8_5ac7ce76",
+        "filename": "ui/src/tracks/process_summary/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-17T19:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c831e20c_5111f113",
+      "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b1e6b4c_6e60865e",
         "filename": "ui/src/tracks/process_summary/controller.ts",
         "patchSetId": 4
@@ -113,6 +215,24 @@
       "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "228320c2_94ebaea4",
+        "filename": "ui/src/tracks/process_summary/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2018-10-17T19:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b1e6b4c_6e60865e",
+      "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
