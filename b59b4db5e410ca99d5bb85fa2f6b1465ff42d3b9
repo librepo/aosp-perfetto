@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7600a1cf_73a2d332",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-17T22:08:24Z",
+      "side": 1,
+      "message": "nit: Explore\nalthough isn\u0027t this still \"Open or record?\"",
+      "range": {
+        "startLine": 74,
+        "startChar": 14,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "b59b4db5e410ca99d5bb85fa2f6b1465ff42d3b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
