@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0a7e94b_bc937fa3",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-17T13:47:29Z",
+      "side": 1,
+      "message": "nit: maybe summaryTrackId",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40b28cee_bf86218f",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-17T13:47:29Z",
+      "side": 1,
+      "message": "nit: is this unused now?",
+      "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc64888_a9f3bb4d",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-17T13:47:29Z",
+      "side": 1,
+      "message": "nit:",
+      "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fcc3c8e_65876661",
+        "filename": "ui/src/tracks/process_summary/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-17T13:47:29Z",
+      "side": 1,
+      "message": "nit: could we fix is at track creation time? Other tracks also use the window_${this.trackId} pattern and we don\u0027t want to replicate this logic everywhere. Alternatively we could have a method on TrackController which gets a unique table name for track with a given prefix (this.tableName(\u0027window\u0027) or something) which does this under the hoods.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c831e20c_5111f113",
+        "filename": "ui/src/tracks/process_summary/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-17T13:47:29Z",
+      "side": 1,
+      "message": "nit: remove before committing",
+      "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1e6b4c_6e60865e",
+        "filename": "ui/src/tracks/process_summary/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-17T13:47:29Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "8ccdb38a989faecc8b1aabb1a7a410717a0cbf07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
