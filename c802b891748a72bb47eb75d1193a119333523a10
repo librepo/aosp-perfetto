@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "13b06aba_463f8f42",
+        "filename": "include/perfetto/protozero/message.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-10-18T17:26:55Z",
+      "side": 1,
+      "message": "It\u0027s mainly lifted from google::protobuf::MessageLite::ParseFromZeroCopyStream, the idea being that the same API could be used to copy in a message where the size needs to be parsed from the message itself rather than being exactly bounded; as well as also stream in buffers from disk, for example.\n\nIn this case it doesn\u0027t make much difference; I\u0027m happy to do an array of ContiguousMemoryRange if we think there won\u0027t be a need to expand the API with this kind of stuff in the future (in which case I agree it\u0027s overkill). wdyt?",
+      "parentUuid": "69af377d_07979843",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 29
+      },
+      "revId": "c802b891748a72bb47eb75d1193a119333523a10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd9ebcaa_4abfd329",
         "filename": "include/perfetto/protozero/message.h",
         "patchSetId": 1
