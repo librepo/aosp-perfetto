@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "a4fecc4d_92b7a7d9",
+        "filename": "include/perfetto/protozero/message.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-18T17:42:25Z",
+      "side": 1,
+      "message": "Yeah I\u0027d go for a simpler and less risky (in terms of performance), vector write. \nIt\u0027s easier to follow and maintain, gives less freedom of doing something too fancy (like dynamically generating the source proto) and its definitely faster. \nWorst case having a 20 loc dead api in future is not the end of the world. \nI am more worried about having an api that allows people to be too creative :)",
+      "parentUuid": "13b06aba_463f8f42",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 29
+      },
+      "revId": "c802b891748a72bb47eb75d1193a119333523a10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd9ebcaa_4abfd329",
         "filename": "include/perfetto/protozero/message.h",
         "patchSetId": 1
