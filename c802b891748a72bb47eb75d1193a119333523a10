@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2a8edfe_8e1d942a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-18T08:25:59Z",
+      "side": 1,
+      "message": "Can you format this as:\n\nOne line (max 72 char) title\n\\n\nDescription?\n\nOtherwise shows very badly in most git tools",
+      "revId": "c802b891748a72bb47eb75d1193a119333523a10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69af377d_07979843",
+        "filename": "include/perfetto/protozero/message.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-18T08:25:59Z",
+      "side": 1,
+      "message": "Q do you really need this inversion-of-control interface?\nCan we have an api similar to \"man 2 writev\" where essentially you pass an array of ContiguousMemoryRange and its size?\nI guess in TracedValue every time you create a new buffer you could keep it into a vector, so from there here you could do something like:\nAppendBytesVector(field_id, \u0026buffers_[0], buffers_.size());",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 29
+      },
+      "revId": "c802b891748a72bb47eb75d1193a119333523a10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd9ebcaa_4abfd329",
+        "filename": "include/perfetto/protozero/message.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-18T08:25:59Z",
+      "side": 1,
+      "message": "can you \u003d default this in the .cc file? I think some compilers complain about inline vtables",
+      "range": {
+        "startLine": 153,
+        "startChar": 36,
+        "endLine": 153,
+        "endChar": 47
+      },
+      "revId": "c802b891748a72bb47eb75d1193a119333523a10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09100b2d_e7e5bd81",
+        "filename": "include/perfetto/protozero/message.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-18T08:25:59Z",
+      "side": 1,
+      "message": "Instead of overloading can we have a slightly different name? Like AppendBytesScattered or AppendBytesVector?",
+      "range": {
+        "startLine": 158,
+        "startChar": 9,
+        "endLine": 158,
+        "endChar": 20
+      },
+      "revId": "c802b891748a72bb47eb75d1193a119333523a10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6efb7bab_2b944139",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-18T08:25:59Z",
+      "side": 1,
+      "message": "range.size(), it does exactly the same :)",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 104,
+        "endChar": 57
+      },
+      "revId": "c802b891748a72bb47eb75d1193a119333523a10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
