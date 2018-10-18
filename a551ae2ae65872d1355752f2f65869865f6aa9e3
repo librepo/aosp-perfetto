@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f6b66f5_00d17b70",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-18T08:43:21Z",
+      "side": 1,
+      "message": "I think you can flatten this a bit in a way that halves the nesting depth and makes everything a bit more efficient (reducing the number of size fields to keep track of):\n\n// The root entry must have type\u003dDICT\nmessage ChromeTracedValue {\n  enum Type { DICT, ARRAY, INT ...}\n  optional Type type \u003d 1;\n\n  // when type \u003d DICT, dict_keys and dict_values must have the same length.\n  repeated string dict_keys \u003d 2;\n  repeated ChromeTracedValue dict_values \u003d 3;\n\n  repeated ChromeTracedValue array_values \u003d 4;\n  optional int32 int_value \u003d 5;\n   ....\n}",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "a551ae2ae65872d1355752f2f65869865f6aa9e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
