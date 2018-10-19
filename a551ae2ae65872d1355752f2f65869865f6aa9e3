@@ -70,6 +70,30 @@
       "revId": "a551ae2ae65872d1355752f2f65869865f6aa9e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d03a63_0b5104bb",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-19T12:25:00Z",
+      "side": 1,
+      "message": "My mental model for the Chrome side is that we\u0027ll start replacing TracedValue usages with explicit protobuf messages fairly soon, so living with a less than efficient solution for now seems okay. Performance really matters just for the ones that are used on the perf waterfall, so we could start by converting those. Most likely this means memory-infra?",
+      "parentUuid": "b6290034_7fafc836",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "a551ae2ae65872d1355752f2f65869865f6aa9e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
