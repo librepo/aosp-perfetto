@@ -94,6 +94,30 @@
       "revId": "a551ae2ae65872d1355752f2f65869865f6aa9e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afa5a9f2_2bb7c0a3",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-19T12:29:17Z",
+      "side": 1,
+      "message": "yeah true, fair enough.\n\nIf you want to go do that struct.proto my suggestion is to copy the structure and maintain the same field ids and types. Directly Including a proto from the protobuf source tree is going to be a pain I think, as you\u0027ll have to deal with both the protobuf and protozero build rules",
+      "parentUuid": "a7d03a63_0b5104bb",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "a551ae2ae65872d1355752f2f65869865f6aa9e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
