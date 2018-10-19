@@ -18,6 +18,16 @@ syntax = "proto2";
 option optimize_for = LITE_RUNTIME;
 package perfetto.protos;
 
+message ChromeTracedValue {
+  repeated string dict_keys = 1;
+  repeated ChromeTracedValue dict_values = 2;
+  repeated ChromeTracedValue array_values = 3;
+  optional int32 int_value = 4;
+  optional double double_value = 5;
+  optional bool bool_value = 6;
+  optional string string_value = 7;
+}
+
 message ChromeStringTableEntry {
   optional string value = 1;
   optional int32 index = 2;
@@ -37,6 +47,7 @@ message ChromeTraceEvent {
       // differently from other uint64 values.
       uint64 pointer_value = 7;
       string json_value = 8;
+      ChromeTracedValue traced_value = 10;
     }
 
     // Takes precedence over |name| if set,

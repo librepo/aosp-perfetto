@@ -51,7 +51,7 @@ class PERFETTO_EXPORT Message {
   friend class ::perfetto::shm_fuzz::FakeProducer;
   // Adjust the |nested_messages_arena_| size when changing this, or the
   // static_assert in the .cc file will bark.
-  static constexpr uint32_t kMaxNestingDepth = 8;
+  static constexpr uint32_t kMaxNestingDepth = 10;
 
   // Ctor and Dtor of Message are never called, with the exeception
   // of root (non-nested) messages. Nested messages are allocated via placement
@@ -145,6 +145,17 @@ class PERFETTO_EXPORT Message {
 
   void AppendString(uint32_t field_id, const char* str);
   void AppendBytes(uint32_t field_id, const void* value, size_t size);
+
+  // Append raw bytes for a field, using the supplied |delegate| to
+  // be able to copy from multiple sub-buffers.
+  class MessageWriterDelegate {
+   public:
+    virtual ~MessageWriterDelegate() = default;
+    // Return false when no more data is available; fill in
+    // |range| otherwise.
+    virtual bool GetNextBuffer(ContiguousMemoryRange* range) = 0;
+  };
+  size_t AppendBytes(uint32_t field_id, MessageWriterDelegate* delegate);
 
   // Begins a nested message, using the static storage provided by the parent
   // class (see comment in |nested_messages_arena_|). The nested message ends
