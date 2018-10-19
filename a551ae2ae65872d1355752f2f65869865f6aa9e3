@@ -22,6 +22,30 @@
       "revId": "a551ae2ae65872d1355752f2f65869865f6aa9e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e129288_ebc60b13",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-19T09:53:19Z",
+      "side": 1,
+      "message": "Alternatively could we use the standard protobuf representation for JSON? https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/struct.proto\n\nThat one is pretty close to what Oystein has here with the added benefit that it can represent all of JSON.",
+      "parentUuid": "2f6b66f5_00d17b70",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "a551ae2ae65872d1355752f2f65869865f6aa9e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
