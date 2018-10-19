@@ -207,6 +207,28 @@ TEST_F(MessageTest, NestedMessagesSimple) {
   ASSERT_EQ("2803", GetNextSerializedBytes(2));
 }
 
+// Tests using a AppendScatteredBytes to append raw bytes to
+// a message using multiple individual buffers.
+TEST_F(MessageTest, AppendBytesWithWriter) {
+  Message* root_msg = NewMessage();
+
+  uint8_t buffer[42];
+  memset(buffer, 0x42, sizeof(buffer));
+
+  ContiguousMemoryRange ranges[] = {{buffer, buffer + sizeof(buffer)},
+                                    {buffer, buffer + sizeof(buffer)}};
+  root_msg->AppendScatteredBytes(1 /* field_id */, ranges, 2);
+  EXPECT_EQ(89u, root_msg->Finalize());
+  EXPECT_EQ(89u, GetNumSerializedBytes());
+
+  // field_id
+  EXPECT_EQ("0A", GetNextSerializedBytes(1));
+  // field length
+  EXPECT_EQ("D4808000", GetNextSerializedBytes(4));
+  // start of contents
+  EXPECT_EQ("42424242", GetNextSerializedBytes(4));
+}
+
 // Checks that the size field of root and nested messages is properly written
 // on finalization.
 TEST_F(MessageTest, BackfillSizeOnFinalization) {
