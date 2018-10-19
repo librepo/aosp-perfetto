@@ -23,11 +23,19 @@
 #include <iterator>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/base/utils.h"
 #include "src/trace_processor/query_constraints.h"
+#include "src/trace_processor/storage_cursor.h"
 
 namespace perfetto {
 namespace trace_processor {
 namespace sqlite_utils {
+
+namespace internal {
+
+constexpr uint64_t kUint64Max = std::numeric_limits<uint64_t>::max();
+
+}  // namespace internal
 
 inline bool IsOpEq(int op) {
   return op == SQLITE_INDEX_CONSTRAINT_EQ;
@@ -68,97 +76,94 @@ inline std::string OpToString(int op) {
   }
 }
 
-template <class D>
-int CompareValues(const D& deque, size_t a, size_t b, bool desc) {
-  const auto& first = deque[a];
-  const auto& second = deque[b];
-  if (first < second) {
-    return desc ? 1 : -1;
-  } else if (first > second) {
-    return desc ? -1 : 1;
+template <class T>
+std::function<bool(T, T)> GetPredicateForOp(int op) {
+  switch (op) {
+    case SQLITE_INDEX_CONSTRAINT_EQ:
+      return std::equal_to<T>();
+    case SQLITE_INDEX_CONSTRAINT_GE:
+      return std::greater_equal<T>();
+    case SQLITE_INDEX_CONSTRAINT_GT:
+      return std::greater<T>();
+    case SQLITE_INDEX_CONSTRAINT_LE:
+      return std::less_equal<T>();
+    case SQLITE_INDEX_CONSTRAINT_LT:
+      return std::less<T>();
+    case SQLITE_INDEX_CONSTRAINT_NE:
+      return std::not_equal_to<T>();
+    default:
+      PERFETTO_CHECK(false);
   }
-  return 0;
 }
 
-template <typename F>
-bool CompareToSqliteValue(uint32_t actual, sqlite3_value* value) {
+template <typename T>
+T ExtractSqliteValue(sqlite3_value* value);
+
+template <>
+inline uint32_t ExtractSqliteValue(sqlite3_value* value) {
   PERFETTO_DCHECK(sqlite3_value_type(value) == SQLITE_INTEGER);
-  return F()(actual, static_cast<uint32_t>(sqlite3_value_int64(value)));
+  return static_cast<uint32_t>(sqlite3_value_int64(value));
 }
 
-template <typename F>
-bool CompareToSqliteValue(uint64_t actual, sqlite3_value* value) {
+template <>
+inline uint64_t ExtractSqliteValue(sqlite3_value* value) {
   PERFETTO_DCHECK(sqlite3_value_type(value) == SQLITE_INTEGER);
-  return F()(actual, static_cast<uint64_t>(sqlite3_value_int64(value)));
+  return static_cast<uint64_t>(sqlite3_value_int64(value));
 }
 
-template <typename F>
-bool CompareToSqliteValue(int64_t actual, sqlite3_value* value) {
+template <>
+inline int64_t ExtractSqliteValue(sqlite3_value* value) {
   PERFETTO_DCHECK(sqlite3_value_type(value) == SQLITE_INTEGER);
-  return F()(actual, static_cast<int64_t>(sqlite3_value_int64(value)));
+  return static_cast<int64_t>(sqlite3_value_int64(value));
 }
 
-template <typename F>
-bool CompareToSqliteValue(double actual, sqlite3_value* value) {
+template <>
+inline double ExtractSqliteValue(sqlite3_value* value) {
   auto type = sqlite3_value_type(value);
   PERFETTO_DCHECK(type == SQLITE_FLOAT || type == SQLITE_INTEGER);
-  return F()(actual, sqlite3_value_double(value));
+  return sqlite3_value_double(value);
 }
 
-template <class D>
-void FilterColumn(const D& deque,
-                  size_t offset,
-                  const QueryConstraints::Constraint& constraint,
-                  sqlite3_value* argv,
-                  std::vector<bool>* filter) {
-  using T = typename D::value_type;
+inline bool IsNaturallyOrdered(const QueryConstraints& qc,
+                               int natural_ordered_column) {
+  return qc.order_by().size() == 0 ||
+         (qc.order_by().size() == 1 &&
+          qc.order_by()[0].iColumn == natural_ordered_column);
+}
 
-  auto it = std::find(filter->begin(), filter->end(), true);
-  while (it != filter->end()) {
-    auto filter_idx = static_cast<size_t>(std::distance(filter->begin(), it));
-    T actual = deque[offset + filter_idx];
-    switch (constraint.op) {
-      case SQLITE_INDEX_CONSTRAINT_EQ:
-        *it = CompareToSqliteValue<std::equal_to<T>>(actual, argv);
-        break;
-      case SQLITE_INDEX_CONSTRAINT_GE:
-        *it = CompareToSqliteValue<std::greater_equal<T>>(actual, argv);
-        break;
-      case SQLITE_INDEX_CONSTRAINT_GT:
-        *it = CompareToSqliteValue<std::greater<T>>(actual, argv);
-        break;
-      case SQLITE_INDEX_CONSTRAINT_LE:
-        *it = CompareToSqliteValue<std::less_equal<T>>(actual, argv);
-        break;
-      case SQLITE_INDEX_CONSTRAINT_LT:
-        *it = CompareToSqliteValue<std::less<T>>(actual, argv);
-        break;
-      case SQLITE_INDEX_CONSTRAINT_NE:
-        *it = CompareToSqliteValue<std::not_equal_to<T>>(actual, argv);
-        break;
-      default:
-        PERFETTO_CHECK(false);
+inline bool HasOnlyConstraintsForColumn(const QueryConstraints& qc,
+                                        int column) {
+  auto fn = [column](const QueryConstraints::Constraint& c) {
+    return c.iColumn == column;
+  };
+  return std::all_of(qc.constraints().begin(), qc.constraints().end(), fn);
+}
+
+template <typename T>
+std::pair<T, T> GetBoundsForNumericColumn(const QueryConstraints& qc,
+                                          sqlite3_value** argv,
+                                          int column) {
+  uint64_t min = 0;
+  uint64_t max = internal::kUint64Max;
+  for (size_t i = 0; i < qc.constraints().size(); i++) {
+    const auto& cs = qc.constraints()[i];
+    if (cs.iColumn != column)
+      continue;
+
+    auto value = ExtractSqliteValue<T>(argv[i]);
+    if (IsOpGe(cs.op) || IsOpGt(cs.op)) {
+      min = IsOpGe(cs.op) ? value : value + 1;
+    } else if (IsOpLe(cs.op) || IsOpLt(cs.op)) {
+      max = IsOpLe(cs.op) ? value : value - 1;
+    } else if (IsOpEq(cs.op)) {
+      min = value;
+      max = value;
+    } else {
+      // We can't handle any other constraints on ts.
+      PERFETTO_CHECK(false);
     }
-    it = std::find(it + 1, filter->end(), true);
   }
-}
-
-template <class Comparator>
-std::vector<uint32_t> CreateSortedIndexFromFilter(
-    uint32_t offset,
-    const std::vector<bool>& filter,
-    Comparator comparator) {
-  auto set_bits = std::count(filter.begin(), filter.end(), true);
-
-  std::vector<uint32_t> sorted_rows(static_cast<size_t>(set_bits));
-  auto it = std::find(filter.begin(), filter.end(), true);
-  for (size_t i = 0; it != filter.end(); i++) {
-    auto filter_idx = static_cast<uint32_t>(std::distance(filter.begin(), it));
-    sorted_rows[i] = offset + filter_idx;
-    it = std::find(it + 1, filter.end(), true);
-  }
-  std::sort(sorted_rows.begin(), sorted_rows.end(), comparator);
-  return sorted_rows;
+  return std::make_pair(min, max);
 }
 
 }  // namespace sqlite_utils
