@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71a19fa7_83e56947",
+        "filename": "include/perfetto/protozero/message.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-19T19:50:51Z",
+      "side": 1,
+      "message": "nit: num_buffers / buffers_size (or rename buffers -\u003e ranges)",
+      "range": {
+        "startLine": 153,
+        "startChar": 37,
+        "endLine": 153,
+        "endChar": 47
+      },
+      "revId": "21d25a29d28beac925204b07b14fc237c4efe071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e8fe054_ffeff177",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-19T19:50:51Z",
+      "side": 1,
+      "message": "I think might be quicker to loop twice and write the size upfront, instead of going bak and forth in the buffer (there are more chances that if you cross the chunk boundary and the final write needs another IPC to patch the previous chunk).",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 48
+      },
+      "revId": "21d25a29d28beac925204b07b14fc237c4efe071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
