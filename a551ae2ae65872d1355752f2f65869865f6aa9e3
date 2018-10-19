@@ -46,6 +46,30 @@
       "revId": "a551ae2ae65872d1355752f2f65869865f6aa9e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6290034_7fafc836",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-19T10:57:58Z",
+      "side": 1,
+      "message": "hmm that\u0027s interesting. My only thought so far is that I fear that at some point soon-ish we\u0027ll maybe want to diverge anyways from that for the sake of interning the keys of the strings in event bundles.\n\nwe have to decide how much we tradeoff performance and trace size vs interop with that struct.\nThe major difference is emitting extra nested fields, which means emitting extra varints and doing extra math to keep track of the totals of the nested fields.\nMy main worry is that, until we convert the bulkier TracedValue usages into their own schema, that might make a big difference for things like compositor dumps and memory-infra, because they have thousands of nodes.\n\nI am don\u0027t have a too strong opinion, but still leaning towards something less risky perf-wise, given the latest back and forths on the perf waterfall.",
+      "parentUuid": "2e129288_ebc60b13",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "a551ae2ae65872d1355752f2f65869865f6aa9e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
