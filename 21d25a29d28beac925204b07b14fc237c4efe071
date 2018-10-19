@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9c987e39_7cfe1ca9",
+        "filename": "include/perfetto/protozero/message.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-10-19T20:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a19fa7_83e56947",
+      "range": {
+        "startLine": 153,
+        "startChar": 37,
+        "endLine": 153,
+        "endChar": 47
+      },
+      "revId": "21d25a29d28beac925204b07b14fc237c4efe071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e8fe054_ffeff177",
         "filename": "src/protozero/message.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "21d25a29d28beac925204b07b14fc237c4efe071",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "982ddfe9_d5d7482b",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2018-10-19T20:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e8fe054_ffeff177",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 48
+      },
+      "revId": "21d25a29d28beac925204b07b14fc237c4efe071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
