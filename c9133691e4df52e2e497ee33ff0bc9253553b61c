@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ce2f5ae_8c2ae938",
+        "filename": "infra/perfetto-site.appspot.com/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-22T10:14:45Z",
+      "side": 1,
+      "message": "Pull this into a constant",
+      "range": {
+        "startLine": 54,
+        "startChar": 42,
+        "endLine": 54,
+        "endChar": 50
+      },
+      "revId": "c9133691e4df52e2e497ee33ff0bc9253553b61c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
