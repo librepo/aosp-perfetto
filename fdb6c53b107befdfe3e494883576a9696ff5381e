@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0132c7a6_9cafee61",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-22T15:21:38Z",
+      "side": 1,
+      "message": "nit: memory virtual address space",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01a29af_435ba387",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-22T15:21:38Z",
+      "side": 1,
+      "message": "nit: How about enum class CommitBehavior { kDoNotCommit, kCommit }?",
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27621e17_bc508107",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-22T15:21:38Z",
+      "side": 1,
+      "message": "nit: Is this needed a lot? I\u0027d prefer a slightly more verbose Valid() or something like that.",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e89093a0_8b52722f",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-22T15:21:38Z",
+      "side": 1,
+      "message": "p \u003c p_ + size_",
+      "range": {
+        "startLine": 140,
+        "startChar": 21,
+        "endLine": 140,
+        "endChar": 22
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a36ccdf_2a6b4fd1",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-22T15:21:38Z",
+      "side": 1,
+      "message": "ptrdiff_t",
+      "range": {
+        "startLine": 142,
+        "startChar": 29,
+        "endLine": 142,
+        "endChar": 35
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e57333eb_af029ecd",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-22T15:21:38Z",
+      "side": 1,
+      "message": "Should this be the delta from |p| to p_ + committed_size_? Looks like it\u0027s the total size now.",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 12
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "803035c1_7eb4839f",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-22T15:21:38Z",
+      "side": 1,
+      "message": "I suppose sometimes it might help to do MADV_WILLNEED, but I doubt that makes a huge difference.",
+      "range": {
+        "startLine": 158,
+        "startChar": 5,
+        "endLine": 158,
+        "endChar": 9
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
