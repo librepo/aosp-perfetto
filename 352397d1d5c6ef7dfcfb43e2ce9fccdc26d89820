@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "534fd788_5bea1252",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-22T09:41:31Z",
+      "side": 1,
+      "message": "Do we need a new flag for this or could we rename perfetto_build_with_chromium to it? I\u0027m just wondering if we are doing anything actually Chrome-specific here or whether it could be generalized?",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "352397d1d5c6ef7dfcfb43e2ce9fccdc26d89820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c925df6e_7cdd74f8",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-22T09:41:31Z",
+      "side": 1,
+      "message": "It would be good to summarize the various build options here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "352397d1d5c6ef7dfcfb43e2ce9fccdc26d89820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
