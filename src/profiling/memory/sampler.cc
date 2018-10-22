@@ -19,6 +19,7 @@
 #include "perfetto/base/utils.h"
 
 namespace perfetto {
+namespace profiling {
 namespace {
 ThreadLocalSamplingData* GetSpecific(pthread_key_t key,
                                      void* (*unhooked_malloc)(size_t),
@@ -35,7 +36,7 @@ ThreadLocalSamplingData* GetSpecific(pthread_key_t key,
 }
 }  // namespace
 
-// The algorithm below is a inspired by the Chromium sampling algorithm at
+// The algorithm below is inspired by the Chromium sampling algorithm at
 // https://cs.chromium.org/search/?q=f:cc+symbol:AllocatorShimLogAlloc+package:%5Echromium$&type=cs
 
 int64_t ThreadLocalSamplingData::NextSampleInterval(double rate) {
@@ -73,4 +74,5 @@ void ThreadLocalSamplingData::KeyDestructor(void* ptr) {
   unhooked_free(ptr);
 }
 
+}  // namespace profiling
 }  // namespace perfetto
