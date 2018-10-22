@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c73fea2b_ed165366",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-22T16:40:18Z",
+      "side": 1,
+      "message": "+noexcept",
+      "range": {
+        "startLine": 30,
+        "startChar": 34,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0132c7a6_9cafee61",
         "filename": "include/perfetto/base/paged_memory.h",
         "patchSetId": 3
@@ -42,6 +65,70 @@
     },
     {
       "key": {
+        "uuid": "7dadd9a7_171894c7",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-22T16:40:18Z",
+      "side": 1,
+      "message": "Either that or, given that in most cases we want it to be committed, I\u0027d have a separate AllocateDecommitted(size) (to be consistent with AllocateMayFail).\nOtherwise have a enum flags and have kMayFail, kDontCommit",
+      "parentUuid": "c01a29af_435ba387",
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f42a2063_c90f0db8",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-22T16:40:18Z",
+      "side": 1,
+      "message": "nit move up next to the ctors",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeb4fe18_eee5a53c",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-22T16:40:18Z",
+      "side": 1,
+      "message": "minor thing, but I feeel that EnsureCommited(size) is a bit easier to read and reason about",
+      "range": {
+        "startLine": 57,
+        "startChar": 23,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "27621e17_bc508107",
         "filename": "include/perfetto/base/paged_memory.h",
         "patchSetId": 3
@@ -65,6 +152,99 @@
     },
     {
       "key": {
+        "uuid": "c3355348_8306500d",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-22T16:40:18Z",
+      "side": 1,
+      "message": "+1 to is_valid()",
+      "parentUuid": "27621e17_bc508107",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f57278_38473112",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-22T16:40:18Z",
+      "side": 1,
+      "message": "\u003dnullptr \u0026 zero initialize the size_ do you don\u0027t have to worry about doing that in the ctor (and you reduce the chance we forget about them in a later refactoring)",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9011450_bd147e46",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-22T16:40:18Z",
+      "side": 1,
+      "message": "can this be done in AllocateInternal?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 50
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d57e76_e50d70c3",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-22T16:40:18Z",
+      "side": 1,
+      "message": "what I\u0027ve seen people doing in similar occasions, in order to avoid maintaining this boilerplate, is:\n* have a private \u003ddefault copy assignment\nhere you\n*this \u003d other\nother.p_ \u003d nullptr,\nsame below\n\n(not too strong about this though, up to you)",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 42
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e89093a0_8b52722f",
         "filename": "src/base/paged_memory.cc",
         "patchSetId": 3
@@ -76,6 +256,30 @@
       "writtenOn": "2018-10-22T15:21:38Z",
       "side": 1,
       "message": "p \u003c p_ + size_",
+      "range": {
+        "startLine": 140,
+        "startChar": 21,
+        "endLine": 140,
+        "endChar": 22
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86e1665_702a51d4",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-22T16:40:18Z",
+      "side": 1,
+      "message": "I think its api said \"up to but not including\", so \u003c\u003d sg. But this is why I feel that taking a |size| argument here is saner",
+      "parentUuid": "e89093a0_8b52722f",
       "range": {
         "startLine": 140,
         "startChar": 21,
@@ -145,6 +349,30 @@
       "writtenOn": "2018-10-22T15:21:38Z",
       "side": 1,
       "message": "I suppose sometimes it might help to do MADV_WILLNEED, but I doubt that makes a huge difference.",
+      "range": {
+        "startLine": 158,
+        "startChar": 5,
+        "endLine": 158,
+        "endChar": 9
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce9296c6_d9564dc2",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-22T16:40:18Z",
+      "side": 1,
+      "message": "nah that might be just end up using more memory ad-interim just for the sake of avoiding some page faults on the first round.",
+      "parentUuid": "803035c1_7eb4839f",
       "range": {
         "startLine": 158,
         "startChar": 5,
