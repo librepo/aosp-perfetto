@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48900883_658ba312",
+        "filename": "tools/trace_to_text/ftrace_event_formatter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3233,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2018-10-22T13:24:52Z",
+      "side": 1,
+      "message": "I assume the second \"else if\" was just an accidental copy/paste of the first block, and not intended to be changed to something else?  A naive code search suggests we just have alloc_pages_iommu_{end,fail,start}, all of which we\u0027ve covered here, but I just wanted to double check.\n\nI\u0027ve put up a trivial CL to remove the extra block, assuming that\u0027s what this is: https://android-review.googlesource.com/c/platform/external/perfetto/+/797431",
+      "range": {
+        "startLine": 3228,
+        "startChar": 0,
+        "endLine": 3233,
+        "endChar": 43
+      },
+      "revId": "4ce499740eae504d01663550ef2bcca834be1739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
