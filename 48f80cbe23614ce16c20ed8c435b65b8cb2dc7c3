@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d6de330_965a2dde",
+        "filename": "src/profiling/memory/sampler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-22T10:41:15Z",
+      "side": 1,
+      "message": "This isn\u0027t just for testing right? It is also the seed in the production case.",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e1a1923_06ed8574",
+        "filename": "src/profiling/memory/sampler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-22T10:41:15Z",
+      "side": 1,
+      "message": "How come this is a double and not a uint64_t?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0700b7a0_31a0f8e4",
+        "filename": "src/profiling/memory/sampler_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-22T10:41:15Z",
+      "side": 1,
+      "message": "nit: internal?",
+      "range": {
+        "startLine": 29,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9882be25_de7ee016",
+        "filename": "src/profiling/memory/sampler_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-22T10:41:15Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these use some fixed values?",
+      "range": {
+        "startLine": 48,
+        "startChar": 34,
+        "endLine": 48,
+        "endChar": 39
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfde693b_4eec3d88",
+        "filename": "tools/analyze_profiling_sampling_distribution.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-22T10:41:15Z",
+      "side": 1,
+      "message": "nit: argparse",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6cab833_4ed0331d",
+        "filename": "tools/analyze_profiling_sampling_distribution.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-22T10:41:15Z",
+      "side": 1,
+      "message": "I heard you like defaultdict so I put a...",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "830df818_89b2f0b7",
+        "filename": "tools/analyze_profiling_sampling_distribution.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-22T10:41:15Z",
+      "side": 1,
+      "message": "nit: maybe: iteration_or_g, code_location, size\nor something",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef8af2a7_e0bd8dcd",
+        "filename": "tools/analyze_profiling_sampling_distribution.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-22T10:41:15Z",
+      "side": 1,
+      "message": "You can do:\nd \u003d {key: value for (key, value) in iterable}\nI think",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
