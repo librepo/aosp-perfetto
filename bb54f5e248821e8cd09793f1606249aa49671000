@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7357cd53_571c55e3",
+        "filename": "src/profiling/memory/sampler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-22T13:19:51Z",
+      "side": 1,
+      "message": "nit: extra a",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "bb54f5e248821e8cd09793f1606249aa49671000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
