@@ -15,12 +15,31 @@
 import("../../gn/perfetto.gni")
 import("../../gn/proto_library.gni")
 
+template("include_binary") {
+  action(target_name) {
+    if (defined(invoker.deps)) {
+      deps = invoker.deps
+    }
+    script = "tools/include_binary.py"
+    software
+    args = [
+      rebase_path("node_modules/.bin/$_node_cmd", root_build_dir),
+    ] 
+  }
+}
+
+include_binary(trace_config_descriptor) {
+  deps = ["../../protos/perfetto/config:lite"]
+  source = "$perfetto_root_path/protos/perfetto/trace/config.descriptor"
+}
+
 source_set("perfetto_cmd") {
   public_deps = [
     ":protos",
     "../../include/perfetto/traced",
   ]
   deps = [
+    "../../buildtools:protobuf_lite",
     "../../gn:default_deps",
     "../../protos/perfetto/config:lite",
     "../base",
@@ -28,6 +47,8 @@ source_set("perfetto_cmd") {
     "../tracing:ipc_consumer",
   ]
   sources = [
+    "pbtxt_to_pb.cc",
+    "pbtxt_to_pb.h",
     "perfetto_cmd.cc",
     "perfetto_cmd.h",
     "rate_limiter.cc",
@@ -39,6 +60,7 @@ proto_library("protos") {
   generate_python = false
   deps = []
   sources = [
+    "descriptor.proto",
     "perfetto_cmd_state.proto",
   ]
   proto_in_dir = perfetto_root_path
@@ -53,8 +75,10 @@ source_set("unittests") {
     "../../gn:default_deps",
     "../../gn:gtest_deps",
     "../../include/perfetto/base",
+    "../../protos/perfetto/config:lite",
   ]
   sources = [
+    "pbtxt_to_pb_unittest.cc",
     "rate_limiter_unittest.cc",
   ]
 }
