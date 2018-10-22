@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d764142_03b5c7d3",
+        "filename": "src/profiling/memory/sampler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-22T11:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6de330_965a2dde",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e1a1923_06ed8574",
         "filename": "src/profiling/memory/sampler.h",
         "patchSetId": 15
@@ -45,6 +69,30 @@
       "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d70f8e40_37bc3ffb",
+        "filename": "src/profiling/memory/sampler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-22T11:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e1a1923_06ed8574",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "399be171_673d418e",
+        "filename": "src/profiling/memory/sampler_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-22T11:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0700b7a0_31a0f8e4",
+      "range": {
+        "startLine": 29,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9882be25_de7ee016",
         "filename": "src/profiling/memory/sampler_unittest.cc",
         "patchSetId": 15
@@ -91,6 +163,30 @@
       "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4073f7b_27256937",
+        "filename": "src/profiling/memory/sampler_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-22T11:11:52Z",
+      "side": 1,
+      "message": "It\u0027s complicated. I guess I can use 511 and hope implementations are consistent enough. Let\u0027s see if that works.",
+      "parentUuid": "9882be25_de7ee016",
+      "range": {
+        "startLine": 48,
+        "startChar": 34,
+        "endLine": 48,
+        "endChar": 39
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ddce4b35_c9b3d89d",
+        "filename": "tools/analyze_profiling_sampling_distribution.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-22T11:11:52Z",
+      "side": 1,
+      "message": "I don\u0027t actually parse any args. Removed.",
+      "parentUuid": "bfde693b_4eec3d88",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6cab833_4ed0331d",
         "filename": "tools/analyze_profiling_sampling_distribution.py",
         "patchSetId": 15
@@ -137,6 +257,30 @@
       "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d4393db_e963e123",
+        "filename": "tools/analyze_profiling_sampling_distribution.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-22T11:11:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a6cab833_4ed0331d",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "3b672052_fcb0f19a",
+        "filename": "tools/analyze_profiling_sampling_distribution.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-22T11:11:52Z",
+      "side": 1,
+      "message": "Changed key, value to code_location, size.\n\nI think from the following if the values of itr are pretty obvious.",
+      "parentUuid": "830df818_89b2f0b7",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef8af2a7_e0bd8dcd",
         "filename": "tools/analyze_profiling_sampling_distribution.py",
         "patchSetId": 15
@@ -183,6 +351,30 @@
       "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acccd3af_283bccc3",
+        "filename": "tools/analyze_profiling_sampling_distribution.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-22T11:11:52Z",
+      "side": 1,
+      "message": "I guess assuming 2.7+ is reasonable nowadays.",
+      "parentUuid": "ef8af2a7_e0bd8dcd",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "48f80cbe23614ce16c20ed8c435b65b8cb2dc7c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
