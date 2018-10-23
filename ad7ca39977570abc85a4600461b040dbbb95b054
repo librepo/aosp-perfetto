@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "679f1d51_523bf1fe",
+        "filename": "include/perfetto/base/container_annotations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T17:01:28Z",
+      "side": 1,
+      "message": "why the \u0026\u0026 OS_LINUX here? how about android and mac?",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "ad7ca39977570abc85a4600461b040dbbb95b054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6fe4f307_f902230e",
         "filename": "include/perfetto/base/container_annotations.h",
         "patchSetId": 1
@@ -48,6 +71,52 @@
     },
     {
       "key": {
+        "uuid": "8dcd9157_a441d493",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T17:01:28Z",
+      "side": 1,
+      "message": "IMHO defined(ADDRESS_SANITIZER)  is more readable here. Otherwise when one reads this has to figure out under which conditions ANNOTATE is defined",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "ad7ca39977570abc85a4600461b040dbbb95b054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47844dac_619d820f",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T17:01:28Z",
+      "side": 1,
+      "message": "()",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "ad7ca39977570abc85a4600461b040dbbb95b054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afaececf_fe599455",
         "filename": "include/perfetto/base/paged_memory.h",
         "patchSetId": 1
@@ -59,6 +128,30 @@
       "writtenOn": "2018-10-23T16:44:11Z",
       "side": 1,
       "message": "optional nit: the overhead is low enough that we could just always do this.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "ad7ca39977570abc85a4600461b040dbbb95b054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2196334_07f3bb56",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T17:01:28Z",
+      "side": 1,
+      "message": "hmm don\u0027t know. I\u0027d like to keep all this a ano-op on  production/Release linux/android builds.\nsee my other comment in the other cl",
+      "parentUuid": "afaececf_fe599455",
       "range": {
         "startLine": 89,
         "startChar": 4,
