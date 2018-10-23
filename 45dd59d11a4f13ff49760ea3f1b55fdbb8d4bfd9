@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "750b30c2_077ffae6",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-23T15:12:17Z",
+      "side": 1,
+      "message": "Should check the result here since we allocated the buffer with kMayFail (same below).",
+      "revId": "45dd59d11a4f13ff49760ea3f1b55fdbb8d4bfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
