@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "793a39e0_cfb55e8b",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c73fea2b_ed165366",
+      "range": {
+        "startLine": 30,
+        "startChar": 34,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0132c7a6_9cafee61",
         "filename": "include/perfetto/base/paged_memory.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4921adfd_205c640c",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0132c7a6_9cafee61",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "b770ccfa_cef8a10b",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T09:26:26Z",
+      "side": 1,
+      "message": "I like the flags more - since we\u0027d also want a DecommittedMayFail. Done.",
+      "parentUuid": "7dadd9a7_171894c7",
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f42a2063_c90f0db8",
         "filename": "include/perfetto/base/paged_memory.h",
         "patchSetId": 3
@@ -106,6 +172,30 @@
     },
     {
       "key": {
+        "uuid": "860e30f2_37f8c597",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f42a2063_c90f0db8",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeb4fe18_eee5a53c",
         "filename": "include/perfetto/base/paged_memory.h",
         "patchSetId": 3
@@ -126,6 +216,30 @@
       "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1afaf76_4f0a2f3f",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T09:26:26Z",
+      "side": 1,
+      "message": "I don\u0027t really mind either way :) Done.",
+      "parentUuid": "eeb4fe18_eee5a53c",
+      "range": {
+        "startLine": 57,
+        "startChar": 23,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -176,6 +290,30 @@
     },
     {
       "key": {
+        "uuid": "296d1335_b65bc33a",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T09:26:26Z",
+      "side": 1,
+      "message": "renamed these two to IsValid() + Get().",
+      "parentUuid": "c3355348_8306500d",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87f57278_38473112",
         "filename": "include/perfetto/base/paged_memory.h",
         "patchSetId": 3
@@ -196,6 +334,30 @@
       "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b839dda_7824467a",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f57278_38473112",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -222,6 +384,30 @@
     },
     {
       "key": {
+        "uuid": "84f1506e_f96f4af0",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T09:26:26Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e9011450_bd147e46",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 50
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d57e76_e50d70c3",
         "filename": "src/base/paged_memory.cc",
         "patchSetId": 3
@@ -242,6 +428,30 @@
       "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d32113e_b716f6b4",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d57e76_e50d70c3",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 42
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -292,6 +502,30 @@
     },
     {
       "key": {
+        "uuid": "5c60b3a8_0e27c946",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T09:26:26Z",
+      "side": 1,
+      "message": "Using size argument now.",
+      "parentUuid": "f86e1665_702a51d4",
+      "range": {
+        "startLine": 140,
+        "startChar": 21,
+        "endLine": 140,
+        "endChar": 22
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a36ccdf_2a6b4fd1",
         "filename": "src/base/paged_memory.cc",
         "patchSetId": 3
@@ -315,6 +549,30 @@
     },
     {
       "key": {
+        "uuid": "b2892675_45a0226e",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T09:26:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a36ccdf_2a6b4fd1",
+      "range": {
+        "startLine": 142,
+        "startChar": 29,
+        "endLine": 142,
+        "endChar": 35
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e57333eb_af029ecd",
         "filename": "src/base/paged_memory.cc",
         "patchSetId": 3
@@ -335,6 +593,30 @@
       "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "475f21ef_3c52c379",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T09:26:26Z",
+      "side": 1,
+      "message": "Uhh, indeed. Done.",
+      "parentUuid": "e57333eb_af029ecd",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 12
+      },
+      "revId": "fdb6c53b107befdfe3e494883576a9696ff5381e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
