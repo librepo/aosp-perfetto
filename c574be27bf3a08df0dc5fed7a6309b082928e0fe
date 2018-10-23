@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97be736e_42ba66f7",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T08:24:29Z",
+      "side": 1,
+      "message": "Yeah I was thinking the same while I was writing this. t2t is becoming more a 1st class citizen",
+      "parentUuid": "79c7d106_99a0436e",
+      "revId": "c574be27bf3a08df0dc5fed7a6309b082928e0fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9493c55_b665b129",
         "filename": "ui/src/frontend/legacy_trace_viewer.ts",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "c574be27bf3a08df0dc5fed7a6309b082928e0fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c2039a_7f33505b",
+        "filename": "ui/src/frontend/legacy_trace_viewer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T08:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9493c55_b665b129",
+      "range": {
+        "startLine": 66,
+        "startChar": 34,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "c574be27bf3a08df0dc5fed7a6309b082928e0fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "ae0efa34_3cf35c27",
+        "filename": "ui/src/frontend/legacy_trace_viewer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T08:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92a43929_b86c4c4d",
+      "range": {
+        "startLine": 67,
+        "startChar": 53,
+        "endLine": 67,
+        "endChar": 54
+      },
+      "revId": "c574be27bf3a08df0dc5fed7a6309b082928e0fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e152d245_3ef3f361",
         "filename": "ui/src/frontend/legacy_trace_viewer.ts",
         "patchSetId": 6
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "d6e3b272_106612f4",
+        "filename": "ui/src/frontend/legacy_trace_viewer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T08:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e152d245_3ef3f361",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "c574be27bf3a08df0dc5fed7a6309b082928e0fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1c2c2a3_56b1d5db",
         "filename": "ui/src/frontend/legacy_trace_viewer.ts",
         "patchSetId": 6
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "372e4b1d_29ff7208",
+        "filename": "ui/src/frontend/legacy_trace_viewer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T08:24:29Z",
+      "side": 1,
+      "message": "good point, no. Added a shutdown() method to frontend.globals.\nGood news, nested workers\u0027s termination is recursive. So terminating the controller worker also terminates all the engines.",
+      "parentUuid": "f1c2c2a3_56b1d5db",
+      "revId": "c574be27bf3a08df0dc5fed7a6309b082928e0fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b11e0c13_bd49e0ff",
         "filename": "ui/src/frontend/sidebar.ts",
         "patchSetId": 6
@@ -116,6 +224,30 @@
       "writtenOn": "2018-10-22T09:49:46Z",
       "side": 1,
       "message": "Maybe we should force them to open the trace in the new UI first? (So the UI is more like open trace, click button to open in old viewer). That way the UI works even if you don\u0027t have the trace locally (because you opened from a permalink/looking at an example trace). Also makes people view the new UI. You can make that a TODO for me if you want.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 8
+      },
+      "revId": "c574be27bf3a08df0dc5fed7a6309b082928e0fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1f5431_013e5692",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T08:24:29Z",
+      "side": 1,
+      "message": "I thought to that in the beginning but then realised we can\u0027t really.\nIn some cases, for now, we are not able to open some traces (.html, systrace, json.gz). That would create an awkward dual flow where some traces you can open first and then convert, some traces show completely blank instead. And if some error happens while parsing in the new UI you might get stuck completely.\nThis feels way more reliable for now. Once we make further progress we might be able to switch this to a button that converts the current viewed trace as you say.",
+      "parentUuid": "b11e0c13_bd49e0ff",
       "range": {
         "startLine": 81,
         "startChar": 0,
