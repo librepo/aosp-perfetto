@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6573c62e_67f8fcb9",
+        "filename": "src/trace_processor/storage_schema.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-10-23T11:09:40Z",
+      "side": 1,
+      "message": "If you\u0027re using the namespace do you still need sqlite_utils here?",
+      "revId": "5b9351d2484612c8b232e87bf0275f0e8f4ade18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
