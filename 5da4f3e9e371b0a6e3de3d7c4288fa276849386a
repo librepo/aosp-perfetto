@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08411367_ca6899f9",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-23T11:18:06Z",
+      "side": 1,
+      "message": "nit: Just int, no need to use a sized type here.",
+      "range": {
+        "startLine": 54,
+        "startChar": 43,
+        "endLine": 54,
+        "endChar": 50
+      },
+      "revId": "5da4f3e9e371b0a6e3de3d7c4288fa276849386a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e356841_1464cb42",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-23T11:18:06Z",
+      "side": 1,
+      "message": "nit: #endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) to give some context",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 6
+      },
+      "revId": "5da4f3e9e371b0a6e3de3d7c4288fa276849386a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
