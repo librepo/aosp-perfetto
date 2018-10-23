@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a69824f_2ce2d6c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T12:08:58Z",
+      "side": 1,
+      "message": "1) naming wise: I know about the inconsistency, but build_with_chromium is like a universal name agreed by chrome, v8, webrtc and other projects, is outside of our control. The reason why i renamed the others is because I realized that now our build files are going to be in a global namespace, so it\u0027s a way to avoid conflicting with other embedders defining build_with_android or similar.\n\n2) Yes, I am treating chromium as an embedder and the general rule should be to use build_with_embedder by default, unless there is something special about chromium. I am pretty sure there will be the case, so we want that option. For now we have only two cases where we use build_with_chromium (for the target type of libperfetto, and in protozero_library.gni)",
+      "parentUuid": "534fd788_5bea1252",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "352397d1d5c6ef7dfcfb43e2ce9fccdc26d89820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c925df6e_7cdd74f8",
         "filename": "gn/perfetto.gni",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "352397d1d5c6ef7dfcfb43e2ce9fccdc26d89820",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9225bfb_3c3e6f6f",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T12:08:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c925df6e_7cdd74f8",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "352397d1d5c6ef7dfcfb43e2ce9fccdc26d89820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
