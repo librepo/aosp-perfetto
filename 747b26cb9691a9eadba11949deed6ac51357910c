@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6f13a054_d06bf2d9",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T14:52:55Z",
+      "side": 1,
+      "message": "ah also use createEmptyState() here and copy the fields that you care about, it\u0027s more maintainable",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "747b26cb9691a9eadba11949deed6ac51357910c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94d1a1ff_8a229392",
         "filename": "ui/src/frontend/sidebar.ts",
         "patchSetId": 3
