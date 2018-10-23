@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3c106bc_328a829d",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T16:28:38Z",
+      "side": 1,
+      "message": "unused. ALso add a TODO + bug to both, we need to sort out the heap name regardless",
+      "range": {
+        "startLine": 519,
+        "startChar": 2,
+        "endLine": 519,
+        "endChar": 29
+      },
+      "revId": "4e119cc673a9b20090b0c5acedb2e8773558a5e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
