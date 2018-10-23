@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fb8d340_15991d00",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T13:24:36Z",
+      "side": 1,
+      "message": "if you really want to handle this you need to free the VirtualAlloc region otherwise it will get leaked at this point (i.e. if you manage to reserve the virtual address space but not commit it).\nTBH I\u0027d be fine to make Commit fatal by default (make that a void and CHECK inside that)\nWE won\u0027t be able to deal with commit failures while expanding that inline later on, I think, so dealing with a failure here is fine.\nthe MayFail has been introduced mostly because virtual address exhaustion is more likely (on 32 bit) than OOM",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "b092557773e04f179e3e850428717731ee52516b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
