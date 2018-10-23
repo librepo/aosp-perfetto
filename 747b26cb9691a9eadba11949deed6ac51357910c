@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94d1a1ff_8a229392",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T12:46:55Z",
+      "side": 1,
+      "message": "https://goto.google.com/perfetto-ui-bug\n\nYou don\u0027t leak the issuetracker/bug id and more make it so you can always change the bug template later",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 71
+      },
+      "revId": "747b26cb9691a9eadba11949deed6ac51357910c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
