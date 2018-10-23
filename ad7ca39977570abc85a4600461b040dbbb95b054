@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c390a9e7_08433390",
+        "filename": "include/perfetto/base/container_annotations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-23T16:44:11Z",
+      "side": 1,
+      "message": "++year",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "ad7ca39977570abc85a4600461b040dbbb95b054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fe4f307_f902230e",
+        "filename": "include/perfetto/base/container_annotations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-23T16:44:11Z",
+      "side": 1,
+      "message": "nit: hacker_style params",
+      "range": {
+        "startLine": 24,
+        "startChar": 46,
+        "endLine": 24,
+        "endChar": 53
+      },
+      "revId": "ad7ca39977570abc85a4600461b040dbbb95b054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afaececf_fe599455",
+        "filename": "include/perfetto/base/paged_memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-23T16:44:11Z",
+      "side": 1,
+      "message": "optional nit: the overhead is low enough that we could just always do this.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "ad7ca39977570abc85a4600461b040dbbb95b054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
