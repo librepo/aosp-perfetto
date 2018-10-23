@@ -16,6 +16,24 @@
       "revId": "45dd59d11a4f13ff49760ea3f1b55fdbb8d4bfd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "374359f9_8e6782be",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T17:59:52Z",
+      "side": 1,
+      "message": "This now PERFETTO_CHECKs if it fails, even when using kMayFail (see last changes on https://android-review.googlesource.com/c/platform/external/perfetto/+/797148)",
+      "parentUuid": "750b30c2_077ffae6",
+      "revId": "45dd59d11a4f13ff49760ea3f1b55fdbb8d4bfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
