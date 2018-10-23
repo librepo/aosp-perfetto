@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a61ae56_383ff0b6",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4577,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-23T14:53:33Z",
+      "side": 0,
+      "message": "why did you remove this? shouldn\u0027t this be host-only acttually?",
+      "range": {
+        "startLine": 4577,
+        "startChar": 2,
+        "endLine": 4577,
+        "endChar": 23
+      },
+      "revId": "4c5efa420da053b33e642947d36eace6df89a0df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
