@@ -22,6 +22,30 @@
       "revId": "b092557773e04f179e3e850428717731ee52516b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16eea2e7_7599f44d",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-23T14:17:36Z",
+      "side": 1,
+      "message": "SGTM. Will make it fatal.",
+      "parentUuid": "2fb8d340_15991d00",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "b092557773e04f179e3e850428717731ee52516b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
