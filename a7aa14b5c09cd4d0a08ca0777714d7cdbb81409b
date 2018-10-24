@@ -22,6 +22,30 @@
       "revId": "a7aa14b5c09cd4d0a08ca0777714d7cdbb81409b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ad76b8_0cb3c0b7",
+        "filename": "src/base/paged_memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-24T15:03:58Z",
+      "side": 1,
+      "message": "Thanks, well spotted!",
+      "parentUuid": "848e1f50_24912480",
+      "range": {
+        "startLine": 144,
+        "startChar": 41,
+        "endLine": 144,
+        "endChar": 55
+      },
+      "revId": "a7aa14b5c09cd4d0a08ca0777714d7cdbb81409b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
