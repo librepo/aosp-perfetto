@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "211fe1ed_41e6d5b9",
+        "filename": "infra/kokoro_ci/kokoro_entry.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-25T13:48:52Z",
+      "side": 1,
+      "message": "can you add a small comment explaining who runs this (to understand how this fits with the other scripts)?",
+      "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98baadd0_b91cf658",
+        "filename": "infra/kokoro_ci/kokoro_entry.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-25T13:48:52Z",
+      "side": 1,
+      "message": "does this fail if they are empty? Or is this just for humans?\nmaybe add a  if [  \"$VAR\" \u003d\u003d \"\" ]; then\necho \"Error VAR must be set\"\nexit 1",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 7
+      },
+      "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5505e67e_c8396b97",
+        "filename": "infra/kokoro_ci/linux/ci-clang-x86_64-asan_lsan_ubsan.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-25T13:48:52Z",
+      "side": 1,
+      "message": "nit (here and elsewhere) add a \\n between this and the copyright header. It\u0027s a bit more readable",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb24776_88d48564",
+        "filename": "infra/kokoro_ci/run_test_in_container.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-25T13:48:52Z",
+      "side": 1,
+      "message": "shouldn\u0027t the entry point script do this instead?\n\nAnother option could be\n\ndocker run ....\n--mount type\u003dtmpfs,destination\u003d/home/perfetto/out\n\nIIRC we shouldn\u0027t be writing anything outside of out/",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
