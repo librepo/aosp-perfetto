@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "05406d45_201e937b",
+        "filename": "infra/kokoro_ci/kokoro_entry.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-10-25T14:48:38Z",
+      "side": 1,
+      "message": "Was going to add extra documentation (probably as a readme, not spread over individual scripts) after we get the minimal set of jobs running. That said, added a comment to this script.",
+      "parentUuid": "211fe1ed_41e6d5b9",
+      "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98baadd0_b91cf658",
         "filename": "infra/kokoro_ci/kokoro_entry.sh",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "331195e1_7fb899ea",
+        "filename": "infra/kokoro_ci/kokoro_entry.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-10-25T14:48:38Z",
+      "side": 1,
+      "message": "It\u0027ll fail per the \"set -u\" (see line 16):\n      -u  Treat unset variables as an error when substituting.\nExample:\n./run_standalone_tests.sh: line 18: PERFETTO_TEST_GN_ARGS: unbound variable\n\nIn other words, a lazy way to get the functionality you\u0027re suggesting.",
+      "parentUuid": "98baadd0_b91cf658",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 7
+      },
+      "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "ca72f5ca_c6f6775c",
+        "filename": "infra/kokoro_ci/kokoro_entry.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-10-25T14:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a60e9d9_2c0e9aa4",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5505e67e_c8396b97",
         "filename": "infra/kokoro_ci/linux/ci-clang-x86_64-asan_lsan_ubsan.cfg",
         "patchSetId": 2
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "b0eb73d8_d166d3b2",
+        "filename": "infra/kokoro_ci/linux/ci-clang-x86_64-asan_lsan_ubsan.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-10-25T14:48:38Z",
+      "side": 1,
+      "message": "Made more space (note that the preceding comment is not part of the copyright header)",
+      "parentUuid": "5505e67e_c8396b97",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fb24776_88d48564",
         "filename": "infra/kokoro_ci/run_test_in_container.sh",
         "patchSetId": 2
@@ -108,6 +198,30 @@
       "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ab3b34_2c42b3da",
+        "filename": "infra/kokoro_ci/run_test_in_container.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-10-25T14:48:38Z",
+      "side": 1,
+      "message": "re: container entrypoint:\nI decided to scratch any kind of entrypoint (besides setting up the user). Keeping the container as a complete build environment. Whether an existing code checkout is mounted in the container\u0027s fs, or a new tree is fetched from within, is up to the user of the container. Also avoids spreading the logic over an extra file (the container\u0027s entrypoint), as well as keeping the latter updated.\n\nre: mount options:\nAt least the tool fetching writes to the buildtools dir. Keeping the full recursive copy onto overlayfs for now, will iterate later.",
+      "parentUuid": "8fb24776_88d48564",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
