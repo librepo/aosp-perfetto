@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3d2ce0b4_67fdf1a8",
+        "filename": "infra/kokoro_ci/kokoro_entry.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-25T15:51:03Z",
+      "side": 1,
+      "message": "Docs sg, but the reality is that in most cases what happens is that devs open a file and want to answer the question \"what am I looking at\" without having to grep through docs.",
+      "parentUuid": "05406d45_201e937b",
+      "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98baadd0_b91cf658",
         "filename": "infra/kokoro_ci/kokoro_entry.sh",
         "patchSetId": 2
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "It\u0027ll fail per the \"set -u\" (see line 16):\n      -u  Treat unset variables as an error when substituting.\nExample:\n./run_standalone_tests.sh: line 18: PERFETTO_TEST_GN_ARGS: unbound variable\n\nIn other words, a lazy way to get the functionality you\u0027re suggesting.",
       "parentUuid": "98baadd0_b91cf658",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 7
+      },
+      "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dd64d90_cddedb44",
+        "filename": "infra/kokoro_ci/kokoro_entry.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-25T15:51:03Z",
+      "side": 1,
+      "message": "ahh, smart.",
+      "parentUuid": "331195e1_7fb899ea",
       "range": {
         "startLine": 23,
         "startChar": 2,
@@ -213,6 +255,30 @@
       "side": 1,
       "message": "re: container entrypoint:\nI decided to scratch any kind of entrypoint (besides setting up the user). Keeping the container as a complete build environment. Whether an existing code checkout is mounted in the container\u0027s fs, or a new tree is fetched from within, is up to the user of the container. Also avoids spreading the logic over an extra file (the container\u0027s entrypoint), as well as keeping the latter updated.\n\nre: mount options:\nAt least the tool fetching writes to the buildtools dir. Keeping the full recursive copy onto overlayfs for now, will iterate later.",
       "parentUuid": "8fb24776_88d48564",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "bfa2990f59c99fce99ee6b54e0ee3cbbe95b46c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0276e3fa_6c29fef3",
+        "filename": "infra/kokoro_ci/run_test_in_container.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-25T15:51:03Z",
+      "side": 1,
+      "message": "\u003e re: container entrypoint:\n\u003e I decided to scratch any kind of entrypoint (besides setting up the user). Keeping the container as a complete build environment. Whether an existing code checkout is mounted in the container\u0027s fs, or a new tree is fetched from within, is up to the user of the container. Also avoids spreading the logic over an extra file (the container\u0027s entrypoint), as well as keeping the latter updated.\n\nOkay fair enough. Anyhow, not a huge deal, we can always tweak it later.\n\n\u003e \n\u003e re: mount options:\n\u003e At least the tool fetching writes to the buildtools dir. Keeping the full recursive copy onto overlayfs for now, will iterate later.\n\nAh forgot about that, right. SG",
+      "parentUuid": "b3ab3b34_2c42b3da",
       "range": {
         "startLine": 38,
         "startChar": 0,
