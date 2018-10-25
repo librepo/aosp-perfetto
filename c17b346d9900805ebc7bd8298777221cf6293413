@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "807453b6_0d7ea653",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-25T09:49:01Z",
+      "side": 1,
+      "message": "I wonder if V8 will hit this same issue and we should parameterize this from the embedder side instead? Happy to leave that decision for later though.",
+      "range": {
+        "startLine": 45,
+        "startChar": 13,
+        "endLine": 45,
+        "endChar": 32
+      },
+      "revId": "c17b346d9900805ebc7bd8298777221cf6293413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
