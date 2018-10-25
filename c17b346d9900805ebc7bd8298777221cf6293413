@@ -22,6 +22,53 @@
       "revId": "c17b346d9900805ebc7bd8298777221cf6293413",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51585818_194bf389",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-25T16:20:25Z",
+      "side": 1,
+      "message": "just checked and v8 has only testing/{gtest,gmock}, no third_party/googletest.\nI think for now it\u0027s okay to not parametrize",
+      "parentUuid": "807453b6_0d7ea653",
+      "range": {
+        "startLine": 45,
+        "startChar": 13,
+        "endLine": 45,
+        "endChar": 32
+      },
+      "revId": "c17b346d9900805ebc7bd8298777221cf6293413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff0d24d9_cdd4a8bf",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-25T16:20:25Z",
+      "side": 1,
+      "message": "how come we need these?\nThe comment in chromium\u0027s testing/gtest/BUILD.gn says:\nhttps://cs.chromium.org/chromium/src/testing/gtest/BUILD.gn?sq\u003dpackage:chromium\u0026g\u003d0\n\n# The file/directory layout of Google Test is not yet considered stable. Until\n# it stabilizes, Chromium code MUST use this target instead of reaching directly\n# into //third_party/googletest.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 39
+      },
+      "revId": "c17b346d9900805ebc7bd8298777221cf6293413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
