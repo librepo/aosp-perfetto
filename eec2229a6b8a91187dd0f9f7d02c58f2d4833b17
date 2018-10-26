@@ -22,6 +22,30 @@
       "revId": "eec2229a6b8a91187dd0f9f7d02c58f2d4833b17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "153b6aed_2e7a7483",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-26T12:38:18Z",
+      "side": 1,
+      "message": "No, because gtest_config is also used by gtest_prod_config, and we don\u0027t want gmock in prod :)",
+      "parentUuid": "c9d83467_a4a85a3b",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "eec2229a6b8a91187dd0f9f7d02c58f2d4833b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
