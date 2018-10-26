@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e11df7c2_1ee3d5d3",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T14:30:51Z",
+      "side": 1,
+      "message": "can we avoid this? This will make proto_library diverge from what chromium does",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 15
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c93e9cf_3780aa98",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T14:30:51Z",
+      "side": 1,
+      "message": "no need to introduce a template if you instantiate it once. Jus do\n\naction(gen_descriptor_proto_cpp) {\n...\n\n}",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "612f44f4_b20f9cb4",
+        "filename": "src/perfetto_cmd/descriptor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T14:30:51Z",
+      "side": 1,
+      "message": "can we have a fork of the very few fields we care about? I am pretty sure we ignore 99% of these descriptors and care about only field id, field number and type",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38359fb0_a58af8a3",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T14:30:51Z",
+      "side": 1,
+      "message": "isalnum || \u003d\u003d \u0027_\u0027",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdffc411_9cb670a8",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T14:30:51Z",
+      "side": 1,
+      "message": "isdigit from ctype.h?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c1c345_a5663ead",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T14:30:51Z",
+      "side": 1,
+      "message": "isspace from ctype.h",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 1
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c69b275d_fd97b3fc",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T14:30:51Z",
+      "side": 1,
+      "message": "I think what I\u0027d do here is one state machine where you really do tokenizer+parser, IMHO is just easier to write and read, someting like this:\n\nclass ParserDelegate {\n  void OnBeginSubmessage(const std::string\u0026 key);\n  void OnEndSubmessage();\n  void OnIntValue(const std::string\u0026 key, int value);\n  void OnStringValue(const std::string\u0026 key, const string\u0026 value);\n  void OnEnumValue(const std::string\u0026 key, const string\u0026 value);\n}\n\nvoid Parse(const std::string\u0026 input)\nfor (size_t i \u003d 0; i \u003c input.size(); i++) {\n char c \u003d input.at(i);\n switch (state) {\n    case: kReadingKey:\n       if (isalnum(c)) {\n         key +\u003d c;\n         continue;\n       }\n       if (c \u003d\u003d \u0027:\u0027 || isspace(c)) {\n         state \u003d kKeyDone\n         continue;\n       }\n       break;\n    case kKeyDone:\n       if (isspace(c))\n        continue;\n       if (c \u003d\u003d \u0027{\u0027) {\n         OnBeginSubmessage(key)\n         nesting++;\n         state \u003d kReadingKey\n         continue;\n       }\n       if (isdigit(c)) {\n         value \u003d c;\n         state \u003d kReadingIntValue;\n         continue;\n       }\n  } \n  } // switch\n    ELOG(\"Unepected char @ pos %zu: %s\", i, input.substr(i))\n  } // for\n}\n\n}\n\n\nThen you do the rest of the logic on the ParserDelegate",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 1
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da6a57ec_2aff4a60",
+        "filename": "tools/include_binary.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T14:30:51Z",
+      "side": 1,
+      "message": "Here I\u0027d do something a bit simpler, I\u0027d just have this file generate a  .h file which does simply:\n--\nnamespace{\nconst std::array\u003cuint8_t, size\u003e kName \u003d {{0xa,0xc,0x42,...}};\n}\n--\n\nwithout any guards. Where kName is a --cmdline argument, and the content/size are the file passed in.\n\nSo then in txpb_to_pb.cc you just do:\n#include \"txpb_descriptor.gen.h\"\n\n\nAlso maybe I\u0027d call this file binary_to_cpp_const.py or something similar.\n\nAlso, to make it work on android, I\u0027d probably just check-in the generated file (and have a presubmit) instead of adding a build rule. Makes the integration within Android.bp easier",
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
