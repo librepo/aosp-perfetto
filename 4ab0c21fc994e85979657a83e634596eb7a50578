@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6957df56_f2b66d5c",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T10:26:21Z",
+      "side": 1,
+      "message": "out of curiosity, in which case do we end up with a 0-len slice in t1?",
+      "range": {
+        "startLine": 217,
+        "startChar": 38,
+        "endLine": 217,
+        "endChar": 64
+      },
+      "revId": "4ab0c21fc994e85979657a83e634596eb7a50578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab706ead_505f2cec",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T10:26:21Z",
+      "side": 1,
+      "message": "quote the strings in backticks, just in case contains spaces or weird chars:\nORDER BY `\" + col + \"`",
+      "range": {
+        "startLine": 292,
+        "startChar": 20,
+        "endLine": 292,
+        "endChar": 21
+      },
+      "revId": "4ab0c21fc994e85979657a83e634596eb7a50578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2973b7_8d12a3fb",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T10:26:21Z",
+      "side": 1,
+      "message": "note for future optimizations:\nif we knew the addresses of the string intern pool, we could check if the string returned here comes from the pool, and pass it as non-transient.\nSomething like \"is the pointer of this string \u003e\u003d pool.start \u0026\u0026 \u003c\u003d pool.end? if so, this is a long-term string and there is no need to copy it\"",
+      "range": {
+        "startLine": 347,
+        "startChar": 6,
+        "endLine": 351,
+        "endChar": 12
+      },
+      "revId": "4ab0c21fc994e85979657a83e634596eb7a50578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
