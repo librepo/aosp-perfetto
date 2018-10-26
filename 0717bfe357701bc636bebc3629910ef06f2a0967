@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d009136_63bcec0d",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T10:32:25Z",
+      "side": 1,
+      "message": "looks like this is use only in one place, can you inline it there?\nIt\u0027s not about performance, just code readability.",
+      "range": {
+        "startLine": 89,
+        "startChar": 12,
+        "endLine": 89,
+        "endChar": 32
+      },
+      "revId": "0717bfe357701bc636bebc3629910ef06f2a0967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24212cb9_18536aaa",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T10:32:25Z",
+      "side": 1,
+      "message": "can y ou move this to base/utils.h, make it a PERFETTO_FALLTHROUGH and #ifdef only if __clang__ ?\nOtherwise the win and gcc builds will break I think (also this makes it consistent with what others do)",
+      "range": {
+        "startLine": 189,
+        "startChar": 8,
+        "endLine": 189,
+        "endChar": 30
+      },
+      "revId": "0717bfe357701bc636bebc3629910ef06f2a0967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c89a3a9_6df42cb8",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T10:32:25Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be quoted (and escaped) ?",
+      "range": {
+        "startLine": 202,
+        "startChar": 70,
+        "endLine": 202,
+        "endChar": 75
+      },
+      "revId": "0717bfe357701bc636bebc3629910ef06f2a0967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "918d01cb_faea4661",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T10:32:25Z",
+      "side": 1,
+      "message": "wrap in backticks, `col_name`",
+      "range": {
+        "startLine": 202,
+        "startChar": 31,
+        "endLine": 202,
+        "endChar": 39
+      },
+      "revId": "0717bfe357701bc636bebc3629910ef06f2a0967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea41fd34_51e04dad",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T10:32:25Z",
+      "side": 1,
+      "message": "backticks",
+      "range": {
+        "startLine": 314,
+        "startChar": 26,
+        "endLine": 314,
+        "endChar": 47
+      },
+      "revId": "0717bfe357701bc636bebc3629910ef06f2a0967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
