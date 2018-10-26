@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8ef52e2_134699bf",
+        "filename": "src/trace_processor/storage_schema.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T10:42:05Z",
+      "side": 1,
+      "message": "(*ts_start)[row], ditto elsewhere. it\u0027s more readable",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "3abf6235a533b5784bd19f2a70b3a25f8a1f7e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cffb2cf1_f3fe88da",
+        "filename": "src/trace_processor/storage_schema.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T10:42:05Z",
+      "side": 1,
+      "message": "IMHO\nreturn (a \u003e b) ? -1 : ((a \u003c b) ? 1 : 0)\n(same below)\n\nit\u0027smore compact and, after all, what you do in here is a good old 2way compare, nothing anybody will need to reason about too much.",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 15
+      },
+      "revId": "3abf6235a533b5784bd19f2a70b3a25f8a1f7e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
