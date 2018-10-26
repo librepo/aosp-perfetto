@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9d83467_a4a85a3b",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-26T12:37:14Z",
+      "side": 1,
+      "message": "just add to gtest_config above?",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "eec2229a6b8a91187dd0f9f7d02c58f2d4833b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
