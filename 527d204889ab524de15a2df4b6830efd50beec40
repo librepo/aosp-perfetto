@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f05749b_43b2c0a2",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-10-29T17:53:05Z",
+      "side": 1,
+      "message": "You should be able to pull these out of the loop.",
+      "range": {
+        "startLine": 74,
+        "startChar": 56,
+        "endLine": 76,
+        "endChar": 68
+      },
+      "revId": "527d204889ab524de15a2df4b6830efd50beec40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
