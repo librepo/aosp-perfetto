@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dee0cb2e_aedfe4cf",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-10-29T12:24:12Z",
+      "side": 1,
+      "message": "In the case where we put dur 0 events into TraceStorage (because we haven\u0027t encountered the end event.",
+      "parentUuid": "6957df56_f2b66d5c",
+      "range": {
+        "startLine": 217,
+        "startChar": 38,
+        "endLine": 217,
+        "endChar": 64
+      },
+      "revId": "4ab0c21fc994e85979657a83e634596eb7a50578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab706ead_505f2cec",
         "filename": "src/trace_processor/span_operator_table.cc",
         "patchSetId": 21
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "02ff2425_c0be1db4",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-10-29T12:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab706ead_505f2cec",
+      "range": {
+        "startLine": 292,
+        "startChar": 20,
+        "endLine": 292,
+        "endChar": 21
+      },
+      "revId": "4ab0c21fc994e85979657a83e634596eb7a50578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c2973b7_8d12a3fb",
         "filename": "src/trace_processor/span_operator_table.cc",
         "patchSetId": 21
@@ -68,6 +116,30 @@
       "revId": "4ab0c21fc994e85979657a83e634596eb7a50578",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d01b8d_c0d10ca4",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-10-29T12:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c2973b7_8d12a3fb",
+      "range": {
+        "startLine": 347,
+        "startChar": 6,
+        "endLine": 351,
+        "endChar": 12
+      },
+      "revId": "4ab0c21fc994e85979657a83e634596eb7a50578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
