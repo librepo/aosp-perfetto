@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4e7b8a9_bf6637f0",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-29T10:13:41Z",
+      "side": 1,
+      "message": "nit add a \\n between \u003csystem\u003e and \"quoted\" includes. practically that defines an isolation barrier when clang-format sorts includes, preventing that you get \u003csystem\u003e and \"quoted\" mixed together just because they are lexicographically mixed",
+      "range": {
+        "startLine": 21,
+        "startChar": 16,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "a83bf81ec10eb57e4252398b5e89a12bf633c502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de9772ff_4630c46e",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-29T10:13:41Z",
+      "side": 1,
+      "message": "move this to a\npublic_deps \u003d [\n  \"../../include/perfetto/trace_processor\",\n]\n\nso whoever depends on this ends up inheriting the dep to this public include/ target, without having to list both.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "a83bf81ec10eb57e4252398b5e89a12bf633c502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c74745a_27d766b9",
+        "filename": "src/trace_processor/trace_processor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-29T10:13:41Z",
+      "side": 1,
+      "message": "Mostly a note for the future, in other pieces of the codebase we tried to avoid the PIMPL pattern you used here unless there was no other option and opted for a model where:\n\n- The public class in include/ just defines pure virtual methods and a static TraceProcessor Create(args) method.\n- The trace_processor_impl.cc/h overrides the base one in include and implements the static method. \n\nThe main advantages I see:\n- Less plumbing to maintain. it\u0027s easy for the public .cc file to accidentally go out of sync. For instance if you add a new overload in the impl.cc. Things tend to break sooner at compile time with a virtual interface.\n- Code-searchability: when you click on a virtual method CS shows directly a link to the overridden one.\n\n\nHaving said this, this is fine in here, TraceProcessor is rather simple. so no need to re-change this unless you really really fancy that. Maybe just keep in mind for next times.",
+      "revId": "a83bf81ec10eb57e4252398b5e89a12bf633c502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
