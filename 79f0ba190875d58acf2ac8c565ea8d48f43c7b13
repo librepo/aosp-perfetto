@@ -46,6 +46,30 @@
       "revId": "79f0ba190875d58acf2ac8c565ea8d48f43c7b13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93350fce_eedf4a4c",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-30T12:47:56Z",
+      "side": 1,
+      "message": "Ah, looks like Arc is just proxying regular trace events (not ftrace) from another tracing instance. Maybe we can switch that to writing protobuf data so that it becomes a regular producer? I\u0027m not quite sure where the remote half of that API is implemented, but I\u0027m imagining it\u0027s talking to systrace/atrace.\n\nIn any case, we should split them to something other than \"systemTraceEvents\" to avoid confusing the UI.",
+      "parentUuid": "5c501f96_04153161",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "79f0ba190875d58acf2ac8c565ea8d48f43c7b13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
