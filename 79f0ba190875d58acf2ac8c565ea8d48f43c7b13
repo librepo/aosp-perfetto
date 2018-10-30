@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5f5c4fe_c0eec071",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-30T12:40:37Z",
+      "side": 1,
+      "message": "This is always \"systemTraceEvents\", right? Maybe we don\u0027t need an explicit label.",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "79f0ba190875d58acf2ac8c565ea8d48f43c7b13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
