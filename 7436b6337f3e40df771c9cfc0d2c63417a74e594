@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c639bddc_a21ba289",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-30T11:44:20Z",
+      "side": 1,
+      "message": "nit: PERFETTO_FATAL(\"Unknown value type %d\", sqlite3_value_type(value));",
+      "revId": "7436b6337f3e40df771c9cfc0d2c63417a74e594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
