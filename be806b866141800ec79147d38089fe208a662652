@@ -22,6 +22,30 @@
       "revId": "be806b866141800ec79147d38089fe208a662652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c66af63_7bcefd00",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-30T16:40:57Z",
+      "side": 1,
+      "message": "It\u0027s a string with trace events in the ftrace format, as it is currently written into the old json traces (piped directly from ftrace) by the CrOS and Cast agents.\n\nIt makes sense to eventually use perfetto\u0027s ftrace instead of those agents. Because of that, and because the agents don\u0027t actually understand the ftrace format right now, we didn\u0027t think it sensible to try to do anything clever with this ftrace blob right now - thus it\u0027s an opaque string right now.\n\nThe legacy_json_trace contains json-format events produced by other tracing agents that we can\u0027t easily move into a true proto format, like CrOS\u0027s Arc tracing agent, which is implemented out of process and sends json events.\n\nWe figured it makes more sense to separate the these two different kinds of subtraces than to have a single blob field with even less semantic typing.",
+      "parentUuid": "5e5d9824_01969cba",
+      "range": {
+        "startLine": 115,
+        "startChar": 18,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "be806b866141800ec79147d38089fe208a662652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
