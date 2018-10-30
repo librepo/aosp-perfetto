@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "9ac1ddc2_dbb38e90",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-30T19:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c93e9cf_3780aa98",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "612f44f4_b20f9cb4",
         "filename": "src/perfetto_cmd/descriptor.proto",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "f6d34c28_d112b9d3",
+        "filename": "src/perfetto_cmd/descriptor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-30T19:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "612f44f4_b20f9cb4",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38359fb0_a58af8a3",
         "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
         "patchSetId": 2
@@ -82,6 +130,30 @@
       "writtenOn": "2018-10-26T14:30:51Z",
       "side": 1,
       "message": "isalnum || \u003d\u003d \u0027_\u0027",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8e6719a_bcd0c720",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-30T19:17:04Z",
+      "side": 1,
+      "message": "isalnum is locale dependant\n[1]: http://www.cplusplus.com/reference/cctype/isalnum/",
+      "parentUuid": "38359fb0_a58af8a3",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "8bdcbc54_fdab4231",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-30T19:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdffc411_9cb670a8",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54c1c345_a5663ead",
         "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
         "patchSetId": 2
@@ -128,6 +224,30 @@
       "writtenOn": "2018-10-26T14:30:51Z",
       "side": 1,
       "message": "isspace from ctype.h",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 1
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2592ab3_f979e389",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-30T19:17:04Z",
+      "side": 1,
+      "message": "isspace is locale dependant: http://www.cplusplus.com/reference/cctype/isspace/",
+      "parentUuid": "54c1c345_a5663ead",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -160,6 +280,30 @@
       "revId": "166936723a0d644e4d80b91959d812d9568b317c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f09ef44_1f4c283a",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-30T19:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c69b275d_fd97b3fc",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 1
+      },
+      "revId": "166936723a0d644e4d80b91959d812d9568b317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
