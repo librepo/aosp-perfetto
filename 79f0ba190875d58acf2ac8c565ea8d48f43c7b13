@@ -70,6 +70,30 @@
       "revId": "79f0ba190875d58acf2ac8c565ea8d48f43c7b13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ef18ccf_b18faba6",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-30T13:50:56Z",
+      "side": 1,
+      "message": "Right, arc proxies atrace events as JSON AFAIK. I separated ftrace output and legacy JSON subtraces for a little stricter typing here. wdyt?",
+      "parentUuid": "93350fce_eedf4a4c",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "79f0ba190875d58acf2ac8c565ea8d48f43c7b13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
