@@ -46,6 +46,30 @@
       "revId": "be806b866141800ec79147d38089fe208a662652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d46ff8d5_943fd904",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-30T17:41:37Z",
+      "side": 1,
+      "message": "Ah I see, ack.",
+      "parentUuid": "4c66af63_7bcefd00",
+      "range": {
+        "startLine": 115,
+        "startChar": 18,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "be806b866141800ec79147d38089fe208a662652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
