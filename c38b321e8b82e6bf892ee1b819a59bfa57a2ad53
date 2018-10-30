@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9fa4c21_4b8c4ae3",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-10-30T12:01:34Z",
+      "side": 1,
+      "message": "Break inside braces?",
+      "range": {
+        "startLine": 342,
+        "startChar": 8,
+        "endLine": 342,
+        "endChar": 14
+      },
+      "revId": "c38b321e8b82e6bf892ee1b819a59bfa57a2ad53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
