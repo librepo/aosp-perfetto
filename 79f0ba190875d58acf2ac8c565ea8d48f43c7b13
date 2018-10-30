@@ -22,6 +22,30 @@
       "revId": "79f0ba190875d58acf2ac8c565ea8d48f43c7b13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c501f96_04153161",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-30T12:42:29Z",
+      "side": 1,
+      "message": "Arc just uses \"traceEvents\". Dunno if we want to do something separate for them though?\n\nhttps://cs.chromium.org/chromium/src/chrome/browser/chromeos/arc/tracing/arc_tracing_bridge.cc?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d34",
+      "parentUuid": "e5f5c4fe_c0eec071",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "79f0ba190875d58acf2ac8c565ea8d48f43c7b13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
