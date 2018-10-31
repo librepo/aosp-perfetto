@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95856b12_664a1e42",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-31T11:56:39Z",
+      "side": 1,
+      "message": "\"unused\"?",
+      "range": {
+        "startLine": 58,
+        "startChar": 69,
+        "endLine": 58,
+        "endChar": 73
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08100b97_77d93caa",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-31T11:56:39Z",
+      "side": 1,
+      "message": "What\u0027s the order here -- bottom up I assume?",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "630157d9_b92eef04",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-31T11:56:39Z",
+      "side": 1,
+      "message": "How do anonymous mappings show up? (e.g., v8 JIT code)",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "532b2698_c52a3ef1",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-31T11:56:39Z",
+      "side": 1,
+      "message": "HeapSample since this is specifically about memory. The other option would be to have a typed container:\n\nmessage SampleCollection {\n  optional SampleType sample_type \u003d 1;\n  repeated Sample samples \u003d 2;\n}\n\n(Context: we were thinking about collecting things like cache misses in a similar way.)",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a6ecd2_fe4f05fc",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-31T11:56:39Z",
+      "side": 1,
+      "message": "I\u0027m very tempted to make this repeated to have multidimensional callstacks (think things like foreground/background app state). Eric, WDYT?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cecf5de0_d76996b1",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-31T11:56:39Z",
+      "side": 1,
+      "message": "nit: \"Dump\" sounds like a snapshot of all memory allocations with full coverage, while this is more statistical in nature. How about ProcessSampleCollection/Timeline or something like that?",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 21
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
