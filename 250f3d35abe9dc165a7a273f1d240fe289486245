@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fdef88a_5522c3d5",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T05:33:01Z",
+      "side": 1,
+      "message": "this will likely call shutdown more than once, are you sure you want this here?\nWhy don\u0027t you do that only in finalize?\nI\u0027d probably fail (graefully or not) if old_client is !\u003d nullptr here",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "250f3d35abe9dc165a7a273f1d240fe289486245",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

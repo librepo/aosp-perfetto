@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9889f06b_b981f374",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T05:33:01Z",
+      "side": 1,
+      "message": "I don\u0027t think pragmatically you\u0027ll ever be able to.\nAnd honestly, as long as Shutdown tears down most resources, it\u0027s fine.\nFull teardown is an overrated concept :P",
+      "range": {
+        "startLine": 122,
+        "startChar": 19,
+        "endLine": 122,
+        "endChar": 40
+      },
+      "revId": "2da28413952a3b783efed9b337cfe7d7d042c11f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
