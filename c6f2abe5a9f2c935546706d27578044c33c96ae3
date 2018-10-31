@@ -25,6 +25,115 @@
     },
     {
       "key": {
+        "uuid": "c0e344cb_01323851",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-31T10:16:06Z",
+      "side": 1,
+      "message": "Are we going to add cpu profiling to this same proto?",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "c6f2abe5a9f2c935546706d27578044c33c96ae3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213aea52_86d860f5",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-31T10:16:06Z",
+      "side": 1,
+      "message": "super-nit: id first to match all the others",
+      "revId": "c6f2abe5a9f2c935546706d27578044c33c96ae3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30e2119e_8446b049",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-31T10:16:06Z",
+      "side": 1,
+      "message": "Index? or id?",
+      "range": {
+        "startLine": 34,
+        "startChar": 47,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "c6f2abe5a9f2c935546706d27578044c33c96ae3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "202fd588_4d3553c2",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-31T10:16:06Z",
+      "side": 1,
+      "message": "Index or id?",
+      "range": {
+        "startLine": 54,
+        "startChar": 45,
+        "endLine": 54,
+        "endChar": 52
+      },
+      "revId": "c6f2abe5a9f2c935546706d27578044c33c96ae3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d5d43ce_01846863",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-31T10:16:06Z",
+      "side": 1,
+      "message": "cumulative since the last sample with a matching (callstack, pid, tid, type)?\nOr cumulative as in total ever observed for matching (callstack, pid, tid, type)?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 41
+      },
+      "revId": "c6f2abe5a9f2c935546706d27578044c33c96ae3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9519e4df_57aea196",
         "filename": "protos/perfetto/profiling/profile_packet.proto",
         "patchSetId": 3
