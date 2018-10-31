@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bbb7fb07_c07a446b",
+        "filename": "ui/src/tracks/counter/common.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-31T13:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9ece003_480042fe",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "bd67c806d2a33d7b058011df83f07ad53d31d7c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e235b5c2_136251e7",
         "filename": "ui/src/tracks/counter/controller.ts",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "60c3460c_d7730d0b",
+        "filename": "ui/src/tracks/counter/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-31T13:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e235b5c2_136251e7",
+      "range": {
+        "startLine": 49,
+        "startChar": 64,
+        "endLine": 51,
+        "endChar": 62
+      },
+      "revId": "bd67c806d2a33d7b058011df83f07ad53d31d7c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0fe571f_81db37b2",
         "filename": "ui/src/tracks/counter/controller.ts",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2018-10-31T04:46:47Z",
       "side": 1,
       "message": "this has some weird clipping effect on the left when zooming enough (https://screenshot.googleplex.com/PHo8rs7D3Xv)\nI think we should use window clipping here as well (unless Lalit hasn\u0027t implemented that for counters yet, in which case add at least a todo)",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 72
+      },
+      "revId": "bd67c806d2a33d7b058011df83f07ad53d31d7c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46239629_bb9e980d",
+        "filename": "ui/src/tracks/counter/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-31T13:42:45Z",
+      "side": 1,
+      "message": "Added todo",
+      "parentUuid": "b0fe571f_81db37b2",
       "range": {
         "startLine": 57,
         "startChar": 4,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4287f096_cef81f10",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-31T13:42:45Z",
+      "side": 1,
+      "message": "did the groups of three digits for now will do units in a follow up",
+      "parentUuid": "c354b7be_a0c5ce18",
+      "range": {
+        "startLine": 122,
+        "startChar": 34,
+        "endLine": 122,
+        "endChar": 46
+      },
+      "revId": "bd67c806d2a33d7b058011df83f07ad53d31d7c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09a819b1_3acf997e",
         "filename": "ui/src/tracks/counter/frontend.ts",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "bd67c806d2a33d7b058011df83f07ad53d31d7c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac9d1483_c83efed3",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-10-31T13:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09a819b1_3acf997e",
+      "range": {
+        "startLine": 140,
+        "startChar": 22,
+        "endLine": 140,
+        "endChar": 45
+      },
+      "revId": "bd67c806d2a33d7b058011df83f07ad53d31d7c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
