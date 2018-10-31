@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "5581d299_a2ac166d",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-10-31T12:30:48Z",
+      "side": 1,
+      "message": "nit: drop \"elf_\" since on win this wouldn\u0027t be elf",
+      "range": {
+        "startLine": 48,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "630157d9_b92eef04",
         "filename": "protos/perfetto/profiling/profile_packet.proto",
         "patchSetId": 5
