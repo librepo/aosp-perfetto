@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "de76ac8e_766ffdb2",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-10-31T12:06:13Z",
+      "side": 1,
+      "message": "Upon further reflection maybe it\u0027s more practical to fall back on the trace data for this type of context. For that we\u0027d just need the thread id in addition to the timestamp (which I see you had before but chose to remove for now.)",
+      "parentUuid": "f0a6ecd2_fe4f05fc",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cecf5de0_d76996b1",
         "filename": "protos/perfetto/profiling/profile_packet.proto",
         "patchSetId": 5
