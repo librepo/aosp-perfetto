@@ -22,6 +22,30 @@
       "revId": "250f3d35abe9dc165a7a273f1d240fe289486245",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf4ceef_0b05f52d",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-10-31T17:13:48Z",
+      "side": 1,
+      "message": "No, we cannot do that because we want to be able to reinitialize.\n\nAlso no, this will unlikely be called more than once.\n\nheapprofd_finalize only gets called in very rare circumstances, and even if it didn\u0027t, calling Shutdown twice does not matter.",
+      "parentUuid": "5fdef88a_5522c3d5",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "250f3d35abe9dc165a7a273f1d240fe289486245",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
