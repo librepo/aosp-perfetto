@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "153e4216_86c5e3eb",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T14:53:44Z",
+      "side": 1,
+      "message": "#fcf7c5 it\u0027s a bit more infobar-y:\n\nhttps://screenshot.googleplex.com/U0x3yRHmAGE",
+      "range": {
+        "startLine": 133,
+        "startChar": 21,
+        "endLine": 133,
+        "endChar": 27
+      },
+      "revId": "eb1a086af762eb6ea2b35b7ad9917f870ac9dd2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
