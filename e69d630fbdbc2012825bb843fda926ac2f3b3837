@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d4e53b7_2c4ee5c0",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T05:24:03Z",
+      "side": 1,
+      "message": "leftover?",
+      "range": {
+        "startLine": 298,
+        "startChar": 8,
+        "endLine": 298,
+        "endChar": 55
+      },
+      "revId": "e69d630fbdbc2012825bb843fda926ac2f3b3837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa455c4_d061d95f",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T05:24:03Z",
+      "side": 1,
+      "message": "don\u0027t you need to negate it in this case?",
+      "revId": "e69d630fbdbc2012825bb843fda926ac2f3b3837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3410d75_90826fad",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T05:24:03Z",
+      "side": 1,
+      "message": "if you use ParseFromArray, you can avoid the input stream here",
+      "range": {
+        "startLine": 411,
+        "startChar": 24,
+        "endLine": 411,
+        "endChar": 47
+      },
+      "revId": "e69d630fbdbc2012825bb843fda926ac2f3b3837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bfb7f07_bcb71d01",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T05:24:03Z",
+      "side": 1,
+      "message": "do we really need this layer of indirection? Can we not just always ELOG in the parser?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "e69d630fbdbc2012825bb843fda926ac2f3b3837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740aba1a_93440c86",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T05:24:03Z",
+      "side": 1,
+      "message": "maybe let\u0027s use a different switch for this instead of automagically guessing?",
+      "range": {
+        "startLine": 234,
+        "startChar": 21,
+        "endLine": 234,
+        "endChar": 42
+      },
+      "revId": "e69d630fbdbc2012825bb843fda926ac2f3b3837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
