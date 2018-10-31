@@ -22,6 +22,30 @@
       "revId": "68cf2a3b0369c15757a086cdedf31e45a56bbb21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "441c470e_c92dba4d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T11:35:33Z",
+      "side": 1,
+      "message": "Oh yes I meant that to do both, but accidentally ate the line",
+      "parentUuid": "e3a38494_0f605eb8",
+      "range": {
+        "startLine": 474,
+        "startChar": 10,
+        "endLine": 474,
+        "endChar": 15
+      },
+      "revId": "68cf2a3b0369c15757a086cdedf31e45a56bbb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
