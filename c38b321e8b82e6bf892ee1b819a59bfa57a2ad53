@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0f7b4cf4_bf8eae3a",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T03:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed73402e_f92f6caa",
+      "range": {
+        "startLine": 448,
+        "startChar": 18,
+        "endLine": 448,
+        "endChar": 26
+      },
+      "revId": "c38b321e8b82e6bf892ee1b819a59bfa57a2ad53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9fa4c21_4b8c4ae3",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8f21ca48_797911aa",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T03:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9fa4c21_4b8c4ae3",
+      "range": {
+        "startLine": 342,
+        "startChar": 8,
+        "endLine": 342,
+        "endChar": 14
+      },
+      "revId": "c38b321e8b82e6bf892ee1b819a59bfa57a2ad53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf46811_79476ffd",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2018-10-30T15:01:59Z",
       "side": 1,
       "message": "I think this ends up synchronizing the PostTask to happen on the the period_ms boundary?\n(e.g. If we set period_ms to 5min we\u0027ll inevitable end up posting the task on the 1:05, 1:10, 1:15 exactly) which seems not great if everyone does it/we do it in a bunch of places[1]. We could choose a static random offset maybe?\n\n[1]: https://en.wikipedia.org/wiki/Thundering_herd_problem",
+      "range": {
+        "startLine": 270,
+        "startChar": 35,
+        "endLine": 270,
+        "endChar": 76
+      },
+      "revId": "c38b321e8b82e6bf892ee1b819a59bfa57a2ad53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4d90b05_ea668a06",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T03:19:22Z",
+      "side": 1,
+      "message": "That\u0027s intended, I really want to minimize wakeups from traced_probes. I actually I feel I want to introduce a base::PeriodicScheduler that wraps base::TaskRunner, as this is the 4th place or so where we do this modular arithmetic\n\nhttp://cs/search/?q\u003d%5Cs%25%5Cs.*period+f:%5Eexternal/perfetto+package:%5Eandroid$\u0026type\u003dcs",
+      "parentUuid": "ebf46811_79476ffd",
       "range": {
         "startLine": 270,
         "startChar": 35,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "99ca76b1_4a5f3582",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T03:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d02254ef_9f69489f",
+      "range": {
+        "startLine": 305,
+        "startChar": 39,
+        "endLine": 305,
+        "endChar": 46
+      },
+      "revId": "c38b321e8b82e6bf892ee1b819a59bfa57a2ad53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26df0c1f_593f8b88",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 4
@@ -105,6 +201,30 @@
       "writtenOn": "2018-10-30T15:01:59Z",
       "side": 1,
       "message": "I think this ends up containing the kB?\nI assume that is handled by strtol",
+      "range": {
+        "startLine": 343,
+        "startChar": 50,
+        "endLine": 343,
+        "endChar": 62
+      },
+      "revId": "c38b321e8b82e6bf892ee1b819a59bfa57a2ad53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56be7593_ec214750",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T03:19:22Z",
+      "side": 1,
+      "message": "Yup, by design. added a comment. \nBut well spotted without the comment, you keep amazing me.",
+      "parentUuid": "26df0c1f_593f8b88",
       "range": {
         "startLine": 343,
         "startChar": 50,
@@ -137,6 +257,30 @@
       "revId": "c38b321e8b82e6bf892ee1b819a59bfa57a2ad53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7942a11_6ad860b6",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T03:19:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04f46d52_54a6e9c2",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 13
+      },
+      "revId": "c38b321e8b82e6bf892ee1b819a59bfa57a2ad53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
