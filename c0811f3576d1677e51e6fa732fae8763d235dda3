@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc88f377_5861d4ca",
+        "filename": "tools/trace_to_text/ftrace_event_formatter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2682,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-10-31T15:03:52Z",
+      "side": 1,
+      "message": "remove this, see my other comment about errno.\nSame below",
+      "range": {
+        "startLine": 2682,
+        "startChar": 40,
+        "endLine": 2682,
+        "endChar": 49
+      },
+      "revId": "c0811f3576d1677e51e6fa732fae8763d235dda3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
