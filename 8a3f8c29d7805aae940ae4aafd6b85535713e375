@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "657e2e28_13ae3ea9",
+        "filename": "src/tracing/ipc/producer/reconnecting_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-01T06:47:16Z",
+      "side": 1,
+      "message": "the destruction was posted in a deferred task before, now you are doing it inline.\nI am not 100% sure this is safe. Here you\u0027ll be in a call stack, can you be in the middle of the producer itself?\nI am not saying this is wrong but this now seems different from before and requires some thinking...",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "8a3f8c29d7805aae940ae4aafd6b85535713e375",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cf606c3_a71e0ff1",
+        "filename": "src/tracing/ipc/producer/reconnecting_producer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-01T06:47:16Z",
+      "side": 1,
+      "message": "given the dtor order, now ProducerEndpoint (which is IPCClientImpl) will be destroyed before ProbesProducer. Can this be a problem? \nIIRC destroying endpoint_ will destroy the ipc_channel_. That I think will call ipc_channel_::Disconnect, which will chain the call to ProducerEndpoint::OnDisconnect.\nHmm are you going to re-enter OnDisconnect? Maybe I am missing something, sorry it\u0027s late.",
+      "range": {
+        "startLine": 69,
+        "startChar": 52,
+        "endLine": 69,
+        "endChar": 61
+      },
+      "revId": "8a3f8c29d7805aae940ae4aafd6b85535713e375",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
