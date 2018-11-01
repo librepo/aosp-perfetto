@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ab49be3b_955ee9c3",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-01T14:03:56Z",
+      "side": 1,
+      "message": "No, once it\u0027s used by another target that\u0027s built.",
+      "parentUuid": "95856b12_664a1e42",
+      "range": {
+        "startLine": 58,
+        "startChar": 69,
+        "endLine": 58,
+        "endChar": 73
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08100b97_77d93caa",
         "filename": "protos/perfetto/profiling/profile_packet.proto",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb191b5_069d3ecf",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-01T14:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08100b97_77d93caa",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "25f4d659_466ab6d3",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-01T14:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5581d299_a2ac166d",
+      "range": {
+        "startLine": 48,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "630157d9_b92eef04",
         "filename": "protos/perfetto/profiling/profile_packet.proto",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "27d1351e_8a05952c",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-01T14:03:56Z",
+      "side": 1,
+      "message": "I think that will just show up as the mmap that v8 allocated for the JIT code.",
+      "parentUuid": "630157d9_b92eef04",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "532b2698_c52a3ef1",
         "filename": "protos/perfetto/profiling/profile_packet.proto",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff8c159_2c741460",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-01T14:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "532b2698_c52a3ef1",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "2cba8814_2b61e676",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-01T14:03:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de76ac8e_766ffdb2",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cecf5de0_d76996b1",
         "filename": "protos/perfetto/profiling/profile_packet.proto",
         "patchSetId": 5
@@ -184,6 +328,30 @@
       "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "052885ed_48d4153d",
+        "filename": "protos/perfetto/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-01T14:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cecf5de0_d76996b1",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 21
+      },
+      "revId": "39f8940f1b2cfdea3efb493eac77220f1437f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
