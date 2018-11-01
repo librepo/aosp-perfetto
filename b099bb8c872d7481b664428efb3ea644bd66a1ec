@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e07180d_fc71a2ba",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-01T17:16:19Z",
+      "side": 1,
+      "message": "nit: Think this can be:\nObject.assign(color, MD_PALETTE[colorIdx]);\nWhich saves allocating a new object",
+      "revId": "b099bb8c872d7481b664428efb3ea644bd66a1ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
