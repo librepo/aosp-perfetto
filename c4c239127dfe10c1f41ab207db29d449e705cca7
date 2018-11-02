@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c99f2db7_62e9a78f",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-02T17:13:18Z",
+      "side": 1,
+      "message": "I think one of these is supposed to be kDuration",
+      "revId": "c4c239127dfe10c1f41ab207db29d449e705cca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e05a3d_c12a12ac",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-02T17:13:18Z",
+      "side": 1,
+      "message": "Update to use partition in the comments too",
+      "revId": "c4c239127dfe10c1f41ab207db29d449e705cca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac4adf4c_17f76a90",
+        "filename": "src/trace_processor/span_operator_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-02T17:13:18Z",
+      "side": 1,
+      "message": "nit: consistency of naming with this and above (choose definition or defn)",
+      "revId": "c4c239127dfe10c1f41ab207db29d449e705cca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
