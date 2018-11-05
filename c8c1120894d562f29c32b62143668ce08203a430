@@ -188,6 +188,30 @@
       "revId": "c8c1120894d562f29c32b62143668ce08203a430",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07b24ee_d00c9d1d",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T18:18:51Z",
+      "side": 1,
+      "message": "\u003e Yes, so this is true for any event that has a pid within it (even all the sched events). So we do need a way to properly handle this because currently we only have a place to store one so I just pick the one that seems like it will be necessary for analysis. I think I did talk to someone (Hector?) about it and decided that it is probably more important to know which thread the signal is for than which generated it - but you\u0027re right that a comment would help explain this.\n\nAh fair enough. Again, I\u0027m not against but maybe next time let\u0027s write out the rationale in the CL/code (e.g., \"we discussed offline and ....\").\n\n\u003e I figured for the other fields we will have to implement something like the args table that was discussed?\n\nSG, Yeah I think we need some generic mechanism here.",
+      "parentUuid": "943f899d_8bc7722d",
+      "range": {
+        "startLine": 606,
+        "startChar": 65,
+        "endLine": 606,
+        "endChar": 69
+      },
+      "revId": "c8c1120894d562f29c32b62143668ce08203a430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
