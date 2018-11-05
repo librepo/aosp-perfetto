@@ -22,6 +22,30 @@
       "revId": "4a82a63ced5b4845cd5d27efa7243f51e1d677f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "878c52d8_2e685fb6",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2018-11-05T16:49:28Z",
+      "side": 1,
+      "message": "I only changed the interface trying to minimize other changes. But good point, fixed.",
+      "parentUuid": "6b225b9a_c4d39458",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "4a82a63ced5b4845cd5d27efa7243f51e1d677f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
