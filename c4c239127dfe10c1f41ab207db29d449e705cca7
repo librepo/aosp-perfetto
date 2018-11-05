@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9aba113_1c9ef957",
+        "filename": "src/trace_processor/span_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-05T13:43:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c99f2db7_62e9a78f",
+      "revId": "c4c239127dfe10c1f41ab207db29d449e705cca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03e05a3d_c12a12ac",
         "filename": "src/trace_processor/span_operator_table.cc",
         "patchSetId": 2
@@ -50,6 +68,24 @@
       "revId": "c4c239127dfe10c1f41ab207db29d449e705cca7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b4ce29_9ebcf599",
+        "filename": "src/trace_processor/span_operator_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-05T13:43:07Z",
+      "side": 1,
+      "message": "It\u0027s only the method which uses definition and I think that\u0027s fine because it\u0027s a getter and not a variable.",
+      "parentUuid": "ac4adf4c_17f76a90",
+      "revId": "c4c239127dfe10c1f41ab207db29d449e705cca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
