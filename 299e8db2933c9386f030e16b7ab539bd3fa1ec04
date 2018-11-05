@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31585734_0509137a",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T14:49:00Z",
+      "side": 1,
+      "message": "add a \n// defined in sqlite_src/ext/misc/percentile.c",
+      "revId": "299e8db2933c9386f030e16b7ab539bd3fa1ec04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47bc2a40_072f40ec",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T14:49:00Z",
+      "side": 1,
+      "message": "add a comment saying this is just for pulling the ext/ extensions and that we still use the amalgamated source above because it\u0027s allegedly faster and the suggested way to embed sqlite.",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 3
+      },
+      "revId": "299e8db2933c9386f030e16b7ab539bd3fa1ec04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
