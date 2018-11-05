@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91674769_3e8dde13",
+        "filename": "src/trace_processor/instants_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T15:15:55Z",
+      "side": 1,
+      "message": "aside q for lalitm@: why StorageSchema takes a unique_ptr pair and not just a std::initializer_list\u003c Column\u003e ? Columns could be very cheaply copied right?",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "c8c1120894d562f29c32b62143668ce08203a430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceca5ca9_261793ac",
+        "filename": "src/trace_processor/instants_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T15:15:55Z",
+      "side": 1,
+      "message": "do we handle the sorting by strings when they are name? if not yet, this should not be a blanket \"true\", right?",
+      "range": {
+        "startLine": 73,
+        "startChar": 28,
+        "endLine": 73,
+        "endChar": 32
+      },
+      "revId": "c8c1120894d562f29c32b62143668ce08203a430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37876094_481f6c06",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T15:15:55Z",
+      "side": 1,
+      "message": "This is interesting: a signal has two pids:\n1) a source (the one who sent the signal), which is the pid of the generic ftrace event\n2) a target (the onw that received it), which is this one here.\n\nYou are choosing here to index signal events by the target. I am not saying it\u0027s wrong, but this seems a bit of an arbitrary choice. I\u0027d have discussed this before blindly plumbing this through and at very least would have added a comment.\n\nSimilarly, we should figure out what we do with all other fields for an event (in this case, for signals, result, code, comm)",
+      "range": {
+        "startLine": 606,
+        "startChar": 65,
+        "endLine": 606,
+        "endChar": 69
+      },
+      "revId": "c8c1120894d562f29c32b62143668ce08203a430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
