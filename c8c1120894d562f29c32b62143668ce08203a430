@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0bd7e3bd_0923baa0",
+        "filename": "src/trace_processor/instants_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-05T15:21:25Z",
+      "side": 1,
+      "message": "(aside: if we had C++14+, we could actually do all of this with 0 runtime cost using constexpr but unfortunately because none of the containers have constexpr constructors in C++11, we can\u0027t do this).",
+      "parentUuid": "d52968d4_115e8755",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "c8c1120894d562f29c32b62143668ce08203a430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ceca5ca9_261793ac",
         "filename": "src/trace_processor/instants_table.cc",
         "patchSetId": 7
