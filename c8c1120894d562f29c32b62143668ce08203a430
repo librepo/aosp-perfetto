@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "ae1e97dd_1cc8976e",
+        "filename": "src/trace_processor/instants_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-05T15:57:49Z",
+      "side": 1,
+      "message": "Sorting strings is implemented, it\u0027s just the filtering that isn\u0027t.",
+      "parentUuid": "ceca5ca9_261793ac",
+      "range": {
+        "startLine": 73,
+        "startChar": 28,
+        "endLine": 73,
+        "endChar": 32
+      },
+      "revId": "c8c1120894d562f29c32b62143668ce08203a430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37876094_481f6c06",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 7
@@ -131,6 +155,30 @@
       "writtenOn": "2018-11-05T15:15:55Z",
       "side": 1,
       "message": "This is interesting: a signal has two pids:\n1) a source (the one who sent the signal), which is the pid of the generic ftrace event\n2) a target (the onw that received it), which is this one here.\n\nYou are choosing here to index signal events by the target. I am not saying it\u0027s wrong, but this seems a bit of an arbitrary choice. I\u0027d have discussed this before blindly plumbing this through and at very least would have added a comment.\n\nSimilarly, we should figure out what we do with all other fields for an event (in this case, for signals, result, code, comm)",
+      "range": {
+        "startLine": 606,
+        "startChar": 65,
+        "endLine": 606,
+        "endChar": 69
+      },
+      "revId": "c8c1120894d562f29c32b62143668ce08203a430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "943f899d_8bc7722d",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-05T15:57:49Z",
+      "side": 1,
+      "message": "Yes, so this is true for any event that has a pid within it (even all the sched events). So we do need a way to properly handle this because currently we only have a place to store one so I just pick the one that seems like it will be necessary for analysis. I think I did talk to someone (Hector?) about it and decided that it is probably more important to know which thread the signal is for than which generated it - but you\u0027re right that a comment would help explain this.\nI figured for the other fields we will have to implement something like the args table that was discussed?",
+      "parentUuid": "37876094_481f6c06",
       "range": {
         "startLine": 606,
         "startChar": 65,
