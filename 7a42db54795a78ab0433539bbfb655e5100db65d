@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48eacbe6_df652c56",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T15:22:28Z",
+      "side": 1,
+      "message": "add a comment before this that points to heapprofd docs?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "7a42db54795a78ab0433539bbfb655e5100db65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a7ba395_be1a81e0",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T15:22:28Z",
+      "side": 1,
+      "message": "add a TODO,  this should point to a readme that explains the semantic of values \u003e 1",
+      "revId": "7a42db54795a78ab0433539bbfb655e5100db65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e02dae36_c6671bad",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T15:22:28Z",
+      "side": 1,
+      "message": "maybe android_app_name (or just android_app)",
+      "revId": "7a42db54795a78ab0433539bbfb655e5100db65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f3d9143_13feee67",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T15:22:28Z",
+      "side": 1,
+      "message": "I usually leave the field commented out until it\u0027s implemented, so if we forget to implement it don\u0027t leave a zombie field around\n\ne.g.:\n\n// repeated string app_name \u003d 3;  // TODO(fmayer): Implement",
+      "range": {
+        "startLine": 35,
+        "startChar": 32,
+        "endLine": 35,
+        "endChar": 59
+      },
+      "revId": "7a42db54795a78ab0433539bbfb655e5100db65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c9d167_ccdad9d8",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T15:22:28Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 41,
+        "startChar": 33,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "7a42db54795a78ab0433539bbfb655e5100db65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc78cdf3_431e5571",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T15:22:28Z",
+      "side": 1,
+      "message": "nit: add a \\n to separate comment from previous line",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 2
+      },
+      "revId": "7a42db54795a78ab0433539bbfb655e5100db65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47908995_3638bc17",
+        "filename": "test/configs/heapprofd.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T15:22:28Z",
+      "side": 1,
+      "message": "this is a very confusing example (or maybe I\u0027m completely misunderstanding of what native_binary_name does): are you profiling yourself here? Can you even do this?\n\n/system/bin/ls or something else might be clearer",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "7a42db54795a78ab0433539bbfb655e5100db65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
