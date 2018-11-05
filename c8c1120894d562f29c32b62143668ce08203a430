@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d52968d4_115e8755",
+        "filename": "src/trace_processor/instants_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-05T15:18:55Z",
+      "side": 1,
+      "message": "I left a comment on the CL which introduced this. It\u0027s because StorageSchema::Column is an abstract class using virutal dispatch so we need to wrap it in a unique_ptr (or a raw pointer or a reference etc.) to not end up in a template soup.",
+      "parentUuid": "91674769_3e8dde13",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "c8c1120894d562f29c32b62143668ce08203a430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ceca5ca9_261793ac",
         "filename": "src/trace_processor/instants_table.cc",
         "patchSetId": 7
