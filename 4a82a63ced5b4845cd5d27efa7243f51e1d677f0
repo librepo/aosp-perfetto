@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b225b9a_c4d39458",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-05T16:43:30Z",
+      "side": 1,
+      "message": "Why is this public? I think it\u0027s fine if this is private right? Also processor_ is the correct name given our naming conventions.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "4a82a63ced5b4845cd5d27efa7243f51e1d677f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
