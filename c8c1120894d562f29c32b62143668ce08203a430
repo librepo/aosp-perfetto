@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "8389d822_9eaf7e1b",
+        "filename": "src/trace_processor/instants_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-05T15:25:17Z",
+      "side": 1,
+      "message": "\u003e I left a comment on the CL which introduced this. It\u0027s because StorageSchema::Column is an abstract class using virutal dispatch so we need to wrap it in a unique_ptr (or a raw pointer or a reference etc.) to not end up in a template soup.\n\nWell could that have been a couple of begin end pointers then. unique_ptr feels unnecessary (although not a big deal now)\n\n\n\u003e (aside: if we had C++14+, we could actually do all of this with 0 runtime cost using constexpr but unfortunately because none of the containers have constexpr constructors in C++11, we can\u0027t do this).\n\nAh I see. FWIW performance / cost doesn\u0027t matter at all here, it\u0027s only about reading the code.",
+      "parentUuid": "0bd7e3bd_0923baa0",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "c8c1120894d562f29c32b62143668ce08203a430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ceca5ca9_261793ac",
         "filename": "src/trace_processor/instants_table.cc",
         "patchSetId": 7
