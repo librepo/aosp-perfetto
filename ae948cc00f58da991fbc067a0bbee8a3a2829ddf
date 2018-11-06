@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9146ca88_1b064b22",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-06T23:22:39Z",
+      "side": 1,
+      "message": "yeah can\u0027t tell if the name should be just \"mem.lmk\" or the full comm.\nI think for now this is the best approach given that we don\u0027t have args, but we should fix that.",
+      "range": {
+        "startLine": 633,
+        "startChar": 31,
+        "endLine": 633,
+        "endChar": 54
+      },
+      "revId": "ae948cc00f58da991fbc067a0bbee8a3a2829ddf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d5bb2ee_81422969",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-06T23:22:39Z",
+      "side": 1,
+      "message": "hmm not sure why this and not the other two args. I\u0027d probably put 0 here in order to avoid confusing people and fix this once we have proper args support",
+      "range": {
+        "startLine": 637,
+        "startChar": 39,
+        "endLine": 637,
+        "endChar": 53
+      },
+      "revId": "ae948cc00f58da991fbc067a0bbee8a3a2829ddf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
