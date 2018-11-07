@@ -1,0 +1,359 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cea3e17e_1d5f9918",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "nit: 0 /* flush id */, /* is flush */\nOr maybe an overload without those arguments.\n\nnit:\nif (!Dump(...))\n  return;\n\nand save some indentation",
+      "range": {
+        "startLine": 188,
+        "startChar": 11,
+        "endLine": 188,
+        "endChar": 23
+      },
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcdf7c74_d6e6f97c",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "We should avoid doing this if the pid is already being profiled.",
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8caf283b_fd3e4102",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "nit: s/Continious/Continuous",
+      "range": {
+        "startLine": 228,
+        "startChar": 27,
+        "endLine": 228,
+        "endChar": 37
+      },
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "310d52b8_17ddfecd",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "This probably could do with a comment about how this stop profiling the processes",
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "110d1127_8d6e57c8",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "I think the first flush_id is 1. Kind of tempted to codify that and make 0 the invalid value.",
+      "range": {
+        "startLine": 243,
+        "startChar": 44,
+        "endLine": 243,
+        "endChar": 52
+      },
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25555e11_bdf32d69",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "nit: missing newline",
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccda7b8b_10cf6ff5",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "I think technically this leaks the flush_id entry in flushes_in_progress_,\nthis could instead be something like:\n\nif (!flushes_in_progress_.count(flush_id)) {\n  DFATAL\n}\nsize_t\u0026 flush_in_progress \u003d flushes_in_progress_[flush_id];",
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecf86d79_34a2a608",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "I think we only want to erase if flush_in_progress \u003d\u003d 0?",
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f619013_724be2ae",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "super-nit: no {} to match style of other oneline ifs/fors",
+      "range": {
+        "startLine": 309,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 3
+      },
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36712352_ae784635",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "If we only use this once I would probably either inline it or name it a static method in the anon namespace.",
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c80534_9eaa3733",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "Given this doesn\u0027t work at all at the moment (with threads etc) I would probably FATAL here.",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 34
+      },
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0af899bc_f48255ff",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "nit: this first",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5df7fc4f_921d5ea4",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "should this be std::move as in https://cs.corp.google.com/aosp-master/external/perfetto/src/profiling/memory/client.cc?q\u003df:src/profiling/memory/client.c\u0026dr\u0026l\u003d137 ?",
+      "range": {
+        "startLine": 82,
+        "startChar": 44,
+        "endLine": 82,
+        "endChar": 45
+      },
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "994d07de_ddfb4930",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "Comment for bounded queue says: \"This has to outlive both producer and consumer...\"",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 14
+      },
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1070f786_eb44a76c",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "Comment for bounded queue says: \"This has to outlive both producer and consumer...\"",
+      "range": {
+        "startLine": 103,
+        "startChar": 14,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e6a13d_4f7c36a1",
+        "filename": "src/profiling/memory/socket_listener.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "I would call this from SetupDataSource/DestoryDataSource that way you can kill bookkeeping_thread_ here",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 44
+      },
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26029160_070bde49",
+        "filename": "src/profiling/memory/socket_listener.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T14:47:36Z",
+      "side": 1,
+      "message": "What\u0027s the difference between ProcessInfo and ProcessMetadata?",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 29
+      },
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
