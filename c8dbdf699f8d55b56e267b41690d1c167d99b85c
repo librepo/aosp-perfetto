@@ -447,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "30b637ab_0f5f1457",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-07T20:25:00Z",
+      "side": 1,
+      "message": "FYI rebased on top of the queue shutdown CL",
+      "parentUuid": "c5e41b92_5cc671b9",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 34
+      },
+      "revId": "c8dbdf699f8d55b56e267b41690d1c167d99b85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0af899bc_f48255ff",
         "filename": "src/profiling/memory/heapprofd_producer.h",
         "patchSetId": 25
