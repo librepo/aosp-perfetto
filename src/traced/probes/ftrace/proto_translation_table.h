@@ -19,13 +19,16 @@
 
 #include <stdint.h>
 
+#include <deque>
 #include <map>
 #include <memory>
 #include <set>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "perfetto/base/scoped_file.h"
+#include "perfetto/base/string_view.h"
 #include "src/traced/probes/ftrace/event_info.h"
 #include "src/traced/probes/ftrace/format_parser.h"
 
@@ -63,7 +66,8 @@ class ProtoTranslationTable {
       std::vector<Field> common_fields);
   ~ProtoTranslationTable();
 
-  ProtoTranslationTable(const std::vector<Event>& events,
+  ProtoTranslationTable(const FtraceProcfs* ftrace_procfs,
+                        const std::vector<Event>& events,
                         std::vector<Field> common_fields,
                         FtracePageHeaderSpec ftrace_page_header_spec);
 
@@ -85,10 +89,12 @@ class ProtoTranslationTable {
   }
 
   const Event* GetEventById(size_t id) const {
-    if (id == 0 || id > largest_id_)
+    if (id == 0 || id > largest_id_) {
       return nullptr;
-    if (!events_.at(id).ftrace_event_id)
+    }
+    if (!events_.at(id).ftrace_event_id) {
       return nullptr;
+    }
     return &events_.at(id);
   }
 
@@ -103,16 +109,25 @@ class ProtoTranslationTable {
     return ftrace_page_header_spec_;
   }
 
+  const Event* AddGenericEvent(const std::string name);
+  void MergeGenericFields(const std::vector<FtraceEvent::Field>& ftrace_fields,
+                          Event& event);
+
  private:
   ProtoTranslationTable(const ProtoTranslationTable&) = delete;
   ProtoTranslationTable& operator=(const ProtoTranslationTable&) = delete;
 
-  const std::vector<Event> events_;
+  size_t InternGenericString(base::StringView name);
+
+  std::vector<Event> events_;
+  const FtraceProcfs* ftrace_procfs_;
   size_t largest_id_;
   std::map<std::string, const Event*> name_to_event_;
   std::map<std::string, std::vector<const Event*>> group_to_events_;
   std::vector<Field> common_fields_;
   FtracePageHeaderSpec ftrace_page_header_spec_{};
+  std::unordered_map<uint64_t /*hash*/, size_t /*index*/> generic_string_index_;
+  std::deque<std::string> generic_strings_;
 };
 
 }  // namespace perfetto
