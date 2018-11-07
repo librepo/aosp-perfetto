@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1390063_fed57120",
+        "filename": "project.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-07T22:35:40Z",
+      "side": 1,
+      "message": "I think this should be \"Android Submitters\" which includes all googlers.\nAndroid maintainers is only android team members.\nWe want people from chrome to be able to kick tryjobs.",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 9,
+        "endChar": 53
+      },
+      "revId": "954dc4c9f00f62b113a25d2f76f2a0e2e9950862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
