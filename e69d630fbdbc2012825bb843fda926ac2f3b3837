@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4552beb5_48eaf44c",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-07T19:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4e53b7_2c4ee5c0",
+      "range": {
+        "startLine": 298,
+        "startChar": 8,
+        "endLine": 298,
+        "endChar": 55
+      },
+      "revId": "e69d630fbdbc2012825bb843fda926ac2f3b3837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aa455c4_d061d95f",
         "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
         "patchSetId": 6
