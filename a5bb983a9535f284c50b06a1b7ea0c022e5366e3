@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4a030c7_abf478ef",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T13:30:35Z",
+      "side": 1,
+      "message": "dito here w.r.t. 0",
+      "range": {
+        "startLine": 105,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 28
+      },
+      "revId": "a5bb983a9535f284c50b06a1b7ea0c022e5366e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5932b4a_d13916ef",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T13:30:35Z",
+      "side": 1,
+      "message": "nit: Maybe something like:\n\nperiods_ms[0] \u003d ClampTo10Ms(config.meminfo_period_ms(), \"meminfo_period_ms\");\nperiods_ms[1] \u003d ClampTo10Ms(config.meminfo_period_ms(), \"vmstat_period_ms\");",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "a5bb983a9535f284c50b06a1b7ea0c022e5366e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a090a900_0e10fd7e",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T13:30:35Z",
+      "side": 1,
+      "message": "I think the intended behavior is if these are 0 then we shouldn\u0027t sample them at all?\n(so the logic should be:\nif (periods_ms[1] \u0026\u0026 periods_ms[1] \u003c 10)\nor something)",
+      "range": {
+        "startLine": 114,
+        "startChar": 25,
+        "endLine": 114,
+        "endChar": 41
+      },
+      "revId": "a5bb983a9535f284c50b06a1b7ea0c022e5366e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
