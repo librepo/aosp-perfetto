@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eff7469_0d8bee3e",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-08T00:03:57Z",
+      "side": 1,
+      "message": "just checking: are you using these? couldn\u0027t find a place in the codebase where they are used.",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 3
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48427779_6798d7f7",
+        "filename": "src/perfetto_cmd/descriptor.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-08T00:03:57Z",
+      "side": 1,
+      "message": "plz use the android copyright header.\nIt\u0027s fine to add a comment and say \"this is a subset from google protobuf /foo/Bar/baz.proto\" in a commment",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 54
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89cbba7_2c4bd4c3",
+        "filename": "src/perfetto_cmd/descriptor.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-08T00:03:57Z",
+      "side": 1,
+      "message": "do we care about these?",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 3
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fe9f402_46e54a67",
+        "filename": "src/perfetto_cmd/descriptor.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-08T00:03:57Z",
+      "side": 1,
+      "message": "do we care about any of these? can you just \"reserved\" the EnumOptions?",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 25
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f15a9325_b6fb2724",
+        "filename": "src/perfetto_cmd/descriptor.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-08T00:03:57Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 1
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c68979d_f6ecd4f2",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-08T00:03:57Z",
+      "side": 1,
+      "message": "doesn\u0027t seem used in the .h file, just fwd declare the pointer types you need",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 55
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c1f324d_3f7a5c36",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-08T00:03:57Z",
+      "side": 1,
+      "message": "can this be a class declared entirely in the anon namespace in the .cc file?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 2
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4467874f_6bcc00e6",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-08T00:03:57Z",
+      "side": 1,
+      "message": "do we reall need this class? Can this  code be directly  in the parser?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "115f032a_7f3fbb7a",
+        "filename": "src/perfetto_cmd/perfetto_config.descriptor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-08T00:03:57Z",
+      "side": 1,
+      "message": "maybe add a line to say what\u0027s the content of this file? something like:\nthis file contains the perfetto proto schema encoded in proto itself (see xxx.proto). This is used for reflecting binary config protos and allow to turn a text config into a protobuf config at runtime without depending on libprotobuf full.",
+      "range": {
+        "startLine": 10,
+        "startChar": 62,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a4bb09_e9c0b99a",
+        "filename": "src/perfetto_cmd/perfetto_config.descriptor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-08T00:03:57Z",
+      "side": 1,
+      "message": "constexpr",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
