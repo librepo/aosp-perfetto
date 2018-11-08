@@ -30,6 +30,8 @@ namespace perfetto {
 
 namespace {
 
+constexpr int kGenericProtoId = 326;
+
 ProtoTranslationTable::FtracePageHeaderSpec MakeFtracePageHeaderSpec(
     const std::vector<FtraceEvent::Field>& fields) {
   ProtoTranslationTable::FtracePageHeaderSpec spec;
@@ -159,6 +161,48 @@ bool Match(const char* string, const char* pattern) {
   ret = regexec(&re, string, 0, nullptr, 0);
   regfree(&re);
   return ret != REG_NOMATCH;
+}
+
+// Set proto field type and id based on the ftrace type.
+void SetProtoType(FtraceFieldType ftrace_type,
+                  ProtoFieldType* proto_type,
+                  uint32_t* proto_field_id) {
+  switch (ftrace_type) {
+    case kFtraceCString:
+    case kFtraceFixedCString:
+    case kFtraceStringPtr:
+    case kFtraceDataLoc:
+      *proto_type = kProtoString;
+      *proto_field_id = 3;
+      break;
+    case kFtraceInt8:
+    case kFtraceInt16:
+    case kFtraceInt32:
+    case kFtracePid32:
+    case kFtraceCommonPid32:
+      *proto_type = kProtoInt32;
+      *proto_field_id = 4;
+      break;
+    case kFtraceInt64:
+      *proto_type = kProtoInt64;
+      *proto_field_id = 5;
+      break;
+    case kFtraceUint8:
+    case kFtraceUint16:
+    case kFtraceUint32:
+    case kFtraceBool:
+      *proto_type = kProtoUint32;
+      *proto_field_id = 6;
+      break;
+    case kFtraceDevId32:
+    case kFtraceDevId64:
+    case kFtraceUint64:
+    case kFtraceInode32:
+    case kFtraceInode64:
+      *proto_type = kProtoUint64;
+      *proto_field_id = 7;
+      break;
+  }
 }
 
 }  // namespace
@@ -304,6 +348,9 @@ std::unique_ptr<ProtoTranslationTable> ProtoTranslationTable::Create(
                                       &page_header_fields));
 
   for (Event& event : events) {
+    if (event.proto_field_id == kGenericProtoId) {
+      continue;
+    }
     PERFETTO_DCHECK(event.name);
     PERFETTO_DCHECK(event.group);
     PERFETTO_DCHECK(event.proto_field_id);
@@ -338,22 +385,94 @@ std::unique_ptr<ProtoTranslationTable> ProtoTranslationTable::Create(
                events.end());
 
   auto table = std::unique_ptr<ProtoTranslationTable>(
-      new ProtoTranslationTable(events, std::move(common_fields),
+      new ProtoTranslationTable(ftrace_procfs, events, std::move(common_fields),
                                 MakeFtracePageHeaderSpec(page_header_fields)));
   return table;
 }
 
 ProtoTranslationTable::ProtoTranslationTable(
+    const FtraceProcfs* ftrace_procfs,
     const std::vector<Event>& events,
     std::vector<Field> common_fields,
     FtracePageHeaderSpec ftrace_page_header_spec)
     : events_(BuildEventsVector(events)),
+      ftrace_procfs_(ftrace_procfs),
       largest_id_(events_.size() - 1),
       common_fields_(std::move(common_fields)),
       ftrace_page_header_spec_(ftrace_page_header_spec) {
   for (const Event& event : events) {
     name_to_event_[event.name] = &events_.at(event.ftrace_event_id);
     group_to_events_[event.group].push_back(&events_.at(event.ftrace_event_id));
+  }
+}
+
+const Event* ProtoTranslationTable::AddGenericEvent(const std::string name) {
+  // String is in form: generic:group/event_name
+  std::string group = name.substr(name.find(":") + 1, name.find("/") - 8);
+  std::string e_name = name.substr(name.find("/") + 1);
+  // Read the format file and create the ftrace event
+  std::string contents = ftrace_procfs_->ReadEventFormat(group, e_name);
+  FtraceEvent ftrace_event;
+  if (!contents.empty()) {
+    ParseFtraceEvent(contents, &ftrace_event);
+  }
+  // If a specific proto for that event exists, use that rather than creating
+  // a generic event
+  auto it = name_to_event_.find(e_name);
+  if (it != name_to_event_.end()) {
+    return it->second;
+  }
+  // Ensure events vector is large enough
+  if (ftrace_event.id > largest_id_) {
+    events_.resize(ftrace_event.id);
+    largest_id_ = ftrace_event.id;
+  }
+
+  // Set known event variables
+  Event* e = &events_.at(ftrace_event.id);
+  e->ftrace_event_id = ftrace_event.id;
+  e->proto_field_id = kGenericProtoId;
+  size_t name_index = InternGenericString(base::StringView(e_name));
+  size_t group_index = InternGenericString(base::StringView(group));
+  e->name = generic_strings_.at(name_index).c_str();
+  e->group = generic_strings_.at(group_index).c_str();
+
+  CreateGenericEventFields(ftrace_event.fields, *e);
+
+  name_to_event_[e->name] = &events_.at(e->ftrace_event_id);
+  group_to_events_[e->group].push_back(&events_.at(e->ftrace_event_id));
+
+  return e;
+};
+
+size_t ProtoTranslationTable::InternGenericString(base::StringView str) {
+  auto hash = str.Hash();
+  auto id_it = generic_string_index_.find(hash);
+  if (id_it != generic_string_index_.end()) {
+    PERFETTO_DCHECK(base::StringView(generic_strings_[id_it->second]) == str);
+    return id_it->second;
+  }
+  generic_strings_.emplace_back(str.ToStdString());
+  size_t string_id = generic_strings_.size() - 1;
+  generic_string_index_.emplace(hash, string_id);
+  return string_id;
+}
+
+void ProtoTranslationTable::CreateGenericEventFields(
+    const std::vector<FtraceEvent::Field>& ftrace_fields,
+    Event& event) {
+  // For every field in the ftrace event, make a field in the generic event.
+  for (const FtraceEvent::Field& ftrace_field : ftrace_fields) {
+    size_t field_name_index = InternGenericString(
+        base::StringView(GetNameFromTypeAndName(ftrace_field.type_and_name)));
+    event.fields.emplace_back();
+    Field* field = &event.fields.back();
+    field->ftrace_name = generic_strings_.at(field_name_index).c_str();
+    InferFtraceType(ftrace_field.type_and_name, ftrace_field.size,
+                    ftrace_field.is_signed, &field->ftrace_type);
+    SetProtoType(field->ftrace_type, &field->proto_field_type,
+                 &field->proto_field_id);
+    MergeFieldInfo(ftrace_field, field, event.name);
   }
 }
 
