@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02a12b0d_2f27755a",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T15:57:44Z",
+      "side": 1,
+      "message": "I actually don\u0027t need this anymore since I don\u0027t depend on the descriptor from a target so reverted this.",
+      "parentUuid": "a9a5cb95_a88560ac",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 31
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55d492d9_c7632476",
         "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0b132cfa_579bb332",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T15:57:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55d492d9_c7632476",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 48
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0badbdf3_7153a69e",
         "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
         "patchSetId": 12
@@ -59,6 +107,30 @@
       "writtenOn": "2018-11-08T13:40:09Z",
       "side": 1,
       "message": "Maybe make this one per line for easier readability? Not a huge deal.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 80
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a392414_647445dc",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T15:57:44Z",
+      "side": 1,
+      "message": "I did but git cl format \u0027fixed\u0027 it for me :(",
+      "parentUuid": "0badbdf3_7153a69e",
       "range": {
         "startLine": 151,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a720e8eb_cec0253a",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T15:57:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7df5623_5af3a59f",
+      "range": {
+        "startLine": 195,
+        "startChar": 8,
+        "endLine": 195,
+        "endChar": 41
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b945321_cac671af",
         "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
         "patchSetId": 12
@@ -105,6 +201,30 @@
       "writtenOn": "2018-11-08T13:40:09Z",
       "side": 1,
       "message": "I think this would be more readable without the linebreaks.",
+      "range": {
+        "startLine": 202,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 9
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26829579_12689901",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T15:57:44Z",
+      "side": 1,
+      "message": "dito",
+      "parentUuid": "7b945321_cac671af",
       "range": {
         "startLine": 202,
         "startChar": 8,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "74e27b67_bce28b0e",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T15:57:44Z",
+      "side": 1,
+      "message": "dito",
+      "parentUuid": "4db5bbca_b4649464",
+      "range": {
+        "startLine": 218,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 9
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "331aaa1b_301fbeb3",
         "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
         "patchSetId": 12
@@ -160,6 +304,30 @@
       "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f1bf91_1daeb65b",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T15:57:44Z",
+      "side": 1,
+      "message": "Thanks yep to both :)",
+      "parentUuid": "331aaa1b_301fbeb3",
+      "range": {
+        "startLine": 542,
+        "startChar": 2,
+        "endLine": 544,
+        "endChar": 3
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "4090118e_fc336ae3",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T15:57:44Z",
+      "side": 1,
+      "message": "Added a few but didn\u0027t want to check exhaustively",
+      "parentUuid": "c8834c75_31269400",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 41
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b18fa2d_1f543415",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 12
@@ -206,6 +398,30 @@
       "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d71fd32c_b59a9bab",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T15:57:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b18fa2d_1f543415",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 13
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
