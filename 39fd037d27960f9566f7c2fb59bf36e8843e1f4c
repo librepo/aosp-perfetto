@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "a592adb4_d308c533",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T16:04:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a392414_647445dc",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 80
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7df5623_5af3a59f",
         "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
         "patchSetId": 12
@@ -237,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "131fce32_bb31c84d",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T16:04:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "26829579_12689901",
+      "range": {
+        "startLine": 202,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 9
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4db5bbca_b4649464",
         "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
         "patchSetId": 12
@@ -281,6 +329,30 @@
       "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c34cf0af_e3d95edf",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T16:04:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74e27b67_bce28b0e",
+      "range": {
+        "startLine": 218,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 9
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -375,6 +447,30 @@
       "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d9761f6_9000cf9f",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T16:04:50Z",
+      "side": 1,
+      "message": "Do we have proto-full in these tests? If so, can you use its text parser and just compare the resulting proto object? If not fine like this.",
+      "parentUuid": "4090118e_fc336ae3",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 41
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
