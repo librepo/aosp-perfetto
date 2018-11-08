@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0747039d_00739674",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T12:59:40Z",
+      "side": 1,
+      "message": "Yep in pbtxt_to_pb_unittest.cc",
+      "parentUuid": "5eff7469_0d8bee3e",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 3
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48427779_6798d7f7",
         "filename": "src/perfetto_cmd/descriptor.proto",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e9cd0a1_dd2a0a12",
+        "filename": "src/perfetto_cmd/descriptor.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T12:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48427779_6798d7f7",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 54
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cf4840ea_e9ca2108",
+        "filename": "src/perfetto_cmd/descriptor.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T12:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d89cbba7_2c4bd4c3",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 3
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fe9f402_46e54a67",
         "filename": "src/perfetto_cmd/descriptor.proto",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b5e100_b9dee822",
+        "filename": "src/perfetto_cmd/descriptor.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T12:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fe9f402_46e54a67",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 25
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "97f46a97_3602298e",
+        "filename": "src/perfetto_cmd/descriptor.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T12:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f15a9325_b6fb2724",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 1
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c68979d_f6ecd4f2",
         "filename": "src/perfetto_cmd/pbtxt_to_pb.h",
         "patchSetId": 10
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "591c4b34_3aabeafa",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T12:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c68979d_f6ecd4f2",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 55
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c1f324d_3f7a5c36",
         "filename": "src/perfetto_cmd/pbtxt_to_pb.h",
         "patchSetId": 10
@@ -151,6 +295,30 @@
       "writtenOn": "2018-11-08T00:03:57Z",
       "side": 1,
       "message": "can this be a class declared entirely in the anon namespace in the .cc file?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 2
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25715231_ec9f99cb",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T12:59:40Z",
+      "side": 1,
+      "message": "We use it for tests and impl it in perfetto cmd.",
+      "parentUuid": "3c1f324d_3f7a5c36",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "55be4cc1_50f9937b",
+        "filename": "src/perfetto_cmd/perfetto_config.descriptor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T12:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "115f032a_7f3fbb7a",
+      "range": {
+        "startLine": 10,
+        "startChar": 62,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07a4bb09_e9c0b99a",
         "filename": "src/perfetto_cmd/perfetto_config.descriptor.h",
         "patchSetId": 10
@@ -229,6 +421,30 @@
       "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d8f0f04_18ecd148",
+        "filename": "src/perfetto_cmd/perfetto_config.descriptor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-08T12:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a4bb09_e9c0b99a",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "80b3388424b5563ef14afe99043c62a8e0e02287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
