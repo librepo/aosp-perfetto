@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9a5cb95_a88560ac",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T13:40:09Z",
+      "side": 1,
+      "message": "Does this need to be in both deps and public_deps?",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 31
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55d492d9_c7632476",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T13:40:09Z",
+      "side": 1,
+      "message": "PERFETTO_CHECK(start !\u003d std::string::npos)?\n\nThis runs find twice for no reason.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 48
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0badbdf3_7153a69e",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T13:40:09Z",
+      "side": 1,
+      "message": "Maybe make this one per line for easier readability? Not a huge deal.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 80
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7df5623_5af3a59f",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T13:40:09Z",
+      "side": 1,
+      "message": "Invalid type?",
+      "range": {
+        "startLine": 195,
+        "startChar": 8,
+        "endLine": 195,
+        "endChar": 41
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b945321_cac671af",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T13:40:09Z",
+      "side": 1,
+      "message": "I think this would be more readable without the linebreaks.",
+      "range": {
+        "startLine": 202,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 9
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db5bbca_b4649464",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T13:40:09Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 218,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 9
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "331aaa1b_301fbeb3",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T13:40:09Z",
+      "side": 1,
+      "message": "Super nit: braces.\n\nShouldn\u0027t this also check for depth \u003d\u003d 0?\nShouldn\u0027t this check for !\u003d kWaitingForKey instead? Am I missing something?",
+      "range": {
+        "startLine": 542,
+        "startChar": 2,
+        "endLine": 544,
+        "endChar": 3
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8834c75_31269400",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T13:40:09Z",
+      "side": 1,
+      "message": "Why do we only assert this?",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 41
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b18fa2d_1f543415",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-08T13:40:09Z",
+      "side": 1,
+      "message": "Should this be a base::StringView?",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 13
+      },
+      "revId": "39fd037d27960f9566f7c2fb59bf36e8843e1f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
