@@ -22,6 +22,30 @@
       "revId": "f170e76da096754692a4cf68cc2b8ebe49a00401",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24f5ba3c_a1e439d1",
+        "filename": "test/trace_processor/index",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-09T15:03:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d72dda2_f2f6111f",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 82
+      },
+      "revId": "f170e76da096754692a4cf68cc2b8ebe49a00401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
