@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d72dda2_f2f6111f",
+        "filename": "test/trace_processor/index",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-09T14:53:38Z",
+      "side": 1,
+      "message": "nit: Think you need to commit these",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 82
+      },
+      "revId": "f170e76da096754692a4cf68cc2b8ebe49a00401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
