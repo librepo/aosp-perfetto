@@ -460,10 +460,24 @@ bool CpuReader::ParseEvent(uint16_t ftrace_event_id,
   protozero::Message* nested =
       message->BeginNestedMessage<protozero::Message>(info.proto_field_id);
 
-  for (const Field& field : info.fields)
-    success &= ParseField(field, start, end, nested, metadata);
+  // Parse generic event.
+  if (info.proto_field_id == protos::pbzero::FtraceEvent::kGenericFieldNumber) {
+    nested->AppendString(1, info.name);
+    for (const Field& field : info.fields) {
+      protozero::Message* generic_field =
+          nested->BeginNestedMessage<protozero::Message>(2);
+      // TODO(taylori): Avoid outputting field names every time.
+      generic_field->AppendString(1, field.ftrace_name);
+      generic_field->AppendString(2, ToString(field.ftrace_type));
+      success &= ParseField(field, start, end, generic_field, metadata);
+    }
+  } else {  // Parse all other events.
+    for (const Field& field : info.fields) {
+      success &= ParseField(field, start, end, nested, metadata);
+    }
+  }
 
-  // This finalizes |nested| automatically.
+  // This finalizes |nested| and |proto_field| automatically.
   message->Finalize();
   metadata->FinishEvent();
   return success;
