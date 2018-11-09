@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfdc717e_9ab0c25d",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-09T23:21:55Z",
+      "side": 1,
+      "message": "so, we have some test logic that knows about preamble packets here:\nhttps://googleplex-android.git.corp.google.com/platform/external/perfetto/+/d3a505f7b1821f5faeb3862cecc84ff4e34a7bff/test/test_helper.cc#63\n\nMabye we could extract that into a IsPreamblePacket and use that both there and here, doing something like:\n\ntest_packets \u003d 0\nfor (i: trace.packet_size()) {\n  if (IsPreamblePacket(packet[i]))\n    continue\n  test_packets++;\n  ASSERT_EQ(payload)\n}\nASSERT_EQ(test_packets \u003d kNumTestPackets)",
+      "range": {
+        "startLine": 359,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 3
+      },
+      "revId": "cc28cbfb68ca983b08773039e2938d9f5d296584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
