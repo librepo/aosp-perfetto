@@ -22,6 +22,30 @@
       "revId": "cc28cbfb68ca983b08773039e2938d9f5d296584",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f271a374_3d429c17",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-09T23:23:16Z",
+      "side": 1,
+      "message": "Further note: maybe that IsPreamblePacket could just live in\nperfetto/include/perfetto/tracing/core/trace_packet.h\n\nso dependencies don\u0027t get too hairy",
+      "parentUuid": "dfdc717e_9ab0c25d",
+      "range": {
+        "startLine": 359,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 3
+      },
+      "revId": "cc28cbfb68ca983b08773039e2938d9f5d296584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
