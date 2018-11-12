@@ -598,6 +598,30 @@
       "revId": "0aa2fd8d2f4ae850d0f8ea563e1000f869d46319",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10883b7e_b6cbe608",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T12:07:51Z",
+      "side": 1,
+      "message": "Sorry what I wrote treated interned_strings_ as something halfway between a set and a map\nwhich is a bit confusing, let me try again:\n\nIf you have:\nstd::set\u003cstd::string\u003e interned_strings_;\n\nThen I think you can do:\nchar* InternString(base::StringView name) {\n  interned_strings_.insert(name.toStdString());\n  return interned_strings_[name].c_str();\n}\n\nNot worried that much about the performance of set vs. deque (as you say there aren\u0027t that many strings) but it would be nice to avoid the hash/index complexity if possible.",
+      "parentUuid": "675aa19c_00dcdf85",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 43
+      },
+      "revId": "0aa2fd8d2f4ae850d0f8ea563e1000f869d46319",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

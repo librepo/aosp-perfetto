@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5a7f123_5dd1a619",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T12:07:51Z",
+      "side": 1,
+      "message": "nit: kEventNameFieldNumber",
+      "range": {
+        "startLine": 465,
+        "startChar": 25,
+        "endLine": 465,
+        "endChar": 26
+      },
+      "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d05718ee_92ea964f",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T12:07:51Z",
+      "side": 1,
+      "message": "nit: kFieldFieldNumber",
+      "range": {
+        "startLine": 468,
+        "startChar": 57,
+        "endLine": 468,
+        "endChar": 58
+      },
+      "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b673f0d9_e7e037d3",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T12:07:51Z",
+      "side": 1,
+      "message": "nit: kFieldNameFieldNumber",
+      "range": {
+        "startLine": 470,
+        "startChar": 34,
+        "endLine": 470,
+        "endChar": 35
+      },
+      "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6353a2fd_46ddde18",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T12:07:51Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 471,
+        "startChar": 34,
+        "endLine": 471,
+        "endChar": 35
+      },
+      "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d67676_0d58c180",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T12:07:51Z",
+      "side": 1,
+      "message": "nit: you could\nusing protos::pbzero::GenericFtraceEvent;\nto make these a bit shorter\n(sorry didn\u0027t realize how long they would be)",
+      "range": {
+        "startLine": 177,
+        "startChar": 10,
+        "endLine": 177,
+        "endChar": 44
+      },
+      "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09dba3b2_c4056316",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T12:07:51Z",
+      "side": 1,
+      "message": "super-nit: If you put the indentation it will save on formatting diff, e.g.\n*fout \u003c\u003c \"    GenericFtraceEvent...",
+      "range": {
+        "startLine": 427,
+        "startChar": 12,
+        "endLine": 427,
+        "endChar": 30
+      },
+      "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
