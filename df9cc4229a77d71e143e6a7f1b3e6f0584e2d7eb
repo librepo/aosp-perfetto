@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "40333812_2d4f3610",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-12T15:24:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db72bfe1_0c165279",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "df9cc4229a77d71e143e6a7f1b3e6f0584e2d7eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2e84393_b3be17e9",
         "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "df9cc4229a77d71e143e6a7f1b3e6f0584e2d7eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f5aa29_efe66456",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-12T15:24:38Z",
+      "side": 1,
+      "message": "That\u0027s actually fine. Since we\u0027ve dupped it (and we close below anyway), there\u0027s no harm in closing here as well.",
+      "parentUuid": "d2e84393_b3be17e9",
+      "revId": "df9cc4229a77d71e143e6a7f1b3e6f0584e2d7eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "3471e793_c938208c",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-12T15:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de3be33a_bd330cd3",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "df9cc4229a77d71e143e6a7f1b3e6f0584e2d7eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7add68ab_4a383a98",
         "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
         "patchSetId": 2
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "af75068a_e9fa1426",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-12T15:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7add68ab_4a383a98",
+      "range": {
+        "startLine": 98,
+        "startChar": 30,
+        "endLine": 98,
+        "endChar": 32
+      },
+      "revId": "df9cc4229a77d71e143e6a7f1b3e6f0584e2d7eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff97c7d6_c680f608",
         "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
         "patchSetId": 2
@@ -108,6 +198,30 @@
       "revId": "df9cc4229a77d71e143e6a7f1b3e6f0584e2d7eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d1c776c_dc1fb871",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-12T15:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff97c7d6_c680f608",
+      "range": {
+        "startLine": 101,
+        "startChar": 24,
+        "endLine": 101,
+        "endChar": 30
+      },
+      "revId": "df9cc4229a77d71e143e6a7f1b3e6f0584e2d7eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
