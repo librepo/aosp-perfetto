@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "186c7039_859b7c6c",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "Think you dropped the .cc file",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0336621e_4de00206",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "nit: you can also do :: here which is nicer",
+      "range": {
+        "startLine": 109,
+        "startChar": 33,
+        "endLine": 109,
+        "endChar": 34
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9992bf27_c298d3e6",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "nit: dito",
+      "range": {
+        "startLine": 114,
+        "startChar": 33,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "add772ba_8206d369",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "left over?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 3
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f2f0265_feae62a7",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "using protos::pbzero::ProfilePacket might save some vertical space",
+      "range": {
+        "startLine": 185,
+        "startChar": 28,
+        "endLine": 185,
+        "endChar": 57
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c047171_255db9ee",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "nit ::",
+      "range": {
+        "startLine": 219,
+        "startChar": 35,
+        "endLine": 219,
+        "endChar": 36
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d28196_293b4a87",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "nit ::",
+      "range": {
+        "startLine": 235,
+        "startChar": 35,
+        "endLine": 235,
+        "endChar": 36
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb36ed00_50f3caf2",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "nit: if you pull this out you can avoid building this vector and traversing the nodes twice",
+      "range": {
+        "startLine": 238,
+        "startChar": 52,
+        "endLine": 238,
+        "endChar": 74
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30cc62be_5bd13134",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "nit: above own includes",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b47668e_348e3fd2",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "Could this be set in the constructor?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7fc2e2d_406a58d2",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "nit ::",
+      "range": {
+        "startLine": 183,
+        "startChar": 41,
+        "endLine": 183,
+        "endChar": 42
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7967700_1066fa4c",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "super-nit: line breaks are weird",
+      "range": {
+        "startLine": 213,
+        "startChar": 7,
+        "endLine": 214,
+        "endChar": 0
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "557f15d1_03b59e57",
+        "filename": "src/profiling/memory/interner.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T20:36:09Z",
+      "side": 1,
+      "message": "nit: things",
+      "range": {
+        "startLine": 101,
+        "startChar": 26,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "88738eb6338ec7b862e17c80df1c74b34bbf1f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
