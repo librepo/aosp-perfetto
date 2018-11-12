@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea9775a5_57a7d045",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-12T10:20:07Z",
+      "side": 1,
+      "message": "should this the value_or(0)? (or however that is spelt in base::Optional)",
+      "range": {
+        "startLine": 161,
+        "startChar": 30,
+        "endLine": 161,
+        "endChar": 35
+      },
+      "revId": "13c910cfb972cc248a26484708b0e0eaf6315151",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
