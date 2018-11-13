@@ -22,6 +22,30 @@
       "revId": "fb9dcd570ecae8750f11148eddb0f9db28185ac2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3690cae7_1da18ac1",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-13T16:11:09Z",
+      "side": 1,
+      "message": "Good idea, done. FWIW Android.bp was okay with this change, but possibly only because we didn\u0027t pass the flag in that configuration.",
+      "parentUuid": "92a5a4a0_0243ba1e",
+      "range": {
+        "startLine": 122,
+        "startChar": 37,
+        "endLine": 122,
+        "endChar": 41
+      },
+      "revId": "fb9dcd570ecae8750f11148eddb0f9db28185ac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
