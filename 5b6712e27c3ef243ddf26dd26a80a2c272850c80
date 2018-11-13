@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2eac7411_f9523700",
+        "filename": "src/trace_processor/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-13T22:47:53Z",
+      "side": 1,
+      "message": "strtoll()",
+      "range": {
+        "startLine": 92,
+        "startChar": 13,
+        "endLine": 92,
+        "endChar": 70
+      },
+      "revId": "5b6712e27c3ef243ddf26dd26a80a2c272850c80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
