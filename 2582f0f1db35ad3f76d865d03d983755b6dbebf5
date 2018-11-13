@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9ae7a509_e1eef7f5",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-13T16:34:59Z",
+      "side": 1,
+      "message": "Thanks for checking!",
+      "parentUuid": "3d7936ea_c81c94a2",
+      "range": {
+        "startLine": 46,
+        "startChar": 41,
+        "endLine": 46,
+        "endChar": 65
+      },
+      "revId": "2582f0f1db35ad3f76d865d03d983755b6dbebf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6ab52bd_39ff3c8c",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "2582f0f1db35ad3f76d865d03d983755b6dbebf5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0ed7ec_aae5f241",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-13T16:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6ab52bd_39ff3c8c",
+      "range": {
+        "startLine": 277,
+        "startChar": 8,
+        "endLine": 277,
+        "endChar": 29
+      },
+      "revId": "2582f0f1db35ad3f76d865d03d983755b6dbebf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "ba6a40ed_0ec5704b",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-13T16:34:59Z",
+      "side": 1,
+      "message": "Ah, thanks, should have returned a 1 instead.",
+      "parentUuid": "da4e7873_267cb5a6",
+      "range": {
+        "startLine": 487,
+        "startChar": 4,
+        "endLine": 487,
+        "endChar": 10
+      },
+      "revId": "2582f0f1db35ad3f76d865d03d983755b6dbebf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7f101fc_c63bd4a3",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 2
@@ -106,6 +178,30 @@
       "writtenOn": "2018-11-13T15:14:24Z",
       "side": 1,
       "message": "I guess we could do this after RunQueryAndPrintResult that way if you specify -q and the query file creates some views/span tables we  can analyze the results.",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 3
+      },
+      "revId": "2582f0f1db35ad3f76d865d03d983755b6dbebf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a5638c7_5dab235b",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-13T16:34:59Z",
+      "side": 1,
+      "message": "Oh, good idea, done!",
+      "parentUuid": "a7f101fc_c63bd4a3",
       "range": {
         "startLine": 485,
         "startChar": 0,
