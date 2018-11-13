@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92a5a4a0_0243ba1e",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-13T15:40:47Z",
+      "side": 1,
+      "message": "parentheses in build files might unveil very subtle escaping bugs (does even our own Android.bp generated file deal peoperly with that?)\nCan this be just \n\ndefines +\u003d [\"PERFETTO_ENABLE_DLOG\"]\n\nand turn that into a buildflag in either logging.h or build_config.h like we do for other things?",
+      "range": {
+        "startLine": 122,
+        "startChar": 37,
+        "endLine": 122,
+        "endChar": 41
+      },
+      "revId": "fb9dcd570ecae8750f11148eddb0f9db28185ac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
