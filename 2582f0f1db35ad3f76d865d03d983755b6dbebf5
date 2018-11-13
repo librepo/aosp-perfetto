@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d7936ea_c81c94a2",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-13T15:28:35Z",
+      "side": 1,
+      "message": "Window is actually OK I think. It\u0027s just this table which takes args.",
+      "parentUuid": "9399b344_6901f18b",
+      "range": {
+        "startLine": 46,
+        "startChar": 41,
+        "endLine": 46,
+        "endChar": 65
+      },
+      "revId": "2582f0f1db35ad3f76d865d03d983755b6dbebf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6ab52bd_39ff3c8c",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 2
