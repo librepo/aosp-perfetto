@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feb1cae7_3e0f05c9",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-13T17:54:35Z",
+      "side": 1,
+      "message": "I am not 100% sure this is safe.\nif the type is a SQLITE_FLOAT, I hink you need to extract with sqlite3_value_double(), cast the uint8 to a float, and then do the comparison. But this is the wrong place because here you don\u0027t know anything about the conversion.\n\nThe sqlite docs say:\n\n\"\"\"\nThe sqlite3_value_numeric_type() interface attempts to apply numeric affinity to the value. This means that an attempt is made to convert the value to an integer or floating point. If such a conversion is possible without loss of information (in other words, if the value is a string that looks like a number) then the conversion is performed. Otherwise no conversion occurs\n\"\"\"\n\nHere you are asking sqlite to convert a float into an int, which is not generally possible without loss of information. This can have subtle side effects.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 66
+      },
+      "revId": "71eca270cae3474dea63096b7b2e811530f2c009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
