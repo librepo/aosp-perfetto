@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "838574c4_b1415d60",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-13T15:34:58Z",
+      "side": 1,
+      "message": "I think you should take the first part of cmdline.split(\u0027\\0\u0027)[0] here\ncomm is trucated to 16 chars by the kernel",
+      "range": {
+        "startLine": 65,
+        "startChar": 64,
+        "endLine": 65,
+        "endChar": 69
+      },
+      "revId": "d576f024e2d674163c5cfabe891afd554018c48f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
