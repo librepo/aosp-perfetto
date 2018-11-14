@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa384a63_53f451c0",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T11:50:44Z",
+      "side": 1,
+      "message": "Should these still have || type \u003d\u003d SQLITE_FLOAT?",
+      "range": {
+        "startLine": 112,
+        "startChar": 41,
+        "endLine": 112,
+        "endChar": 64
+      },
+      "revId": "a6733fc683f1e5ab5d16ac86ab8114a070bd2af1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
