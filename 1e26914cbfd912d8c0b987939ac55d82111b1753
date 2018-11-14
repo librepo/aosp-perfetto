@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a165c98_1566b569",
+        "filename": "tools/gen_binary_descriptors",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-14T14:00:06Z",
+      "side": 1,
+      "message": "What is this for? I don\u0027t understand why we need this? dir does not get used.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "1e26914cbfd912d8c0b987939ac55d82111b1753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
