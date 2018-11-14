@@ -22,6 +22,30 @@
       "revId": "71eca270cae3474dea63096b7b2e811530f2c009",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48bb83fa_e59ff4d1",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-14T10:59:50Z",
+      "side": 1,
+      "message": "Addressed in aosp/826560",
+      "parentUuid": "feb1cae7_3e0f05c9",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 66
+      },
+      "revId": "71eca270cae3474dea63096b7b2e811530f2c009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
