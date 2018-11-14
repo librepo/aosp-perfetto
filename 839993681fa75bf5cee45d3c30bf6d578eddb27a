@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8de9d053_3eb28481",
+        "filename": "src/traced/probes/ftrace/ftrace_config.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 0,
+      "message": "hmm, clearly was not having my best spelling day",
+      "range": {
+        "startLine": 39,
+        "startChar": 43,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "839993681fa75bf5cee45d3c30bf6d578eddb27a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce8c9da5_0355b648",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 0,
+      "message": "I think this may have been on purpose, I think EnableEvent does a syscall",
+      "range": {
+        "startLine": 273,
+        "startChar": 15,
+        "endLine": 273,
+        "endChar": 17
+      },
+      "revId": "839993681fa75bf5cee45d3c30bf6d578eddb27a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c5cdeb8_d966490e",
+        "filename": "src/traced/probes/ftrace/ftrace_config.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 1,
+      "message": "This was my fault for introducing \u0027.\u0027 here to cope with Atrace process names but in general punctuation that is valid for ftrace events is not necessarily valid for the other fields and vice versa, at this point we should probably split IsValid for the various fields.",
+      "range": {
+        "startLine": 25,
+        "startChar": 21,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "7a40871689e5ac91c45d2364bea4448f32bcae42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c67ba6f4_6cc7693d",
+        "filename": "src/traced/probes/ftrace/ftrace_config.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 1,
+      "message": "Could you increase the strictness of this check, I\u0027m a bit worried about escapes still.\n\nIn ftrace_procfs etc we tend to blindly do:\n\n\"/sys/kernel/debug/events/\" + group + \"/\" + name\n\nSo if somebody does group \u003d \"sched\", name \u003d \"../../../../reset_the_phone\"\nwe could be in trouble.\n\nAlso the UX on the error messages is better if we do the check here.\nMaybe we could have IsValidFtraceEvent which says a valid ftrace event:\n- Consists of A-Za-z0-9_/\n- Has a maximum of one / in it\n- If it has a / that / is neither the last or first character.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 31
+      },
+      "revId": "7a40871689e5ac91c45d2364bea4448f32bcae42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "864bc453_ed9ea809",
+        "filename": "src/traced/probes/ftrace/ftrace_config.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 1,
+      "message": "nit: If this is all that is left of the comment we should just remove it, there is nothing here we couldn\u0027t tell from the method name.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "7a40871689e5ac91c45d2364bea4448f32bcae42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3607518b_d3e84074",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 1,
+      "message": "nit: this should be below I think? e.g.\n\nconst Event* event \u003d table_-\u003eGetEventByName(event_name);",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 23
+      },
+      "revId": "7a40871689e5ac91c45d2364bea4448f32bcae42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f670d51_94671e2a",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 1,
+      "message": "Is there a test that covers this logic?",
+      "revId": "7a40871689e5ac91c45d2364bea4448f32bcae42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30086e53_3a7cc4c3",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 1,
+      "message": "nit: This could have a comment (\"If this a generic event we may already have filled the ftrace_type but we still need the offset/size\")",
+      "revId": "7a40871689e5ac91c45d2364bea4448f32bcae42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b38a84_b1e75d2b",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 1,
+      "message": "- This could be if (!field-\u003eftrace_type \u0026\u0026 !Infer...\nbut up to you.\n- Also maybe we could avoid this all together, see below.",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 9
+      },
+      "revId": "7a40871689e5ac91c45d2364bea4448f32bcae42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1381c2fe_e1ef25c7",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 1,
+      "message": "nit: it_and_inserted otherwise it.first seems a bit odd.",
+      "range": {
+        "startLine": 448,
+        "startChar": 7,
+        "endLine": 448,
+        "endChar": 9
+      },
+      "revId": "7a40871689e5ac91c45d2364bea4448f32bcae42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5629139_1affdb3e",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 1,
+      "message": "It\u0027s a little bit awkward that we call InferFtraceType then call SetProtoType then call MergeFieldInfo relying on MergeFieldInfo not to call InferFtraceType again.\nIt might be better to fold this into InferFtraceType as an extra parameter (is_common_event or something) or to have a whole different code path for generic events.",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 50
+      },
+      "revId": "7a40871689e5ac91c45d2364bea4448f32bcae42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015f5db2_b4f20fa7",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 1,
+      "message": "nit: this could be private",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 45
+      },
+      "revId": "7a40871689e5ac91c45d2364bea4448f32bcae42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d04e45_691c7e4a",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 1,
+      "message": "nit: const members first",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "7a40871689e5ac91c45d2364bea4448f32bcae42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dfea2dd_2fbe1294",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T10:44:56Z",
+      "side": 1,
+      "message": "Does this mean if we add another event to raw_whitelist we end up changing the field number of GenericFtraceEvent?",
+      "range": {
+        "startLine": 427,
+        "startChar": 48,
+        "endLine": 427,
+        "endChar": 53
+      },
+      "revId": "7a40871689e5ac91c45d2364bea4448f32bcae42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
