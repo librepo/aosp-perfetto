@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfada29d_25c4638a",
+        "filename": "src/profiling/memory/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-14T13:52:12Z",
+      "side": 1,
+      "message": "nit: think we don\u0027t use this",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "0983ab95f3f5752f9967f153e4242d8c596fd166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
