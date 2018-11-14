@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "478a7873_41fedcf5",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-14T16:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a7f123_5dd1a619",
+      "range": {
+        "startLine": 465,
+        "startChar": 25,
+        "endLine": 465,
+        "endChar": 26
+      },
+      "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d05718ee_92ea964f",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7b7bc91_95449887",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-14T16:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d05718ee_92ea964f",
+      "range": {
+        "startLine": 468,
+        "startChar": 57,
+        "endLine": 468,
+        "endChar": 58
+      },
+      "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0e1a69df_1a5c27f0",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-14T16:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b673f0d9_e7e037d3",
+      "range": {
+        "startLine": 470,
+        "startChar": 34,
+        "endLine": 470,
+        "endChar": 35
+      },
+      "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6353a2fd_46ddde18",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 10
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "557e0b3a_fe75203d",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-14T16:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6353a2fd_46ddde18",
+      "range": {
+        "startLine": 471,
+        "startChar": 34,
+        "endLine": 471,
+        "endChar": 35
+      },
+      "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71d67676_0d58c180",
         "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
         "patchSetId": 10
@@ -114,6 +210,30 @@
       "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c438f1c5_2f19dae3",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-14T16:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71d67676_0d58c180",
+      "range": {
+        "startLine": 177,
+        "startChar": 10,
+        "endLine": 177,
+        "endChar": 44
+      },
+      "revId": "81bbdcdb3140e4cf405056f5acaf071c8be30597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
