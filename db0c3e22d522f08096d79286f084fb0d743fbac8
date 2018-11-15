@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "021d053c_5c595741",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-15T00:54:05Z",
+      "side": 1,
+      "message": "I think FD_ZERO, FD_SET should be in the loop:\n\n       \"On exit, each of the file descriptor sets is modified in place to\n       indicate which file descriptors actually changed status.  (Thus, if\n       using select() within a loop, the sets must be reinitialized before\n       each call.)[1]\n\n[1]: http://man7.org/linux/man-pages/man2/select.2.html",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "db0c3e22d522f08096d79286f084fb0d743fbac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "893a7de5_d0d349f1",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-15T00:54:05Z",
+      "side": 1,
+      "message": "nit: timeout",
+      "range": {
+        "startLine": 93,
+        "startChar": 51,
+        "endLine": 93,
+        "endChar": 52
+      },
+      "revId": "db0c3e22d522f08096d79286f084fb0d743fbac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0bd4adf_8e4dc213",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-15T00:54:05Z",
+      "side": 1,
+      "message": "nit: timeout",
+      "range": {
+        "startLine": 98,
+        "startChar": 33,
+        "endLine": 98,
+        "endChar": 39
+      },
+      "revId": "db0c3e22d522f08096d79286f084fb0d743fbac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6296d11a_1135c708",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-15T00:54:05Z",
+      "side": 1,
+      "message": "nit: occurring",
+      "range": {
+        "startLine": 101,
+        "startChar": 18,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "db0c3e22d522f08096d79286f084fb0d743fbac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22aa0e1a_324e7cd1",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-15T00:54:05Z",
+      "side": 1,
+      "message": "nit: timeout",
+      "range": {
+        "startLine": 111,
+        "startChar": 62,
+        "endLine": 111,
+        "endChar": 68
+      },
+      "revId": "db0c3e22d522f08096d79286f084fb0d743fbac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d83c62a4_acc55a7b",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-15T00:54:05Z",
+      "side": 1,
+      "message": "nit: timeout",
+      "range": {
+        "startLine": 111,
+        "startChar": 33,
+        "endLine": 111,
+        "endChar": 39
+      },
+      "revId": "db0c3e22d522f08096d79286f084fb0d743fbac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "052f474e_42b096ed",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-15T00:54:05Z",
+      "side": 1,
+      "message": "If you move this last block to the top you could pull the timeout_spec decl into the loop and and kill the duplicated base::ToPosixTimespec",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 54
+      },
+      "revId": "db0c3e22d522f08096d79286f084fb0d743fbac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
