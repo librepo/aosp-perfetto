@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62d147b5_8510d6e9",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-15T14:35:49Z",
+      "side": 1,
+      "message": "just PERFETTO_CHECK(pipe(filedes) \u003d\u003d 0) ?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "9b65c94bd9bddf8ae373b9d8944efa2188884d44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e5cf15_6acc02f1",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-15T14:35:49Z",
+      "side": 1,
+      "message": "why pselect? just select, you don\u0027t need the sigmask.",
+      "range": {
+        "startLine": 109,
+        "startChar": 15,
+        "endLine": 109,
+        "endChar": 22
+      },
+      "revId": "9b65c94bd9bddf8ae373b9d8944efa2188884d44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59984ae0_ce267b0c",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-15T14:35:49Z",
+      "side": 1,
+      "message": "this is why select is a terrible API. this number is not arraysize(rdfs) but the highest number of FD you care about + 1. (see nfds in man select).\nCan you use poll instead? select makes me always nervous due to its bad api\n\nyou also need an EINTR wrapper",
+      "range": {
+        "startLine": 109,
+        "startChar": 23,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "9b65c94bd9bddf8ae373b9d8944efa2188884d44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
