@@ -17,6 +17,7 @@
 #include "src/traced/probes/ftrace/atrace_wrapper.h"
 
 #include <fcntl.h>
+#include <poll.h>
 #include <stdint.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -25,6 +26,7 @@
 #include <unistd.h>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/base/time.h"
 
 namespace perfetto {
 
@@ -46,8 +48,7 @@ bool ExecvAtrace(const std::vector<std::string>& args) {
 
   // Create the pipe for the child process to return stderr.
   int filedes[2];
-  if (pipe(filedes) == -1)
-    return false;
+  PERFETTO_CHECK(pipe(filedes) == 0);
 
   pid_t pid = fork();
   PERFETTO_CHECK(pid >= 0);
@@ -55,7 +56,7 @@ bool ExecvAtrace(const std::vector<std::string>& args) {
     // Duplicate the write end of the pipe into stderr.
     if ((dup2(filedes[1], STDERR_FILENO) == -1)) {
       const char kError[] = "Unable to duplicate stderr fd";
-      write(filedes[1], kError, sizeof(kError));
+      base::ignore_result(write(filedes[1], kError, sizeof(kError)));
       _exit(1);
     }
 
@@ -81,14 +82,58 @@ bool ExecvAtrace(const std::vector<std::string>& args) {
   // Collect the output from child process.
   std::string error;
   char buffer[4096];
+
+  // Get the read end of the pipe.
+  auto read_fd = filedes[0];
+  struct pollfd fds[1];
+  fds[0].fd = read_fd;
+  fds[0].events = POLLIN;
+
+  // Store the start time of atrace and setup the timeout.
+  constexpr auto timeout = base::TimeMillis(7500);
+  auto start = base::GetWallTimeMs();
   while (true) {
-    ssize_t count = PERFETTO_EINTR(read(filedes[0], buffer, sizeof(buffer)));
-    if (count == 0 || count == -1)
+    // Check if we are below the timeout and update the select timeout to
+    // the time remaining.
+    auto now = base::GetWallTimeMs();
+    if (now - start >= timeout) {
+      error.append("Timed out waiting for atrace");
       break;
+    }
+
+    // Wait for the value of the timeout.
+    auto timeout_ms = static_cast<int>((now - start).count());
+    auto ret = PERFETTO_EINTR(poll(fds, sizeof(fds), timeout_ms));
+    if (ret < 0) {
+      // An error occured polling on the read fd.
+      error.append("Error while polling atrace stderr");
+      break;
+    } else if (ret == 0) {
+      // Timeout occured in poll. Continue so that this will be picked
+      // up by our own timeout logic.
+      continue;
+    }
+
+    // Check if there is an error condition on the fd.
+    if ((fds[0].revents & POLLIN) == 0) {
+      error.append("Error while polling atrace stderr");
+      break;
+    }
+
+    // Data is available to be read from the fd.
+    ssize_t count = PERFETTO_EINTR(read(read_fd, buffer, sizeof(buffer)));
+    if (count < 0) {
+      error.append("Error while reading atrace stderr");
+      break;
+    }
     error.append(buffer, static_cast<size_t>(count));
   }
+
   // Close the read end of the pipe.
   close(filedes[0]);
+
+  // Kill the forked process.
+  kill(pid, SIGKILL);
 
   // Wait until the child process exits fully.
   PERFETTO_EINTR(waitpid(pid, &status, 0));
@@ -96,7 +141,7 @@ bool ExecvAtrace(const std::vector<std::string>& args) {
   bool ok = WIFEXITED(status) && WEXITSTATUS(status) == 0;
   if (!ok) {
     // TODO(lalitm): use the stderr result from atrace.
-    base::ignore_result(error);
+    PERFETTO_ELOG("%s", error.c_str());
   }
   return ok;
 }
