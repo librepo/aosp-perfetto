@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f2666d2_c29c2966",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-15T01:07:46Z",
+      "side": 1,
+      "message": "here you should CHECK instead of silently failing. if pipe() fails we are pretty much busted anyways.",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "ba9695b0aa980c50b65a1ad4ca1a29483b4d8ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af879af8_207f495b",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-15T01:07:46Z",
+      "side": 1,
+      "message": "wrap in ignore_result(), in one platform (mac? gcc?) write is warn_ignore_result IIRC",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "ba9695b0aa980c50b65a1ad4ca1a29483b4d8ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0563712c_9afd279a",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-15T01:07:46Z",
+      "side": 1,
+      "message": "\u003c\u003d 0?",
+      "range": {
+        "startLine": 86,
+        "startChar": 14,
+        "endLine": 86,
+        "endChar": 33
+      },
+      "revId": "ba9695b0aa980c50b65a1ad4ca1a29483b4d8ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c2e1fe6_cef1b102",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-15T01:07:46Z",
+      "side": 1,
+      "message": "maybe at least ELOG it?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "ba9695b0aa980c50b65a1ad4ca1a29483b4d8ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
