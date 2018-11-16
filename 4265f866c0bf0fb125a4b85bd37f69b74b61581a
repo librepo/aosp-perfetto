@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "989a187c_cf429f71",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T15:42:48Z",
+      "side": 1,
+      "message": "How come this rather than std::function\u003cvoid(pid_t, char*)\u003e?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "4265f866c0bf0fb125a4b85bd37f69b74b61581a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da62d739_0e796144",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T15:42:48Z",
+      "side": 1,
+      "message": "nit: should also ignore pid \u003d\u003d getpid() in this case?",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 12
+      },
+      "revId": "4265f866c0bf0fb125a4b85bd37f69b74b61581a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1461c23a_f2657d92",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T15:42:48Z",
+      "side": 1,
+      "message": "Wait, shouldn\u0027t this be @?",
+      "range": {
+        "startLine": 100,
+        "startChar": 42,
+        "endLine": 100,
+        "endChar": 45
+      },
+      "revId": "4265f866c0bf0fb125a4b85bd37f69b74b61581a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
