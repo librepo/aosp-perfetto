@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "280fff34_3b188e60",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T10:31:08Z",
+      "side": 1,
+      "message": "nit: these should maybe be const\u0026 unless there is a reason not to",
+      "range": {
+        "startLine": 413,
+        "startChar": 68,
+        "endLine": 413,
+        "endChar": 69
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ffe42a_34edca1e",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T10:31:08Z",
+      "side": 1,
+      "message": "nit:\nif (group.empty() || name.empty())\n  return nullptr;",
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "300f1450_eac3e8bb",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T10:31:08Z",
+      "side": 1,
+      "message": "nit: Sorry I probably said to use StringView at some point but on reflection it is probably not the best here. StringView of a std::string doesn\u0027t make a copy[1], so when the original std::string goes away the StringView points to random memory, it happens to work here (since the strings outlive the the stringview use in the method) but it is a bit of a gotcha. Taking the strings as const std::string\u0026 in intern is probably better.\n\n[1]: https://cs.corp.google.com/aosp-master/external/perfetto/include/perfetto/base/string_view.h?q\u003dbase::StringView+\u0026g\u003d0\u0026l\u003d42",
+      "range": {
+        "startLine": 433,
+        "startChar": 25,
+        "endLine": 433,
+        "endChar": 42
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "649cb1dd_db91cc2d",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T10:31:08Z",
+      "side": 1,
+      "message": "super-nit: could common_field_size be replaced by e-\u003esize everywhere? then you could remove line 449 and 437",
+      "range": {
+        "startLine": 440,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 20
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5bb70a0_00d3b9a3",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T10:31:08Z",
+      "side": 1,
+      "message": "Think this returns \"\" on error, if that happens we should probably log and not add this field",
+      "range": {
+        "startLine": 463,
+        "startChar": 23,
+        "endLine": 463,
+        "endChar": 73
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "569a24e9_1a053e3f",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T10:31:08Z",
+      "side": 1,
+      "message": "This can fail and if it fails we should probably log and not add this field",
+      "range": {
+        "startLine": 467,
+        "startChar": 2,
+        "endLine": 467,
+        "endChar": 17
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a5dd1bf_3c036735",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T10:31:08Z",
+      "side": 1,
+      "message": "kGenericFtraceEventFieldNumber",
+      "range": {
+        "startLine": 417,
+        "startChar": 13,
+        "endLine": 417,
+        "endChar": 16
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1160c05e_87aab8b0",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T10:31:08Z",
+      "side": 1,
+      "message": "Should there be a continue; here?\nIt looks like we would output both:\nGenericFtraceEvent generic \u003d 326;\nand\n// removed field with id 326",
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0f5e582_797cabd4",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T10:31:08Z",
+      "side": 1,
+      "message": "kGenericFtraceEventFieldNumber",
+      "range": {
+        "startLine": 429,
+        "startChar": 11,
+        "endLine": 429,
+        "endChar": 14
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6cd0725_b94cf113",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T10:31:08Z",
+      "side": 1,
+      "message": "Think we only need one of these ifs (probably this one)",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 15
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
