@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a502f1c_81c0fb66",
+        "filename": "src/traced/probes/ftrace/ftrace_config.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T16:53:52Z",
+      "side": 1,
+      "message": "nit: if there is a * is should be the last char",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a538dd3_33a72696",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T16:53:52Z",
+      "side": 1,
+      "message": "It might be nicer to push this logic into ftrace_procfs",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d2f3567_065cf20c",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T16:53:52Z",
+      "side": 1,
+      "message": "Hmm, if anybody ever adds another file like filter/enable we could be in trouble.\n\nMaybe instead of reading the directory on demand we could read /available_events (which has a list of all of the events) once at startup time and use that to fill the proto table. We could do the work to add all of the generic events at the same time (which reduces the chance of a hitting some weird crash only when trying to enable a generic event).",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b90426b2_9539bcb4",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T16:53:52Z",
+      "side": 1,
+      "message": "nit: maybe this could go in the else, that might make it a bit clearer what is happening",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 29
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225e5d8d_5162e1a1",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T16:53:52Z",
+      "side": 1,
+      "message": "I might push a the handling of the various options (/*, group/name, name) into GetFtraceEvents, that might make this a bit simpler.\n\nIt could normalize the format of the events to alawys be\n\"group/name\"\nor event return a set of std::pair\u003cgroup, name\u003e\n\nThat would also avoid a potential bug where we could end up enabling the same event many times (which while it doesn\u0027t hurt is a bit unexpected) if the user sets a config like:\nsched_switch\nsched/sched_switch\nsched/*",
+      "range": {
+        "startLine": 299,
+        "startChar": 19,
+        "endLine": 299,
+        "endChar": 32
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95422da8_16ae5345",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T16:53:52Z",
+      "side": 1,
+      "message": "It seems a little odd to mock this private field directly, it could be better to either mock\nthe public methods you use (GetEventByName) or to expose a way to set up the name_to_event table in tests (set_name_to_event_for_testing()) although the first option seems cleaner.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d236a6_020992c9",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T16:53:52Z",
+      "side": 1,
+      "message": "I might make this a bit narrower (GetEventNamesForGroup()) and treat the fact it iterates over the directory as a implementation detail.",
+      "range": {
+        "startLine": 264,
+        "startChar": 36,
+        "endLine": 264,
+        "endChar": 54
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f0b833f_346766af",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T16:53:52Z",
+      "side": 1,
+      "message": "nit: use base::ScopedDir",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 11
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5b9876c_5b221925",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T16:53:52Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 269,
+        "startChar": 49,
+        "endLine": 269,
+        "endChar": 53
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e09bf0_c0b046e8",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-16T16:53:52Z",
+      "side": 1,
+      "message": "You could test if the entries are directories or files in this method to avoid having to manually filter out enable/filter files later.",
+      "range": {
+        "startLine": 277,
+        "startChar": 9,
+        "endLine": 277,
+        "endChar": 14
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
