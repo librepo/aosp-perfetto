@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d19a56c6_7a279dcb",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-16T11:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280fff34_3b188e60",
+      "range": {
+        "startLine": 413,
+        "startChar": 68,
+        "endLine": 413,
+        "endChar": 69
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7ffe42a_34edca1e",
         "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
         "patchSetId": 16
@@ -39,6 +63,24 @@
       "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e592b9e1_c4cdfa22",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-16T11:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7ffe42a_34edca1e",
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "c90cbada_0e502c7e",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-16T11:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "300f1450_eac3e8bb",
+      "range": {
+        "startLine": 433,
+        "startChar": 25,
+        "endLine": 433,
+        "endChar": 42
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "649cb1dd_db91cc2d",
         "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
         "patchSetId": 16
@@ -85,6 +151,30 @@
       "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf421230_f5356bf4",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-16T11:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "649cb1dd_db91cc2d",
+      "range": {
+        "startLine": 440,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 20
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "fbba82ad_71dafa54",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-16T11:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5bb70a0_00d3b9a3",
+      "range": {
+        "startLine": 463,
+        "startChar": 23,
+        "endLine": 463,
+        "endChar": 73
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "569a24e9_1a053e3f",
         "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
         "patchSetId": 16
@@ -131,6 +245,30 @@
       "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63cb6c59_adf5eaea",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-16T11:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "569a24e9_1a053e3f",
+      "range": {
+        "startLine": 467,
+        "startChar": 2,
+        "endLine": 467,
+        "endChar": 17
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "64276921_eee13b89",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-16T11:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a5dd1bf_3c036735",
+      "range": {
+        "startLine": 417,
+        "startChar": 13,
+        "endLine": 417,
+        "endChar": 16
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1160c05e_87aab8b0",
         "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
         "patchSetId": 16
@@ -171,6 +333,24 @@
       "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "158bb01e_a13b6166",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-16T11:48:34Z",
+      "side": 1,
+      "message": "Nope, because it has i++ but I\u0027ve changed it to be more clear now anyway.",
+      "parentUuid": "1160c05e_87aab8b0",
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -217,6 +397,54 @@
       "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2750729d_63ddff56",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-16T11:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0f5e582_797cabd4",
+      "range": {
+        "startLine": 429,
+        "startChar": 11,
+        "endLine": 429,
+        "endChar": 14
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fffc4728_6ba4b2f3",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-16T11:48:34Z",
+      "side": 1,
+      "message": "Yeah I got confused because having it inside the loop at the top wasn\u0027t adding it at the end of the list. But the proper solution to that is to have it inside the loop but at the end.",
+      "parentUuid": "d6cd0725_b94cf113",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 15
+      },
+      "revId": "ddfbd225060b2342f2a27d9b1b1f800292952379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
