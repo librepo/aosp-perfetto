@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b12379de_152c8e1e",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T20:34:50Z",
+      "side": 1,
+      "message": "move this together to the 1st condition, so becoms\nif (ret \u003d\u003d 0 || (ret \u003c 0 \u0026\u0026 EINTR)) continue",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 23
+      },
+      "revId": "b2299c146a6cf3aff9d43d6820e79d7a9db6c13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
