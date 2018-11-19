@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d486d6a6_5f69a4f6",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-19T11:29:18Z",
+      "side": 1,
+      "message": "std::function versus a template is a tradeoff. Template will compile two fuctions, but the std::function is a generic wrapper that creates another indirection. The code with template will probably inline the passed function, the one with std::function won\u0027t.",
+      "parentUuid": "989a187c_cf429f71",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "4265f866c0bf0fb125a4b85bd37f69b74b61581a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da62d739_0e796144",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4b78fcde_f0500958",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-19T11:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da62d739_0e796144",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 12
+      },
+      "revId": "4265f866c0bf0fb125a4b85bd37f69b74b61581a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1461c23a_f2657d92",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "4265f866c0bf0fb125a4b85bd37f69b74b61581a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec51b1bd_0375e6af",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-19T11:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1461c23a_f2657d92",
+      "range": {
+        "startLine": 100,
+        "startChar": 42,
+        "endLine": 100,
+        "endChar": 45
+      },
+      "revId": "4265f866c0bf0fb125a4b85bd37f69b74b61581a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
