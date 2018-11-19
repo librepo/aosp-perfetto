@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ec1dea84_7ad92643",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T14:14:41Z",
+      "side": 1,
+      "message": "tools/install-build-deps --no-android should bring it for you\n(no-android avoids pulling emulator images for testing)",
+      "parentUuid": "72e74f4d_71065866",
+      "revId": "edf08c082270de617d2ebb4c25d1e915c624b21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26faf086_d021a579",
         "filename": "tools/gen_android_bp",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-11-19T13:26:43Z",
       "side": 1,
       "message": "It looks like the generated Android.bp file lists the libraries in alphabetic order, since the order below isn\u0027t retained. Hence it\u0027s just a bit of good fortune that this library ends up before libunwindstack there.\n\nI\u0027m considering switching to a different approach that doesn\u0027t rely on linking order (not only for this reason). It would instead require a small code change to hook in dex file functionality at startup. How would I go about adding that to perfetto? Can I do it in this repository?",
+      "revId": "edf08c082270de617d2ebb4c25d1e915c624b21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78423d8_60de3d2b",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T14:14:41Z",
+      "side": 1,
+      "message": "\u003e It looks like the generated Android.bp file lists the libraries in alphabetic order, since the order below isn\u0027t retained. Hence it\u0027s just a bit of good fortune that this library ends up before libunwindstack there.\n\nAh true.\n \n\u003e I\u0027m considering switching to a different approach that doesn\u0027t rely on linking order (not only for this reason). It would instead require a small code change to hook in dex file functionality at startup. How would I go about adding that to perfetto? Can I do it in this repository?\n\nYeah was about to say, in general depending on library order smells fishy. Can we do something at initialization point? The code that uses this is realistically in src/profiler.\nSuggest to ping fmayer@ over IM. In general I\u0027d encourage to go down this road (explicit initialization)",
+      "parentUuid": "26faf086_d021a579",
       "revId": "edf08c082270de617d2ebb4c25d1e915c624b21f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
