@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1a37494_331e9ead",
+        "filename": "include/perfetto/base/optional.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:21:21Z",
+      "side": 1,
+      "message": "Add a comment saying that this is derived from chromium\u0027s base/optional @ revision hash with some C++14 modifications",
+      "revId": "5d9f1d39bddffbb7abb28ac3a0229de0ed64a346",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9b5dee4_227fad67",
+        "filename": "include/perfetto/base/optional.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:21:21Z",
+      "side": 1,
+      "message": "shoudln\u0027t this be #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)",
+      "range": {
+        "startLine": 418,
+        "startChar": 7,
+        "endLine": 418,
+        "endChar": 13
+      },
+      "revId": "5d9f1d39bddffbb7abb28ac3a0229de0ed64a346",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fadb000_d592607e",
+        "filename": "include/perfetto/base/optional.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:21:21Z",
+      "side": 1,
+      "message": "remove the TODO, the author name is wrong and we\u0027ll never ever fix it, just wait for c++17,\njust leave the comment",
+      "range": {
+        "startLine": 648,
+        "startChar": 7,
+        "endLine": 648,
+        "endChar": 22
+      },
+      "revId": "5d9f1d39bddffbb7abb28ac3a0229de0ed64a346",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b54219a4_328a2db3",
+        "filename": "include/perfetto/base/optional.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:21:21Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 660,
+        "startChar": 3,
+        "endLine": 660,
+        "endChar": 22
+      },
+      "revId": "5d9f1d39bddffbb7abb28ac3a0229de0ed64a346",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
