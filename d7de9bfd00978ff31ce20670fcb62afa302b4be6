@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b5e0a07_0e6779d0",
+        "filename": "src/perfetto_cmd/config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:14:18Z",
+      "side": 1,
+      "message": "I think that strtol has the semantic you want here, it returns the first non-numeric char in endptr.\n\nThe way I\u0027d do this is:\n\nstrtol(string, endptr);\nat this point endptr is either \u0027\\0\u0027 (no unit) or points to the beginning of the unit.\nSo looks like you should be able to avoid most logic here.\nEven easier if you make the unit a single letter",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828d9264_81d23ef2",
+        "filename": "src/perfetto_cmd/config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:14:18Z",
+      "side": 1,
+      "message": "this is implicit",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 34
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e2dc06_1d95c59f",
+        "filename": "src/perfetto_cmd/config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:14:18Z",
+      "side": 1,
+      "message": "maybe add a comment saying that this deals with Light config, in alternative to the full config proto/txt ?",
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e15270_99c86159",
+        "filename": "src/perfetto_cmd/config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:14:18Z",
+      "side": 1,
+      "message": "make this the default ctor?",
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc2b7aa3_b65d4643",
+        "filename": "src/perfetto_cmd/config_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:14:18Z",
+      "side": 1,
+      "message": "can these be in the same TEST_F separated by  {} blocks?\nEvery test function adds  a bit more test time (due to fork()) and output lines",
+      "range": {
+        "startLine": 41,
+        "startChar": 36,
+        "endLine": 41,
+        "endChar": 51
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9a3cb2_fea54794",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:14:18Z",
+      "side": 1,
+      "message": "say (only when NOT using a full config in -c)\n\nMaybe call them \"Light configuration flags\"?",
+      "range": {
+        "startLine": 145,
+        "startChar": 19,
+        "endLine": 145,
+        "endChar": 20
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "152ddeec_b284b6da",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:14:18Z",
+      "side": 1,
+      "message": "too late now, but even a single letter (m,g) would have been sufficient ;)",
+      "range": {
+        "startLine": 147,
+        "startChar": 48,
+        "endLine": 147,
+        "endChar": 49
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb6aff78_a0870dd9",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:14:18Z",
+      "side": 1,
+      "message": "maybe add this only after taylori@ lands their CL?",
+      "range": {
+        "startLine": 151,
+        "startChar": 61,
+        "endLine": 151,
+        "endChar": 70
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aaa0acf_5e8ce838",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:14:18Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be \u0027l\u0027, and below \u0027b\u0027 ?",
+      "range": {
+        "startLine": 187,
+        "startChar": 45,
+        "endLine": 187,
+        "endChar": 61
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4512a8_9aa68444",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:14:18Z",
+      "side": 1,
+      "message": "what is this one? SHouldn\u0027t you have only positional arguments at this point for [atrace|sched:sched_switch] ?",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 66
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e15944e_506d3afb",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-19T19:14:18Z",
+      "side": 1,
+      "message": "can the default ctor do this? Feels weird the fact that you have to explicitly do it, I\u0027d expecthe ConfigOptions x to setup the default.",
+      "range": {
+        "startLine": 202,
+        "startChar": 30,
+        "endLine": 202,
+        "endChar": 56
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
