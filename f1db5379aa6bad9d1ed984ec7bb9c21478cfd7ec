@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fb838e4_4cd93811",
+        "filename": "src/trace_processor/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-20T18:13:23Z",
+      "side": 1,
+      "message": "nit: We should coerce to double then multiple then cast to uint64_t to avoid rounding to nearest ms",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 25
+      },
+      "revId": "f1db5379aa6bad9d1ed984ec7bb9c21478cfd7ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
