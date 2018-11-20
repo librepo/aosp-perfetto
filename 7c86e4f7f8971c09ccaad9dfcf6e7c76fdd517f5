@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2069c52_7c3bfa61",
+        "filename": "protos/perfetto/trace/ftrace/generic.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d097afaa_8ee08eb2",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "982a8c23_e7effa0e",
         "filename": "protos/perfetto/trace/ftrace/generic.proto",
         "patchSetId": 19
@@ -45,6 +69,30 @@
       "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "700e4864_c879fda3",
+        "filename": "protos/perfetto/trace/ftrace/generic.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "982a8c23_e7effa0e",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 26
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3dff2e2d_6f0ec094",
+        "filename": "protos/perfetto/trace/ftrace/generic.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "Removed after offline discussion.",
+      "parentUuid": "11ddda21_0c8f0977",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b12bf2e_56b17fd5",
         "filename": "protos/perfetto/trace/ftrace/generic.proto",
         "patchSetId": 19
@@ -91,6 +163,30 @@
       "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f019e56_1c5eebf9",
+        "filename": "protos/perfetto/trace/ftrace/generic.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "Have signed and unsigned after offline discussion.",
+      "parentUuid": "1b12bf2e_56b17fd5",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a9f6e634_63336ba6",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a868d407_1babdded",
+      "range": {
+        "startLine": 470,
+        "startChar": 6,
+        "endLine": 470,
+        "endChar": 24
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8118a0eb_5939b849",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 19
@@ -137,6 +257,30 @@
       "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b7b2d5b_29034f7a",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8118a0eb_5939b849",
+      "range": {
+        "startLine": 477,
+        "startChar": 43,
+        "endLine": 477,
+        "endChar": 60
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "32d5aaa3_2412fd6d",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "Yes, in SetProtoType (proto_translation_table) the proto field type and proto field id are set.",
+      "parentUuid": "462baf3b_e008a1ad",
+      "range": {
+        "startLine": 478,
+        "startChar": 28,
+        "endLine": 478,
+        "endChar": 33
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7d98448_8978bb77",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 19
@@ -183,6 +351,30 @@
       "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc87f137_515cc53e",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "I think this is the info.size \u003e length thing above. It just does one check for the whole event rather than checking each field individually.",
+      "parentUuid": "f7d98448_8978bb77",
+      "range": {
+        "startLine": 482,
+        "startChar": 17,
+        "endLine": 482,
+        "endChar": 27
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "d486037a_ea9cf5cd",
+        "filename": "src/traced/probes/ftrace/ftrace_config.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "138f4db8_6be4d273",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "450c8467_9cf53755",
         "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
         "patchSetId": 19
@@ -229,6 +445,30 @@
       "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae6517f_8c2d5110",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "The format checker disallows events with slash at the end.",
+      "parentUuid": "450c8467_9cf53755",
+      "range": {
+        "startLine": 61,
+        "startChar": 16,
+        "endLine": 61,
+        "endChar": 36
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "0568b661_96fac89b",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "Added TODO",
+      "parentUuid": "2d024388_4159a2b8",
+      "range": {
+        "startLine": 271,
+        "startChar": 33,
+        "endLine": 271,
+        "endChar": 47
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47897806_08746798",
         "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
         "patchSetId": 19
@@ -275,6 +539,30 @@
       "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59fe3574_06043441",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47897806_08746798",
+      "range": {
+        "startLine": 421,
+        "startChar": 26,
+        "endLine": 421,
+        "endChar": 27
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "77840305_363ffedc",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "I was checking at the point I called it that the event was not already in the proto translation table. Changing this to a GetOrCreateEvent method will allow the this to be simplified.",
+      "parentUuid": "feb9bc6a_b1aef858",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 3
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee8fb030_222ac14a",
         "filename": "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
         "patchSetId": 19
@@ -321,6 +633,30 @@
       "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "606655a2_77959587",
+        "filename": "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-20T17:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee8fb030_222ac14a",
+      "range": {
+        "startLine": 415,
+        "startChar": 40,
+        "endLine": 415,
+        "endChar": 42
+      },
+      "revId": "7c86e4f7f8971c09ccaad9dfcf6e7c76fdd517f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
