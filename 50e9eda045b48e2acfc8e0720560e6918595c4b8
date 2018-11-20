@@ -22,6 +22,30 @@
       "revId": "50e9eda045b48e2acfc8e0720560e6918595c4b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b760fc2_aca0f0e2",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-20T16:27:21Z",
+      "side": 1,
+      "message": "I did that in the beginning but that felt a waste of an extra lookup + iteration in a RBtre. A bool seemed easier",
+      "parentUuid": "54a46622_494f7ef1",
+      "range": {
+        "startLine": 307,
+        "startChar": 7,
+        "endLine": 307,
+        "endChar": 19
+      },
+      "revId": "50e9eda045b48e2acfc8e0720560e6918595c4b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
