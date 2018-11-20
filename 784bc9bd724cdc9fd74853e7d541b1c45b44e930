@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "953c8556_9bf121fd",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-20T15:26:16Z",
+      "side": 1,
+      "message": "Correct. But this has now changed to Optional\u003cuint32_t\u003e so I\u0027ve had to retain this.",
+      "parentUuid": "931ceec8_2a74d6e3",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 7
+      },
+      "revId": "784bc9bd724cdc9fd74853e7d541b1c45b44e930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f24fd43_e23d7980",
         "filename": "src/trace_processor/counters_table.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "784bc9bd724cdc9fd74853e7d541b1c45b44e930",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "679cc75a_8be60d48",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-20T15:26:16Z",
+      "side": 1,
+      "message": "This matches the behaviour of sqlite since in that case f has a NULL value so will be sorted to the start of the rows.",
+      "parentUuid": "6f24fd43_e23d7980",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 0
+      },
+      "revId": "784bc9bd724cdc9fd74853e7d541b1c45b44e930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
