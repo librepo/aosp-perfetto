@@ -29,15 +29,33 @@
 #include "perfetto/base/metatrace.h"
 #include "perfetto/base/utils.h"
 #include "src/traced/probes/ftrace/ftrace_data_source.h"
+#include "src/traced/probes/ftrace/ftrace_thread_sync.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
 
 #include "perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "perfetto/trace/trace_packet.pbzero.h"
 
+#include "perfetto/base/time.h"  // DNS
+
 namespace perfetto {
 
 namespace {
+
+#if PERFETTO_DCHECK_IS_ON()
+std::atomic<bool> g_in_blocking_splice[base::kMaxCpus]{};
+
+void SetInBlockingSpliceForDebug(size_t cpu, bool value) {
+  g_in_blocking_splice[cpu].store(value, std::memory_order_relaxed);
+}
+
+bool IsInBlockingSpliceForDebug(size_t cpu) {
+  return g_in_blocking_splice[cpu].load(std::memory_order_relaxed);
+}
+#else
+void SetInBlockingSpliceForDebug(size_t, bool) {}
+bool IsInBlockingSpliceForDebug(size_t) { return false; }
+#endif
 
 bool ReadIntoString(const uint8_t* start,
                     const uint8_t* end,
@@ -92,11 +110,25 @@ const std::vector<bool> BuildEnabledVector(const ProtoTranslationTable& table,
   return enabled;
 }
 
-void SetBlocking(int fd, bool is_blocking) {
+bool SetBlockingNonFatal(int fd, bool is_blocking) {
   int flags = fcntl(fd, F_GETFL, 0);
   flags = (is_blocking) ? (flags & ~O_NONBLOCK) : (flags | O_NONBLOCK);
-  PERFETTO_CHECK(fcntl(fd, F_SETFL, flags) == 0);
+  return fcntl(fd, F_SETFL, flags) == 0;
 }
+
+void SetBlocking(int fd, bool is_blocking) {
+  PERFETTO_CHECK(SetBlockingNonFatal(fd, is_blocking));
+}
+
+// Temporarily sets a FD as O_NONBLOCK.
+class ScopedNonBlock {
+ public:
+  explicit ScopedNonBlock(int fd) : fd_(fd) { SetBlockingNonFatal(fd_, false); }
+  ~ScopedNonBlock() { SetBlockingNonFatal(fd_, true); }
+
+ private:
+  int fd_;
+};
 
 // For further documentation of these constants see the kernel source:
 // linux/include/linux/ring_buffer.h
@@ -132,10 +164,14 @@ EventFilter::EventFilter(const ProtoTranslationTable& table,
 EventFilter::~EventFilter() = default;
 
 CpuReader::CpuReader(const ProtoTranslationTable* table,
+                     FtraceThreadSync* thread_sync,
                      size_t cpu,
                      base::ScopedFile fd,
                      std::function<void()> on_data_available)
-    : table_(table), cpu_(cpu), trace_fd_(std::move(fd)) {
+    : table_(table),
+      thread_sync_(thread_sync),
+      cpu_(cpu),
+      trace_fd_(std::move(fd)) {
   int pipe_fds[2];
   PERFETTO_CHECK(pipe(&pipe_fds[0]) == 0);
   staging_read_fd_.reset(pipe_fds[0]);
@@ -170,30 +206,43 @@ CpuReader::CpuReader(const ProtoTranslationTable* table,
   }
 #pragma GCC diagnostic pop
 
-  worker_thread_ =
-      std::thread(std::bind(&RunWorkerThread, cpu_, *trace_fd_,
-                            *staging_write_fd_, on_data_available, &cmd_));
+  worker_thread_ = std::thread(std::bind(&RunWorkerThread, cpu_, *trace_fd_,
+                                         *staging_write_fd_, thread_sync_,
+                                         on_data_available));
 }
 
 CpuReader::~CpuReader() {
+  // FtraceController (who owns this) is supposed to issue a kStop notifitcation
+  // to the thread sync object before destroying the CpuReader.
+#if PERFETTO_DCHECK_IS_ON()
+  {
+    std::unique_lock<std::mutex> lock(thread_sync_->mutex);
+    PERFETTO_DCHECK(thread_sync_->cmd == FtraceThreadSync::kQuit);
+  }
+#endif
+
   // The kernel's splice implementation for the trace pipe doesn't generate a
   // SIGPIPE if the output pipe is closed (b/73807072). Instead, the call to
   // close() on the pipe hangs forever. To work around this, we first close the
   // trace fd (which prevents another splice from starting), raise SIGPIPE and
   // wait for the worker to exit (i.e., to guarantee no splice is in progress)
   // and only then close the staging pipe.
-  cmd_ = ThreadCtl::kExit;
   trace_fd_.reset();
-  pthread_kill(worker_thread_.native_handle(), SIGPIPE);
+  InterruptWorkerThreadWithSignal();
   worker_thread_.join();
 }
 
+void CpuReader::InterruptWorkerThreadWithSignal() {
+  pthread_kill(worker_thread_.native_handle(), SIGPIPE);
+}
+
 // static
-void CpuReader::RunWorkerThread(size_t cpu,
-                                int trace_fd,
-                                int staging_write_fd,
-                                const std::function<void()>& on_data_available,
-                                std::atomic<ThreadCtl>* cmd_atomic) {
+void CpuReader::RunWorkerThread(
+    size_t cpu,
+    int trace_fd,
+    int staging_write_fd,
+    FtraceThreadSync* thread_sync,
+    const std::function<void()>& on_data_available) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   // This thread is responsible for moving data from the trace pipe into the
@@ -206,72 +255,181 @@ void CpuReader::RunWorkerThread(size_t cpu,
   snprintf(thread_name, sizeof(thread_name), "traced_probes%zu", cpu);
   pthread_setname_np(pthread_self(), thread_name);
 
-  for (;;) {
-    // First do a blocking splice which sleeps until there is at least one
-    // page of data available and enough space to write it into the staging
-    // pipe.
-    ssize_t splice_res;
+  uint64_t last_cmd_id = 0;
+  for (bool run_loop = true; run_loop;) {
+    FtraceThreadSync::Cmd cmd;
     {
-      PERFETTO_METATRACE("splice_blocking", cpu);
-      splice_res = splice(trace_fd, nullptr, staging_write_fd, nullptr,
-                          base::kPageSize, SPLICE_F_MOVE);
-    }
-    if (splice_res < 0) {
-      // The kernel ftrace code has its own splice() implementation that can
-      // occasionally fail with transient errors not reported in man 2 splice.
-      // Just try again if we see these.
-      ThreadCtl cmd = *cmd_atomic;
-      if (errno == ENOMEM || errno == EBUSY ||
-          (errno == EINTR && cmd == ThreadCtl::kRun)) {
-        PERFETTO_DPLOG("Transient splice failure -- retrying");
-        usleep(100 * 1000);
-        continue;
+      PERFETTO_METATRACE("waiting cmd", cpu + 1);
+      std::unique_lock<std::mutex> lock(thread_sync->mutex);
+      while (thread_sync->cmd_id == last_cmd_id) {
+        thread_sync->cond.wait(lock);
       }
-      if (cmd == ThreadCtl::kExit) {
-        PERFETTO_DPLOG("Stopping CPUReader loop for CPU %zd.", cpu);
-        PERFETTO_DCHECK(errno == EPIPE || errno == EINTR || errno == EBADF);
-        break;  // ~CpuReader is waiting to join this thread.
-      }
-      PERFETTO_FATAL("Unexpected ThreadCtl value: %d", int(cmd));
+      cmd = thread_sync->cmd;
+      last_cmd_id = thread_sync->cmd_id;
     }
 
-    // Then do as many non-blocking splices as we can. This moves any full
-    // pages from the trace pipe into the staging pipe as long as there is
-    // data in the former and space in the latter.
-    for (;;) {
-      {
-        PERFETTO_METATRACE("splice_nonblocking", cpu);
-        splice_res = splice(trace_fd, nullptr, staging_write_fd, nullptr,
-                            base::kPageSize, SPLICE_F_MOVE | SPLICE_F_NONBLOCK);
-      }
-      if (splice_res < 0) {
-        if (errno != EAGAIN && errno != ENOMEM && errno != EBUSY)
-          PERFETTO_PLOG("splice");
+    switch (cmd) {
+      case FtraceThreadSync::kQuit:
+        run_loop = false;
+        break;
+
+      case FtraceThreadSync::kRun: {
+        // First do a blocking splice which sleeps until there is at least one
+        // page of data available and enough space to write it into the staging
+        // pipe.
+        ssize_t splice_res;
+        {
+          PERFETTO_METATRACE("splice() blocking", cpu + 1);
+          SetInBlockingSpliceForDebug(cpu, true);
+          splice_res = splice(trace_fd, nullptr, staging_write_fd, nullptr,
+                              base::kPageSize, SPLICE_F_MOVE);
+          SetInBlockingSpliceForDebug(cpu, false);
+        }
+        if (splice_res < 0) {
+          const int saved_err = errno;
+
+          // The blocking splice() failed, one of the following cases happened:
+          // A) The FtraceController, from the main thread, interrupted this
+          //    worker thread and issued a new |cmd|.
+          // B) A spurious wakeup or a temporary ftrace error occurred. In this
+          //    case just wait for the next kRun cycle and retry.
+          // C) splice() failed in an unexpected way. We treat this as an
+          //    unrecoverable error and bail out generating a crash report.
+
+          // Case A (kRun or kFlush) or B.
+          if (saved_err == ENOMEM || saved_err == EBUSY || saved_err == EINTR) {
+            if (saved_err != EINTR)
+              PERFETTO_DPLOG("Transient splice failure (errno: %d)", errno);
+            break;  // Go back to main loop.
+          }
+
+          // Case A (kQuit). In the kQuit case, the CpuReader dtor will close
+          // the trace pipe, which makes the splice fail with EINVAL or similar.
+          // Just break the loop in that case and deal with the kQuit.
+          {
+            std::unique_lock<std::mutex> lock(thread_sync->mutex);
+            if (thread_sync->cmd == FtraceThreadSync::kQuit)
+              break;
+          }
+
+          // Case C.
+          errno = saved_err;
+          PERFETTO_FATAL("Unrecoverable splice() error on cpu %zu", cpu);
+        }
+
+        // The blocking splice() succeeded. Now do as many non-blocking splices
+        // as we can. This moves any full pages from the trace pipe into the
+        // staging pipe as long as there is data in the former and space in
+        // the latter.
+        while (true) {
+          PERFETTO_METATRACE("splice() non-blocking", cpu + 1);
+          splice_res =
+              splice(trace_fd, nullptr, staging_write_fd, nullptr,
+                     base::kPageSize, SPLICE_F_MOVE | SPLICE_F_NONBLOCK);
+          if (splice_res < 0) {
+            if (errno != EAGAIN && errno != ENOMEM && errno != EBUSY)
+              PERFETTO_PLOG("splice(SPLICE_F_NONBLOCK) error");
+            break;
+          }
+        }
+
+        // Notify the FtraceController about the fact that we pushed new data
+        // into the |staging_write_fd| pipe.
+        {
+          PERFETTO_METATRACE("splice_callback", cpu + 1);
+          on_data_available();
+        }
+
+        // Go back to the main loop and wait for the next command.
+      } break;
+
+      case FtraceThreadSync::kFlush: {
+        PERFETTO_METATRACE("Flush", cpu + 1);
+
+        auto tstart = base::GetWallTimeNs();
+        PERFETTO_DLOG("Flushing CPUReader %zd, trace fd=%d", cpu, trace_fd);  //////////////////////////////
+
+        // Note that, at any point during the execution of this block, the
+        // CpuReader might asked to quit, which in turn will close the
+        // |trace_fd| pipe and join on this thread.
+
+        ScopedNonBlock make_temporarily_non_blocking(trace_fd);
+
+        // |buf| needs to be precisely 4k. It relies on PIPE_BUF == 4096
+        // on Linux and on the fact that writes <= PIPE_BUF are atomic.
+        auto buf = base::PagedMemory::Allocate(base::kPageSize);
+
+        // Put a hard limit to the number of read()s. We can easily get into a
+        // livelock state where our own scheduling activity produce lot of
+        // trace data.
+        for(size_t i = 0; i < 64; i++) {
+          auto rsize = read(trace_fd, buf.Get(), base::kPageSize);
+          if (rsize <= 0)
+            break;
+
+          // Writing <= 4k on a non-blocking pipe is guaranteed to be atomic.
+          auto wsize =
+              write(staging_write_fd, buf.Get(), static_cast<size_t>(rsize));
+
+          if (wsize < 0) {
+            PERFETTO_PLOG("CPUReader flush write() failed");
+            break;
+            // TODO before landing. What else can we do here? Maybe wait a
+            // bit? But that coud deadlock if the main thread is waiting in Flush().
+            // remember that we can be re-ckicked for timedout here.
+          }
+
+          // If the read becomes significantly smaller than a page size, it
+          // means that we have consumed the last page of the ftrace buffer and
+          // started consuming events in real-time. We can stop now.
+          if (rsize < 1024)
+            break;
+        }
+
+        PERFETTO_DLOG("Flushed CPUReader %zd in %.3f ms", cpu, (base::GetWallTimeNs() - tstart).count() / 1E6);  //////////////////////////////
+
+        {
+          std::unique_lock<std::mutex> lock(thread_sync->mutex);
+          thread_sync->flush_acks.set(cpu);
+        }
+
+        // TODO: on_data_available should be called within the loop if the write fails to prevent deadlock.
+        on_data_available();
+
         break;
       }
     }
-    {
-      PERFETTO_METATRACE("splice_waitcallback", cpu);
-      // This callback will block until we are allowed to read more data.
-      on_data_available();
-    }
   }
+  PERFETTO_DPLOG("Terminating CPUReader thread for CPU %zd.", cpu);
 #else
   base::ignore_result(cpu);
   base::ignore_result(trace_fd);
   base::ignore_result(staging_write_fd);
+  base::ignore_result(thread_sync);
   base::ignore_result(on_data_available);
-  base::ignore_result(cmd_atomic);
   PERFETTO_ELOG("Supported only on Linux/Android");
 #endif
 }
 
 bool CpuReader::Drain(const std::set<FtraceDataSource*>& data_sources) {
+  PERFETTO_METATRACE("Drain(" + std::to_string(cpu_) + ")", 0);
+
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  for (;;) {
+  while (true) {
+    PERFETTO_DCHECK(staging_read_fd_);
+    PERFETTO_DCHECK(fcntl(*staging_read_fd_, F_GETFL, 0) & O_NONBLOCK);
+
+    // At this point the worker thread must be sitting waiting for the next
+    // FtraceThreadSync command and must not be in a blocking splice(). There is
+    // a kernel bug (b/119805587) in the ftrace splice implementation that
+    // causes the target pipe to be locked if the ftrace pipe is waiting for
+    // data.
+    PERFETTO_DCHECK(!IsInBlockingSpliceForDebug(cpu_));
+
     uint8_t* buffer = GetBuffer();
     long bytes =
-        PERFETTO_EINTR(read(*staging_read_fd_, buffer, base::kPageSize));
+       PERFETTO_EINTR(read(*staging_read_fd_, buffer, base::kPageSize));
+
     if (bytes == -1 && errno == EAGAIN)
       break;
     PERFETTO_CHECK(static_cast<size_t>(bytes) == base::kPageSize);
@@ -282,9 +440,9 @@ bool CpuReader::Drain(const std::set<FtraceDataSource*>& data_sources) {
       auto* metadata = data_source->mutable_metadata();
       auto* filter = data_source->event_filter();
 
-      // Note: The fastpath in proto_trace_parser.cc speculates on the fact that
-      // the cpu field is the first field of the proto message.
-      // If this changes, change proto_trace_parser.cc accordingly.
+      // Note: The fastpath in proto_trace_parser.cc speculates on the fact
+      // that the cpu field is the first field of the proto message. If this
+      // changes, change proto_trace_parser.cc accordingly.
       bundle->set_cpu(static_cast<uint32_t>(cpu_));
 
       size_t evt_size = ParsePage(buffer, filter, bundle, table_, metadata);
@@ -393,10 +551,10 @@ size_t CpuReader::ParsePage(const uint8_t* ptr,
       // Data record:
       default: {
         PERFETTO_CHECK(event_header.type_or_length <= kTypeDataTypeLengthMax);
-        // type_or_length is <=28 so it represents the length of a data record.
-        // if == 0, this is an extended record and the size of the record is
-        // stored in the first uint32_t word in the payload.
-        // See Kernel's include/linux/ring_buffer.h
+        // type_or_length is <=28 so it represents the length of a data
+        // record. if == 0, this is an extended record and the size of the
+        // record is stored in the first uint32_t word in the payload. See
+        // Kernel's include/linux/ring_buffer.h
         uint32_t event_size;
         if (event_header.type_or_length == 0) {
           if (!ReadAndAdvance<uint32_t>(&ptr, end, &event_size))
