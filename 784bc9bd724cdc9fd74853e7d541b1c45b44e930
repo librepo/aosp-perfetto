@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "931ceec8_2a74d6e3",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-20T13:31:51Z",
+      "side": 1,
+      "message": "Bit confused about this, is this different from what CompareValuesAsc does anyway?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 7
+      },
+      "revId": "784bc9bd724cdc9fd74853e7d541b1c45b44e930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f24fd43_e23d7980",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-20T13:31:51Z",
+      "side": 1,
+      "message": "This seems odd.\nIf s is not a utid and the upid of f is 0 it compares less than everything else we compare the ref?",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 0
+      },
+      "revId": "784bc9bd724cdc9fd74853e7d541b1c45b44e930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
