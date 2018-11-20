@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54a46622_494f7ef1",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-20T11:38:11Z",
+      "side": 1,
+      "message": "nit: !pending_flushes_.count(flush_request_id)?",
+      "range": {
+        "startLine": 307,
+        "startChar": 7,
+        "endLine": 307,
+        "endChar": 19
+      },
+      "revId": "50e9eda045b48e2acfc8e0720560e6918595c4b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
