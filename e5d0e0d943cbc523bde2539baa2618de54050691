@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ce9cda1_33296756",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T16:10:01Z",
+      "side": 1,
+      "message": "ah at the end, before the break, I think we might need the\n\nif (*null \u003c\u003d 2) null.release()\n\nin the unlikely case where some stdio pipe was already dupedby the caller and we get a fd number that already matches stdin/err (I saw this from bionic daemon())",
+      "range": {
+        "startLine": 317,
+        "startChar": 25,
+        "endLine": 317,
+        "endChar": 29
+      },
+      "revId": "e5d0e0d943cbc523bde2539baa2618de54050691",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
