@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdd55937_08e3e881",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T14:11:58Z",
+      "side": 1,
+      "message": "This seems really hacky. This means that the daemon will write out to stdout after the main process leaves. Which means that it will likely not work with adb shell perfetto -b (because that will quit as soon as the main process leaves).\nAlso I have no idea how that will impact the attachment to the TTY. TTY rules are super weird and I don\u0027t want to have even to think about them.\n\nThe right thing to do here is go get rid of daemon() and call fork() + setsid() like bionic does manually, keeping track of the forked process on the parent side while doing that.\n\nPlease revert this CL and do it cleanly.",
+      "range": {
+        "startLine": 309,
+        "startChar": 41,
+        "endLine": 309,
+        "endChar": 42
+      },
+      "revId": "424cabd7f521003cdba3a15f90fe260f6fc860e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1379449_97a189d7",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T14:11:58Z",
+      "side": 1,
+      "message": "just write the pid without anything else, it\u0027s more bash friendly (e.g. PID\u003d$(perfetto -b))",
+      "range": {
+        "startLine": 311,
+        "startChar": 12,
+        "endLine": 311,
+        "endChar": 19
+      },
+      "revId": "424cabd7f521003cdba3a15f90fe260f6fc860e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
