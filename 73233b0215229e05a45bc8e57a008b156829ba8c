@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "febfd607_0fc66f78",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T11:26:17Z",
+      "side": 1,
+      "message": "we should fix that than (in separate CL). that really feels a typo",
+      "parentUuid": "54ac6b00_2702be81",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ec8ea9c_613183d6",
         "filename": "src/profiling/memory/profile.sh",
         "patchSetId": 4
@@ -441,6 +465,54 @@
         "startChar": 58,
         "endLine": 73,
         "endChar": 62
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d243a99c_18490bd5",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T11:26:17Z",
+      "side": 1,
+      "message": "this -\u003e trace_to_text or this script? \nTrace_to_text, fine\nThis script is not going to be a temporary thing.",
+      "parentUuid": "f3ac326c_48a3a453",
+      "range": {
+        "startLine": 73,
+        "startChar": 58,
+        "endLine": 73,
+        "endChar": 62
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2c4c291_bdcb2cb8",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T11:26:17Z",
+      "side": 1,
+      "message": "\u003e I will just ship an archive of this and trace_to_text somewhere that people can download.\n\nA public GCS bucket is the way to go. Remember that you need linux and mac binaries.\n\n\u003e Added flag to manually specify that.\n\nLet\u0027s be clear: this script is going to be some long-term tool that people will depend on and we have to maintain. This has to work 100%. Fine if requires follow up CLs.\nI don\u0027t consider this a \"done\" thing until this JustWorks™ without having to ask people to build or pull things. This has to work out of the box. That\u0027s what make the difference between a tool that people will start adopting and \"yet another profiler thingy that requires you to read documents and figure out how to setup\"\n\n\u003e We could default to the binfs, but I am not sure I can check that into there.\n\nNo, that\u0027s not an option for AOSP. That requires a corp device that has prodaccess.",
+      "parentUuid": "7acf8749_28b06da8",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 27
       },
       "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
