@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44e1f606_dd568937",
+        "filename": "src/perfetto_cmd/config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b5e0a07_0e6779d0",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "828d9264_81d23ef2",
         "filename": "src/perfetto_cmd/config.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1235c309_d10f978b",
+        "filename": "src/perfetto_cmd/config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828d9264_81d23ef2",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 34
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e2dc06_1d95c59f",
         "filename": "src/perfetto_cmd/config.h",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a180411_4dfa1224",
+        "filename": "src/perfetto_cmd/config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e2dc06_1d95c59f",
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "efd2ef59_eaabca51",
+        "filename": "src/perfetto_cmd/config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74e15270_99c86159",
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc2b7aa3_b65d4643",
         "filename": "src/perfetto_cmd/config_unittest.cc",
         "patchSetId": 2
@@ -93,6 +177,30 @@
       "writtenOn": "2018-11-19T19:14:18Z",
       "side": 1,
       "message": "can these be in the same TEST_F separated by  {} blocks?\nEvery test function adds  a bit more test time (due to fork()) and output lines",
+      "range": {
+        "startLine": 41,
+        "startChar": 36,
+        "endLine": 41,
+        "endChar": 51
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aa33b85_a934661b",
+        "filename": "src/perfetto_cmd/config_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:40:15Z",
+      "side": 1,
+      "message": "It\u0027s a little bit annoying since you need two more lines of setup per test:\n\n{\n  TraceConfig config;\n  ConfigOptions options;\n  ASSERT_TRUE(CreateConfigFromOptions(options, \u0026config));\n  EXPECT_TRUE(config.write_into_file());\n}\n\nAt the moment it seems the unittest time is dominated by a couple of outliers:\nhttps://docs.google.com/spreadsheets/d/1QI3g9zAtR8WPal-ilwtff3RI6E-zXgcG0Goij6Y1M7w/edit?usp\u003dsharing\nShould we just migrate a couple of those to perfetto_integrationtests instead?",
+      "parentUuid": "fc2b7aa3_b65d4643",
       "range": {
         "startLine": 41,
         "startChar": 36,
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "04560155_2c40382b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f9a3cb2_fea54794",
+      "range": {
+        "startLine": 145,
+        "startChar": 19,
+        "endLine": 145,
+        "endChar": 20
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "152ddeec_b284b6da",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 2
@@ -148,6 +280,30 @@
       "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e79398c5_cce5f859",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:40:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "152ddeec_b284b6da",
+      "range": {
+        "startLine": 147,
+        "startChar": 48,
+        "endLine": 147,
+        "endChar": 49
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "7a83dd8f_2ca09809",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:40:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb6aff78_a0870dd9",
+      "range": {
+        "startLine": 151,
+        "startChar": 61,
+        "endLine": 151,
+        "endChar": 70
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aaa0acf_5e8ce838",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 2
@@ -185,6 +365,30 @@
       "writtenOn": "2018-11-19T19:14:18Z",
       "side": 1,
       "message": "shouldn\u0027t this be \u0027l\u0027, and below \u0027b\u0027 ?",
+      "range": {
+        "startLine": 187,
+        "startChar": 45,
+        "endLine": 187,
+        "endChar": 61
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81cda06c_2f3c42a3",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:40:15Z",
+      "side": 1,
+      "message": "Let\u0027s bikeshed the letters/name once in the last pass, I want to watch someone using this to see how bad they find it.",
+      "parentUuid": "2aaa0acf_5e8ce838",
       "range": {
         "startLine": 187,
         "startChar": 45,
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "067ad7e3_986a901c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:40:15Z",
+      "side": 1,
+      "message": "atrace also has app tracing:\n\nusage: atrace [options] [categories...]\noptions include:\n  -a appname      enable app-level tracing for a comma separated list of cmdlines; * is a wildcard matching any process\n\nI thought we might want that also",
+      "parentUuid": "ec4512a8_9aa68444",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 66
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e15944e_506d3afb",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 2
@@ -240,6 +468,30 @@
       "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "248a4fb2_0c28b542",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e15944e_506d3afb",
+      "range": {
+        "startLine": 202,
+        "startChar": 30,
+        "endLine": 202,
+        "endChar": 56
+      },
+      "revId": "d7de9bfd00978ff31ce20670fcb62afa302b4be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
