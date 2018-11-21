@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e4a04bc_65a6b1e4",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T09:40:28Z",
+      "side": 1,
+      "message": "move it under tools/ for consistency with all other scripts\nAlso drop the .sh suffix, as this is an executable with its on shebang",
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1d17be0_35fde91c",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T09:40:28Z",
+      "side": 1,
+      "message": "explain what Interval is: is it interval between snapshots? Sampling interval?",
+      "range": {
+        "startLine": 25,
+        "startChar": 34,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03cbdc26_ec79c745",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T09:40:28Z",
+      "side": 1,
+      "message": "$0",
+      "range": {
+        "startLine": 25,
+        "startChar": 20,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b8cab1e_76832f11",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T09:40:28Z",
+      "side": 1,
+      "message": "this seems a very odd value, looks like a typo from 1024\nHow about 32/64 MB?",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec8ea9c_613183d6",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T09:40:28Z",
+      "side": 1,
+      "message": "this is the default value, unnecessary",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5253fecb_59724764",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T09:40:28Z",
+      "side": 1,
+      "message": "you might want to use a slightly different name.\nWe use this in instructions, where people run the thing as root.\nUnless you are root here as well you might end up failing because of lack of ACLs",
+      "range": {
+        "startLine": 66,
+        "startChar": 63,
+        "endLine": 66,
+        "endChar": 68
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bc3cf39_10147246",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T09:40:28Z",
+      "side": 1,
+      "message": "not sure all adb versions support this? can you use shell?",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b5569af_ff38c4b2",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T09:40:28Z",
+      "side": 1,
+      "message": "do you need root?",
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6ff8e6_975d61ef",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T09:40:28Z",
+      "side": 1,
+      "message": "this is not going to be /tmp/ on mac.\nAlso, does trace_to_text decide a tmp dir? That seems unusual.\nI would have expected the caller to create a tmp dir and trace_to_text just take a -o argument, in the same way the rest of unix tools work.",
+      "range": {
+        "startLine": 73,
+        "startChar": 58,
+        "endLine": 73,
+        "endChar": 62
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9bc4acc_f2e5868d",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T09:40:28Z",
+      "side": 1,
+      "message": "this assumes that you have build trace_to_text, that will be never the case for 99% of the people outside of our team and we don\u0027t want ask them to build it.\nWe want something that JustWorks™ out of the box.\nYou should use the usual prebuilt-in-gcs + sha1 checked in + lazy download from GCS (ask taylori@, she did something like that recently)",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
