@@ -589,6 +589,30 @@
       "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e56960ae_5fe10073",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-21T14:02:21Z",
+      "side": 1,
+      "message": "\u003e Won\u0027t the main interface be the UI once it exists, at which point this script is legacy?\n\nWhat hjd@ said in the last meeting is really true: some people will want just some cmdline interface that does the job and JustWorks™ and for many of them that might become just the way to do profiles. So I think we should commit to maintain this script and make it as low-friction as possible to use.",
+      "parentUuid": "10ea3e59_f687a4b1",
+      "range": {
+        "startLine": 73,
+        "startChar": 58,
+        "endLine": 73,
+        "endChar": 62
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
