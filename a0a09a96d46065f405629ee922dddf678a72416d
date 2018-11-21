@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "620b2e55_e39da65d",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:27:58Z",
+      "side": 1,
+      "message": "Should these be added iff is_android?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "a0a09a96d46065f405629ee922dddf678a72416d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d6a2caa_bc79d4fe",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:27:58Z",
+      "side": 1,
+      "message": "Should these be iff is_android?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 34
+      },
+      "revId": "a0a09a96d46065f405629ee922dddf678a72416d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e5f8f0_b82752f7",
+        "filename": "src/profiling/memory/system_property_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:27:58Z",
+      "side": 1,
+      "message": "Could have a test of the refcounting of all/specific",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "a0a09a96d46065f405629ee922dddf678a72416d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c704a076_38ebdbc7",
+        "filename": "src/profiling/memory/system_property_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T17:27:58Z",
+      "side": 1,
+      "message": "If you did something like[1] you could test the failure case and be able to build the tests on Linux.\n\n[1]: https://cs.corp.google.com/android/external/perfetto/src/traced/probes/ftrace/atrace_wrapper.h?sq\u003dpackage:%5Eandroid$+f:%5Eexternal/perfetto/\u0026dr\u003dCSs\u0026g\u003d0\u0026l\u003d24",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "a0a09a96d46065f405629ee922dddf678a72416d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
