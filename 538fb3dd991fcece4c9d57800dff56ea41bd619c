@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "21b7536f_71340bc2",
+        "filename": "tools/profile",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T13:14:56Z",
+      "side": 1,
+      "message": "If I do ./tools/profile I get:\n\n./tools/profile: line 69: INTERVAL: unbound variable\n\nIf any of the required args are missing should print usage",
+      "revId": "538fb3dd991fcece4c9d57800dff56ea41bd619c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f084682_460313d6",
+        "filename": "tools/profile",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-21T13:14:56Z",
+      "side": 1,
+      "message": "Seems to silently break with old versions of perfetto_cmd",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 4
+      },
+      "revId": "538fb3dd991fcece4c9d57800dff56ea41bd619c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b4b08cc_fa1639d6",
         "filename": "tools/trace_to_text/trace_to_profile.cc",
         "patchSetId": 8
