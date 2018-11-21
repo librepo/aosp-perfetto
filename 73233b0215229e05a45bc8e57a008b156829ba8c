@@ -517,6 +517,30 @@
       "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "885b795a_e752f7da",
+        "filename": "src/profiling/memory/profile.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-21T11:31:06Z",
+      "side": 1,
+      "message": "this -\u003e trace_to_text.\n\nWon\u0027t the main interface be the UI once it exists, at which point this script is legacy?",
+      "parentUuid": "d243a99c_18490bd5",
+      "range": {
+        "startLine": 73,
+        "startChar": 58,
+        "endLine": 73,
+        "endChar": 62
+      },
+      "revId": "73233b0215229e05a45bc8e57a008b156829ba8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

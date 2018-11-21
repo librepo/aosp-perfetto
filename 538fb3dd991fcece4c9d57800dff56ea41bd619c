@@ -22,6 +22,30 @@
       "revId": "538fb3dd991fcece4c9d57800dff56ea41bd619c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a62430d_6e66ef64",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-21T11:31:06Z",
+      "side": 1,
+      "message": "That deletes the directory in the dtor. Also it does not use TMPDIR env variable, so it does not work on MacOS.",
+      "parentUuid": "0b4b08cc_fa1639d6",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "538fb3dd991fcece4c9d57800dff56ea41bd619c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
