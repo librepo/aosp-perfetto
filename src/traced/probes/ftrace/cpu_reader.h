@@ -216,14 +216,16 @@ class EventFilter {
     return enabled_ids_[ftrace_event_id];
   }
 
-  const std::set<std::string>& enabled_names() const { return enabled_names_; }
+  const std::set<GroupAndName>& enabled_events() const {
+    return enabled_events_;
+  }
 
  private:
   EventFilter(const EventFilter&) = delete;
   EventFilter& operator=(const EventFilter&) = delete;
 
   const std::vector<bool> enabled_ids_;
-  std::set<std::string> enabled_names_;
+  std::set<GroupAndName> enabled_events_;
 };
 
 }  // namespace perfetto

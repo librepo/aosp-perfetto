@@ -81,11 +81,12 @@ bool ReadDataLoc(const uint8_t* start,
   return true;
 }
 
-const std::vector<bool> BuildEnabledVector(const ProtoTranslationTable& table,
-                                           const std::set<std::string>& names) {
+const std::vector<bool> BuildEnabledVector(
+    const ProtoTranslationTable& table,
+    const std::set<std::string>& events) {
   std::vector<bool> enabled(table.largest_id() + 1);
-  for (const std::string& name : names) {
-    const Event* event = table.GetEventByName(name);
+  for (const std::string& group_and_name : events) {
+    const Event* event = table.GetEvent(GroupAndName(group_and_name));
     if (!event)
       continue;
     enabled[event->ftrace_event_id] = true;
@@ -129,9 +130,12 @@ struct TimeStamp {
 using protos::pbzero::GenericFtraceEvent;
 
 EventFilter::EventFilter(const ProtoTranslationTable& table,
-                         std::set<std::string> names)
-    : enabled_ids_(BuildEnabledVector(table, names)),
-      enabled_names_(std::move(names)) {}
+                         std::set<std::string> events)
+    : enabled_ids_(BuildEnabledVector(table, events)), enabled_events_({}) {
+  for (const auto& event : events) {
+    enabled_events_.insert(GroupAndName(event));
+  }
+}
 EventFilter::~EventFilter() = default;
 
 CpuReader::CpuReader(const ProtoTranslationTable* table,
