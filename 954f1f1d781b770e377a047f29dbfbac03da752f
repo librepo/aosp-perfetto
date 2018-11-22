@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ba9ae2b_716d3547",
+        "filename": "src/perfetto_cmd/config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-22T12:09:44Z",
+      "side": 1,
+      "message": "can we make them empty by default?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "954f1f1d781b770e377a047f29dbfbac03da752f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c898caf_a5230d4d",
+        "filename": "src/perfetto_cmd/config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-22T12:09:44Z",
+      "side": 1,
+      "message": "32?",
+      "range": {
+        "startLine": 34,
+        "startChar": 29,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "954f1f1d781b770e377a047f29dbfbac03da752f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
