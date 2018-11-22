@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d452b1f6_8b1bacef",
+        "filename": "src/traced/probes/ftrace/ftrace_config.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-22T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a502f1c_81c0fb66",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a538dd3_33a72696",
         "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd2da4e2_b80f176e",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-22T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a538dd3_33a72696",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e3f5da32_ce01b803",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-22T15:12:22Z",
+      "side": 1,
+      "message": "This CL got a bit out of hand, will do this in a new CL.",
+      "parentUuid": "9d2f3567_065cf20c",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b90426b2_9539bcb4",
         "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ab9fad32_43c16b5a",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-22T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b90426b2_9539bcb4",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 29
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "225e5d8d_5162e1a1",
         "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b42777b_ef4e921e",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-22T15:12:22Z",
+      "side": 1,
+      "message": "I ended up doing that and changing all events to be indexed by group and name.",
+      "parentUuid": "225e5d8d_5162e1a1",
+      "range": {
+        "startLine": 299,
+        "startChar": 19,
+        "endLine": 299,
+        "endChar": 32
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "6711fc83_648ccfa7",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-22T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d236a6_020992c9",
+      "range": {
+        "startLine": 264,
+        "startChar": 36,
+        "endLine": 264,
+        "endChar": 54
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f0b833f_346766af",
         "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
         "patchSetId": 3
@@ -183,6 +327,30 @@
       "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f3bdfdf_757095c0",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-22T15:12:22Z",
+      "side": 1,
+      "message": "Weird, I\u0027m sure I looked if that existed and couldn\u0027t find it. Anyway, done.",
+      "parentUuid": "0f0b833f_346766af",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 11
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "ce17a0af_446e2185",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-22T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5b9876c_5b221925",
+      "range": {
+        "startLine": 269,
+        "startChar": 49,
+        "endLine": 269,
+        "endChar": 53
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82e09bf0_c0b046e8",
         "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
         "patchSetId": 3
@@ -229,6 +421,30 @@
       "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ee635b_a0858864",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-22T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e09bf0_c0b046e8",
+      "range": {
+        "startLine": 277,
+        "startChar": 9,
+        "endLine": 277,
+        "endChar": 14
+      },
+      "revId": "de5cafb4f45730d87ae285cc23332ed85b445022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
