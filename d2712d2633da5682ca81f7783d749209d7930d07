@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74bbaab6_5dc9a95d",
+        "filename": "protos/perfetto/trace/ftrace/generic.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-22T11:49:52Z",
+      "side": 1,
+      "message": "Is this a speculation on how slow I am going to be to finally review this :)\n(nit 2018)",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "d2712d2633da5682ca81f7783d749209d7930d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cfa8472_ed37a145",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-22T11:49:52Z",
+      "side": 1,
+      "message": "Discussed offline, maybe we should remove this and will be fine anyways",
+      "range": {
+        "startLine": 251,
+        "startChar": 47,
+        "endLine": 251,
+        "endChar": 59
+      },
+      "revId": "d2712d2633da5682ca81f7783d749209d7930d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "714168a8_c1bf2ea9",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-22T11:49:52Z",
+      "side": 1,
+      "message": "import doesn\u0027t seem used, I guess is a leftover from a previous patchset",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "d2712d2633da5682ca81f7783d749209d7930d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac28c82_494dda6b",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-22T11:49:52Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "d2712d2633da5682ca81f7783d749209d7930d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a544806_01253ccc",
+        "filename": "tools/ftrace_proto_gen/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-22T11:49:52Z",
+      "side": 1,
+      "message": "Discussed offline, let\u0027s remove this because causes a fun logical dependency cycle where in order to build the generator you need to be able to build the protos.\nSo if you have typos you can get stuck in a state where nothing builds anymore :D",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 46
+      },
+      "revId": "d2712d2633da5682ca81f7783d749209d7930d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e0eb17e_111f0e19",
+        "filename": "tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-22T11:49:52Z",
+      "side": 1,
+      "message": "just hardcode this, it\u0027s not going to change after all.\nMaybe add a comment in the .proto file saying that ftrace_proto_gen depends on the field if of the field, and if changes this needs to be updated.\nAlso when adding a constant here add a comment saying that we cannot just depend on the .proto file because it would cause a dependency cycle between the generator and the genenrated code",
+      "range": {
+        "startLine": 427,
+        "startChar": 34,
+        "endLine": 427,
+        "endChar": 53
+      },
+      "revId": "d2712d2633da5682ca81f7783d749209d7930d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
