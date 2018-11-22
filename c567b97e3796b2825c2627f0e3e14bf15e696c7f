@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c73a4630_3cd431fc",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T18:10:10Z",
+      "side": 1,
+      "message": "nit: id_and_datasource",
+      "range": {
+        "startLine": 435,
+        "startChar": 19,
+        "endLine": 435,
+        "endChar": 20
+      },
+      "revId": "c567b97e3796b2825c2627f0e3e14bf15e696c7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c0a6b50_730a8e57",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T18:10:10Z",
+      "side": 1,
+      "message": "nit: Is this for the user mode? Could maybe do with a comment.",
+      "range": {
+        "startLine": 54,
+        "startChar": 27,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "c567b97e3796b2825c2627f0e3e14bf15e696c7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68b72e09_e295c2fe",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T18:10:10Z",
+      "side": 1,
+      "message": "Think I\u0027m missing something, how come you have to Event/Notify() here and not just PostTask from whatever thread you\u0027re on to the correct thread?",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 36
+      },
+      "revId": "c567b97e3796b2825c2627f0e3e14bf15e696c7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
