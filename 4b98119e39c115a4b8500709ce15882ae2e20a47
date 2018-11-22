@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "491fe66b_92e74afe",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T16:17:29Z",
+      "side": 1,
+      "message": "discussed offline: Lets move construction of this into muxer (rather than controller)\nThis may mean moving this class to another file (maybe muxer or proto_table)",
+      "range": {
+        "startLine": 207,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 17
+      },
+      "revId": "4b98119e39c115a4b8500709ce15882ae2e20a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b9e19a2_57ac7223",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T16:17:29Z",
+      "side": 1,
+      "message": "This could even be std::set\u003csize_t\u003e ftrace_event_ids - but whatever is easiest",
+      "range": {
+        "startLine": 209,
+        "startChar": 44,
+        "endLine": 209,
+        "endChar": 64
+      },
+      "revId": "4b98119e39c115a4b8500709ce15882ae2e20a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d448e7_849b81ef",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T16:17:29Z",
+      "side": 1,
+      "message": "nit: seems dead",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 3
+      },
+      "revId": "4b98119e39c115a4b8500709ce15882ae2e20a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45d796cb_ec295579",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T16:17:29Z",
+      "side": 1,
+      "message": "discussed offline: maybe this should stay as pair and GroupAndName should always be constructed with a valid group/name",
+      "range": {
+        "startLine": 74,
+        "startChar": 26,
+        "endLine": 74,
+        "endChar": 38
+      },
+      "revId": "4b98119e39c115a4b8500709ce15882ae2e20a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d79a79eb_4630a438",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T16:17:29Z",
+      "side": 1,
+      "message": "GetEventByName",
+      "range": {
+        "startLine": 80,
+        "startChar": 30,
+        "endLine": 80,
+        "endChar": 38
+      },
+      "revId": "4b98119e39c115a4b8500709ce15882ae2e20a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196c568b_f0273f27",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T16:17:29Z",
+      "side": 1,
+      "message": "I think this is unused except for that one method in ftrace_controller and tests, if so we could make this private (optionally with a GetActualConfigForTesting) to hide some of the complexity.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 51
+      },
+      "revId": "4b98119e39c115a4b8500709ce15882ae2e20a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b176112c_f6030148",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T16:17:29Z",
+      "side": 1,
+      "message": "nit: It would be nice if this was private (% GetFtraceEventsForTesting method) or a static method, other classes probably shouldn\u0027t call this method.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "4b98119e39c115a4b8500709ce15882ae2e20a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5bbecb7_fc7b3a4f",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T16:17:29Z",
+      "side": 1,
+      "message": "This should be handled by caller",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 19
+      },
+      "revId": "4b98119e39c115a4b8500709ce15882ae2e20a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d400016_99aacfee",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T16:17:29Z",
+      "side": 1,
+      "message": "discussed offline: this is kind of scary, it would be nice if GroupAndName always had a non-empty non-* group and name.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "4b98119e39c115a4b8500709ce15882ae2e20a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca8f4b8_76bbba2a",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T16:17:29Z",
+      "side": 1,
+      "message": "nit: this case is handled",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 39
+      },
+      "revId": "4b98119e39c115a4b8500709ce15882ae2e20a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26036389_13b2ea2f",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T16:17:29Z",
+      "side": 1,
+      "message": "nit: This could be taken by const reference",
+      "range": {
+        "startLine": 142,
+        "startChar": 25,
+        "endLine": 142,
+        "endChar": 37
+      },
+      "revId": "4b98119e39c115a4b8500709ce15882ae2e20a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
