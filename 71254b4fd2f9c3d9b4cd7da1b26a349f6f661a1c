@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d7260ac_df35a41f",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T21:47:11Z",
+      "side": 0,
+      "message": "This is needed to avoid a bug where clang format and gen_merged_protos disagree on whitespace",
+      "revId": "71254b4fd2f9c3d9b4cd7da1b26a349f6f661a1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
