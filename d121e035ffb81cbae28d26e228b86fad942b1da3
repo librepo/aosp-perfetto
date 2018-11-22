@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84f2fdbd_4ff2ee57",
+        "filename": "src/profiling/memory/resetting_raw_ptr.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-22T19:19:22Z",
+      "side": 1,
+      "message": "Should there be a build entry for this?",
+      "revId": "d121e035ffb81cbae28d26e228b86fad942b1da3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
