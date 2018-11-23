@@ -188,6 +188,30 @@
       "revId": "c567b97e3796b2825c2627f0e3e14bf15e696c7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac26ad1d_b7e714de",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-23T11:29:28Z",
+      "side": 1,
+      "message": "Capture-less lambdas are indistinguishable from anonymous static functions.\nYou can pass a capture-less lambda to sa_handler. We do that in other pieces of the codebase already. \nAnd, yes, you will still need the global g_dump_evt",
+      "parentUuid": "d12ae08a_a3ac8871",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 36
+      },
+      "revId": "c567b97e3796b2825c2627f0e3e14bf15e696c7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
