@@ -68,6 +68,30 @@
       "revId": "c567b97e3796b2825c2627f0e3e14bf15e696c7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35209251_4a30d52c",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-23T09:02:32Z",
+      "side": 1,
+      "message": "I think it\u0027s right. The issue is that Notify happens on the signal handler, and the signal handler can\u0027t really PostTask.\nDesign is good, but this needs some comments.\n\nAlso maybe inlining the Notify into a lambda in the signal handler, i.e.\naction.sa_handler \u003d [] (int) { g_dump_event-\u003eNotify(); }\nmight IMHO make it a bit more readable.",
+      "parentUuid": "68b72e09_e295c2fe",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 36
+      },
+      "revId": "c567b97e3796b2825c2627f0e3e14bf15e696c7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
