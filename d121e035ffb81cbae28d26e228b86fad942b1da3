@@ -16,6 +16,29 @@
       "revId": "d121e035ffb81cbae28d26e228b86fad942b1da3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915eb5b6_7d804d29",
+        "filename": "src/profiling/memory/resetting_raw_ptr.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-23T09:08:36Z",
+      "side": 1,
+      "message": "don\u0027t you have to other.pther_ \u003d nullptr here?\nOr are you trying to say that ResettingRawPtr doesn\u0027t reset when copied but reset when moved?\nThis would be extremely surprising.",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "d121e035ffb81cbae28d26e228b86fad942b1da3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
