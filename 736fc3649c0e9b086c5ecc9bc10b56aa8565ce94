@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c44325e_2a6068b5",
+        "filename": "src/profiling/memory/matcher.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-23T08:58:04Z",
+      "side": 1,
+      "message": "you have 6 maps / sets here to keep in sync?\nCan\u0027t you do something simpler?",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 49
+      },
+      "revId": "736fc3649c0e9b086c5ecc9bc10b56aa8565ce94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
