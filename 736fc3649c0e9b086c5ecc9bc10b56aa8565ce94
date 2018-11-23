@@ -2,6 +2,190 @@
   "comments": [
     {
       "key": {
+        "uuid": "194252c7_ddd1a478",
+        "filename": "src/profiling/memory/matcher.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-23T11:31:40Z",
+      "side": 1,
+      "message": "This seems an over general solution which causes problems elsewhere (e.g. RunMatchFn, existence of GarbageCollectOrphans etc). I think the narrow case of user mode (where only one socket will ever connect) might solved more simply which could avoid this function.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 1
+      },
+      "revId": "736fc3649c0e9b086c5ecc9bc10b56aa8565ce94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ca9b026_90c3ec32",
+        "filename": "src/profiling/memory/matcher.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-23T11:31:40Z",
+      "side": 1,
+      "message": "^Matcher of the",
+      "range": {
+        "startLine": 43,
+        "startChar": 27,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "736fc3649c0e9b086c5ecc9bc10b56aa8565ce94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "418beb46_0180b077",
+        "filename": "src/profiling/memory/matcher.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-23T11:31:40Z",
+      "side": 1,
+      "message": "DataSource is no longer interested in these processes",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "736fc3649c0e9b086c5ecc9bc10b56aa8565ce94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b125fd9f_1cf2a369",
+        "filename": "src/profiling/memory/matcher.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-23T11:31:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this :P Maybe:\n\nwe notify SocketListener(?) to disconnect from that process.",
+      "range": {
+        "startLine": 49,
+        "startChar": 57,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "736fc3649c0e9b086c5ecc9bc10b56aa8565ce94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8cbcba_5731574a",
+        "filename": "src/profiling/memory/matcher.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-23T11:31:40Z",
+      "side": 1,
+      "message": "nit: ProcessConnected?",
+      "range": {
+        "startLine": 102,
+        "startChar": 16,
+        "endLine": 102,
+        "endChar": 29
+      },
+      "revId": "736fc3649c0e9b086c5ecc9bc10b56aa8565ce94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00439da7_db904711",
+        "filename": "src/profiling/memory/matcher.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-23T11:31:40Z",
+      "side": 1,
+      "message": "These could do with their own comment in addition to the comments above.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 59
+      },
+      "revId": "736fc3649c0e9b086c5ecc9bc10b56aa8565ce94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce2ef786_a686146f",
+        "filename": "src/profiling/memory/matcher.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-23T11:31:40Z",
+      "side": 1,
+      "message": "Is ProcessSet 1:1 with DataSource, maybe this could be RegisterDataSource(DataSource*)?",
+      "range": {
+        "startLine": 103,
+        "startChar": 35,
+        "endLine": 103,
+        "endChar": 57
+      },
+      "revId": "736fc3649c0e9b086c5ecc9bc10b56aa8565ce94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "487cfe54_d5a0f7a2",
+        "filename": "src/profiling/memory/matcher.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-23T11:31:40Z",
+      "side": 1,
+      "message": "Who calls this and when?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 31
+      },
+      "revId": "736fc3649c0e9b086c5ecc9bc10b56aa8565ce94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c44325e_2a6068b5",
         "filename": "src/profiling/memory/matcher.h",
         "patchSetId": 14
