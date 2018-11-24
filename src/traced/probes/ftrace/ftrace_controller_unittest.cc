@@ -217,17 +217,16 @@ class TestFtraceController : public FtraceController,
 
   std::function<void()> GetDataAvailableCallback(size_t cpu) {
     base::WeakPtr<FtraceController> weak_this = weak_factory_.GetWeakPtr();
-    size_t generation = generation_;
-    return [this, weak_this, generation, cpu] {
-      OnDataAvailable(weak_this, generation, cpu, GetDrainPeriodMs());
+    return [this, weak_this, cpu] {
+      OnDataAvailable(weak_this, cpu, GetDrainPeriodMs());
     };
   }
 
   void WaitForData(size_t cpu) {
     for (;;) {
       {
-        std::unique_lock<std::mutex> lock(lock_);
-        if (cpus_to_drain_[cpu])
+        std::unique_lock<std::mutex> lock(thread_sync_.mutex);
+        if (thread_sync_.cpus_to_drain[cpu])
           return;
       }
       usleep(5000);
