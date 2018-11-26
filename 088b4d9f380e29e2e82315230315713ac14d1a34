@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa5dca88_61a7816b",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-26T13:16:29Z",
+      "side": 1,
+      "message": "It sucks a bit to have to care about the implementation details of EventFilter here, maybe we could put some of this into method(s) on EventFilter?\n\nOne way would be something like:\n\nstd::set\u003csize_t\u003e ids \u003d current_state_.ftrace_events.GetEnabledEvents();\nfor (size_t id  : ids) {\n  if (expected_state_.ftrace_events.IsEnabled(id))\n    continue;\n  // disable event\n}\n\nConverting the boolean array into a set is a bit slow but this isn\u0027t no the fast path.",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 56
+      },
+      "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03d4754_c38aac4a",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-26T13:16:29Z",
+      "side": 1,
+      "message": "nit: for testing methods at the bottom",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 61
+      },
+      "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "078a7bc0_5e89d147",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-26T13:16:29Z",
+      "side": 1,
+      "message": "I think:\n\nif (ftrace_event_id \u003e\u003d enabled_ids_.size())\n\nis the same logic and then it matches the if in AddEnabledEvent",
+      "range": {
+        "startLine": 184,
+        "startChar": 23,
+        "endLine": 184,
+        "endChar": 28
+      },
+      "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b51829aa_d957e6d4",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-26T13:16:29Z",
+      "side": 1,
+      "message": "naming nit: this might be better as something a bit more semantic:\nEnableEventsFrom or\nAddManyEvents\nThat way it\u0027s not so tired to the implementation detail.",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 16
+      },
+      "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0745a61_db7123ba",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-26T13:16:29Z",
+      "side": 1,
+      "message": "nit: you could make this min_length and then get rid of the first if below.",
+      "range": {
+        "startLine": 199,
+        "startChar": 27,
+        "endLine": 199,
+        "endChar": 37
+      },
+      "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0999d5e_13835b02",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-26T13:16:29Z",
+      "side": 1,
+      "message": "We should ideally not expose this implementation detail - if we changed this class to be backed by a different data structure ideally we shouldn\u0027t have to update any code that uses this class.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 71
+      },
+      "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

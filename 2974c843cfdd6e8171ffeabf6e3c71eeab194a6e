@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80129279_10ed85cf",
+        "filename": "src/traced/probes/ftrace/cpu_reader_benchmark.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-26T13:16:29Z",
+      "side": 1,
+      "message": "nit: this should enable sched_switch",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 21
+      },
+      "revId": "2974c843cfdd6e8171ffeabf6e3c71eeab194a6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
