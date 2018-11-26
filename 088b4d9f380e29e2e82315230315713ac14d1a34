@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "52f33309_e457e1da",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-26T15:19:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa5dca88_61a7816b",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 56
+      },
+      "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a03d4754_c38aac4a",
         "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f7e51d_5ba024e4",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-26T15:19:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a03d4754_c38aac4a",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 61
+      },
+      "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2af4eaa5_37422674",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-26T15:19:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "078a7bc0_5e89d147",
+      "range": {
+        "startLine": 184,
+        "startChar": 23,
+        "endLine": 184,
+        "endChar": 28
+      },
+      "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b51829aa_d957e6d4",
         "filename": "src/traced/probes/ftrace/proto_translation_table.h",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64eb666a_e61773e7",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-26T15:19:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b51829aa_d957e6d4",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 16
+      },
+      "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f9ac6715_28f7fd6a",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-26T15:19:50Z",
+      "side": 1,
+      "message": "I can actually just use other.enabled_ids.size() since that will always be the min or equal after resizing.",
+      "parentUuid": "e0745a61_db7123ba",
+      "range": {
+        "startLine": 199,
+        "startChar": 27,
+        "endLine": 199,
+        "endChar": 37
+      },
+      "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0999d5e_13835b02",
         "filename": "src/traced/probes/ftrace/proto_translation_table.h",
         "patchSetId": 9
@@ -137,6 +257,30 @@
       "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "286448e8_a94334a4",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-26T15:19:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0999d5e_13835b02",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 71
+      },
+      "revId": "088b4d9f380e29e2e82315230315713ac14d1a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
