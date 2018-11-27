@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a22a8d4_91c1c7a9",
+        "filename": "tools/add_test_trace.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-27T17:51:54Z",
+      "side": 1,
+      "message": "nit: set -e",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 3
+      },
+      "revId": "b02b115f41f3b699d6f683208045c0a7e89ba0d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc84cc4_b176edaa",
+        "filename": "tools/add_test_trace.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-27T17:51:54Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 41,
+        "startChar": 27,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "b02b115f41f3b699d6f683208045c0a7e89ba0d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
