@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "599ad5d9_2356350b",
+        "filename": "src/profiling/memory/system_property.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-27T16:30:07Z",
+      "side": 1,
+      "message": "nit: protected: and // virtual for testing",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "3f1ffa9265f917bba187a4e0dde1a41bf475129a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
