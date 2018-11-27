@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f72bb193_01d044d8",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-27T18:24:58Z",
+      "side": 1,
+      "message": "nit: actually cpu or you wanted tid here?",
+      "range": {
+        "startLine": 52,
+        "startChar": 75,
+        "endLine": 52,
+        "endChar": 78
+      },
+      "revId": "3a3a893f45e2847a30b737eede0cc10331573c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d7937a2_0a9def53",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-27T18:24:58Z",
+      "side": 1,
+      "message": "wow I did not realize optional overrode -\u003e",
+      "range": {
+        "startLine": 367,
+        "startChar": 34,
+        "endLine": 367,
+        "endChar": 36
+      },
+      "revId": "3a3a893f45e2847a30b737eede0cc10331573c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7eb9a6_f10a500f",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-27T18:24:58Z",
+      "side": 1,
+      "message": "I guess you use this in the later cls",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 38
+      },
+      "revId": "3a3a893f45e2847a30b737eede0cc10331573c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47ad42f2_7b7fea93",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-27T18:24:58Z",
+      "side": 1,
+      "message": "naming nit: page_header_size_len(), there are also size fields in the event headers as well as fields named size in the event formats so every bit of context helps.",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "3a3a893f45e2847a30b737eede0cc10331573c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
