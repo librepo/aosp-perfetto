@@ -76,7 +76,11 @@ class MockTaskRunner : public base::TaskRunner {
     task_ = std::move(task);
   }
 
-  void RunLastTask() { TakeTask()(); }
+  void RunLastTask() {
+    auto task = TakeTask();
+    if (task)
+      task();
+  }
 
   std::function<void()> TakeTask() {
     std::unique_lock<std::mutex> lock(lock_);
@@ -216,18 +220,18 @@ class TestFtraceController : public FtraceController,
   uint32_t drain_period_ms() { return GetDrainPeriodMs(); }
 
   std::function<void()> GetDataAvailableCallback(size_t cpu) {
-    base::WeakPtr<FtraceController> weak_this = weak_factory_.GetWeakPtr();
-    size_t generation = generation_;
-    return [this, weak_this, generation, cpu] {
-      OnDataAvailable(weak_this, generation, cpu, GetDrainPeriodMs());
+    int generation = generation_;
+    auto* thread_sync = &thread_sync_;
+    return [cpu, generation, thread_sync] {
+      FtraceController::OnCpuReaderRead(cpu, generation, thread_sync);
     };
   }
 
   void WaitForData(size_t cpu) {
     for (;;) {
       {
-        std::unique_lock<std::mutex> lock(lock_);
-        if (cpus_to_drain_[cpu])
+        std::unique_lock<std::mutex> lock(thread_sync_.mutex);
+        if (thread_sync_.cpus_to_drain[cpu])
           return;
       }
       usleep(5000);
@@ -406,6 +410,9 @@ TEST(FtraceControllerTest, TaskScheduling) {
   ASSERT_TRUE(controller->StartDataSource(data_source.get()));
 
   // Only one call to drain should be scheduled for the next drain period.
+  // FtraceController issues 1 PostTask + 1 PostDelayedTask for each cycle.
+  ::testing::InSequence seq;
+  EXPECT_CALL(*controller->runner(), PostTask(_));
   EXPECT_CALL(*controller->runner(), PostDelayedTask(_, 100));
 
   // However both CPUs should be drained.
@@ -447,7 +454,8 @@ TEST(FtraceControllerTest, BackToBackEnableDisable) {
   EXPECT_CALL(*controller->procfs(), ReadOneCharFromFile("/root/tracing_on"))
       .Times(AnyNumber());
 
-  EXPECT_CALL(*controller->runner(), PostDelayedTask(_, 100)).Times(2);
+  EXPECT_CALL(*controller->runner(), PostTask(_)).Times(1);
+  EXPECT_CALL(*controller->runner(), PostDelayedTask(_, 100)).Times(1);
   FtraceConfig config = CreateFtraceConfig({"foo"});
   auto data_source = controller->AddFakeDataSource(config);
   ASSERT_TRUE(controller->StartDataSource(data_source.get()));
