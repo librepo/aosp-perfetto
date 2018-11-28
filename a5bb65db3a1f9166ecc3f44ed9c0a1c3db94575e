@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b4dc35b_e676d19b",
+        "filename": "heapprofd.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-11-28T13:54:58Z",
+      "side": 1,
+      "message": "Is my understanding correct that this means: \"when restarting the heapprofd service, spawn a second process that executed the above\".\n\nWill the service startup be deferred until the onrestart trigger is completed? Or will these two race against each other? (likely fine in practice even if they do, but dependent on scheduling afaiu?).",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 91
+      },
+      "revId": "a5bb65db3a1f9166ecc3f44ed9c0a1c3db94575e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d66365f_10bc1835",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-11-28T13:54:58Z",
+      "side": 1,
+      "message": "optional: consider renaming the setters to reflect that they\u0027re very specific to heap profiling (for example, it\u0027s not clear what \"SetAll\" does without looking at its implementation, nor is it obvious that it runs logic specific to heap profiling sysprops (and is not a general sysprop setter)).\n\nWould something like \"SetProfileAll\" and \"SetProfileCmdline\" look better?",
+      "range": {
+        "startLine": 214,
+        "startChar": 52,
+        "endLine": 214,
+        "endChar": 58
+      },
+      "revId": "a5bb65db3a1f9166ecc3f44ed9c0a1c3db94575e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ea822f5_99ab468a",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-11-28T13:54:58Z",
+      "side": 1,
+      "message": "optional: so, afaiu, the for-loop iteration copies, and this relies on rvalue-arg-passed-by-value copy elision. Would it be simpler to bind the iteration temporary as a const reference instead, and let this function call copy?",
+      "range": {
+        "startLine": 218,
+        "startChar": 44,
+        "endLine": 218,
+        "endChar": 51
+      },
+      "revId": "a5bb65db3a1f9166ecc3f44ed9c0a1c3db94575e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
