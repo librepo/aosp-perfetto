@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f9cd7d8f_ddc0bc56",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-11-28T13:26:40Z",
+      "side": 1,
+      "message": "Since this mandates a short explanation (as above), would it be worth leaving a short comment in the code itself? Otherwise it looks like a copy-paste error.",
+      "parentUuid": "62f3b5b8_9faf1f70",
+      "range": {
+        "startLine": 52,
+        "startChar": 75,
+        "endLine": 52,
+        "endChar": 78
+      },
+      "revId": "3a3a893f45e2847a30b737eede0cc10331573c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d7937a2_0a9def53",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 2
