@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f49e1b3_fc76010c",
+        "filename": "heapprofd.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-28T15:23:14Z",
+      "side": 1,
+      "message": "No it won\u0027t be deferred. Yes they can race, in theory. This is the same thing we do for traced_probes in perfetto.rc. Once we find some nicer solution (using exec has the problem of possibly stalling all of init, so that is arguably worse), we can apply it to both.",
+      "parentUuid": "0b4dc35b_e676d19b",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 91
+      },
+      "revId": "a5bb65db3a1f9166ecc3f44ed9c0a1c3db94575e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d66365f_10bc1835",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a53cdcd0_b8d6c346",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-28T15:23:14Z",
+      "side": 1,
+      "message": "Will keep in mind for follow up CL.",
+      "parentUuid": "7d66365f_10bc1835",
+      "range": {
+        "startLine": 214,
+        "startChar": 52,
+        "endLine": 214,
+        "endChar": 58
+      },
+      "revId": "a5bb65db3a1f9166ecc3f44ed9c0a1c3db94575e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ea822f5_99ab468a",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "a5bb65db3a1f9166ecc3f44ed9c0a1c3db94575e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2c4954_cc055c2a",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-28T15:23:14Z",
+      "side": 1,
+      "message": "Even without the copy elision, the std::move of a std::string is reasonably cheap. This is also what we do in all our class ctors (i.e. pass by value and move rather than pass by reference and copy).",
+      "parentUuid": "9ea822f5_99ab468a",
+      "range": {
+        "startLine": 218,
+        "startChar": 44,
+        "endLine": 218,
+        "endChar": 51
+      },
+      "revId": "a5bb65db3a1f9166ecc3f44ed9c0a1c3db94575e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
