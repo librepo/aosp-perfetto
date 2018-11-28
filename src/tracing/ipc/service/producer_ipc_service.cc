@@ -131,6 +131,41 @@ void ProducerIPCService::UnregisterDataSource(
       ipc::AsyncResult<protos::UnregisterDataSourceResponse>::Create());
 }
 
+void ProducerIPCService::OnTraceWriterCreated(
+    const protos::OnTraceWriterCreatedRequest& req,
+    DeferredOnTraceWriterCreatedResponse response) {
+  RemoteProducer* producer = GetProducerForCurrentRequest();
+  if (!producer) {
+    PERFETTO_DLOG(
+        "Producer invoked OnTraceWriterCreated() before "
+        "InitializeConnection()");
+    return response.Reject();
+  }
+  producer->service_endpoint->OnTraceWriterCreated(req.trace_writer_id(),
+                                                   req.target_buffer());
+
+  // OnTraceWriterCreated doesn't expect any meaningful response.
+  response.Resolve(
+      ipc::AsyncResult<protos::OnTraceWriterCreatedResponse>::Create());
+}
+
+void ProducerIPCService::OnTraceWriterDestroyed(
+    const protos::OnTraceWriterDestroyedRequest& req,
+    DeferredOnTraceWriterDestroyedResponse response) {
+  RemoteProducer* producer = GetProducerForCurrentRequest();
+  if (!producer) {
+    PERFETTO_DLOG(
+        "Producer invoked OnTraceWriterDestroyed() before "
+        "InitializeConnection()");
+    return response.Reject();
+  }
+  producer->service_endpoint->OnTraceWriterDestroyed(req.trace_writer_id());
+
+  // OnTraceWriterDestroyed doesn't expect any meaningful response.
+  response.Resolve(
+      ipc::AsyncResult<protos::OnTraceWriterDestroyedResponse>::Create());
+}
+
 void ProducerIPCService::CommitData(const protos::CommitDataRequest& proto_req,
                                     DeferredCommitDataResponse resp) {
   RemoteProducer* producer = GetProducerForCurrentRequest();

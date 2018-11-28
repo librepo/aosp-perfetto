@@ -38,6 +38,15 @@ service ProducerPort {
   rpc UnregisterDataSource(UnregisterDataSourceRequest)
       returns (UnregisterDataSourceResponse) {}
 
+  // Associates a trace writer with its target buffer.
+  rpc OnTraceWriterCreated(OnTraceWriterCreatedRequest)
+      returns (OnTraceWriterCreatedResponse) {}
+
+  // Removes a trace writer association previously added by
+  // OnTraceWriterCreated.
+  rpc OnTraceWriterDestroyed(OnTraceWriterDestroyedRequest)
+      returns (OnTraceWriterDestroyedResponse) {}
+
   // Sent by the client to request the service to:
   // 1) Move some chunks from the shmem buffer into the logging buffer.
   // 2) Patch the content of some chunks previously moved.
@@ -96,6 +105,27 @@ message UnregisterDataSourceRequest {
 }
 
 message UnregisterDataSourceResponse {}
+
+// Arguments for rpc OnTraceWriterCreated().
+
+message OnTraceWriterCreatedRequest {
+  // The ID of a producer's trace writer.
+  optional uint32 trace_writer_id = 1;
+
+  // The ID of the target buffer that the trace writer commits its chunks to.
+  optional uint32 target_buffer = 2;
+}
+
+message OnTraceWriterCreatedResponse {}
+
+// Arguments for rpc OnTraceWriterDestroyed().
+
+message OnTraceWriterDestroyedRequest {
+  // The ID of a producer's trace writer.
+  optional uint32 trace_writer_id = 1;
+}
+
+message OnTraceWriterDestroyedResponse {}
 
 // Arguments for rpc CommitData().
 // See commit_data_request.proto for CommitDataRequest. That has its own file
