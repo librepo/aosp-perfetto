@@ -46,6 +46,30 @@
       "revId": "9eb4c320f0e2aec41d2dd64fbfd9d701ac1323ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "400040a2_45ca93c2",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-28T15:53:36Z",
+      "side": 1,
+      "message": "I see -- I think OnTraceWriter{Created,Destroyed} would make the sequencing pretty obvious.",
+      "parentUuid": "fc38ee61_0b10288f",
+      "range": {
+        "startLine": 80,
+        "startChar": 17,
+        "endLine": 80,
+        "endChar": 37
+      },
+      "revId": "9eb4c320f0e2aec41d2dd64fbfd9d701ac1323ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
