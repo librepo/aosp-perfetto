@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "62f3b5b8_9faf1f70",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-28T13:22:28Z",
+      "side": 1,
+      "message": "No I actually want \"cpu\". Turns out that the JSON format mandates TID, but what I want to capture here is the notion of this happened on this CPU.\nEssentially I am creating one process-track per CPU pretending that CPU0 \u003d\u003d PID0, CPU1\u003d\u003dPID1 and so on.",
+      "parentUuid": "f72bb193_01d044d8",
+      "range": {
+        "startLine": 52,
+        "startChar": 75,
+        "endLine": 52,
+        "endChar": 78
+      },
+      "revId": "3a3a893f45e2847a30b737eede0cc10331573c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d7937a2_0a9def53",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-27T18:24:58Z",
       "side": 1,
       "message": "wow I did not realize optional overrode -\u003e",
+      "range": {
+        "startLine": 367,
+        "startChar": 34,
+        "endLine": 367,
+        "endChar": 36
+      },
+      "revId": "3a3a893f45e2847a30b737eede0cc10331573c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df62c24_ec4b2fa6",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-28T13:22:28Z",
+      "side": 1,
+      "message": "yup! Quite neat.",
+      "parentUuid": "9d7937a2_0a9def53",
       "range": {
         "startLine": 367,
         "startChar": 34,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "636682ad_077b6e00",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-28T13:22:28Z",
+      "side": 1,
+      "message": "yup. It\u0027s defined in the .cc file though, for now I just move a single call site, but there will be more coming.",
+      "parentUuid": "6c7eb9a6_f10a500f",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 38
+      },
+      "revId": "3a3a893f45e2847a30b737eede0cc10331573c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47ad42f2_7b7fea93",
         "filename": "src/traced/probes/ftrace/proto_translation_table.h",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "3a3a893f45e2847a30b737eede0cc10331573c2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebca5549_87c5d252",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-28T13:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ad42f2_7b7fea93",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "3a3a893f45e2847a30b737eede0cc10331573c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
