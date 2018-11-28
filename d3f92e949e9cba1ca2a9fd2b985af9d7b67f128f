@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67277a4b_fb10143c",
+        "filename": "src/profiling/memory/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-11-28T21:35:23Z",
+      "side": 1,
+      "message": "I\u0027d consider keeping the \"manual\" instructions around, as they make the steps clear, and aren\u0027t that complicated. The python script makes it unclear how involved the setup is (which is something I\u0027d eyeball before trying to use a tool). Another point of view: if you need some configuration setup that isn\u0027t already handled by the script, it\u0027d be much easier to figure it out from the manual instructions than from reverse-engineering the python script.",
+      "revId": "d3f92e949e9cba1ca2a9fd2b985af9d7b67f128f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3bd11a9_da5ef29d",
+        "filename": "tools/heap_profile",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-11-28T21:35:23Z",
+      "side": 1,
+      "message": "Does this need a copyright header?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "d3f92e949e9cba1ca2a9fd2b985af9d7b67f128f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11edde75_8cfa21a3",
+        "filename": "tools/heap_profile",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-11-28T21:35:23Z",
+      "side": 1,
+      "message": "not actionable: mm, not a big fan of url requests from something that looks like a \"invoke tool\" script. Fine to keep for usability though.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "d3f92e949e9cba1ca2a9fd2b985af9d7b67f128f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f6a1eb_d48bd43f",
+        "filename": "tools/heap_profile",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-11-28T21:35:23Z",
+      "side": 1,
+      "message": "is the perfetto invocation above not writing exactly a single file? (fine to keep as is, just curious if there\u0027s a case when multiple files are returned?).",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 15
+      },
+      "revId": "d3f92e949e9cba1ca2a9fd2b985af9d7b67f128f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
