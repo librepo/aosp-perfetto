@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8648098d_70e09bfb",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-28T15:44:14Z",
+      "side": 1,
+      "message": "How about something like OnTraceWriterCreated to make it clearer when this is supposed to be called and that it can only be called once for a given |writer_id|?\n\nThat said, do we ever need to clear the association?",
+      "range": {
+        "startLine": 80,
+        "startChar": 17,
+        "endLine": 80,
+        "endChar": 37
+      },
+      "revId": "9eb4c320f0e2aec41d2dd64fbfd9d701ac1323ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
