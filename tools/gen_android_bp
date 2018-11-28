@@ -207,6 +207,7 @@ class Module(object):
         self.export_generated_headers = []
         self.defaults = []
         self.cflags = set()
+        self.ldflags = set()
         self.local_include_dirs = []
         self.include_dirs = []
         self.required = []
@@ -230,6 +231,7 @@ class Module(object):
         self._output_field(output, 'export_generated_headers')
         self._output_field(output, 'defaults')
         self._output_field(output, 'cflags')
+        self._output_field(output, 'ldflags')
         self._output_field(output, 'local_include_dirs')
         self._output_field(output, 'include_dirs')
         self._output_field(output, 'required')
@@ -619,6 +621,10 @@ def create_blueprint_for_targets(desc, targets):
         '-Wno-unused-parameter',
         '-fvisibility=hidden',
         '-Oz',
+        '-flto',
+    ]
+    defaults.ldflags = [
+        '-flto',
     ]
     defaults.user_debug_flag = True
 
