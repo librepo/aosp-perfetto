@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b27da98_6402a328",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-28T18:07:08Z",
+      "side": 1,
+      "message": "can we call these methods Register/UnregisterTraceWriter?\nThe On name makes them feel like a callback, but in reality they flow in the same direction of all other calls (producer -\u003e service).",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "afc3f8e608c739d364d0441420c80fdd3e8a2427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29a94cab_5e64c0d5",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-28T18:07:08Z",
+      "side": 1,
+      "message": "FYI at this point you should also cross check that the writer was meant to actually be able to access that buffer. Producers can lie at any time.",
+      "range": {
+        "startLine": 1499,
+        "startChar": 21,
+        "endLine": 1499,
+        "endChar": 50
+      },
+      "revId": "afc3f8e608c739d364d0441420c80fdd3e8a2427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "940d17c4_f95397e6",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-28T18:07:08Z",
+      "side": 1,
+      "message": "can we do this only if(response.IsBound())?\n\nIt will not be bound ( unless we change our mind in future), which will save the IPC reply, which will save a wakeup+context switch.\n\nSame below",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 65
+      },
+      "revId": "afc3f8e608c739d364d0441420c80fdd3e8a2427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
