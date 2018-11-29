@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25dcd535_524c25d5",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-29T12:40:48Z",
+      "side": 1,
+      "message": "FYI in all these cases of early return we can just return.\nThe response object going out of scope does this internally (rejects if bound)",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "1c4e1aca1bfeeb556cf23c3d9b873b0358ec6637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
