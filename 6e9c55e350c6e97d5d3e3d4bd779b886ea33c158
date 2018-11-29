@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f1acf8b_5e571d69",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-29T15:19:58Z",
+      "side": 1,
+      "message": "just a naming thing, but indexed_key is a bit misleading as a name.\n99% of the times both keys will be identical, but if I read this I think that this key is \"faster because is indexed\" etc.\nI\u0027d perhaps call\nkey -\u003e flat_key\nindexed_key -\u003e key",
+      "range": {
+        "startLine": 38,
+        "startChar": 38,
+        "endLine": 38,
+        "endChar": 49
+      },
+      "revId": "6e9c55e350c6e97d5d3e3d4bd779b886ea33c158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd60781b_bd2ec21d",
+        "filename": "src/trace_processor/counters_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-29T15:19:58Z",
+      "side": 1,
+      "message": "just id? also maybe make that the 1st column?",
+      "range": {
+        "startLine": 56,
+        "startChar": 37,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "6e9c55e350c6e97d5d3e3d4bd779b886ea33c158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
