@@ -131,6 +131,41 @@ void ProducerIPCService::UnregisterDataSource(
       ipc::AsyncResult<protos::UnregisterDataSourceResponse>::Create());
 }
 
+void ProducerIPCService::RegisterTraceWriter(
+    const protos::RegisterTraceWriterRequest& req,
+    DeferredRegisterTraceWriterResponse response) {
+  RemoteProducer* producer = GetProducerForCurrentRequest();
+  if (!producer) {
+    PERFETTO_DLOG(
+        "Producer invoked RegisterTraceWriter() before "
+        "InitializeConnection()");
+    return response.Reject();
+  }
+  producer->service_endpoint->RegisterTraceWriter(req.trace_writer_id(),
+                                                  req.target_buffer());
+
+  // RegisterTraceWriter doesn't expect any meaningful response.
+  response.Resolve(
+      ipc::AsyncResult<protos::RegisterTraceWriterResponse>::Create());
+}
+
+void ProducerIPCService::UnregisterTraceWriter(
+    const protos::UnregisterTraceWriterRequest& req,
+    DeferredUnregisterTraceWriterResponse response) {
+  RemoteProducer* producer = GetProducerForCurrentRequest();
+  if (!producer) {
+    PERFETTO_DLOG(
+        "Producer invoked UnregisterTraceWriter() before "
+        "InitializeConnection()");
+    return response.Reject();
+  }
+  producer->service_endpoint->UnregisterTraceWriter(req.trace_writer_id());
+
+  // UnregisterTraceWriter doesn't expect any meaningful response.
+  response.Resolve(
+      ipc::AsyncResult<protos::UnregisterTraceWriterResponse>::Create());
+}
+
 void ProducerIPCService::CommitData(const protos::CommitDataRequest& proto_req,
                                     DeferredCommitDataResponse resp) {
   RemoteProducer* producer = GetProducerForCurrentRequest();
