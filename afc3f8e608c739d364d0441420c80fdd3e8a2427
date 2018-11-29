@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "67ccb081_5173dc21",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-29T09:55:37Z",
+      "side": 1,
+      "message": "yeah the problem is that now you are going to use this to create some state and we\u0027ll start relying on that state all over the place.",
+      "parentUuid": "19a70f8c_a9d8fe13",
+      "range": {
+        "startLine": 1499,
+        "startChar": 21,
+        "endLine": 1499,
+        "endChar": 50
+      },
+      "revId": "afc3f8e608c739d364d0441420c80fdd3e8a2427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "940d17c4_f95397e6",
         "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
         "patchSetId": 3
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "Ah, looking at src/ipc/host_impl.cc, it seems it\u0027s not bound if the req.drop_reply() is true. Feels like all the calls to response.Resolve and response.Reject in this file are a bit unsafe then given the DFATAL... ?",
       "parentUuid": "f14182f6_fc2c69dd",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 65
+      },
+      "revId": "afc3f8e608c739d364d0441420c80fdd3e8a2427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ca511e_e883fed4",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-29T09:55:37Z",
+      "side": 1,
+      "message": "\u003e Will it not always be bound anyway?\n\nNo, what you are doing in your case on the client side (which seems correct to me) is:\n---\n  producer_port_.RegisterTraceWriter(\n      req, ipc::Deferred\u003cprotos::RegisterTraceWriterResponse\u003e());\n----\nwhich sends a request without binding a reply. As you say that will send a request flagging it with drop_reply.\n\n\n\u003e Ah, looking at src/ipc/host_impl.cc, it seems it\u0027s not bound if the req.drop_reply() is true. Feels like all the calls to response.Resolve and response.Reject in this file are a bit unsafe then given the DFATAL... ?\n\nYeah so I think this is where the IPC layer could be less surpriseful :)\nEssentially, yes, if you send a RPC form the client that does *not* bind a response and on the other side you try to reply (positively or negatively) it will hit a DCHECK/DFATAL (nothing too bad, the production code handles that but we signal that something is wrong in debug builds).\nWhich, on one side, looks WAI, because you are trying to reply something that nobody will receive.\nOn the other side requires that you carefully pair the callbacks on both sides (either you bind them or not).\n\n\u003e  I\u0027m doing the same here as was done for UnregisterDataSource above. But I can add the check of course...\n\nYup, the problem is that, for reasons I cannot understand, UnregisterDataSource binds a (almost empty) callback. \n---\n  async_response.Bind(\n      [](ipc::AsyncResult\u003cprotos::RegisterDataSourceResponse\u003e response) {\n        if (!response)\n          PERFETTO_DLOG(\"RegisterDataSource() failed: connection reset\");\n      });\n---\n\nI think the reasoning we did back then was the following:\n- Having an extra IPC reply when registering a data source isn\u0027t too bad, because register/unregister is supposed to be very infrequent\n- we don\u0027t really need the callback to register/unregister today. However, if we don\u0027t bind the callback, we risk that the service will never reply to those.\n- So if one day we change our mind and we decide that we actually wanted a callback for synchornizing / linearizing with the service, we\u0027d be screwed.\n(What we should have done back then is doing the same if(IsBound) {reply}. I think what happened is that drop_reply was introduced only later on... and we ended up on this mess)",
+      "parentUuid": "84e474e8_6552d0bf",
       "range": {
         "startLine": 147,
         "startChar": 2,
