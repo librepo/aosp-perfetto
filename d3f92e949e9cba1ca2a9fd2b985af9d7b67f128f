@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9c280023_52a55987",
+        "filename": "src/profiling/memory/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-29T10:15:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67277a4b_fb10143c",
+      "revId": "d3f92e949e9cba1ca2a9fd2b985af9d7b67f128f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3bd11a9_da5ef29d",
         "filename": "tools/heap_profile",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "d3f92e949e9cba1ca2a9fd2b985af9d7b67f128f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e40a9a61_5180acaf",
+        "filename": "tools/heap_profile",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-29T10:15:39Z",
+      "side": 1,
+      "message": "Oh yes, that it does.",
+      "parentUuid": "c3bd11a9_da5ef29d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "d3f92e949e9cba1ca2a9fd2b985af9d7b67f128f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "88406fb4_1a83a3a5",
+        "filename": "tools/heap_profile",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-29T10:15:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11edde75_8cfa21a3",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "d3f92e949e9cba1ca2a9fd2b985af9d7b67f128f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5f6a1eb_d48bd43f",
         "filename": "tools/heap_profile",
         "patchSetId": 6
@@ -85,6 +151,30 @@
       "revId": "d3f92e949e9cba1ca2a9fd2b985af9d7b67f128f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5736a93_dba97f63",
+        "filename": "tools/heap_profile",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-29T10:15:39Z",
+      "side": 1,
+      "message": "No it\u0027s not. A Perfetto trace contains multiple ProfilePackets, which get turned into separate pprof Profile protos.",
+      "parentUuid": "c5f6a1eb_d48bd43f",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 15
+      },
+      "revId": "d3f92e949e9cba1ca2a9fd2b985af9d7b67f128f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
