@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6a77ae9b_2da35433",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-11-29T08:45:37Z",
+      "side": 1,
+      "message": "Sure :)",
+      "parentUuid": "8b27da98_6402a328",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "afc3f8e608c739d364d0441420c80fdd3e8a2427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29a94cab_5e64c0d5",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "19a70f8c_a9d8fe13",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-11-29T08:45:37Z",
+      "side": 1,
+      "message": "Ack. I agree. This is very similar to the TODO here, so maybe we should just fix this once and for all... https://cs.corp.google.com/aosp-master/external/perfetto/src/tracing/core/tracing_service_impl.cc?type\u003dcs\u0026g\u003d0\u0026l\u003d1127",
+      "parentUuid": "29a94cab_5e64c0d5",
+      "range": {
+        "startLine": 1499,
+        "startChar": 21,
+        "endLine": 1499,
+        "endChar": 50
+      },
+      "revId": "afc3f8e608c739d364d0441420c80fdd3e8a2427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "940d17c4_f95397e6",
         "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2018-11-28T18:07:08Z",
       "side": 1,
       "message": "can we do this only if(response.IsBound())?\n\nIt will not be bound ( unless we change our mind in future), which will save the IPC reply, which will save a wakeup+context switch.\n\nSame below",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 65
+      },
+      "revId": "afc3f8e608c739d364d0441420c80fdd3e8a2427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f14182f6_fc2c69dd",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-11-29T08:45:37Z",
+      "side": 1,
+      "message": "Will it not always be bound anyway? At least there\u0027s a DFATAL in DeferredBase::Resolve and I\u0027m doing the same here as was done for UnregisterDataSource above. But I can add the check of course...",
+      "parentUuid": "940d17c4_f95397e6",
       "range": {
         "startLine": 147,
         "startChar": 2,
