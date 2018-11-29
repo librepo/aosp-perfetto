@@ -126,6 +126,9 @@ class TraceStorage {
     const std::deque<StringId>& flat_keys() const { return flat_keys_; }
     const std::deque<StringId>& keys() const { return keys_; }
     const std::deque<Varardic>& arg_values() const { return arg_values_; }
+    const std::multimap<RowId, size_t>& args_for_id() const {
+      return args_for_id_;
+    }
     size_t args_count() const { return ids_.size(); }
 
     void AddArg(RowId id, StringId flat_key, StringId key, int64_t value) {

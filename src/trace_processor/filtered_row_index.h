@@ -35,6 +35,8 @@ class FilteredRowIndex {
 
   FilteredRowIndex(uint32_t start_row, uint32_t end_row);
 
+  void SetOnlyRows(std::vector<size_t> rows);
+
   template <typename Predicate>
   void FilterRows(Predicate fn) {
     switch (mode_) {
