@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6eb04382_11afeb3f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-29T12:52:36Z",
+      "side": 1,
+      "message": "iterate over data_source_instances here. It will have duplicated producer_ids but at the cost of less tracking.\nIf you want to be fancy you can remember the last_producer_id and call OnFreeBuffers only when kv.first !\u003d last_producer_id.\nOtherwise, keep re-calling OnFreeBuffers for all dupes, it will work anyways, doesn\u0027t really matter.\nBoth options work for me.",
+      "range": {
+        "startLine": 922,
+        "startChar": 32,
+        "endLine": 922,
+        "endChar": 58
+      },
+      "revId": "ee33686fd423c075c6aef3cefe49e02e08585545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa2994e_04c534e2",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-29T12:52:36Z",
+      "side": 1,
+      "message": "can you use the keys of |data_source_instances| below? So we can avoid having to keep track of yet another map.\nit\u0027s not about performance or memory at all, it\u0027s all about having to remember to keep another map in sync that worries me.",
+      "range": {
+        "startLine": 264,
+        "startChar": 4,
+        "endLine": 264,
+        "endChar": 35
+      },
+      "revId": "ee33686fd423c075c6aef3cefe49e02e08585545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
