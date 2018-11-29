@@ -140,6 +140,30 @@
       "revId": "afc3f8e608c739d364d0441420c80fdd3e8a2427",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e474e8_6552d0bf",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-11-29T08:50:27Z",
+      "side": 1,
+      "message": "Ah, looking at src/ipc/host_impl.cc, it seems it\u0027s not bound if the req.drop_reply() is true. Feels like all the calls to response.Resolve and response.Reject in this file are a bit unsafe then given the DFATAL... ?",
+      "parentUuid": "f14182f6_fc2c69dd",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 65
+      },
+      "revId": "afc3f8e608c739d364d0441420c80fdd3e8a2427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
