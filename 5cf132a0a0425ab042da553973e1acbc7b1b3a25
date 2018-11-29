@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1daadab6_d9ad83de",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-29T11:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e58db43_b5dc934d",
+      "range": {
+        "startLine": 36,
+        "startChar": 38,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a9c970c_866ad720",
         "filename": "src/trace_processor/args_table.cc",
         "patchSetId": 12
@@ -83,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "8d3dac6c_e5d87372",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-29T11:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc236ce5_03a48b8c",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "977632e2_77f72f8a",
         "filename": "src/trace_processor/storage_schema.h",
         "patchSetId": 12
@@ -103,6 +151,30 @@
       "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f7aa6f_060e30af",
+        "filename": "src/trace_processor/storage_schema.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-29T11:59:27Z",
+      "side": 1,
+      "message": "For now yes but in the future it wouldn\u0027t be (e.g. if we weave args from tables of different types, this no longer holds as the top 8 bits will not be ordered).",
+      "parentUuid": "977632e2_77f72f8a",
+      "range": {
+        "startLine": 323,
+        "startChar": 47,
+        "endLine": 323,
+        "endChar": 60
+      },
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -129,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "b4897229_8bacb1a1",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-29T11:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e8b2801_6a19e6b5",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 14
+      },
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "704b9737_e913cc6b",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 12
@@ -152,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "b4058eaa_57798184",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-29T11:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "704b9737_e913cc6b",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 67
+      },
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2e1daa0_a1b3470f",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 12
@@ -172,6 +292,30 @@
       "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb351b42_30f91d14",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-29T11:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e1daa0_a1b3470f",
+      "range": {
+        "startLine": 162,
+        "startChar": 32,
+        "endLine": 162,
+        "endChar": 36
+      },
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
