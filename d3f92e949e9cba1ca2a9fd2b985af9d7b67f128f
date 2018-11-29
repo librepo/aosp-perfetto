@@ -175,6 +175,30 @@
       "revId": "d3f92e949e9cba1ca2a9fd2b985af9d7b67f128f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79dae990_19648520",
+        "filename": "tools/heap_profile",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-11-29T12:58:36Z",
+      "side": 1,
+      "message": "My bad, overlooked that this is grabbing the t2t output files, not the file pulled via adb.",
+      "parentUuid": "c5736a93_dba97f63",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 15
+      },
+      "revId": "d3f92e949e9cba1ca2a9fd2b985af9d7b67f128f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
