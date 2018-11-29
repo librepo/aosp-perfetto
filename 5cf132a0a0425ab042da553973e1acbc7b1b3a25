@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a9c970c_866ad720",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-11-29T11:06:25Z",
+      "side": 1,
+      "message": "I might be confused but shouldn\u0027t the schema also include the value?",
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
