@@ -212,6 +212,30 @@
       "revId": "afc3f8e608c739d364d0441420c80fdd3e8a2427",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc4c4eb3_60891360",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-11-29T10:23:44Z",
+      "side": 1,
+      "message": "Right. Let me add the checks for IsBound then.\n\nNote that RegisterDataSource binds this almost-empty response in the client, but _Un_registerDataSource does not:\n\nhttps://cs.corp.google.com/android/external/perfetto/src/tracing/ipc/producer/producer_ipc_client_impl.cc?q\u003dRegisterDataSourceResponse+perfetto\u0026g\u003d0\u0026l\u003d206\n\nWhich means it should already be triggering the DFATAL on debug builds...\n\nI added the IsBound checks to Register/UnregisterDS too. And also added some missing Reject() calls in CommitData and NotifyDataSourceStopped. Let me know if you\u0027d rather like that I split that out :)",
+      "parentUuid": "a7ca511e_e883fed4",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 65
+      },
+      "revId": "afc3f8e608c739d364d0441420c80fdd3e8a2427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
