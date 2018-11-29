@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7e58db43_b5dc934d",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-29T11:33:08Z",
+      "side": 1,
+      "message": "naming nit: Could this possibly be key? (and indexed key below) there are already a lot of name columns when joining the process and thread and slice",
+      "range": {
+        "startLine": 36,
+        "startChar": 38,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a9c970c_866ad720",
         "filename": "src/trace_processor/args_table.cc",
         "patchSetId": 12
@@ -34,6 +57,121 @@
       "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc236ce5_03a48b8c",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-29T11:33:08Z",
+      "side": 1,
+      "message": "Rather than Optional here the null object pattern might be better, that way the calling code doesn\u0027t have to duplicate the whole if (opt_inserter.has_value()) opt_inserter.get() dance every time.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "977632e2_77f72f8a",
+        "filename": "src/trace_processor/storage_schema.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-29T11:33:08Z",
+      "side": 1,
+      "message": "Bit frustrating since I guess this is true % nulls",
+      "range": {
+        "startLine": 323,
+        "startChar": 47,
+        "endLine": 323,
+        "endChar": 60
+      },
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e8b2801_6a19e6b5",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-29T11:33:08Z",
+      "side": 1,
+      "message": "You could make a NullInserter contractor that returned Inserter(nullptr, 0, 0) then you wouldn\u0027t have to wrap this in optional.",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 14
+      },
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "704b9737_e913cc6b",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-29T11:33:08Z",
+      "side": 1,
+      "message": "Looking forward to our first 281tb trace :P\n\nI might make static asserts instead that people don\u0027t make the 48 constant to small in future instead, that way we won\u0027t slow down importing in debug mode.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 67
+      },
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2e1daa0_a1b3470f",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-29T11:33:08Z",
+      "side": 1,
+      "message": "nit: kRowIdTableShift or something",
+      "range": {
+        "startLine": 162,
+        "startChar": 32,
+        "endLine": 162,
+        "endChar": 36
+      },
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
