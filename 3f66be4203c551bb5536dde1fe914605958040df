@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb697e71_6ddd88e2",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-29T14:57:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d79c1d_b0c0b305",
+      "range": {
+        "startLine": 61,
+        "startChar": 31,
+        "endLine": 61,
+        "endChar": 32
+      },
+      "revId": "3f66be4203c551bb5536dde1fe914605958040df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f4c3a45_6e14e799",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "3f66be4203c551bb5536dde1fe914605958040df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb09e24d_f8d9bd7f",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-11-29T14:57:10Z",
+      "side": 1,
+      "message": "Hm, as we have a relatively short timeout in the flush, it would probably be better to let that finish? Should make for a simpler interface, IMHO. If people want to hard kill they can always TERM or KILL.",
+      "parentUuid": "8f4c3a45_6e14e799",
+      "range": {
+        "startLine": 502,
+        "startChar": 2,
+        "endLine": 502,
+        "endChar": 4
+      },
+      "revId": "3f66be4203c551bb5536dde1fe914605958040df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
