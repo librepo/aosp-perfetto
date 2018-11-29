@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d97b823_de3c5d03",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-11-29T13:18:50Z",
+      "side": 1,
+      "message": "I actually did this on first attempt, but the data_source_instances map is already empty at this point, because they are removed when they are stopped.",
+      "parentUuid": "6eb04382_11afeb3f",
+      "range": {
+        "startLine": 922,
+        "startChar": 32,
+        "endLine": 922,
+        "endChar": 58
+      },
+      "revId": "ee33686fd423c075c6aef3cefe49e02e08585545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fa2994e_04c534e2",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 1
