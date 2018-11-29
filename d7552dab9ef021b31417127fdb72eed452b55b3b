@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c80bbd7_b9fa2c8d",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "typo: notification",
+      "range": {
+        "startLine": 189,
+        "startChar": 65,
+        "endLine": 189,
+        "endChar": 78
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c9d3bd_e5a6ad53",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "// Awesome. Almost tempted to add a counter for people to update in the future :)\n//\n// const int kNumKernelBugsFound \u003d 2;",
+      "range": {
+        "startLine": 223,
+        "startChar": 3,
+        "endLine": 223,
+        "endChar": 9
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0efea009_259b9bb3",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "typo: synchronization",
+      "range": {
+        "startLine": 233,
+        "startChar": 52,
+        "endLine": 233,
+        "endChar": 66
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "867bab6f_247f13b0",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "typo: blocking",
+      "range": {
+        "startLine": 243,
+        "startChar": 25,
+        "endLine": 243,
+        "endChar": 32
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0339864_c4fb0943",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "I\u0027d wrap this in one more set of parentheses so I don\u0027t have to think about the operator precedence of \u0027|\u0027 and \u0027*\u0027.",
+      "range": {
+        "startLine": 257,
+        "startChar": 39,
+        "endLine": 257,
+        "endChar": 40
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70f49c7b_f8f03311",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "\"... succeeded, read ...\"",
+      "range": {
+        "startLine": 260,
+        "startChar": 36,
+        "endLine": 260,
+        "endChar": 37
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c575a218_1da30f2c",
+        "filename": "src/traced/probes/ftrace/cpu_reader_benchmark.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "Accidental change?",
+      "range": {
+        "startLine": 42,
+        "startChar": 61,
+        "endLine": 42,
+        "endChar": 62
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "394c6b8d_7d243989",
+        "filename": "src/traced/probes/ftrace/ftrace_thread_sync.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "typo: accessed",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce7a6975_6af65499",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "nit: Is this more like RequiresSystemDaemon or something like that?",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

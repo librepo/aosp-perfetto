@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3761081e_e45decae",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem like this should ever fail so maybe just DCHECK? (PagedPool crashes on alloc failures.)",
+      "range": {
+        "startLine": 252,
+        "startChar": 9,
+        "endLine": 252,
+        "endChar": 18
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b8d1591_6a0be714",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "res \u003e\u003d header_size_len?",
+      "range": {
+        "startLine": 269,
+        "startChar": 16,
+        "endLine": 269,
+        "endChar": 17
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "defa0717_a62c662f",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "Should we log about failing reads?",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 7
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba8a4f8_0385bb80",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "This errno was probably clobbered by SetBlocking",
+      "range": {
+        "startLine": 299,
+        "startChar": 15,
+        "endLine": 299,
+        "endChar": 20
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52689fed_4c504105",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "Yikes :)",
+      "range": {
+        "startLine": 315,
+        "startChar": 42,
+        "endLine": 315,
+        "endChar": 48
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ebac844_ace961f0",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "typo: requests",
+      "range": {
+        "startLine": 319,
+        "startChar": 59,
+        "endLine": 319,
+        "endChar": 68
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49c1e868_eec04388",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "nit: I\u0027d expect the break to be inside the braces, but not sure if we have a rule for that.",
+      "range": {
+        "startLine": 368,
+        "startChar": 8,
+        "endLine": 368,
+        "endChar": 13
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1311a8f9_da3ff930",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-11-29T18:45:54Z",
+      "side": 1,
+      "message": "I wonder if this read loop could be combined with the splice + read loop above? We basically roughly need to do the same in both cases, right?",
+      "range": {
+        "startLine": 373,
+        "startChar": 8,
+        "endLine": 373,
+        "endChar": 13
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
