@@ -16,6 +16,24 @@
       "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ef3555_81421b60",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-11-29T11:30:39Z",
+      "side": 1,
+      "message": "This is the primary keys of the table. I think the name and the id should be enough to uniquely identify a row?",
+      "parentUuid": "5a9c970c_866ad720",
+      "revId": "5cf132a0a0425ab042da553973e1acbc7b1b3a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
