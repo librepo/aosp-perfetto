@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "aff9cf92_7399799b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-30T10:39:23Z",
+      "side": 1,
+      "message": "Ahhh I see. \u003cthinking-loud\u003e Right, and in that case would be too premature to disassociate buffers, because stopped data source can (and do, for final flushing) still write into their buffers.\u003c/thinking-loud\u003e \n\nCan we then just iterate over the general |producers_| map? At the end of the day I\u0027d expect most tracing sessions to pull in most producers regardless.\nEven if one day we have, say, 500 producers and 10 buffers per sessions, it means that when a session is torn down you have to delete 10 entries from 100 elements. Realistically most of them will bail out immediately from the OnFreeBuffers() calls because their allowed_target_producer_ will be empty. Even if that takes some ms it\u0027s not the end of the world I think. IMHO better then trying to do this extra tracking.\nWDYT?",
+      "parentUuid": "3d97b823_de3c5d03",
+      "range": {
+        "startLine": 922,
+        "startChar": 32,
+        "endLine": 922,
+        "endChar": 58
+      },
+      "revId": "ee33686fd423c075c6aef3cefe49e02e08585545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fa2994e_04c534e2",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 1
