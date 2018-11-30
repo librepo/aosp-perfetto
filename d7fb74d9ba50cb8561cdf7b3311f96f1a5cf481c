@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a0a6842_d0d43193",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-11-30T12:30:59Z",
+      "side": 1,
+      "message": "nit: uint8_t unless that causes issues",
+      "range": {
+        "startLine": 382,
+        "startChar": 21,
+        "endLine": 382,
+        "endChar": 29
+      },
+      "revId": "d7fb74d9ba50cb8561cdf7b3311f96f1a5cf481c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
