@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1bed89e_beea4b43",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-11-30T22:34:19Z",
+      "side": 1,
+      "message": "What guarantees/invariants are attached to inited_, now that it can transition between false and true repeatedly?\n\nNote that this store is not done under the lock that the immediately preceding Shutdown() holds, so there exists a window where the class is shut down, but inited_ is true.\n\nAlso, for the code that reads \"inited_\" before doing work, the client can still be shut down after the check is performed (since it being true no longer implies that it will stay true).\n\nSo I\u0027m a bit lost in what happens with these hooks around shutdown/restart cases.\n\nI also don\u0027t think that the current logic saves us from having to reason about the unlikely case that a malloc from the \"previous\" generation of the Client gets handled by the state after the client gets reinitialized?",
+      "range": {
+        "startLine": 369,
+        "startChar": 2,
+        "endLine": 369,
+        "endChar": 9
+      },
+      "revId": "c76c2f80b09ba2c919c440291afd7e2726f3f651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
