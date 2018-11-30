@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb64044b_93af326f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1680,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-11-30T17:05:40Z",
+      "side": 1,
+      "message": "nit: run git cl format",
+      "range": {
+        "startLine": 1680,
+        "startChar": 1,
+        "endLine": 1680,
+        "endChar": 2
+      },
+      "revId": "dbcbc0ca32812e8f7239f4cf84620987d9beb727",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
