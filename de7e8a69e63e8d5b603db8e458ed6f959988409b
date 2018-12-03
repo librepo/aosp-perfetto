@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aabb341b_d5dcf5e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T19:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932a138b_86fd199e",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "de7e8a69e63e8d5b603db8e458ed6f959988409b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70b04f37_143fcb41",
         "filename": "/COMMIT_MSG",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2e92223f_79319920",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T19:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70b04f37_143fcb41",
+      "range": {
+        "startLine": 25,
+        "startChar": 25,
+        "endLine": 25,
+        "endChar": 43
+      },
+      "revId": "de7e8a69e63e8d5b603db8e458ed6f959988409b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "307148cb_9081bb71",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 15
@@ -59,6 +107,30 @@
       "writtenOn": "2018-12-03T17:43:52Z",
       "side": 1,
       "message": "I guess this is an int because of power-HAL? It might make still make sense to define this as a float for more accuracy even though we\u0027re always reporting integers at the moment.",
+      "range": {
+        "startLine": 2201,
+        "startChar": 11,
+        "endLine": 2201,
+        "endChar": 16
+      },
+      "revId": "de7e8a69e63e8d5b603db8e458ed6f959988409b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f79c4a_c66eb664",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T19:20:25Z",
+      "side": 1,
+      "message": "oh yeah makes sense. A float is still 32 bit after all.",
+      "parentUuid": "307148cb_9081bb71",
       "range": {
         "startLine": 2201,
         "startChar": 11,
@@ -91,6 +163,30 @@
       "revId": "de7e8a69e63e8d5b603db8e458ed6f959988409b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db4d26b7_0b7699b7",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T19:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c4271a_6161d595",
+      "range": {
+        "startLine": 55,
+        "startChar": 76,
+        "endLine": 55,
+        "endChar": 78
+      },
+      "revId": "de7e8a69e63e8d5b603db8e458ed6f959988409b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
