@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0939deab_f1767dea",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c80bbd7_b9fa2c8d",
+      "range": {
+        "startLine": 189,
+        "startChar": 65,
+        "endLine": 189,
+        "endChar": 78
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3c9d3bd_e5a6ad53",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 16
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "3647fc38_057f7949",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0efea009_259b9bb3",
+      "range": {
+        "startLine": 233,
+        "startChar": 52,
+        "endLine": 233,
+        "endChar": 66
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "867bab6f_247f13b0",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 16
@@ -91,6 +139,30 @@
       "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddbf249b_ee0628f4",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "867bab6f_247f13b0",
+      "range": {
+        "startLine": 243,
+        "startChar": 25,
+        "endLine": 243,
+        "endChar": 32
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "7c1f968f_997950bb",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0339864_c4fb0943",
+      "range": {
+        "startLine": 257,
+        "startChar": 39,
+        "endLine": 257,
+        "endChar": 40
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70f49c7b_f8f03311",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 16
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "e3c93684_1506d6d2",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70f49c7b_f8f03311",
+      "range": {
+        "startLine": 260,
+        "startChar": 36,
+        "endLine": 260,
+        "endChar": 37
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c575a218_1da30f2c",
         "filename": "src/traced/probes/ftrace/cpu_reader_benchmark.cc",
         "patchSetId": 16
@@ -151,6 +271,30 @@
       "writtenOn": "2018-11-29T18:45:54Z",
       "side": 1,
       "message": "Accidental change?",
+      "range": {
+        "startLine": 42,
+        "startChar": 61,
+        "endLine": 42,
+        "endChar": 62
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e056e29_0ffe933a",
+        "filename": "src/traced/probes/ftrace/cpu_reader_benchmark.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "Yeah I think I opened and saved the file at some point, and the editor truncated the traiing whitespace.",
+      "parentUuid": "c575a218_1da30f2c",
       "range": {
         "startLine": 42,
         "startChar": 61,
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "197e8585_5cb5e16f",
+        "filename": "src/traced/probes/ftrace/ftrace_thread_sync.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "394c6b8d_7d243989",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce7a6975_6af65499",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 16
@@ -197,6 +365,30 @@
       "writtenOn": "2018-11-29T18:45:54Z",
       "side": 1,
       "message": "nit: Is this more like RequiresSystemDaemon or something like that?",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "d7552dab9ef021b31417127fdb72eed452b55b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13928572_b61cf719",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "Hmm not really. The problem here is that we need to run on a VM that has ftrace enabled\nThis could run also on standalone once we sort out VMs (we are close with kokoro)",
+      "parentUuid": "ce7a6975_6af65499",
       "range": {
         "startLine": 54,
         "startChar": 8,

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "51869036_36c55287",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "ah right. I wanted to initially use Allocate(kMayFail) but then realized that was too hairy and not sure it\u0027s worth going there.",
+      "parentUuid": "3761081e_e45decae",
+      "range": {
+        "startLine": 252,
+        "startChar": 9,
+        "endLine": 252,
+        "endChar": 18
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b8d1591_6a0be714",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 17
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-29T18:45:54Z",
       "side": 1,
       "message": "res \u003e\u003d header_size_len?",
+      "range": {
+        "startLine": 269,
+        "startChar": 16,
+        "endLine": 269,
+        "endChar": 17
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "817f029b_18fd5386",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "Hmm that would be weird, header_size_len is either 4 or 8 (depending on bitness), but alone doesn\u0027t guarantee that we can parse a header.\nParsePageHeader can deal with input-too-short, so 0 should be fine here.\nI just want to isolate cases where splice or read failed  in the first place.",
+      "parentUuid": "7b8d1591_6a0be714",
       "range": {
         "startLine": 269,
         "startChar": 16,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "3be236f3_1144747d",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "Ah good point. added caching of errno soon after read/splice.",
+      "parentUuid": "9ba8a4f8_0385bb80",
+      "range": {
+        "startLine": 299,
+        "startChar": 15,
+        "endLine": 299,
+        "endChar": 20
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52689fed_4c504105",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 17
@@ -105,6 +177,30 @@
       "writtenOn": "2018-11-29T18:45:54Z",
       "side": 1,
       "message": "Yikes :)",
+      "range": {
+        "startLine": 315,
+        "startChar": 42,
+        "endLine": 315,
+        "endChar": 48
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b245d484_08f023d5",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "Yeah I know, but couldn\u0027t figure out a way to unblock the blocking splice() other than a signal",
+      "parentUuid": "52689fed_4c504105",
       "range": {
         "startLine": 315,
         "startChar": 42,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "949233c2_bd7dd985",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ebac844_ace961f0",
+      "range": {
+        "startLine": 319,
+        "startChar": 59,
+        "endLine": 319,
+        "endChar": 68
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49c1e868_eec04388",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 17
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "2cd2bcd8_464b9dc8",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "ah no idea, both work for me and don\u0027t have a strong opinion. done.",
+      "parentUuid": "49c1e868_eec04388",
+      "range": {
+        "startLine": 368,
+        "startChar": 8,
+        "endLine": 368,
+        "endChar": 13
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1311a8f9_da3ff930",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 17
@@ -174,6 +318,30 @@
       "writtenOn": "2018-11-29T18:45:54Z",
       "side": 1,
       "message": "I wonder if this read loop could be combined with the splice + read loop above? We basically roughly need to do the same in both cases, right?",
+      "range": {
+        "startLine": 373,
+        "startChar": 8,
+        "endLine": 373,
+        "endChar": 13
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db83bdd7_86dd7533",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T12:40:42Z",
+      "side": 1,
+      "message": "yeah I tried but became a bit awkward because that takes:\n- a FALLTHROUGH statement to fall from kRun to kFlush\n- a nested if to re-check the condition\n\nsomething like\n\ncase kRun:\n  ..\n  ...\n\nPERFETTO_FALLTHROUGH;\ncase kFlush:\n  if (cmd \u003d\u003d kFlush)\n   cur_mode \u003d kRead\n  \n  while (read_ftrace_pipe(cur_mode, kNonBlock) \u003e kRoughlyAPage)\n   ...\n   epilogue.\n\nWhich IMHO was harder to read than copying 3 lines",
+      "parentUuid": "1311a8f9_da3ff930",
       "range": {
         "startLine": 373,
         "startChar": 8,
