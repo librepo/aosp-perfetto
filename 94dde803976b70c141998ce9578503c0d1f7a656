@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed669243_9fe1f49f",
+        "filename": "src/android_internal/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-03T14:33:58Z",
+      "side": 1,
+      "message": "Is this the thing that may never depend on perfetto::base?\nWe might be able to use:\n\nassert_no_deps[1]\n\nto ban it ever being accidentally added\n\n[1]: https://gn.googlesource.com/gn/+/master/docs/reference.md#assert_no_deps",
+      "revId": "94dde803976b70c141998ce9578503c0d1f7a656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b91dac3a_9b734ab2",
+        "filename": "src/android_internal/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-03T14:33:58Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "94dde803976b70c141998ce9578503c0d1f7a656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
