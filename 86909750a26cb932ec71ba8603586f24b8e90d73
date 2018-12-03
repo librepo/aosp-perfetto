@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "30708934_c115bf46",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-03T13:17:59Z",
+      "side": 1,
+      "message": "Ah, I just meant to point out that you\u0027re passing header_size_len to ParsePageHeader, but we may have read fewer bytes than that. I don\u0027t think that will ever happen, but let\u0027s at least have a check against that?",
+      "parentUuid": "817f029b_18fd5386",
+      "range": {
+        "startLine": 269,
+        "startChar": 16,
+        "endLine": 269,
+        "endChar": 17
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "defa0717_a62c662f",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 17
@@ -107,6 +131,30 @@
       "writtenOn": "2018-11-29T18:45:54Z",
       "side": 1,
       "message": "Should we log about failing reads?",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 7
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac738549_39a88524",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-03T13:17:59Z",
+      "side": 1,
+      "message": "Missed this?",
+      "parentUuid": "defa0717_a62c662f",
       "range": {
         "startLine": 285,
         "startChar": 0,
@@ -342,6 +390,30 @@
       "side": 1,
       "message": "yeah I tried but became a bit awkward because that takes:\n- a FALLTHROUGH statement to fall from kRun to kFlush\n- a nested if to re-check the condition\n\nsomething like\n\ncase kRun:\n  ..\n  ...\n\nPERFETTO_FALLTHROUGH;\ncase kFlush:\n  if (cmd \u003d\u003d kFlush)\n   cur_mode \u003d kRead\n  \n  while (read_ftrace_pipe(cur_mode, kNonBlock) \u003e kRoughlyAPage)\n   ...\n   epilogue.\n\nWhich IMHO was harder to read than copying 3 lines",
       "parentUuid": "1311a8f9_da3ff930",
+      "range": {
+        "startLine": 373,
+        "startChar": 8,
+        "endLine": 373,
+        "endChar": 13
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "096cd9b1_be829036",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-03T13:17:59Z",
+      "side": 1,
+      "message": "I was thinking of a helper lambda or function that would do one cycle of reads/splices and make sure the mode is updated correctly. We could then call that from kRun and kFlush separately. Up to you!",
+      "parentUuid": "db83bdd7_86dd7533",
       "range": {
         "startLine": 373,
         "startChar": 8,
