@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dacb777_8fd79c38",
+        "filename": "src/android_binder/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-03T12:09:35Z",
+      "side": 1,
+      "message": "naming nit: Binder is the main missing bit this is adding right now, but it doesn\u0027t seem limited to that. Would something like android_internal or android_non_ndk be more descriptive?",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "3927441c81f39c8c205dab6812bc975e2c9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a05a5622_03820f7b",
+        "filename": "src/android_binder/health_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-03T12:09:35Z",
+      "side": 1,
+      "message": "I guess this is easier to test once the next patch lands, so let\u0027s do that there?",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "3927441c81f39c8c205dab6812bc975e2c9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "367e1a0d_697ed4a7",
+        "filename": "src/android_binder/health_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-03T12:09:35Z",
+      "side": 1,
+      "message": "Also default:?",
+      "revId": "3927441c81f39c8c205dab6812bc975e2c9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e87269e_337d7499",
+        "filename": "src/android_binder/health_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-03T12:09:35Z",
+      "side": 1,
+      "message": "Maybe mention here (or elsewhere) that these functions aren\u0027t thread-safe unless specified otherwise.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "3927441c81f39c8c205dab6812bc975e2c9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8026a234_69474b55",
+        "filename": "src/android_binder/health_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-03T12:09:35Z",
+      "side": 1,
+      "message": "Do we need a shutdown function to safely unload the library -- or is that coming later? I\u0027m thinking of things like binder running some threads under the hood which will segfault if we pull the code out from underneath.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "3927441c81f39c8c205dab6812bc975e2c9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
