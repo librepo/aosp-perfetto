@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d51e3b3_74ef58e3",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-03T18:07:20Z",
+      "side": 1,
+      "message": "optional: either:\n* for consistency with the above, inline \"Shutdown(); return false;\" OR\n* for consistency with below, invert the bool to be \"success\"? (a tad weird to have \u003d success by default, but acceptable imo).",
+      "range": {
+        "startLine": 300,
+        "startChar": 6,
+        "endLine": 300,
+        "endChar": 15
+      },
+      "revId": "e8c8f811918b3273a37353210f3b7997e4f7c6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
