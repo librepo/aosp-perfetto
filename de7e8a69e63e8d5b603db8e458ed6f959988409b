@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "932a138b_86fd199e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-03T17:43:52Z",
+      "side": 1,
+      "message": "libperfetto_android_internal.so",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "de7e8a69e63e8d5b603db8e458ed6f959988409b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70b04f37_143fcb41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-03T17:43:52Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 25,
+        "startChar": 25,
+        "endLine": 25,
+        "endChar": 43
+      },
+      "revId": "de7e8a69e63e8d5b603db8e458ed6f959988409b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "307148cb_9081bb71",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-03T17:43:52Z",
+      "side": 1,
+      "message": "I guess this is an int because of power-HAL? It might make still make sense to define this as a float for more accuracy even though we\u0027re always reporting integers at the moment.",
+      "range": {
+        "startLine": 2201,
+        "startChar": 11,
+        "endLine": 2201,
+        "endChar": 16
+      },
+      "revId": "de7e8a69e63e8d5b603db8e458ed6f959988409b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c4271a_6161d595",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-03T17:43:52Z",
+      "side": 1,
+      "message": "This might be undefined behavior if dlsym fails, so maybe we should bail out?",
+      "range": {
+        "startLine": 55,
+        "startChar": 76,
+        "endLine": 55,
+        "endChar": 78
+      },
+      "revId": "de7e8a69e63e8d5b603db8e458ed6f959988409b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
