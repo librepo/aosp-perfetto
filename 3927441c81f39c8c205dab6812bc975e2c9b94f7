@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "f6bcc3b0_64ff74ed",
+        "filename": "src/android_binder/health_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T13:49:35Z",
+      "side": 1,
+      "message": "Yeah I am adding a dedicated intergrationtest. We can only test this meaningfully in treehugger.",
+      "parentUuid": "a05a5622_03820f7b",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "3927441c81f39c8c205dab6812bc975e2c9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "367e1a0d_697ed4a7",
         "filename": "src/android_binder/health_hal.cc",
         "patchSetId": 1
@@ -59,6 +83,24 @@
       "writtenOn": "2018-12-03T12:09:35Z",
       "side": 1,
       "message": "Also default:?",
+      "revId": "3927441c81f39c8c205dab6812bc975e2c9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2126e001_814fd288",
+        "filename": "src/android_binder/health_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T13:49:35Z",
+      "side": 1,
+      "message": "no, it is deliberately omitted because if we add another enum flag the compiler complains (unahndled case ...) and we don\u0027t forget to add it here.",
+      "parentUuid": "367e1a0d_697ed4a7",
       "revId": "3927441c81f39c8c205dab6812bc975e2c9b94f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -88,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "e533c0c3_138622af",
+        "filename": "src/android_binder/health_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T13:49:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e87269e_337d7499",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "3927441c81f39c8c205dab6812bc975e2c9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8026a234_69474b55",
         "filename": "src/android_binder/health_hal.h",
         "patchSetId": 1
@@ -99,6 +165,30 @@
       "writtenOn": "2018-12-03T12:09:35Z",
       "side": 1,
       "message": "Do we need a shutdown function to safely unload the library -- or is that coming later? I\u0027m thinking of things like binder running some threads under the hood which will segfault if we pull the code out from underneath.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "3927441c81f39c8c205dab6812bc975e2c9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57064c0_dc092827",
+        "filename": "src/android_binder/health_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-03T13:49:35Z",
+      "side": 1,
+      "message": "For now there is no need as all the calls are blocking (hwbinder seems blocking by default, no thread pools)",
+      "parentUuid": "8026a234_69474b55",
       "range": {
         "startLine": 44,
         "startChar": 1,
