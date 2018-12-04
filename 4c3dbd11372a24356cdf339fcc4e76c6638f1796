@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59321467_699b90bc",
+        "filename": "src/trace_processor/ftrace_descriptors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-04T11:53:06Z",
+      "side": 1,
+      "message": "this table needs to be defined in a .cc file, otherwise every translation unit that includes this will get a copy",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "4c3dbd11372a24356cdf339fcc4e76c6638f1796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
