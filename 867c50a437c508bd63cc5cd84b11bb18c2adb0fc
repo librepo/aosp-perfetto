@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d35c819d_cf768fc2",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T11:50:42Z",
+      "side": 1,
+      "message": "Don\u0027t we hit this check now?",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 24
+      },
+      "revId": "867c50a437c508bd63cc5cd84b11bb18c2adb0fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "953581eb_f0cc9ae0",
+        "filename": "src/trace_processor/filtered_row_index.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T11:50:42Z",
+      "side": 1,
+      "message": "Maybe instead of this we could do:\n\nif (mode_ \u003d\u003d Mode::kAllRows)\n  row_filter.resize(end_row_ - start_row_, true);",
+      "range": {
+        "startLine": 53,
+        "startChar": 51,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "867c50a437c508bd63cc5cd84b11bb18c2adb0fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "261968d3_7671e309",
+        "filename": "src/trace_processor/filtered_row_index.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T11:50:42Z",
+      "side": 1,
+      "message": "naming nit: Take is also common here and you could also mention it resets the vector but up to you.",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 36
+      },
+      "revId": "867c50a437c508bd63cc5cd84b11bb18c2adb0fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c024f48_fc723ac8",
+        "filename": "src/trace_processor/filtered_row_index.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T11:50:42Z",
+      "side": 1,
+      "message": "Should this be exposed in the public interface?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "867c50a437c508bd63cc5cd84b11bb18c2adb0fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58ad1323_65d93552",
+        "filename": "src/trace_processor/table_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T11:50:42Z",
+      "side": 1,
+      "message": "This could maybe be:\n\nif (index.all()) {\n  return RangeRowIterator(min_idx, max_idx, desc);\n} else {\n  return RangeRowIterator(min_idx, desc, index.ReleaseBitVector());\n}\n\nmode feels like a bit of an implementation detail, if you added a kSet mode which internally represented the set rows as a std::set until the user called ReleaseBitVector you wouldn\u0027t want all the callers to have to update there switches.",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "867c50a437c508bd63cc5cd84b11bb18c2adb0fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f16e7cc0_3ae1e70d",
+        "filename": "src/trace_processor/table_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T11:50:42Z",
+      "side": 1,
+      "message": "nit: PERFETTO_FATAL(\"Not reached.\") // For gcc",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "867c50a437c508bd63cc5cd84b11bb18c2adb0fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
