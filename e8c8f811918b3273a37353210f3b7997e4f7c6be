@@ -46,6 +46,30 @@
       "revId": "e8c8f811918b3273a37353210f3b7997e4f7c6be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ddb7c9c_00257dff",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-04T17:13:01Z",
+      "side": 1,
+      "message": "Ah, I completely missed the fact that the code was structured to destruct the borrowed socket before shutting down the client. So my suggestions were not equivalent, sry.\n\nIs my understanding correct that it\u0027s safe since the socket pool continues existing, and the Return() checks \u0026 handles the  shutdown_ state explicitly?",
+      "parentUuid": "d24f33d7_a92e8135",
+      "range": {
+        "startLine": 300,
+        "startChar": 6,
+        "endLine": 300,
+        "endChar": 15
+      },
+      "revId": "e8c8f811918b3273a37353210f3b7997e4f7c6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
