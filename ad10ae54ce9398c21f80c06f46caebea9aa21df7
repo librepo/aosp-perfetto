@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d09ebe1_f139eefe",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T11:26:23Z",
+      "side": 1,
+      "message": "Might be valuable to do the (count/distance)/reserve/[] trick here.",
+      "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30959347_94fa3849",
+        "filename": "src/trace_processor/filtered_row_index.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T11:26:23Z",
+      "side": 1,
+      "message": "Naming nit: SetOnlyRows makes it sound like is does something like:\n\nrow_filter_.clear();\nfor (row : rows)\n  row_filter_[row] \u003d true;\n\nwhen it seems like in actual fact it does:\n\nfor (size_t i\u003d0; i\u003crow_filter_.size(); i++)\n  if (i not in rows)\n    row_filter_[i] \u003d false;\n\nmaybe something like AndRows() or IntersectRows()",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5161e875_03f1b01a",
+        "filename": "src/trace_processor/filtered_row_index.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T11:26:23Z",
+      "side": 1,
+      "message": "nit: this code assumes !(mode_ \u003d\u003d kAllRows \u0026\u0026 row_filter_.count()), might be good to add a comment for that assumption/cleat the row_filter_ in anycase.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d6df88_e004a30c",
+        "filename": "src/trace_processor/filtered_row_index.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T11:26:23Z",
+      "side": 1,
+      "message": "Caller must ensure these are in bounds whereas in the other path out of bound rows are silently dropped.",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f2e77c_473f5ab3",
+        "filename": "src/trace_processor/filtered_row_index.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T11:26:23Z",
+      "side": 1,
+      "message": "At this point you know the rows are sorted so you could do this like:\n\nsize_t i \u003d 0;\nfor (; i\u003crows.size() \u0026\u0026 rows[i]\u003cstart_row_;i++);\nfor (; i\u003crows.size() \u0026\u0026 rows[i]\u003cend_row_) {\n  // ... code\n}",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b2adf3_604a5d9c",
+        "filename": "src/trace_processor/filtered_row_index.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T11:26:23Z",
+      "side": 1,
+      "message": "Is is part of the contract of this method that For all row in rows: start_row \u003c\u003d row \u003c end_row?\n(It seems that way from the impl and if so could do with a comment)",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
