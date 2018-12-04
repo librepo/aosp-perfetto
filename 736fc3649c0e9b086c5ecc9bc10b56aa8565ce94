@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5ca15afd_53f7403b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-04T14:08:35Z",
+      "side": 1,
+      "message": "Discussed offline notes:\n- Lets remove DataSource* from ProcessSet (this allows for removal of pids from DataSource)\n- Remove the garbage collection and have Producer handle the magic user case\n- Would be nice to unify/remove the 2.5 multimaps (for each for the three ways to specify a process) and avoid the duped code if possible but leaving it as is is also fine by me",
+      "revId": "736fc3649c0e9b086c5ecc9bc10b56aa8565ce94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "194252c7_ddd1a478",
         "filename": "src/profiling/memory/matcher.cc",
         "patchSetId": 14
