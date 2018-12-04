@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "727d064e_0fc74d5f",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-04T14:31:28Z",
+      "side": 1,
+      "message": "\u003e I see, we\u0027re relying on the fact that pool_page always points to at least 4K of data\nRight, all pointers point to 4K.\n\n\u003e Still, strictly speaking we might parsing stale data here if read() only read a few bytes\n\nNo because when you a read() the kernel always constructs a valid ftrace header with precisely the number of entries and size (i.e. looks like as if you did a splice() and read a valid page)",
+      "parentUuid": "f9a905b7_c227b90e",
+      "range": {
+        "startLine": 269,
+        "startChar": 16,
+        "endLine": 269,
+        "endChar": 17
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "defa0717_a62c662f",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 17
