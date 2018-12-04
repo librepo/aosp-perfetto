@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87088c87_d1e570e6",
+        "filename": "test/trace_processor/b120487929.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-04T20:09:31Z",
+      "side": 1,
+      "message": "Removing this new line will make the test pass. I will fix the trace processor to not fail when there\u0027s a new line at the end.",
+      "revId": "87cdb13e93ca61b441f4357af09e5c44eab257d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
