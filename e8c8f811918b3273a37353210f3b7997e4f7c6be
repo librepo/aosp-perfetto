@@ -22,6 +22,30 @@
       "revId": "e8c8f811918b3273a37353210f3b7997e4f7c6be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d24f33d7_a92e8135",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-04T16:38:27Z",
+      "side": 1,
+      "message": "Oh I confused myself there, it is perfectly fine to Shutdown while holding the socket. Sorry.",
+      "parentUuid": "1d51e3b3_74ef58e3",
+      "range": {
+        "startLine": 300,
+        "startChar": 6,
+        "endLine": 300,
+        "endChar": 15
+      },
+      "revId": "e8c8f811918b3273a37353210f3b7997e4f7c6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
