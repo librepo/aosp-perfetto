@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "838e09bf_573077a0",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-04T11:43:05Z",
+      "side": 1,
+      "message": "The best I could think of was to rename the above one to DecoderFieldType as it is only used for the ProtoDecoder",
+      "parentUuid": "8143fb13_26ce3bfb",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "238c2f6a_2a548781",
         "filename": "include/perfetto/protozero/proto_utils.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5721db38_41a2f80e",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-04T11:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "238c2f6a_2a548781",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c3279474_e8be09bb",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-04T11:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b556d28_748f3dda",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 24
+      },
+      "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8e92f3e_5a757466",
         "filename": "include/perfetto/protozero/proto_utils.h",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "621c6b22_fd993ceb",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-04T11:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8e92f3e_5a757466",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 2
+      },
+      "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f956be52_bdf82297",
+        "filename": "src/trace_processor/ftrace_descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-04T11:43:05Z",
+      "side": 1,
+      "message": "Oops it should be. Fixed but this means that every event has a empty field at index 0. I considered making them 1-indexed but I think it makes it just way more confusing to use.",
+      "parentUuid": "157fd2c3_c4e966af",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "178e6d6c_12f1343a",
         "filename": "src/traced/probes/ftrace/event_info_constants.h",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e09006_22d54e1c",
+        "filename": "src/traced/probes/ftrace/event_info_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-04T11:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "178e6d6c_12f1343a",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "353a3129_c359570e",
+        "filename": "src/traced/probes/ftrace/event_info_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-04T11:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc853118_60c05f17",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 45
+      },
+      "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7676b85_2ca8512f",
         "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
         "patchSetId": 4
@@ -177,6 +345,24 @@
       "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bf31ea8_88a70831",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-04T11:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7676b85_2ca8512f",
+      "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "33d44a0e_cd892b4b",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-04T11:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a7e5d68_682d7302",
+      "range": {
+        "startLine": 44,
+        "startChar": 12,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d56f22d1_ae9e572d",
         "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
         "patchSetId": 4
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "1ccf6288_6779249a",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-04T11:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d56f22d1_ae9e572d",
+      "range": {
+        "startLine": 52,
+        "startChar": 38,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d470f268_4a7fe295",
         "filename": "tools/ftrace_proto_gen/proto_gen_utils.h",
         "patchSetId": 4
@@ -240,6 +474,24 @@
       "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a907e1_2823b54e",
+        "filename": "tools/ftrace_proto_gen/proto_gen_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-04T11:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d470f268_4a7fe295",
+      "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -263,6 +515,30 @@
       "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "079b158e_1b6a202a",
+        "filename": "tools/ftrace_proto_gen/proto_gen_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-04T11:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "020bcf8c_f9d451eb",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 1
+      },
+      "revId": "fe057e479fbf41a7de6ab5b0d532e807b61f59c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
