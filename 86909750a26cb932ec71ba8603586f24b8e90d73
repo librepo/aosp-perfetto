@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "4d944065_d78f38e6",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-04T11:57:54Z",
+      "side": 1,
+      "message": "Ahh I see what you mean.\nNo, the header_size_len is not passed as a \"ptr + size\" (e.g. as in memcpy \u0026 such).\nIt\u0027s just a different piece of information, that is plumbed through here, that ParsePageHeader needs in order to do proper parsing.\nIt\u0027s just that PArsePageHeader is a static function and needs the header_size_len which is computed at runtime on the main thread, in order to do parsing.\nAdded  a comment.",
+      "parentUuid": "30708934_c115bf46",
+      "range": {
+        "startLine": 269,
+        "startChar": 16,
+        "endLine": 269,
+        "endChar": 17
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "defa0717_a62c662f",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 17
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "Missed this?",
       "parentUuid": "defa0717_a62c662f",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 7
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f57bd55_0167aba1",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-04T11:57:54Z",
+      "side": 1,
+      "message": "I think that\u0027s what the PLOG below does, it logs both read and splice failures",
+      "parentUuid": "ac738549_39a88524",
       "range": {
         "startLine": 285,
         "startChar": 0,
@@ -414,6 +462,30 @@
       "side": 1,
       "message": "I was thinking of a helper lambda or function that would do one cycle of reads/splices and make sure the mode is updated correctly. We could then call that from kRun and kFlush separately. Up to you!",
       "parentUuid": "db83bdd7_86dd7533",
+      "range": {
+        "startLine": 373,
+        "startChar": 8,
+        "endLine": 373,
+        "endChar": 13
+      },
+      "revId": "86909750a26cb932ec71ba8603586f24b8e90d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1667d975_c0700d87",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-04T11:57:54Z",
+      "side": 1,
+      "message": "Hmm dunno calling a lambda fn to avoid copy pasting 3 lines IMHO makes things a bit harder to read, as you have to hop through the call site and the content of the lambda. I also don\u0027t know how I\u0027d call that function \"DoUnblockingReadsCommitAndNotifyFtraceController\" ?\nI\u0027d lean for keeping this as-is",
+      "parentUuid": "096cd9b1_be829036",
       "range": {
         "startLine": 373,
         "startChar": 8,
