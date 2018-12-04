@@ -22,6 +22,75 @@
       "revId": "f4187dd7f720a3bd32b2fcc0ba98bba49ff5d3e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4365c78_f4a50c6c",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-04T23:29:46Z",
+      "side": 1,
+      "message": "here you can be in an arbitary thread. You cannot derive a WeakPtr from a non main thread, it will hit a dcheck. I am not sure the thread checker on WeakPtrFactory::GetWeakPtr() is too strict (could that method be just thread safe? No idea. Worst case cache a weak_self into |this|) \n\nFor sure copying a weakptr on other therads should be fine as long as you create and dereference it on the original thread. But looking more feels like we should probably just remove the dcheck from WeakPtrFactory::GetWeakPtr",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 50
+      },
+      "revId": "f4187dd7f720a3bd32b2fcc0ba98bba49ff5d3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d459159_31449a77",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-04T23:29:46Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 50
+      },
+      "revId": "f4187dd7f720a3bd32b2fcc0ba98bba49ff5d3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52e73343_ccecebe7",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-04T23:29:46Z",
+      "side": 1,
+      "message": "we stopped using RunUntilIdle soon after having introduced RunUntilCheckpoint which is way stronger defined semantics.\n\nThe way I\u0027d write this is\n\nauto checkpoint \u003d task_runner-\u003eCreateCheckpoint(\"last_unregistered\")\n...\n EXPECT_CALL(mock_producer_endpoint_,\n                  UnregisterTraceWriter(static_cast\u003cuint32_t\u003e(i + 1)))\n.WillAlways(Invoke([checkpoint] {\n  if (i \u003d\u003d kMaxWriterId - 1)\n    checkpoint()\n});\n...\ntask_runneR_.RunUntilCheckpoint(\"last_unregistered\")\n...",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 31
+      },
+      "revId": "f4187dd7f720a3bd32b2fcc0ba98bba49ff5d3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
