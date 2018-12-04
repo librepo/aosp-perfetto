@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5d924429_d5862097",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-04T13:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d09ebe1_f139eefe",
+      "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30959347_94fa3849",
         "filename": "src/trace_processor/filtered_row_index.cc",
         "patchSetId": 7
@@ -39,6 +57,30 @@
       "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac0ea7de_b9d5274e",
+        "filename": "src/trace_processor/filtered_row_index.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-04T13:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30959347_94fa3849",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +130,54 @@
     },
     {
       "key": {
+        "uuid": "785a6538_84d81041",
+        "filename": "src/trace_processor/filtered_row_index.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-04T13:41:03Z",
+      "side": 1,
+      "message": "Added a comment in the header.",
+      "parentUuid": "5161e875_03f1b01a",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d23de28_fda37758",
+        "filename": "src/trace_processor/filtered_row_index.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-04T13:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09d6df88_e004a30c",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82f2e77c_473f5ab3",
         "filename": "src/trace_processor/filtered_row_index.cc",
         "patchSetId": 7
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "479333a5_0a872d03",
+        "filename": "src/trace_processor/filtered_row_index.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-04T13:41:03Z",
+      "side": 1,
+      "message": "Nice catch thanks!",
+      "parentUuid": "82f2e77c_473f5ab3",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55b2adf3_604a5d9c",
         "filename": "src/trace_processor/filtered_row_index.h",
         "patchSetId": 7
@@ -131,6 +245,30 @@
       "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f6f40f2_c61d8242",
+        "filename": "src/trace_processor/filtered_row_index.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-04T13:41:03Z",
+      "side": 1,
+      "message": "No they can pass anything in. We should be defensive against that in the code.",
+      "parentUuid": "55b2adf3_604a5d9c",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "ad10ae54ce9398c21f80c06f46caebea9aa21df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
