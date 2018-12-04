@@ -28,6 +28,8 @@
 #include "perfetto/tracing/core/trace_config.h"
 #include "perfetto/tracing/core/trace_packet.h"
 #include "src/base/test/test_task_runner.h"
+#include "src/traced/probes/ftrace/ftrace_controller.h"
+#include "src/traced/probes/ftrace/ftrace_procfs.h"
 #include "src/tracing/ipc/default_socket.h"
 #include "test/task_runner_thread.h"
 #include "test/task_runner_thread_delegates.h"
@@ -38,6 +40,19 @@
 
 namespace perfetto {
 
+namespace {
+
+// TODO(primiano): refactor this, it's copy/pasted in three places now.
+std::string GetFtracePath() {
+  size_t i = 0;
+  while (!FtraceProcfs::Create(FtraceController::kTracingPaths[i])) {
+    i++;
+  }
+  return std::string(FtraceController::kTracingPaths[i]);
+}
+
+}  // namespace
+
 // If we're building on Android and starting the daemons ourselves,
 // create the sockets in a world-writable location.
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) && \
@@ -47,14 +62,14 @@ namespace perfetto {
 #define TEST_PRODUCER_SOCK_NAME ::perfetto::GetProducerSocket()
 #endif
 
-// TODO(b/73453011): reenable this on more platforms (including standalone
-// Android).
+// TODO(b/73453011): reenable on more platforms (including standalone Android).
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-#define MAYBE_TestFtraceProducer TestFtraceProducer
+#define TreeHuggerOnly(x) x
 #else
-#define MAYBE_TestFtraceProducer DISABLED_TestFtraceProducer
+#define TreeHuggerOnly(x) DISABLED_##x
 #endif
-TEST(PerfettoTest, MAYBE_TestFtraceProducer) {
+
+TEST(PerfettoTest, TreeHuggerOnly(TestFtraceProducer)) {
   base::TestTaskRunner task_runner;
 
   TestHelper helper(&task_runner);
@@ -97,14 +112,57 @@ TEST(PerfettoTest, MAYBE_TestFtraceProducer) {
   }
 }
 
-// TODO(b/73453011): reenable this on more platforms (including standalone
-// Android).
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-#define MAYBE_TestBatteryTracing TestBatteryTracing
-#else
-#define MAYBE_TestBatteryTracing DISABLED_TestBatteryTracing
+TEST(PerfettoTest, TreeHuggerOnly(TestFtraceFlush)) {
+  base::TestTaskRunner task_runner;
+
+  TestHelper helper(&task_runner);
+  helper.StartServiceIfRequired();
+
+#if PERFETTO_BUILDFLAG(PERFETTO_START_DAEMONS)
+  TaskRunnerThread producer_thread("perfetto.prd");
+  producer_thread.Start(std::unique_ptr<ProbesProducerDelegate>(
+      new ProbesProducerDelegate(TEST_PRODUCER_SOCK_NAME)));
 #endif
-TEST(PerfettoTest, MAYBE_TestBatteryTracing) {
+
+  helper.ConnectConsumer();
+  helper.WaitForConsumerConnect();
+
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(1024);
+  trace_config.set_duration_ms(3000);
+
+  auto* ds_config = trace_config.add_data_sources()->mutable_config();
+  ds_config->set_name("linux.ftrace");
+  ds_config->set_target_buffer(0);
+
+  auto* ftrace_config = ds_config->mutable_ftrace_config();
+  *ftrace_config->add_ftrace_events() = "print";
+
+  helper.StartTracing(trace_config);
+
+  auto ftrace_procfs = FtraceProcfs::Create(GetFtracePath());
+  while (!ftrace_procfs->IsTracingEnabled()) {
+    usleep(10000);
+  }
+  const char kMarker[] = "just_one_event";
+  EXPECT_TRUE(ftrace_procfs->WriteTraceMarker(kMarker));
+  helper.WaitForTracingDisabled();
+
+  helper.ReadData();
+  helper.WaitForReadData();
+
+  int marker_found = 0;
+  for (const auto& packet : helper.trace()) {
+    for (int i = 0; i < packet.ftrace_events().event_size(); i++) {
+      const auto& ev = packet.ftrace_events().event(i);
+      if (ev.has_print() && ev.print().buf().find(kMarker) != std::string::npos)
+        marker_found++;
+    }
+  }
+  ASSERT_EQ(marker_found, 1);
+}
+
+TEST(PerfettoTest, TreeHuggerOnly(TestBatteryTracing)) {
   base::TestTaskRunner task_runner;
 
   TestHelper helper(&task_runner);
