@@ -70,6 +70,30 @@
       "revId": "e8c8f811918b3273a37353210f3b7997e4f7c6be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1e95a23_e75d6121",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-04T17:21:14Z",
+      "side": 1,
+      "message": "Yep, exactly that.",
+      "parentUuid": "2ddb7c9c_00257dff",
+      "range": {
+        "startLine": 300,
+        "startChar": 6,
+        "endLine": 300,
+        "endChar": 15
+      },
+      "revId": "e8c8f811918b3273a37353210f3b7997e4f7c6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
