@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0949bf0b_223f10b9",
+        "filename": "src/trace_processor/filtered_row_index.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T17:02:06Z",
+      "side": 1,
+      "message": "discussed offline: think we can remove this",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "a5de369a571e578bd45d664a0c6f4826dba0bb35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f704c162_5759f7c6",
+        "filename": "src/trace_processor/filtered_row_index.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T17:02:06Z",
+      "side": 1,
+      "message": "discussed offline: we still need this for the sorting case",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "a5de369a571e578bd45d664a0c6f4826dba0bb35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94327817_60026f4a",
+        "filename": "src/trace_processor/filtered_row_index.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T17:02:06Z",
+      "side": 1,
+      "message": "discussed offline: think we can kill these",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 64
+      },
+      "revId": "a5de369a571e578bd45d664a0c6f4826dba0bb35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b73c7a83_f5c0f0d5",
+        "filename": "src/trace_processor/table_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T17:02:06Z",
+      "side": 1,
+      "message": "discussed offline: this becomes index.(To/Take)RowVector()",
+      "range": {
+        "startLine": 109,
+        "startChar": 44,
+        "endLine": 109,
+        "endChar": 57
+      },
+      "revId": "a5de369a571e578bd45d664a0c6f4826dba0bb35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccede770_77c75d72",
+        "filename": "src/trace_processor/table_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T17:02:06Z",
+      "side": 1,
+      "message": "discussed offline: these become index.ToRowIterator()",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 5
+      },
+      "revId": "a5de369a571e578bd45d664a0c6f4826dba0bb35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
