@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "018104d2_cdf8e0df",
+        "filename": "src/tracing/core/trace_writer_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-05T23:34:34Z",
+      "side": 1,
+      "message": "std::string large_string(chunk_size, \u0027x\u0027)",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 55
+      },
+      "revId": "102f752c5127419dbbfe416c586f0b80e1a39973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
