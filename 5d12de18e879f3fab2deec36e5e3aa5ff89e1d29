@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "351142a9_d5ad482d",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T14:48:24Z",
+      "side": 1,
+      "message": "Can you do:\n\nstd::tie(callstack_allocations_it, inserted) \u003d callstack_allocations_.emplace(node, node);\nif (inserted)\n  GlobalCallstackTrie::IncrementNode(node);\nallocations_.emplace(\n    address,\n    Allocation(size, sequence_number, \u0026(callstack_allocations_it-\u003esecond)));\n\ninstead?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "5d12de18e879f3fab2deec36e5e3aa5ff89e1d29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c54cef2_92efd8be",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T14:48:24Z",
+      "side": 1,
+      "message": "- If you miss allocations (because of starting late) can you end up with more frees than allocations here?\n- Don\u0027t you want to be stricter here? If you see\n  3x alloc foo\n  3x free foo\nand therefore put this in the dead_callstack_allocations_ then next Dump see\n  6x alloc foo\n  6x free foo\nDon\u0027t you not want to erase here?",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 131,
+        "endChar": 50
+      },
+      "revId": "5d12de18e879f3fab2deec36e5e3aa5ff89e1d29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bffc2bf5_a1872c42",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T14:48:24Z",
+      "side": 1,
+      "message": "dito here w.r.t. alloc/free count",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 51
+      },
+      "revId": "5d12de18e879f3fab2deec36e5e3aa5ff89e1d29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28087f2a_14c0c65f",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T14:48:24Z",
+      "side": 1,
+      "message": "bookkeeping?",
+      "range": {
+        "startLine": 32,
+        "startChar": 35,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "5d12de18e879f3fab2deec36e5e3aa5ff89e1d29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f237a7fa_ce4e6390",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T14:48:24Z",
+      "side": 1,
+      "message": "This seems pretty subtle, the code that new\u0027s this class must remember to Inc node but Dec happens in destructor. Could inc happen in constructor or dec happen elsewhere?",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 49
+      },
+      "revId": "5d12de18e879f3fab2deec36e5e3aa5ff89e1d29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
