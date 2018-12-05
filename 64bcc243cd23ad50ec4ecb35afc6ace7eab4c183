@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f93435a_bfd79bcb",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-05T13:38:37Z",
+      "side": 1,
+      "message": "This also needs an update in src/profiling/memory/README.md and tools/heap_profile.\n\nI can also do that.",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "64bcc243cd23ad50ec4ecb35afc6ace7eab4c183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
