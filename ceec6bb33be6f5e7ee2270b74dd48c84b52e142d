@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd17898d_6be6a7e7",
+        "filename": "src/trace_processor/filtered_row_index.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T11:28:34Z",
+      "side": 1,
+      "message": "Ah, this makes a lot of sense. I didn\u0027t realized you had this in mind, this makes the all()/backing_rowvector() a bit awkward,\nlet\u0027s discuss the best way to make this neat in person/over hangouts.",
+      "revId": "ceec6bb33be6f5e7ee2270b74dd48c84b52e142d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
