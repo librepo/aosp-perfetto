@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed067b22_bf4e2577",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-05T17:36:55Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "c6622d1f_ce76429a",
+      "range": {
+        "startLine": 151,
+        "startChar": 25,
+        "endLine": 151,
+        "endChar": 38
+      },
+      "revId": "086ecc53f39a0db01360d93debf002dd6178d624",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "747d9397_0313d1fa",
         "filename": "src/trace_processor/sqlite_utils.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "086ecc53f39a0db01360d93debf002dd6178d624",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3daebd42_73ef311b",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-05T17:36:55Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "747d9397_0313d1fa",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 36
+      },
+      "revId": "086ecc53f39a0db01360d93debf002dd6178d624",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
