@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6622d1f_ce76429a",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T17:33:12Z",
+      "side": 1,
+      "message": "nit: arg.type \u003d\u003d type_ ? arg.int_value : arg.int_value\n\nwould avoid a bit of verbosity but ether way is fine.",
+      "range": {
+        "startLine": 151,
+        "startChar": 25,
+        "endLine": 151,
+        "endChar": 38
+      },
+      "revId": "086ecc53f39a0db01360d93debf002dd6178d624",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "747d9397_0313d1fa",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-05T17:33:12Z",
+      "side": 1,
+      "message": "I thought EQ had different behavior to IS? w.r.t. nulls\n\n[1]: https://www.sqlite.org/lang_expr.html",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 36
+      },
+      "revId": "086ecc53f39a0db01360d93debf002dd6178d624",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
