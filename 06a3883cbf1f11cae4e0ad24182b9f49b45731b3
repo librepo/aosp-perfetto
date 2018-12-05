@@ -16,6 +16,24 @@
       "revId": "06a3883cbf1f11cae4e0ad24182b9f49b45731b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d81886_81fd8572",
+        "filename": "src/trace_processor/storage_columns.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-05T13:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f02c56a8_347eb218",
+      "revId": "06a3883cbf1f11cae4e0ad24182b9f49b45731b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
