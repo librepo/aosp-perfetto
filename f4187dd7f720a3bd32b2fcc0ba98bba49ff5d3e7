@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5d59765e_d48a55b1",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-05T11:35:42Z",
+      "side": 1,
+      "message": "Done, I believe :)",
+      "parentUuid": "d3acea32_93668338",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "f4187dd7f720a3bd32b2fcc0ba98bba49ff5d3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4365c78_f4a50c6c",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f4187dd7f720a3bd32b2fcc0ba98bba49ff5d3e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c20a04c_4f4e5ff5",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-05T11:35:42Z",
+      "side": 1,
+      "message": "Alright, feel free to compare patch set 3 (weak ref in |this|) vs 4 (GetWeakPtr on any thread). \n\nFor the latter, I decided to pass a ref to the ThreadChecker to the created weak_ptr, because it shouldn\u0027t be dereferenced on a \"bad\" thread, AFAICT.\n\nWDYT?",
+      "parentUuid": "e4365c78_f4a50c6c",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 50
+      },
+      "revId": "f4187dd7f720a3bd32b2fcc0ba98bba49ff5d3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "30afeca8_44dd0101",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-05T11:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d459159_31449a77",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 50
+      },
+      "revId": "f4187dd7f720a3bd32b2fcc0ba98bba49ff5d3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52e73343_ccecebe7",
         "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "f4187dd7f720a3bd32b2fcc0ba98bba49ff5d3e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ebfa2de_b7151f8f",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-05T11:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52e73343_ccecebe7",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 31
+      },
+      "revId": "f4187dd7f720a3bd32b2fcc0ba98bba49ff5d3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
