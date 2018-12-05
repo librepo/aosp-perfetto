@@ -23,11 +23,11 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
+using ::testing::ElementsAre;
+
 TEST(FilteredRowIndexUnittest, Noop) {
-  FilteredRowIndex index(1, 13);
-  ASSERT_TRUE(index.all_set());
-  ASSERT_EQ(index.start_row(), 1);
-  ASSERT_EQ(index.end_row(), 13);
+  FilteredRowIndex index(1, 4);
+  ASSERT_THAT(index.ToRowVector(), ElementsAre(1, 2, 3));
 }
 
 TEST(FilteredRowIndexUnittest, FilterAllRows) {
@@ -37,15 +37,7 @@ TEST(FilteredRowIndexUnittest, FilterAllRows) {
     in_bound_indices = in_bound_indices && row >= 1 && row < 5;
     return row == 2 || row == 3;
   });
-  ASSERT_TRUE(in_bound_indices);
-  ASSERT_FALSE(index.all_set());
-
-  auto f = index.TakeBitvector();
-  ASSERT_EQ(f.size(), 4);
-  ASSERT_FALSE(f[0]);
-  ASSERT_TRUE(f[1]);
-  ASSERT_TRUE(f[2]);
-  ASSERT_FALSE(f[3]);
+  ASSERT_THAT(index.ToRowVector(), ElementsAre(2, 3));
 }
 
 TEST(FilteredRowIndexUnittest, FilterBitvectorTwice) {
@@ -57,43 +49,34 @@ TEST(FilteredRowIndexUnittest, FilterBitvectorTwice) {
     return row == 2;
   });
   ASSERT_TRUE(in_bound_indices);
-  ASSERT_FALSE(index.all_set());
-
-  auto f = index.TakeBitvector();
-  ASSERT_EQ(f.size(), 4);
-  ASSERT_FALSE(f[0]);
-  ASSERT_TRUE(f[1]);
-  ASSERT_FALSE(f[2]);
-  ASSERT_FALSE(f[3]);
+  ASSERT_THAT(index.ToRowVector(), ElementsAre(2));
 }
 
-TEST(FilteredRowUnittest, SetAllRows) {
-  FilteredRowIndex index(1, 5);
-  index.IntersectRows({2, 3});
-
-  ASSERT_FALSE(index.all_set());
-
-  auto f = index.TakeBitvector();
-  ASSERT_EQ(f.size(), 4);
-  ASSERT_FALSE(f[0]);
-  ASSERT_TRUE(f[1]);
-  ASSERT_TRUE(f[2]);
-  ASSERT_FALSE(f[3]);
-}
-
-TEST(FilteredRowUnittest, SetBitvectorRows) {
+TEST(FilteredRowIndexUnittest, FilterBitvectorRowVector) {
   FilteredRowIndex index(1, 5);
   index.FilterRows([](uint32_t row) { return row == 2 || row == 3; });
   index.IntersectRows({0, 2, 4, 5, 10});
+  ASSERT_THAT(index.ToRowVector(), ElementsAre(2));
+}
 
-  ASSERT_FALSE(index.all_set());
+TEST(FilteredRowIndexUnittest, FilterRowVectorBitvector) {
+  FilteredRowIndex index(1, 5);
+  index.IntersectRows({0, 2, 4, 5, 10});
+  index.FilterRows([](uint32_t row) { return row == 2 || row == 3; });
+  ASSERT_THAT(index.ToRowVector(), ElementsAre(2));
+}
 
-  auto f = index.TakeBitvector();
-  ASSERT_EQ(f.size(), 4);
-  ASSERT_FALSE(f[0]);
-  ASSERT_TRUE(f[1]);
-  ASSERT_FALSE(f[2]);
-  ASSERT_FALSE(f[3]);
+TEST(FilteredRowIndexUnittest, FilterRowvector) {
+  FilteredRowIndex index(1, 5);
+  index.IntersectRows({0, 2, 4, 5, 10});
+  ASSERT_THAT(index.ToRowVector(), ElementsAre(2, 4));
+}
+
+TEST(FilteredRowIndexUnittest, FilterRowvectorTwice) {
+  FilteredRowIndex index(1, 5);
+  index.IntersectRows({0, 2, 4, 5, 10});
+  index.IntersectRows({4});
+  ASSERT_THAT(index.ToRowVector(), ElementsAre(4));
 }
 
 }  // namespace
