@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f1cbaf07_240cd2ef",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-06T11:54:24Z",
+      "side": 1,
+      "message": "Summary of offline discussion:\n\nwe cannot just do emplace because \"The element may be constructed even if there already is an element with the key in the container, in which case the newly constructed element will be destroyed immediately.\"\n\nWe want try_emplace, but that is C++17.",
+      "parentUuid": "351142a9_d5ad482d",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "5d12de18e879f3fab2deec36e5e3aa5ff89e1d29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c54cef2_92efd8be",
         "filename": "src/profiling/memory/bookkeeping.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "5d12de18e879f3fab2deec36e5e3aa5ff89e1d29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27e840ac_2700adb1",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-06T11:54:24Z",
+      "side": 1,
+      "message": "1. No, I won\u0027t. Frees are only recorded if there is a corresponding malloc, otherwise we cannot possibly know the callstack.\n2. Done.",
+      "parentUuid": "5c54cef2_92efd8be",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 131,
+        "endChar": 50
+      },
+      "revId": "5d12de18e879f3fab2deec36e5e3aa5ff89e1d29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f20aa59c_e0d294c4",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-06T11:54:24Z",
+      "side": 1,
+      "message": "Why do I need this here too? This only happens in Dumps. That means we always have at least one dump that includes that state, and remove the allocation in case it did not change until the next one.",
+      "parentUuid": "bffc2bf5_a1872c42",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 51
+      },
+      "revId": "5d12de18e879f3fab2deec36e5e3aa5ff89e1d29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28087f2a_14c0c65f",
         "filename": "src/profiling/memory/bookkeeping.h",
         "patchSetId": 10
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f06652ca_0ce3b6e6",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-06T11:54:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28087f2a_14c0c65f",
+      "range": {
+        "startLine": 32,
+        "startChar": 35,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "5d12de18e879f3fab2deec36e5e3aa5ff89e1d29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f237a7fa_ce4e6390",
         "filename": "src/profiling/memory/bookkeeping.h",
         "patchSetId": 10
@@ -114,6 +210,30 @@
       "revId": "5d12de18e879f3fab2deec36e5e3aa5ff89e1d29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "946309f8_564fe040",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-06T11:54:24Z",
+      "side": 1,
+      "message": "DecrementNode / IncrementNode walks the tree down to the root node. I am not sure we want to  do that unnecessarily.",
+      "parentUuid": "f237a7fa_ce4e6390",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 49
+      },
+      "revId": "5d12de18e879f3fab2deec36e5e3aa5ff89e1d29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
