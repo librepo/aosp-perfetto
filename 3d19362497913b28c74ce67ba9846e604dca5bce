@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adb1de4a_03ec611a",
+        "filename": "src/profiling/memory/interner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-06T13:32:24Z",
+      "side": 1,
+      "message": "non-actionable: I can see the use in the public type alias, but is there any particular pattern where it is/isn\u0027t used within this file? (uint64_t spelled out for explicitness?)",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "3d19362497913b28c74ce67ba9846e604dca5bce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3967e20_9dd2501b",
+        "filename": "src/profiling/memory/interner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-06T13:32:24Z",
+      "side": 1,
+      "message": "Consider adding a comment that this class is \"thread compatible\" (or thread unsafe, if we don\u0027t want to complicate the impl beyond single-threaded use).",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "3d19362497913b28c74ce67ba9846e604dca5bce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
