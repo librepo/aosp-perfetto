@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a0ba007_e2c7fbed",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-06T16:31:35Z",
+      "side": 1,
+      "message": "This currently fails because we skip directly from chunk kMaxChunkID - 1 to chunk 2, instead of waiting for chunk kMaxChunkID and chunk 1. Sounded like we need to keep track of the last read chunk too. Will look into it tomorrow morning.",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 39
+      },
+      "revId": "8e434a7430c7c78ad99984296d4932e9ca1e7553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
