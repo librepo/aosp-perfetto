@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bc450ca_8798b27a",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-06T10:41:19Z",
+      "side": 1,
+      "message": "should this be a separate target, so the ninja ui doesn\u0027t get slower?",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "f812d2f13a766698aff85ebca3f6bec0da712932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881d3674_f6bd056a",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-06T10:41:19Z",
+      "side": 1,
+      "message": "I think this shoudl go just under query.html, without query/ ?",
+      "range": {
+        "startLine": 308,
+        "startChar": 13,
+        "endLine": 308,
+        "endChar": 29
+      },
+      "revId": "f812d2f13a766698aff85ebca3f6bec0da712932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
