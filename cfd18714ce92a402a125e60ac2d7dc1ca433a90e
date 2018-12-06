@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d74d0a12_05dbfe2d",
+        "filename": "tools/heap_profile",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-06T15:43:00Z",
+      "side": 1,
+      "message": "makes sense to omit this work redundant if the arg is true?",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 37
+      },
+      "revId": "cfd18714ce92a402a125e60ac2d7dc1ca433a90e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
