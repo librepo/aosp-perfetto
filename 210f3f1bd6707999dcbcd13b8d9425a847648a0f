@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "532bee96_393041e9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-06T10:17:12Z",
+      "side": 1,
+      "message": "can you make this an ELOG + PERFETTO_DCHECK(false) ?\nIf this happens we need some strong message as we\u0027ll start dropping data.",
+      "range": {
+        "startLine": 1136,
+        "startChar": 13,
+        "endLine": 1136,
+        "endChar": 17
+      },
+      "revId": "210f3f1bd6707999dcbcd13b8d9425a847648a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91f8a871_66aeb818",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-06T10:17:12Z",
+      "side": 1,
+      "message": "femto-optimization, but I\u0027d leave producer_id_trusted unless there is some functional difference.\nproducer_id_trusted will be in a register already because it\u0027s an input arg, while producer-\u003eid_ will likely take another mov, as I assume the compiler can\u0027t easily tell that the two are the same",
+      "range": {
+        "startLine": 1152,
+        "startChar": 26,
+        "endLine": 1152,
+        "endChar": 39
+      },
+      "revId": "210f3f1bd6707999dcbcd13b8d9425a847648a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "036e6b0d_805b6f2d",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-06T10:17:12Z",
+      "side": 1,
+      "message": "maybe move to the header as an inline, give how trivial it is, and lower it -\u003e is_allowed_target_buffer()",
+      "range": {
+        "startLine": 1699,
+        "startChar": 0,
+        "endLine": 1702,
+        "endChar": 1
+      },
+      "revId": "210f3f1bd6707999dcbcd13b8d9425a847648a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
