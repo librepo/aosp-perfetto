@@ -70,6 +70,30 @@
       "revId": "cfd18714ce92a402a125e60ac2d7dc1ca433a90e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b58039eb_abd84594",
+        "filename": "tools/heap_profile",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-06T15:54:13Z",
+      "side": 1,
+      "message": "Can\u0027t the exit handler registration be conditional? If it can, then all three lines could be within the same |if| condition, right?",
+      "parentUuid": "4ac2ef9d_ac470f61",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 37
+      },
+      "revId": "cfd18714ce92a402a125e60ac2d7dc1ca433a90e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
