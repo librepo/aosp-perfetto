@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf077bca_cb9e7c30",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T16:53:53Z",
+      "side": 1,
+      "message": "nit: Think we actually want a int64_t as the result of all calls from decoder.FindIntField now, lets change that and remove this cast",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "cdf50780307711e132c8993fffa413b06358ed08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6bf0853_328c2c2b",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T16:53:53Z",
+      "side": 1,
+      "message": "dito here",
+      "range": {
+        "startLine": 244,
+        "startChar": 19,
+        "endLine": 244,
+        "endChar": 40
+      },
+      "revId": "cdf50780307711e132c8993fffa413b06358ed08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99ed82ff_d452e8a9",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T16:53:53Z",
+      "side": 1,
+      "message": "dito here",
+      "range": {
+        "startLine": 248,
+        "startChar": 38,
+        "endLine": 248,
+        "endChar": 59
+      },
+      "revId": "cdf50780307711e132c8993fffa413b06358ed08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "179a5c5c_51fa6aa0",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T16:53:53Z",
+      "side": 1,
+      "message": "nit: I would either make cfg.window_size_ns also int64_t xor adjust TraceSorter to take int64_t and CHECK window_size \u003e 0",
+      "range": {
+        "startLine": 115,
+        "startChar": 22,
+        "endLine": 115,
+        "endChar": 43
+      },
+      "revId": "cdf50780307711e132c8993fffa413b06358ed08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "192c16a3_eeb1eb29",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T16:53:53Z",
+      "side": 1,
+      "message": "nit: I might cast in RecordQueryBegin",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 174,
+        "endChar": 32
+      },
+      "revId": "cdf50780307711e132c8993fffa413b06358ed08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

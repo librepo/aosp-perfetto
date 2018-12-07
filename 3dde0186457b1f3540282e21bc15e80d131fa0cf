@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf95349a_bb172365",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T16:53:53Z",
+      "side": 0,
+      "message": "nit: Add a comment telling future people to never add back uint64_t here.",
+      "revId": "3dde0186457b1f3540282e21bc15e80d131fa0cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
