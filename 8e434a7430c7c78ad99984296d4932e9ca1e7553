@@ -22,6 +22,30 @@
       "revId": "8e434a7430c7c78ad99984296d4932e9ca1e7553",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce3e95bf_7f9737a6",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-07T11:08:02Z",
+      "side": 1,
+      "message": "Done. Some tests needed fixing due to the new logic, too.",
+      "parentUuid": "5a0ba007_e2c7fbed",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 39
+      },
+      "revId": "8e434a7430c7c78ad99984296d4932e9ca1e7553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
