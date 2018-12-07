@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efeccc9d_89d588dd",
+        "filename": "gn/standalone/sanitizers/vars.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T15:53:46Z",
+      "side": 1,
+      "message": "nit: could have asserts for this (both that link_fuzzer must be set if (is_fuzzer \u0026\u0026 !use_libfuzzer) and that it must not be set otherwise",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "f1d86f6e9754a938ad95a030978e8dafb83d25f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a70fc3aa_475fff3d",
+        "filename": "infra/oss-fuzz/build_fuzzers",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T15:53:46Z",
+      "side": 1,
+      "message": "set -ex",
+      "revId": "f1d86f6e9754a938ad95a030978e8dafb83d25f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9746b2c9_73e3bcf5",
+        "filename": "infra/oss-fuzz/build_fuzzers",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T15:53:46Z",
+      "side": 1,
+      "message": "nit: bit more readable as:\n\nGN_ARGS\u003d\"is_clang\u003dtrue \\\nis_debug\u003dtrue\"\n\ntools/gn gen out/foo --args\u003d\"$GN_ARGS\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 276
+      },
+      "revId": "f1d86f6e9754a938ad95a030978e8dafb83d25f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60960d4d_ccc11029",
+        "filename": "tools/run_all_fuzzers",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T15:53:46Z",
+      "side": 1,
+      "message": "nit:\ntools/gn gen \"$OUTDIR\"\nEDITOR\u003dtrue tools/gn args \"$OUTDIR\" \\\n\nto:\ntools/gn args \"$OUTDIR\" \\",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "f1d86f6e9754a938ad95a030978e8dafb83d25f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
