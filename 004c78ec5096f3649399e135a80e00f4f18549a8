@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7202b30a_d1220edd",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T14:20:28Z",
+      "side": 1,
+      "message": "You should not look at the config again here, it\u0027s the same as in the call to SetupDataSource.",
+      "revId": "004c78ec5096f3649399e135a80e00f4f18549a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b295411_47f02620",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T14:20:28Z",
+      "side": 1,
+      "message": "I feel like this should probably happen in Setup since it is likely to be quite slow",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 0
+      },
+      "revId": "004c78ec5096f3649399e135a80e00f4f18549a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3536fd7_b896b105",
+        "filename": "src/profiling/memory/socket_listener.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T14:20:28Z",
+      "side": 1,
+      "message": "nit:\nif (connected)\n  return;\n// ... code",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 19
+      },
+      "revId": "004c78ec5096f3649399e135a80e00f4f18549a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eed72475_e162bd9b",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T14:20:28Z",
+      "side": 1,
+      "message": "The logic for this is a bit spread out, there are three checks for .all() spread over two functions.",
+      "revId": "ee84141dada17a114686284b890d9a5f7b15418d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d76c104a_9058f48e",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T14:20:28Z",
+      "side": 1,
+      "message": "It is not clear whether part of the contact of process_set_spec is that you either fill .all xor  pids/cmdlines. I would either just always set all three or make it impossible to construct an incorrect process_set_spec",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 3
+      },
+      "revId": "ee84141dada17a114686284b890d9a5f7b15418d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6305bd03_5ce3dde4",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T14:20:28Z",
+      "side": 1,
+      "message": "Should maybe be a set to avoid signalling the same pid more than once.",
+      "range": {
+        "startLine": 270,
+        "startChar": 7,
+        "endLine": 270,
+        "endChar": 13
+      },
+      "revId": "ee84141dada17a114686284b890d9a5f7b15418d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d38eb0ae_a8594c26",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T14:20:28Z",
+      "side": 1,
+      "message": "Tempted to say this should just log then do everything, it should make a behavior difference and will make the code a lot less nested:\n \nif (heapprofd_config.all() \u0026\u0026 !heapprofd_config.pid().empty())\n  PERFETTO_ELOG(\"No point setting all and pid\");\nif (heapprofd_config.all() \u0026\u0026 !heapprofd_config.process_cmdline().empty())\n  PERFETTO_ELOG(\"No point setting all and process_cmdline\");\n\nif (heapprofd_config.all()) {\n  FindAllProfilablePids(\u0026pids);\nFindPidsForCmdlines(heapprofd_config.process_cmdline(), \u0026pids);\nfor (uint64_t pid : heapprofd_config.pid())\n  pids.emplace_back(static_cast\u003cpid_t\u003e(pid));",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 40
+      },
+      "revId": "ee84141dada17a114686284b890d9a5f7b15418d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b322e534_11c8a132",
+        "filename": "src/profiling/memory/socket_listener.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-07T14:20:28Z",
+      "side": 1,
+      "message": "Should this ensure cfg.interval is set to non-zero by setting some kind of default value? or does the client handle cfg.interval correctly.",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "ee84141dada17a114686284b890d9a5f7b15418d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
