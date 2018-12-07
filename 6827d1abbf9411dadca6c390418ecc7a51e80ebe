@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42978c1f_52f6b6c6",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-07T01:08:45Z",
+      "side": 1,
+      "message": "I think these are too late.\nSay that you get 5 nulls and then a non-null (42) at row 6.\n\nNULL, NULL, NULL, NULL, NULL, 42\n\nUntil this point you pushed:\n- 5 true in is_nulls\n- 1 \"42\" in long_values (in the same iteration, just few instants before)\nNow you are going to push 5 0s to match the 5 nulls, but the order now is wrong, because you\u0027ll have\n\n5,0,0,0,0\nwhile instead you should have\n0,0,0,0,5",
+      "range": {
+        "startLine": 232,
+        "startChar": 12,
+        "endLine": 232,
+        "endChar": 41
+      },
+      "revId": "6827d1abbf9411dadca6c390418ecc7a51e80ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
