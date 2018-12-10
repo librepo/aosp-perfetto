@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "911d333b_f29dff06",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-10T16:33:30Z",
+      "side": 1,
+      "message": "Do I understand correctly that at this point val is never null?\n(If it was null we would be in one of the cases above)",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 7
+      },
+      "revId": "73c073a99c27f166ca8d20034e88b44ff2354e3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24f13856_a616eedf",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-10T16:33:30Z",
+      "side": 1,
+      "message": "nit: PERFETTO_FATAL(\"for gcc\")",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 28
+      },
+      "revId": "73c073a99c27f166ca8d20034e88b44ff2354e3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
