@@ -46,6 +46,30 @@
       "revId": "05647e1acd4dd8b56be5133d91f7d08ac51f9ccf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a927c27e_b2885a19",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-10T11:40:51Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "caaa3e5d_a3978b2f",
+      "range": {
+        "startLine": 83,
+        "startChar": 31,
+        "endLine": 83,
+        "endChar": 37
+      },
+      "revId": "05647e1acd4dd8b56be5133d91f7d08ac51f9ccf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
