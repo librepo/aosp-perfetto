@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "307eb119_3500a05d",
+        "filename": "src/traced/probes/ftrace/test/cpu_reader_support.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-10T21:15:41Z",
+      "side": 1,
+      "message": "note: at first it looks like there\u0027s a bug due to returning the stack var (buf), but the copy-construction into the return type makes it safe. Consider making the copy construction more explicit.\n\n(optional: maybe this could also be in general an std::string -\u003e reserve() -\u003e pass data() as the buffer -\u003e truncate \u0026 return string.)",
+      "range": {
+        "startLine": 45,
+        "startChar": 9,
+        "endLine": 45,
+        "endChar": 12
+      },
+      "revId": "7683b2c4e42b5587b846471351edc4c73697b7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
