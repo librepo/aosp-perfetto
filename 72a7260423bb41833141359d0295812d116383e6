@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3bb01f7_e998158f",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "If you want to rename this, I\u0027d probably call this ProtoWireType, as this is the type of the wire format.",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c5db69_58eff56d",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "and these should become kProtoWireVarInt, kProtoWireFixed64 ...\nOr alternatively you can make this an \"enum class\" (As opposite to just enum) so you can just name these kVarInt, kFixed64...",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f264df9b_49f5bf6a",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "- IMHO this should be named ProtoSchemaType, so the difference between the two is clearer\n- Add some comments (both here and to the above) to explain the difference between the two.\n- Can you use the same enum values of protobuf/src/google/protobuf/type.proto ( TYPE_DOUBLE, ...), so we stay consistent with that meta-schema?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a158049_4d1214c4",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "as above, either name these kProtoSchemaFloat etc, or use an enum class and name these kFloat ...",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a01f6b8_7afc2c37",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "just DCHECK(false) is fine",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21d4f5c0_fe81301f",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "Hmm rfind does way more than endswith, and can be surprisingly expensive.\nWIthout looking at the implementation, I expect that the cost of EndsWith doesn\u0027t depend on the size of the string. E.g. EndsWith(10MB_string, \"foo\") will take quite some time, which I wouldn\u0027t expect from a function called EndsWith.\n\nIMHO this should be something like:\n\n if (suffix.size() \u003e str.size())\n    return false;\n  return str.compare(str.size() - search_for.size(), search_for.size(), seearch_for);\n\nbut plz double check it, didn\u0027t think too close to the bounds",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 57
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d3dfb6_fb236b76",
+        "filename": "src/trace_processor/ftrace_descriptors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "namespace trace_processor",
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f542cd43_b20d1591",
+        "filename": "src/trace_processor/ftrace_descriptors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "wrap this into namespace {}\n\nThere should be no need of static vars in c++",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e0f68e_e162ccf0",
+        "filename": "src/trace_processor/ftrace_descriptors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "+Get",
+      "range": {
+        "startLine": 3182,
+        "startChar": 7,
+        "endLine": 3182,
+        "endChar": 8
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d7599a9_35638dcc",
+        "filename": "src/trace_processor/ftrace_descriptors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "namespace trace_processor { (here and elsewherE)",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535b6682_62b220e3",
+        "filename": "src/trace_processor/ftrace_descriptors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "add a comment explaining:\n- what is this file\n- which problem is solving\n- where this is used\n- the fact that these struct deliberately don\u0027t have a ctor (nor initialized) because they are used to define linker-initialized dicts in the .cc file",
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdb91000_6e5fdd02",
+        "filename": "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "I think if you just add an\nusing namespace protozero::proto_utils\n\nwithin namespace {\n\nyou can avoid the widespread changes.",
+      "range": {
+        "startLine": 101,
+        "startChar": 14,
+        "endLine": 101,
+        "endChar": 30
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a40338c_72bfab24",
+        "filename": "tools/ftrace_proto_gen/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "shouldn\u0027t we also update the presubmit?",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ecaa213_e989405a",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-10T09:47:39Z",
+      "side": 1,
+      "message": "add some comments explaining what this does",
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
