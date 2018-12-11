@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "79312099_b93157ac",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T14:15:48Z",
+      "side": 1,
+      "message": "Ahh right forgot about that.\nAnyhow, I\u0027d leave it as it is, the DCHECK doesn\u0027t prevent anything too bad and the comment seems sufficient",
+      "parentUuid": "1d203c1b_1cedd5df",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 71
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a132569_dd0f2728",
         "filename": "src/tracing/core/trace_writer_impl_unittest.cc",
         "patchSetId": 2
