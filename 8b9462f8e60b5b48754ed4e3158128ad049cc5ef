@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "109011be_d548d95f",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T14:06:58Z",
+      "side": 1,
+      "message": "I think this can be killed at this point.\nMaybe you can consider making the whole selected area darker",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "8b9462f8e60b5b48754ed4e3158128ad049cc5ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
