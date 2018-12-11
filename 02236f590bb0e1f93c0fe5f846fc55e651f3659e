@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97c97b0a_559a3c39",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-11T14:01:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f25a979_7ab1247e",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 2
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "480163bd_d99f7fce",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b8642e4_6d853490",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-11T14:01:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "480163bd_d99f7fce",
+      "range": {
+        "startLine": 141,
+        "startChar": 30,
+        "endLine": 141,
+        "endChar": 50
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c6160f87_43dfe6bb",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-11T14:01:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fb0d4e7_0cebb35d",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 2
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7c0332d_40e1847c",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e5d1c84_87ea6c7d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-11T14:01:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7c0332d_40e1847c",
+      "range": {
+        "startLine": 165,
+        "startChar": 26,
+        "endLine": 165,
+        "endChar": 27
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "91c636a3_614a4f64",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-11T14:01:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a312c837_bea510a6",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a1deb7b_e9725fb3",
         "filename": "src/tracing/core/trace_writer_impl.cc",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d203c1b_1cedd5df",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-11T14:01:48Z",
+      "side": 1,
+      "message": "Whenever you start a new chunk, any completed patches will be sent with the commit of the old chunk. In your example, the new chunk 3 started by the branch above will cause a commit of chunk 2 with the completed patches for chunk 1.\n\nBut I agree it\u0027s hard to follow :) I\u0027ll move the code down a branch and get rid of the DCHECKs, but keep the comment that this should only happen for the first packet of a chunk - my intention here was to clarify that this should happen rarely, i.e. at most once per chunk and not after every packet (an IPC per packet would be pretty bad).",
+      "parentUuid": "8a1deb7b_e9725fb3",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 71
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
