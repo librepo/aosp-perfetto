@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e2658d4_d8ca01c8",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T09:13:32Z",
+      "side": 1,
+      "message": "C++ style guide forbids \"using namspace\" in headers, as that pollutes the namespaces in any transitive #include dependency. So I think you really need to do proto_utils::ProtoWireType::X below as it was doing before",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "600a71d6513d00df2e69c9ae298d4014ac6dd7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e337b1f_ea25662a",
+        "filename": "src/traced/probes/ftrace/event_info_constants.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T09:13:32Z",
+      "side": 1,
+      "message": "namespace-wide \"using\" is forbidden (% tests IIRC) by the style guide.\nJust do using protozero::proto_utils::ProtoSchemaType instead where you whitelist explicit types",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "600a71d6513d00df2e69c9ae298d4014ac6dd7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e81a396d_cfd1619c",
+        "filename": "src/traced/probes/ftrace/event_info_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T09:13:32Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "600a71d6513d00df2e69c9ae298d4014ac6dd7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c13140b1_a6eaa592",
+        "filename": "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T09:13:32Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "600a71d6513d00df2e69c9ae298d4014ac6dd7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
