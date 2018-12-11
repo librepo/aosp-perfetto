@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a34312e_303bc49e",
+        "filename": "src/trace_processor/counters_table.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-11T13:57:20Z",
+      "side": 1,
+      "message": "nit:\n#include \u003cstring\u003e\n#include \u003cdeque\u003e\n#include \u003cmemory\u003e",
+      "revId": "ec4d3e4ecfa0a50777f368281ba5a8fa287dfa4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a33995f5_48dcba39",
+        "filename": "src/trace_processor/storage_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-11T13:57:20Z",
+      "side": 1,
+      "message": "nit: is_desc",
+      "range": {
+        "startLine": 35,
+        "startChar": 23,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "ec4d3e4ecfa0a50777f368281ba5a8fa287dfa4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "037b0534_9eecc915",
+        "filename": "src/trace_processor/storage_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-11T13:57:20Z",
+      "side": 1,
+      "message": "nit: remove {} to match rest of file",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 3
+      },
+      "revId": "ec4d3e4ecfa0a50777f368281ba5a8fa287dfa4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f211ed09_9102e7e8",
+        "filename": "src/trace_processor/storage_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-11T13:57:20Z",
+      "side": 1,
+      "message": "Not for this CL but it seems like a enum (kDescending, kUnordered, kAscending) might be a cleaner API",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 20
+      },
+      "revId": "ec4d3e4ecfa0a50777f368281ba5a8fa287dfa4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

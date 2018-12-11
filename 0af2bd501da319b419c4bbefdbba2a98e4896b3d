@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b63d4c7_bb27efdf",
+        "filename": "src/trace_processor/storage_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-11T13:57:20Z",
+      "side": 1,
+      "message": "if (foo())\n  bar();\n\nstyle to match below",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 3
+      },
+      "revId": "0af2bd501da319b419c4bbefdbba2a98e4896b3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "943f5816_e6da746e",
+        "filename": "src/trace_processor/storage_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-11T13:57:20Z",
+      "side": 1,
+      "message": "#include \u003cvector\u003e\n#include \u003cutility\u003e",
+      "revId": "0af2bd501da319b419c4bbefdbba2a98e4896b3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
