@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a58c9e53_fda20d0f",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-11T20:50:44Z",
+      "side": 1,
+      "message": "Afaiu this is adding 5s+ runtime test to the target (that is sequentially executed)? Is that typical for tests in this build target, or should we shorten the heapprofd test?",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 30
+      },
+      "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee6ef5fe_7c1431ab",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-11T20:50:44Z",
+      "side": 1,
+      "message": "I don\u0027t follow the comment/bug. Afaiu we don\u0027t run the emulator on kokoro CI atm. What do we want here exactly?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 73
+      },
+      "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e170b91_3336a20c",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-11T20:50:44Z",
+      "side": 1,
+      "message": "trybots aren\u0027t liking the macro expansion",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 4
+      },
+      "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f03f72a_5bc6eb24",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-11T20:50:44Z",
+      "side": 1,
+      "message": "for my understanding: this is assuming that the test binary is android, and linked with bionic\u0027s libc (for RT signalling to activate profiling), or am I overlooking how the child starts being profiled on other platforms?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 8
+      },
+      "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb0cb49_e1fc952c",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-11T20:50:44Z",
+      "side": 1,
+      "message": "let\u0027s check for the failure case of fork. Would prefer a clean test failure if for whatever reason fork does fail.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 11
+      },
+      "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddacf281_61e1e9e5",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-11T20:50:44Z",
+      "side": 1,
+      "message": "This assertion is quite weak (\"producer is sending something\"), can we structure the test in a way where we can assert some more structure of the heap dumps?\n\nHowever, if this is relying on posix signalling + malloc-hook-driven profiling client installation in the child, I can see how it\u0027s brittle to assume which allocations we catch/miss.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 61
+      },
+      "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
