@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cd08636_9fb3bdb6",
+        "filename": "src/trace_processor/ftrace_descriptors.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3183,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T21:05:18Z",
+      "side": 1,
+      "message": "Make this a hard CHECK (without D). If something goes wrong we don\u0027t want to start reading some random memory area.",
+      "range": {
+        "startLine": 3183,
+        "startChar": 2,
+        "endLine": 3183,
+        "endChar": 43
+      },
+      "revId": "7f3d0ed5aa56b8b40513b2d948a1b94919b1fd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b91a0fe_42e06825",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T21:05:18Z",
+      "side": 1,
+      "message": "are they guaranteed to be sorted monotonically  by field id?\nIf not sure, I\u0027d do a for loop and keep the std::max to be sure.",
+      "range": {
+        "startLine": 37,
+        "startChar": 35,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "7f3d0ed5aa56b8b40513b2d948a1b94919b1fd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7115a90_e33cbe60",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T21:05:18Z",
+      "side": 1,
+      "message": "nit, stray space",
+      "revId": "7f3d0ed5aa56b8b40513b2d948a1b94919b1fd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c0aa58_1154dc58",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T21:05:18Z",
+      "side": 1,
+      "message": "auto*",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "7f3d0ed5aa56b8b40513b2d948a1b94919b1fd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8cb4f30_28ea2ef1",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T21:05:18Z",
+      "side": 1,
+      "message": "auto*",
+      "range": {
+        "startLine": 75,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 45
+      },
+      "revId": "7f3d0ed5aa56b8b40513b2d948a1b94919b1fd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

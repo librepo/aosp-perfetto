@@ -589,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "24e15e70_a2d592b8",
+        "filename": "tools/ftrace_proto_gen/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T21:05:18Z",
+      "side": 1,
+      "message": "Ahh.\nIn this case can you use the same SHA1 logic hjd@ used in src/perfetto_cmd/perfetto_config.descriptor.h?\nEssentially having a way to tell, at presubmit time, \"you need to re-run tools/...\"",
+      "parentUuid": "1dbdcbde_4a5212c9",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ecaa213_e989405a",
         "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
         "patchSetId": 11
