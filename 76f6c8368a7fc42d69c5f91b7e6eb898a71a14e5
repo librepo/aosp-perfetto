@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7d0f4c5a_3fe86784",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-11T15:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4d5919b_a38d9e30",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 9
+      },
+      "revId": "76f6c8368a7fc42d69c5f91b7e6eb898a71a14e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4dcc58c_934e8ef5",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 8
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "d2d0d4bd_407da929",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-11T15:35:40Z",
+      "side": 1,
+      "message": "Yeah! :D",
+      "parentUuid": "e4dcc58c_934e8ef5",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 48
+      },
+      "revId": "76f6c8368a7fc42d69c5f91b7e6eb898a71a14e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0fc277a_9808d565",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-11T15:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d426355f_5c1135bb",
+      "range": {
+        "startLine": 211,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 3
+      },
+      "revId": "76f6c8368a7fc42d69c5f91b7e6eb898a71a14e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70bff615_055d550c",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "76f6c8368a7fc42d69c5f91b7e6eb898a71a14e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b8de89_098541bd",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-11T15:35:40Z",
+      "side": 1,
+      "message": "Added a TODO. Let\u0027s discuss what we actually want the stats to track here (OOO commits vs OOO scraping vs overriding of chunks etc).",
+      "parentUuid": "70bff615_055d550c",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 3
+      },
+      "revId": "76f6c8368a7fc42d69c5f91b7e6eb898a71a14e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
