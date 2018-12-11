@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e75fbca_eb7d732d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-11T14:12:26Z",
+      "side": 1,
+      "message": "I believe you can do protos::RawQueryResult::ColumnDesc::LONG here (and elsewhere)\nthen you could using protos::RawQueryResult and save some vertical space.",
+      "range": {
+        "startLine": 207,
+        "startChar": 41,
+        "endLine": 207,
+        "endChar": 76
+      },
+      "revId": "5cd7d765eaf1ad939a8e70cedd4d38902a3b02d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d87ba1_7048b4f4",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-11T14:12:26Z",
+      "side": 1,
+      "message": "If the whole column is nulls doesn\u0027t this mean we end up with 3x the number of array entries?",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 37
+      },
+      "revId": "5cd7d765eaf1ad939a8e70cedd4d38902a3b02d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
