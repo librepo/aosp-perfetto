@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4d5919b_a38d9e30",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T10:23:54Z",
+      "side": 1,
+      "message": "if you use a ref here (ChunkID\u0026 last_chunk_id) you can avoid a 2nd map lookup below when you re-assign",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 9
+      },
+      "revId": "76f6c8368a7fc42d69c5f91b7e6eb898a71a14e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4dcc58c_934e8ef5",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T10:23:54Z",
+      "side": 1,
+      "message": "ah right at the end unsigned wrapping does the trick, it was easier than expected :D",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 48
+      },
+      "revId": "76f6c8368a7fc42d69c5f91b7e6eb898a71a14e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d426355f_5c1135bb",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T10:23:54Z",
+      "side": 1,
+      "message": "add a \nstatic_assert(std::numeric_limits\u003cChunkID\u003e::max() \u003d\u003d kMaxChunkID,\n                  \"This code assumes that ChunkID wraps at kMaxChunkID\");\n\nso if we ever change that constant or the size of ChunkID this doesn\u0027t silently break",
+      "range": {
+        "startLine": 211,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 3
+      },
+      "revId": "76f6c8368a7fc42d69c5f91b7e6eb898a71a14e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70bff615_055d550c",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T10:23:54Z",
+      "side": 1,
+      "message": "can we also plumb a stat in FtraceBuffer::Stats for chunk_committed_ooo and plumb it in the trace results like the other stats? This would tell us if we are doing something wrong in nominal cases where we shouldn\u0027t hit this.\nIt\u0027s fine to do that in a followup CL, but plz add at least a TODO here.",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 3
+      },
+      "revId": "76f6c8368a7fc42d69c5f91b7e6eb898a71a14e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
