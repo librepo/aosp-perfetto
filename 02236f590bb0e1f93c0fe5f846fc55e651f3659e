@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f25a979_7ab1247e",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T11:05:37Z",
+      "side": 1,
+      "message": "maybe DCHECK(chunk.is_valid()) ?",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 2
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480163bd_d99f7fce",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T11:05:37Z",
+      "side": 1,
+      "message": "just SendPatches?",
+      "range": {
+        "startLine": 141,
+        "startChar": 30,
+        "endLine": 141,
+        "endChar": 50
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb0d4e7_0cebb35d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T11:05:37Z",
+      "side": 1,
+      "message": "add a comment saying\n// Note: chunk will be invalid if the call came from SendPatches()",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 2
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7c0332d_40e1847c",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T11:05:37Z",
+      "side": 1,
+      "message": "DCHECK(chunk.writer_id() \u003d\u003d writer_id)",
+      "range": {
+        "startLine": 165,
+        "startChar": 26,
+        "endLine": 165,
+        "endChar": 27
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a312c837_bea510a6",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T11:05:37Z",
+      "side": 1,
+      "message": "nit: I think we called it \"global\" in some other places",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a1deb7b_e9725fb3",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T11:05:37Z",
+      "side": 1,
+      "message": "I think there are some edge cases where these DCHECKs don\u0027t hold, example:\n\nSay that chunk size \u003d 1000 (for ease reasoning) and say that we start writing a packet that is long and spans across 2 chunks, writing 1998 bytes. Say that the situation is:\n   (chunk 1)              (chunk 2)\n[ packet_1_part_1 ] [ packet_1_part_2 ]\n\nSo, after the write, chunk 1 has some holes that have been patched and that are now in the patch list.\nNow say that we start a new packet. Because there are only 2 bytes left (packet_1_part_2 was 998 bytes), we start a new chunk, hitting the first branch above (if ... + 8). Let\u0027s say that the new packet we write is small\n\nSo now the situation is:\n   (chunk 1)              (chunk 2)           (chunk 3)\n[ packet_1_part_1 ] [ packet_1_part_2 ]  [pack3           ]\n\nWe haven\u0027t hit your code yet.\nNow we write another small packet.\nWe finally hit your else branch.\nTh patch list is non-empty (it still has chunk1 patches) but the chunk (3) doesn\u0027t have the kFirstPacketContinues flag.\n\nI\u0027d honestly try to be less clever about this and just do, after the existing if (... + 8) check above simply:\n\n\n// Send any completed patches ...\nif (!patch_list_.empty() \u0026\u0026 patch_list_.front().is_patched()) {\n  shmem_arbiter_-\u003eSendCompletedPatches(id_, target_buffer_, \u0026patch_list_);\n}",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 71
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a132569_dd0f2728",
+        "filename": "src/tracing/core/trace_writer_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-11T11:05:37Z",
+      "side": 1,
+      "message": "just reassign |packet| instead of finalizing packet and starting packet2?\nthe move assignment op should finalize the previous one",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 16
+      },
+      "revId": "02236f590bb0e1f93c0fe5f846fc55e651f3659e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
