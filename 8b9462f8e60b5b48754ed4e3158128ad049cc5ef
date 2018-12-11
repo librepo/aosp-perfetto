@@ -22,6 +22,30 @@
       "revId": "8b9462f8e60b5b48754ed4e3158128ad049cc5ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b46a53f_c87ed17b",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-11T16:59:57Z",
+      "side": 1,
+      "message": "done + highlighted selected segment",
+      "parentUuid": "109011be_d548d95f",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "8b9462f8e60b5b48754ed4e3158128ad049cc5ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
