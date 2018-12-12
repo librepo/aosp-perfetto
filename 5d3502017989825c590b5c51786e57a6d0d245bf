@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fbabff3_6f472da1",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-12T18:18:09Z",
+      "side": 1,
+      "message": "there\u0027s now an assert below that we\u0027re on PERFETTO_OS_ANDROID, simplify \u0026 move this \"if\" below?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 46
+      },
+      "revId": "5d3502017989825c590b5c51786e57a6d0d245bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfc8d09b_95c04062",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-12T18:18:09Z",
+      "side": 1,
+      "message": "nit: it\u0027d be more appropriate to call this fn \"SetProperty\".",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "5d3502017989825c590b5c51786e57a6d0d245bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e7ba0c9_dfae12fb",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-12T18:18:09Z",
+      "side": 1,
+      "message": "nit: this name is now a bit ambiguous, since the #else clause is also potentially starting the system\u0027s daemon (through the sysprop).",
+      "range": {
+        "startLine": 77,
+        "startChar": 23,
+        "endLine": 77,
+        "endChar": 45
+      },
+      "revId": "5d3502017989825c590b5c51786e57a6d0d245bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "525897bb_6382525a",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-12T18:18:09Z",
+      "side": 1,
+      "message": "now that this is only building on Android, is there a reason for the multiple preprocessor #if(PERFETTO_START_DAEMONS) statements? We could compile both codepaths as functions (and only choose which one to call based on the flag), right?",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "5d3502017989825c590b5c51786e57a6d0d245bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
