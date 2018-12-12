@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "73feccc0_dead9f32",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-12T16:26:05Z",
+      "side": 1,
+      "message": "Keep up! :D\n\nThe check above is to verify that the producer is allowed to write into the specified buffer because it\u0027s part of the right session.\n\nThis check makes sure that the writer doesn\u0027t write into a different buffer than it promised to during its registration.",
+      "parentUuid": "1de3b370_5826906a",
+      "range": {
+        "startLine": 1151,
+        "startChar": 2,
+        "endLine": 1152,
+        "endChar": 35
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fccb281_c091b287",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 1
