@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5e8c0ac1_c13ddf32",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-12T17:47:02Z",
+      "side": 1,
+      "message": "Reduced to 1s. And yes, other tests in that target (see end_to_end_integrationtest.cc) take ≥3s.",
+      "parentUuid": "a58c9e53_fda20d0f",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 30
+      },
+      "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee6ef5fe_7c1431ab",
         "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78aabeb7_98248a7e",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-12T17:47:02Z",
+      "side": 1,
+      "message": "Sorry, I confused myself. This should only be built on Android and I forgot to add that.",
+      "parentUuid": "ee6ef5fe_7c1431ab",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 73
+      },
+      "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "103205be_fcaddde7",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-12T17:47:02Z",
+      "side": 1,
+      "message": "I messed up the commit a bit. Sorry about that.",
+      "parentUuid": "5e170b91_3336a20c",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 4
+      },
+      "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f03f72a_5bc6eb24",
         "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7564cefc_090d5107",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-12T17:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f03f72a_5bc6eb24",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 8
+      },
+      "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "83bfa573_7c224cde",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-12T17:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cb0cb49_e1fc952c",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 11
+      },
+      "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddacf281_61e1e9e5",
         "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66551510_13467983",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-12T17:47:02Z",
+      "side": 1,
+      "message": "I will expand on this assertion in more sophisticated tests. This is why this is a smoketest.",
+      "parentUuid": "ddacf281_61e1e9e5",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 61
+      },
+      "revId": "e8545ff0fb73e123bf63723e861d0b5a64db3724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
