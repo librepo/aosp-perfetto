@@ -16,6 +16,24 @@
       "revId": "a3ace1c617cda51b44014640531eea3af1d7322c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92aa01e5_780b9706",
+        "filename": "include/perfetto/base/thread.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-12T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "731108f7_c5630041",
+      "revId": "a3ace1c617cda51b44014640531eea3af1d7322c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
