@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1cedf792_43d636f8",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-12T18:10:04Z",
+      "side": 1,
+      "message": "Both are size_t.",
+      "parentUuid": "18609844_59d4d66d",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "a4ecc46163c0e958fc3cd6afb0f2699b6533b97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d63a948a_dd3ef501",
         "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "55ceaa6d_ba588b29",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-12T18:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d63a948a_dd3ef501",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "a4ecc46163c0e958fc3cd6afb0f2699b6533b97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1d0a332_8d3a2fcc",
         "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "a4ecc46163c0e958fc3cd6afb0f2699b6533b97f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5273037_c2d99612",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-12T18:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d0a332_8d3a2fcc",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "a4ecc46163c0e958fc3cd6afb0f2699b6533b97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
