@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7d8956ce_8d4c921d",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-12T14:28:38Z",
+      "side": 1,
+      "message": "nah, can\u0027t. I need to capture it in the lambda below so that it can continue to post itself ;)",
+      "parentUuid": "729451fc_2d54cd2e",
+      "range": {
+        "startLine": 125,
+        "startChar": 26,
+        "endLine": 125,
+        "endChar": 30
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b5b618d_d9cef05d",
         "filename": "src/tracing/core/service_impl_unittest.cc",
         "patchSetId": 1
@@ -74,6 +98,24 @@
       "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c40e92d_27a49ad6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-12T14:28:38Z",
+      "side": 1,
+      "message": "Hmm, then how would we unregister it? In theory the producer could create tons of writers and eventually reuse a writer ID. If we had registered the ID here on-demand when we first saw it, we might fail above check even though the producer didn\u0027t do anything wrong.",
+      "parentUuid": "6fccb281_c091b287",
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
