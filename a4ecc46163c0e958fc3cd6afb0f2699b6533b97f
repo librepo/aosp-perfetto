@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18609844_59d4d66d",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-12T16:41:26Z",
+      "side": 1,
+      "message": "Don\u0027t you need a cast here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "a4ecc46163c0e958fc3cd6afb0f2699b6533b97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d63a948a_dd3ef501",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-12T16:41:26Z",
+      "side": 1,
+      "message": "Think we should break if false here, docs say:\n\n  // Must be called soon after BeginReceive().\n  // |recv_size| is the number of valid bytes that have been written into the\n  // buffer previously returned by BeginReceive() (the return value of recv()).\n  // Returns false if a header \u003e |max_capacity| is received, in which case the\n  // caller is expected to shutdown the socket and terminate the ipc.",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "a4ecc46163c0e958fc3cd6afb0f2699b6533b97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d0a332_8d3a2fcc",
+        "filename": "src/ipc/buffered_frame_deserializer_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-12T16:41:26Z",
+      "side": 1,
+      "message": "I would kill this, reading the code all it does is move a unique_ptr from a queue",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "a4ecc46163c0e958fc3cd6afb0f2699b6533b97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
