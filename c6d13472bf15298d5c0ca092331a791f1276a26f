@@ -155,6 +155,30 @@
     },
     {
       "key": {
+        "uuid": "edc5e5ed_501a38a7",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-12T16:50:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1125e6bc_db6fb465",
+      "range": {
+        "startLine": 1151,
+        "startChar": 2,
+        "endLine": 1152,
+        "endChar": 35
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fccb281_c091b287",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 1
@@ -201,6 +225,30 @@
       "writtenOn": "2018-12-12T16:39:18Z",
       "side": 1,
       "message": "honestly this is overly pedantic. I am fine if this is in a #if DHCECK_IS_ON() block, but for production code seems too much.\nOnce a producer is allowed to write in a buffer we don\u0027t care if the right WriterID is writing into the right buffer.\nEven with this check, producers can still lie. THer is no guarantee that a write writes only its own packet type. So this check doesn\u0027t really buy us anything in terms of attestation.\n\nAlso, this will break binary compatibility with older producers because they won\u0027t emit the RegisterTraceWriter IPC.",
+      "range": {
+        "startLine": 1153,
+        "startChar": 0,
+        "endLine": 1163,
+        "endChar": 3
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1708b08_f4fede3b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-12T16:50:33Z",
+      "side": 1,
+      "message": "Binary compat shouldn\u0027t be broken because I only verify this _if_ the producer registered a writer, see \"if (associated_buffer \u0026\u0026)\".\n\nThe reason why this is kinda important is that, once we start scraping chunks out of the SMB, we don\u0027t want to have scraped a chunk into the wrong buffer. I.e. scraping will use the buffer specified in the writer registration. If the producer suddenly starts committing those chunks into a different buffer without unregistering/reregistering the writer, something will break...\n\ndoes that make sense? :)",
+      "parentUuid": "6d4e4e20_c25d4df8",
       "range": {
         "startLine": 1153,
         "startChar": 0,
