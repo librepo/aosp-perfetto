@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "068ca32a_4986528f",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-12T16:28:31Z",
+      "side": 1,
+      "message": "hmm this is going to be 2 extra branches + an acquire load. NewTracePacket, starts become quite heavy.\n\nHow about:\n- figure out if we ran out of packets below in IncrementPacketCount (make it return the new packet count instead of void)\n- if that reaches max, set a bool field\n- check the local field here, so the if becomes if( chunk_too_full || exceeded_packets_per_chunk_)\n- clear the bool it below when we reset cur_chunk_",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 50
+      },
+      "revId": "4814ca3266659c8a0bfa68c2216f3b190fb2cc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
