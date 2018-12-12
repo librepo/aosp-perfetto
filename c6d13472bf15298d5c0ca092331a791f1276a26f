@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b5b618d_d9cef05d",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-12T11:10:26Z",
+      "side": 1,
+      "message": "FWIW, RunUntilIdle would work here too. WaitForTraceWritersChanged is a bit more robust to future changes in task execution though.",
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
