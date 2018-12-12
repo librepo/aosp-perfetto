@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "729451fc_2d54cd2e",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-12T13:03:06Z",
+      "side": 1,
+      "message": "uber-nit: Could just be \u0027auto task\u0027",
+      "range": {
+        "startLine": 125,
+        "startChar": 26,
+        "endLine": 125,
+        "endChar": 30
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b5b618d_d9cef05d",
         "filename": "src/tracing/core/service_impl_unittest.cc",
         "patchSetId": 1
@@ -16,6 +39,41 @@
       "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "140ab247_e55895be",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-12T13:03:06Z",
+      "side": 1,
+      "message": "Having debugged a ton of chrome tests using RunUntilIdle in the past weeks, I wholeheartedly support this version :)",
+      "parentUuid": "2b5b618d_d9cef05d",
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fccb281_c091b287",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-12T13:03:06Z",
+      "side": 1,
+      "message": "Should we auto-register the buffer here for legacy clients?",
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
