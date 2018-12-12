@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac33d586_5d472e4c",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-12T13:34:47Z",
+      "side": 1,
+      "message": "nit: this class has been deleted, so the comment is stale.",
+      "range": {
+        "startLine": 308,
+        "startChar": 24,
+        "endLine": 308,
+        "endChar": 40
+      },
+      "revId": "3346a561efcc1f9b173f9497515c3945c9bac53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df1a63c_226dd816",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2018-12-12T13:34:47Z",
+      "side": 1,
+      "message": "inverted condition?",
+      "range": {
+        "startLine": 348,
+        "startChar": 11,
+        "endLine": 348,
+        "endChar": 24
+      },
+      "revId": "3346a561efcc1f9b173f9497515c3945c9bac53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
