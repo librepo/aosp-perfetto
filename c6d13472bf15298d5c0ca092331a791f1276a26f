@@ -261,6 +261,48 @@
     },
     {
       "key": {
+        "uuid": "40e07b5d_7816c6af",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-12T17:23:36Z",
+      "side": 1,
+      "message": "I see, I forgot we added the overall buffer check above so being more strict here for legacy clients doesn\u0027t really buy us anything.",
+      "parentUuid": "8c40e92d_27a49ad6",
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "708fa739_3f22f561",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-12T17:23:36Z",
+      "side": 1,
+      "message": "IMO it doesn\u0027t hurt to be strict here because I think we want to catch these cases early -- debugging them sounds like a nightmare TBH (I\u0027m thinking of the fuzzer here).",
+      "parentUuid": "f1708b08_f4fede3b",
+      "range": {
+        "startLine": 1153,
+        "startChar": 0,
+        "endLine": 1163,
+        "endChar": 3
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "066da817_8ad606ba",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 1
