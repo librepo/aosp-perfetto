@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "1125e6bc_db6fb465",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-12T16:39:18Z",
+      "side": 1,
+      "message": "ah nvm figured out. see comment below",
+      "parentUuid": "1de3b370_5826906a",
+      "range": {
+        "startLine": 1151,
+        "startChar": 2,
+        "endLine": 1152,
+        "endChar": 35
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6fccb281_c091b287",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 1
@@ -163,6 +187,52 @@
       "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d4e4e20_c25d4df8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-12T16:39:18Z",
+      "side": 1,
+      "message": "honestly this is overly pedantic. I am fine if this is in a #if DHCECK_IS_ON() block, but for production code seems too much.\nOnce a producer is allowed to write in a buffer we don\u0027t care if the right WriterID is writing into the right buffer.\nEven with this check, producers can still lie. THer is no guarantee that a write writes only its own packet type. So this check doesn\u0027t really buy us anything in terms of attestation.\n\nAlso, this will break binary compatibility with older producers because they won\u0027t emit the RegisterTraceWriter IPC.",
+      "range": {
+        "startLine": 1153,
+        "startChar": 0,
+        "endLine": 1163,
+        "endChar": 3
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066da817_8ad606ba",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-12T16:39:18Z",
+      "side": 1,
+      "message": "see my other comment, I don\u0027t think this buys anything other than debug checks",
+      "range": {
+        "startLine": 131,
+        "startChar": 75,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
