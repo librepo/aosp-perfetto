@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dd540b65_3fa01d5d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-12T23:26:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e75fbca_eb7d732d",
+      "range": {
+        "startLine": 207,
+        "startChar": 41,
+        "endLine": 207,
+        "endChar": 76
+      },
+      "revId": "5cd7d765eaf1ad939a8e70cedd4d38902a3b02d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85d87ba1_7048b4f4",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "5cd7d765eaf1ad939a8e70cedd4d38902a3b02d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fc87ab7_acf69e4a",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-12T23:26:15Z",
+      "side": 1,
+      "message": "Yeah but Primiano suggested this was the best way to avoid extra complexity.",
+      "parentUuid": "85d87ba1_7048b4f4",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 37
+      },
+      "revId": "5cd7d765eaf1ad939a8e70cedd4d38902a3b02d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
