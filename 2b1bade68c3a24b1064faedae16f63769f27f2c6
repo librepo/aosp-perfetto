@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "89b2cd2f_b4064b95",
+        "filename": "src/trace_processor/storage_schema.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-13T15:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aae7b1db_546e8649",
+      "range": {
+        "startLine": 48,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "2b1bade68c3a24b1064faedae16f63769f27f2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17df693c_e48ccf72",
         "filename": "src/trace_processor/storage_schema.h",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ba88c4d5_3bce3ded",
+        "filename": "src/trace_processor/storage_schema.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-13T15:34:19Z",
+      "side": 1,
+      "message": "All the table sublclasses use it to pass to the storage cursor.",
+      "parentUuid": "17df693c_e48ccf72",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "2b1bade68c3a24b1064faedae16f63769f27f2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13fe087d_788646d4",
         "filename": "src/trace_processor/storage_table.h",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "2b1bade68c3a24b1064faedae16f63769f27f2c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "772d28eb_dc48d64f",
+        "filename": "src/trace_processor/storage_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-13T15:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13fe087d_788646d4",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 17
+      },
+      "revId": "2b1bade68c3a24b1064faedae16f63769f27f2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
