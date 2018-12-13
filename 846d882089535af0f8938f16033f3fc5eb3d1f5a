@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c153bed_c19bfc5d",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-13T14:05:57Z",
+      "side": 1,
+      "message": "Can this go in a cc file?",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "846d882089535af0f8938f16033f3fc5eb3d1f5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "905c8894_7d5905f1",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-13T14:05:57Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something - does this rely on fields in the one of being declared in order of field ids (FieldDescriptor#field[1])?\n\nIf\none_of_event-\u003efield(i1).number() \u003d\u003e x \nand\none_of_event-\u003efield(i2).number() \u003d\u003e y\nif x \u003e y then y will be written as empty.\n\nIf that\u0027s the case it is a bit scary, we probably shouldn\u0027t depend on declaration order of the fields in the proto file. Not sure what the neatest way to avoid this is, maybe two loops:\n\nstd::map\u003cint, FieldDescriptor*\u003e field_id_to_desc;\nint max_id \u003d 0;\nfor (int i \u003d 0; i \u003c one_of_event-\u003efield_count(); i++)\n  field_id_to_desc[id] \u003d desc;\n  max_id \u003d max(id, max_id);\nfor (int i\u003d0; i\u003cmax_id; i++)\n  if (!field_id_to_desc[id]) {\n     *fout \u003c\u003c \"{},\";\n     continue;\n  } \n  // ...\n\n[1]: https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.descriptor#Descriptor.field.details",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 39
+      },
+      "revId": "846d882089535af0f8938f16033f3fc5eb3d1f5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b66e01_6fc7ce58",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-13T14:05:57Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 42
+      },
+      "revId": "846d882089535af0f8938f16033f3fc5eb3d1f5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -613,6 +613,30 @@
     },
     {
       "key": {
+        "uuid": "f4e9fa68_e1145997",
+        "filename": "tools/ftrace_proto_gen/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-13T14:05:57Z",
+      "side": 1,
+      "message": "primiano@ - There\u0027s no presubmit for this currently, lets not block this cl on adding one.\nAdding one will require a bunch of work to clean up ftrace proto gen (make is less spammy etc) and the SHA1 logic will be much harder here (have to hash each file of ftrace_proto_gen_src and all transitive dependencies), we should do it at some point but probably not this cl.",
+      "parentUuid": "24e15e70_a2d592b8",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ecaa213_e989405a",
         "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
         "patchSetId": 11
