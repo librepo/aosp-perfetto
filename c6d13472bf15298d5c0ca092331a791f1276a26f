@@ -327,6 +327,30 @@
     },
     {
       "key": {
+        "uuid": "75235fcf_23c07f03",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-13T09:09:52Z",
+      "side": 1,
+      "message": "Yip, I think the map lookup should be reasonably quick :) If that turns out not to be the case, then let\u0027s make it a debug-only check.",
+      "parentUuid": "6ea64cfb_3303600e",
+      "range": {
+        "startLine": 1153,
+        "startChar": 0,
+        "endLine": 1163,
+        "endChar": 3
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e9f0a4b_822238f8",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 1
@@ -347,6 +371,30 @@
       "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "241a009f_326f5933",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-13T09:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e9f0a4b_822238f8",
+      "range": {
+        "startLine": 1532,
+        "startChar": 61,
+        "endLine": 1532,
+        "endChar": 73
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -373,6 +421,30 @@
     },
     {
       "key": {
+        "uuid": "3ff5ed9b_5812c417",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-13T09:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8e4d4be_b85d78af",
+      "range": {
+        "startLine": 1540,
+        "startChar": 2,
+        "endLine": 1541,
+        "endChar": 61
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "066da817_8ad606ba",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 1
@@ -393,6 +465,30 @@
       "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0249e066_2a7805c3",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-13T09:09:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "066da817_8ad606ba",
+      "range": {
+        "startLine": 131,
+        "startChar": 75,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
