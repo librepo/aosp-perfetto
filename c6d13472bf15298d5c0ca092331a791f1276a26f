@@ -303,6 +303,76 @@
     },
     {
       "key": {
+        "uuid": "6ea64cfb_3303600e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-13T09:04:34Z",
+      "side": 1,
+      "message": "\u003e Binary compat shouldn\u0027t be broken because I only verify this _if_ the producer registered a writer, see \"if (associated_buffer \u0026\u0026)\".\n\nAh right.\n\n\u003e  If the producer suddenly starts committing those chunks into a different buffer without unregistering/reregistering the writer, something will break..\n\nOkay fine let\u0027s go for it. Just start getting a bit worried about all the sort of map and set lookups we have to fo before copying each chunk, but hopefully they should still be dominated by the copy itself. (Will do a perf pass around Feb)",
+      "parentUuid": "708fa739_3f22f561",
+      "range": {
+        "startLine": 1153,
+        "startChar": 0,
+        "endLine": 1163,
+        "endChar": 3
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e9f0a4b_822238f8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-13T09:04:34Z",
+      "side": 1,
+      "message": "I think you can avoid the has_value() and use directly the explicit operator bool.",
+      "range": {
+        "startLine": 1532,
+        "startChar": 61,
+        "endLine": 1532,
+        "endChar": 73
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8e4d4be_b85d78af",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-13T09:04:34Z",
+      "side": 1,
+      "message": "same here, I think you can just DCHECK(!!buffer_id_for_writer(",
+      "range": {
+        "startLine": 1540,
+        "startChar": 2,
+        "endLine": 1541,
+        "endChar": 61
+      },
+      "revId": "c6d13472bf15298d5c0ca092331a791f1276a26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "066da817_8ad606ba",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 1
