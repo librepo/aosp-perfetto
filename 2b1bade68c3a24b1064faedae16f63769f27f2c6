@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aae7b1db_546e8649",
+        "filename": "src/trace_processor/storage_schema.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-13T14:58:30Z",
+      "side": 1,
+      "message": "With this fancy builder interface now we could have:\n\nAddHiddenNumericColumn\nAddOrderedNumericColumn etc",
+      "range": {
+        "startLine": 48,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "2b1bade68c3a24b1064faedae16f63769f27f2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17df693c_e48ccf72",
+        "filename": "src/trace_processor/storage_schema.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-13T14:58:30Z",
+      "side": 1,
+      "message": "Not for this cl: do these have to be mutable? The only use I can see involves calling through to ReportResult which is itself const.",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "2b1bade68c3a24b1064faedae16f63769f27f2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fe087d_788646d4",
+        "filename": "src/trace_processor/storage_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-13T14:58:30Z",
+      "side": 1,
+      "message": "This is not actually optional right? It will only be unset if nobay called Init which is a bug.\nCould we make schema_ movable instead. This would also avoid a bunch of branches in the perf critical code.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 17
+      },
+      "revId": "2b1bade68c3a24b1064faedae16f63769f27f2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
