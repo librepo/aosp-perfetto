@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a85d77c_84ccc8fe",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-13T09:13:06Z",
+      "side": 1,
+      "message": "since you are touching this file, mind fixing this lie? :)",
+      "range": {
+        "startLine": 305,
+        "startChar": 75,
+        "endLine": 305,
+        "endChar": 80
+      },
+      "revId": "4513aefae71da942944c7c0e2ab8c1c5c662c0f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
