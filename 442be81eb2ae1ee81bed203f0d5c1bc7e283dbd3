@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "221ceb57_7dde1d69",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-13T11:16:01Z",
+      "side": 1,
+      "message": "Not sure about this. Given that the num_fragments is increased before starting writing it, when we scrape, the last fragment might be incomplete. Once we get the commit request, we have the guarantee that is complete instead, so IMHO we should patch it anyways (and somehow mark the chunk as \"now it\u0027s really complete\").\nI don\u0027t remember, how do we tell the different between a chunk that we scraped (where the last fragment might be incomplete) and one committed by the service (where the last fragment is complete) ?",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "442be81eb2ae1ee81bed203f0d5c1bc7e283dbd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
