@@ -58,6 +58,8 @@ class PerfettoCmd : public Consumer {
   void OnDisconnect() override;
   void OnTracingDisabled() override;
   void OnTraceData(std::vector<TracePacket>, bool has_more) override;
+  void OnDetach(TracingSessionID) override;
+  void OnAttach(bool) override;
 
   void SignalCtrlC() { ctrl_c_evt_.Notify(); }
 
@@ -78,6 +80,8 @@ class PerfettoCmd : public Consumer {
   std::string dropbox_tag_;
   bool did_process_full_trace_ = false;
   uint64_t bytes_written_ = 0;
+  bool detach_ = false;
+  TracingSessionID attach_tsid_ = 0;
 };
 
 }  // namespace perfetto
