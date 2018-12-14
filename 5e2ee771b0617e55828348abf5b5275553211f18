@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f9229cc_cabe65ad",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1411939
+      },
+      "writtenOn": "2018-12-14T14:59:11Z",
+      "side": 1,
+      "message": "The build_id is a readable string (example: \"8AC102C30B5A3D4FC4E37895988A21B60\") so this would be best represented with string type.",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "5e2ee771b0617e55828348abf5b5275553211f18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
