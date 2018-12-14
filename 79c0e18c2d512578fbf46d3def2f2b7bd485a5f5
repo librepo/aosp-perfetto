@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecf303da_6e308279",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-14T11:47:49Z",
+      "side": 1,
+      "message": "Would prefer as_integer to match as_real below + to make clear we\u0027re not returning a C++ int.",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "79c0e18c2d512578fbf46d3def2f2b7bd485a5f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "761f8d43_341f91ef",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-14T11:47:49Z",
+      "side": 1,
+      "message": "I think this file is missing from this CL.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 51
+      },
+      "revId": "79c0e18c2d512578fbf46d3def2f2b7bd485a5f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31b789b4_ee200c58",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-14T11:47:49Z",
+      "side": 1,
+      "message": "This code feels really weird here. And also I\u0027ve realised if pids are for some reason after the event, this parse loop breaks.\n\nSo I\u0027d suggest doing the following\n1. Pull out the kPid code (similar to cpu above) so that we don\u0027t do it in the main loop.\n2. Have empty branches for kPid and kTimestamp in the switch statement where you do nothing.\n3. Put this code in the default branch - there you won\u0027t need any conditionals and the structure of this code will match the structure of the \"oneof\" in the proto file.",
+      "range": {
+        "startLine": 530,
+        "startChar": 80,
+        "endLine": 539,
+        "endChar": 5
+      },
+      "revId": "79c0e18c2d512578fbf46d3def2f2b7bd485a5f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c8d6fdc_da12ccf3",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-14T11:47:49Z",
+      "side": 1,
+      "message": "Add a comment about what RawEvents contains.",
+      "range": {
+        "startLine": 493,
+        "startChar": 2,
+        "endLine": 493,
+        "endChar": 24
+      },
+      "revId": "79c0e18c2d512578fbf46d3def2f2b7bd485a5f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
