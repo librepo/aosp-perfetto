@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44da67cc_137cc6fc",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-14T02:24:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c153bed_c19bfc5d",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "846d882089535af0f8938f16033f3fc5eb3d1f5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "905c8894_7d5905f1",
         "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "095d9c6e_76591c5a",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-14T02:24:58Z",
+      "side": 1,
+      "message": "That\u0027s a very good point. I updated it to use the FindFieldByNumber method and I think that works correctly.",
+      "parentUuid": "905c8894_7d5905f1",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 39
+      },
+      "revId": "846d882089535af0f8938f16033f3fc5eb3d1f5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30b66e01_6fc7ce58",
         "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
         "patchSetId": 15
@@ -68,6 +116,30 @@
       "revId": "846d882089535af0f8938f16033f3fc5eb3d1f5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e1286a_31c12979",
+        "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-14T02:24:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30b66e01_6fc7ce58",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 42
+      },
+      "revId": "846d882089535af0f8938f16033f3fc5eb3d1f5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

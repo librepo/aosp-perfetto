@@ -637,6 +637,30 @@
     },
     {
       "key": {
+        "uuid": "8a63ed82_adf99159",
+        "filename": "tools/ftrace_proto_gen/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-14T02:24:58Z",
+      "side": 1,
+      "message": "Filed b/120992812",
+      "parentUuid": "f4e9fa68_e1145997",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "72a7260423bb41833141359d0295812d116383e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ecaa213_e989405a",
         "filename": "tools/ftrace_proto_gen/ftrace_descriptor_gen.h",
         "patchSetId": 11
