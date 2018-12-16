@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "217bd30c_8642f31d",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-16T22:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecf303da_6e308279",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "79c0e18c2d512578fbf46d3def2f2b7bd485a5f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "761f8d43_341f91ef",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e056900e_f8be2226",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-16T22:44:35Z",
+      "side": 1,
+      "message": "It\u0027s in the CL this is based on :)",
+      "parentUuid": "761f8d43_341f91ef",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 51
+      },
+      "revId": "79c0e18c2d512578fbf46d3def2f2b7bd485a5f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31b789b4_ee200c58",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2018-12-14T11:47:49Z",
       "side": 1,
       "message": "This code feels really weird here. And also I\u0027ve realised if pids are for some reason after the event, this parse loop breaks.\n\nSo I\u0027d suggest doing the following\n1. Pull out the kPid code (similar to cpu above) so that we don\u0027t do it in the main loop.\n2. Have empty branches for kPid and kTimestamp in the switch statement where you do nothing.\n3. Put this code in the default branch - there you won\u0027t need any conditionals and the structure of this code will match the structure of the \"oneof\" in the proto file.",
+      "range": {
+        "startLine": 530,
+        "startChar": 80,
+        "endLine": 539,
+        "endChar": 5
+      },
+      "revId": "79c0e18c2d512578fbf46d3def2f2b7bd485a5f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a42b3fb_a2b2a08f",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-16T22:44:35Z",
+      "side": 1,
+      "message": "I pulled out the kpid code. I couldn\u0027t do the same speculation on it being first because timestamp is usually first. However the rest doesn\u0027t seem to work in the way I need it to. We want all ftrace events to be in the raw events table, this include sched switch etc. that will also be in other tables so having the code in the default branch only works if we allow fallthrough in the switch statement and the compiler complains that needs to be annotated so I assume we shouldn\u0027t do that unless really necessary. Or was that what you were meaning? Maybe we should have a chat about this :)",
+      "parentUuid": "31b789b4_ee200c58",
       "range": {
         "startLine": 530,
         "startChar": 80,
@@ -91,6 +163,30 @@
       "revId": "79c0e18c2d512578fbf46d3def2f2b7bd485a5f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc245ed1_5c2e5933",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2018-12-16T22:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c8d6fdc_da12ccf3",
+      "range": {
+        "startLine": 493,
+        "startChar": 2,
+        "endLine": 493,
+        "endChar": 24
+      },
+      "revId": "79c0e18c2d512578fbf46d3def2f2b7bd485a5f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
