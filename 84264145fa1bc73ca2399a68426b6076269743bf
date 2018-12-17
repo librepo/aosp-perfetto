@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eed1229c_ffab4475",
+        "filename": "src/perfetto_cmd/config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-17T08:45:51Z",
+      "side": 1,
+      "message": "shouldn\u0027t we change the kDefaultPerCpuBufferSizeKb instead? Otherwise we have two constants in different places in our codebase.\nI\u0027d probably set that one to 2MB though",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "revId": "84264145fa1bc73ca2399a68426b6076269743bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
