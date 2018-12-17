@@ -94,6 +94,30 @@
       "revId": "5e2ee771b0617e55828348abf5b5275553211f18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d768b8_aec13f2e",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1411939
+      },
+      "writtenOn": "2018-12-17T17:01:51Z",
+      "side": 1,
+      "message": "If the goal is to represent each platform\u0027s build id in its native format then bytes is reasonable.\n\nIf you intend to upload this encoding though, I think you\u0027ll find that encoding into the \"Google-standard\" representation client-side will avoid a good deal of complexity server-side when correlating with other data sources (e.g. for module information and symbols).",
+      "parentUuid": "753c14cf_f5c28bc4",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "5e2ee771b0617e55828348abf5b5275553211f18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
