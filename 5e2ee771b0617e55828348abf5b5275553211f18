@@ -46,6 +46,30 @@
       "revId": "5e2ee771b0617e55828348abf5b5275553211f18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd9fee05_cba56d59",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1411939
+      },
+      "writtenOn": "2018-12-17T15:07:36Z",
+      "side": 1,
+      "message": "On Windows the build id format is a hex string with a decimal string appended, and this has been adopted as the de facto cross-platform build id representation internal to Google (the decimal string is \"0\" for non-Windows platforms).\n\nIf compatibility with other platforms or systems is a goal then I would strongly recommend using this format.",
+      "parentUuid": "5161c4d2_1b89a25a",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "5e2ee771b0617e55828348abf5b5275553211f18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
