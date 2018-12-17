@@ -70,6 +70,30 @@
       "revId": "5e2ee771b0617e55828348abf5b5275553211f18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753c14cf_f5c28bc4",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-17T16:39:51Z",
+      "side": 1,
+      "message": "Isn\u0027t the common denominator of bytes (normal ELF) and a hex string + decimal (which can be encoded as ASCII) bytes, rather than string?",
+      "parentUuid": "dd9fee05_cba56d59",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "5e2ee771b0617e55828348abf5b5275553211f18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
