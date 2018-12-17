@@ -22,6 +22,30 @@
       "revId": "5e2ee771b0617e55828348abf5b5275553211f18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5161c4d2_1b89a25a",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-17T10:38:43Z",
+      "side": 1,
+      "message": "In ELF files, the actual data is just raw bytes. readelf(1) just formats it as a hex string.",
+      "parentUuid": "1f9229cc_cabe65ad",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "5e2ee771b0617e55828348abf5b5275553211f18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
