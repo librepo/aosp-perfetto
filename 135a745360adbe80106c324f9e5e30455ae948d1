@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "571ae006_c9496df3",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-17T09:44:25Z",
+      "side": 1,
+      "message": "shouldn\u0027t you also mask out the kLastFragmentContinues...? Otherwise I think if you copy a chunk that has:\n[pack1] [pack2] [pack3 continues\u003dtrue]\n\nyou won\u0027t read pack2 either\n\nI\u0027d probably\n\nif (PERFETTO_UNLIKELY(!chunk_complete)) {\n  if (num_fragments \u003e 0) {\n     num_fragments--;\n     chunk_flags \u0026\u003d ~ ... mask out kLastFragmentContinueOnNext..\n  }\n}\n\n\nmaybe add a small test for this case?",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 47
+      },
+      "revId": "135a745360adbe80106c324f9e5e30455ae948d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e65dc0_6cb22ab5",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-17T09:44:25Z",
+      "side": 1,
+      "message": "I\u0027d also check that flags don\u0027t go down (in terms of #bits set). \nSomething like adding here:\n(prev-\u003eflags \u0026 flags) !\u003d prev-\u003eflags ||",
+      "range": {
+        "startLine": 157,
+        "startChar": 26,
+        "endLine": 157,
+        "endChar": 54
+      },
+      "revId": "135a745360adbe80106c324f9e5e30455ae948d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2867fe6f_673f2d25",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-17T09:44:25Z",
+      "side": 1,
+      "message": "shouldn\u0027t also check that prev-\u003ecomplete\u003d\u003dfalse?\nWe shouldn\u0027t ever copy over a complete chunk, right?",
+      "range": {
+        "startLine": 158,
+        "startChar": 62,
+        "endLine": 158,
+        "endChar": 63
+      },
+      "revId": "135a745360adbe80106c324f9e5e30455ae948d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5965cc80_2a2f38ca",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-17T09:44:25Z",
+      "side": 1,
+      "message": "mind re-copying here that\nstatic_assert(std::numeric_limits\u003cChunkID\u003e::max() \u003d\u003d kMaxChunkID, \"wrap\")\n\nIt also makes the code more self documenting, making it clear you rely on wrapping here",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 30
+      },
+      "revId": "135a745360adbe80106c324f9e5e30455ae948d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6648f934_caea9e5a",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-17T09:44:25Z",
+      "side": 1,
+      "message": "if you reorder flags and complete, remind to reorder here, or this will happily keep compiling",
+      "range": {
+        "startLine": 251,
+        "startChar": 61,
+        "endLine": 252,
+        "endChar": 35
+      },
+      "revId": "135a745360adbe80106c324f9e5e30455ae948d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7df6ca5_0ace646c",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-17T09:44:25Z",
+      "side": 1,
+      "message": "I\u0027d probably say:\nIf true, the chunk state was kChunkComplete at the time it was copied. If false, the chunk was still kChunkBeingWritten while copied. A is_complete\u003dfalse prevents the read sequence to read past this chunk.",
+      "range": {
+        "startLine": 355,
+        "startChar": 7,
+        "endLine": 355,
+        "endChar": 59
+      },
+      "revId": "135a745360adbe80106c324f9e5e30455ae948d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff5fa84_ab90fbc4",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-17T09:44:25Z",
+      "side": 1,
+      "message": "if you make this a uint8_t (and just use 1/0) and put before flags, it packs better and prevents that the sizeof this struct grows. (It\u0027s not about memory, but to try to not lose cache affinity). (If you do, keep passing a bool to CopyChunkUntrusted args)",
+      "range": {
+        "startLine": 357,
+        "startChar": 4,
+        "endLine": 357,
+        "endChar": 29
+      },
+      "revId": "135a745360adbe80106c324f9e5e30455ae948d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cae11fa4_e6372bb8",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-17T09:44:25Z",
+      "side": 1,
+      "message": "to make it more realistic you could have \u0027c\u0027 marked as kContinueNext and \u0027d\u0027 kContFromPrev and check that the gluing still works",
+      "range": {
+        "startLine": 1405,
+        "startChar": 24,
+        "endLine": 1405,
+        "endChar": 25
+      },
+      "revId": "135a745360adbe80106c324f9e5e30455ae948d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
