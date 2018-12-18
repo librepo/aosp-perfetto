@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "1dc5f9df_2b67a4ca",
+        "filename": "include/perfetto/base/temp_file.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T12:28:32Z",
+      "side": 1,
+      "message": "why do we need O_EXCL? Can we maybe hardcode O_SYNC for fucsia in the iomplementation and leave this without args?",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "85cf39ee8d6f36b57d5ae5da60ebfc7f7ea76a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c42733c1_92234b1b",
         "filename": "include/perfetto/base/thread_utils.h",
         "patchSetId": 5
@@ -65,6 +88,52 @@
     },
     {
       "key": {
+        "uuid": "d1502639_7ae46c3d",
+        "filename": "src/base/temp_file.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T12:28:32Z",
+      "side": 1,
+      "message": "leave the signature as-is and just base::ignore_result(flags) in the #else",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 69
+      },
+      "revId": "85cf39ee8d6f36b57d5ae5da60ebfc7f7ea76a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efafad05_eccc3e6b",
+        "filename": "src/base/temp_file.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T12:28:32Z",
+      "side": 1,
+      "message": "I\u0027d honestly prefer that we didn\u0027t do this at all on Android. the API gating is only going to increase the surprise factor",
+      "range": {
+        "startLine": 42,
+        "startChar": 45,
+        "endLine": 42,
+        "endChar": 69
+      },
+      "revId": "85cf39ee8d6f36b57d5ae5da60ebfc7f7ea76a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "353bd3b7_0edd96b0",
         "filename": "src/base/temp_file.cc",
         "patchSetId": 5
@@ -88,6 +157,29 @@
     },
     {
       "key": {
+        "uuid": "155a9823_b6aaff0c",
+        "filename": "src/base/test/vm_test_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T12:28:32Z",
+      "side": 1,
+      "message": "I think returning always true will fail tests that check that this is false.\nMaybe we should CHECK(false) here and avoid calling this on fucsia?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 14
+      },
+      "revId": "85cf39ee8d6f36b57d5ae5da60ebfc7f7ea76a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e33652b2_6f7ee510",
         "filename": "src/base/utils_unittest.cc",
         "patchSetId": 5
@@ -104,6 +196,29 @@
         "startChar": 6,
         "endLine": 106,
         "endChar": 0
+      },
+      "revId": "85cf39ee8d6f36b57d5ae5da60ebfc7f7ea76a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dfb7aa4_926ade2d",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T12:28:32Z",
+      "side": 1,
+      "message": "can you make this OS_FUCSIA only?",
+      "range": {
+        "startLine": 344,
+        "startChar": 51,
+        "endLine": 344,
+        "endChar": 66
       },
       "revId": "85cf39ee8d6f36b57d5ae5da60ebfc7f7ea76a8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
