@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d4d3172_9192b163",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "248845c1_57d2e9d2",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 21
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b77b8cbe_d0f9c15b",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ba1e146b_47877e59",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b77b8cbe_d0f9c15b",
+      "range": {
+        "startLine": 332,
+        "startChar": 6,
+        "endLine": 332,
+        "endChar": 20
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bdebbdc_58ec6188",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 5
@@ -62,6 +110,24 @@
       "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d133eb8e_356c600c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bdebbdc_58ec6188",
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d0089a_2cdf2bb3",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efeb8568_52c4fa92",
+      "range": {
+        "startLine": 235,
+        "startChar": 54,
+        "endLine": 235,
+        "endChar": 60
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "9c861f0c_88f5c56e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "Good point. I addressed it differently, cannot check for attach_key here because after detaching the consumer session id is cleared, so this returns nullptr.",
+      "parentUuid": "0858ad6d_1748d7e7",
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "611e0c12_a41f885b",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 5
@@ -133,6 +241,30 @@
       "writtenOn": "2018-12-18T14:45:07Z",
       "side": 1,
       "message": "Should this be false?\nIf we\u0027re unlucky we manage to attach then between that and the post task the session goes away, this will return true with an empty TraceConfig and we either never get OnTracingDisabled or get it out of order w.r.t. OnAttach",
+      "range": {
+        "startLine": 1567,
+        "startChar": 25,
+        "endLine": 1567,
+        "endChar": 32
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "176f8a7c_1b9b3d3f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "Ah you are right. Even if the session gets auto disabled for timeout, it still exists, so what I worried about shouldn\u0027t happen really.",
+      "parentUuid": "611e0c12_a41f885b",
       "range": {
         "startLine": 1567,
         "startChar": 25,
@@ -168,6 +300,30 @@
     },
     {
       "key": {
+        "uuid": "80fd5d53_845929d5",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "I simmplified this. After talking with Dan and Carmen, turns out that this use case is not needed.\nIf the timeout expires, now I just destroy the session. So either the consumer reattaches before the expiration (in which case it won\u0027t be disabled) or the session will self-destroy.\nThey can still use write_into_file to pass a fd in, so even if the session self-destroys they will get the data.",
+      "parentUuid": "74364114_ad3a2130",
+      "range": {
+        "startLine": 1572,
+        "startChar": 0,
+        "endLine": 1572,
+        "endChar": 36
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1a40535_a56667e6",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 5
@@ -188,6 +344,30 @@
       "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4233c61_964dd814",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1a40535_a56667e6",
+      "range": {
+        "startLine": 332,
+        "startChar": 16,
+        "endLine": 332,
+        "endChar": 26
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +417,54 @@
     },
     {
       "key": {
+        "uuid": "b3672dbd_84efffa7",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383563ec_b127abe1",
+      "range": {
+        "startLine": 360,
+        "startChar": 13,
+        "endLine": 360,
+        "endChar": 19
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94b3ab9e_05baea49",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57a5ebb0_c59bc1e6",
+      "range": {
+        "startLine": 360,
+        "startChar": 23,
+        "endLine": 360,
+        "endChar": 24
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b00cfe05_21481a9b",
         "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
         "patchSetId": 5
@@ -248,6 +476,30 @@
       "writtenOn": "2018-12-18T14:45:07Z",
       "side": 1,
       "message": "can you pass response-\u003etrace_config() here? Currently it seems we do two copies of the trace_config?",
+      "range": {
+        "startLine": 254,
+        "startChar": 57,
+        "endLine": 254,
+        "endChar": 69
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62bcfc53_8c0c5359",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "Hmm no it\u0027s trickier. response-\u003etrace_config() is a proto object, while trace_config is the core/trace_config auto-generated wrapper.",
+      "parentUuid": "b00cfe05_21481a9b",
       "range": {
         "startLine": 254,
         "startChar": 57,
@@ -283,6 +535,30 @@
     },
     {
       "key": {
+        "uuid": "6094139f_bf8d8ea8",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a596bdbf_f8ba2a77",
+      "range": {
+        "startLine": 140,
+        "startChar": 34,
+        "endLine": 140,
+        "endChar": 49
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c1218d7_8c66d439",
         "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
         "patchSetId": 5
@@ -303,6 +579,30 @@
       "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f054d5a6_a1c91b94",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1218d7_8c66d439",
+      "range": {
+        "startLine": 184,
+        "startChar": 54,
+        "endLine": 184,
+        "endChar": 61
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
