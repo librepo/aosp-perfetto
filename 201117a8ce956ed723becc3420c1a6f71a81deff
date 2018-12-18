@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a752b74_7612238b",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-18T20:32:23Z",
+      "side": 1,
+      "message": "I\u0027d do this regardless. Technically we are relying on close() to sync, which the man page says it\u0027s not guranteed. (fine to do that in a separate patch given that this one got the treehugger hug)",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 43
+      },
+      "revId": "201117a8ce956ed723becc3420c1a6f71a81deff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
