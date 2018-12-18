@@ -41,6 +41,10 @@ inline pid_t GetThreadId() {
 inline pid_t GetThreadId() {
   return static_cast<pid_t>(syscall(__NR_gettid));
 }
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
+inline zx_handle_t GetThreadId() {
+  return static_cast<pid_t>(zx_thread_self());
+}
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_MACOSX)
 inline uint64_t GetThreadId() {
   uint64_t tid;
