@@ -22,6 +22,30 @@
       "revId": "442be81eb2ae1ee81bed203f0d5c1bc7e283dbd3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60530470_b76df729",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2018-12-18T11:10:17Z",
+      "side": 1,
+      "message": "Resolved since we now mark chunks as complete, too.",
+      "parentUuid": "221ceb57_7dde1d69",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "442be81eb2ae1ee81bed203f0d5c1bc7e283dbd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
