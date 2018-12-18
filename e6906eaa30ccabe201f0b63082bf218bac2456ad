@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "248845c1_57d2e9d2",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "naming nit: sounds like there is ought to be a matching IsValidAttachKey method. \nMaybe IsValidSessionKey? But I don\u0027t feel super strongly about it.",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 21
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b77b8cbe_d0f9c15b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "nit:\nif (!IsValid(...))\n  PERFETTO_FATAL(\"Invalid key for --detach: \u0027%s\u0027\", detach_key_.c_str());",
+      "range": {
+        "startLine": 332,
+        "startChar": 6,
+        "endLine": 332,
+        "endChar": 20
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bdebbdc_58ec6188",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "nit:\nif (!IsValid(...))\n  PERFETTO_FATAL(\"Invalid key for --attach: \u0027%s\u0027\", attach_key_.c_str());",
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efeb8568_52c4fa92",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "nit: Attach",
+      "range": {
+        "startLine": 235,
+        "startChar": 54,
+        "endLine": 235,
+        "endChar": 60
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6761a228_78e6876e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "Do we need some way to eventually clean up sessions which are never attached?",
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0858ad6d_1748d7e7",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "Do we need a check for attach_key \u003d\u003d \"\" here? Otherwise after you detach you could EnableTracing again to much confusion.",
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "611e0c12_a41f885b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "Should this be false?\nIf we\u0027re unlucky we manage to attach then between that and the post task the session goes away, this will return true with an empty TraceConfig and we either never get OnTracingDisabled or get it out of order w.r.t. OnAttach",
+      "range": {
+        "startLine": 1567,
+        "startChar": 25,
+        "endLine": 1567,
+        "endChar": 32
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74364114_ad3a2130",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "If the trace ends between 1558 and here do we get OnTracingDisabled() twice?",
+      "range": {
+        "startLine": 1572,
+        "startChar": 0,
+        "endLine": 1572,
+        "endChar": 36
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a40535_a56667e6",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "nit: detach_key_ to be consistent with IsValidDetachKey",
+      "range": {
+        "startLine": 332,
+        "startChar": 16,
+        "endLine": 332,
+        "endChar": 26
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "383563ec_b127abe1",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "nit: detach key",
+      "range": {
+        "startLine": 360,
+        "startChar": 13,
+        "endLine": 360,
+        "endChar": 19
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57a5ebb0_c59bc1e6",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "nit: or nullptr if no such session exists.",
+      "range": {
+        "startLine": 360,
+        "startChar": 23,
+        "endLine": 360,
+        "endChar": 24
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b00cfe05_21481a9b",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "can you pass response-\u003etrace_config() here? Currently it seems we do two copies of the trace_config?",
+      "range": {
+        "startLine": 254,
+        "startChar": 57,
+        "endLine": 254,
+        "endChar": 69
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a596bdbf_f8ba2a77",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "nit: attach_response",
+      "range": {
+        "startLine": 140,
+        "startChar": 34,
+        "endLine": 140,
+        "endChar": 49
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c1218d7_8c66d439",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2018-12-18T14:45:07Z",
+      "side": 1,
+      "message": "nit: protos::ObserveStateResponse::DISABLED",
+      "range": {
+        "startLine": 184,
+        "startChar": 54,
+        "endLine": 184,
+        "endChar": 61
+      },
+      "revId": "e6906eaa30ccabe201f0b63082bf218bac2456ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
