@@ -39,13 +39,14 @@ ConsumerIPCService::~ConsumerIPCService() = default;
 ConsumerIPCService::RemoteConsumer*
 ConsumerIPCService::GetConsumerForCurrentRequest() {
   const ipc::ClientID ipc_client_id = ipc::Service::client_info().client_id();
+  const uid_t uid = ipc::Service::client_info().uid();
   PERFETTO_CHECK(ipc_client_id);
   auto it = consumers_.find(ipc_client_id);
   if (it == consumers_.end()) {
     auto* remote_consumer = new RemoteConsumer();
     consumers_[ipc_client_id].reset(remote_consumer);
     remote_consumer->service_endpoint =
-        core_service_->ConnectConsumer(remote_consumer);
+        core_service_->ConnectConsumer(remote_consumer, uid);
     return remote_consumer;
   }
   return it->second.get();
@@ -114,6 +115,34 @@ void ConsumerIPCService::Flush(const protos::FlushRequest& req,
                                                           std::move(callback));
 }
 
+// Called by the IPC layer.
+void ConsumerIPCService::ObserveState(const protos::ObserveStateRequest&,
+                                      DeferredObserveStateResponse resp) {
+  RemoteConsumer* remote_consumer = GetConsumerForCurrentRequest();
+  remote_consumer->observe_state_response = std::move(resp);
+  // This doesn't invoke any method on the core service class. It just keeps
+  // around the response object and invokes it when the various OnXXX() methods
+  // are called.
+}
+
+// Called by the IPC layer.
+void ConsumerIPCService::Detach(const protos::DetachRequest& req,
+                                DeferredDetachResponse resp) {
+  // OnDetach() will resolve the |detach_response|.
+  RemoteConsumer* remote_consumer = GetConsumerForCurrentRequest();
+  remote_consumer->detach_response = std::move(resp);
+  remote_consumer->service_endpoint->Detach(req.key());
+}
+
+// Called by the IPC layer.
+void ConsumerIPCService::Attach(const protos::AttachRequest& req,
+                                DeferredAttachResponse resp) {
+  // OnAttach() will resolve the |detach_response|.
+  RemoteConsumer* remote_consumer = GetConsumerForCurrentRequest();
+  remote_consumer->attach_response = std::move(resp);
+  remote_consumer->service_endpoint->Attach(req.key());
+}
+
 // Called by the service in response to a service_endpoint->Flush() request.
 void ConsumerIPCService::OnFlushCallback(
     bool success,
@@ -144,9 +173,17 @@ void ConsumerIPCService::RemoteConsumer::OnConnect() {}
 void ConsumerIPCService::RemoteConsumer::OnDisconnect() {}
 
 void ConsumerIPCService::RemoteConsumer::OnTracingDisabled() {
-  auto result = ipc::AsyncResult<protos::EnableTracingResponse>::Create();
-  result->set_disabled(true);
-  enable_tracing_response.Resolve(std::move(result));
+  if (enable_tracing_response.IsBound()) {
+    auto result = ipc::AsyncResult<protos::EnableTracingResponse>::Create();
+    result->set_disabled(true);
+    enable_tracing_response.Resolve(std::move(result));
+  }
+
+  if (observe_state_response.IsBound()) {
+    auto result = ipc::AsyncResult<protos::ObserveStateResponse>::Create();
+    result->set_new_state(protos::ObserveStateResponse_State_DISABLED);
+    observe_state_response.Resolve(std::move(result));
+  }
 }
 
 void ConsumerIPCService::RemoteConsumer::OnTraceData(
@@ -199,6 +236,27 @@ void ConsumerIPCService::RemoteConsumer::OnTraceData(
     }
   }
   send_ipc_reply(has_more);
+}
+
+void ConsumerIPCService::RemoteConsumer::OnDetach(bool success) {
+  if (!success) {
+    std::move(detach_response).Reject();
+    return;
+  }
+  auto resp = ipc::AsyncResult<protos::DetachResponse>::Create();
+  std::move(detach_response).Resolve(std::move(resp));
+}
+
+void ConsumerIPCService::RemoteConsumer::OnAttach(
+    bool success,
+    const TraceConfig& trace_config) {
+  if (!success) {
+    std::move(attach_response).Reject();
+    return;
+  }
+  auto response = ipc::AsyncResult<protos::AttachResponse>::Create();
+  trace_config.ToProto(response->mutable_trace_config());
+  std::move(attach_response).Resolve(std::move(response));
 }
 
 }  // namespace perfetto
