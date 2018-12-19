@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73f10f82_e5cdeeaf",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-19T11:44:56Z",
+      "side": 1,
+      "message": "I think should be a group() given that it only has other deps and no real sources",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 10
+      },
+      "revId": "52763fc3c47b6c6db71aae9dd4d0679ec6c12a42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
