@@ -65,6 +65,8 @@ class ConsumerIPCClientImpl : public TracingService::ConsumerEndpoint,
   void ReadBuffers() override;
   void FreeBuffers() override;
   void Flush(uint32_t timeout_ms, FlushCallback) override;
+  void Detach(const std::string& key) override;
+  void Attach(const std::string& key) override;
 
   // ipc::ServiceProxy::EventListener implementation.
   // These methods are invoked by the IPC layer, which knows nothing about
@@ -74,6 +76,7 @@ class ConsumerIPCClientImpl : public TracingService::ConsumerEndpoint,
 
  private:
   void OnReadBuffersResponse(ipc::AsyncResult<protos::ReadBuffersResponse>);
+  void OnObserveStateResponse(ipc::AsyncResult<protos::ObserveStateResponse>);
 
   // TODO(primiano): think to dtor order, do we rely on any specific sequence?
   Consumer* const consumer_;
@@ -86,6 +89,10 @@ class ConsumerIPCClientImpl : public TracingService::ConsumerEndpoint,
   protos::ConsumerPortProxy consumer_port_;
 
   bool connected_ = false;
+
+  // Used to prevent a double OnTracingDisabled() call coming both from the
+  // ObserveState() and EnableTracing() response.
+  bool on_disable_notified_ = false;
 
   // When a packet is too big to fit into a ReadBuffersResponse IPC, the service
   // will chunk it into several IPCs, each containing few slices of the packet
