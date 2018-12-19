@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2f6e875_8f10bf7d",
+        "filename": "include/perfetto/tracing/core/consumer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-19T15:41:46Z",
+      "side": 1,
+      "message": "s/Detach/Attach/",
+      "range": {
+        "startLine": 69,
+        "startChar": 39,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd5e676e_f054384b",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-19T15:41:46Z",
+      "side": 1,
+      "message": "An idea to avoid the sent_disable_notification logic: Could Attach return basically EnableTracingResponse when tracing gets disabled, i.e., Attach() \"blocks\" until the tracing session finishes? That way there\u0027s no need for a separate observer, and in theory we could support multiple concurrent tracing sessions from the same client.",
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57cbdd7f_b3967c7d",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-19T15:41:46Z",
+      "side": 1,
+      "message": "Not having ENABLED here seems a little odd since the API itself seems generic.",
+      "range": {
+        "startLine": 179,
+        "startChar": 15,
+        "endLine": 179,
+        "endChar": 23
+      },
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "684bbb6b_c6cb15ec",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-19T15:41:46Z",
+      "side": 1,
+      "message": "new_tracing_state? I\u0027m thinking we might want to communicate other events through here too.",
+      "range": {
+        "startLine": 180,
+        "startChar": 17,
+        "endLine": 180,
+        "endChar": 26
+      },
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9923f6f1_d45baa19",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-19T15:41:46Z",
+      "side": 1,
+      "message": "Not sure why we need to validate these here? If it\u0027s important for the service then should we validate there instead?",
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74589584_f203c568",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-19T15:41:46Z",
+      "side": 1,
+      "message": "Could we still have a comment somewhere explaining what scenarios attach/detach support? For instance from what I can tell you can\u0027t start a tracing session, detach, and later attach to retrieve the data if the session completed while you were detached?",
+      "range": {
+        "startLine": 144,
+        "startChar": 50,
+        "endLine": 144,
+        "endChar": 60
+      },
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cbc7837_d196bded",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-19T15:41:46Z",
+      "side": 1,
+      "message": "Do we need to worry about detaching in the middle of reading buffers, for example?",
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ce6e38e_f0e0ca74",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-19T15:41:46Z",
+      "side": 1,
+      "message": "Instead of this, should we just kill the IPC connection so no further commands can be sent? I\u0027m not really clear on whether you can start and detach several sessions at the same time?\n\nOr completely alternatively: is there a reason we\u0027d need to prevent this in the first place? I could always reconnect and call EnableTracing to get the same effect, right?",
+      "range": {
+        "startLine": 1515,
+        "startChar": 6,
+        "endLine": 1515,
+        "endChar": 15
+      },
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
