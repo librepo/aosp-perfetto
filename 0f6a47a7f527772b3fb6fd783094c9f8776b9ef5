@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "93bf6ce7_f51c0433",
+        "filename": "src/tracing/core/lazy_producers.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-19T17:15:21Z",
+      "side": 1,
+      "message": "It\u0027s not that easy. We need a weak_ptr then to keep the mapping from name to object, and need to make sure to use something to the effect of try_emplace to prevent a temporary object from being created and destroyed. I think that is about equal complexity overall.",
+      "parentUuid": "b8148623_9e05b8c5",
+      "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ee956f7_bca0295e",
         "filename": "src/tracing/core/lazy_producers.cc",
         "patchSetId": 8
@@ -30,6 +48,30 @@
       "writtenOn": "2018-12-19T01:38:09Z",
       "side": 1,
       "message": "why this and not the NDK versions?",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "708ff213_e0ec78c9",
+        "filename": "src/tracing/core/lazy_producers.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-19T17:15:21Z",
+      "side": 1,
+      "message": "This comes from\nbuildtools/ndk/sysroot/usr/include/sys/system_properties.h\n\nWhich NDK version do you mean?",
+      "parentUuid": "4ee956f7_bca0295e",
       "range": {
         "startLine": 24,
         "startChar": 9,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d4b80833_ff91d275",
+        "filename": "src/tracing/core/lazy_producers.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-19T17:15:21Z",
+      "side": 1,
+      "message": "Oh, my mistake. This should never have used swap, this should just be a move assignment (this also makes the swap below actually work). Sorry about that. It was late yesterday :)",
+      "parentUuid": "12d3104b_16427e48",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c04d52c4_b5e07a81",
         "filename": "src/tracing/core/lazy_producers.cc",
         "patchSetId": 8
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "7510a099_e7acb1bb",
+        "filename": "src/tracing/core/lazy_producers.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-19T17:15:21Z",
+      "side": 1,
+      "message": "It\u0027s fine because the move ctor unsets the lazy_producers_ pointer now (as it should), making the dtor a no-op. Sorry about this.",
+      "parentUuid": "c04d52c4_b5e07a81",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43135198_8726235d",
         "filename": "src/tracing/core/lazy_producers.h",
         "patchSetId": 8
@@ -99,6 +189,24 @@
       "writtenOn": "2018-12-19T01:38:09Z",
       "side": 1,
       "message": "where are these going to be used?\nThis feels more something that should be in src/traced rather than in tracing/core",
+      "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3817429_5556d29a",
+        "filename": "src/tracing/core/lazy_producers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2018-12-19T17:15:21Z",
+      "side": 1,
+      "message": "This is going to be used in TracingService, which is in this directory. WDYT?",
+      "parentUuid": "43135198_8726235d",
       "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
