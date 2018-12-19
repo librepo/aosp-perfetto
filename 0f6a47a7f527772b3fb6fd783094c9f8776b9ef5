@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8148623_9e05b8c5",
+        "filename": "src/tracing/core/lazy_producers.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-19T01:38:09Z",
+      "side": 1,
+      "message": "there is a lot of clever-ness here around refcount, swapping, move ctors.\nHave you considered just using a shared_ptr. It will do refcounting and proper move ctor for free, and you won\u0027t have to worry about anything, just set the property on the ctor and clear it on the dtor.",
+      "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee956f7_bca0295e",
+        "filename": "src/tracing/core/lazy_producers.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-19T01:38:09Z",
+      "side": 1,
+      "message": "why this and not the NDK versions?",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d3104b_16427e48",
+        "filename": "src/tracing/core/lazy_producers.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-19T01:38:09Z",
+      "side": 1,
+      "message": "AFAIK you cannot use swap here, as *this is an undetermined state.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c04d52c4_b5e07a81",
+        "filename": "src/tracing/core/lazy_producers.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-19T01:38:09Z",
+      "side": 1,
+      "message": "not sure here you want swap. It will move the current handle into tmp, and later destroy, deref-ing the old property, if any.\nYou do want to clear other, and prevent any dtor side effect. this cannot be achieved with swap alone.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43135198_8726235d",
+        "filename": "src/tracing/core/lazy_producers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-19T01:38:09Z",
+      "side": 1,
+      "message": "where are these going to be used?\nThis feels more something that should be in src/traced rather than in tracing/core",
+      "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
