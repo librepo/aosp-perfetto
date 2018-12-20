@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f86272fd_f45312d8",
+        "filename": "docs/detached-mode.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T16:32:51Z",
+      "side": 1,
+      "message": "sadly they have semantic value in markdown (two trailing whitespace -\u003e \u003cbr\u003e)",
+      "parentUuid": "c0c298f9_4f4f64d5",
+      "range": {
+        "startLine": 19,
+        "startChar": 49,
+        "endLine": 19,
+        "endChar": 51
+      },
+      "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a35e7b63_c07ab219",
         "filename": "docs/detached-mode.md",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc8412c_a05b5e8e",
+        "filename": "docs/detached-mode.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T16:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35e7b63_c07ab219",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "823aae67_8869a9d3",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T16:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d701d181_408d436e",
+      "range": {
+        "startLine": 159,
+        "startChar": 13,
+        "endLine": 159,
+        "endChar": 23
+      },
+      "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cd38873_82b8657e",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 10
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8fd100e6_516a01d0",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T16:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cd38873_82b8657e",
+      "range": {
+        "startLine": 437,
+        "startChar": 8,
+        "endLine": 437,
+        "endChar": 17
+      },
+      "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1612ddee_60aa5021",
         "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
         "patchSetId": 10
@@ -105,6 +201,30 @@
       "writtenOn": "2018-12-20T15:59:51Z",
       "side": 1,
       "message": "It feels slightly wrong to do this in the IPC layer rather than requiring the client deal with it (since they know about attaching and detaching already), but I\u0027m not completely sure it\u0027s worth the effort to push this down right now.",
+      "range": {
+        "startLine": 239,
+        "startChar": 14,
+        "endLine": 239,
+        "endChar": 34
+      },
+      "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a13fe953_e04de078",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T16:32:51Z",
+      "side": 1,
+      "message": "Hmm I\u0027d much rather keep it a quirk in the IPC layer rather than push it down.\nFrom the API perspective, the code wants to call Attach() and then expect that OnTracingDisabled() is called later on. They have no reason to call EnableTracing().\n\nIt\u0027s not just about effort. The problem is that a mistake was made in the past when we decided that the way to get the notification for OnTracingDisabled() was to use the EnableTracing IPC response. Because now there is a IPC channel break between the two.\n\nUnfortunately now we have to maintain ABI with that, that\u0027s why we are here.\nIf I could change the past I would have just introduced a WaitForTraceDisabled() IPC (which was sort of the observer of the past patchset) but now is just too late and IMHO this quirk is the least invasive and more maintainable change to sort it out.",
+      "parentUuid": "1612ddee_60aa5021",
       "range": {
         "startLine": 239,
         "startChar": 14,
