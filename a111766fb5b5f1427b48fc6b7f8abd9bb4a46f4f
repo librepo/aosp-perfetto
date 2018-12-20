@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3e92545f_b357dc79",
+        "filename": "include/perfetto/tracing/core/consumer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T11:56:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2f6e875_8f10bf7d",
+      "range": {
+        "startLine": 69,
+        "startChar": 39,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd5e676e_f054384b",
         "filename": "protos/perfetto/ipc/consumer_port.proto",
         "patchSetId": 8
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "e1f3e48f_6928415e",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T11:56:58Z",
+      "side": 1,
+      "message": "Hmm so Attach needs its own immediate response because the consumer needs to know whether it managed to attach or not.\nBut I agree with you that this ObserveState is ugly and feels more a hack.\nHow about the sequence for reattaching, from the IPC viewpoint, is:\n\n–\u003e Attach\n\u003c- AttachResponse\n-\u003e EnableTracing (reattach\u003dtrue)\n.... tracing is not really started, just register the callback\n-\u003e EnableTracingResponse",
+      "parentUuid": "dd5e676e_f054384b",
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57cbdd7f_b3967c7d",
         "filename": "protos/perfetto/ipc/consumer_port.proto",
         "patchSetId": 8
@@ -53,6 +95,30 @@
       "writtenOn": "2018-12-19T15:41:46Z",
       "side": 1,
       "message": "Not having ENABLED here seems a little odd since the API itself seems generic.",
+      "range": {
+        "startLine": 179,
+        "startChar": 15,
+        "endLine": 179,
+        "endChar": 23
+      },
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e5bcefc_1a63118a",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T11:56:58Z",
+      "side": 1,
+      "message": "Removed ObserveState",
+      "parentUuid": "57cbdd7f_b3967c7d",
       "range": {
         "startLine": 179,
         "startChar": 15,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "3016a6de_48426bf6",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T11:56:58Z",
+      "side": 1,
+      "message": "ObserveState",
+      "parentUuid": "684bbb6b_c6cb15ec",
+      "range": {
+        "startLine": 180,
+        "startChar": 17,
+        "endLine": 180,
+        "endChar": 26
+      },
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9923f6f1_d45baa19",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 8
@@ -99,6 +189,24 @@
       "writtenOn": "2018-12-19T15:41:46Z",
       "side": 1,
       "message": "Not sure why we need to validate these here? If it\u0027s important for the service then should we validate there instead?",
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60860f11_52b6b874",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T11:56:58Z",
+      "side": 1,
+      "message": "yeah you are right, this is actually useless.\nPut it there only becauswe at some point was printing them in logs, but looks a very niche use case. If we did this we should then sanitize all possible strings in the trace config for consistency, which doesn\u0027t scale.",
+      "parentUuid": "9923f6f1_d45baa19",
       "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "f4d07d85_d56f8a98",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T11:56:58Z",
+      "side": 1,
+      "message": "Yeah going to add a doc page in a sec.",
+      "parentUuid": "74589584_f203c568",
+      "range": {
+        "startLine": 144,
+        "startChar": 50,
+        "endLine": 144,
+        "endChar": 60
+      },
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5cbc7837_d196bded",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 8
@@ -145,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "4399e2b7_c12a9579",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T11:56:58Z",
+      "side": 1,
+      "message": "Hmm good point. If this happens, the consumer see the OnTraceData even after detach... until they disconnect.\nDetach really means \"if you see me going away, don\u0027t tear down the tracing session\". It\u0027s really \"detach from the tracing session\" not \"detach from the service\" (which, now that I write, makes me agree more with your comment of just allowing starting a new session afterwards).\n\nIt should be all fine, because we do all via weak ptrs, so once the consumer disconnects we drop the callbacks, whether detached or not.",
+      "parentUuid": "5cbc7837_d196bded",
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ce6e38e_f0e0ca74",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 8
@@ -156,6 +306,30 @@
       "writtenOn": "2018-12-19T15:41:46Z",
       "side": 1,
       "message": "Instead of this, should we just kill the IPC connection so no further commands can be sent? I\u0027m not really clear on whether you can start and detach several sessions at the same time?\n\nOr completely alternatively: is there a reason we\u0027d need to prevent this in the first place? I could always reconnect and call EnableTracing to get the same effect, right?",
+      "range": {
+        "startLine": 1515,
+        "startChar": 6,
+        "endLine": 1515,
+        "endChar": 15
+      },
+      "revId": "a111766fb5b5f1427b48fc6b7f8abd9bb4a46f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47d1fa7c_ddaeff18",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T11:56:58Z",
+      "side": 1,
+      "message": "\u003e Instead of this, should we just kill the IPC connection so no further commands can be sent?\n\nI thought to that but then turned out that killing the IPC connection from the service side is a bit hard these days and would require more invasive changes.\n\n\u003e Or completely alternatively: is there a reason we\u0027d need to prevent this in the first place? I could always reconnect and call EnableTracing to get the same effect, right?\n\nTrue. In fact right now everything just works. I was trying to be conservative, i.e. \"I don\u0027t see why this should be needed today and if we don\u0027t prevent it, it might become some other thing to consider and maintain for the future\". But don\u0027t have strong opinions (I introduced in the first place because Hector said it was a bit too confusing to allow this).\n\nRemoved because, after all, I like the idea of minimizing state tracking.",
+      "parentUuid": "6ce6e38e_f0e0ca74",
       "range": {
         "startLine": 1515,
         "startChar": 6,
