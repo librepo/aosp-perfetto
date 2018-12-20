@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0c298f9_4f4f64d5",
+        "filename": "docs/detached-mode.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-20T15:59:51Z",
+      "side": 1,
+      "message": "nit: Some stray whitespace line endings around here.",
+      "range": {
+        "startLine": 19,
+        "startChar": 49,
+        "endLine": 19,
+        "endChar": 51
+      },
+      "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35e7b63_c07ab219",
+        "filename": "docs/detached-mode.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-20T15:59:51Z",
+      "side": 1,
+      "message": "typo: arguments",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d701d181_408d436e",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-20T15:59:51Z",
+      "side": 1,
+      "message": "typo: DISCOURAGED",
+      "range": {
+        "startLine": 159,
+        "startChar": 13,
+        "endLine": 159,
+        "endChar": 23
+      },
+      "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd38873_82b8657e",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-20T15:59:51Z",
+      "side": 1,
+      "message": "nit: Might want to check this before opening the output file above.",
+      "range": {
+        "startLine": 437,
+        "startChar": 8,
+        "endLine": 437,
+        "endChar": 17
+      },
+      "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1612ddee_60aa5021",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-20T15:59:51Z",
+      "side": 1,
+      "message": "It feels slightly wrong to do this in the IPC layer rather than requiring the client deal with it (since they know about attaching and detaching already), but I\u0027m not completely sure it\u0027s worth the effort to push this down right now.",
+      "range": {
+        "startLine": 239,
+        "startChar": 14,
+        "endLine": 239,
+        "endChar": 34
+      },
+      "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
