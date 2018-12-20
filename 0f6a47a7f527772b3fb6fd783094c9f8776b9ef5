@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "f8925dd2_27dff618",
+        "filename": "src/tracing/core/lazy_producers.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T10:14:59Z",
+      "side": 1,
+      "message": "Oh sorry, should have had my coffee before. I though you were using the bionic internal headers. \nnvm.",
+      "parentUuid": "708ff213_e0ec78c9",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12d3104b_16427e48",
         "filename": "src/tracing/core/lazy_producers.cc",
         "patchSetId": 8
@@ -207,6 +231,24 @@
       "side": 1,
       "message": "This is going to be used in TracingService, which is in this directory. WDYT?",
       "parentUuid": "43135198_8726235d",
+      "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec3610f6_8ba4b2fe",
+        "filename": "src/tracing/core/lazy_producers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T10:14:59Z",
+      "side": 1,
+      "message": "Could we expose some observer interface and deal with that in src/traced/service instead?\nDo you have some rough CL that shows the various places where we\u0027d need to hook this up in the service?\n\nSeems a bit off for the generic tracing service to know about heapprofd and traced_probes. Fine if we do that in the linux/android traced service.",
+      "parentUuid": "c3817429_5556d29a",
       "revId": "0f6a47a7f527772b3fb6fd783094c9f8776b9ef5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
