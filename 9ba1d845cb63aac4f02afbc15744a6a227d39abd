@@ -16,6 +16,24 @@
       "revId": "9ba1d845cb63aac4f02afbc15744a6a227d39abd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "295beaf2_c668fec9",
+        "filename": "docs/detached-mode.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T18:42:42Z",
+      "side": 1,
+      "message": "I know, unfortunately in Markdown they have a semantic, they are not stray spaces\n(https://daringfireball.net/projects/markdown/syntax: \"When you do want to insert a \u003cbr /\u003e break tag using Markdown, you end a line with two or more spaces, then type return.\")\n\n:(",
+      "parentUuid": "87c33147_03a88944",
+      "revId": "9ba1d845cb63aac4f02afbc15744a6a227d39abd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
