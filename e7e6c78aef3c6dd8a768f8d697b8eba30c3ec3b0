@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3096d25_2e5b3045",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2018-12-20T22:01:03Z",
+      "side": 1,
+      "message": "Could we ensure this is not a substring of the other counter? Will be easier for the client parsing mem.ion.%s",
+      "range": {
+        "startLine": 720,
+        "startChar": 54,
+        "endLine": 720,
+        "endChar": 62
+      },
+      "revId": "e7e6c78aef3c6dd8a768f8d697b8eba30c3ec3b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
