@@ -234,6 +234,30 @@
       "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69e6df19_8c844096",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2018-12-20T16:43:57Z",
+      "side": 1,
+      "message": "Yeah, I agree it\u0027s hard to extend EnableTracing in a perfectly clean way for this.\n\nMaybe we can revisit this when we start building more introspection capabilities into the protocol for the UI.",
+      "parentUuid": "a13fe953_e04de078",
+      "range": {
+        "startLine": 239,
+        "startChar": 14,
+        "endLine": 239,
+        "endChar": 34
+      },
+      "revId": "d53b48cecfc8251dda30689a024a1ea5d06f6ee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
