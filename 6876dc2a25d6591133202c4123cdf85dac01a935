@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c3ce07b_11be8dc2",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2018-12-20T21:56:27Z",
+      "side": 0,
+      "message": "I\u0027m not sure exactly what the context is fir this list of events, but I suspect we might want to keep sched_switch (if we want to see CPU activity)",
+      "revId": "6876dc2a25d6591133202c4123cdf85dac01a935",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
