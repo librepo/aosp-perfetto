@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2398603_c2e9b0af",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T19:42:14Z",
+      "side": 1,
+      "message": "I\u0027d probably demangle anyways, is there any side effect  in removing this if?. Many .so(s) are mmaped from .apk files. At very least this should also consider .apk",
+      "range": {
+        "startLine": 188,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 43
+      },
+      "revId": "21501c68d168c8cc26d7799f708434b744586ea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
