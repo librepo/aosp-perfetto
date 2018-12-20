@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e7e251fd_21401754",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2018-12-20T22:18:54Z",
+      "side": 1,
+      "message": "Why not defer this (e.g. to trace processor) and avoid paying the cost?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 39
+      },
+      "revId": "21501c68d168c8cc26d7799f708434b744586ea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2398603_c2e9b0af",
         "filename": "src/profiling/memory/unwinding.cc",
         "patchSetId": 3
