@@ -16,6 +16,24 @@
       "revId": "6876dc2a25d6591133202c4123cdf85dac01a935",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e98a9c9_2126c0d4",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T23:37:04Z",
+      "side": 0,
+      "message": "Oh yeah, I guess. agreed.",
+      "parentUuid": "6c3ce07b_11be8dc2",
+      "revId": "6876dc2a25d6591133202c4123cdf85dac01a935",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

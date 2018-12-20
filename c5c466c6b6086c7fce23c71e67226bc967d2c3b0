@@ -16,6 +16,24 @@
       "revId": "c5c466c6b6086c7fce23c71e67226bc967d2c3b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098ebab8_a5a009a0",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T23:37:04Z",
+      "side": 1,
+      "message": "Oh well spotted, no I just missed it. fixed",
+      "parentUuid": "464bcaee_dca67218",
+      "revId": "c5c466c6b6086c7fce23c71e67226bc967d2c3b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
