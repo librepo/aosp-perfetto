@@ -22,6 +22,30 @@
       "revId": "e7e6c78aef3c6dd8a768f8d697b8eba30c3ec3b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5ede0f7_33d7340a",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2018-12-20T23:33:02Z",
+      "side": 1,
+      "message": "should be fine, the delta events are not in global scope (as opposite to the delta that are keyed by process). you just need to query for counters that have NULL ref",
+      "parentUuid": "d3096d25_2e5b3045",
+      "range": {
+        "startLine": 720,
+        "startChar": 54,
+        "endLine": 720,
+        "endChar": 62
+      },
+      "revId": "e7e6c78aef3c6dd8a768f8d697b8eba30c3ec3b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
