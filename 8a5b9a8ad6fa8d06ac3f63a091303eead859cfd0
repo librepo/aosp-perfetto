@@ -16,6 +16,24 @@
       "revId": "8a5b9a8ad6fa8d06ac3f63a091303eead859cfd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b80c803c_a58c480e",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-02T15:17:04Z",
+      "side": 0,
+      "message": "The reading happens by path below (base::ReadFile), so a new FD should be created. tmp_file is only used to obtain the path.",
+      "parentUuid": "6d79b9f4_368986a9",
+      "revId": "8a5b9a8ad6fa8d06ac3f63a091303eead859cfd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
