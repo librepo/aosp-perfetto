@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31e93abf_09369c51",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-02T15:07:37Z",
+      "side": 1,
+      "message": "I think at this point the FD has been closed (i.e. fd here is -1).\nIf I read the code correctly, ReadBuffers will close the file because of the\nbool stop_writing_into_file \u003d tracing_session-\u003ewrite_period_ms \u003d\u003d 0;\n\n\nI\u0027d move this in between the:\n\n    if (stop_writing_into_file) {\n// here\n      tracing_session-\u003ewrite_into_file.reset();\n\n(and also probably add a DCHECK(fd \u003e\u003d 0) to base::FlushFile)",
+      "range": {
+        "startLine": 629,
+        "startChar": 4,
+        "endLine": 630,
+        "endChar": 24
+      },
+      "revId": "2ce4cef95e273bd99edcbd8ec91846876bd01bed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
