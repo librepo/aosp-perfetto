@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "850048ba_02666201",
+        "filename": "protos/perfetto/common/android_logcat_constants.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T22:21:35Z",
+      "side": 1,
+      "message": "Note that this will misinterpret any out-of-range vals as LID_DEFAULT. I presume the extra remapping boilerplate is too much to catch invalid configs?",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4192ad54_cd54d53f",
+        "filename": "protos/perfetto/config/android/android_logcat_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T22:21:35Z",
+      "side": 1,
+      "message": "meta note: \"logcat\" is the name of the cli binary, right? Would it be technically more correct to shorten the names to \"AndroidLogConfig\" \u0026 such? (otoh I\u0027d imagine \"logcat\" is quite synonymous for most readers).",
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024c05cc_a817f0ca",
+        "filename": "protos/perfetto/config/android/android_logcat_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T22:21:35Z",
+      "side": 1,
+      "message": "nit: did you mean \"logdr\" instead of \"logr\" here?\n\nOr better yet, abstract away from the socket naming detail, and spell it out (something like \"logging daemon reader socket\"?).",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "246eccf2_b1753058",
         "filename": "protos/perfetto/config/android/android_logcat_config.proto",
         "patchSetId": 11
@@ -18,6 +81,29 @@
         "startChar": 11,
         "endLine": 28,
         "endChar": 29
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f1cdc54_ea92d4bb",
+        "filename": "protos/perfetto/config/android/android_logcat_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T22:21:35Z",
+      "side": 1,
+      "message": "nit: s/which/whose ? (also below if you agree).",
+      "range": {
+        "startLine": 30,
+        "startChar": 37,
+        "endLine": 30,
+        "endChar": 42
       },
       "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -65,6 +151,29 @@
     },
     {
       "key": {
+        "uuid": "8dee48da_3c0dda74",
+        "filename": "protos/perfetto/trace/android/android_logcat.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T22:21:35Z",
+      "side": 1,
+      "message": "nit: s/use instead/instead use ?",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "916fa4d7_a1d48350",
         "filename": "protos/perfetto/trace/android/android_logcat.proto",
         "patchSetId": 11
@@ -104,6 +213,52 @@
         "startChar": 20,
         "endLine": 34,
         "endChar": 29
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab79044e_f78fa6a7",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T22:21:35Z",
+      "side": 1,
+      "message": "checking my understanding: is the primary motivation cache-friendliness?\n\nIn terms of memory usage/access overhead, I\u0027m not sure there\u0027s much of a difference in practice between this and a set of std::strings, since:\n* base::StringView seems to be 2 words. std::string should be 3 words, but with an opportunity to use small-string-opt for the shorter tags.\n* StringViews would always incur a pointer indirection (albeit into a contiguous memory chunk). SSO strings should be at a known fixed offset.\n\nThough I agree with this approach for the general case of long tags, s.t. we\u0027re not hopping to randomly fragmented heap allocs for the data.",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 26
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f925e30f_9dd77aec",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T22:21:35Z",
+      "side": 1,
+      "message": "nit: this file refers to the socket both as a \"logcat socket\" and \"logdr socket\", consider choosing one name \u0026 using it uniformly (including the string constant).",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 41
       },
       "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -162,6 +317,29 @@
       "writtenOn": "2019-01-02T17:40:20Z",
       "side": 1,
       "message": "Do we need to continue here? Otherwise I think we hit line 240 below, double counting this event as both failed and skipped.",
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6069b01a_4ff9399b",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T22:21:35Z",
+      "side": 1,
+      "message": "I think this needs to be a float (i.e. 32 bits), both based on the name \u0026 the logging macro in log.h.",
+      "range": {
+        "startLine": 361,
+        "startChar": 8,
+        "endLine": 361,
+        "endChar": 14
+      },
       "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
