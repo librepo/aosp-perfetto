@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "4c8812b8_e9dca8bf",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T19:41:19Z",
+      "side": 1,
+      "message": "re: close(2) vs shutdown(2): I\u0027ll need to think about it a bit more. My basic view was that UnixSocketRaw \u0026 UnixSocket are process-local handles (akin to fds). So I\u0027m not entirely convinced that destructing a UnixSocket should shut down the socket, regardless of it possibly being used in other processes.\n\n(shutdown(2) operates on the underlying socket, not the file descriptor. While close(2), afaiu, should have the ususal property of tearing down the socket if it\u0027s the last fd reference being closed).\n\nAnyways, not related to this patch.",
+      "parentUuid": "39d5bc78_f3472d2f",
+      "range": {
+        "startLine": 53,
+        "startChar": 49,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c134bf93_ed773cf3",
         "filename": "include/perfetto/base/unix_socket.h",
         "patchSetId": 7
@@ -284,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "70558475_532aa505",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T19:41:19Z",
+      "side": 1,
+      "message": "¯\\_(ツ)_/¯",
+      "parentUuid": "44a35176_1144a1ce",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "429d8917_414dd114",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 7
@@ -328,6 +376,30 @@
       "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42ae614_9d21462b",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T19:41:19Z",
+      "side": 1,
+      "message": "Firstly, clarifying that I wasn\u0027t insisting on any changes. I can see pros/cons to both approaches. I suggest we discuss this tangent offline, as it would likely end up being a long written thread.\n\nThat said, re:\n\u003e \"That removes the awkward case where the optional is set, but the |thing| is not valid. Is that always a bug? How should we handle such cases?\"\n\nThe question becomes whether it is ever necessary to have an invalid state of a raw socket (this might require a proliferation of optional wrappers). Resource handles that are only instantiated when actually owning the resource [arguably] make it more concrete where the resource is guaranteed to already have been validated (as it\u0027d be present as a handle object), vs possibly-present. OTOH this doesn\u0027t mesh well with things like non-owning pointers.",
+      "parentUuid": "ecf4ddb4_e1d58d72",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -378,6 +450,30 @@
     },
     {
       "key": {
+        "uuid": "95c7a7ff_39c4e3d0",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T19:41:19Z",
+      "side": 1,
+      "message": "ah, didn\u0027t know about constructor flags not being present on mac. sgtm to keep just the fnctl then.",
+      "parentUuid": "503b4903_2a5bc9c1",
+      "range": {
+        "startLine": 150,
+        "startChar": 39,
+        "endLine": 150,
+        "endChar": 49
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "058d2bb6_d5aafa0c",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 7
@@ -413,6 +509,30 @@
       "side": 1,
       "message": "well spotted. The D-\u003eCHECK hgere is intentional but",
       "parentUuid": "058d2bb6_d5aafa0c",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 16
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58f07fa9_1fa3abd6",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T19:41:19Z",
+      "side": 1,
+      "message": "Sentence got chopped, awaiting the sequel with trepidation.",
+      "parentUuid": "9131af19_cdd208df",
       "range": {
         "startLine": 430,
         "startChar": 2,
