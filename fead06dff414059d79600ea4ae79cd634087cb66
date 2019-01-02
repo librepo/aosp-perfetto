@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b9d7ac2_e1f56e7a",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T15:54:41Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 43,
+        "startChar": 22,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2446b4d_66f00e76",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T15:54:41Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b8a240e_a787eb11",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T15:54:41Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f095c3e1_3f3c10d0",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T15:54:41Z",
+      "side": 1,
+      "message": "heads up: I\u0027ll likely add an overload/extend this to support non-cloexec socketpair creation in the near future. Might also require changes around Shutdown in the socket classes (to use close() instead).",
+      "range": {
+        "startLine": 53,
+        "startChar": 49,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c134bf93_ed773cf3",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T15:54:41Z",
+      "side": 1,
+      "message": "nit: s/non-initialized/uninitialized/ ?",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef432f9_f8270428",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T15:54:41Z",
+      "side": 1,
+      "message": "this never gets executed, right?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "429d8917_414dd114",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T15:54:41Z",
+      "side": 1,
+      "message": "non-actionable tangent: should we consider buying more into base::Optional? Instead of having all usages check the contained fd\u0027s validity, it could be nice if UnixSocketRaw objects only existed if they\u0027re known to be validly-constructed. OTOH it\u0027d diverge from existing code \u0026 we might still want UnixSocketRaw instances even when we don\u0027t know their validity (+ a bit more boilerplate).",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad31f202_00b37c6f",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T15:54:41Z",
+      "side": 1,
+      "message": "noting that cloexec can be specified during socket()/socketpair() calls, but I see that this fnctl is there to cover cases when the fd is pre-created and not guaranteed to already be cloexec (+ makes the cloexec logic less spread out).\n\nThere\u0027s also a case of fcntl racing against exec(), but I presume we\u0027re not expecting such racing scenarios to occur in this codebase. OTOH we could still specify cloexec at socket()/socketpair() call sites, and then keep the possibly-redundant fnctl here.",
+      "range": {
+        "startLine": 150,
+        "startChar": 39,
+        "endLine": 150,
+        "endChar": 49
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "058d2bb6_d5aafa0c",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-02T15:54:41Z",
+      "side": 1,
+      "message": "double-checking: intentional change to CHECK? (and the removal of the return from the kDisconnected case).",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 16
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
