@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "245553e7_ddfa2a4e",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-02T19:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b9d7ac2_e1f56e7a",
+      "range": {
+        "startLine": 43,
+        "startChar": 22,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2446b4d_66f00e76",
         "filename": "include/perfetto/base/unix_socket.h",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd8a7011_56fcfc81",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-02T19:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2446b4d_66f00e76",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f1fd1c44_1703cbb1",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-02T19:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b8a240e_a787eb11",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f095c3e1_3f3c10d0",
         "filename": "include/perfetto/base/unix_socket.h",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2019-01-02T15:54:41Z",
       "side": 1,
       "message": "heads up: I\u0027ll likely add an overload/extend this to support non-cloexec socketpair creation in the near future. Might also require changes around Shutdown in the socket classes (to use close() instead).",
+      "range": {
+        "startLine": 53,
+        "startChar": 49,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39d5bc78_f3472d2f",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-02T19:04:53Z",
+      "side": 1,
+      "message": "SG. I\u0027d probably add an explicit RetainOnExec() method (or overload flag to this if you care only about socketpair).\n\n\u003e to use close() instead\nThis one should do shutdown() + close (which is implicit in the ScopedFile reset()).\nis there any reason why you want to close() without shutdown?",
+      "parentUuid": "f095c3e1_3f3c10d0",
       "range": {
         "startLine": 53,
         "startChar": 49,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5dfb74e7_110e9d3a",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-02T19:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c134bf93_ed773cf3",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ef432f9_f8270428",
         "filename": "include/perfetto/base/unix_socket.h",
         "patchSetId": 7
@@ -128,6 +248,30 @@
       "writtenOn": "2019-01-02T15:54:41Z",
       "side": 1,
       "message": "this never gets executed, right?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44a35176_1144a1ce",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-02T19:04:53Z",
+      "side": 1,
+      "message": "Ah, uh. Was meant to be an inline-debug-only-test for the operator bool() but clearly doens\u0027t work after the return. Weird that no compiler raised the unreacheable code error (I am 100% sure I saw the wunreachable error before). Maybe something around the DCHECK makes the compiler assume it\u0027s fine?\nAnyhow, removed.",
+      "parentUuid": "0ef432f9_f8270428",
       "range": {
         "startLine": 79,
         "startChar": 4,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "ecf4ddb4_e1d58d72",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-02T19:04:53Z",
+      "side": 1,
+      "message": "Honestly I don\u0027t like using base::optional for cases where the actual class has an invalid state / operator bool. For two reasons:\n1) you have always to check something, better checking the actual class rather than optional, no? One could say \"well but with Optional it\u0027s more evident that the object could be invalid, code is more self documenting. My experience is that, unfortunately, that rarely happens  in practice (that\u0027s the price to pay to make std::optional nice to use for other cases like integers).\nIn most cases what I see is \nauto thing \u003d MethodThatReturnsOptional()\nthing-\u003efoo().\n\nauto is extremely likely to be used because base::Optional\u003cblah\u003e takes too much line real-estate.\n\nAt that point an if(thing) is as explicative/documenting as if (thing-\u003ehas_value()) and the likeliness of forgetting the check is IMHO the same in both cases.\n\n2) That removes the awkward case where the optional is set, but the |thing| is not valid. Is that always a bug? How should we handle such cases?",
+      "parentUuid": "429d8917_414dd114",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad31f202_00b37c6f",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 7
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "503b4903_2a5bc9c1",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-02T19:04:53Z",
+      "side": 1,
+      "message": "\u003e noting that cloexec can be specified during socket()/socketpair() calls, but I see that this fnctl is there to cover cases when the fd is pre-created and not guaranteed to already be cloexec (+ makes the cloexec logic less spread out).\n\nThat\u0027s the real case when we inherit FDs from init via initrc.\n\n\n\u003e There\u0027s also a case of fcntl racing against exec(), but I presume we\u0027re not expecting such racing scenarios to occur in this codebase. \n\nRight\n\n\u003e OTOH we could still specify cloexec at socket()/socketpair() call sites, and then keep the possibly-redundant fnctl here.\n\nthat has the other disadvantage that mac doesn\u0027t support all the declinations that take o_cloexec in the ctor, so would require ifdefs",
+      "parentUuid": "ad31f202_00b37c6f",
+      "range": {
+        "startLine": 150,
+        "startChar": 39,
+        "endLine": 150,
+        "endChar": 49
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "058d2bb6_d5aafa0c",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 7
@@ -197,6 +389,30 @@
       "writtenOn": "2019-01-02T15:54:41Z",
       "side": 1,
       "message": "double-checking: intentional change to CHECK? (and the removal of the return from the kDisconnected case).",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 16
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9131af19_cdd208df",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-02T19:04:53Z",
+      "side": 1,
+      "message": "well spotted. The D-\u003eCHECK hgere is intentional but",
+      "parentUuid": "058d2bb6_d5aafa0c",
       "range": {
         "startLine": 430,
         "startChar": 2,
