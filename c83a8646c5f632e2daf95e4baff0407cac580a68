@@ -471,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "c6e4e153_7a52b845",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-03T14:38:23Z",
+      "side": 1,
+      "message": "Thanks for the explanation, I missed the copying type conversion aspect.",
+      "parentUuid": "84dcdbcc_c9a63c43",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 26
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f925e30f_9dd77aec",
         "filename": "src/traced/probes/logcat/logcat_data_source.cc",
         "patchSetId": 11
