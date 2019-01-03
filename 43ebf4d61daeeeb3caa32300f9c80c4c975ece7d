@@ -186,6 +186,30 @@
     },
     {
       "key": {
+        "uuid": "0a316160_2b54ee8b",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-03T21:29:11Z",
+      "side": 1,
+      "message": "See previous comment thread: \nhttps://android-review.googlesource.com/c/platform/external/perfetto/+/858171/7/src/base/unix_socket.cc#150",
+      "parentUuid": "85c7779b_0eb47e2d",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 16
+      },
+      "revId": "43ebf4d61daeeeb3caa32300f9c80c4c975ece7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2a2fa05_c0d932e8",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 8
