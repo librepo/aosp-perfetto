@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "04c553bc_700bc63e",
+        "filename": "protos/perfetto/common/android_logcat_constants.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Yeah I did that initially but the off-by-one was super awkward and an utter pain to maintain.\nIt\u0027s not the end of the world if we get the wrong value here TBH.",
+      "parentUuid": "850048ba_02666201",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4192ad54_cd54d53f",
         "filename": "protos/perfetto/config/android/android_logcat_config.proto",
         "patchSetId": 11
@@ -36,6 +60,24 @@
       "writtenOn": "2019-01-02T22:21:35Z",
       "side": 1,
       "message": "meta note: \"logcat\" is the name of the cli binary, right? Would it be technically more correct to shorten the names to \"AndroidLogConfig\" \u0026 such? (otoh I\u0027d imagine \"logcat\" is quite synonymous for most readers).",
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "920f9da3_df5bbe10",
+        "filename": "protos/perfetto/config/android/android_logcat_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Fair enough. I wondered about that for a bit when starting this CL (but then laziness won).\nThinking twice, \"Android Log\" is cleaner. Got rid of all references to logcat in the CL and renamed everything.",
+      "parentUuid": "4192ad54_cd54d53f",
       "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "6b951ca0_28e631d9",
+        "filename": "protos/perfetto/config/android/android_logcat_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Agree logdr is TMI. \"polling the logging daemon\" is enough.",
+      "parentUuid": "024c05cc_a817f0ca",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "246eccf2_b1753058",
         "filename": "protos/perfetto/config/android/android_logcat_config.proto",
         "patchSetId": 11
@@ -76,6 +142,30 @@
       "writtenOn": "2019-01-02T17:40:20Z",
       "side": 1,
       "message": "docs nit: does zero mean never poll? Or poll with some default value.",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74d724b7_dfd2f0a3",
+        "filename": "protos/perfetto/config/android/android_logcat_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Added comment. (the latter)",
+      "parentUuid": "246eccf2_b1753058",
       "range": {
         "startLine": 28,
         "startChar": 11,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "9374bf45_3f5825d1",
+        "filename": "protos/perfetto/config/android/android_logcat_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f1cdc54_ea92d4bb",
+      "range": {
+        "startLine": 30,
+        "startChar": 37,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cd4fa91_dbddd244",
         "filename": "protos/perfetto/trace/android/android_logcat.proto",
         "patchSetId": 11
@@ -122,6 +236,24 @@
       "writtenOn": "2019-01-02T17:40:20Z",
       "side": 1,
       "message": "Do we care about uid from the logger_entry_v4 struct?",
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d7ad87_f2a9ec66",
+        "filename": "protos/perfetto/trace/android/android_logcat.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "I guess it doensn\u0027t hurt. Added.",
+      "parentUuid": "3cd4fa91_dbddd244",
       "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "de9f6333_2c41cbd9",
+        "filename": "protos/perfetto/trace/android/android_logcat.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ffa2fa4_89effc37",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dee48da_3c0dda74",
         "filename": "protos/perfetto/trace/android/android_logcat.proto",
         "patchSetId": 11
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "5432b93d_69f18f70",
+        "filename": "protos/perfetto/trace/android/android_logcat.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dee48da_3c0dda74",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "916fa4d7_a1d48350",
         "filename": "protos/perfetto/trace/android/android_logcat.proto",
         "patchSetId": 11
@@ -194,6 +374,30 @@
       "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b54016bf_afa42174",
+        "filename": "protos/perfetto/trace/android/android_logcat.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916fa4d7_a1d48350",
+      "range": {
+        "startLine": 33,
+        "startChar": 38,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "84dcdbcc_c9a63c43",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "\u003e checking my understanding: is the primary motivation cache-friendliness?\n\nAh, no, not really, it\u0027s way less clever and more pragmatic. The rationale is:\nI don\u0027t want to copy over strings from the event log into std::String just for the sake of looking up their existence in a std::set.\n\nwhat I ultimately want to do is really just compare, without copying, the tag against a std::set\u003csomething\u003e.\nI could probably make this a std::set\u003cstd::string\u003e and then write a comparator that takes a \nStringView and does the hashing manually, but it\u0027s a super pain (not 100% sure I can do with STL honestly).\nSo I figured it was easier to make a set\u003cStringView\u003e to keep the comparison part easy.\nOn the other side, StringView is not owning, so I need some buffer to reliably own pointers to create the SVs. I didn\u0027t want to use std::string because relying on std::string retaining char* pointers across std::moves is too fragile (and I think it\u0027s pragmatically broken by SSO)",
+      "parentUuid": "ab79044e_f78fa6a7",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 26
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f925e30f_9dd77aec",
         "filename": "src/traced/probes/logcat/logcat_data_source.cc",
         "patchSetId": 11
@@ -266,6 +494,30 @@
     },
     {
       "key": {
+        "uuid": "f0955ac1_8de9a38d",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f925e30f_9dd77aec",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 41
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dfc90b6_c96baf9d",
         "filename": "src/traced/probes/logcat/logcat_data_source.cc",
         "patchSetId": 11
@@ -277,6 +529,30 @@
       "writtenOn": "2019-01-02T17:40:20Z",
       "side": 1,
       "message": "Should this be std::min(hdr_size, sizeof(logger_entry_v4));?",
+      "range": {
+        "startLine": 213,
+        "startChar": 24,
+        "endLine": 213,
+        "endChar": 32
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29a9f12b_a778d919",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "very good point. done.",
+      "parentUuid": "8dfc90b6_c96baf9d",
       "range": {
         "startLine": 213,
         "startChar": 24,
@@ -306,6 +582,24 @@
     },
     {
       "key": {
+        "uuid": "e1b2dc0e_b415940e",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "well spotted!",
+      "parentUuid": "968dfe8d_39bc7caa",
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e06fed85_1c604afb",
         "filename": "src/traced/probes/logcat/logcat_data_source.cc",
         "patchSetId": 11
@@ -323,6 +617,24 @@
     },
     {
       "key": {
+        "uuid": "59454c46_4da06939",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e06fed85_1c604afb",
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6069b01a_4ff9399b",
         "filename": "src/traced/probes/logcat/logcat_data_source.cc",
         "patchSetId": 11
@@ -334,6 +646,30 @@
       "writtenOn": "2019-01-02T22:21:35Z",
       "side": 1,
       "message": "I think this needs to be a float (i.e. 32 bits), both based on the name \u0026 the logging macro in log.h.",
+      "range": {
+        "startLine": 361,
+        "startChar": 8,
+        "endLine": 361,
+        "endChar": 14
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "335b4eb6_da94b0d5",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "owww you are definitely right. I was mistakenly assuming that, of course, if we pick one we pick the largest. Updated also the proto",
+      "parentUuid": "6069b01a_4ff9399b",
       "range": {
         "startLine": 361,
         "startChar": 8,
@@ -369,6 +705,30 @@
     },
     {
       "key": {
+        "uuid": "e4a20130_868e73da",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Oh yes, this was a leftover.\nAnnoying that no warning fired for this.",
+      "parentUuid": "46985b41_85a12f02",
+      "range": {
+        "startLine": 387,
+        "startChar": 17,
+        "endLine": 387,
+        "endChar": 20
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ea39341_0c781e39",
         "filename": "src/traced/probes/logcat/logcat_data_source.cc",
         "patchSetId": 11
@@ -392,6 +752,30 @@
     },
     {
       "key": {
+        "uuid": "cd2c379c_f8c283df",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ea39341_0c781e39",
+      "range": {
+        "startLine": 393,
+        "startChar": 22,
+        "endLine": 393,
+        "endChar": 30
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98595090_65808b66",
         "filename": "src/traced/probes/logcat/logcat_data_source.cc",
         "patchSetId": 11
@@ -403,6 +787,30 @@
       "writtenOn": "2019-01-02T17:40:20Z",
       "side": 1,
       "message": "nit: unneeded, we continue in anycase",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 15
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e422392d_75da1e27",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "oh yeah, copy-paste leftover",
+      "parentUuid": "98595090_65808b66",
       "range": {
         "startLine": 424,
         "startChar": 0,
@@ -438,6 +846,30 @@
     },
     {
       "key": {
+        "uuid": "026756d4_e7b5deab",
+        "filename": "src/traced/probes/logcat/logcat_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f8948d_5b323670",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 18
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0125c050_a0c9bdb2",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 11
@@ -458,6 +890,30 @@
       "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23635817_a01a62e6",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T13:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0125c050_a0c9bdb2",
+      "range": {
+        "startLine": 174,
+        "startChar": 53,
+        "endLine": 174,
+        "endChar": 64
+      },
+      "revId": "c83a8646c5f632e2daf95e4baff0407cac580a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
