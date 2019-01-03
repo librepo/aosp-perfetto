@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73324595_a4fce5cf",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-01-03T20:24:38Z",
+      "side": 1,
+      "message": "But why do the values differ in the first place?",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "43ebf4d61daeeeb3caa32300f9c80c4c975ece7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85dd4e60_15a82902",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-01-03T20:24:38Z",
+      "side": 1,
+      "message": "In DCTV, I have a \"virtual SOCK_SEQPACKET\" to deal with macOS. :-(",
+      "range": {
+        "startLine": 41,
+        "startChar": 45,
+        "endLine": 41,
+        "endChar": 55
+      },
+      "revId": "43ebf4d61daeeeb3caa32300f9c80c4c975ece7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4368701_eef601ea",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-01-03T20:24:38Z",
+      "side": 1,
+      "message": "Why no names for the arguments?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "43ebf4d61daeeeb3caa32300f9c80c4c975ece7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07ef146_6d07d30f",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-01-03T20:24:38Z",
+      "side": 1,
+      "message": "string_view here and elsewhere?",
+      "range": {
+        "startLine": 66,
+        "startChar": 18,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "43ebf4d61daeeeb3caa32300f9c80c4c975ece7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17c61dea_21429d34",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-01-03T20:24:38Z",
+      "side": 1,
+      "message": "No operator bool?",
+      "range": {
+        "startLine": 75,
+        "startChar": 44,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "43ebf4d61daeeeb3caa32300f9c80c4c975ece7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eef54af_884c73c7",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-01-03T20:24:38Z",
+      "side": 1,
+      "message": "Can you just retrieve it on demand using SO_TYPE?",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "43ebf4d61daeeeb3caa32300f9c80c4c975ece7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "110dc6e6_1dd8775e",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-01-03T20:24:38Z",
+      "side": 1,
+      "message": "It\u0027s a nice diagram, but doesn\u0027t it duplicate general-purpose unix documentation?",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "43ebf4d61daeeeb3caa32300f9c80c4c975ece7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c7779b_0eb47e2d",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-01-03T20:24:38Z",
+      "side": 1,
+      "message": "Do you want to add SOCK_CLOEXEC to the type field instead of setting it below? With the create-time flag, it\u0027s atomic against fork.",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 16
+      },
+      "revId": "43ebf4d61daeeeb3caa32300f9c80c4c975ece7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2a2fa05_c0d932e8",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1130394
+      },
+      "writtenOn": "2019-01-03T20:24:38Z",
+      "side": 1,
+      "message": "IMHO, new C++ code should use the std::chrono stuff and convert to timeval/timespec at thhe last second.",
+      "range": {
+        "startLine": 329,
+        "startChar": 9,
+        "endLine": 329,
+        "endChar": 16
+      },
+      "revId": "43ebf4d61daeeeb3caa32300f9c80c4c975ece7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
