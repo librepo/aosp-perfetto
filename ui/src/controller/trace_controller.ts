@@ -27,6 +27,7 @@ import {TimeSpan} from '../common/time';
 import {QuantizedLoad, ThreadDesc} from '../frontend/globals';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
 import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices/common';
+import {ANDROID_LOGS_TRACK_KIND} from '../tracks/android_log/common';
 import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
 
 import {Child, Children, Controller} from './controller';
@@ -382,6 +383,15 @@ export class TraceController extends Controller<States> {
         }));
       }
     }
+
+    addTrackGroupActions.push(Actions.addTrack({
+      engineId: this.engineId,
+      kind: ANDROID_LOGS_TRACK_KIND,
+      name: 'Android logs',
+      trackGroup: SCROLLING_TRACK_GROUP,
+      config: {}
+    }));
+
     const allActions =
         addSummaryTrackActions.concat(addTrackGroupActions, addToTrackActions);
     globals.dispatchMultiple(allActions);
