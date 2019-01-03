@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "365ad465_f851c110",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T09:11:40Z",
+      "side": 1,
+      "message": "Fair enough, let\u0027s talk offline maybe. Without too much context IMO you should never end up in a situation where you have a dup() fd to the *same* end of a socket in two different processes.\nIn case of multiprocessing I think you should always end up having one end of the socketpair on each process (in which case, shutdown tears down only one end, not both).",
+      "parentUuid": "4c8812b8_e9dca8bf",
+      "range": {
+        "startLine": 53,
+        "startChar": 49,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c134bf93_ed773cf3",
         "filename": "include/perfetto/base/unix_socket.h",
         "patchSetId": 7
@@ -533,6 +557,30 @@
       "side": 1,
       "message": "Sentence got chopped, awaiting the sequel with trepidation.",
       "parentUuid": "9131af19_cdd208df",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 16
+      },
+      "revId": "fead06dff414059d79600ea4ae79cd634087cb66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea8e8378_b802e902",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-03T09:11:40Z",
+      "side": 1,
+      "message": "I think eventual consistency mixed with writing comments in an airplain on the runway :D\n\nThe full comment, that thankfully gerrit preserved in my browser state was:\n-----\nwell spotted. The D-\u003eCHECK hgere is intentional but the removal above was introduced before i realized i needed the createmayfail.\n(Somehow I suspect that we are already in the state where something is inconsistent, but at lest is good to not introduce new inconsistencies).\n-----",
+      "parentUuid": "58f07fa9_1fa3abd6",
       "range": {
         "startLine": 430,
         "startChar": 2,
