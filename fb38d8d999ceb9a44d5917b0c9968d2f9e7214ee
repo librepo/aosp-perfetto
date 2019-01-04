@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5b1918e_7f1be140",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:22:54Z",
+      "side": 1,
+      "message": "awesome, thanks a lot for these tests",
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "772cc364_77475005",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:22:54Z",
+      "side": 1,
+      "message": "see my other comment, might be easier to reason about if this is a static function that takes the page layout",
+      "range": {
+        "startLine": 242,
+        "startChar": 26,
+        "endLine": 242,
+        "endChar": 39
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2efffb4_c289211b",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:22:54Z",
+      "side": 1,
+      "message": "we ended up never using this. Mind killing this function completely?\nIMO Not worth trying to update a function that we never used for real in production",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 1
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c605a870_143f6e98",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:22:54Z",
+      "side": 1,
+      "message": "can we make this (and the others below) an opt-in feature so that we start first testing this in chrome? I would like to not take the risk to destabilize the android daemon right now and eventually opt-in only later.\nA boolean flag that we set on the TracingService would be good, so then chrome can somewhere call service-\u003eSetSMBScrapingEnabled(true)\n\nYou can put the check directly in the ScrapeSharedMemoryBuffers(), I am not too worried about making a bunch of calls that will early out on android.\n\nIn a follow up patch we could make it even part of the trace config so we can dynamically opt-in  for android as well (I know the flag itself doesn\u0027t belong to the \"trace session\" lifetime, but we accepted those quirks of the form \"the first one matters\" already, e.g. see lockdown_mode)",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 0
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddc1f0f3_5dd4fafc",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:22:54Z",
+      "side": 1,
+      "message": "is this an perf optimization of just a safety issue?\nIf the latter I think this is redundant, at the end  CopyProducerPageIntoLogBuffer makes that check for each chunk.\nIf the former, aren\u0027t we suppose to call this only on producers active for a sessions (for whom we generally expect that they have some valid buffer?)",
+      "range": {
+        "startLine": 759,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 11
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0129b253_3943191b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:22:54Z",
+      "side": 1,
+      "message": "I\u0027d add also some longer comments for posterity, something like:\n\nIn nominal conditions, the page layout of the used SMB pages should never change because the service is the only one who is supposed to modify used pages (to make them free again).\nHowever the code here needs to deal with the case of a malicious producer altering the SMB in unpredictable ways. Thankfully the SMB size is immutable, so a chunks will always point to some valid memory, even if the producer alters the intended layout and chunk header concurrently. Ultimately a malicious producer altering the SMB\u0027s chunk layout while we are iterating in this function is not not any different from the case of a malicious producer asking to commit a chunk made of random data, which is something this class has to deal with regardless.\n\nThe only legitimate mutations that can happen from sane producers, concurrently to this function, are:\n// A. free pages being partitioned\n// B. free chunks being migrated to  kChunkBeingWritten\n// C. kChunkBeingWritten chunks being migrated to kChunkCompleted.",
+      "range": {
+        "startLine": 769,
+        "startChar": 54,
+        "endLine": 769,
+        "endChar": 55
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29fbef41_810bc8ad",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:22:54Z",
+      "side": 1,
+      "message": "// num_pages() is immutable after the SMB is initialized and cannot be changed even by a  producer even if malicious",
+      "range": {
+        "startLine": 771,
+        "startChar": 2,
+        "endLine": 771,
+        "endChar": 5
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "406c780f_16f72da6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:22:54Z",
+      "side": 1,
+      "message": "I think this is unnecessary, if the page is free GetUsedfChunks will return 0 because GetNumChunksForLayout() for a free page returns 0",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 773,
+        "endChar": 15
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67c5d5d7_84e5dd56",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:22:54Z",
+      "side": 1,
+      "message": "// returns a bitmap",
+      "range": {
+        "startLine": 777,
+        "startChar": 55,
+        "endLine": 777,
+        "endChar": 56
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdbf0ecb_2c5258bc",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:22:54Z",
+      "side": 1,
+      "message": "I think the concurrency cases are be easier to follow if you did acquire the layout once, and use that variable also below.\nI am thiking something like:\n\nauto page_layout \u003d abi-\u003eGetPageLayout(page_idx); \nuint32_t uswed_chunks \u003d SHABI::GetUsedChunks(page_layout);\nfor (chunk_idx...) {\n  if (!(used_chunks \u0026 1)) continue;\n  ChunkState state \u003d SHABI::GetChunkState(page_layout);\n  DCHECK(state \u003d\u003d written | complete);\n  Chunk chunk \u003d abi-\u003eGetChunkUnchecked(page_idx, page_layout, chunk_idx)\n  ...\n}\n\nInstead in the current case, we need to think about the fact that we read the page_layout 2 times (once in GetUsedChunks, once in GetChunkAndStateUnsafe) and think what happens in all the possible cases.\n\nConcretely that requires:\n\n1) Exposing a GetPageLayout() (just rename the existing page_layout_dbg() and make it acquire_load)\n2) Making GetUsedChunks() a pure static function (given its size, even inline in abi.h).",
+      "range": {
+        "startLine": 777,
+        "startChar": 32,
+        "endLine": 777,
+        "endChar": 45
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76bfe81d_e0aedb40",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:22:54Z",
+      "side": 1,
+      "message": "I\u0027d just DCHECK(state \u003d\u003d beingWritten || state \u003d\u003d complete).\nIn the production case the \"continue\" doesn\u0027t really buy you anything, the producer could still change the chunk one ns after you pass the if check. If that happen, it will be no different than the case of the producer writing a chunk made of utter garbage.",
+      "range": {
+        "startLine": 797,
+        "startChar": 6,
+        "endLine": 801,
+        "endChar": 7
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b4b7bf0_926087ff",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:22:54Z",
+      "side": 1,
+      "message": "add comment\n// GetPacketCountAndFlags has acquire_load semantics.",
+      "range": {
+        "startLine": 806,
+        "startChar": 5,
+        "endLine": 806,
+        "endChar": 7
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
