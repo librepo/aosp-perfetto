@@ -36,6 +36,7 @@
 #include "perfetto/base/utils.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "perfetto/traced/traced.h"
+#include "perfetto/tracing/core/basic_types.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/core/trace_config.h"
@@ -58,7 +59,7 @@
 namespace perfetto {
 namespace {
 
-constexpr uint32_t kFlushTimeoutMs = 5000;
+uint32_t g_flush_timeout_ms = kDefaultFlushTimeoutMs + 1000;
 
 perfetto::PerfettoCmd* g_consumer_cmd;
 
@@ -510,6 +511,12 @@ void PerfettoCmd::OnConnect() {
     task_runner_.PostDelayedTask(std::bind(&PerfettoCmd::OnTimeout, this),
                                  trace_config_->duration_ms() + 10000);
   }
+
+  if (trace_config_->flush_timeout_ms()) {
+    // Add 1s to the timeout in the service to allow for writing the file
+    // if write_to_file is not set.
+    g_flush_timeout_ms = trace_config_->flush_timeout_ms() + 1000;
+  }
 }
 
 void PerfettoCmd::OnDisconnect() {
@@ -639,9 +646,12 @@ void PerfettoCmd::SetupCtrlCSignalHandler() {
   sigaction(SIGTERM, &sa, nullptr);
 
   task_runner_.AddFileDescriptorWatch(ctrl_c_evt_.fd(), [this] {
-    PERFETTO_LOG("SIGINT/SIGTERM received: disabling tracing");
+    PERFETTO_LOG(
+        "SIGINT/SIGTERM received: disabling tracing. "
+        "Waiting up to %" PRIu32 " ms for flush.",
+        g_flush_timeout_ms);
     ctrl_c_evt_.Clear();
-    consumer_endpoint_->Flush(kFlushTimeoutMs, [this](bool) {
+    consumer_endpoint_->Flush(g_flush_timeout_ms, [this](bool) {
       consumer_endpoint_->DisableTracing();
     });
   });
@@ -665,7 +675,7 @@ void PerfettoCmd::OnAttach(bool success, const TraceConfig& trace_config) {
   PERFETTO_DCHECK(trace_config_->write_into_file());
 
   if (stop_trace_once_attached_) {
-    consumer_endpoint_->Flush(kFlushTimeoutMs, [this](bool) {
+    consumer_endpoint_->Flush(g_flush_timeout_ms, [this](bool) {
       consumer_endpoint_->DisableTracing();
     });
   }

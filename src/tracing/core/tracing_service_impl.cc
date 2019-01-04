@@ -60,7 +60,6 @@ constexpr size_t kDefaultShmPageSize = base::kPageSize;
 constexpr int kMaxBuffersPerConsumer = 128;
 constexpr base::TimeMillis kSnapshotsInterval(10 * 1000);
 constexpr int kDefaultWriteIntoFilePeriodMs = 5000;
-constexpr int kFlushTimeoutMs = 5000;
 constexpr int kMaxConcurrentTracingSessions = 5;
 
 constexpr uint64_t kMillisPerHour = 3600000;
@@ -717,8 +716,15 @@ void TracingServiceImpl::OnFlushTimeout(TracingSessionID tsid,
 
 void TracingServiceImpl::FlushAndDisableTracing(TracingSessionID tsid) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  TracingSession* tracing_session = GetTracingSession(tsid);
+  if (!tracing_session)
+    return;
+
+  uint32_t flush_timeout_ms = tracing_session->GetFlushTimeoutMs();
+  PERFETTO_DLOG("Triggering final flush for %" PRIu64 " with timeout %" PRIu32,
+                tsid, flush_timeout_ms);
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  Flush(tsid, kFlushTimeoutMs, [weak_this, tsid](bool success) {
+  Flush(tsid, flush_timeout_ms, [weak_this, tsid](bool success) {
     PERFETTO_DLOG("Flush done (success: %d), disabling trace session %" PRIu64,
                   success, tsid);
     if (!weak_this)
@@ -746,6 +752,7 @@ void TracingServiceImpl::PeriodicFlushTask(TracingSessionID tsid,
     return;
 
   uint32_t flush_period_ms = tracing_session->config.flush_period_ms();
+  uint32_t flush_timeout_ms = tracing_session->GetFlushTimeoutMs();
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
   task_runner_->PostDelayedTask(
       [weak_this, tsid] {
@@ -757,7 +764,10 @@ void TracingServiceImpl::PeriodicFlushTask(TracingSessionID tsid,
   if (post_next_only)
     return;
 
-  Flush(tsid, kFlushTimeoutMs, [](bool success) {
+  PERFETTO_DLOG("Triggering periodic flush for %" PRIu64
+                " with timeout %" PRIu32,
+                tsid, flush_timeout_ms);
+  Flush(tsid, flush_timeout_ms, [](bool success) {
     if (!success)
       PERFETTO_ELOG("Periodic flush timed out");
   });
