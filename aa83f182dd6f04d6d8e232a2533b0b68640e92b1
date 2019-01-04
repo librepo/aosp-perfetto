@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b79e7a81_33d46028",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T15:24:51Z",
+      "side": 1,
+      "message": "nit: 15 (although I have to admit I never really understood what\u0027s the real value of this comment thing)",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17491bb3_8f625783",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T15:24:51Z",
+      "side": 1,
+      "message": "instead of hardcoding here can we move kDefaultFlushTimeoutMs into basic_types, so we can use the same default both from service and cmdline?",
+      "range": {
+        "startLine": 61,
+        "startChar": 30,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b18a227b_08db0fd0",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T15:24:51Z",
+      "side": 1,
+      "message": "+ms",
+      "range": {
+        "startLine": 650,
+        "startChar": 34,
+        "endLine": 650,
+        "endChar": 35
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67624402_027ea3ae",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T15:24:51Z",
+      "side": 1,
+      "message": "can this just be a TracingSession getter? I guess you did this so you could keep kDefaultFlushTimeoutMs in the anon namespace but... see the other comment on extracing out kDefaultFlushTimeoutMs",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 1
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb68469_c9704551",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T15:24:51Z",
+      "side": 1,
+      "message": "the session could be nullptr here. I think what we should do here is pass 0, and in Flush() look at the sesisons\u0027 timeout if the per-flush timeout is not specified",
+      "range": {
+        "startLine": 728,
+        "startChar": 2,
+        "endLine": 729,
+        "endChar": 61
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39bae670_c4217c8c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T15:24:51Z",
+      "side": 1,
+      "message": "maybe we should have tghis DLOG in TracingServiceImpl::Flush?",
+      "range": {
+        "startLine": 772,
+        "startChar": 1,
+        "endLine": 774,
+        "endChar": 40
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
