@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59eb32bd_e2d91e18",
+        "filename": "ui/src/engine/wasm_bridge.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:48:53Z",
+      "side": 1,
+      "message": "isn\u0027t this iunitialized above when you do \u003d null?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "e5f54815909dcbae4866ebad1a3ff8f90ba70ae3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a5c4547_094c5105",
+        "filename": "ui/src/engine/wasm_bridge.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:48:53Z",
+      "side": 1,
+      "message": "assertExists(result) ?",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "e5f54815909dcbae4866ebad1a3ff8f90ba70ae3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fadd958_82289e2a",
+        "filename": "ui/src/engine/wasm_bridge.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T12:48:53Z",
+      "side": 1,
+      "message": "assertTrue(req.id \u003d\u003d\u003d result.id) ?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 79
+      },
+      "revId": "e5f54815909dcbae4866ebad1a3ff8f90ba70ae3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
