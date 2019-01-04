@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d0c3c39_d196dc98",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T14:09:18Z",
+      "side": 1,
+      "message": "can\u0027t really tell if what you are after is argv[0] or argv[1]",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "8863abcde4c5304cc91ac5265be44d4461ba537a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a14ca67d_33c576af",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T14:09:18Z",
+      "side": 1,
+      "message": "this part is very hard to follow.\nHonestly feels like this would be all easier to follow if this was just:\n\n\n/* base::optional if you want*/ std::string Normalize(std::string cmdline /*use std::move*/) {\n auto at \u003d cmdline.find(\u0027@\u0027);\n if (at !\u003d npos) cmdline.resize(at)\n\n auto slash \u003d cmdline.rfind(\u0027/\u0027);\n if (slash !\u003d npos \u0026\u0026 slash \u003c cmdline.size())\n cmdline \u003d cmdline.substr(slash + 1)\n\n  return cmdline;\n}",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "8863abcde4c5304cc91ac5265be44d4461ba537a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5ea1953_d13ca7fa",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T14:09:18Z",
+      "side": 1,
+      "message": "I think this can be just base::ReadFile ?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "8863abcde4c5304cc91ac5265be44d4461ba537a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7008e00_e81be2b6",
+        "filename": "src/profiling/memory/proc_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T14:09:18Z",
+      "side": 1,
+      "message": "does this change |cmdline|? If not take a const (or a base::StringView), if yes document it in a comment (but it\u0027s quite weird to have something that both mutates the input and returns a new output).\nAlso generally add a comment explaining what the normalization does",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "8863abcde4c5304cc91ac5265be44d4461ba537a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
