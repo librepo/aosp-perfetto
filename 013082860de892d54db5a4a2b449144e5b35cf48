@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fc31325_355fa160",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T14:20:42Z",
+      "side": 1,
+      "message": "unneeded",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 34
+      },
+      "revId": "013082860de892d54db5a4a2b449144e5b35cf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b4b06e0_fdd267d5",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T14:20:42Z",
+      "side": 1,
+      "message": "can you expand this comment?\nI think what you mean here is:\n\n// Wait to guarantee that the process forked below is hooked by the profiler by virtue of the startup check, and not by virtue of being seen as a runnning process.\n// This sleep is here to prevent that, accidentally, the test gets to the fork()+exec() too soon, before the heap profiling daemon has received the trace config.",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 69
+      },
+      "revId": "013082860de892d54db5a4a2b449144e5b35cf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d65e496b_84304bc2",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T14:20:42Z",
+      "side": 1,
+      "message": "sleep(1) is more readable",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 18
+      },
+      "revId": "013082860de892d54db5a4a2b449144e5b35cf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788802d8_ea75e3ea",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-04T14:20:42Z",
+      "side": 1,
+      "message": "I\u0027d double this (10s) given the flakiness we see on the bots",
+      "range": {
+        "startLine": 284,
+        "startChar": 32,
+        "endLine": 284,
+        "endChar": 36
+      },
+      "revId": "013082860de892d54db5a4a2b449144e5b35cf48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
