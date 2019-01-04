@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93787bf8_976b73d4",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-04T17:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b79e7a81_33d46028",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17491bb3_8f625783",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b00d05db_0aaaed1a",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-04T17:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17491bb3_8f625783",
+      "range": {
+        "startLine": 61,
+        "startChar": 30,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ebd1f391_1b14209a",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-04T17:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b18a227b_08db0fd0",
+      "range": {
+        "startLine": 650,
+        "startChar": 34,
+        "endLine": 650,
+        "endChar": 35
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67624402_027ea3ae",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d9ec22e_82d4c159",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-04T17:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67624402_027ea3ae",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 1
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "840e4f98_c4e3f94c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-04T17:00:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we just check for the nullptr case like everywhere else?",
+      "parentUuid": "5bb68469_c9704551",
+      "range": {
+        "startLine": 728,
+        "startChar": 2,
+        "endLine": 729,
+        "endChar": 61
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39bae670_c4217c8c",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22aba52d_c7eabb43",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-04T17:00:52Z",
+      "side": 1,
+      "message": "But then we can\u0027t tell apart the periodic and the final flush which I think is useful.",
+      "parentUuid": "39bae670_c4217c8c",
+      "range": {
+        "startLine": 772,
+        "startChar": 1,
+        "endLine": 774,
+        "endChar": 40
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
