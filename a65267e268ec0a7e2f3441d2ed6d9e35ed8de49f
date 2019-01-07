@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a69d1419_b188ccbd",
+        "filename": "src/trace_processor/android_logs_table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-07T12:26:15Z",
+      "side": 1,
+      "message": "TableTable typo here and throughout?",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "a65267e268ec0a7e2f3441d2ed6d9e35ed8de49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6469bd46_a820aecd",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-07T12:26:15Z",
+      "side": 1,
+      "message": "Can this be broken into it\u0027s own function? Nested switching inside for inside switch inside for becomes tricky to think about.",
+      "range": {
+        "startLine": 1069,
+        "startChar": 0,
+        "endLine": 1099,
+        "endChar": 24
+      },
+      "revId": "a65267e268ec0a7e2f3441d2ed6d9e35ed8de49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
