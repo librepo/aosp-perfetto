@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1e7851ea_a3afd22c",
+        "filename": "src/tracing/core/service_impl_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T12:18:02Z",
+      "side": 1,
+      "message": "Ack :)",
+      "parentUuid": "e5b1918e_7f1be140",
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "772cc364_77475005",
         "filename": "src/tracing/core/shared_memory_abi.cc",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14805ca5_db1daa60",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T12:18:02Z",
+      "side": 1,
+      "message": "sgtm! done.",
+      "parentUuid": "772cc364_77475005",
+      "range": {
+        "startLine": 242,
+        "startChar": 26,
+        "endLine": 242,
+        "endChar": 39
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "f22d31f6_6855ac9c",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T12:18:02Z",
+      "side": 1,
+      "message": "Great, done!",
+      "parentUuid": "e2efffb4_c289211b",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 1
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c605a870_143f6e98",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 3
@@ -85,6 +151,30 @@
       "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd03a95_3db5587f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T12:18:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c605a870_143f6e98",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 0
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "f4eeec51_8daf8ea7",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T12:18:02Z",
+      "side": 1,
+      "message": "We call this method for each producer on flush / session disabled. It\u0027s really a performance optimizations for the case where there are multiple sessions active at the same time (otherwise we may end up scraping more producers than necessary).\n\nUpdated the comment.",
+      "parentUuid": "ddc1f0f3_5dd4fafc",
+      "range": {
+        "startLine": 759,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 11
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0129b253_3943191b",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 3
@@ -131,6 +245,30 @@
       "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a8166bf_2755fafb",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T12:18:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0129b253_3943191b",
+      "range": {
+        "startLine": 769,
+        "startChar": 54,
+        "endLine": 769,
+        "endChar": 55
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "5b6837a0_4c085820",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T12:18:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29fbef41_810bc8ad",
+      "range": {
+        "startLine": 771,
+        "startChar": 2,
+        "endLine": 771,
+        "endChar": 5
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "406c780f_16f72da6",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 3
@@ -177,6 +339,30 @@
       "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbaa3494_3150773c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T12:18:02Z",
+      "side": 1,
+      "message": "Ack, does it still makes sense to avoid the loop over used_chunks for totally free pages? I\u0027m checking \u003d\u003d0 for the early out instead now.",
+      "parentUuid": "406c780f_16f72da6",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 773,
+        "endChar": 15
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +412,54 @@
     },
     {
       "key": {
+        "uuid": "af5af7ad_8da8d06c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T12:18:02Z",
+      "side": 1,
+      "message": "Done, but I left GetPageLayout() with std::memory_order_relaxed - all other layout accessing methods use this as well, don\u0027t think GetPageLayout() needs to be different.",
+      "parentUuid": "cdbf0ecb_2c5258bc",
+      "range": {
+        "startLine": 777,
+        "startChar": 32,
+        "endLine": 777,
+        "endChar": 45
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4a94d90_83b83b43",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T12:18:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67c5d5d7_84e5dd56",
+      "range": {
+        "startLine": 777,
+        "startChar": 55,
+        "endLine": 777,
+        "endChar": 56
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76bfe81d_e0aedb40",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 3
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "66687625_7b7b4e69",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T12:18:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76bfe81d_e0aedb40",
+      "range": {
+        "startLine": 797,
+        "startChar": 6,
+        "endLine": 801,
+        "endChar": 7
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b4b7bf0_926087ff",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 3
@@ -269,6 +527,30 @@
       "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e31ca6b_6941a6a0",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T12:18:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b4b7bf0_926087ff",
+      "range": {
+        "startLine": 806,
+        "startChar": 5,
+        "endLine": 806,
+        "endChar": 7
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
