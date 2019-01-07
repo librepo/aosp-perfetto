@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ce2e316_4f5c0413",
+        "filename": "src/traced/probes/android_log/android_log_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-07T10:14:05Z",
+      "side": 1,
+      "message": "This could also be like:\n\nif (enable \u003d\u003d fd_watch_task_enabled_)\n  return;\n\nif (enable) {\n // ...\n} else {\n // ...\n}\n\nfd_watch_task_enabled_ \u003d enable;\n\nBut I can\u0027t actually decide if it\u0027s better or not.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 3
+      },
+      "revId": "71d3057ebde4cfd8b2d88a87d204ad3cb4684851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d8df227_30151143",
+        "filename": "src/traced/probes/android_log/android_log_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-07T10:14:05Z",
+      "side": 1,
+      "message": "We\u0027re going to end writing a scheduler, I can see it now...",
+      "range": {
+        "startLine": 192,
+        "startChar": 46,
+        "endLine": 192,
+        "endChar": 72
+      },
+      "revId": "71d3057ebde4cfd8b2d88a87d204ad3cb4684851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
