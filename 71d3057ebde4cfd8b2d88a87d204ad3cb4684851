@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7187ce0c_bf6fa5f9",
+        "filename": "src/traced/probes/android_log/android_log_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-07T21:09:56Z",
+      "side": 1,
+      "message": "Ah right, I think i like your version more. Done.",
+      "parentUuid": "4ce2e316_4f5c0413",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 3
+      },
+      "revId": "71d3057ebde4cfd8b2d88a87d204ad3cb4684851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d8df227_30151143",
         "filename": "src/traced/probes/android_log/android_log_data_source.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-07T10:14:05Z",
       "side": 1,
       "message": "We\u0027re going to end writing a scheduler, I can see it now...",
+      "range": {
+        "startLine": 192,
+        "startChar": 46,
+        "endLine": 192,
+        "endChar": 72
+      },
+      "revId": "71d3057ebde4cfd8b2d88a87d204ad3cb4684851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eed0750e_259ad9b8",
+        "filename": "src/traced/probes/android_log/android_log_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-07T21:09:56Z",
+      "side": 1,
+      "message": "Lol. You joke but my 20% project is adding a base::PeriodicTask that somehow wraps base::TaskRunner and schedules all of them together.\nBut likely not in Q.",
+      "parentUuid": "8d8df227_30151143",
       "range": {
         "startLine": 192,
         "startChar": 46,
