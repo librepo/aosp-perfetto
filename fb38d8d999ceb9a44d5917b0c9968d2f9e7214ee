@@ -460,6 +460,30 @@
     },
     {
       "key": {
+        "uuid": "48c49791_3064b50e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-07T13:45:54Z",
+      "side": 1,
+      "message": "It\u0027s now an acquire-load. We need to be sure that we observe that chunk headers were cleared in between a concurrent release and reacquire of a chunk.",
+      "parentUuid": "af5af7ad_8da8d06c",
+      "range": {
+        "startLine": 777,
+        "startChar": 32,
+        "endLine": 777,
+        "endChar": 45
+      },
+      "revId": "fb38d8d999ceb9a44d5917b0c9968d2f9e7214ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76bfe81d_e0aedb40",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 3
