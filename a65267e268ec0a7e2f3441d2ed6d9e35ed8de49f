@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e5b8f64c_60916106",
+        "filename": "src/trace_processor/android_logs_table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-07T20:21:08Z",
+      "side": 1,
+      "message": "Oops, done thanks.",
+      "parentUuid": "a69d1419_b188ccbd",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "a65267e268ec0a7e2f3441d2ed6d9e35ed8de49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6469bd46_a820aecd",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "a65267e268ec0a7e2f3441d2ed6d9e35ed8de49f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d84220_aefa6cf3",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-07T20:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6469bd46_a820aecd",
+      "range": {
+        "startLine": 1069,
+        "startChar": 0,
+        "endLine": 1099,
+        "endChar": 24
+      },
+      "revId": "a65267e268ec0a7e2f3441d2ed6d9e35ed8de49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
