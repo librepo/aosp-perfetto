@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a760f62c_62d267b3",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-07T12:18:54Z",
+      "side": 1,
+      "message": "Add a function comment spelling out what this function does. It\u0027s not immediately obvious from the name.",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 77
+      },
+      "revId": "9c03365b899875e77c13bb1a0e88d9417445e069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecea1d53_3cd85c97",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-07T12:18:54Z",
+      "side": 1,
+      "message": "Understanding this code is quite tricky. Can this be extracted to a function which returns the ClockType and clock value as a pair?",
+      "range": {
+        "startLine": 944,
+        "startChar": 0,
+        "endLine": 973,
+        "endChar": 35
+      },
+      "revId": "9c03365b899875e77c13bb1a0e88d9417445e069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
