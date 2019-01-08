@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "5886ef63_e6b5bce8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-08T10:51:43Z",
+      "side": 1,
+      "message": "I think it\u0027s cleaner to reason about if ::Flush applies this logic with timeout\u003d0, so we don\u0027t have to worry about \"what happens if some code path hits Flush() with a 0 timeout?\"\n\nFor instance, if you move the \"0  -\u003e session.flush_timeout || kDefault\" logic to Flush() then if the consumer calls Flush(0), it will inherit the flush timeout, which I\u0027d sort of expect API wise (as a consumer, I first told you what is the default session flush timeout, now I am telling you flush(0)... I expect you to use that timeout\"",
+      "parentUuid": "840e4f98_c4e3f94c",
+      "range": {
+        "startLine": 728,
+        "startChar": 2,
+        "endLine": 729,
+        "endChar": 61
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39bae670_c4217c8c",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -272,6 +296,30 @@
       "side": 1,
       "message": "But then we can\u0027t tell apart the periodic and the final flush which I think is useful.",
       "parentUuid": "39bae670_c4217c8c",
+      "range": {
+        "startLine": 772,
+        "startChar": 1,
+        "endLine": 774,
+        "endChar": 40
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efe86dd8_b0fe0253",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-08T10:51:43Z",
+      "side": 1,
+      "message": "Makes sense, although for that case I\u0027d add a const char* reason argument to Flush, so we are guaranteed that even in future, if we have a new path calling flush, it will be consistentlyh logged.",
+      "parentUuid": "22aba52d_c7eabb43",
       "range": {
         "startLine": 772,
         "startChar": 1,
