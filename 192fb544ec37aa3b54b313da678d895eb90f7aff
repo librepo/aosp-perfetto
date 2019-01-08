@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44a7bdec_7849c49c",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-08T13:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d910f751_64d3bf58",
+      "range": {
+        "startLine": 534,
+        "startChar": 18,
+        "endLine": 534,
+        "endChar": 31
+      },
+      "revId": "192fb544ec37aa3b54b313da678d895eb90f7aff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccbe7321_87f9fb4b",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "192fb544ec37aa3b54b313da678d895eb90f7aff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1428ff7_d0fb45db",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-08T13:15:17Z",
+      "side": 1,
+      "message": "Uh, indeed. Done!",
+      "parentUuid": "ccbe7321_87f9fb4b",
+      "range": {
+        "startLine": 807,
+        "startChar": 6,
+        "endLine": 807,
+        "endChar": 12
+      },
+      "revId": "192fb544ec37aa3b54b313da678d895eb90f7aff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
