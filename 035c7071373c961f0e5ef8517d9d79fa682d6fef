@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ab2c271_9fe2a998",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-08T19:15:32Z",
+      "side": 1,
+      "message": "nit: empty line.",
+      "revId": "035c7071373c961f0e5ef8517d9d79fa682d6fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a406f60_2ab8fc61",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-08T19:15:32Z",
+      "side": 1,
+      "message": "maybe remove the else here because we bail out in the if.",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 27
+      },
+      "revId": "035c7071373c961f0e5ef8517d9d79fa682d6fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
