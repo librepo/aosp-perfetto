@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c99f0d4e_328274cd",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-08T19:03:59Z",
+      "side": 1,
+      "message": "Sure. Done.",
+      "parentUuid": "494cd26e_f5dbc6ad",
+      "range": {
+        "startLine": 188,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 47
+      },
+      "revId": "55772c0726de7566fbb76496c3ee9c7b0d127dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4d54cb0_ebbeed62",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "55772c0726de7566fbb76496c3ee9c7b0d127dce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31e9127b_c7471636",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-08T19:03:59Z",
+      "side": 1,
+      "message": "Unlikely, but I\u0027ve checked at least on the host linux that the advice from the manpage applies, and setting SIGCHLD to SIG_IGN makes the children unwaitable (\u0026 therefore waitid returns ECHILD). Now handling that case instead of the TODO.",
+      "parentUuid": "b4d54cb0_ebbeed62",
+      "revId": "55772c0726de7566fbb76496c3ee9c7b0d127dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "87c590e1_b1bdd2f0",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-08T19:03:59Z",
+      "side": 1,
+      "message": "good point, for some reason I decided that EINTR isn\u0027t possible. Done.",
+      "parentUuid": "5ccab4ec_8acaf83b",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 12
+      },
+      "revId": "55772c0726de7566fbb76496c3ee9c7b0d127dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90cf446d_eda0304d",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 2
@@ -85,6 +151,30 @@
       "revId": "55772c0726de7566fbb76496c3ee9c7b0d127dce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "702dbd80_dad5ad08",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-08T19:03:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90cf446d_eda0304d",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 3
+      },
+      "revId": "55772c0726de7566fbb76496c3ee9c7b0d127dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
