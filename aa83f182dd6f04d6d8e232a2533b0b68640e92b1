@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "fe779bdd_516af8d0",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-08T13:33:23Z",
+      "side": 1,
+      "message": "Hm, but that makes the data flow a bit awkward. This means the timeout here is 0 or the given timeout, and then in flush that gets turned into default or the given. Isn\u0027t it easier if the only timeout value used is the correct one?",
+      "parentUuid": "5886ef63_e6b5bce8",
+      "range": {
+        "startLine": 728,
+        "startChar": 2,
+        "endLine": 729,
+        "endChar": 61
+      },
+      "revId": "aa83f182dd6f04d6d8e232a2533b0b68640e92b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39bae670_c4217c8c",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
