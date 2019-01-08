@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19502d91_9ab23343",
+        "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-08T18:58:36Z",
+      "side": 1,
+      "message": "As usual I\u0027m tempted to bikeshed the naming a bit :) OfflineTraceWriter? InMemoryTraceWriter? The current name works too but it\u0027s not immediately obvious what the class is for.",
+      "range": {
+        "startLine": 59,
+        "startChar": 22,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d985522f_64e92b66",
+        "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-08T18:58:36Z",
+      "side": 1,
+      "message": "explicit",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93baac37_18e7c372",
+        "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-08T18:58:36Z",
+      "side": 1,
+      "message": "I wonder if we should move this to TraceWriter and just make it a part of the standard contract? This way this class would be a drop-in replacement to any code that needs a TraceWriter.",
+      "range": {
+        "startLine": 96,
+        "startChar": 20,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60bc9d73_0128daeb",
+        "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-08T18:58:36Z",
+      "side": 1,
+      "message": "PERFETTO_LIKELY(was_bound_)",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 18
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c314833e_46f4ea9b",
+        "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-08T18:58:36Z",
+      "side": 1,
+      "message": "nit: OnTracePacketCompleted since this isn\u0027t a checker.",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 27
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "435dffc7_27a53be1",
+        "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-08T18:58:36Z",
+      "side": 1,
+      "message": "It\u0027s",
+      "range": {
+        "startLine": 172,
+        "startChar": 74,
+        "endLine": 172,
+        "endChar": 77
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed10c7e7_2c46a5b1",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-08T18:58:36Z",
+      "side": 1,
+      "message": "How about IncreasePacketCountTo() to make the contract clearer?",
+      "range": {
+        "startLine": 399,
+        "startChar": 13,
+        "endLine": 399,
+        "endChar": 27
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "867db551_ff7c55c2",
+        "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-08T18:58:36Z",
+      "side": 1,
+      "message": "Is there a reason this needs to be in SharedMemoryArbiter? It seems like the caller can trivially do this creation themselves and SMA doesn\u0027t need to be involved.",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "908c8213_806a0024",
+        "filename": "src/tracing/core/local_trace_writer_proxy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-08T18:58:36Z",
+      "side": 1,
+      "message": "DCHECK that this worked?",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 14
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
