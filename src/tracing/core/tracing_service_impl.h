@@ -286,6 +286,13 @@ class TracingServiceImpl : public TracingService {
              (base::GetWallTimeMs().count() % write_period_ms);
     }
 
+    uint32_t GetFlushTimeoutMs() {
+      uint32_t flush_timeout_ms = config.flush_timeout_ms();
+      if (flush_timeout_ms == 0)
+        flush_timeout_ms = kDefaultFlushTimeoutMs;
+      return flush_timeout_ms;
+    }
+
     const TracingSessionID id;
 
     // The consumer that started the session.
