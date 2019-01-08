@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5075c6a1_d40fbfc5",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-08T10:15:14Z",
+      "side": 1,
+      "message": "Maybe mention that this is currently used by Chrome, so if somebody code searches in AOSP can figure out why there are no calls.",
+      "range": {
+        "startLine": 209,
+        "startChar": 76,
+        "endLine": 209,
+        "endChar": 77
+      },
+      "revId": "46965da5c2957f30a03d9852b6f8ee5f08964bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d19c88_7fc61f04",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-08T10:15:14Z",
+      "side": 1,
+      "message": "Thinking loud (but I am not too strong) I wonder if we want this API to be some more generic, e.g.:\n\nconst uint32_t ENABLE_SMB_SCRAPING \u003d 1;\nSetOptions(uint32_t mask);\n\nso that if we ever need some other quirk like this we won\u0027t have to go through this plumbing again.\nHaving said this, I am not too attached to this proposal. The other side of me thinks that we should have a very limited number of these options, or it will be too hard to maintain, so having to go through plumbing pain is a good dis-incentive",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 55
+      },
+      "revId": "46965da5c2957f30a03d9852b6f8ee5f08964bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf259611_4f437e81",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-08T10:15:14Z",
+      "side": 1,
+      "message": "I think you can just capture the callback and avoid std::bind:\n\nauto callback \u003d std::move(pending_flush.callback);\ntask_runner_-\u003ePostTask([weak_this, tsid, callback] { if (wt) wt-\u003eCompleteFlush }\n\nthe reality is that we realized only later that all those std::move on callbacks are really lies. std::function is not moveable (At least in c++11) and the std::move-left are all from the era \"before we realized\" and we kept using only for documentation purposes.",
+      "range": {
+        "startLine": 707,
+        "startChar": 7,
+        "endLine": 708,
+        "endChar": 29
+      },
+      "revId": "46965da5c2957f30a03d9852b6f8ee5f08964bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9399f23b_321d3842",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-08T10:15:14Z",
+      "side": 1,
+      "message": "can you either:\n- make this check condition only the scraping (i.e. if (tracing_sessions) { for(...) ...}; callback(success)) or \n- nack the callback before returning?\nI try to avoid as much as possible leaving callbacks hanging.",
+      "range": {
+        "startLine": 739,
+        "startChar": 2,
+        "endLine": 745,
+        "endChar": 80
+      },
+      "revId": "46965da5c2957f30a03d9852b6f8ee5f08964bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89acb55d_941cc880",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-08T10:15:14Z",
+      "side": 1,
+      "message": "typo: incomplete",
+      "range": {
+        "startLine": 827,
+        "startChar": 40,
+        "endLine": 827,
+        "endChar": 49
+      },
+      "revId": "46965da5c2957f30a03d9852b6f8ee5f08964bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
