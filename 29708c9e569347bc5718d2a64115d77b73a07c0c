@@ -16,6 +16,24 @@
       "revId": "29708c9e569347bc5718d2a64115d77b73a07c0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891067ed_97729065",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-08T16:20:16Z",
+      "side": 0,
+      "message": "looks nice, replaced the 3px blue border with this",
+      "parentUuid": "b58af0f5_fd354122",
+      "revId": "29708c9e569347bc5718d2a64115d77b73a07c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
