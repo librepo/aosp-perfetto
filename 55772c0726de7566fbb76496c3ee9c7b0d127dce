@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "494cd26e_f5dbc6ad",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-08T16:35:20Z",
+      "side": 1,
+      "message": "This could be a constexpr const char* kHeapprofdExec, right?",
+      "range": {
+        "startLine": 188,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 47
+      },
+      "revId": "55772c0726de7566fbb76496c3ee9c7b0d127dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d54cb0_ebbeed62",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-08T16:35:20Z",
+      "side": 1,
+      "message": "Why is SIGCHLD ignored? If this is hypothetical, mention that in the comment.",
+      "revId": "55772c0726de7566fbb76496c3ee9c7b0d127dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ccab4ec_8acaf83b",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-08T16:35:20Z",
+      "side": 1,
+      "message": "PERFETTO_EINTR?\n\nSee http://man7.org/linux/man-pages/man2/waitid.2.html.",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 12
+      },
+      "revId": "55772c0726de7566fbb76496c3ee9c7b0d127dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90cf446d_eda0304d",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-08T16:35:20Z",
+      "side": 1,
+      "message": "For better or worse, our code style is to not add those braces.",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 3
+      },
+      "revId": "55772c0726de7566fbb76496c3ee9c7b0d127dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
