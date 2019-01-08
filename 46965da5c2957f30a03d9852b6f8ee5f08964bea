@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "72e31f08_3bf2cca8",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-08T11:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5075c6a1_d40fbfc5",
+      "range": {
+        "startLine": 209,
+        "startChar": 76,
+        "endLine": 209,
+        "endChar": 77
+      },
+      "revId": "46965da5c2957f30a03d9852b6f8ee5f08964bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d19c88_7fc61f04",
         "filename": "include/perfetto/tracing/core/tracing_service.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "46965da5c2957f30a03d9852b6f8ee5f08964bea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89491822_b1915b75",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-08T11:22:07Z",
+      "side": 1,
+      "message": "Hm, maybe we shouldn\u0027t overthink it at this point :) Maybe this should eventually become a session option like you mentioned in your previous comments (c/f lockdown mode). Either way, I think there\u0027s no harm keeping this simple for now and changing it when we see the need for additional options. The users of this API should be limited.",
+      "parentUuid": "05d19c88_7fc61f04",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 55
+      },
+      "revId": "46965da5c2957f30a03d9852b6f8ee5f08964bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "70288586_765eaa58",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-08T11:22:07Z",
+      "side": 1,
+      "message": "ha, ok :) Done!",
+      "parentUuid": "bf259611_4f437e81",
+      "range": {
+        "startLine": 707,
+        "startChar": 7,
+        "endLine": 708,
+        "endChar": 29
+      },
+      "revId": "46965da5c2957f30a03d9852b6f8ee5f08964bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9399f23b_321d3842",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "cd540cde_4b995508",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-08T11:22:07Z",
+      "side": 1,
+      "message": "Makes sense. Done.",
+      "parentUuid": "9399f23b_321d3842",
+      "range": {
+        "startLine": 739,
+        "startChar": 2,
+        "endLine": 745,
+        "endChar": 80
+      },
+      "revId": "46965da5c2957f30a03d9852b6f8ee5f08964bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89acb55d_941cc880",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 6
@@ -114,6 +210,30 @@
       "revId": "46965da5c2957f30a03d9852b6f8ee5f08964bea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9780a9ae_3d035eaf",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-08T11:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89acb55d_941cc880",
+      "range": {
+        "startLine": 827,
+        "startChar": 40,
+        "endLine": 827,
+        "endChar": 49
+      },
+      "revId": "46965da5c2957f30a03d9852b6f8ee5f08964bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
