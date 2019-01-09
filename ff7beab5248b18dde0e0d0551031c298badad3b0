@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d389b790_10a9aa88",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-09T23:15:09Z",
+      "side": 1,
+      "message": "I think it\u0027s quite self-documenting given the explicit math and the constant names, no?\nI usually see that if one does kMaxDuration \u003d 604800000;  // 7 days.",
+      "parentUuid": "703ab2db_9ea097fa",
+      "revId": "ff7beab5248b18dde0e0d0551031c298badad3b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51467a56_21867ecc",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-09T22:54:10Z",
       "side": 1,
       "message": "nit: nit: // 24 hours",
+      "revId": "ff7beab5248b18dde0e0d0551031c298badad3b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb54466_f2a53d36",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-09T23:15:09Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "51467a56_21867ecc",
       "revId": "ff7beab5248b18dde0e0d0551031c298badad3b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
