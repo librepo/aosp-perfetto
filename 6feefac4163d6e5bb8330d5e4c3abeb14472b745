@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "74dc67bf_2dcc21ae",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-09T11:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d74b406_6e1290dd",
+      "range": {
+        "startLine": 521,
+        "startChar": 3,
+        "endLine": 521,
+        "endChar": 42
+      },
+      "revId": "6feefac4163d6e5bb8330d5e4c3abeb14472b745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "854c1584_11478bd8",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2c4a3386_d16d1b80",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-09T11:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "854c1584_11478bd8",
+      "range": {
+        "startLine": 658,
+        "startChar": 8,
+        "endLine": 658,
+        "endChar": 9
+      },
+      "revId": "6feefac4163d6e5bb8330d5e4c3abeb14472b745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf6b520e_646ebe14",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "6feefac4163d6e5bb8330d5e4c3abeb14472b745",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a66c04a_4c3fe646",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-09T11:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf6b520e_646ebe14",
+      "range": {
+        "startLine": 289,
+        "startChar": 13,
+        "endLine": 289,
+        "endChar": 30
+      },
+      "revId": "6feefac4163d6e5bb8330d5e4c3abeb14472b745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
