@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "703ab2db_9ea097fa",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2019-01-09T22:54:10Z",
+      "side": 1,
+      "message": "nit: // 7 days",
+      "revId": "ff7beab5248b18dde0e0d0551031c298badad3b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51467a56_21867ecc",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2019-01-09T22:54:10Z",
+      "side": 1,
+      "message": "nit: nit: // 24 hours",
+      "revId": "ff7beab5248b18dde0e0d0551031c298badad3b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
