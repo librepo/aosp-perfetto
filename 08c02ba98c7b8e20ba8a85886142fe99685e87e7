@@ -1,0 +1,371 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b866c833_3704f035",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "since now this has both \"try\" and \"never give up\" semantic, let\u0027s make it an enum {kTry, kBlocking}  (or similar) so the code is easier to read.\n\nAlso I wonder if we really want the blocking behavior, or if we just want a longer timeout for the service and if we fail give up and destroy everything",
+      "range": {
+        "startLine": 48,
+        "startChar": 56,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bced0328_dd61075c",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "inline this?",
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ee0adb_ce6c875b",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "typo: Then",
+      "range": {
+        "startLine": 159,
+        "startChar": 5,
+        "endLine": 159,
+        "endChar": 9
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7fcde26_fbc92677",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "Ahhhh. IMO EndRead is easier to understand and pairs well with BeginWrite/EndWrite (yup, I get that the read part  is done automatically via RAII)",
+      "range": {
+        "startLine": 308,
+        "startChar": 18,
+        "endLine": 308,
+        "endChar": 24
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e21436bc_64e191a3",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "looks like this could be inlined",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 0
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51280c03_9afdde8b",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "My pro-tip for these sort of things which can easily go out of sync. Add a static_assert(sizeof(ReadBuffer) \u003d\u003d X, \"remember to update the swap operator\")",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 1
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aed54892_c7d83524",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "I\u0027d probably inline this given that it\u0027s just 3 lines",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a91c2a_56dfe53c",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "just { return locked_ } ?",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87b919b7_ca9f4230",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "nit: I think some \\n got eaten here and this is not a bullet list anymore.",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba6663c_86afd509",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "\u003d0",
+      "range": {
+        "startLine": 71,
+        "startChar": 16,
+        "endLine": 71,
+        "endChar": 17
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73721b98_74b34628",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "\u003d0 (or add am explicit inline  ctor to init them)",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dba2e76_5a00ac70",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "call this data() everywhere (it\u0027s called buf() on the WriteBuffer)",
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71893527_a009c4bc",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "begin? So it pairs with \"End\" below",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa63459b_748e2051",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "how is the writer supposed to get the spinlock? Seems a bit of an odd api",
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "300758a5_b6795a50",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "add some somments. Are you supposedto call this After PrepareWrite (I think not) or is this a replacement for Begin/End? Add a comment saying in which cases realisrtically we use one or the other",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 65
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8637eaf0_4e02b0d9",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "Add a comment? Can\u0027t tell from the header what this is supposed to do",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 33
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "857dc46b_ef5c4f39",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T10:08:43Z",
+      "side": 1,
+      "message": "call it read_avail_locked then?\nSame below",
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
