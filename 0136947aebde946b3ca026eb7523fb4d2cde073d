@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29b70123_e510c247",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-10T13:56:35Z",
+      "side": 1,
+      "message": "s/completed/finalized/ to keep the terminology consistent?",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a5331c_b15711da",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-10T13:56:35Z",
+      "side": 1,
+      "message": "nit: std::move()  (I don\u0027t think it actually makes a difference here though)",
+      "range": {
+        "startLine": 89,
+        "startChar": 35,
+        "endLine": 89,
+        "endChar": 61
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e2f29db_04a6e77a",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-10T13:56:35Z",
+      "side": 1,
+      "message": "Can we limit this to the writer thread too? In any case, let\u0027s document the threading constraints.",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 25
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f4e03c_5903a5e6",
+        "filename": "src/protozero/message_handle.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-10T13:56:35Z",
+      "side": 1,
+      "message": "std::move()",
+      "range": {
+        "startLine": 63,
+        "startChar": 32,
+        "endLine": 63,
+        "endChar": 37
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becbad77_426ef3a6",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-10T13:56:35Z",
+      "side": 1,
+      "message": "Is the default arg needed here? It seems like the call sites should always set this explicitly for safety.",
+      "range": {
+        "startLine": 109,
+        "startChar": 56,
+        "endLine": 109,
+        "endChar": 57
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91840ce7_33f1d022",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-10T13:56:35Z",
+      "side": 1,
+      "message": "Looks like the PERFETTO_LIKELY() got dropped out of here.",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 16
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becf93b4_1d47e92b",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-10T13:56:35Z",
+      "side": 1,
+      "message": "nit: Could make the lock mutable too, but I\u0027m not sure if that makes a huge difference. What consequences does making up the id here have?",
+      "range": {
+        "startLine": 202,
+        "startChar": 55,
+        "endLine": 202,
+        "endChar": 61
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2686bb5c_45302cb6",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-10T13:56:35Z",
+      "side": 1,
+      "message": "uber-nit: empty_patch_list?",
+      "range": {
+        "startLine": 248,
+        "startChar": 12,
+        "endLine": 248,
+        "endChar": 22
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
