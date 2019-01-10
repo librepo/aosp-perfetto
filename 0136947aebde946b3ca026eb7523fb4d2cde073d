@@ -25,6 +25,46 @@
     },
     {
       "key": {
+        "uuid": "9d04b6c9_c986f0b6",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T17:29:08Z",
+      "side": 1,
+      "message": "can we have a Listener interface with one method and use a vptr instead?\nstd::functions are always a pain to codesearch and it\u0027s nice to avoid them especially given that we are going to use it only in one place.\n\nAlso I suppose a std::function will be more expensive to std::move as it has to move around all the bind state",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31e3a0b1_d574dcd7",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T17:29:08Z",
+      "side": 1,
+      "message": "Doesn\u0027t this has to clear the callback also?",
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3a5331c_b15711da",
         "filename": "include/perfetto/protozero/message_handle.h",
         "patchSetId": 4
@@ -41,6 +81,76 @@
         "startChar": 35,
         "endLine": 89,
         "endChar": 61
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e913a7_cb42c4c1",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T17:29:08Z",
+      "side": 1,
+      "message": "isn\u0027t a set_finalize_callback() on the base class enough? I suppose on the TW impl you can create the message and then set the handle no?",
+      "parentUuid": "b3a5331c_b15711da",
+      "range": {
+        "startLine": 89,
+        "startChar": 35,
+        "endLine": 89,
+        "endChar": 61
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a385d2cb_08b73b56",
+        "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T17:29:08Z",
+      "side": 1,
+      "message": "maybe mark as PERFETTO_WARN_UNUSED_RESULT",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29577640_5f02ee16",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T17:29:08Z",
+      "side": 1,
+      "message": "nit: \\n (same on line 80 after Flush())",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 2
       },
       "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -71,6 +181,46 @@
     },
     {
       "key": {
+        "uuid": "153422fb_75919284",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T17:29:08Z",
+      "side": 1,
+      "message": "you could probably make this just a field and reuse it over and over by resetting. IIRC that\u0027s what the standard TraceWriter does",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 59
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57be2ef5_ed1bb707",
+        "filename": "include/perfetto/tracing/core/trace_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T17:29:08Z",
+      "side": 1,
+      "message": "can you \u003d 0 and return false in the .cc? I think this will trigger some vtable error in some build configs.\nAlso inline virtual methods are never inlined (unless you have a pointer to the derived thing and the method is inlined in the dervied thing), but they pollute memory requiring one vtable per each .cc that uses the method.",
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67f4e03c_5903a5e6",
         "filename": "src/protozero/message_handle.cc",
         "patchSetId": 4
@@ -94,6 +244,52 @@
     },
     {
       "key": {
+        "uuid": "1d7c8b4c_1b0cf268",
+        "filename": "src/protozero/message_handle.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T17:29:08Z",
+      "side": 1,
+      "message": "I\u0027d inline this given that it\u0027s trivial and is going to be in the fastpath.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4bc1bd9_bccf8d88",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T17:29:08Z",
+      "side": 1,
+      "message": "why this double dispatch logic? Can\u0027t we call writer-\u003eBindToArbiter(arbiter, buf) in the first place in the caller?",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 1
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "becbad77_426ef3a6",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
         "patchSetId": 4
@@ -105,6 +301,30 @@
       "writtenOn": "2019-01-10T13:56:35Z",
       "side": 1,
       "message": "Is the default arg needed here? It seems like the call sites should always set this explicitly for safety.",
+      "range": {
+        "startLine": 109,
+        "startChar": 56,
+        "endLine": 109,
+        "endChar": 57
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37a28825_b2d30fd3",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T17:29:08Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "becbad77_426ef3a6",
       "range": {
         "startLine": 109,
         "startChar": 56,
