@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12937429_0006490a",
+        "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-10T10:31:15Z",
+      "side": 1,
+      "message": "Renamed to StartupTraceWriter.",
+      "parentUuid": "19502d91_9ab23343",
+      "range": {
+        "startLine": 59,
+        "startChar": 22,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d985522f_64e92b66",
         "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9770184_a76d0800",
+        "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-10T10:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d985522f_64e92b66",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1d321f24_c078f3ee",
+        "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-10T10:31:15Z",
+      "side": 1,
+      "message": "Discussed this with Primiano. We figured it makes more sense to simply integrate this into the MessageHandle for the TracePacket via an observer pattern: We keep a bool flag \"write_in_progress_\" in StartupTraceWriter, which is guarded by a lock. When NewTracePacket() is called, we set the flag and later clear it when the packet\u0027s MessageHandle goes out of scope.\n\nBinding to the arbiter will fail if the flag is set - the caller will just have to retry later (either busy waiting or posting a task to try again later).",
+      "parentUuid": "93baac37_18e7c372",
+      "range": {
+        "startLine": 96,
+        "startChar": 20,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60bc9d73_0128daeb",
         "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66251e05_b2a8dd3b",
+        "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-10T10:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60bc9d73_0128daeb",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 18
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b78485ef_702e9638",
+        "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-10T10:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c314833e_46f4ea9b",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 27
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "435dffc7_27a53be1",
         "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c013d128_dcbfeba3",
+        "filename": "include/perfetto/tracing/core/local_trace_writer_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-10T10:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "435dffc7_27a53be1",
+      "range": {
+        "startLine": 172,
+        "startChar": 74,
+        "endLine": 172,
+        "endChar": 77
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "f727ddbf_63bcdfd3",
+        "filename": "include/perfetto/tracing/core/shared_memory_abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-10T10:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed10c7e7_2c46a5b1",
+      "range": {
+        "startLine": 399,
+        "startChar": 13,
+        "endLine": 399,
+        "endChar": 27
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "867db551_ff7c55c2",
         "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 1
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "84b37b9f_56170244",
+        "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-10T10:31:15Z",
+      "side": 1,
+      "message": "The StartupTraceWriter needs a pointer to the impl-version of the arbiter (SMAImpl).\n\nI renamed this to BindStartupTraceWriter, and the proxied TraceWriter is now contained inside SMA totally :)",
+      "parentUuid": "867db551_ff7c55c2",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "908c8213_806a0024",
         "filename": "src/tracing/core/local_trace_writer_proxy.cc",
         "patchSetId": 1
@@ -206,6 +398,30 @@
       "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f95e418_1534c921",
+        "filename": "src/tracing/core/local_trace_writer_proxy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-10T10:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "908c8213_806a0024",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 14
+      },
+      "revId": "ccae834de9c54e33af59dd36e2f826afb0a3cd6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
