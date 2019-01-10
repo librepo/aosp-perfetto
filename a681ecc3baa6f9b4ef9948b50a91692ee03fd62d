@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b32c9430_17607edc",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-10T18:02:52Z",
+      "side": 1,
+      "message": "Not quite, DLOG is disabled unless this define is given (to handle the case where we want to limit embedded logspam):\nhttps://android.googlesource.com/platform/external/perfetto/+/e87cc8101bf8d33a89fb06e1709013c041c1c7ff/include/perfetto/base/logging.h#31\n\nAs discussed offline, submitting as is, we can make the DLOG define defaults less surprising later.",
+      "parentUuid": "06df3497_af43d86d",
+      "revId": "a681ecc3baa6f9b4ef9948b50a91692ee03fd62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72993efe_eba5bc59",
         "filename": "tools/gen_android_bp",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "a681ecc3baa6f9b4ef9948b50a91692ee03fd62d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4fd8a9e_da13c337",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-10T18:02:52Z",
+      "side": 1,
+      "message": "added short -d option",
+      "parentUuid": "72993efe_eba5bc59",
+      "range": {
+        "startLine": 664,
+        "startChar": 11,
+        "endLine": 664,
+        "endChar": 22
+      },
+      "revId": "a681ecc3baa6f9b4ef9948b50a91692ee03fd62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
