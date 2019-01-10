@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe106fbc_f129257e",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-10T13:34:10Z",
+      "side": 1,
+      "message": "nit: PERFETTO_CHECK(waitpid() \u003e 0); or nit: EXPECT_GE(waitpid(), 0);",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 9
+      },
+      "revId": "e78b0b321277eb0b4c15fb4956eba5d7d929f373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0949e65_d8e2e253",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-10T13:34:10Z",
+      "side": 1,
+      "message": "nit: PERFETTO_CHECK(waitpid() \u003e 0); or nit: EXPECT_GE(waitpid(), 0);",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 27
+      },
+      "revId": "e78b0b321277eb0b4c15fb4956eba5d7d929f373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
