@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06df3497_af43d86d",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T16:50:08Z",
+      "side": 1,
+      "message": "this should be implicit if you undefine NDEBUG",
+      "revId": "a681ecc3baa6f9b4ef9948b50a91692ee03fd62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72993efe_eba5bc59",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-10T16:50:08Z",
+      "side": 1,
+      "message": "maybe just -d given that this is going to be used only for dev cycles?",
+      "range": {
+        "startLine": 664,
+        "startChar": 11,
+        "endLine": 664,
+        "endChar": 22
+      },
+      "revId": "a681ecc3baa6f9b4ef9948b50a91692ee03fd62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
