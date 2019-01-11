@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "157dc709_d206e341",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29b70123_e510c247",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e136ac8f_38baab03",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d04b6c9_c986f0b6",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31e3a0b1_d574dcd7",
         "filename": "include/perfetto/protozero/message_handle.h",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c06875_fc7cdb9b",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "It\u0027s a little bit more tricky, because reset_message() is called from within Message::Finalize(), but only in debug builds. I\u0027m now verifying that the listener is already cleared in reset_message().",
+      "parentUuid": "31e3a0b1_d574dcd7",
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -112,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "74896f44_4716a5ec",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38e913a7_cb42c4c1",
+      "range": {
+        "startLine": 89,
+        "startChar": 35,
+        "endLine": 89,
+        "endChar": 61
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a385d2cb_08b73b56",
         "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 4
@@ -132,6 +222,30 @@
       "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0bb2e84_10f587a4",
+        "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a385d2cb_08b73b56",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -158,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "f21ec170_ed483d39",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29577640_5f02ee16",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e2f29db_04a6e77a",
         "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
         "patchSetId": 4
@@ -178,6 +316,30 @@
       "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2644dbf9_b9379e47",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "Done. To be safe, this actually now also needs to lock.",
+      "parentUuid": "8e2f29db_04a6e77a",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 25
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -204,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "a4e6d5c7_911bfaee",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "It\u0027s got to be a unique_ptr because the header (for some reason) can\u0027t depend on the generated pbzero headers. FWIW TraceWriterImpl does the same.",
+      "parentUuid": "153422fb_75919284",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 59
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57be2ef5_ed1bb707",
         "filename": "include/perfetto/tracing/core/trace_writer.h",
         "patchSetId": 4
@@ -218,6 +404,24 @@
       "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f74ff30_7df92f71",
+        "filename": "include/perfetto/tracing/core/trace_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "Done (moved the impl to cc).",
+      "parentUuid": "57be2ef5_ed1bb707",
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -244,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "2f246cbc_44c96e6b",
+        "filename": "src/protozero/message_handle.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67f4e03c_5903a5e6",
+      "range": {
+        "startLine": 63,
+        "startChar": 32,
+        "endLine": 63,
+        "endChar": 37
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d7c8b4c_1b0cf268",
         "filename": "src/protozero/message_handle.cc",
         "patchSetId": 4
@@ -267,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "0d26b6f1_441f3f5b",
+        "filename": "src/protozero/message_handle.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d7c8b4c_1b0cf268",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4bc1bd9_bccf8d88",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 4
@@ -287,6 +539,30 @@
       "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cd3a422_abace66f",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "This is to facilitate calling BindToArbiter with a public SMA instance (because the writer needs a pointer to SMAImpl). I imagine we\u0027ll need that, but if you\u0027re not convinced I can add it later ;)",
+      "parentUuid": "e4bc1bd9_bccf8d88",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 1
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -337,6 +613,30 @@
     },
     {
       "key": {
+        "uuid": "4133f72d_3bfcf119",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "It\u0027s defaulted in CreateTraceWriter, so I\u0027d advocate for consistency. Removed it in both places.",
+      "parentUuid": "37a28825_b2d30fd3",
+      "range": {
+        "startLine": 109,
+        "startChar": 56,
+        "endLine": 109,
+        "endChar": 57
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91840ce7_33f1d022",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 4
@@ -357,6 +657,30 @@
       "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f80ae6a9_d1340a39",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "indeed. Done for real this time :D",
+      "parentUuid": "91840ce7_33f1d022",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 16
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -383,6 +707,30 @@
     },
     {
       "key": {
+        "uuid": "eb268377_d774309e",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "I don\u0027t think it affects anything really. Right now, the only users of writer_id() are unittests. This implementation of writer_id() means that the writer thread will only see the correct ID once the first packet was written to the SMB, instead of immediately after binding happened. It\u0027s probably possible to construct a use where that\u0027s important, but it\u0027s pretty unlikely. wdyt?",
+      "parentUuid": "becf93b4_1d47e92b",
+      "range": {
+        "startLine": 202,
+        "startChar": 55,
+        "endLine": 202,
+        "endChar": 61
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2686bb5c_45302cb6",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 4
@@ -403,6 +751,30 @@
       "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e60be44_0f3370d0",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2686bb5c_45302cb6",
+      "range": {
+        "startLine": 248,
+        "startChar": 12,
+        "endLine": 248,
+        "endChar": 22
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
