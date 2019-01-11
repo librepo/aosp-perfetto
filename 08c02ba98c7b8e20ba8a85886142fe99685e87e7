@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9aa84505_58e63180",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b866c833_3704f035",
+      "range": {
+        "startLine": 48,
+        "startChar": 56,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bced0328_dd61075c",
         "filename": "src/profiling/memory/shared_ring_buffer.cc",
         "patchSetId": 12
@@ -39,6 +63,24 @@
       "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9973b9_b1bec6b6",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bced0328_dd61075c",
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "403720f9_76c23010",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8ee0adb_ce6c875b",
+      "range": {
+        "startLine": 159,
+        "startChar": 5,
+        "endLine": 159,
+        "endChar": 9
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7fcde26_fbc92677",
         "filename": "src/profiling/memory/shared_ring_buffer.cc",
         "patchSetId": 12
@@ -85,6 +151,30 @@
       "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04c486ae_228c6971",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7fcde26_fbc92677",
+      "range": {
+        "startLine": 308,
+        "startChar": 18,
+        "endLine": 308,
+        "endChar": 24
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "988e0e43_e6ccdff0",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Not like this, because it uses a namespace { } constant. WDYT?",
+      "parentUuid": "e21436bc_64e191a3",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 0
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51280c03_9afdde8b",
         "filename": "src/profiling/memory/shared_ring_buffer.cc",
         "patchSetId": 12
@@ -122,6 +236,30 @@
       "writtenOn": "2019-01-10T10:08:43Z",
       "side": 1,
       "message": "My pro-tip for these sort of things which can easily go out of sync. Add a static_assert(sizeof(ReadBuffer) \u003d\u003d X, \"remember to update the swap operator\")",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 1
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04876a52_587377df",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "What\u0027s the best way to do this with architecture dependent data-types?",
+      "parentUuid": "51280c03_9afdde8b",
       "range": {
         "startLine": 337,
         "startChar": 0,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "6e0948ea_c1096828",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aed54892_c7d83524",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61a91c2a_56dfe53c",
         "filename": "src/profiling/memory/shared_ring_buffer.h",
         "patchSetId": 12
@@ -177,6 +339,30 @@
       "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bd5f258_75cd5f22",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61a91c2a_56dfe53c",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "dabe4368_32d78b11",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87b919b7_ca9f4230",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aba6663c_86afd509",
         "filename": "src/profiling/memory/shared_ring_buffer.h",
         "patchSetId": 12
@@ -223,6 +433,30 @@
       "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31babe26_62a62c23",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba6663c_86afd509",
+      "range": {
+        "startLine": 71,
+        "startChar": 16,
+        "endLine": 71,
+        "endChar": 17
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "559cdfe3_954185d0",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73721b98_74b34628",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dba2e76_5a00ac70",
         "filename": "src/profiling/memory/shared_ring_buffer.h",
         "patchSetId": 12
@@ -263,6 +521,24 @@
       "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fca86cb_bc1a88d4",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dba2e76_5a00ac70",
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -306,6 +582,48 @@
     },
     {
       "key": {
+        "uuid": "a6b17e4f_4d7eec52",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Sorry.\n\nAdded the missing code and changed test to use this.\n\nWe want this so\n\n* Client acquires spinlock.\n* Client gets a buffer\n* Client increments sequence_number (uint64_t) under spinlock.\n\nIt also makes it easier for the client to decide whether to block, timeout, etc with the SharedRingBuffer being unaware.",
+      "parentUuid": "fa63459b_748e2051",
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2acc951_e918fb08",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71893527_a009c4bc",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "300758a5_b6795a50",
         "filename": "src/profiling/memory/shared_ring_buffer.h",
         "patchSetId": 12
@@ -326,6 +644,30 @@
       "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ac2405_e940c874",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "300758a5_b6795a50",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 65
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -352,6 +694,30 @@
     },
     {
       "key": {
+        "uuid": "453fbfb7_b2c84e2e",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8637eaf0_4e02b0d9",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 33
+      },
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "857dc46b_ef5c4f39",
         "filename": "src/profiling/memory/shared_ring_buffer.h",
         "patchSetId": 12
@@ -366,6 +732,24 @@
       "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "204ab713_549c8610",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T11:40:38Z",
+      "side": 1,
+      "message": "I made it take a const ScopedSpinlock\u0026 that it ignores.\n\nThat is a more stable API IMHO.",
+      "parentUuid": "857dc46b_ef5c4f39",
+      "revId": "08c02ba98c7b8e20ba8a85886142fe99685e87e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
