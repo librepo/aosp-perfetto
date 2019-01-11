@@ -390,6 +390,30 @@
     },
     {
       "key": {
+        "uuid": "b1df3205_e7418fda",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-11T13:39:39Z",
+      "side": 1,
+      "message": "Ahh true forgot about that. \nYeah want to minimize dependencies on the generated pb headers form public headers, because that requires to propagate \"all_dependent_configs\" (or whatever is the name in GN) to all targets that want to depend on tracing.",
+      "parentUuid": "a4e6d5c7_911bfaee",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 59
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57be2ef5_ed1bb707",
         "filename": "include/perfetto/tracing/core/trace_writer.h",
         "patchSetId": 4
@@ -554,6 +578,30 @@
       "side": 1,
       "message": "This is to facilitate calling BindToArbiter with a public SMA instance (because the writer needs a pointer to SMAImpl). I imagine we\u0027ll need that, but if you\u0027re not convinced I can add it later ;)",
       "parentUuid": "e4bc1bd9_bccf8d88",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 1
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d1b6fc0_32ef5f97",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-11T13:39:39Z",
+      "side": 1,
+      "message": "Ahh got it. makes sense.",
+      "parentUuid": "0cd3a422_abace66f",
       "range": {
         "startLine": 279,
         "startChar": 0,

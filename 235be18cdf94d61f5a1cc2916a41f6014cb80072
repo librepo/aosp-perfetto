@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfb45571_488ff7ee",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-11T13:39:39Z",
+      "side": 1,
+      "message": "nit: auto*\nsame below",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 8
+      },
+      "revId": "235be18cdf94d61f5a1cc2916a41f6014cb80072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1c3474f_e81d2e6d",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-11T13:39:39Z",
+      "side": 1,
+      "message": "maybe i\u0027m a bit paranoid, but perhaps at this point I\u0027d clear the listener.\nOpen Q: Should we clear the listener_ before calling the cached |listener|? Maybe it\u0027s just me being over paranoid?",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "235be18cdf94d61f5a1cc2916a41f6014cb80072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
