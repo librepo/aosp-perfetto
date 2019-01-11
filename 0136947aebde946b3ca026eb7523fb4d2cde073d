@@ -755,6 +755,30 @@
     },
     {
       "key": {
+        "uuid": "80b53e2a_b7337a1f",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-11T10:53:23Z",
+      "side": 1,
+      "message": "Writer ID 0 is the invalid one, valid ones start at 1:\nhttps://cs.chromium.org/chromium/src/third_party/perfetto/src/tracing/core/id_allocator.h?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d28",
+      "parentUuid": "368fdacf_81fb92e1",
+      "range": {
+        "startLine": 202,
+        "startChar": 55,
+        "endLine": 202,
+        "endChar": 61
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2686bb5c_45302cb6",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 4
