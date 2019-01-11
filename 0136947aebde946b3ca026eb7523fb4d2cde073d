@@ -731,6 +731,30 @@
     },
     {
       "key": {
+        "uuid": "368fdacf_81fb92e1",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-11T10:45:28Z",
+      "side": 1,
+      "message": "I mainly wanted to make sure this doesn\u0027t come back to bite us later. Maybe -1 would be a better return value since it\u0027s more obviously invalid?",
+      "parentUuid": "eb268377_d774309e",
+      "range": {
+        "startLine": 202,
+        "startChar": 55,
+        "endLine": 202,
+        "endChar": 61
+      },
+      "revId": "0136947aebde946b3ca026eb7523fb4d2cde073d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2686bb5c_45302cb6",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 4
