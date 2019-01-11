@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abdf2432_2cafb2b2",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T15:11:04Z",
+      "side": 1,
+      "message": "__attribute__((noreturn))",
+      "range": {
+        "startLine": 514,
+        "startChar": 24,
+        "endLine": 514,
+        "endChar": 40
+      },
+      "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ff76c35_e452585b",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T15:11:04Z",
+      "side": 1,
+      "message": "Do we anticipate needing different functions here? Could we just do .SetExpectedPid(target_pid) and get rid of SourceFilterForPid and SetDataSourceFilter?",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 66
+      },
+      "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbddd867_6a0ab8f7",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T15:11:04Z",
+      "side": 1,
+      "message": "Maybe PERFETTO_LOG? This gets run very rarely and this might help debugging.",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 17
+      },
+      "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12f911b9_be1aca2e",
+        "filename": "src/profiling/memory/socket_listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-11T15:11:04Z",
+      "side": 1,
+      "message": "// DO NOT USE! SEE ABOVE.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
