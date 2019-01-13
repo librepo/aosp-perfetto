@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cfc05f66_f73237bf",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-13T23:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abdf2432_2cafb2b2",
+      "range": {
+        "startLine": 514,
+        "startChar": 24,
+        "endLine": 514,
+        "endChar": 40
+      },
+      "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ff76c35_e452585b",
         "filename": "src/profiling/memory/main.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-11T15:11:04Z",
       "side": 1,
       "message": "Do we anticipate needing different functions here? Could we just do .SetExpectedPid(target_pid) and get rid of SourceFilterForPid and SetDataSourceFilter?",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 66
+      },
+      "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d41a71f6_ef87af60",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-13T23:15:37Z",
+      "side": 1,
+      "message": "I had that in an earlier iteration, but having the state be a single \"filter\" seemed cleaner than retaining a naked number (as it\u0027s arguably easier to see the intent without having to look through the implementation). WDYT? Happy to change it back to pid_t if you\u0027d rather that (don\u0027t think practical testability changes much either way).",
+      "parentUuid": "2ff76c35_e452585b",
       "range": {
         "startLine": 106,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4ba518a9_1fda292a",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-13T23:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbddd867_6a0ab8f7",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 17
+      },
+      "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12f911b9_be1aca2e",
         "filename": "src/profiling/memory/socket_listener.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb3dd22_37c0b97a",
+        "filename": "src/profiling/memory/socket_listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-13T23:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12f911b9_be1aca2e",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
