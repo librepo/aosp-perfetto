@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "a48672de_a251857e",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-14T16:57:02Z",
+      "side": 1,
+      "message": "Done. I\u0027m now reminded that one of the conveniences of using a closure was that the resolved cmdline string was also part of its state. PTAL.",
+      "parentUuid": "2e38e8e6_67201e38",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 66
+      },
+      "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbddd867_6a0ab8f7",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 2
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "Actually, maybe we should just create a new method and make this one proxy to it. That would make it clearer and actually enforced. WDYT?",
       "parentUuid": "ebb3dd22_37c0b97a",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba78586a_c0551325",
+        "filename": "src/profiling/memory/socket_listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-14T16:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3078ba8e_0cc6a2ab",
       "range": {
         "startLine": 99,
         "startChar": 0,
