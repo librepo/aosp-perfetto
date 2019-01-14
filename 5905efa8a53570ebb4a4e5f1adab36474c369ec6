@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3df27328_e1dee04b",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-14T14:39:16Z",
+      "side": 1,
+      "message": "Is this not a failure of the test? Or is there a reason for it to be flaky? Can we at least log? Wouldn\u0027t want to be under the impression that we\u0027re fuzzing the read while this codepath is silently blackholing test executions for whatever reason.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "5905efa8a53570ebb4a4e5f1adab36474c369ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e05165f_dec7d476",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-14T14:39:16Z",
+      "side": 1,
+      "message": "Can we assert any guarantees on the read buffer? e.g. at least 1 byte? Or the full range written above?",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "5905efa8a53570ebb4a4e5f1adab36474c369ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7168c4eb_8f7e9e8e",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-14T14:39:16Z",
+      "side": 1,
+      "message": "Can drop the declaration as it\u0027s not necessary, right?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 6
+      },
+      "revId": "5905efa8a53570ebb4a4e5f1adab36474c369ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
