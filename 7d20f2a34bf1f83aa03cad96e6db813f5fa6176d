@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "be0b76bb_968d3abc",
+        "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-14T17:36:22Z",
+      "side": 1,
+      "message": "The API feels now a little weird in that you first create a registry, bind it with the SMB and then later the registry binds trace writers with the SMB. Would it make more sense to have a GetStartupTraceWriterRegistry() here and have it call BindStartupTraceWriter for you through the internal impl API? That is, you always have to go through the registry if you want to do startup tracing.",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "538fb5cb_c03bae2a",
         "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 3
