@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3759435a_20b0f463",
+        "filename": "include/perfetto/tracing/core/trace_writer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T14:08:12Z",
+      "side": 1,
+      "message": "a comment on this would have been nice",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "8c2ea47dd53896283f22907927e21ddc3fb6bb16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fde1c4d_593c7593",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T14:08:12Z",
+      "side": 1,
+      "message": "a comment would have been nice. Like \"bytes written since creation. Isn\u0027t reset when changing chunks.\"",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "8c2ea47dd53896283f22907927e21ddc3fb6bb16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
