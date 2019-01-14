@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01c9e4b7_28e491fc",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T14:30:46Z",
+      "side": 1,
+      "message": "move after CONFIG_ID ?",
+      "revId": "0935510dc798e78e1b449f36d3648cd88aa9283c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a6890d0_7af7f886",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T14:30:46Z",
+      "side": 1,
+      "message": "fwiw I think this is a lie since we introduced the explicit LongOption enum above.",
+      "revId": "0935510dc798e78e1b449f36d3648cd88aa9283c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
