@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98d027ea_e5bb5477",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T16:46:02Z",
+      "side": 1,
+      "message": "maybe just saturate? or if you think this should be . a hard error, fail the parse of this event and add a error stats entry in stats.h.\nWe shoulsdn\u0027t crash the trace processor for malformed trace data.",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "43cc4293d164a02fba99dd9e2a2e23293f0afae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
