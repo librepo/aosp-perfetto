@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "538fb5cb_c03bae2a",
+        "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T16:57:26Z",
+      "side": 1,
+      "message": "isn\u0027t this a per-writer property?",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "291791e9_ea4cb2b0",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T16:57:26Z",
+      "side": 1,
+      "message": "Move this to its own class?",
+      "range": {
+        "startLine": 173,
+        "startChar": 22,
+        "endLine": 173,
+        "endChar": 48
+      },
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4778cc26_863cb64a",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T16:57:26Z",
+      "side": 1,
+      "message": "nit: not needed, just the TR* is enough. Also for consistency with what you do below in BindToArbiter.",
+      "range": {
+        "startLine": 175,
+        "startChar": 56,
+        "endLine": 175,
+        "endChar": 67
+      },
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d82daaa_6f6ace7a",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T16:57:26Z",
+      "side": 1,
+      "message": "might be helpful to say when this happens in practice, something like:\n\"Normally this happens when the perfetto service has been initialized and we want to re-bind all the writers created in the early startup phase.\"",
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75435eaa_8a9a9aaf",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T16:57:26Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dfb6a9d_dc7d0be3",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T16:57:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 194,
+        "startChar": 57,
+        "endLine": 194,
+        "endChar": 69
+      },
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
