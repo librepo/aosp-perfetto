@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6a9a9a2_e72410c8",
+        "filename": "protos/perfetto/trace/trace_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-14T11:33:52Z",
+      "side": 1,
+      "message": "nit: \"committed out of order\", i.e. strike \"potentially ignored\". These chunks are written into the central buffer out-of-order, but the reader shouldn\u0027t advance past a temporarily missing chunk.\n\nMaybe we should also add stats tracking how often we stall the reader when a chunk is missing \"in the middle\" of a sequence. That\u0027s a bit more tricky though :)",
+      "revId": "e362e950ff134849a88b3039e9d3f4e6b23836d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e185ef6_94ecc718",
+        "filename": "protos/perfetto/trace/trace_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-14T11:33:52Z",
+      "side": 1,
+      "message": "Nit: let\u0027s put this above the message definition, like it\u0027s done here: https://cs.chromium.org/chromium/src/third_party/perfetto/protos/perfetto/trace/perfetto_trace.proto?type\u003dcs\u0026q\u003df:perfett+next.?id\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d2447",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 14
+      },
+      "revId": "e362e950ff134849a88b3039e9d3f4e6b23836d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce2e7cb_45627bbc",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-14T11:33:52Z",
+      "side": 1,
+      "message": "typo: committed",
+      "revId": "e362e950ff134849a88b3039e9d3f4e6b23836d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
