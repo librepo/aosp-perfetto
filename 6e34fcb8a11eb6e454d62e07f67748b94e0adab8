@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "2e38e8e6_67201e38",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-14T10:15:48Z",
+      "side": 1,
+      "message": "Let\u0027s just go for the PID for now if we can\u0027t think of a use-case where we need something else.",
+      "parentUuid": "d41a71f6_ef87af60",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 66
+      },
+      "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbddd867_6a0ab8f7",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 2
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "12f911b9_be1aca2e",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "6e34fcb8a11eb6e454d62e07f67748b94e0adab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3078ba8e_0cc6a2ab",
+        "filename": "src/profiling/memory/socket_listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-14T10:15:48Z",
+      "side": 1,
+      "message": "Actually, maybe we should just create a new method and make this one proxy to it. That would make it clearer and actually enforced. WDYT?",
+      "parentUuid": "ebb3dd22_37c0b97a",
       "range": {
         "startLine": 99,
         "startChar": 0,
