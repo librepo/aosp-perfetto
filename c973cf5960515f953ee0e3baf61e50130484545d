@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "498d8c7a_320c2f50",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-14T20:34:47Z",
+      "side": 1,
+      "message": "I\u0027d suggest having the new argument be \"perfetto_suppress_dlog\" or similar, and adding the PERFETTO_ENABLE_DLOG if that arg is false (otherwise keep the logic as is). I think that\u0027s less inverted to reason about.",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 27
+      },
+      "revId": "c973cf5960515f953ee0e3baf61e50130484545d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3fc515f_5ee211f7",
         "filename": "gn/perfetto.gni",
         "patchSetId": 1
@@ -22,6 +45,30 @@
       "revId": "c973cf5960515f953ee0e3baf61e50130484545d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc96258e_ffd27c98",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-14T20:34:47Z",
+      "side": 1,
+      "message": "PERFETTO_ENABLE_DLOG currently means \"same as dcheck\" (i.e. check if on a debug build).",
+      "parentUuid": "b3fc515f_5ee211f7",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "c973cf5960515f953ee0e3baf61e50130484545d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
