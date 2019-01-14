@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3fc515f_5ee211f7",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T19:23:26Z",
+      "side": 1,
+      "message": "we shouln\u0027t enable DLOGs in non-debug builds though",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "c973cf5960515f953ee0e3baf61e50130484545d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
