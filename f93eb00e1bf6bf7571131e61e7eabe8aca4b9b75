@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ca866a0_7ed1e9be",
+        "filename": "protos/perfetto/trace/trace_stats.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T14:11:53Z",
+      "side": 1,
+      "message": "can you comment more on what is. It\u0027 snot immediately obvious the difference between \"overwritten\" (below) vs \"rewritten\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 32,
+        "endLine": 34,
+        "endChar": 41
+      },
+      "revId": "f93eb00e1bf6bf7571131e61e7eabe8aca4b9b75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
