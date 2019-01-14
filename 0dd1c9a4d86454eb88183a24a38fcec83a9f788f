@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b50500d_f1cd68a3",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-14T20:30:04Z",
+      "side": 1,
+      "message": "Hah is this tid or pid? might be worth checking lmkd, I think both the in-kernel one and the userspace one reason only on process records, not threads.",
+      "range": {
+        "startLine": 917,
+        "startChar": 8,
+        "endLine": 919,
+        "endChar": 80
+      },
+      "revId": "0dd1c9a4d86454eb88183a24a38fcec83a9f788f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
