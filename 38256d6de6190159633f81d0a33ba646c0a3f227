@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8bc31bb_2aab2ecd",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T09:54:48Z",
+      "side": 1,
+      "message": "can you add a comment? Is this still updated controller-\u003efrontend, but without updating the rest of the state? Or is this local only? Maybe clarify the diff between this and frontendlocalstate?\n\nAlso minor naming thing: every time I see this, for some reason my brain thinks to \"high frequency\" as in CPU clocks and such. Maybe FastState ? Not too strong on this though, so ultimately I leave the choice to you.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 35
+      },
+      "revId": "38256d6de6190159633f81d0a33ba646c0a3f227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
