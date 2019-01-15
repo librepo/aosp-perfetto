@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5515b6e1_a6663bd9",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-15T15:43:39Z",
+      "side": 1,
+      "message": "Good point. Not making it terminal since pid-based configs would still work.",
+      "parentUuid": "6ffe1136_3238a82f",
+      "revId": "fcfbc8070be9f60cd9fa2755126f8567ab861d09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32ac39fa_8adb5f42",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8b742a98_f99b1b7e",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-15T15:43:39Z",
+      "side": 1,
+      "message": "done, also for pid for clarity.",
+      "parentUuid": "32ac39fa_8adb5f42",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 116,
+        "endChar": 9
+      },
+      "revId": "fcfbc8070be9f60cd9fa2755126f8567ab861d09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebd8fd3c_34ad499a",
         "filename": "src/profiling/memory/main.cc",
         "patchSetId": 4
@@ -53,6 +95,30 @@
       "writtenOn": "2019-01-15T12:10:34Z",
       "side": 1,
       "message": "hmm, I wonder if this should be folded into the constructor:\n\nHeapprofdProducer::CreateInCentralMode(\u0026task_runner); \nHeapprofdProducer::CreateInChildMode(\u0026task_runner, target_pid);\n\nThat way you wouldn\u0027t have to have a separate SetTargetProcess method which you have to call after the fact. I guess it\u0027s a bit awkward because it\u0027s not moveable/in a unique_ptr at the moment so if it is too awkward don\u0027t worry.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 40
+      },
+      "revId": "fcfbc8070be9f60cd9fa2755126f8567ab861d09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48dae8d1_59290b46",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-15T15:43:39Z",
+      "side": 1,
+      "message": "I took this approach initially, but where it got awkward is the Reset() call for the central case, which does this-\u003e~Heapprofd() + placement new construction.\n\nWe\u0027d either need to keep the constructor sufficient for rebuilding a central mode heapprofd instance (i.e. keep the central factory method empty / in sync). Or we\u0027d need a swap() implementation (to exchange new factory-constructed instance with), which is an another maintenance burden.\n\nWDYT?",
+      "parentUuid": "ebd8fd3c_34ad499a",
       "range": {
         "startLine": 106,
         "startChar": 0,
@@ -85,6 +151,30 @@
       "revId": "fcfbc8070be9f60cd9fa2755126f8567ab861d09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d069a738_e9553e14",
+        "filename": "src/profiling/memory/socket_listener.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-15T15:43:39Z",
+      "side": 1,
+      "message": "This signature is part of the UnixSocket callbacks. I don\u0027t currently see any overrides making use of the listening socket pointer, so depends on whether we think we\u0027ll never need it after all.",
+      "parentUuid": "f01db592_b31a76df",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "fcfbc8070be9f60cd9fa2755126f8567ab861d09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
