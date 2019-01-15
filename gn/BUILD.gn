@@ -121,9 +121,8 @@ config("default_config") {
     }
   }
 
-  # Disable debug log spam if we're embedded in a third-party project.
-  if (!perfetto_build_with_embedder) {
-    defines += [ "PERFETTO_ENABLE_DLOG" ]
+  if (perfetto_suppress_dlog) {
+    defines += [ "PERFETTO_SUPPRESS_DLOG" ]
   }
 
   include_dirs = [
