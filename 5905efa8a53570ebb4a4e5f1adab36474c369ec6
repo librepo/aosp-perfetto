@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "90a4cc5f_2d9c710d",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:05:48Z",
+      "side": 1,
+      "message": "This will waste most of the fuzzer input, making it really unefficient, because the first page is almost completely ignored % the two read/write pointers.\nI think what you want to do here is:\n- taking the first two words from |data| and manually setting the metadata page read/write pointers.\n- copy the rest of the |data| into page 2 and beyond.\n\nAlso I think you need to ensure that size is a power of two, the SRB is not designed to deal with arbitrary sizes.",
+      "revId": "5905efa8a53570ebb4a4e5f1adab36474c369ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3df27328_e1dee04b",
         "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
         "patchSetId": 4
