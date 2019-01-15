@@ -16,6 +16,24 @@
       "revId": "454c66d58f4590da9602cb757302b91a601db606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7672be96_c51fcc6c",
+        "filename": "include/perfetto/protozero/scattered_heap_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-01-15T12:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3059edfc_c5a80ebe",
+      "revId": "454c66d58f4590da9602cb757302b91a601db606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
