@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5794781_5792677a",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-15T16:45:06Z",
+      "side": 1,
+      "message": "nit: missing space",
+      "range": {
+        "startLine": 244,
+        "startChar": 7,
+        "endLine": 244,
+        "endChar": 9
+      },
+      "revId": "0c6c5d857e7a4b5a3823ba1b1a7a067a02ef8ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a4a50ab_1d37a8d1",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-15T16:45:06Z",
+      "side": 1,
+      "message": "Small thing here, could we pin the maximum value of all the cpus to the maximum we see for any cpu?\n\nThat way you\u0027ll always be able to compare the freq tracks of different cpus. I think it should be something like:\n\nconst maxFreq \u003d await engine.query(`\n     select max(value)\n     from counters\n     where name \u003d \u0027cpufreq\u0027;\n`);\n   \n// ...\n\naddToTrackActions.push(Actions.addTrack({\n  ...\n  config: {\n    maximumValue: maxFreq.columns[0].longValues![0],\n  },\n}));",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 16
+      },
+      "revId": "0c6c5d857e7a4b5a3823ba1b1a7a067a02ef8ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57eea49f_b3464c11",
+        "filename": "ui/src/tracks/cpu_freq/common.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-15T16:45:06Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 20,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "0c6c5d857e7a4b5a3823ba1b1a7a067a02ef8ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b73035c8_2f8bf960",
+        "filename": "ui/src/tracks/cpu_freq/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-15T16:45:06Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 14,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "0c6c5d857e7a4b5a3823ba1b1a7a067a02ef8ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f4061e1_8c92e0e2",
+        "filename": "ui/src/tracks/cpu_freq/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-15T16:45:06Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "0c6c5d857e7a4b5a3823ba1b1a7a067a02ef8ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b9e2fcc_7a46dd96",
+        "filename": "ui/src/tracks/cpu_freq/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-15T16:45:06Z",
+      "side": 1,
+      "message": "We may not need the y\u003d0 line, I think we only added it because the counters could be negative and I think freq can not be negative.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 24
+      },
+      "revId": "0c6c5d857e7a4b5a3823ba1b1a7a067a02ef8ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5215e9bc_4fddbabe",
+        "filename": "ui/src/tracks/cpu_freq/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-15T16:45:06Z",
+      "side": 1,
+      "message": "here we know it will be in Hz",
+      "range": {
+        "startLine": 147,
+        "startChar": 64,
+        "endLine": 147,
+        "endChar": 65
+      },
+      "revId": "0c6c5d857e7a4b5a3823ba1b1a7a067a02ef8ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
