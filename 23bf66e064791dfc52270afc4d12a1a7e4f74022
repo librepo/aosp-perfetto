@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09555c98_8367a9eb",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:42:13Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird that you can end with two variables that are essentially force_on\u003dtrue and force_off\u003dtrue, but then \"ON\" wins.\nMaybe make this a string in gn and do\n\nif (perfetto_force_dlog\u003d\u003d\"on\") {\n defines +\u003d [ \"PERFETTO_FORCE_DLOG\u003d1\" ]\n} else if if (perfetto_force_dlog\u003d\u003d\"off\") {\n defines +\u003d [ \"PERFETTO_FORCE_DLOG\u003d0\" ]\n}\n\nalso assert(perfetto_force_dlog \u003d\u003d \"\" || \"on\" || \"off\")",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 35
+      },
+      "revId": "23bf66e064791dfc52270afc4d12a1a7e4f74022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "350a97e8_33385889",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:42:13Z",
+      "side": 1,
+      "message": "perfetto_force_dlog \u003d \"\"",
+      "revId": "23bf66e064791dfc52270afc4d12a1a7e4f74022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c61f262_a854fc71",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:42:13Z",
+      "side": 1,
+      "message": "if (perfetto_build_with_embedder) {\n  perfetto_force_dlog \u003d\u003d \"off\"\n}",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 55
+      },
+      "revId": "23bf66e064791dfc52270afc4d12a1a7e4f74022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
