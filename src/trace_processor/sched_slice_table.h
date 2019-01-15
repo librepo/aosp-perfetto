@@ -36,6 +36,7 @@ class SchedSliceTable : public StorageTable {
   int BestIndex(const QueryConstraints&, BestIndexInfo*) override;
 
  private:
+  std::deque<std::string> sched_reasons_;
   const TraceStorage* const storage_;
 };
 

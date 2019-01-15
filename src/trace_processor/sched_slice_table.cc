@@ -20,7 +20,23 @@ namespace perfetto {
 namespace trace_processor {
 
 SchedSliceTable::SchedSliceTable(sqlite3*, const TraceStorage* storage)
-    : storage_(storage) {}
+    : storage_(storage) {
+  sched_reasons_.resize(SchedReason::kSchedReasonMax);
+  sched_reasons_[SchedReason::kUnknown] = "";
+  sched_reasons_[SchedReason::kRunnable] = "R";
+  sched_reasons_[SchedReason::kRunnablePreempt] = "R+";
+  sched_reasons_[SchedReason::kInterruptible] = "S";
+  sched_reasons_[SchedReason::kUninteruptible] = "D";
+  sched_reasons_[SchedReason::kStopped] = "T";
+  sched_reasons_[SchedReason::kTraced] = "t";
+  sched_reasons_[SchedReason::kExitDead] = "Z";
+  sched_reasons_[SchedReason::kZombie] = "X";
+  sched_reasons_[SchedReason::kTaskDead] = "x";
+  sched_reasons_[SchedReason::kWakeKill] = "K";
+  sched_reasons_[SchedReason::kWaking] = "W";
+  sched_reasons_[SchedReason::kParked] = "P";
+  sched_reasons_[SchedReason::kNoLoad] = "N";
+}
 
 void SchedSliceTable::RegisterTable(sqlite3* db, const TraceStorage* storage) {
   Table::Register<SchedSliceTable>(db, storage, "sched");
@@ -34,6 +50,8 @@ StorageSchema SchedSliceTable::CreateStorageSchema() {
       .AddNumericColumn("dur", &slices.durations())
       .AddColumn<TsEndColumn>("ts_end", &slices.start_ns(), &slices.durations())
       .AddNumericColumn("utid", &slices.utids())
+      .AddStringColumn("end_reason", &slices.end_reasons(), &sched_reasons_)
+      .AddNumericColumn("priority", &slices.priorities())
       .Build({"cpu", "ts"});
 }
 
@@ -54,8 +72,11 @@ int SchedSliceTable::BestIndex(const QueryConstraints& qc,
   // We should be able to handle any constraint and any order by clause given
   // to us.
   info->order_by_consumed = true;
-  std::fill(info->omit.begin(), info->omit.end(), true);
-
+  size_t end_reason_index = schema().ColumnIndexFromName("end_reason");
+  for (size_t i = 0; i < qc.constraints().size(); i++) {
+    info->omit[i] =
+        qc.constraints()[i].iColumn != static_cast<int>(end_reason_index);
+  }
   return SQLITE_OK;
 }
 
