@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff724b89_89beb9f8",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-15T13:41:57Z",
+      "side": 1,
+      "message": "optional: this shouldn\u0027t be strictly necessary now that the default is dlog\u003d\u003ddcheck, as the preceding \"UNDEBUG\" should enable the latter (feel free to submit as is though).",
+      "range": {
+        "startLine": 608,
+        "startChar": 42,
+        "endLine": 608,
+        "endChar": 67
+      },
+      "revId": "da400e1ed945b141861cc96b135fd7544e1421d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
