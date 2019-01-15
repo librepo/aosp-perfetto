@@ -20,6 +20,7 @@
 #include <math.h>
 #include <sqlite3.h>
 
+#include <deque>
 #include <functional>
 #include <limits>
 #include <string>
@@ -34,6 +35,17 @@ namespace trace_processor {
 namespace sqlite_utils {
 
 const auto kSqliteStatic = reinterpret_cast<sqlite3_destructor_type>(0);
+
+template <typename T>
+using is_numeric =
+    typename std::enable_if<std::is_arithmetic<T>::value, T>::type;
+
+template <typename T>
+using is_float =
+    typename std::enable_if<std::is_floating_point<T>::value, T>::type;
+
+template <typename T>
+using is_int = typename std::enable_if<std::is_integral<T>::value, T>::type;
 
 inline bool IsOpEq(int op) {
   return op == SQLITE_INDEX_CONSTRAINT_EQ;
@@ -53,6 +65,10 @@ inline bool IsOpLe(int op) {
 
 inline bool IsOpLt(int op) {
   return op == SQLITE_INDEX_CONSTRAINT_LT;
+}
+
+inline bool IsOpIsNull(int op) {
+  return op == SQLITE_INDEX_CONSTRAINT_ISNULL;
 }
 
 inline std::string OpToString(int op) {
@@ -117,47 +133,102 @@ inline std::string ExtractSqliteValue(sqlite3_value* value) {
   return std::string(extracted);
 }
 
-template <class T>
-std::function<bool(base::Optional<T>)> CreatePredicate(int op,
-                                                       sqlite3_value* value) {
+template <typename T, typename sqlite_utils::is_numeric<T>* = nullptr>
+std::function<bool(T)> CreateNumericPredicate(int op, sqlite3_value* value) {
   switch (op) {
     case SQLITE_INDEX_CONSTRAINT_ISNULL:
-      return [](base::Optional<T> f) { return !f.has_value(); };
+      return [](T) { return false; };
     case SQLITE_INDEX_CONSTRAINT_ISNOTNULL:
-      return [](base::Optional<T> f) { return f.has_value(); };
+      return [](T) { return true; };
   }
 
   T val = ExtractSqliteValue<T>(value);
   switch (op) {
     case SQLITE_INDEX_CONSTRAINT_EQ:
     case SQLITE_INDEX_CONSTRAINT_IS:
-      return [val](base::Optional<T> f) {
-        return f.has_value() && std::equal_to<T>()(*f, val);
-      };
+      return [val](T f) { return std::equal_to<T>()(f, val); };
     case SQLITE_INDEX_CONSTRAINT_NE:
     case SQLITE_INDEX_CONSTRAINT_ISNOT:
-      return [val](base::Optional<T> f) {
-        return f.has_value() && std::not_equal_to<T>()(*f, val);
-      };
+      return [val](T f) { return std::not_equal_to<T>()(f, val); };
     case SQLITE_INDEX_CONSTRAINT_GE:
-      return [val](base::Optional<T> f) { return f.has_value() && *f >= val; };
+      return [val](T f) { return f >= val; };
     case SQLITE_INDEX_CONSTRAINT_GT:
-      return [val](base::Optional<T> f) { return f.has_value() && *f > val; };
+      return [val](T f) { return f > val; };
     case SQLITE_INDEX_CONSTRAINT_LE:
-      return [val](base::Optional<T> f) { return f.has_value() && *f <= val; };
+      return [val](T f) { return f <= val; };
     case SQLITE_INDEX_CONSTRAINT_LT:
-      return [val](base::Optional<T> f) { return f.has_value() && *f < val; };
+      return [val](T f) { return f < val; };
     default:
       PERFETTO_FATAL("For GCC");
   }
 }
 
-template <typename T>
-using is_float =
-    typename std::enable_if<std::is_floating_point<T>::value, T>::type;
+inline bool FilterString(int op, sqlite3_value* value, const char* f) {
+  switch (op) {
+    case SQLITE_INDEX_CONSTRAINT_ISNULL:
+      return f == nullptr;
+    case SQLITE_INDEX_CONSTRAINT_ISNOTNULL:
+      return f != nullptr;
+  }
 
-template <typename T>
-using is_int = typename std::enable_if<std::is_integral<T>::value, T>::type;
+  const char* val = reinterpret_cast<const char*>(sqlite3_value_text(value));
+  switch (op) {
+    case SQLITE_INDEX_CONSTRAINT_EQ:
+    case SQLITE_INDEX_CONSTRAINT_IS:
+      return f != nullptr && strcmp(f, val) == 0;
+    case SQLITE_INDEX_CONSTRAINT_NE:
+    case SQLITE_INDEX_CONSTRAINT_ISNOT:
+      return f != nullptr && strcmp(f, val) != 0;
+    case SQLITE_INDEX_CONSTRAINT_GE:
+      return f != nullptr && strcmp(f, val) >= 0;
+      ;
+    case SQLITE_INDEX_CONSTRAINT_GT:
+      return f != nullptr && strcmp(f, val) > 0;
+    case SQLITE_INDEX_CONSTRAINT_LE:
+      return f != nullptr && strcmp(f, val) <= 0;
+    case SQLITE_INDEX_CONSTRAINT_LT:
+      return f != nullptr && strcmp(f, val) < 0;
+    default:
+      return f != nullptr;
+  }
+}
+
+inline std::function<bool(const char*)> CreateStringTablePredicate(
+    int op,
+    sqlite3_value* value) {
+  switch (op) {
+    case SQLITE_INDEX_CONSTRAINT_ISNULL:
+      return [](const char* f) { return f == nullptr; };
+    case SQLITE_INDEX_CONSTRAINT_ISNOTNULL:
+      return [](const char* f) { return f != nullptr; };
+  }
+
+  const char* val = reinterpret_cast<const char*>(sqlite3_value_text(value));
+  switch (op) {
+    case SQLITE_INDEX_CONSTRAINT_EQ:
+    case SQLITE_INDEX_CONSTRAINT_IS:
+      return
+          [val](const char* f) { return f != nullptr && strcmp(f, val) == 0; };
+    case SQLITE_INDEX_CONSTRAINT_NE:
+    case SQLITE_INDEX_CONSTRAINT_ISNOT:
+      return
+          [val](const char* f) { return f != nullptr && strcmp(f, val) != 0; };
+    case SQLITE_INDEX_CONSTRAINT_GE:
+      return
+          [val](const char* f) { return f != nullptr && strcmp(f, val) >= 0; };
+    case SQLITE_INDEX_CONSTRAINT_GT:
+      return
+          [val](const char* f) { return f != nullptr && strcmp(f, val) > 0; };
+    case SQLITE_INDEX_CONSTRAINT_LE:
+      return
+          [val](const char* f) { return f != nullptr && strcmp(f, val) <= 0; };
+    case SQLITE_INDEX_CONSTRAINT_LT:
+      return
+          [val](const char* f) { return f != nullptr && strcmp(f, val) < 0; };
+    default:
+      return [](const char* f) { return f != nullptr; };
+  }
+}
 
 // Greater bound for floating point numbers.
 template <typename T, typename sqlite_utils::is_float<T>* = nullptr>
