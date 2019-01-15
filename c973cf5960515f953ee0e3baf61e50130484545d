@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7586a6f_8c03e557",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-15T08:53:47Z",
+      "side": 1,
+      "message": "Done. I also changed the define to PERFETTO_SUPPRESS_DLOG for consistency.",
+      "parentUuid": "498d8c7a_320c2f50",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 27
+      },
+      "revId": "c973cf5960515f953ee0e3baf61e50130484545d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3fc515f_5ee211f7",
         "filename": "gn/perfetto.gni",
         "patchSetId": 1
