@@ -1,0 +1,314 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa8a741f_52064705",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "do you really need to std::swap spinlocks? std::swap seems in general disuse in favor of move semantics, turns out in most cases nobody cares about the final state rvalue.\nthe problem here is \"if the lvalue holds a spinlock I want to unlock before assigning the new value\", the general pattern I see in chromium [1] is:\n\n if (this !\u003d \u0026other) {\n        this-\u003e~ScopedSpinlock();\n        new (this) ScopedSpinlock(std::move(other));\n    }\n    return *this;\n\n[1] https://cs.chromium.org/search/?q\u003dthis-%3E~%5Cw%2B%5C(%5C)\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "670a4c2a_de7a9218",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "I am not sure I understand this. Why this is not just a LockMode? Why the caller needs to acquire the spinlock separately and then pass it back here?\nThis is a clunkier API and I can\u0027t see the reason for it. \nWhy this doesn\u0027t acquire the lock itself?\nThis API suggests somehow that one could batch read/writes under the spinlock, which is not a use case we care about.\nCan you just take the spinlock within this function?",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 35
+      },
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1b6425e_9ae7f766",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "If you have an EndRead() I suppose this should be a BeginRead?",
+      "range": {
+        "startLine": 211,
+        "startChar": 47,
+        "endLine": 211,
+        "endChar": 51
+      },
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5bc68e1_dbcf84cc",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "add a DCHECK to check that rd_ptr is aligned?",
+      "range": {
+        "startLine": 222,
+        "startChar": 39,
+        "endLine": 222,
+        "endChar": 40
+      },
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b960e0_3e574e3f",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "can you cache the value on line 219?",
+      "range": {
+        "startLine": 229,
+        "startChar": 24,
+        "endLine": 229,
+        "endChar": 45
+      },
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cde67cd_2060ed23",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "I think this should be a ReadBuffer to force the caller to release the object via std::move.",
+      "range": {
+        "startLine": 242,
+        "startChar": 31,
+        "endLine": 242,
+        "endChar": 52
+      },
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "020c6a87_4699ec40",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "do you really need the size_with_header_ in ReadBuffer?\nCan\u0027t you do here +\u003d AlignUp(buf.size + kHeaderSize) ?",
+      "range": {
+        "startLine": 244,
+        "startChar": 20,
+        "endLine": 244,
+        "endChar": 42
+      },
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81badee2_b7ef265c",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "do you really need this? If not, I\u0027d like more this to be a DCHECK and force the caller to explicitly EndRead (unless this becomes too clunky)",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 33
+      },
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c623008_2e0f7563",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "ditto about swap, can this be just move?",
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b93b946_c8fbe129",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "noexcept",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66587693_ae14c76b",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "this seems never read",
+      "range": {
+        "startLine": 94,
+        "startChar": 13,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "497133aa_d328f6d6",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "ditto, never read",
+      "range": {
+        "startLine": 95,
+        "startChar": 11,
+        "endLine": 95,
+        "endChar": 28
+      },
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fae119f_7f1319ea",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "As below, this could simply be:\n\nstruct WriteBuffer {\n const uint8_t* const data;\n const size_t size;\n operator bool() const { return !!data; }\n}",
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "641025f7_d1311cf2",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T11:01:39Z",
+      "side": 1,
+      "message": "IMHO all this seems quite overkill (see my other comment in the .cc file).\nI think this can be liberally just\n\nstruct ReadBuffer {\n const uint8_t* const data;\n const size_t size;\n operator bool() const { return !!data; }\n}\n\nAnd just do the dchecks on the BeginRead()/EndRead() side of things.\nNot sure all this obsession with strict moves is really buying anything useful. it\u0027s definitely hurting readability.\n\nAlso maybe you could take one step further and making ReadBuffer and WriteBuffer just \"struct Slice\", do you really need two different things there?",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 4
+      },
+      "revId": "8e953c81cf525cde6fcb20f7f9a4ca7d9732973d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
