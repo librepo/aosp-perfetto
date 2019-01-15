@@ -22,6 +22,30 @@
       "revId": "38256d6de6190159633f81d0a33ba646c0a3f227",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae6ffb72_e8c5388e",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-15T12:31:35Z",
+      "side": 1,
+      "message": "This is the same as frontendlocalstate I was just grouping it altogether. Renamed this to frontendlocalstate for consistency.",
+      "parentUuid": "a8bc31bb_2aab2ecd",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 35
+      },
+      "revId": "38256d6de6190159633f81d0a33ba646c0a3f227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
