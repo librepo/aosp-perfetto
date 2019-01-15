@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f0deb99_df667a12",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T10:02:35Z",
+      "side": 1,
+      "message": "DLOG? not sure in production it\u0027s useful to spam logcat if this ever happens.",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "8ef809ad348746d825f875c75a344082714826dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2f92f3c_69239d09",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T10:02:35Z",
+      "side": 1,
+      "message": "this will fail on mac. Can you use strrchr?",
+      "revId": "8ef809ad348746d825f875c75a344082714826dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3055e003_52ea7a59",
+        "filename": "src/profiling/memory/proc_utils_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-15T10:02:35Z",
+      "side": 1,
+      "message": "EINTR",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 9
+      },
+      "revId": "8ef809ad348746d825f875c75a344082714826dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
