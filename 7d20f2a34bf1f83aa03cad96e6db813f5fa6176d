@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc133fa9_0cff38b8",
+        "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-15T09:13:16Z",
+      "side": 1,
+      "message": "Sounds fine, done. I wasn\u0027t sure whether we should force the registry upon clients but we can always add this back if we need it.",
+      "parentUuid": "be0b76bb_968d3abc",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "538fb5cb_c03bae2a",
         "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef92c561_71b51942",
+        "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-15T09:13:16Z",
+      "side": 1,
+      "message": "Technically we could support different target buffers for different writers, but you\u0027d then somehow need to \"identify\" the writers in the registry, e.g. to determine which data source they should belong to and thus which target buffer they should use.\n\nChrome doesn\u0027t need this flexibility (at least right now), so I figured maybe we start out with \"all writers from a registry get the same target buffer\". If necessary, we can also use multiple registries. Added a TODO about that.",
+      "parentUuid": "538fb5cb_c03bae2a",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "08da06e5_ef01bcd6",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-15T09:13:16Z",
+      "side": 1,
+      "message": "now lives in its own header + impl file if that\u0027s what you meant :)",
+      "parentUuid": "291791e9_ea4cb2b0",
+      "range": {
+        "startLine": 173,
+        "startChar": 22,
+        "endLine": 173,
+        "endChar": 48
+      },
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4778cc26_863cb64a",
         "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f845791b_a9e6a179",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-15T09:13:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4778cc26_863cb64a",
+      "range": {
+        "startLine": 175,
+        "startChar": 56,
+        "endLine": 175,
+        "endChar": 67
+      },
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d82daaa_6f6ace7a",
         "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
         "patchSetId": 3
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "cb493708_60afed68",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-15T09:13:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d82daaa_6f6ace7a",
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75435eaa_8a9a9aaf",
         "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
         "patchSetId": 3
@@ -125,6 +239,24 @@
       "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9486275_e2587ed7",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-15T09:13:16Z",
+      "side": 1,
+      "message": "don\u0027t quite agree here, since target_buffer adds (a little) descriptive value to what sort of buffer id this is.",
+      "parentUuid": "75435eaa_8a9a9aaf",
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -148,6 +280,30 @@
       "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18e997c_30ca1c33",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-15T09:13:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dfb6a9d_dc7d0be3",
+      "range": {
+        "startLine": 194,
+        "startChar": 57,
+        "endLine": 194,
+        "endChar": 69
+      },
+      "revId": "7d20f2a34bf1f83aa03cad96e6db813f5fa6176d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
