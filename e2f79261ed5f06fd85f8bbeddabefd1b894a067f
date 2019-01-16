@@ -16,6 +16,24 @@
       "revId": "e2f79261ed5f06fd85f8bbeddabefd1b894a067f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a6af3d_cf75b595",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-16T15:05:41Z",
+      "side": 0,
+      "message": "../include is now transitively added by :public_config.",
+      "parentUuid": "beb6209c_6af8a9cf",
+      "revId": "e2f79261ed5f06fd85f8bbeddabefd1b894a067f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
