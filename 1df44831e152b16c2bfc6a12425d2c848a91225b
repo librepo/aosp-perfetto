@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55fbd050_6362d4ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-01-16T03:31:20Z",
+      "side": 1,
+      "message": "nit: s/shouldn\u0027t/should/",
+      "revId": "1df44831e152b16c2bfc6a12425d2c848a91225b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
