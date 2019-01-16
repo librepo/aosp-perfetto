@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0780b1c7_e1be91c1",
+        "filename": "include/perfetto/base/task_runner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T14:28:58Z",
+      "side": 1,
+      "message": "Hmm what is the expectation of this one? At very least deserves a comment.\nNot sure this is what you ultimately need, but I don\u0027t remember how sequences work in chromium.\nIs this for the thread checker or what? I think what you might need here is a SequenceChecker, but we need to delegate that to chrome.\n\nmaybe let\u0027s have a chat offline?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 52
+      },
+      "revId": "12ef8977bf5b6712c2a58c3da48d4a24cabb5e1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1f95ad_90e8d535",
+        "filename": "include/perfetto/base/thread_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T14:28:58Z",
+      "side": 1,
+      "message": "I think this is a good change, but if you change this you need to change also the call sites that were assuming that the return value of this was a pid_d.\nTHere shouldn\u0027t be that many, g_aborted_thread \u003d GetThreadId(); in watchdog is a clear one.",
+      "revId": "12ef8977bf5b6712c2a58c3da48d4a24cabb5e1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
