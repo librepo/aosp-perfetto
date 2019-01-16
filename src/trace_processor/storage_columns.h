@@ -196,10 +196,11 @@ class StringColumn final : public StorageColumn {
         string_map_(string_map) {}
 
   void ReportResult(sqlite3_context* ctx, uint32_t row) const override {
-    const auto& str = (*string_map_)[(*deque_)[row]];
-    if (str.empty()) {
+    auto idx = (*deque_)[row];
+    if (idx == kNullStringId) {
       sqlite3_result_null(ctx);
     } else {
+      const auto& str = (*string_map_)[idx];
       sqlite3_result_text(ctx, str.c_str(), -1, sqlite_utils::kSqliteStatic);
     }
   }
@@ -215,14 +216,28 @@ class StringColumn final : public StorageColumn {
   Comparator Sort(const QueryConstraints::OrderBy& ob) const override {
     if (ob.desc) {
       return [this](uint32_t f, uint32_t s) {
-        const std::string& a = (*string_map_)[(*deque_)[f]];
-        const std::string& b = (*string_map_)[(*deque_)[s]];
+        auto f_idx = (*deque_)[f];
+        auto s_idx = (*deque_)[s];
+        if (f_idx == kNullStringId) {
+          return s_idx == kNullStringId ? 0 : -1;
+        } else if (s_idx == kNullStringId) {
+          return 1;
+        }
+        const std::string& a = (*string_map_)[f_idx];
+        const std::string& b = (*string_map_)[s_idx];
         return sqlite_utils::CompareValuesDesc(a, b);
       };
     }
     return [this](uint32_t f, uint32_t s) {
-      const std::string& a = (*string_map_)[(*deque_)[f]];
-      const std::string& b = (*string_map_)[(*deque_)[s]];
+      auto f_idx = (*deque_)[f];
+      auto s_idx = (*deque_)[s];
+      if (f_idx == kNullStringId) {
+        return s_idx == 0 ? 0 : 1;
+      } else if (s_idx == kNullStringId) {
+        return -1;
+      }
+      const std::string& a = (*string_map_)[f_idx];
+      const std::string& b = (*string_map_)[s_idx];
       return sqlite_utils::CompareValuesAsc(a, b);
     };
   }

@@ -20,6 +20,7 @@
 #include <math.h>
 #include <sqlite3.h>
 
+#include <deque>
 #include <functional>
 #include <limits>
 #include <string>
@@ -66,6 +67,10 @@ inline bool IsOpLt(int op) {
   return op == SQLITE_INDEX_CONSTRAINT_LT;
 }
 
+inline bool IsOpIsNull(int op) {
+  return op == SQLITE_INDEX_CONSTRAINT_ISNULL;
+}
+
 inline std::string OpToString(int op) {
   switch (op) {
     case SQLITE_INDEX_CONSTRAINT_EQ:
@@ -83,10 +88,6 @@ inline std::string OpToString(int op) {
     default:
       PERFETTO_FATAL("Operator to string conversion not impemented for %d", op);
   }
-}
-
-inline bool IsOpIsNull(int op) {
-  return op == SQLITE_INDEX_CONSTRAINT_ISNULL;
 }
 
 template <typename T>
