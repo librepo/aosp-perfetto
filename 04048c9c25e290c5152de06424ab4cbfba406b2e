@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4a7b2b07_35761a3a",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-16T10:54:00Z",
+      "side": 1,
+      "message": "SQL where x \u003d\u003d null returns false - yeah I know it\u0027s confusing but the only case where x cmp NULL is true is for the case x IS NULL",
+      "parentUuid": "97c32299_56be3f0b",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 79
+      },
+      "revId": "04048c9c25e290c5152de06424ab4cbfba406b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07932c07_1beccaff",
         "filename": "src/trace_processor/sqlite_utils.h",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "04048c9c25e290c5152de06424ab4cbfba406b2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6caf9ea4_addee7f0",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-16T10:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07932c07_1beccaff",
+      "range": {
+        "startLine": 198,
+        "startChar": 3,
+        "endLine": 199,
+        "endChar": 56
+      },
+      "revId": "04048c9c25e290c5152de06424ab4cbfba406b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7e5a6c62_163461f6",
+        "filename": "src/trace_processor/storage_schema.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-16T10:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa0d9a43_59159396",
+      "range": {
+        "startLine": 61,
+        "startChar": 62,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "04048c9c25e290c5152de06424ab4cbfba406b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15495190_d26bdbbc",
         "filename": "src/trace_processor/trace_storage.cc",
         "patchSetId": 8
@@ -85,6 +157,24 @@
       "revId": "04048c9c25e290c5152de06424ab4cbfba406b2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "265d16ab_1405c73a",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-16T10:54:00Z",
+      "side": 1,
+      "message": "The whole point is that this string should never be displayed to anyone - we are simply reserving StringId \u003d\u003d 0 for internal trace processor representation. Changed the string to make that more obvious.",
+      "parentUuid": "15495190_d26bdbbc",
+      "revId": "04048c9c25e290c5152de06424ab4cbfba406b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
