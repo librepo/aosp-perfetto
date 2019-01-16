@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97c32299_56be3f0b",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T09:51:08Z",
+      "side": 1,
+      "message": "can you say in SQL WHERE x \u003d\u003d NULL?\nIn other words, should you return true here if f \u003d\u003d val \u003d\u003d null?",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 79
+      },
+      "revId": "04048c9c25e290c5152de06424ab4cbfba406b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07932c07_1beccaff",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T09:51:08Z",
+      "side": 1,
+      "message": "what happens with _LIKE constraints here?",
+      "range": {
+        "startLine": 198,
+        "startChar": 3,
+        "endLine": 199,
+        "endChar": 56
+      },
+      "revId": "04048c9c25e290c5152de06424ab4cbfba406b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa0d9a43_59159396",
+        "filename": "src/trace_processor/storage_schema.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T09:51:08Z",
+      "side": 1,
+      "message": "nit \"should be taken\".\nTBH this comment is very vague and generic. Who should take care? The caller? The code in the .cc?",
+      "range": {
+        "startLine": 61,
+        "startChar": 62,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "04048c9c25e290c5152de06424ab4cbfba406b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15495190_d26bdbbc",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T09:51:08Z",
+      "side": 1,
+      "message": "why the angular brackes as well? IIRC the UI is depending precisely on \"[NULL]\" in some cases.",
+      "revId": "04048c9c25e290c5152de06424ab4cbfba406b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
