@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18dd0993_19119c80",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-16T15:09:08Z",
+      "side": 1,
+      "message": "I\u0027m now also logging dcheck failures when DLOG is off, since this is otherwise pretty useless in debugging with DCHECK_ALWAYS_ON in chromium.",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 19
+      },
+      "revId": "432e0d8ba108722214a60e43860ab405b938739d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
