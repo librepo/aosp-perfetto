@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c41da84e_d920964e",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T09:23:20Z",
+      "side": 1,
+      "message": "This function needs some comments linking to the kernel source where task state max, and the various integers are defined.\nReviewing  or re-reasoning on this otherwise is impossible.",
+      "revId": "32c3952e6dea5f3aa9617b85391a9ff4119fcf5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a94f6aa5_25070f5e",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T09:23:20Z",
+      "side": 1,
+      "message": "1 seems kSleeping",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "32c3952e6dea5f3aa9617b85391a9ff4119fcf5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc62a40_d407747b",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T09:23:20Z",
+      "side": 1,
+      "message": "all these flags seem additive, not mutually exclusive.\nMy reading of kernel\u0027s include/trace/events/sched.h is:\n\nstr \u003d \u0027\u0027\nN \u003d state \u0026 2047:\n  if N \u003d\u003d 0:\n    str \u003d \u0027R\u0027\n  else:\n    if N \u0026 1:\n      str +\u003d \u0027S|\u0027\n    if N \u0026 2:\n      str +\u003d \u0027D|\u0027\n   ...\nif state \u0026 2048:\n  str +\u003d \u0027+\u0027",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "32c3952e6dea5f3aa9617b85391a9ff4119fcf5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03645e38_0699c7dd",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T09:23:20Z",
+      "side": 1,
+      "message": "typo: Uninterruptible (missing r)\n\nAlso UninterruptibleSleep, the \"sleep\" part makes quite a difference :D",
+      "revId": "32c3952e6dea5f3aa9617b85391a9ff4119fcf5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5dd279f_99753ef9",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T09:23:20Z",
+      "side": 1,
+      "message": "this seems Zombie",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 33
+      },
+      "revId": "32c3952e6dea5f3aa9617b85391a9ff4119fcf5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "659b303a_20d54838",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T09:23:20Z",
+      "side": 1,
+      "message": "and this ExitDead",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 31
+      },
+      "revId": "32c3952e6dea5f3aa9617b85391a9ff4119fcf5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
