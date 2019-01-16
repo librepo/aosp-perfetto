@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2e752bf_5f010f19",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T10:14:30Z",
+      "side": 1,
+      "message": "could this function use the function below?\nWould be great to have only one functions that does the math",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "bc394f7c8edefb596e8c985ab7841e069e10839f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bd63af5_2826d668",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T10:14:30Z",
+      "side": 1,
+      "message": "TIL generator signatures. This TS language really likes these one-char annotations a bit too much for my taste :P\n\nAnyhow, do you need really a generator here? Can\u0027t this return an array?\ngenerators tend always to have way more ping-pongs in the execution and generally harder to debug.\n\n\nAlso can you add a comment? Not 100% sure what this function does",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "bc394f7c8edefb596e8c985ab7841e069e10839f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6520a2b1_63268003",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T10:14:30Z",
+      "side": 1,
+      "message": "some comment of the form \"Draw a little flag\" might help\n\nAlso not a huge deal here, but in future remember that (I think) you can use the material design font also on canvases.\nThere is one code point for each icon, see https://github.com/google/material-design-icons/blob/master/iconfont/codepoints",
+      "revId": "bc394f7c8edefb596e8c985ab7841e069e10839f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9264894_14ec2099",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T10:14:30Z",
+      "side": 1,
+      "message": "could we also draw in some small font (6px or similar) the first line of the note (maybe up to 16 chars or similar) ?",
+      "revId": "bc394f7c8edefb596e8c985ab7841e069e10839f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5815e1e1_66cbe043",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T10:14:30Z",
+      "side": 1,
+      "message": "FYI this time seems completely off. I added a note at time 7 but says 82.\nI think this is the usual \"the trace doesn\u0027t really start at T\u003d0\".\nFor now I think you need to subtract traceTime.start, but we start doing that in too many places so we should fix it.\nMaybe we should do something in the trace processor, add it to the \"drama\" section.",
+      "revId": "bc394f7c8edefb596e8c985ab7841e069e10839f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
