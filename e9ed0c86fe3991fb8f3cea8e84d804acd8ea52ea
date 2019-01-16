@@ -22,6 +22,30 @@
       "revId": "e9ed0c86fe3991fb8f3cea8e84d804acd8ea52ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cb983f7_daec2749",
+        "filename": "ui/src/tracks/cpu_freq/common.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-01-16T14:07:28Z",
+      "side": 1,
+      "message": "The cpu values we get are in kHz actually, so this was a good reminder.",
+      "parentUuid": "4562647d_5778e885",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "e9ed0c86fe3991fb8f3cea8e84d804acd8ea52ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
