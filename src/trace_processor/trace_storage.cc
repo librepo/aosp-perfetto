@@ -26,7 +26,12 @@ TraceStorage::TraceStorage() {
   unique_processes_.emplace_back(0);
   unique_threads_.emplace_back(0);
 
-  // Reserve string ID 0 for the empty string.
+  // StringId == 0 represents a SQL NULL value. Choose a string value which
+  // should not appear in traces & ensure if it is ever user-visible, it is
+  // clear that there is a bug.
+  InternString("<[Seeing this is a bug]>");
+
+  // Reserve StringId == 1 for the empty string.
   InternString("");
 }
 
