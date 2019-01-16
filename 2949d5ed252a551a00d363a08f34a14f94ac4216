@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "629ba52b_5e8c0926",
+        "filename": "ui/src/tracks/cpu_freq/common.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-16T14:23:23Z",
+      "side": 1,
+      "message": "I think this doesn\u0027t need to be float. Floats can have lot of surprises when you do math. We use them for 64 because there is no other option (there is no uint64array), but otherwise I\u0027d use uint32.",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "2949d5ed252a551a00d363a08f34a14f94ac4216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
