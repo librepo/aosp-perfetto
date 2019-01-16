@@ -22,6 +22,30 @@
       "revId": "4c18589dd2ec21238a2ad2f409fdd4c4ab44c682",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06b2f8a1_42ac312f",
+        "filename": "include/perfetto/base/android_task_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-01-16T11:35:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "256a1169_999f6c97",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "4c18589dd2ec21238a2ad2f409fdd4c4ab44c682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
