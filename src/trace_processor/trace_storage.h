@@ -44,6 +44,7 @@ using UniqueTid = uint32_t;
 
 // StringId is an offset into |string_pool_|.
 using StringId = uint32_t;
+constexpr StringId kNullStringId = 0;
 
 // Identifiers for all the tables in the database.
 enum TableId : uint8_t {
@@ -57,7 +58,6 @@ enum TableId : uint8_t {
 // The top 8 bits are set to the TableId and the bottom 32 to the row of the
 // table.
 using RowId = int64_t;
-
 static const RowId kInvalidRowId = 0;
 
 enum RefType {
@@ -86,7 +86,7 @@ class TraceStorage {
     explicit Process(uint32_t p) : pid(p) {}
     int64_t start_ns = 0;
     int64_t end_ns = 0;
-    StringId name_id = 0;
+    StringId name_id = kNullStringId;
     uint32_t pid = 0;
   };
 
@@ -95,7 +95,7 @@ class TraceStorage {
     explicit Thread(uint32_t t) : tid(t) {}
     int64_t start_ns = 0;
     int64_t end_ns = 0;
-    StringId name_id = 0;
+    StringId name_id = kNullStringId;
     base::Optional<UniquePid> upid;
     uint32_t tid = 0;
   };
