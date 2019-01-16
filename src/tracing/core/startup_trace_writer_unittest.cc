@@ -17,6 +17,7 @@
 #include "perfetto/tracing/core/startup_trace_writer.h"
 
 #include "gtest/gtest.h"
+#include "perfetto/tracing/core/startup_trace_writer_registry.h"
 #include "perfetto/tracing/core/tracing_service.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/tracing/core/shared_memory_arbiter_impl.h"
@@ -27,7 +28,6 @@
 #include "perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto {
-namespace {
 
 class StartupTraceWriterTest : public AlignedBufferTest {
  public:
@@ -71,9 +71,8 @@ class StartupTraceWriterTest : public AlignedBufferTest {
         // Should only see new chunks with IDs larger than the previous read
         // since our reads and writes are serialized.
         ChunkID chunk_id = chunk.header()->chunk_id.load();
-        if (last_read_max_chunk_id_ != 0) {
+        if (last_read_max_chunk_id_ != 0)
           EXPECT_LT(last_read_max_chunk_id_, chunk_id);
-        }
         current_max_chunk_id = std::max(current_max_chunk_id, chunk_id);
 
         auto packets_header = chunk.header()->packets.load();
@@ -90,6 +89,24 @@ class StartupTraceWriterTest : public AlignedBufferTest {
     EXPECT_EQ(expected_count, packets_count);
   }
 
+  size_t GetUnboundWriterCount(
+      const StartupTraceWriterRegistry& registry) const {
+    return registry.unbound_writers_.size();
+  }
+
+  size_t GetBindingRegistriesCount(
+      const SharedMemoryArbiterImpl& arbiter) const {
+    return arbiter.binding_startup_trace_writer_registries_.size();
+  }
+
+  size_t GetUnboundWriterCount(const SharedMemoryArbiterImpl& arbiter) const {
+    size_t count = 0u;
+    for (const auto& reg : arbiter.binding_startup_trace_writer_registries_) {
+      count += reg->unbound_writers_.size();
+    }
+    return count;
+  }
+
   FakeProducerEndpoint fake_producer_endpoint_;
   std::unique_ptr<base::TestTaskRunner> task_runner_;
   std::unique_ptr<SharedMemoryArbiterImpl> arbiter_;
@@ -97,6 +114,8 @@ class StartupTraceWriterTest : public AlignedBufferTest {
 
   ChunkID last_read_max_chunk_id_ = 0;
 };
+
+namespace {
 
 size_t const kPageSizes[] = {4096, 65536};
 INSTANTIATE_TEST_CASE_P(PageSize,
@@ -109,7 +128,7 @@ TEST_P(StartupTraceWriterTest, CreateUnboundAndBind) {
 
   // Bind it right away without having written any data before.
   const BufferID kBufId = 42;
-  EXPECT_TRUE(arbiter_->BindStartupTraceWriter(writer.get(), kBufId));
+  EXPECT_TRUE(writer->BindToArbiter(arbiter_.get(), kBufId));
 
   const size_t kNumPackets = 32;
   WritePackets(writer.get(), kNumPackets);
@@ -156,7 +175,7 @@ TEST_P(StartupTraceWriterTest, WriteWhileUnboundAndBind) {
   // Binding the writer should cause the previously written packets to be
   // written to the SMB and committed.
   const BufferID kBufId = 42;
-  EXPECT_TRUE(arbiter_->BindStartupTraceWriter(writer.get(), kBufId));
+  EXPECT_TRUE(writer->BindToArbiter(arbiter_.get(), kBufId));
 
   VerifyPacketCount(kNumPackets);
 
@@ -184,7 +203,7 @@ TEST_P(StartupTraceWriterTest, WriteMultipleChunksWhileUnboundAndBind) {
   // Binding the writer should cause the previously written packets to be
   // written to the SMB and committed.
   const BufferID kBufId = 42;
-  EXPECT_TRUE(arbiter_->BindStartupTraceWriter(writer.get(), kBufId));
+  EXPECT_TRUE(writer->BindToArbiter(arbiter_.get(), kBufId));
 
   VerifyPacketCount(kNumPackets + 1);
 
@@ -203,16 +222,51 @@ TEST_P(StartupTraceWriterTest, BindingWhileWritingFails) {
 
   const BufferID kBufId = 42;
   {
-    // Begin a write by opening a TracePacket
+    // Begin a write by opening a TracePacket.
     auto packet = writer->NewTracePacket();
 
     // Binding while writing should fail.
-    EXPECT_FALSE(arbiter_->BindStartupTraceWriter(writer.get(), kBufId));
+    EXPECT_FALSE(writer->BindToArbiter(arbiter_.get(), kBufId));
   }
 
   // Packet was completed, so binding should work now and emit the packet.
-  EXPECT_TRUE(arbiter_->BindStartupTraceWriter(writer.get(), kBufId));
+  EXPECT_TRUE(writer->BindToArbiter(arbiter_.get(), kBufId));
   VerifyPacketCount(1);
+}
+
+TEST_P(StartupTraceWriterTest, CreateAndBindViaRegistry) {
+  std::unique_ptr<StartupTraceWriterRegistry> registry(
+      new StartupTraceWriterRegistry());
+
+  // Create unbound writers.
+  auto writer1 = registry->CreateUnboundTraceWriter();
+  auto writer2 = registry->CreateUnboundTraceWriter();
+
+  EXPECT_EQ(2u, GetUnboundWriterCount(*registry));
+
+  {
+    // Begin a write by opening a TracePacket on |writer1|.
+    auto packet = writer1->NewTracePacket();
+
+    // Binding |writer1| writing should fail, but |writer2| should be bound.
+    const BufferID kBufId = 42;
+    arbiter_->BindStartupTraceWriterRegistry(std::move(registry), kBufId);
+    EXPECT_EQ(1u, GetUnboundWriterCount(*arbiter_));
+  }
+
+  // Wait for |writer1| to be bound and the registry to be deleted.
+  auto checkpoint_name = "all_bound";
+  auto all_bound = task_runner_->CreateCheckpoint(checkpoint_name);
+  std::function<void()> task;
+  task = [&task, &all_bound, this]() {
+    if (!GetBindingRegistriesCount(*arbiter_)) {
+      all_bound();
+      return;
+    }
+    task_runner_->PostDelayedTask(task, 1);
+  };
+  task_runner_->PostDelayedTask(task, 1);
+  task_runner_->RunUntilCheckpoint(checkpoint_name);
 }
 
 }  // namespace

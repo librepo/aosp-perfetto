@@ -19,6 +19,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/trace/trace_packet.pbzero.h"
 #include "perfetto/tracing/core/shared_memory_abi.h"
+#include "perfetto/tracing/core/startup_trace_writer_registry.h"
 #include "src/tracing/core/patch_list.h"
 #include "src/tracing/core/shared_memory_arbiter_impl.h"
 
@@ -108,7 +109,11 @@ StartupTraceWriter::StartupTraceWriter(
     std::unique_ptr<TraceWriter> trace_writer)
     : was_bound_(true), trace_writer_(std::move(trace_writer)) {}
 
-StartupTraceWriter::~StartupTraceWriter() = default;
+StartupTraceWriter::~StartupTraceWriter() {
+  std::lock_guard<std::mutex> lock(lock_);
+  if (registry_)
+    registry_->OnStartupTraceWriterDestroyed(this);
+}
 
 bool StartupTraceWriter::BindToArbiter(SharedMemoryArbiterImpl* arbiter,
                                        BufferID target_buffer) {
