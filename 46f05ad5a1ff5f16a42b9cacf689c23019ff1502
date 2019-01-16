@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3e1e988_29a6414e",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-16T18:07:21Z",
+      "side": 1,
+      "message": "optional: inline if it\u0027s this simple?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 8
+      },
+      "revId": "46f05ad5a1ff5f16a42b9cacf689c23019ff1502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
