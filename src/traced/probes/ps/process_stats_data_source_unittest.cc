@@ -126,7 +126,7 @@ TEST_F(ProcessStatsDataSourceTest, DontRescanCachedPIDsAndTIDs) {
   }
 }
 
-TEST_F(ProcessStatsDataSourceTest, MemCounters) {
+TEST_F(ProcessStatsDataSourceTest, ProcessStats) {
   DataSourceConfig cfg;
   cfg.mutable_process_stats_config()->set_proc_stats_poll_ms(1);
   *(cfg.mutable_process_stats_config()->add_quirks()) =
@@ -153,6 +153,11 @@ TEST_F(ProcessStatsDataSourceTest, MemCounters) {
   const int kNumIters = 4;
   int iter = 0;
   for (int pid : kPids) {
+    EXPECT_CALL(*data_source, ReadProcPidFile(pid, "oom_score_adj"))
+        .WillRepeatedly(Invoke([checkpoint](int32_t p, const std::string&) {
+          return std::to_string(p);
+        }));
+
     EXPECT_CALL(*data_source, ReadProcPidFile(pid, "status"))
         .WillRepeatedly(Invoke([checkpoint, kPids, &iter](int32_t p,
                                                           const std::string&) {
@@ -176,12 +181,13 @@ TEST_F(ProcessStatsDataSourceTest, MemCounters) {
   ASSERT_TRUE(packet);
   ASSERT_TRUE(packet->has_process_stats());
   const auto& ps_stats = packet->process_stats();
-  ASSERT_EQ(ps_stats.mem_counters_size(), kNumIters * base::ArraySize(kPids));
+  ASSERT_EQ(ps_stats.processes_size(), kNumIters * base::ArraySize(kPids));
   iter = 0;
-  for (const auto& proc_counters : ps_stats.mem_counters()) {
+  for (const auto& proc_counters : ps_stats.processes()) {
     int32_t pid = proc_counters.pid();
     ASSERT_EQ(proc_counters.vm_size_kb(), pid * 100 + iter * 10 + 1);
     ASSERT_EQ(proc_counters.vm_rss_kb(), pid * 100 + iter * 10 + 2);
+    ASSERT_EQ(proc_counters.oom_score_adj(), pid);
     if (pid == kPids[base::ArraySize(kPids) - 1])
       iter++;
   }
