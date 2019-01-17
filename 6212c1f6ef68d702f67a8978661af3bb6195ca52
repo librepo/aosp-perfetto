@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51fea108_549763d1",
+        "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-17T18:14:17Z",
+      "side": 1,
+      "message": "nit: The unique_ptr makes this fairly obvious :)",
+      "range": {
+        "startLine": 60,
+        "startChar": 34,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "6212c1f6ef68d702f67a8978661af3bb6195ca52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f598c6_ec470431",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-17T18:14:17Z",
+      "side": 1,
+      "message": "Should this PostTask be in StartupTraceWriterRegistry since the deadlock is there too?",
+      "range": {
+        "startLine": 289,
+        "startChar": 68,
+        "endLine": 289,
+        "endChar": 79
+      },
+      "revId": "6212c1f6ef68d702f67a8978661af3bb6195ca52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d695e75_044170cd",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-17T18:14:17Z",
+      "side": 1,
+      "message": "bikeshed-nit: This works but how about startup_trace_writer_registries_to_be_bound_?",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 46
+      },
+      "revId": "6212c1f6ef68d702f67a8978661af3bb6195ca52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f235bb10_188e8407",
+        "filename": "src/tracing/core/startup_trace_writer_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-17T18:14:17Z",
+      "side": 1,
+      "message": "Something that we can definitely do later, but if we expect production code to care about when the binding completes we could add a callback here -- which would also make testing easier.",
+      "range": {
+        "startLine": 302,
+        "startChar": 14,
+        "endLine": 302,
+        "endChar": 44
+      },
+      "revId": "6212c1f6ef68d702f67a8978661af3bb6195ca52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
