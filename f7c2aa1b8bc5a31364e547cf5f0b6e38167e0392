@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46671682_658971d4",
+        "filename": "src/trace_processor/ftrace_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T13:44:58Z",
+      "side": 1,
+      "message": "output.size() - 1?",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "f7c2aa1b8bc5a31364e547cf5f0b6e38167e0392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e805bc44_890d43be",
+        "filename": "src/trace_processor/ftrace_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T13:44:58Z",
+      "side": 1,
+      "message": "String seems a bit confusing when seen without the namespace.\nsomething like TaskStateStr or similar maybe?",
+      "revId": "f7c2aa1b8bc5a31364e547cf5f0b6e38167e0392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11ca1932_053add52",
+        "filename": "src/trace_processor/ftrace_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T13:44:58Z",
+      "side": 1,
+      "message": "\u003d 0",
+      "revId": "f7c2aa1b8bc5a31364e547cf5f0b6e38167e0392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

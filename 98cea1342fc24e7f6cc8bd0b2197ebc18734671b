@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0931da6a_a050d392",
+        "filename": "src/trace_processor/ftrace_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T13:44:58Z",
+      "side": 1,
+      "message": "1) why this is not just a ctor?\n2) why all these or operations? why this is not just state_(raw_state | kValid) ?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "98cea1342fc24e7f6cc8bd0b2197ebc18734671b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28c7ae0_029bb155",
+        "filename": "src/trace_processor/ftrace_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T13:44:58Z",
+      "side": 1,
+      "message": "why this is not in the enum,?",
+      "revId": "98cea1342fc24e7f6cc8bd0b2197ebc18734671b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c358a4dc_25d93f0e",
+        "filename": "src/trace_processor/ftrace_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T13:44:58Z",
+      "side": 1,
+      "message": "this is not a mask, so just kValid.\nI\u0027d also put in the enum for consistency",
+      "revId": "98cea1342fc24e7f6cc8bd0b2197ebc18734671b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
