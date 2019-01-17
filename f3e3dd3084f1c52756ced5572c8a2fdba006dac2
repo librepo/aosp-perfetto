@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "838652fa_c38ea547",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T12:46:15Z",
+      "side": 1,
+      "message": "why this attribute unused? why this is not in the #if block?",
+      "revId": "f3e3dd3084f1c52756ced5572c8a2fdba006dac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89096192_de67305a",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T12:46:15Z",
+      "side": 1,
+      "message": "honestly this is really unreadable. can\u0027t you call strrchr? or std::rfind?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "f3e3dd3084f1c52756ced5572c8a2fdba006dac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "485b2142_8ad3e67a",
         "filename": "src/profiling/memory/proc_utils.cc",
         "patchSetId": 9
@@ -85,6 +125,30 @@
       "side": 1,
       "message": "Sorry, I do  not follow.\n\nFindChar is just a reimplementation of memrchr with easier types for implementation, and then memrchr calls that (on OSX) and on other platforms it is unused (but compiled, to make it harder to bitrot).\n\nIf the memrchr definition is above FindChar, it won\u0027t see that. FindChar does not use memrchr.",
       "parentUuid": "39f7f5c8_aca2b011",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "f3e3dd3084f1c52756ced5572c8a2fdba006dac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8fdba99_78c63148",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T12:46:15Z",
+      "side": 1,
+      "message": "Sorry, nvm, I read the memchr() in FindChar as memrchr()",
+      "parentUuid": "c0d6ec49_e43cac6b",
       "range": {
         "startLine": 49,
         "startChar": 0,
