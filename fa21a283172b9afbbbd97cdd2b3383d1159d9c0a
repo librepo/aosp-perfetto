@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fedee419_793f079e",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T19:16:25Z",
+      "side": 1,
+      "message": "hmm not sure I follow this part, why do we max here ? I thought we want to get ftrace packets with their real timestamp, not latest",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 0
+      },
+      "revId": "fa21a283172b9afbbbd97cdd2b3383d1159d9c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
