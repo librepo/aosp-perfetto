@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36a80803_30ffe1c9",
+        "filename": "ui/src/frontend/colorizer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-01-17T11:40:01Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "bfcc066256607f38ef340182887320981fdaf0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3f1fc4d_f7365035",
+        "filename": "ui/src/frontend/colorizer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-01-17T11:40:01Z",
+      "side": 1,
+      "message": "Are we just arbitrarily saying undefined threads are orange? Won\u0027t this clash with threads that also hash to this?",
+      "revId": "bfcc066256607f38ef340182887320981fdaf0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e6324b_930bbe54",
+        "filename": "ui/src/frontend/colorizer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-01-17T11:40:01Z",
+      "side": 1,
+      "message": "There is 18 colours in the palette so shouldn\u0027t this be 17?",
+      "revId": "bfcc066256607f38ef340182887320981fdaf0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
