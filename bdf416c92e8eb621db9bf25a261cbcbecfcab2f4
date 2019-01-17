@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "792e57f2_d539c2fc",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T12:06:01Z",
+      "side": 1,
+      "message": "what if val is nullptr? I strcmp behavior is undefined if any argument is null, IIRC.",
+      "revId": "bdf416c92e8eb621db9bf25a261cbcbecfcab2f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b79869_239f7f63",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T12:06:01Z",
+      "side": 1,
+      "message": "shouldn\u0027t this b e true if both str and val are null?",
+      "range": {
+        "startLine": 180,
+        "startChar": 14,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "bdf416c92e8eb621db9bf25a261cbcbecfcab2f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f24583d_28b875a1",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T12:06:01Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be true if str \u003d\u003d null but val !\u003d null?",
+      "range": {
+        "startLine": 185,
+        "startChar": 15,
+        "endLine": 185,
+        "endChar": 29
+      },
+      "revId": "bdf416c92e8eb621db9bf25a261cbcbecfcab2f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
