@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b0ff952_658046ca",
+        "filename": "src/trace_processor/ftrace_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T14:40:24Z",
+      "side": 1,
+      "message": "just inline them. This class might be used very frequently and the ctors are trivial",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "6bfd0fb45c8c3ebef22cefc2435e9da1d7369d0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6609367_f0688115",
+        "filename": "src/trace_processor/ftrace_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T14:40:24Z",
+      "side": 1,
+      "message": "is_valid()",
+      "revId": "6bfd0fb45c8c3ebef22cefc2435e9da1d7369d0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5009d114_61be152e",
+        "filename": "src/trace_processor/ftrace_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T14:40:24Z",
+      "side": 1,
+      "message": "is_runnable",
+      "revId": "6bfd0fb45c8c3ebef22cefc2435e9da1d7369d0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ac4435_735164b1",
+        "filename": "src/trace_processor/ftrace_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T14:40:24Z",
+      "side": 1,
+      "message": "is_kernel_preempt",
+      "revId": "6bfd0fb45c8c3ebef22cefc2435e9da1d7369d0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
