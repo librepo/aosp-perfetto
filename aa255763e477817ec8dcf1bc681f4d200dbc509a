@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54b9f36d_5d405544",
+        "filename": "src/trace_processor/storage_columns.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T11:49:30Z",
+      "side": 1,
+      "message": "hm this could be simplified if the string pool was different.\nThe main issue is that the string pool is a deque of std::string (which makes it a heap storm also).\n\nIf the string pool was:\n- a deque\u003cStringView\u003e\n- a linear vector of bytes where we keep appending\n\nand assume that deque[kNullStringId] \u003d nullptr.\n\nYou could just do:\n\nStringView f_idx \u003d (*deque_)[f];\nStringView s_idx \u003d (*deque_)[s];\nreturn sqlite_utils::CompareValuesDesc(a, b);\n\ninstead of having to deal with nullptr all over the places.\n\nWhich reminds me, I had a CL where I was doing that, I should probably resume it",
+      "revId": "aa255763e477817ec8dcf1bc681f4d200dbc509a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb25281_775e0e64",
+        "filename": "src/trace_processor/string_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T11:49:30Z",
+      "side": 1,
+      "message": "This is a recurring pattern. I think what we should do is a helper function\n\nsqlite_utils::StringResult(StringView, context*) which does precisely this internally",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 7
+      },
+      "revId": "aa255763e477817ec8dcf1bc681f4d200dbc509a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
