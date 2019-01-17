@@ -19,6 +19,7 @@
 
 #include <memory>
 #include <mutex>
+#include <set>
 #include <vector>
 
 #include "perfetto/base/export.h"
@@ -33,6 +34,7 @@
 namespace perfetto {
 
 class SharedMemoryArbiterImpl;
+class StartupTraceWriterRegistry;
 
 namespace protos {
 namespace pbzero {
@@ -96,7 +98,8 @@ class PERFETTO_EXPORT StartupTraceWriter
   // be directly written into the SMB via a newly obtained TraceWriter from the
   // arbiter.
   //
-  // Will fail and return |false| if a concurrent write is in progress.
+  // Will fail and return |false| if a concurrent write is in progress. Returns
+  // |true| if successfully bound and should then not be called again.
   bool BindToArbiter(SharedMemoryArbiterImpl*,
                      BufferID target_buffer) PERFETTO_WARN_UNUSED_RESULT;
 
@@ -116,11 +119,20 @@ class PERFETTO_EXPORT StartupTraceWriter
   size_t used_buffer_size();
 
  private:
+  friend class StartupTraceWriterRegistry;
+
   // protozero::MessageHandleBase::FinalizationListener implementation.
   void OnMessageFinalized(protozero::Message* message) override;
 
   void OnTracePacketCompleted();
   ChunkID CommitLocalBufferChunks(SharedMemoryArbiterImpl*, WriterID, BufferID);
+
+  // Called by StartupTraceWriterRegistry. The registry is notified upon
+  // destruction of the writer.
+  void set_registry(StartupTraceWriterRegistry* registry) {
+    std::lock_guard<std::mutex> lock(lock_);
+    registry_ = registry;
+  }
 
   PERFETTO_THREAD_CHECKER(writer_thread_checker_)
 
@@ -141,7 +153,6 @@ class PERFETTO_EXPORT StartupTraceWriter
   std::unique_ptr<protozero::ScatteredStreamWriter> memory_stream_writer_;
 
   std::vector<uint32_t> packet_sizes_;
-  size_t total_payload_size = 0;
 
   // Whether the writer thread is currently writing a TracePacket.
   bool write_in_progress_ = false;
@@ -150,6 +161,8 @@ class PERFETTO_EXPORT StartupTraceWriter
   // to |nullptr| once bound. Owned by this class, TracePacketHandle has just a
   // pointer to it.
   std::unique_ptr<protos::pbzero::TracePacket> cur_packet_;
+
+  StartupTraceWriterRegistry* registry_ = nullptr;
 };
 
 }  // namespace perfetto
