@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2dd74512_56b32490",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T09:15:40Z",
+      "side": 1,
+      "message": "can you plz add a comment saying\n\n# The config that all targets in the perfetto codebase\n# inherit by virtue of having explicit deps on\n# //gn:default_deps. This config is NOT propagated up \n# to embedders that depend on perfetto (e.g. chrome). \n# public_config (see below) is used for that.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 6
+      },
+      "revId": "432e0d8ba108722214a60e43860ab405b938739d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18dd0993_19119c80",
         "filename": "include/perfetto/base/logging.h",
         "patchSetId": 3
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "Resolved.",
       "parentUuid": "18dd0993_19119c80",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 19
+      },
+      "revId": "432e0d8ba108722214a60e43860ab405b938739d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eea1e530_305fab9e",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T09:15:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b1733b58_31c9dabc",
       "range": {
         "startLine": 142,
         "startChar": 6,
