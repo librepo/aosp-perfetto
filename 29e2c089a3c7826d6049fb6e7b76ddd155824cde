@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5c4a288_e3f6a062",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T18:23:02Z",
+      "side": 1,
+      "message": "add DCHECK(!cur_ps_stats_process_)",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 17
+      },
+      "revId": "29e2c089a3c7826d6049fb6e7b76ddd155824cde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bce015ca_51fb46f6",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T18:23:02Z",
+      "side": 1,
+      "message": "this is overkill, it\u0027s a one line function, just clear  cur_ps_stats_process_ \u003d nullptr in the callside (And remember to remove the declaration in the header file).\nWrapping that into a function doesn\u0027t buy anything and just adds one extra hopping layer that hurts readability",
+      "revId": "29e2c089a3c7826d6049fb6e7b76ddd155824cde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b2ada92_27810e7b",
+        "filename": "src/traced/probes/ps/process_stats_data_source_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T18:23:02Z",
+      "side": 1,
+      "message": "maybe * 100, so we can check it\u0027s not accidentally the pid?\nalso s/p/pid/",
+      "range": {
+        "startLine": 172,
+        "startChar": 36,
+        "endLine": 172,
+        "endChar": 37
+      },
+      "revId": "29e2c089a3c7826d6049fb6e7b76ddd155824cde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
