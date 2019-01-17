@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "b37301d6_7671efb7",
+        "filename": "ui/src/frontend/colorizer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T12:00:12Z",
+      "side": 1,
+      "message": "was supposed to be gray, but I guess then I reshuffled colors",
+      "parentUuid": "e3f1fc4d_f7365035",
+      "revId": "bfcc066256607f38ef340182887320981fdaf0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41e6324b_930bbe54",
         "filename": "ui/src/frontend/colorizer.ts",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2019-01-17T11:40:01Z",
       "side": 1,
       "message": "There is 18 colours in the palette so shouldn\u0027t this be 17?",
+      "revId": "bfcc066256607f38ef340182887320981fdaf0c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf85cb5_9d1f7508",
+        "filename": "ui/src/frontend/colorizer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T12:00:12Z",
+      "side": 1,
+      "message": "yeah somehow we got out of sync.\nAlso maybe we should rule out gray from the table.\n\nI am sorry this color palette stuff is my fault, I was too annoyed by the previous colors.\nFine for now I guess, we need to hire somebody with a PhD on color theory.",
+      "parentUuid": "41e6324b_930bbe54",
       "revId": "bfcc066256607f38ef340182887320981fdaf0c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
