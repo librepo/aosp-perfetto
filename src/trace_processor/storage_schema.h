@@ -58,10 +58,13 @@ class StorageSchema {
       return *this;
     }
 
+    // Callers of this function should ensure that the index 0 in |ids| is only
+    // used to represent NULL. string_map[0] will NOT be looked up - it will
+    // be ignored.
     template <class Id>
     Builder& AddStringColumn(std::string column_name,
                              const std::deque<Id>* ids,
-                             const std::deque<std::string>* string_map) {
+                             const std::deque<const char*>* string_map) {
       columns_.emplace_back(new StringColumn<Id>(column_name, ids, string_map));
       return *this;
     }
