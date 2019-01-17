@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f160f0ec_b7e4ea4b",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-17T13:13:50Z",
+      "side": 1,
+      "message": "So it gets compiled on non OS X, so it\u0027s less likely to break.",
+      "parentUuid": "838652fa_c38ea547",
+      "revId": "f3e3dd3084f1c52756ced5572c8a2fdba006dac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89096192_de67305a",
         "filename": "src/profiling/memory/proc_utils.cc",
         "patchSetId": 9
@@ -39,6 +57,30 @@
       "revId": "f3e3dd3084f1c52756ced5572c8a2fdba006dac2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deccdf0c_44f72b74",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-17T13:13:50Z",
+      "side": 1,
+      "message": "Sorry for submitting early, see aosp/875344",
+      "parentUuid": "89096192_de67305a",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "f3e3dd3084f1c52756ced5572c8a2fdba006dac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -158,6 +200,30 @@
       "revId": "f3e3dd3084f1c52756ced5572c8a2fdba006dac2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eaa8030_1a2e1cfe",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-17T13:13:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b8fdba99_78c63148",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "f3e3dd3084f1c52756ced5572c8a2fdba006dac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
