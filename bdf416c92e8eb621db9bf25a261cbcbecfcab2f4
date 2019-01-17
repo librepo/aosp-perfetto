@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "531f8d50_a6b4777d",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-17T13:05:06Z",
+      "side": 1,
+      "message": "As long as op !\u003d SQLITE_INDEX_CONSTRAINT_ISNULL and op !\u003d SQLITE_INDEX_CONSTRAINT_ISNOTNULL, val can never be null.\n\nAdded a check for this.",
+      "parentUuid": "792e57f2_d539c2fc",
+      "revId": "bdf416c92e8eb621db9bf25a261cbcbecfcab2f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4b79869_239f7f63",
         "filename": "src/trace_processor/sqlite_utils.h",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8bdd0777_e855849d",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-17T13:05:06Z",
+      "side": 1,
+      "message": "Added a check for this.",
+      "parentUuid": "a4b79869_239f7f63",
+      "range": {
+        "startLine": 180,
+        "startChar": 14,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "bdf416c92e8eb621db9bf25a261cbcbecfcab2f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f24583d_28b875a1",
         "filename": "src/trace_processor/sqlite_utils.h",
         "patchSetId": 2
@@ -62,6 +104,30 @@
       "revId": "bdf416c92e8eb621db9bf25a261cbcbecfcab2f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1b8b61e_eef02b4c",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-17T13:05:06Z",
+      "side": 1,
+      "message": "Added a check for this.",
+      "parentUuid": "5f24583d_28b875a1",
+      "range": {
+        "startLine": 185,
+        "startChar": 15,
+        "endLine": 185,
+        "endChar": 29
+      },
+      "revId": "bdf416c92e8eb621db9bf25a261cbcbecfcab2f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
