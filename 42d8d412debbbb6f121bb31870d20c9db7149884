@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f0ac192_aee4b7ee",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-17T13:34:25Z",
+      "side": 1,
+      "message": "you have one function that is called only in one place (below) and is wrapped in a weird attribute(unused).\n\nThat\u0027s the sort of code that when future ourselves will read in few month will lead to the reaction \"but why?\"\n\nIMO the risk that this 4 line function breaks on mask is so low that is not worth the trouble and the question that raises while reading the code.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "42d8d412debbbb6f121bb31870d20c9db7149884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
