@@ -70,6 +70,30 @@
       "revId": "f3e3dd3084f1c52756ced5572c8a2fdba006dac2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0d6ec49_e43cac6b",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-17T12:22:56Z",
+      "side": 1,
+      "message": "Sorry, I do  not follow.\n\nFindChar is just a reimplementation of memrchr with easier types for implementation, and then memrchr calls that (on OSX) and on other platforms it is unused (but compiled, to make it harder to bitrot).\n\nIf the memrchr definition is above FindChar, it won\u0027t see that. FindChar does not use memrchr.",
+      "parentUuid": "39f7f5c8_aca2b011",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "f3e3dd3084f1c52756ced5572c8a2fdba006dac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
