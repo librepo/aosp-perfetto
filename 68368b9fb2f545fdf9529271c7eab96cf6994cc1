@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97acee2d_946d1d12",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-01-18T02:46:51Z",
+      "side": 1,
+      "message": "prctl(PR_GET_DUMPABLE) will never fail. The error checking can be deleted.",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 42
+      },
+      "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05cfcc70_86e80502",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-01-18T02:46:51Z",
+      "side": 1,
+      "message": "The only documented failure of PR_SET_DUMPABLE is EINVAL, which can only occur if \"1\" is invalid (which it isn\u0027t).\n\nThis call won\u0027t fail. You should just write it as:\n\n  prctl(PR_SET_DUMPABLE, 1);\n\nwithout all the error checking.",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 0
+      },
+      "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fb8cddb_ba5fe9d3",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-01-18T02:46:51Z",
+      "side": 1,
+      "message": "O_RDONLY | O_CLOEXEC\n\nto avoid leaking this FD to child exec\u0027d processes.",
+      "range": {
+        "startLine": 220,
+        "startChar": 58,
+        "endLine": 220,
+        "endChar": 66
+      },
+      "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9947f016_bb3ccfbc",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-01-18T02:46:51Z",
+      "side": 1,
+      "message": "O_RDONLY | O_CLOEXEC",
+      "range": {
+        "startLine": 225,
+        "startChar": 56,
+        "endLine": 225,
+        "endChar": 64
+      },
+      "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c544a7_cce946c9",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-01-18T02:46:51Z",
+      "side": 1,
+      "message": "error checking isn\u0027t necessary.\n\njust:\n\n  prctl(PR_SET_DUMPABLE, orig_dumpable);\n\nwhich will restore the dumpable flag to whatever it was before.",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 0
+      },
+      "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
