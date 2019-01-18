@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9eea4bdc_833e274a",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-18T03:15:20Z",
+      "side": 1,
+      "message": "Checked kernel sources (also for set), agreed that these prctls shouldn\u0027t fail. And while there\u0027s an argument for that not being guaranteed in the future kernel/libc releases, it\u0027s both highly unlikely and we\u0027ll notice anyway. Trimmed the error handlng. Still eliding the setting if we\u0027re already in a dumpable process though - no point to modify it then.",
+      "parentUuid": "97acee2d_946d1d12",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 42
+      },
+      "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05cfcc70_86e80502",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afce96e4_9d0ae19c",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-18T03:15:20Z",
+      "side": 1,
+      "message": "Done (keeping it conditional though), see above comment.",
+      "parentUuid": "05cfcc70_86e80502",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 0
+      },
+      "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6b3091eb_b19b34e7",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-18T03:15:20Z",
+      "side": 1,
+      "message": "ScopedFile\u0027s constructor OR\u0027s in the cloexec:\nhttps://android.git.corp.google.com/platform/external/perfetto/+/db19ae81da41cb8c5c085d9bc7ffa2e9e4482d58/include/perfetto/base/scoped_file.h#93\n\nSo already done.",
+      "parentUuid": "0fb8cddb_ba5fe9d3",
+      "range": {
+        "startLine": 220,
+        "startChar": 58,
+        "endLine": 220,
+        "endChar": 66
+      },
+      "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9947f016_bb3ccfbc",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "74a5ae9e_3fe8eb2f",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-18T03:15:20Z",
+      "side": 1,
+      "message": "See above, ScopedFile adds cloexec.",
+      "parentUuid": "9947f016_bb3ccfbc",
+      "range": {
+        "startLine": 225,
+        "startChar": 56,
+        "endLine": 225,
+        "endChar": 64
+      },
+      "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5c544a7_cce946c9",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13024e0e_6c68fc50",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-18T03:15:20Z",
+      "side": 1,
+      "message": "Done (keeping it conditional though), see above comment.",
+      "parentUuid": "a5c544a7_cce946c9",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 0
+      },
+      "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
