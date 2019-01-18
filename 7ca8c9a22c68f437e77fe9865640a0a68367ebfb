@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77e969fc_7e8cfc64",
+        "filename": "src/protozero/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-01-18T00:49:12Z",
+      "side": 1,
+      "message": "Why is this here, out of curiosity?",
+      "revId": "7ca8c9a22c68f437e77fe9865640a0a68367ebfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
