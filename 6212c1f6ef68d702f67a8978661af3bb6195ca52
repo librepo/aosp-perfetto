@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "400ef364_9146398a",
+        "filename": "include/perfetto/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-18T08:53:50Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "51fea108_549763d1",
+      "range": {
+        "startLine": 60,
+        "startChar": 34,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "6212c1f6ef68d702f67a8978661af3bb6195ca52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04f598c6_ec470431",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "6212c1f6ef68d702f67a8978661af3bb6195ca52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea0dded0_a0bee793",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-18T08:53:50Z",
+      "side": 1,
+      "message": "Moved it.",
+      "parentUuid": "04f598c6_ec470431",
+      "range": {
+        "startLine": 289,
+        "startChar": 68,
+        "endLine": 289,
+        "endChar": 79
+      },
+      "revId": "6212c1f6ef68d702f67a8978661af3bb6195ca52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "60a838a7_a3e6addf",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-18T08:53:50Z",
+      "side": 1,
+      "message": "hm, that makes it sound like we still need to call Bind() on them. Added a comment instead \u0026 renamed to startup_trace_writer_registries_.",
+      "parentUuid": "1d695e75_044170cd",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 46
+      },
+      "revId": "6212c1f6ef68d702f67a8978661af3bb6195ca52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f235bb10_188e8407",
         "filename": "src/tracing/core/startup_trace_writer_unittest.cc",
         "patchSetId": 13
@@ -82,6 +154,30 @@
       "writtenOn": "2019-01-17T18:14:17Z",
       "side": 1,
       "message": "Something that we can definitely do later, but if we expect production code to care about when the binding completes we could add a callback here -- which would also make testing easier.",
+      "range": {
+        "startLine": 302,
+        "startChar": 14,
+        "endLine": 302,
+        "endChar": 44
+      },
+      "revId": "6212c1f6ef68d702f67a8978661af3bb6195ca52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d02b3d9_45821b13",
+        "filename": "src/tracing/core/startup_trace_writer_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-18T08:53:50Z",
+      "side": 1,
+      "message": "Can\u0027t currently see a reason why the producer should care about this, so I\u0027m hesitant to add it just yet :) Shouldn\u0027t be too difficult to add later though if we need it.",
+      "parentUuid": "f235bb10_188e8407",
       "range": {
         "startLine": 302,
         "startChar": 14,
