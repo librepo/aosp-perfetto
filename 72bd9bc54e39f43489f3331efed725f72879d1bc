@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53ab339e_420ec469",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-18T16:04:54Z",
+      "side": 1,
+      "message": "nit: comment:\ne.g:\n// We have definitely not committed the free for this allocation but we may have committed the // allocation. Avoid double counting this memory if so.\n\nbut less confusing",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 60
+      },
+      "revId": "72bd9bc54e39f43489f3331efed725f72879d1bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82a8d7b0_f3e6e6cd",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-18T16:04:54Z",
+      "side": 1,
+      "message": "nit:\n// This free has been counted above in the alloc.sequence_number \u003c sequence_number branch of RecordMalloc.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 3
+      },
+      "revId": "72bd9bc54e39f43489f3331efed725f72879d1bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc583ee5_841336ff",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-18T16:04:54Z",
+      "side": 1,
+      "message": "nit: order of augments is different from RecordOperation",
+      "range": {
+        "startLine": 333,
+        "startChar": 24,
+        "endLine": 333,
+        "endChar": 65
+      },
+      "revId": "72bd9bc54e39f43489f3331efed725f72879d1bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
