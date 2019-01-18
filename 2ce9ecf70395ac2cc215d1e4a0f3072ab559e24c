@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4dc8a2a1_8887775f",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1776,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-18T17:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adbef555_6e93092c",
+      "range": {
+        "startLine": 1776,
+        "startChar": 7,
+        "endLine": 1776,
+        "endChar": 14
+      },
+      "revId": "2ce9ecf70395ac2cc215d1e4a0f3072ab559e24c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ea5f35f_905bcb6f",
         "filename": "src/traced/probes/ftrace/event_info.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "2ce9ecf70395ac2cc215d1e4a0f3072ab559e24c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75565814_6820b60b",
+        "filename": "src/traced/probes/ftrace/event_info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3521,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-18T17:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ea5f35f_905bcb6f",
+      "revId": "2ce9ecf70395ac2cc215d1e4a0f3072ab559e24c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
