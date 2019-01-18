@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95179f08_9ba36955",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-18T04:58:27Z",
+      "side": 1,
+      "message": "Merging the comments threads, please see below.",
+      "parentUuid": "4c59bf09_4a4488f2",
+      "revId": "b6b7c72acd266c73b52d703043f227a64f8200f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "423e1244_e25c236a",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-18T03:51:16Z",
       "side": 1,
       "message": "While it\u0027s not relevant today, orig_dumpable, in older kernel versions, could have been 2, not 1. If orig_dumpable was 2 (from line 209), the check here would fail to restore the value. See \"man 5 proc\" and look for /proc/sys/fs/suid_dumpable\n\nThis could also be an issue in the unlikely event that a new dumpable value is ever introduced.\n\nYou can simplify lines 224-225 to just:\n\n  prctl(PR_SET_DUMPABLE, orig_dumpable);\n\nwhich handles even the case where orig_dumpable is 2, and makes the code shorter.",
+      "revId": "b6b7c72acd266c73b52d703043f227a64f8200f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "433ef407_68bcb3c0",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-18T04:58:27Z",
+      "side": 1,
+      "message": "(coalescing responses to the three comment threads we\u0027ve ended up on)\n\nAs written, the restoring wouldn\u0027t technically fail, since we would\u0027ve never attempted to override the state in the first place (as the original SET_DUMPABLE is also behind an if (orig_dumpable\u003d\u003d0) check). I was aware of 2 still having existed in older kernels, but decided to only handle 0 since that\u0027s the only value I expected.\n\nThat said, interestingly, seems like dumpable \u003d\u003d 2 could be expected when running in ARC++, see b/79094505. As a result, Zygote has some code that tries to fix that up for others:\nhttps://android.git.corp.google.com/platform/frameworks/base/+/b576e24d73cfa869427400d117bc3e08375233f3/core/jni/com_android_internal_os_Zygote.cpp#803\n\nSo I\u0027m of the opinion of still only doing prctl\u0027s when dumpable is exactly 0, as we\u0027ll avoid these potential issues with hitting EINVAL while trying to restore a non 0||1 value. And yes, that will mean that we won\u0027t handling any potential future dumpable value additions.\n(kernel code that would reject PR_SET_DUMPABLE \u003e1:  https://elixir.bootlin.com/linux/latest/source/kernel/sys.c#L2287).",
+      "parentUuid": "423e1244_e25c236a",
       "revId": "b6b7c72acd266c73b52d703043f227a64f8200f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
