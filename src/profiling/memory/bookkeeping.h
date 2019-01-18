@@ -244,28 +244,28 @@ class HeapTracker {
                     uint64_t address,
                     uint64_t size,
                     uint64_t sequence_number);
-  void RecordFree(uint64_t address, uint64_t sequence_number);
   void Dump(pid_t pid, DumpState* dump_state);
+  void RecordFree(uint64_t address, uint64_t sequence_number) {
+    RecordOperation(address, sequence_number);
+  }
 
   uint64_t GetSizeForTesting(const std::vector<unwindstack::FrameData>& stack);
 
  private:
-  static constexpr uint64_t kNoopFree = 0;
-
+  // Sum of all the allocations for a given callstack.
   struct CallstackAllocations {
     CallstackAllocations(GlobalCallstackTrie::Node* n) : node(n) {}
+
+    uint64_t allocs = 0;
 
     uint64_t allocated = 0;
     uint64_t freed = 0;
     uint64_t allocation_count = 0;
     uint64_t free_count = 0;
 
-    GlobalCallstackTrie::Node* node;
+    GlobalCallstackTrie::Node* const node;
 
-    ~CallstackAllocations() {
-      if (node)
-        GlobalCallstackTrie::DecrementNode(node);
-    }
+    ~CallstackAllocations() { GlobalCallstackTrie::DecrementNode(node); }
 
     bool operator<(const CallstackAllocations& other) const {
       return node < other.node;
@@ -275,8 +275,7 @@ class HeapTracker {
   struct Allocation {
     Allocation(uint64_t size, uint64_t seq, CallstackAllocations* csa)
         : total_size(size), sequence_number(seq), callstack_allocations(csa) {
-      callstack_allocations->allocation_count++;
-      callstack_allocations->allocated += total_size;
+      callstack_allocations->allocs++;
     }
 
     Allocation() = default;
@@ -288,11 +287,19 @@ class HeapTracker {
       other.callstack_allocations = nullptr;
     }
 
+    void AddToCallstackAllocations() {
+      callstack_allocations->allocation_count++;
+      callstack_allocations->allocated += total_size;
+    }
+
+    void SubtractFromCallstackAllocations() {
+      callstack_allocations->free_count++;
+      callstack_allocations->freed += total_size;
+    }
+
     ~Allocation() {
-      if (callstack_allocations) {
-        callstack_allocations->free_count++;
-        callstack_allocations->freed += total_size;
-      }
+      if (callstack_allocations)
+        callstack_allocations->allocs--;
     }
 
     uint64_t total_size;
@@ -300,28 +307,47 @@ class HeapTracker {
     CallstackAllocations* callstack_allocations;
   };
 
+  CallstackAllocations* MaybeCreateCallstackAllocations(
+      GlobalCallstackTrie::Node* node) {
+    auto callstack_allocations_it = callstack_allocations_.find(node);
+    if (callstack_allocations_it == callstack_allocations_.end()) {
+      GlobalCallstackTrie::IncrementNode(node);
+      bool inserted;
+      std::tie(callstack_allocations_it, inserted) =
+          callstack_allocations_.emplace(node, node);
+      PERFETTO_DCHECK(inserted);
+    }
+    return &callstack_allocations_it->second;
+  }
+
   // Sequencing logic works as following:
-  // * mallocs are immediately commited to |allocations_|. They are rejected if
+  // * mallocs are immediately commited to |allocations_|. They are ignored if
   //   the current malloc for the address has a higher sequence number.
   //
   //   If all operations with sequence numbers lower than the malloc have been
-  //   commited to |allocations_|, sequence_number_ is advanced and all
+  //   commited to |allocations_|, commited_sequence_number_ is advanced and all
   //   unblocked pending operations after the current id are commited to
   //   |allocations_|. Otherwise, a no-op record is added to the pending
   //   operations queue to maintain the contiguity of the sequence.
 
   // * for frees:
   //   if all operations with sequence numbers lower than the free have
-  //     been commited to |allocations_| (i.e sequence_number_ ==
+  //     been commited to |allocations_| (i.e commited_sequence_number_ ==
   //     sequence_number - 1) the free is commited to |allocations_| and
-  //     sequence_number_ is advanced. All unblocked pending operations are
-  //     commited to |allocations_|.
+  //     commited_sequence_number_ is advanced. All unblocked pending operations
+  //     are commited to |allocations_|.
   //   otherwise: the free is added to the queue of pending operations.
 
-  // Commits a free operation into |allocations_|.
+  void RecordOperation(uint64_t address, uint64_t sequence_number);
+
+  // Commits a malloc or free operation.
   // This must be  called after all operations up to sequence_number have been
   // commited to |allocations_|.
-  void CommitFree(uint64_t sequence_number, uint64_t address);
+  //
+  // An operation is
+  //  * ignored if sequence number of the allocation at address is higher than
+  //    sequence number.
+  void CommitOperation(uint64_t sequence_number, uint64_t address);
 
   // We cannot use an interner here, because after the last allocation goes
   // away, we still need to keep the CallstackAllocations around until the next
@@ -332,19 +358,13 @@ class HeapTracker {
   std::vector<std::pair<decltype(callstack_allocations_)::iterator, uint64_t>>
       dead_callstack_allocations_;
 
-  // Address -> (size, sequence_number, code location)
-  std::map<uint64_t, Allocation> allocations_;
+  std::map<uint64_t /* allocation address */, Allocation> allocations_;
 
-  // if allocation address != 0, there is pending free of the address.
-  // if == 0, the pending operation is a no-op.
-  // No-op operations come from allocs that have already been commited to
-  // |allocations_|. It is important to keep track of them in the list of
-  // pending to maintain the contiguity of the sequence.
   std::map<uint64_t /* seq_id */, uint64_t /* allocation address */>
-      pending_frees_;
+      pending_operations_;
 
   // The sequence number all mallocs and frees have been handled up to.
-  uint64_t sequence_number_ = 0;
+  uint64_t commited_sequence_number_ = 0;
   GlobalCallstackTrie* const callsites_;
 };
 
