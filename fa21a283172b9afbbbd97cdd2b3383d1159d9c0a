@@ -22,6 +22,30 @@
       "revId": "fa21a283172b9afbbbd97cdd2b3383d1159d9c0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "143f4d54_915d2320",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-18T11:32:30Z",
+      "side": 1,
+      "message": "This is just to store this timestamp for use by future packets. We do max to ensure that we never timestamp latter packets as being older than any packet preceeding it.",
+      "parentUuid": "fedee419_793f079e",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 0
+      },
+      "revId": "fa21a283172b9afbbbd97cdd2b3383d1159d9c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
