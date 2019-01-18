@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adbef555_6e93092c",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1776,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-18T16:11:30Z",
+      "side": 1,
+      "message": "can you add it to the whitelist as well?\nshouldn\u0027t be omitted here.",
+      "range": {
+        "startLine": 1776,
+        "startChar": 7,
+        "endLine": 1776,
+        "endChar": 14
+      },
+      "revId": "2ce9ecf70395ac2cc215d1e4a0f3072ab559e24c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea5f35f_905bcb6f",
+        "filename": "src/traced/probes/ftrace/event_info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3521,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-18T16:11:30Z",
+      "side": 1,
+      "message": "interestingly this is off by one. There might be some bug realted with the generic event.",
+      "revId": "2ce9ecf70395ac2cc215d1e4a0f3072ab559e24c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
