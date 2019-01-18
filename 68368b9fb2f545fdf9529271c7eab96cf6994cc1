@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d6986805_8e3deb16",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-01-18T03:51:16Z",
+      "side": 1,
+      "message": "dumpable isn\u0027t a boolean. It\u0027s a integer value. Between kernels 2.6.13 and 2.6.17, the value 2 was also permitted (man 2 prctl). While that\u0027s not relevant for Android today, a future version of the kernel could introduce a new dumpable value, and the code as written would fail to restore that new value.",
+      "parentUuid": "9eea4bdc_833e274a",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 42
+      },
+      "revId": "68368b9fb2f545fdf9529271c7eab96cf6994cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05cfcc70_86e80502",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 4

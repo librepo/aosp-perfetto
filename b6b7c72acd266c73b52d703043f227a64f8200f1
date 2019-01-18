@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c59bf09_4a4488f2",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-01-18T03:51:16Z",
+      "side": 1,
+      "message": "I would remove this. Calling prctl(PR_SET_DUMPABLE) if orig_dumpable is already 1 (or greater) is harmless, and makes the code simpler.\n\n(same comment line 225)",
+      "revId": "b6b7c72acd266c73b52d703043f227a64f8200f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "423e1244_e25c236a",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-01-18T03:51:16Z",
+      "side": 1,
+      "message": "While it\u0027s not relevant today, orig_dumpable, in older kernel versions, could have been 2, not 1. If orig_dumpable was 2 (from line 209), the check here would fail to restore the value. See \"man 5 proc\" and look for /proc/sys/fs/suid_dumpable\n\nThis could also be an issue in the unlikely event that a new dumpable value is ever introduced.\n\nYou can simplify lines 224-225 to just:\n\n  prctl(PR_SET_DUMPABLE, orig_dumpable);\n\nwhich handles even the case where orig_dumpable is 2, and makes the code shorter.",
+      "revId": "b6b7c72acd266c73b52d703043f227a64f8200f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
