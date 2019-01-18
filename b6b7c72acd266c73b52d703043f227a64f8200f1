@@ -37,6 +37,29 @@
     },
     {
       "key": {
+        "uuid": "1f534acb_c81f4984",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2019-01-18T10:30:44Z",
+      "side": 1,
+      "message": "These two error returns skip restoring the dumpable state. (Admittedly they seem pretty unlikely to be reached, but still.)",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 11
+      },
+      "revId": "b6b7c72acd266c73b52d703043f227a64f8200f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "423e1244_e25c236a",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 5
