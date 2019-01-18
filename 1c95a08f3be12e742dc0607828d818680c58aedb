@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d5b117a3_ec6e4013",
+        "filename": "src/trace_processor/storage_columns.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-18T17:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab47330b_216f2d9b",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "1c95a08f3be12e742dc0607828d818680c58aedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a07625ab_b1031e81",
         "filename": "src/trace_processor/storage_columns.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "1c95a08f3be12e742dc0607828d818680c58aedb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aac1b48c_c577c40e",
+        "filename": "src/trace_processor/storage_columns.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-18T17:31:26Z",
+      "side": 1,
+      "message": "It\u0027s possible yeah. Basically any time we check equality with a value \u003e 32bit int when we have a 32 bit deque, this happens. This will cause subtle bug if not caught here in future which I\u0027m trying to prevent.",
+      "parentUuid": "a07625ab_b1031e81",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 0
+      },
+      "revId": "1c95a08f3be12e742dc0607828d818680c58aedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
