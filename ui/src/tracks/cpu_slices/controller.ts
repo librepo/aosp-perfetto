@@ -64,7 +64,7 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
     }
     const windowDurNs = Math.max(1, endNs - windowStartNs);
 
-    this.query(`update window_${this.trackState.id} set
+    this.query(`update ${this.tableName('window')} set
       window_start=${windowStartNs},
       window_dur=${windowDurNs},
       quantum=${isQuantized ? bucketSizeNs : 0}
@@ -119,7 +119,7 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
     // TODO(hjd): Remove LIMIT
     const LIMIT = 10000;
 
-    const query = `select ts,dur,utid from span_${this.trackState.id}
+    const query = `select ts,dur,utid from ${this.tableName('span')}
         where cpu = ${this.config.cpu}
         and utid != 0
         limit ${LIMIT};`;
