@@ -57,7 +57,6 @@ enum TableId : uint8_t {
 // The top 8 bits are set to the TableId and the bottom 32 to the row of the
 // table.
 using RowId = int64_t;
-
 static const RowId kInvalidRowId = 0;
 
 enum RefType {
@@ -86,7 +85,7 @@ class TraceStorage {
     explicit Process(uint32_t p) : pid(p) {}
     int64_t start_ns = 0;
     int64_t end_ns = 0;
-    StringId name_id = 0;
+    StringId name_id = kNullStringId;
     uint32_t pid = 0;
   };
 
@@ -95,7 +94,7 @@ class TraceStorage {
     explicit Thread(uint32_t t) : tid(t) {}
     int64_t start_ns = 0;
     int64_t end_ns = 0;
-    StringId name_id = 0;
+    StringId name_id = kNullStringId;
     base::Optional<UniquePid> upid;
     uint32_t tid = 0;
   };
@@ -475,7 +474,7 @@ class TraceStorage {
   }
 
   // Reading methods.
-  const std::string& GetString(StringId id) const {
+  const char* GetString(StringId id) const {
     PERFETTO_DCHECK(id < string_pool_.size());
     return string_pool_[id];
   }
@@ -522,7 +521,7 @@ class TraceStorage {
   const RawEvents& raw_events() const { return raw_events_; }
   RawEvents* mutable_raw_events() { return &raw_events_; }
 
-  const std::deque<std::string>& string_pool() const { return string_pool_; }
+  const std::deque<const char*>& string_pool() const { return string_pool_; }
 
   // |unique_processes_| always contains at least 1 element becuase the 0th ID
   // is reserved to indicate an invalid process.
@@ -540,6 +539,8 @@ class TraceStorage {
 
   using StringHash = uint64_t;
 
+  static constexpr StringId kNullStringId = 0;
+
   // Stats about parsing the trace.
   StatsMap stats_{};
 
@@ -550,7 +551,7 @@ class TraceStorage {
   Args args_;
 
   // One entry for each unique string in the trace.
-  std::deque<std::string> string_pool_;
+  std::deque<const char*> string_pool_;
 
   // One entry for each unique string in the trace.
   std::unordered_map<StringHash, StringId> string_index_;
