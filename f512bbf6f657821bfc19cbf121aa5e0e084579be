@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c74372d_8c1f8730",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 2323,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-01-21T11:05:02Z",
+      "side": 1,
+      "message": "I think this should be /proc/[pid]/status. Ditto for the other comment",
+      "range": {
+        "startLine": 2323,
+        "startChar": 7,
+        "endLine": 2323,
+        "endChar": 28
+      },
+      "revId": "f512bbf6f657821bfc19cbf121aa5e0e084579be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
