@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e942adc8_b873c832",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-21T23:17:34Z",
+      "side": 1,
+      "message": "for my sake: if unwinding \"dex frames\" (i.e. java app case), there will be a valid map_info pointer, right? But what does the GetBuildID return for those?\n\n(I got a bit lost while looking for an answer in unwindstack source).",
+      "range": {
+        "startLine": 209,
+        "startChar": 10,
+        "endLine": 209,
+        "endChar": 18
+      },
+      "revId": "cf14acc3274758e0c36b4fb526aaec10ff08c25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9a1dec5_8d3fa6f8",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-21T23:17:34Z",
+      "side": 1,
+      "message": "What\u0027s a typical (max?) size of the identifier that we expect? I wonder if at some point we\u0027ll want string interning within the bookkeeping implementation, but will need to measure first.",
+      "range": {
+        "startLine": 215,
+        "startChar": 54,
+        "endLine": 215,
+        "endChar": 62
+      },
+      "revId": "cf14acc3274758e0c36b4fb526aaec10ff08c25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dafa24e_13be59a0",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-21T23:17:34Z",
+      "side": 1,
+      "message": "optional nit: consider lifting the stringification into a helper function. Its implementation should be uninteresting to most readers, and it\u0027s a bit distracting here.",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 11
+      },
+      "revId": "cf14acc3274758e0c36b4fb526aaec10ff08c25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
