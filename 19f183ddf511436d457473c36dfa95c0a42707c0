@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1cd9396_523478f7",
+        "filename": "include/perfetto/tracing/core/consumer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-21T17:51:19Z",
+      "side": 1,
+      "message": "We can\u0027t depend on generated protos at the core API level like this since because we don\u0027t want to require the user to link to protobuf. You can generate an wrapper class for this like we did with TraceConfig above.",
+      "range": {
+        "startLine": 78,
+        "startChar": 48,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
