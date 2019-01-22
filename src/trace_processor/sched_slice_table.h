@@ -38,6 +38,24 @@ class SchedSliceTable : public StorageTable {
  private:
   uint32_t EstimateQueryCost(const QueryConstraints& cs);
 
+  class EndReasonColumn : public StorageColumn {
+   public:
+    EndReasonColumn(std::string col_name,
+                    const std::deque<ftrace_utils::TaskState>* deque);
+    ~EndReasonColumn() override;
+
+    void ReportResult(sqlite3_context*, uint32_t row) const override;
+
+    void Filter(int op, sqlite3_value*, FilteredRowIndex*) const override;
+
+    Comparator Sort(const QueryConstraints::OrderBy& ob) const override;
+
+    Table::ColumnType GetType() const override;
+
+   private:
+    const std::deque<ftrace_utils::TaskState>* deque_ = nullptr;
+  };
+
   const TraceStorage* const storage_;
 };
 
