@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec29f027_7a60c1ed",
+        "filename": "ui/src/frontend/track_constants.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-22T10:48:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "229609cc_6698208a",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "5e8a4d7cb04fbc29df9534b6103071558bce2863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c405212e_4cbf5244",
         "filename": "ui/src/frontend/track_constants.ts",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2019-01-22T09:45:39Z",
       "side": 1,
       "message": "shouldn\u0027t we hard fail here instead of hiding the error?",
+      "revId": "5e8a4d7cb04fbc29df9534b6103071558bce2863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed764cf_6fbf81f8",
+        "filename": "ui/src/frontend/track_constants.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-22T10:48:48Z",
+      "side": 1,
+      "message": "We need this because this ends up being imported in unitests where we don\u0027t have access to the dom, left a comment to that effect on readCssVarSlow.",
+      "parentUuid": "c405212e_4cbf5244",
       "revId": "5e8a4d7cb04fbc29df9534b6103071558bce2863",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
