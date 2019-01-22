@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b1348d1_65d698bb",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T22:22:36Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be under mem. still? like mem.mm.min_filt.max_lat ?",
+      "range": {
+        "startLine": 187,
+        "startChar": 38,
+        "endLine": 187,
+        "endChar": 40
+      },
+      "revId": "16d32d60093e4b9ced656cc21f57bffc834edec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed3cd9fd_d54c1c43",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T22:22:36Z",
+      "side": 1,
+      "message": "instead of finding upfront, can we use the usual pattern where we iterate, we read min/max/avg, we keep the counter id, and after the loop we:\n1) check if we actually got the counter id and it\u0027s sane\n2) assign the values and insert into the db?\n\nThis pattern is generally slow and mm_events can be frequent.",
+      "revId": "16d32d60093e4b9ced656cc21f57bffc834edec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1730fedf_ee1733f7",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T22:22:36Z",
+      "side": 1,
+      "message": "doing this is super easy now, it\u0027s a 1loc change in the stats.h",
+      "range": {
+        "startLine": 1035,
+        "startChar": 0,
+        "endLine": 1035,
+        "endChar": 44
+      },
+      "revId": "16d32d60093e4b9ced656cc21f57bffc834edec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43dc16c4_7d19fcef",
+        "filename": "src/trace_processor/proto_trace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T22:22:36Z",
+      "side": 1,
+      "message": "can this be an array? we should know the names upfront, like in the other cases",
+      "revId": "16d32d60093e4b9ced656cc21f57bffc834edec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
