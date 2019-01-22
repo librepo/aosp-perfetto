@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d292d4f_4e63e581",
+        "filename": "ui/src/tracks/cpu_freq/common.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T23:32:33Z",
+      "side": 1,
+      "message": "what\u0027s the difference between idles and idleValues?\nWhy idleValues is a float64? isn\u0027t this a [-1, +3] range?\n\nEDIT after looking at the controller ts file, IMO this should be just one Int8Array column.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "3f37329893f54ea0782a37b7ee8e827d269545c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d39919c_ecdf3e0a",
+        "filename": "ui/src/tracks/cpu_freq/controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T23:32:33Z",
+      "side": 1,
+      "message": "fine for now, but honestly feels this should really be normalized in the trace processor. \nHaving to do this downstream in the UI seems non-ideal.\nLet\u0027s land this CL and then update both separately.\n\nAlso plz add a comment here.",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "3f37329893f54ea0782a37b7ee8e827d269545c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f23a91_c05efbc6",
+        "filename": "ui/src/tracks/cpu_freq/controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T23:32:33Z",
+      "side": 1,
+      "message": "why we have a separate 0/1 idle and idle_value ?\nCan\u0027t we just have a 0+ value where 0 means not-idle?",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "3f37329893f54ea0782a37b7ee8e827d269545c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
