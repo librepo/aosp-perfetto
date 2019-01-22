@@ -22,6 +22,121 @@
       "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c112e84_d37e7977",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T10:08:28Z",
+      "side": 1,
+      "message": "can you move this into protos/perfetto/common ?\nDon\u0027t like to have the IPC directly returning pieces of the trace, also makes deps harder.",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d953e37_cf1c9a3d",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T10:08:28Z",
+      "side": 1,
+      "message": "yeah in  non-background mode might be nice to print them.",
+      "range": {
+        "startLine": 711,
+        "startChar": 2,
+        "endLine": 711,
+        "endChar": 45
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ffb2f79_f75ba88a",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T10:08:28Z",
+      "side": 1,
+      "message": "funny indentation. can you move the comment on the line before?",
+      "range": {
+        "startLine": 241,
+        "startChar": 13,
+        "endLine": 241,
+        "endChar": 75
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f808838_cf03d7a3",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T10:08:28Z",
+      "side": 1,
+      "message": "shouldn\u0027t these counters be incremented only by ReadNextPacket?\nNot sure I follow why we are incrementing them here where we are doing an early out.",
+      "range": {
+        "startLine": 199,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 40
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe02b196_5ad2afc1",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T10:08:28Z",
+      "side": 1,
+      "message": "the only surprising factor here is that bytes_read will always be \u003e SUM(packet.size) returned, because you count the outer size including chunk header.\nIt\u0027s fine but we should at least document it.",
+      "range": {
+        "startLine": 800,
+        "startChar": 11,
+        "endLine": 800,
+        "endChar": 55
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
