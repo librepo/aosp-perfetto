@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "5958987c_3d9d1ea1",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T11:50:34Z",
+      "side": 1,
+      "message": "Ah right, let\u0027s do in a separate one.",
+      "parentUuid": "c253b31e_0ad22f96",
+      "range": {
+        "startLine": 711,
+        "startChar": 2,
+        "endLine": 711,
+        "endChar": 45
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ffb2f79_f75ba88a",
         "filename": "src/tracing/api_impl/consumer_api.cc",
         "patchSetId": 2
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "You\u0027re right, we don\u0027t need this because we won\u0027t read the last packet in a chunk until the chunk is marked as complete.",
       "parentUuid": "1f808838_cf03d7a3",
+      "range": {
+        "startLine": 199,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 40
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38317f54_0fbfbd2f",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T11:50:34Z",
+      "side": 1,
+      "message": "Did you mean to remove this code then? It seems to be still there.",
+      "parentUuid": "50a0f598_20d2b896",
       "range": {
         "startLine": 199,
         "startChar": 7,
