@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3405683_ee32fcde",
+        "filename": "include/perfetto/tracing/core/trace_stats.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-22T16:22:33Z",
+      "side": 1,
+      "message": "aside: Do we need to update the generator to use the current year?-)",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0f27567bb489f744418420e4c1594bdcbfaedc22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb645cf7_b1e85cdb",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-22T16:22:33Z",
+      "side": 1,
+      "message": "nit: Maybe call this Get/MakeTraceStats() to distinguish it from snapshotting things into the trace buffer?",
+      "range": {
+        "startLine": 1608,
+        "startChar": 31,
+        "endLine": 1608,
+        "endChar": 49
+      },
+      "revId": "0f27567bb489f744418420e4c1594bdcbfaedc22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
