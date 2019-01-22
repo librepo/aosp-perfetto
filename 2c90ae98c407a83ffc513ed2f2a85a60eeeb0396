@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7913b4c_3da56cef",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-22T16:57:45Z",
+      "side": 1,
+      "message": "I wonder if this should become private too and require all interactions to go through the registry?",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c32a27_f773b074",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-22T16:57:45Z",
+      "side": 1,
+      "message": "I don\u0027t think you need the default arg here?",
+      "range": {
+        "startLine": 81,
+        "startChar": 47,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6be7e69c_723d56da",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer_registry.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-22T16:57:45Z",
+      "side": 1,
+      "message": "...on |task_runner|...?",
+      "range": {
+        "startLine": 93,
+        "startChar": 31,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5712a4bd_c88c8ff5",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer_registry.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-22T16:57:45Z",
+      "side": 1,
+      "message": "Can you add a comment explaining what goes here vs. the vector below?",
+      "range": {
+        "startLine": 122,
+        "startChar": 32,
+        "endLine": 122,
+        "endChar": 48
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6034bea0_60a8f7c5",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-22T16:57:45Z",
+      "side": 1,
+      "message": "Maybe add a comment about why it\u0027s safe to capture |this| here?",
+      "range": {
+        "startLine": 282,
+        "startChar": 2,
+        "endLine": 282,
+        "endChar": 10
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ab489d6_6e94c9b9",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-22T16:57:45Z",
+      "side": 1,
+      "message": "Optional, but it might help readability to pull this out as \"auto on_bound_callback \u003d [this]...\" above the line to BindToArbiter",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 11
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4990ec18_20b05ce3",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-22T16:57:45Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 94,
+        "startChar": 25,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2901da0_b08545b1",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-22T16:57:45Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 102,
+        "startChar": 23,
+        "endLine": 102,
+        "endChar": 24
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82486c11_023a583b",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-22T16:57:45Z",
+      "side": 1,
+      "message": "This works but as an alternative I thought we could keep all the unbound writers in unbound_writers_ and let the usual binding logic deal with processing them. You\u0027d still need to figure out which writers to delete and which not, so it might not actually be simpler...",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 9
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da8335c9_65f8165d",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-01-22T16:57:45Z",
+      "side": 1,
+      "message": "nit: Turn into an early-out to reduce indentation.",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 22
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
