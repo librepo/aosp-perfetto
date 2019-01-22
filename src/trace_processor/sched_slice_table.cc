@@ -34,6 +34,8 @@ StorageSchema SchedSliceTable::CreateStorageSchema() {
       .AddNumericColumn("dur", &slices.durations())
       .AddColumn<TsEndColumn>("ts_end", &slices.start_ns(), &slices.durations())
       .AddNumericColumn("utid", &slices.utids(), &slices.rows_for_utids())
+      .AddColumn<EndReasonColumn>("end_reason", &slices.end_state())
+      .AddNumericColumn("priority", &slices.priorities())
       .Build({"cpu", "ts"});
 }
 
@@ -45,11 +47,12 @@ int SchedSliceTable::BestIndex(const QueryConstraints& qc,
                                BestIndexInfo* info) {
   info->estimated_cost = EstimateQueryCost(qc);
 
-  // We should be able to handle any constraint and any order by clause given
-  // to us.
   info->order_by_consumed = true;
-  std::fill(info->omit.begin(), info->omit.end(), true);
-
+  size_t end_reason_index = schema().ColumnIndexFromName("end_reason");
+  for (size_t i = 0; i < qc.constraints().size(); i++) {
+    info->omit[i] =
+        qc.constraints()[i].iColumn != static_cast<int>(end_reason_index);
+  }
   return SQLITE_OK;
 }
 
@@ -85,6 +88,49 @@ uint32_t SchedSliceTable::EstimateQueryCost(const QueryConstraints& qc) {
   // If we get to this point, we do not have any special filter logic so
   // simply return the number of rows.
   return RowCount();
+}
+
+SchedSliceTable::EndReasonColumn::EndReasonColumn(
+    std::string col_name,
+    const std::deque<ftrace_utils::TaskState>* deque)
+    : StorageColumn(col_name, false), deque_(deque) {}
+SchedSliceTable::EndReasonColumn::~EndReasonColumn() = default;
+
+void SchedSliceTable::EndReasonColumn::ReportResult(sqlite3_context* ctx,
+                                                    uint32_t row) const {
+  const auto& state = (*deque_)[row];
+  if (state.is_valid()) {
+    sqlite3_result_text(ctx, state.ToString().data(), -1,
+                        sqlite_utils::kSqliteTransient);
+  } else {
+    sqlite3_result_null(ctx);
+  }
+}
+
+void SchedSliceTable::EndReasonColumn::Filter(int,
+                                              sqlite3_value*,
+                                              FilteredRowIndex*) const {}
+
+StorageColumn::Comparator SchedSliceTable::EndReasonColumn::Sort(
+    const QueryConstraints::OrderBy& ob) const {
+  if (ob.desc) {
+    return [this](uint32_t f, uint32_t s) {
+      const auto& a = (*deque_)[f];
+      const auto& b = (*deque_)[s];
+      return sqlite_utils::CompareValuesDesc(a.ToString().data(),
+                                             b.ToString().data());
+    };
+  }
+  return [this](uint32_t f, uint32_t s) {
+    const auto& a = (*deque_)[f];
+    const auto& b = (*deque_)[s];
+    return sqlite_utils::CompareValuesAsc(a.ToString().data(),
+                                          b.ToString().data());
+  };
+}
+
+Table::ColumnType SchedSliceTable::EndReasonColumn::GetType() const {
+  return Table::ColumnType::kString;
 }
 
 }  // namespace trace_processor
