@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29189484_2e0a5ee0",
+        "filename": "ui/src/tracks/cpu_freq/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-22T17:17:58Z",
+      "side": 1,
+      "message": "nit: Think we can remove minimumValue, we shouldn\u0027t need it for frequency",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 0
+      },
+      "revId": "0b4f22505d136fc3d2cc0c81ccdfa6c40bc82185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2f5ff46_094f376a",
+        "filename": "ui/src/tracks/cpu_freq/frontend.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-22T17:17:58Z",
+      "side": 1,
+      "message": "nit: frequency or freq",
+      "range": {
+        "startLine": 162,
+        "startChar": 20,
+        "endLine": 162,
+        "endChar": 25
+      },
+      "revId": "0b4f22505d136fc3d2cc0c81ccdfa6c40bc82185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0244274_53d6988b",
+        "filename": "ui/src/tracks/cpu_freq/frontend.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-22T17:17:58Z",
+      "side": 1,
+      "message": "nit: we already have hue from above so don\u0027t need this line I think.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 46
+      },
+      "revId": "0b4f22505d136fc3d2cc0c81ccdfa6c40bc82185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

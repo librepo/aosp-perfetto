@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "007c996f_9b768720",
+        "filename": "ui/src/tracks/cpu_freq/common.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-22T17:17:58Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "758faea825fa03fb08a6d84ed939e812bab5217f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b17edf9_a8cd44df",
+        "filename": "ui/src/tracks/cpu_freq/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-22T17:17:58Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "758faea825fa03fb08a6d84ed939e812bab5217f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "108333e8_d8af217b",
+        "filename": "ui/src/tracks/cpu_freq/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-22T17:17:58Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "758faea825fa03fb08a6d84ed939e812bab5217f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79168101_193382c0",
+        "filename": "ui/src/tracks/cpu_freq/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-22T17:17:58Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 9
+      },
+      "revId": "758faea825fa03fb08a6d84ed939e812bab5217f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a318003_cc489f96",
+        "filename": "ui/src/tracks/cpu_freq/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-22T17:17:58Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 165,
+        "startChar": 45,
+        "endLine": 165,
+        "endChar": 46
+      },
+      "revId": "758faea825fa03fb08a6d84ed939e812bab5217f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
