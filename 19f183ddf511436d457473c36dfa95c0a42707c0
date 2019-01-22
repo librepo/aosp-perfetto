@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42a429e2_5c0950d8",
+        "filename": "include/perfetto/tracing/core/consumer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-22T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1cd9396_523478f7",
+      "range": {
+        "startLine": 78,
+        "startChar": 48,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c112e84_d37e7977",
         "filename": "protos/perfetto/ipc/consumer_port.proto",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "607482aa_46f9b7ee",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-22T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c112e84_d37e7977",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c253b31e_0ad22f96",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-22T11:05:28Z",
+      "side": 1,
+      "message": "I\u0027m not really sure how we\u0027d do this here best. Someone has to decide to send a GetTraceStats() call. Better leave it to another patch :)",
+      "parentUuid": "4d953e37_cf1c9a3d",
+      "range": {
+        "startLine": 711,
+        "startChar": 2,
+        "endLine": 711,
+        "endChar": 45
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ffb2f79_f75ba88a",
         "filename": "src/tracing/api_impl/consumer_api.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e33306a_5db78ed1",
+        "filename": "src/tracing/api_impl/consumer_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-22T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ffb2f79_f75ba88a",
+      "range": {
+        "startLine": 241,
+        "startChar": 13,
+        "endLine": 241,
+        "endChar": 75
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "50a0f598_20d2b896",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-22T11:05:28Z",
+      "side": 1,
+      "message": "You\u0027re right, we don\u0027t need this because we won\u0027t read the last packet in a chunk until the chunk is marked as complete.",
+      "parentUuid": "1f808838_cf03d7a3",
+      "range": {
+        "startLine": 199,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 40
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe02b196_5ad2afc1",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e97b5c8_0916e81e",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-22T11:05:28Z",
+      "side": 1,
+      "message": "Added a comment to the proto.",
+      "parentUuid": "fe02b196_5ad2afc1",
+      "range": {
+        "startLine": 800,
+        "startChar": 11,
+        "endLine": 800,
+        "endChar": 55
+      },
+      "revId": "19f183ddf511436d457473c36dfa95c0a42707c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
