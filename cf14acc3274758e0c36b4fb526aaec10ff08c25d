@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "74c0cd52_11878949",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-22T11:14:17Z",
+      "side": 1,
+      "message": "AFAICT it will be the empty string.\n\n* The MapInfo\u0027s elf will be nullptr, so it tries to read from memory.\n* GetFileMemory should fail to find an elf. This makes Elf::GetBuildID return \"\".",
+      "parentUuid": "e942adc8_b873c832",
+      "range": {
+        "startLine": 209,
+        "startChar": 10,
+        "endLine": 209,
+        "endChar": 18
+      },
+      "revId": "cf14acc3274758e0c36b4fb526aaec10ff08c25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9a1dec5_8d3fa6f8",
         "filename": "src/profiling/memory/unwinding.cc",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8db75aaa_ba6709e3",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-22T11:14:17Z",
+      "side": 1,
+      "message": "This is interned within the bookkeeping code. See the changes there.",
+      "parentUuid": "d9a1dec5_8d3fa6f8",
+      "range": {
+        "startLine": 215,
+        "startChar": 54,
+        "endLine": 215,
+        "endChar": 62
+      },
+      "revId": "cf14acc3274758e0c36b4fb526aaec10ff08c25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2dafa24e_13be59a0",
         "filename": "tools/trace_to_text/trace_to_profile.cc",
         "patchSetId": 11
@@ -68,6 +116,30 @@
       "revId": "cf14acc3274758e0c36b4fb526aaec10ff08c25d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d42c4a6_903d2a11",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-22T11:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dafa24e_13be59a0",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 11
+      },
+      "revId": "cf14acc3274758e0c36b4fb526aaec10ff08c25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
