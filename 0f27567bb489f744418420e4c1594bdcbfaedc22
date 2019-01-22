@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6a4358a5_41c70541",
+        "filename": "include/perfetto/tracing/core/trace_stats.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-22T18:54:24Z",
+      "side": 1,
+      "message": "No, that would make it non-idempotent and will break presubmits.\nIt\u0027s fine, too hard to fix properly, not worth fixing it.",
+      "parentUuid": "a3405683_ee32fcde",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0f27567bb489f744418420e4c1594bdcbfaedc22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb645cf7_b1e85cdb",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 5
