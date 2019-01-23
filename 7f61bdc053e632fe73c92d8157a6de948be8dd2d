@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "35d6130f_abfb43e5",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-23T15:04:34Z",
+      "side": 1,
+      "message": "It does and yes you\u0027re right. Fixed.",
+      "parentUuid": "870447b7_719b3031",
+      "revId": "7f61bdc053e632fe73c92d8157a6de948be8dd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55936c97_667f6acf",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "7f61bdc053e632fe73c92d8157a6de948be8dd2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc7c0105_64cfd11c",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-23T15:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55936c97_667f6acf",
+      "range": {
+        "startLine": 489,
+        "startChar": 13,
+        "endLine": 489,
+        "endChar": 20
+      },
+      "revId": "7f61bdc053e632fe73c92d8157a6de948be8dd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
