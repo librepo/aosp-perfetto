@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45978e97_47742677",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-23T18:19:28Z",
+      "side": 1,
+      "message": "check the code, but I am 95% sure that all the polled proc stats are keyed by pid, they come from the poller that reads /proc/pid/status.\nThe ones that are NOT keyed by pid are the rss_stat ftrace events.\nDO we expose them uniformly already? Be careful there, ilkos might be depending on that. check with him.",
+      "range": {
+        "startLine": 517,
+        "startChar": 4,
+        "endLine": 517,
+        "endChar": 77
+      },
+      "revId": "00c4ea2c09ad32d500014c0dd759b4b53549ea28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
