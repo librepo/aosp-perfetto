@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8153fa2_4aaa3951",
+        "filename": "test/trace_processor/index",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-23T17:50:57Z",
+      "side": 1,
+      "message": "add a comment linking the bug, otherwise we\u0027ll forget to update these",
+      "revId": "aad93977cddc18a5690159ed618f838faaa07c8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
