@@ -16,6 +16,24 @@
       "revId": "8f869bcc35dc746942074ca7b507316886396847",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1cd4a5f_5678fef7",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-23T19:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "127c7e06_46bc1eb1",
+      "revId": "8f869bcc35dc746942074ca7b507316886396847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
