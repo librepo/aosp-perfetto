@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b8c1a0f_dab86713",
+        "filename": "ui/src/tracks/cpu_freq/common.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-01-23T14:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d292d4f_4e63e581",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "3f37329893f54ea0782a37b7ee8e827d269545c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d39919c_ecdf3e0a",
         "filename": "ui/src/tracks/cpu_freq/controller.ts",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "09ce335d_ef8db465",
+        "filename": "ui/src/tracks/cpu_freq/controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-01-23T14:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d39919c_ecdf3e0a",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "3f37329893f54ea0782a37b7ee8e827d269545c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21f23a91_c05efbc6",
         "filename": "ui/src/tracks/cpu_freq/controller.ts",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "3f37329893f54ea0782a37b7ee8e827d269545c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a268e97_ad3653b2",
+        "filename": "ui/src/tracks/cpu_freq/controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-01-23T14:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21f23a91_c05efbc6",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "3f37329893f54ea0782a37b7ee8e827d269545c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
