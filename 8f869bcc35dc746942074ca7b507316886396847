@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "127c7e06_46bc1eb1",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-23T19:14:29Z",
+      "side": 1,
+      "message": "you shouldln\u0027t do this on oom score.\nAdd a test.",
+      "revId": "8f869bcc35dc746942074ca7b507316886396847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
