@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "55c49d69_342928f4",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-23T10:14:37Z",
+      "side": 1,
+      "message": "A producer needs to be able to create a bound StartupTraceWriter without the registry (since they relinquish their ownership of / pointer to the registry when it is bound).",
+      "parentUuid": "a7913b4c_3da56cef",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6c32a27_f773b074",
         "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
         "patchSetId": 21
@@ -45,6 +69,30 @@
       "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "011fbae6_efe2ad6c",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-23T10:14:37Z",
+      "side": 1,
+      "message": "Hm, I think it makes sense to keep the signature the same as that of TraceWriter. If I remove the default arg here you can call Flush on a base class pointer without arg but not on a derived-class one.",
+      "parentUuid": "e6c32a27_f773b074",
+      "range": {
+        "startLine": 81,
+        "startChar": 47,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "55a15dc3_78d42ef6",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer_registry.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-23T10:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6be7e69c_723d56da",
+      "range": {
+        "startLine": 93,
+        "startChar": 31,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5712a4bd_c88c8ff5",
         "filename": "include/perfetto/tracing/core/startup_trace_writer_registry.h",
         "patchSetId": 21
@@ -91,6 +163,30 @@
       "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8761c5a2_d5a05037",
+        "filename": "include/perfetto/tracing/core/startup_trace_writer_registry.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-23T10:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5712a4bd_c88c8ff5",
+      "range": {
+        "startLine": 122,
+        "startChar": 32,
+        "endLine": 122,
+        "endChar": 48
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c6ba8bbd_cf6a2d11",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-23T10:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6034bea0_60a8f7c5",
+      "range": {
+        "startLine": 282,
+        "startChar": 2,
+        "endLine": 282,
+        "endChar": 10
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ab489d6_6e94c9b9",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 21
@@ -128,6 +248,30 @@
       "writtenOn": "2019-01-22T16:57:45Z",
       "side": 1,
       "message": "Optional, but it might help readability to pull this out as \"auto on_bound_callback \u003d [this]...\" above the line to BindToArbiter",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 11
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8185274c_4923529d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-23T10:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ab489d6_6e94c9b9",
       "range": {
         "startLine": 284,
         "startChar": 7,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "6af1064d_9fc22609",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-23T10:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4990ec18_20b05ce3",
+      "range": {
+        "startLine": 94,
+        "startChar": 25,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2901da0_b08545b1",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 21
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "a2fc01d4_b85ade4e",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-23T10:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2901da0_b08545b1",
+      "range": {
+        "startLine": 102,
+        "startChar": 23,
+        "endLine": 102,
+        "endChar": 24
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82486c11_023a583b",
         "filename": "src/tracing/core/startup_trace_writer_registry.cc",
         "patchSetId": 21
@@ -197,6 +389,30 @@
       "writtenOn": "2019-01-22T16:57:45Z",
       "side": 1,
       "message": "This works but as an alternative I thought we could keep all the unbound writers in unbound_writers_ and let the usual binding logic deal with processing them. You\u0027d still need to figure out which writers to delete and which not, so it might not actually be simpler...",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 9
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53c391a8_48b8264e",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-23T10:14:37Z",
+      "side": 1,
+      "message": "Yeah, I figured that it would be easier to reason about if you have them only in one map at a time.. Not sure if the other way around would make this easier or more difficult to explain :)\n\nThis also gives the opportunity to add the DCHECK for success of binding.",
+      "parentUuid": "82486c11_023a583b",
       "range": {
         "startLine": 93,
         "startChar": 5,
@@ -229,6 +445,30 @@
       "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76d9511d_c5f53a5d",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-23T10:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da8335c9_65f8165d",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 22
+      },
+      "revId": "2c90ae98c407a83ffc513ed2f2a85a60eeeb0396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
