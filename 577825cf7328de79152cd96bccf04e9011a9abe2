@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "98269ba5_f3a5ba6c",
+        "filename": "src/trace_processor/ftrace_utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-24T14:36:07Z",
+      "side": 1,
+      "message": "The state_ is a bit meaningless otherwise so I\u0027d say to keep this.",
+      "parentUuid": "82c69d47_87b268e0",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48d1b68d_b4d38f14",
         "filename": "src/trace_processor/ftrace_utils.h",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b67efdf7_73bfe7a3",
+        "filename": "src/trace_processor/ftrace_utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-24T14:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48d1b68d_b4d38f14",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "55cfd405_630514c8",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-24T14:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318f3ab2_db64ef5b",
+      "range": {
+        "startLine": 102,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 54
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfaec376_80161f10",
         "filename": "src/trace_processor/sched_slice_table.cc",
         "patchSetId": 11
@@ -91,6 +163,30 @@
       "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad15c4b3_8a724fb8",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-24T14:36:07Z",
+      "side": 1,
+      "message": "Doing this in a follow up. It is a bit involved as it involves changing quite a few files (see aosp/884102)",
+      "parentUuid": "bfaec376_80161f10",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 74
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e8ab4cc8_5d4c3b51",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-24T14:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33a8e70c_476c421a",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 29
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8046e441_c62b6fe5",
         "filename": "src/trace_processor/sched_slice_table.cc",
         "patchSetId": 11
@@ -137,6 +257,30 @@
       "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "935c2c7c_eaa13b88",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-24T14:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8046e441_c62b6fe5",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 29
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "ed1108d9_e2a45d38",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-24T14:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea14621f_451c3128",
+      "range": {
+        "startLine": 165,
+        "startChar": 5,
+        "endLine": 166,
+        "endChar": 72
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8ebe765_6f7f4b6d",
         "filename": "src/trace_processor/sched_slice_table.cc",
         "patchSetId": 11
@@ -183,6 +351,30 @@
       "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aef9ab47_ba185fa0",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-24T14:36:07Z",
+      "side": 1,
+      "message": "Necessary to ensure that we sort nulls to the beginning of the list.",
+      "parentUuid": "b8ebe765_6f7f4b6d",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 7
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
