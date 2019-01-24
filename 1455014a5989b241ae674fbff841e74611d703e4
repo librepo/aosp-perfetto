@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "646038b1_21e4cf19",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T11:23:17Z",
+      "side": 1,
+      "message": "swap by definition is not resident, so I\u0027d unify on mem.swap, without rss (\u0027r\u0027 stands for *resident*)",
+      "range": {
+        "startLine": 181,
+        "startChar": 42,
+        "endLine": 181,
+        "endChar": 45
+      },
+      "revId": "1455014a5989b241ae674fbff841e74611d703e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
