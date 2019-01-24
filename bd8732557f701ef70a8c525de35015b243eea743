@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12c8887e_e415fe3e",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T16:46:01Z",
+      "side": 1,
+      "message": "IMO state_strings_.size() is more legible",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 43
+      },
+      "revId": "bd8732557f701ef70a8c525de35015b243eea743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "515f2230_243ad219",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T16:46:01Z",
+      "side": 1,
+      "message": "create a mask and (as a pow2 -1 ) and \"\u0026\" this to avoid accidentally overflowing",
+      "range": {
+        "startLine": 106,
+        "startChar": 44,
+        "endLine": 106,
+        "endChar": 61
+      },
+      "revId": "bd8732557f701ef70a8c525de35015b243eea743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ff6edc_81c4bfbd",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T16:46:01Z",
+      "side": 1,
+      "message": "nit: remove args names when the type is explicative enough",
+      "range": {
+        "startLine": 52,
+        "startChar": 53,
+        "endLine": 52,
+        "endChar": 55
+      },
+      "revId": "bd8732557f701ef70a8c525de35015b243eea743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1da7387_f5080004",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T16:46:01Z",
+      "side": 1,
+      "message": "this is a bit a misleading name, maybe kNumStateStrings? otherwise seems the length of a string",
+      "range": {
+        "startLine": 59,
+        "startChar": 36,
+        "endLine": 59,
+        "endChar": 52
+      },
+      "revId": "bd8732557f701ef70a8c525de35015b243eea743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9d0cfb2_8ac0cf9b",
+        "filename": "src/trace_processor/sched_slice_table.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T16:46:01Z",
+      "side": 1,
+      "message": "Don\u0027t hardcode the 4, use \nstd::tuple_size\u003cTaskStateStr\u003e",
+      "range": {
+        "startLine": 59,
+        "startChar": 32,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "revId": "bd8732557f701ef70a8c525de35015b243eea743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07654901_315e83a3",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T16:46:01Z",
+      "side": 1,
+      "message": "not used?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "bd8732557f701ef70a8c525de35015b243eea743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
