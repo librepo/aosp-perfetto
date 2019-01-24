@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "417aa5fc_dc1b645b",
+        "filename": "include/perfetto/base/task_runner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-01-24T14:49:03Z",
+      "side": 1,
+      "message": "As discussed offline, perfetto task runner doesn\u0027t have an idea of sequence so we\u0027ll implement it on perfetto side as RunsTasksOnCurrentThread, and then in chromium wrapper we will override it to check if it runs on the same sequence.\n\nWe will then be able inside perfetto to decide if we need to do a sync flush or can relay on the async flush to clear out a stall (when the writer has written faster then the reading is clearin g the buffer).\n\nFor chromium we always run the IPC (the reading flushing part) on a different sequence so with that fact and with blocking annotations which we\u0027ll add in a follow up CL, this should prevent any stalls from deadlocking the tracing system.\n\nPlease take a look if the comments are clear enough.",
+      "parentUuid": "0780b1c7_e1be91c1",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 52
+      },
+      "revId": "12ef8977bf5b6712c2a58c3da48d4a24cabb5e1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b1f95ad_90e8d535",
         "filename": "include/perfetto/base/thread_utils.h",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "12ef8977bf5b6712c2a58c3da48d4a24cabb5e1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeed46f8_baa0821f",
+        "filename": "include/perfetto/base/thread_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-01-24T14:49:03Z",
+      "side": 1,
+      "message": "There seems to be 2 uses from my [search](https://cs.corp.google.com/search/?q\u003dperfetto/base/thread_utils.h\u0026sq\u003dpackage:piper+file://depot/google3+-file:google3/experimental\u0026type\u003dcs)\n\n[profiling/memory/client.cc](http://google3/third_party/perfetto/src/profiling/memory/client.cc?l\u003d72\u0026rcl\u003d230316028)\n\nThis doesn\u0027t need to be changed because this is relying on the pid being equal to tid if you are the original process/thread. I added a unit test that ensures that is the case so hopefully if that passes we know this is a safe assumption.\n\n[watchdog_posix.cc](http://google3/third_party/perfetto/src/base/watchdog_posix.cc?l\u003d250\u0026rcl\u003d230316028) and its associated unit test (http://google3/third_party/perfetto/src/base/watchdog_unittest.cc?l\u003d121\u0026rcl\u003d226473135)\n\nThe one in the real code assigns to _tid in a posix c struct so we can\u0027t change its value, and this CL doesn\u0027t change the result so this is still the same as the code is currently.\n\nI changed the unit test which is the g_aborted_thread you mentioned, but since it is a unit test there should be no production changes related to that.\n\nDone.",
+      "parentUuid": "8b1f95ad_90e8d535",
+      "revId": "12ef8977bf5b6712c2a58c3da48d4a24cabb5e1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
