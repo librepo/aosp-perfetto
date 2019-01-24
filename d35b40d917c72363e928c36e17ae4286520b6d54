@@ -16,6 +16,24 @@
       "revId": "d35b40d917c72363e928c36e17ae4286520b6d54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08b55a11_a15edab0",
+        "filename": "tools/add_test_trace.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-24T14:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b148aa77_47317276",
+      "revId": "d35b40d917c72363e928c36e17ae4286520b6d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
