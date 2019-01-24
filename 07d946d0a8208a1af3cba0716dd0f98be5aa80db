@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a70acdb7_9fc0e5b0",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T10:41:12Z",
+      "side": 1,
+      "message": "end_state, to be consistent with the sched switch event naming (also matches the end_state() name func next to it)",
+      "revId": "07d946d0a8208a1af3cba0716dd0f98be5aa80db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cbe7b6b_847e8f45",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T10:41:12Z",
+      "side": 1,
+      "message": "EndState",
+      "revId": "07d946d0a8208a1af3cba0716dd0f98be5aa80db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef57bf9f_7e2ebd8a",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T10:41:12Z",
+      "side": 1,
+      "message": "can we make it so that the only  operators allowed are EQ and NEQ and specialize them to do the bitmapping? \nI\u0027d also consider using MATCH to do \"bitwise OR\", something like:\n\n\u0027D|K\u0027 MATCH \u0027D\u0027 -\u003e true",
+      "range": {
+        "startLine": 112,
+        "startChar": 71,
+        "endLine": 112,
+        "endChar": 73
+      },
+      "revId": "07d946d0a8208a1af3cba0716dd0f98be5aa80db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4a0106_a352b922",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T10:41:12Z",
+      "side": 1,
+      "message": "I don\u0027t think that alpha sorting will matter, while I think that we\u0027ll often want to group by state (regardless of the sorting).\nCan we simply sort by numerics here? It\u0027s going to be simpler and faster.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 4
+      },
+      "revId": "07d946d0a8208a1af3cba0716dd0f98be5aa80db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
