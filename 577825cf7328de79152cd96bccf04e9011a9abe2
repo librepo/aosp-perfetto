@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82c69d47_87b268e0",
+        "filename": "src/trace_processor/ftrace_utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T13:48:41Z",
+      "side": 1,
+      "message": "do we really need this?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48d1b68d_b4d38f14",
+        "filename": "src/trace_processor/ftrace_utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T13:48:41Z",
+      "side": 1,
+      "message": "imho this is state_ \u0026 !kValid",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "318f3ab2_db64ef5b",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T13:48:41Z",
+      "side": 1,
+      "message": "Can we have a std::array\u003c2048, char[4]\u003e with all the possible states? Having to compute the string on the flight and allocating/deallocating all the times seems a waste.\nBetter to waste 8KB one off and use static strings.",
+      "range": {
+        "startLine": 102,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 54
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfaec376_80161f10",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T13:48:41Z",
+      "side": 1,
+      "message": "can we do in this CL (or in a separate one and land them together)?\n I don\u0027t like keeping accumulating these small things that keep biting us. How invasive is to  do this?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 74
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a8e70c_476c421a",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T13:48:41Z",
+      "side": 1,
+      "message": "return an error here too?",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 29
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8046e441_c62b6fe5",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T13:48:41Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 29
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea14621f_451c3128",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T13:48:41Z",
+      "side": 1,
+      "message": "why these two? Can\u0027t we just do:\n(state.raw_state() \u0026 compare.raw_state()) \u003d\u003d compare.raw_state() ?",
+      "range": {
+        "startLine": 165,
+        "startChar": 5,
+        "endLine": 166,
+        "endChar": 72
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ebe765_6f7f4b6d",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T13:48:41Z",
+      "side": 1,
+      "message": "why these? isn\u0027t !is_valid() \u003d\u003d sql_NULL \u003d 0 already?",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 7
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cb28956_afad8439",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-24T13:48:41Z",
+      "side": 1,
+      "message": "let\u0027s avoid this if possible (see other comment)",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "577825cf7328de79152cd96bccf04e9011a9abe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
