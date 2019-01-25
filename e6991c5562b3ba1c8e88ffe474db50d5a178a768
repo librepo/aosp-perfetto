@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9db9765d_d1a5b88f",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-25T10:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ada3b0d1_b5a1ef9a",
+      "range": {
+        "startLine": 497,
+        "startChar": 9,
+        "endLine": 497,
+        "endChar": 32
+      },
+      "revId": "e6991c5562b3ba1c8e88ffe474db50d5a178a768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0999ef2_bc4d62a2",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-24T17:22:02Z",
       "side": 1,
       "message": "In this case, should you still add back padding for any chunks that you ended up deleting (even if you didn\u0027t delete enough)? Or do we not care because we never write/clear anything in the buffer ever again? Either way, should probably add a comment about this :)",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 20
+      },
+      "revId": "e6991c5562b3ba1c8e88ffe474db50d5a178a768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eed1abb_c4c8b517",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-25T10:00:49Z",
+      "side": 1,
+      "message": "Good point. I fixed by making DeleteNextChunksFor() atomic (as in, deletes everything at the end if doesn\u0027t bail out before). This also makes it consistent with what its comment says (when it returns -1 leaves everything untouched)",
+      "parentUuid": "f0999ef2_bc4d62a2",
       "range": {
         "startLine": 264,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "85f67eae_f91ae287",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-25T10:00:49Z",
+      "side": 1,
+      "message": "This is used only for manual debugging, when setting the TRACE_BUFFER_VERBOSE_LOGGING() to 1.\nIn that case I quite like to see one statement for each write attempt",
+      "parentUuid": "d892a2ec_84def921",
+      "range": {
+        "startLine": 832,
+        "startChar": 0,
+        "endLine": 832,
+        "endChar": 42
+      },
+      "revId": "e6991c5562b3ba1c8e88ffe474db50d5a178a768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d78ab37b_1d565a05",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "e6991c5562b3ba1c8e88ffe474db50d5a178a768",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de412f50_7243eebf",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-25T10:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d78ab37b_1d565a05",
+      "range": {
+        "startLine": 69,
+        "startChar": 64,
+        "endLine": 69,
+        "endChar": 65
+      },
+      "revId": "e6991c5562b3ba1c8e88ffe474db50d5a178a768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "dd77060f_23979d35",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-25T10:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea35192f_6df199ed",
+      "range": {
+        "startLine": 559,
+        "startChar": 18,
+        "endLine": 559,
+        "endChar": 20
+      },
+      "revId": "e6991c5562b3ba1c8e88ffe474db50d5a178a768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34d62dd4_364f716a",
         "filename": "src/tracing/core/trace_buffer_unittest.cc",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2019-01-24T17:22:02Z",
       "side": 1,
       "message": "nit: is this 16 the ChunkHeader size? if so, maybe introduce a constant for that.",
+      "range": {
+        "startLine": 1621,
+        "startChar": 22,
+        "endLine": 1621,
+        "endChar": 24
+      },
+      "revId": "e6991c5562b3ba1c8e88ffe474db50d5a178a768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cca7bc75_3e967cad",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-25T10:00:49Z",
+      "side": 1,
+      "message": "Yeah I know, but I did this all over this file and in many places \"- kHdrSize\" or similar causes too much wrapping.",
+      "parentUuid": "34d62dd4_364f716a",
       "range": {
         "startLine": 1621,
         "startChar": 22,
@@ -160,6 +304,30 @@
       "revId": "e6991c5562b3ba1c8e88ffe474db50d5a178a768",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd94051_9d92a253",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-25T10:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c70f76a_a4ccd70c",
+      "range": {
+        "startLine": 1649,
+        "startChar": 48,
+        "endLine": 1649,
+        "endChar": 54
+      },
+      "revId": "e6991c5562b3ba1c8e88ffe474db50d5a178a768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
