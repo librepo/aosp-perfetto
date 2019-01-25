@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c024696b_a6254078",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-25T12:44:57Z",
+      "side": 1,
+      "message": "You\u0027re right, I\u0027ve overlooked that libbase is linked in (I thought I explicitly checked for this...).",
+      "parentUuid": "9e26cbeb_a4d68908",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 52
+      },
+      "revId": "2a131f3f478b68c404cb25ad19b381b3ae07c326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "130412d0_6739c84c",
         "filename": "include/perfetto/base/logging.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "2a131f3f478b68c404cb25ad19b381b3ae07c326",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "795d02a0_46071fed",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-25T12:44:57Z",
+      "side": 1,
+      "message": "the two log.h headers are incompatible as they both define the same enum names for levels.",
+      "parentUuid": "130412d0_6739c84c",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "2a131f3f478b68c404cb25ad19b381b3ae07c326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
