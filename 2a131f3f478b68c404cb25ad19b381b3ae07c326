@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e26cbeb_a4d68908",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-25T09:48:21Z",
+      "side": 1,
+      "message": "I think this along is not enough, because base will still build without",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 52
+      },
+      "revId": "2a131f3f478b68c404cb25ad19b381b3ae07c326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "130412d0_6739c84c",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-25T09:48:21Z",
+      "side": 1,
+      "message": "I think this should just be PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)  (which is the in-tree build)",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "2a131f3f478b68c404cb25ad19b381b3ae07c326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
