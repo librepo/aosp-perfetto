@@ -22,6 +22,30 @@
       "revId": "a08c4cba5b5fd76458e1358d318f09b61ad96a3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79940c5a_fde11260",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-25T10:23:40Z",
+      "side": 1,
+      "message": "Ah fair point. Lemme add two variables and make also these transactional",
+      "parentUuid": "b04d7408_d07219ef",
+      "range": {
+        "startLine": 354,
+        "startChar": 10,
+        "endLine": 354,
+        "endChar": 16
+      },
+      "revId": "a08c4cba5b5fd76458e1358d318f09b61ad96a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
