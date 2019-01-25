@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b04d7408_d07219ef",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-01-25T10:12:02Z",
+      "side": 1,
+      "message": "This means we may now update the stats (here and padding_bytes_cleared below) even if we don\u0027t end up performing those actions. Might be ok though?",
+      "range": {
+        "startLine": 354,
+        "startChar": 10,
+        "endLine": 354,
+        "endChar": 16
+      },
+      "revId": "a08c4cba5b5fd76458e1358d318f09b61ad96a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
