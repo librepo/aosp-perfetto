@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bdb9a6d_0ee49776",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-25T09:33:59Z",
+      "side": 1,
+      "message": "can you add them to the whitelist?",
+      "range": {
+        "startLine": 1777,
+        "startChar": 0,
+        "endLine": 1778,
+        "endChar": 32
+      },
+      "revId": "cc0f1a67984398140c24af617547ab1f8bd8a3c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
