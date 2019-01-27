@@ -63,45 +63,6 @@ export interface PermalinkConfig {
   hash?: string;       // Set by the controller when the link has been created.
 }
 
-export interface RecordConfig {
-  [key: string]: null|number|boolean|string|string[];
-
-  // Global settings
-  durationSeconds: number;
-  writeIntoFile: boolean;
-  fileWritePeriodMs: number|null;
-
-  // Buffer setup
-  bufferSizeMb: number;
-
-  // Ftrace
-  ftrace: boolean;
-  ftraceEvents: string[];
-  atraceCategories: string[];
-  atraceApps: string[];
-  ftraceDrainPeriodMs: number|null;
-  ftraceBufferSizeKb: number|null;
-
-  // Ps
-  processMetadata: boolean;
-  scanAllProcessesOnStart: boolean;
-  procStatusPeriodMs: number|null;
-
-  // SysStats
-  sysStats: boolean;
-  meminfoPeriodMs: number|null;
-  meminfoCounters: string[];
-  vmstatPeriodMs: number|null;
-  vmstatCounters: string[];
-  statPeriodMs: number|null;
-  statCounters: string[];
-
-  // Battery and power
-  power: boolean;
-  batteryPeriodMs: number|null;
-  batteryCounters: string[];
-}
-
 export interface TraceTime {
   startSec: number;
   endSec: number;
@@ -163,6 +124,116 @@ export const defaultTraceTime = {
   endSec: 10,
 };
 
+export declare type RecordMode = 'STOP_WHEN_FULL' | 'RING_BUFFER' | 'LONG_TRACE';
+
+export interface RecordConfig {
+  [key: string]: null|number|boolean|string|string[];
+
+  // Global settings
+  mode: RecordMode;
+  durationMs: number;
+  durationSeconds: number;
+  writeIntoFile: boolean;
+  maxFileSizeMb: number;
+  fileWritePeriodMs: number|null;
+
+  // Buffer setup
+  bufferSizeMb: number;
+
+  // CPU probes
+  cpuCoarse: boolean;
+  cpuSched: boolean;
+  cpuLatency: boolean;
+
+  // Power probes
+  batteryDrain: boolean;
+  boardSensors: boolean;
+  cpuFreq: boolean;
+
+  // Memory probes
+  memMeminfo: boolean;
+  memVmstat: boolean;
+  memLmk: boolean;
+  memProcStat: boolean;
+
+  // Ftrace
+  ftrace: boolean;
+  atrace: boolean;
+  ftraceEvents: string[];
+  atraceCategories: string[];
+  atraceApps: string[];
+  ftraceDrainPeriodMs: number|null;
+  ftraceBufferSizeKb: number|null;
+
+  // Ps
+  processMetadata: boolean;
+  scanAllProcessesOnStart: boolean;
+  procStatusPeriodMs: number;
+
+  // SysStats
+  sysStats: boolean;
+  meminfoPeriodMs: number;
+  meminfoCounters: string[];
+  vmstatPeriodMs: number;
+  vmstatCounters: string[];
+  statPeriodMs: number;
+  statCounters: string[];
+
+  // Battery and power
+  power: boolean;
+  batteryPeriodMs: number;
+  batteryCounters: string[];
+}
+
+export function createEmptyRecordConfig(): RecordConfig {
+  return {
+    mode: 'STOP_WHEN_FULL',
+    durationMs: 10000.0,
+    durationSeconds: 10.0,
+    writeIntoFile: false,
+    maxFileSizeMb: 32,
+    fileWritePeriodMs: null,
+    bufferSizeMb: 10.0,
+
+    cpuCoarse: false,
+    cpuSched: false,
+    cpuLatency: false,
+
+    batteryDrain: false,
+    boardSensors: false,
+    cpuFreq: false,
+
+    memMeminfo: false,
+    memVmstat: false,
+    memLmk: false,
+    memProcStat: false,
+
+    ftrace: false,
+    atrace: false,
+    ftraceEvents: [],
+    atraceApps: [],
+    atraceCategories: [],
+    ftraceDrainPeriodMs: null,
+    ftraceBufferSizeKb: 2 * 1024,
+
+    processMetadata: false,
+    scanAllProcessesOnStart: false,
+    procStatusPeriodMs: 1000,
+
+    sysStats: false,
+    meminfoPeriodMs: 1000,
+    meminfoCounters: [],
+    vmstatPeriodMs: 1000,
+    vmstatCounters: [],
+    statPeriodMs: 1000,
+    statCounters: [],
+
+    power: false,
+    batteryPeriodMs: 1000,
+    batteryCounters: [],
+  };
+}
+
 export function createEmptyState(): State {
   return {
     route: null,
@@ -187,37 +258,5 @@ export function createEmptyState(): State {
 
     status: {msg: '', timestamp: 0},
     selectedNote: null,
-  };
-}
-
-export function createEmptyRecordConfig(): RecordConfig {
-  return {
-    durationSeconds: 10.0,
-    writeIntoFile: false,
-    fileWritePeriodMs: null,
-    bufferSizeMb: 10.0,
-
-    ftrace: false,
-    ftraceEvents: [],
-    atraceApps: [],
-    atraceCategories: [],
-    ftraceDrainPeriodMs: null,
-    ftraceBufferSizeKb: 2 * 1024,
-
-    processMetadata: false,
-    scanAllProcessesOnStart: false,
-    procStatusPeriodMs: null,
-
-    sysStats: false,
-    meminfoPeriodMs: null,
-    meminfoCounters: [],
-    vmstatPeriodMs: null,
-    vmstatCounters: [],
-    statPeriodMs: null,
-    statCounters: [],
-
-    power: false,
-    batteryPeriodMs: 1000,
-    batteryCounters: [],
   };
 }
