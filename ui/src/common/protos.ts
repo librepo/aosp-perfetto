@@ -18,10 +18,12 @@ import * as protos from '../gen/protos';
 // Aliases protos to avoid the super nested namespaces.
 // See https://www.typescriptlang.org/docs/handbook/namespaces.html#aliases
 import IAndroidPowerConfig = protos.perfetto.protos.IAndroidPowerConfig;
+import IBufferConfig = protos.perfetto.protos.TraceConfig.IBufferConfig;
 import IProcessStatsConfig = protos.perfetto.protos.IProcessStatsConfig;
 import IRawQueryArgs = protos.perfetto.protos.IRawQueryArgs;
 import ISysStatsConfig = protos.perfetto.protos.ISysStatsConfig;
 import ITraceConfig = protos.perfetto.protos.ITraceConfig;
+import BufferConfig = protos.perfetto.protos.TraceConfig.BufferConfig;
 import BatteryCounters =
     protos.perfetto.protos.AndroidPowerConfig.BatteryCounters;
 import MeminfoCounters = protos.perfetto.protos.MeminfoCounters;
@@ -185,11 +187,13 @@ export function*
 
 export {
   IAndroidPowerConfig,
+  IBufferConfig,
   IProcessStatsConfig,
   IRawQueryArgs,
   ISysStatsConfig,
   ITraceConfig,
   BatteryCounters,
+  BufferConfig,
   MeminfoCounters,
   RawQueryArgs,
   RawQueryResult,
