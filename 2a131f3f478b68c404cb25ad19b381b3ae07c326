@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4056fd92_a272243f",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-28T21:06:47Z",
+      "side": 1,
+      "message": "Actually no, my original conclusion was correct. perfetto/base\u0027s sources \u0026 includes are part of the single rule in the generated Android.bp. \"libbase\" that is linked in refers to Android\u0027s //system/core/base library.",
+      "parentUuid": "c024696b_a6254078",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 52
+      },
+      "revId": "2a131f3f478b68c404cb25ad19b381b3ae07c326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "130412d0_6739c84c",
         "filename": "include/perfetto/base/logging.h",
         "patchSetId": 1
