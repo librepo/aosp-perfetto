@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "496db453_180d7a65",
+        "filename": "src/android_internal/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:37:20Z",
+      "side": 1,
+      "message": "out of curiosity what we use this for? I am not opposed, but couldn\u0027t spot which code in your .cc file uses it.",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86d6d26f_4631b1a2",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:37:20Z",
+      "side": 1,
+      "message": "nit: C includes go before c++ ones, move 2 lines up (we also typically separate with \\n, to prevent that clang-format reshuffles them)\n\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da9cc59_402ef86e",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:37:20Z",
+      "side": 1,
+      "message": "I would not hold onto an object returned by hwbinder, because I am not sure which lifetime guarantees you get (can you access strings even after the call and after the binder channel is closed?).\n\nI\u0027d instead create an equivalent of RailInfo that we expose to the caller (I called RailDescriptor in my other comment in the .h file, feel free to pick a better name) and cache the data we need in here.",
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1f32b7_518870d2",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:37:20Z",
+      "side": 1,
+      "message": "this doesn\u0027t seem clang-format-ed.\nPlz run git cl format (https://docs.perfetto.dev/#/contributing.md)",
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e8ec8ce_e7236389",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:37:20Z",
+      "side": 1,
+      "message": "if this goes away (Because of returning it through the first call) I\u0027d consider making this loop inside the  energy_cb lambda, so you avoid the extra vector copy.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 64
+      },
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b8e6b32_9bcb5f9c",
+        "filename": "src/android_internal/power_stats_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:37:20Z",
+      "side": 1,
+      "message": "why do we keep passing the rail name and subsystem for each GetEnergyData call?\nFeels like this should be a a property of GetNumberRails, as it doesn\u0027t change (hopefully) when polling",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57c1d538_28fbbfe5",
+        "filename": "src/android_internal/power_stats_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:37:20Z",
+      "side": 1,
+      "message": "This instead I\u0027d make a\n\nbool GetAvailableRails(RailDescriptor*, size_t* size_of_arr); \nAnd return name and subsystem here.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
