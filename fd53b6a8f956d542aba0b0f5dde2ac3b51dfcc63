@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93c3dea1_69f5cdad",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:08:06Z",
+      "side": 1,
+      "message": "this is unfortunate, however what I did in cases like this is using a shared_ptr.\nThe problem of release() is that if the weak object gets destroyed between the PostTask and the time when you actually get to run the task, you leak one object. shared_ptr avoids that (in lack of a move-only bind state)",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 45
+      },
+      "revId": "fd53b6a8f956d542aba0b0f5dde2ac3b51dfcc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ffcd60d_daace62c",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:08:06Z",
+      "side": 1,
+      "message": "I think this comment is superfluous, this is just explaining how WeakPtr works. We have some other hundreds usages like this,  commenting on it all the time doesn\u0027t scale.",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 29
+      },
+      "revId": "fd53b6a8f956d542aba0b0f5dde2ac3b51dfcc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6315bdbc_5ea31fa4",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:08:06Z",
+      "side": 1,
+      "message": "This comments needs to be stronger, for future ourselves :D\nThis is not just an optimization, we strictly rely on this in the scenario where the SMB is filled by ourselves, and the service won\u0027t clear it until we tell it to. In this case we can\u0027t posttask to tell it, we have to IPC directly.",
+      "range": {
+        "startLine": 272,
+        "startChar": 62,
+        "endLine": 273,
+        "endChar": 24
+      },
+      "revId": "fd53b6a8f956d542aba0b0f5dde2ac3b51dfcc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
