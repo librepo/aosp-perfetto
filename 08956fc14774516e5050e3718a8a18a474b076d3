@@ -2,6 +2,86 @@
   "comments": [
     {
       "key": {
+        "uuid": "8efd7e48_01350168",
+        "filename": "include/perfetto/base/task_runner.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:01:38Z",
+      "side": 1,
+      "message": "s/to see//",
+      "revId": "08956fc14774516e5050e3718a8a18a474b076d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d7b253_98254849",
+        "filename": "include/perfetto/base/task_runner.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:01:38Z",
+      "side": 1,
+      "message": "I think this is more \"the same thread where the TaskRunner\u0027s task run\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 53,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "08956fc14774516e5050e3718a8a18a474b076d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f3e8e4_4802af10",
+        "filename": "include/perfetto/base/task_runner.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:01:38Z",
+      "side": 1,
+      "message": "s/ which /. This/",
+      "range": {
+        "startLine": 73,
+        "startChar": 32,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "08956fc14774516e5050e3718a8a18a474b076d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "688f5788_f5a7d805",
+        "filename": "include/perfetto/base/unix_task_runner.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:01:38Z",
+      "side": 1,
+      "message": "nit: remove this \\n",
+      "revId": "08956fc14774516e5050e3718a8a18a474b076d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc84373b_d72ed262",
         "filename": "include/perfetto/base/unix_task_runner.h",
         "patchSetId": 6
@@ -19,6 +99,92 @@
         "endLine": 72,
         "endChar": 57
       },
+      "revId": "08956fc14774516e5050e3718a8a18a474b076d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "381d4cdb_2c2c1a2b",
+        "filename": "src/base/task_runner_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:01:38Z",
+      "side": 1,
+      "message": "Plz collapse these into the same test. we\u0027re slowly getting into the state where the gtest output is insanely large, trying to minimize the TEST_F bloat.",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 51
+      },
+      "revId": "08956fc14774516e5050e3718a8a18a474b076d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb66832_3d4d171a",
+        "filename": "src/base/task_runner_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:01:38Z",
+      "side": 1,
+      "message": "What I\u0027d do is also create a different TaskRunner on the dedicated thread and post the EXPECT_FALSE in a task, just to make sure that the logic still holds when you have 2 TR, something like:\n\nstd::thread thread(\n      [\u0026main_tr] {\n  TypedTaskRunner second_tr;\n  second_tr.PostTask([main_tr, second_tr] {EXPECT_FALSE(...);  second_tr.Quit()}\n  second_tr.Run()\n\n}",
+      "range": {
+        "startLine": 370,
+        "startChar": 15,
+        "endLine": 370,
+        "endChar": 16
+      },
+      "revId": "08956fc14774516e5050e3718a8a18a474b076d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f87c7c2_9798a2b3",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:01:38Z",
+      "side": 1,
+      "message": "I\u0027d paranoidly set the thread_id_ here, because here you are 100% sure that you are on the right thread.\nI can imagine that at some point in the future somebody refactors the taskrunner and allows it to be created on a different thread and later started on its own thread.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "08956fc14774516e5050e3718a8a18a474b076d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7936ca9_6ad9dc9b",
+        "filename": "src/profiling/memory/client_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-28T09:01:38Z",
+      "side": 1,
+      "message": "Nice! thanks",
       "revId": "08956fc14774516e5050e3718a8a18a474b076d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
