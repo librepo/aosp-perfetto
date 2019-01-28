@@ -155,8 +155,6 @@ class CpuSliceTrack extends Track<Config, Data> {
     ctx.font = '12px Google Sans';
     const charWidth = ctx.measureText('dbpqaouk').width / 8;
 
-    const isHovering = globals.frontendLocalState.hoveredUtid !== -1;
-
     for (let i = 0; i < data.starts.length; i++) {
       const tStart = data.starts[i];
       const tEnd = data.ends[i];
@@ -167,7 +165,7 @@ class CpuSliceTrack extends Track<Config, Data> {
       const rectStart = timeScale.timeToPx(tStart);
       const rectEnd = timeScale.timeToPx(tEnd);
       const rectWidth = rectEnd - rectStart;
-      if (rectWidth < 0.1) continue;
+      if (rectWidth < 0.3) continue;
 
       const threadInfo = globals.threads.get(utid);
 
@@ -187,6 +185,7 @@ class CpuSliceTrack extends Track<Config, Data> {
         }
       }
 
+      const isHovering = globals.frontendLocalState.hoveredUtid !== -1;
       const isThreadHovered = globals.frontendLocalState.hoveredUtid === utid;
       const isProcessHovered = globals.frontendLocalState.hoveredPid === pid;
       const color = colorForThread(threadInfo);
