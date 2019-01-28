@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3861bb33_3863e661",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-28T13:54:49Z",
+      "side": 1,
+      "message": "Add a counter for this too?",
+      "revId": "750335b9b45096a3bcb1876b0d051d43c057e801",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a094096_3963398c",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-28T13:54:49Z",
+      "side": 1,
+      "message": "If you are going to have a counter for this, we should not ELOG here (maybe DLOG until we get a sense of whether this happens).",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "750335b9b45096a3bcb1876b0d051d43c057e801",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
