@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "03380965_3ed9b94e",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-01-28T13:59:33Z",
+      "side": 1,
+      "message": "Also I think in some cases atrace_tgid will be 0 (on P and ARC++ for example). This is because the end event would not actually have the tgid at all.\n\nCould we keep the atrace_tgid !\u003d 0 check.",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 32
+      },
+      "revId": "750335b9b45096a3bcb1876b0d051d43c057e801",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a094096_3963398c",
         "filename": "src/trace_processor/slice_tracker.cc",
         "patchSetId": 2
