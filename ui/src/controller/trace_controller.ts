@@ -29,7 +29,11 @@ import {QuantizedLoad, ThreadDesc} from '../frontend/globals';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
 import {CPU_FREQ_TRACK_KIND} from '../tracks/cpu_freq/common';
 import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices/common';
-import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
+import {
+  PROCESS_SCHEDULING_TRACK_KIND
+} from '../tracks/process_scheduling/common';
+
+// import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
 
 import {Child, Children, Controller} from './controller';
 import {globals} from './globals';
@@ -376,7 +380,7 @@ export class TraceController extends Controller<States> {
         addSummaryTrackActions.push(Actions.addTrack({
           id: summaryTrackId,
           engineId: this.engineId,
-          kind: PROCESS_SUMMARY_TRACK,
+          kind: PROCESS_SCHEDULING_TRACK_KIND,
           name: `${upid === null ? tid : pid} summary`,
           config: {pidForColor, upid, utid},
         }));
