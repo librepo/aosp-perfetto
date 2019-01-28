@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c1b88ce_82ffa290",
+        "filename": "src/android_internal/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-28T16:18:30Z",
+      "side": 1,
+      "message": "Well spotted! I think that this was needed for the API that \"streams\" energy values (which we are not using yet). Same for fmq",
+      "parentUuid": "496db453_180d7a65",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86d6d26f_4631b1a2",
         "filename": "src/android_internal/power_stats_hal.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "7671d462ede30856f4e2d233c95684f393375475",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34a87823_4bf20208",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-28T16:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86d6d26f_4631b1a2",
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "66f7b68f_2a663a1a",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-28T16:18:30Z",
+      "side": 1,
+      "message": "Don\u0027t think we need caching any more if this class is just an interface to call the HAL methods. Removed it.",
+      "parentUuid": "0da9cc59_402ef86e",
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b1f32b7_518870d2",
         "filename": "src/android_internal/power_stats_hal.cc",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "7671d462ede30856f4e2d233c95684f393375475",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10cae8df_c0149f84",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-28T16:18:30Z",
+      "side": 1,
+      "message": "Done. What\u0027s the easiest way to do that from AOSP repo by the way? git cl format doesn\u0027t work for me (\"cl\" is not a recognized git command). git-clang-format didn\u0027t edit any files for me either, so I ended up running clang-format -i \u003cfile\u003e for all source files I\u0027m changing, which isn\u0027t ideal.",
+      "parentUuid": "4b1f32b7_518870d2",
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "ecf6e5d8_84b406e6",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-28T16:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e8ec8ce_e7236389",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 64
+      },
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b8e6b32_9bcb5f9c",
         "filename": "src/android_internal/power_stats_hal.h",
         "patchSetId": 1
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "e4856935_d2130238",
+        "filename": "src/android_internal/power_stats_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-28T16:18:30Z",
+      "side": 1,
+      "message": "Yep, it won\u0027t change during polling. I wasn\u0027t sure how much logic we wanted to have on the caller vs. power_stats_hal. If you are happy to match indices etc when you can this then SGTM.",
+      "parentUuid": "8b8e6b32_9bcb5f9c",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57c1d538_28fbbfe5",
         "filename": "src/android_internal/power_stats_hal.h",
         "patchSetId": 1
@@ -142,6 +268,30 @@
       "revId": "7671d462ede30856f4e2d233c95684f393375475",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd112b1_072ddc26",
+        "filename": "src/android_internal/power_stats_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-28T16:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c1d538_28fbbfe5",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
