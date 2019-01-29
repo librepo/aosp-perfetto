@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "8d56017d_bb4bbe38",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-29T14:15:40Z",
+      "side": 1,
+      "message": "Well it has \"ANDROID\" in the name already (PERFETTO_ANDROID_ASYNC_SAFE_LOG).\nAnyhow, fine both ways.",
+      "parentUuid": "a4253221_5d217255",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 48
+      },
+      "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fb9cdef_15d0d677",
         "filename": "tools/gen_android_bp",
         "patchSetId": 3
@@ -219,6 +243,24 @@
       "side": 1,
       "message": "The previous approach didn\u0027t merge, and instead always appended a separate entry in the build rule. So it wouldn\u0027t work for a rule which already has static_libs.",
       "parentUuid": "2fb9cdef_15d0d677",
+      "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33af382a_f38cd5af",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-29T14:15:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9118197f_09df77c6",
       "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
