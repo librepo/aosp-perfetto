@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e38210b0_6e2d8cfb",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-29T13:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcab2bcb_0dad13bf",
+      "range": {
+        "startLine": 293,
+        "startChar": 6,
+        "endLine": 293,
+        "endChar": 10
+      },
+      "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b1054ad_30bc0401",
         "filename": "BUILD.gn",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "998ae483_38f9a33d",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-29T13:44:32Z",
+      "side": 1,
+      "message": "You\u0027re right, I\u0027ve mixed up is_android and build_with_android. Done.",
+      "parentUuid": "1b1054ad_30bc0401",
+      "range": {
+        "startLine": 295,
+        "startChar": 36,
+        "endLine": 295,
+        "endChar": 61
+      },
+      "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8739ff9e_38838c5d",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-29T13:44:32Z",
+      "side": 1,
+      "message": "Done, thanks for the suggestion.",
+      "parentUuid": "4df94281_6900be5d",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26018181_f7489985",
         "filename": "include/perfetto/base/logging.h",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a4253221_5d217255",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-29T13:44:32Z",
+      "side": 1,
+      "message": "I\u0027d rather keep this, as it makes it more explicit which type of build this declaration applies to from a skimming read (especially for readers who aren\u0027t already familiar with this safe logging construct).",
+      "parentUuid": "26018181_f7489985",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 48
+      },
+      "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fb9cdef_15d0d677",
         "filename": "tools/gen_android_bp",
         "patchSetId": 3
@@ -108,6 +204,24 @@
       "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9118197f_09df77c6",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-29T13:44:32Z",
+      "side": 1,
+      "message": "The previous approach didn\u0027t merge, and instead always appended a separate entry in the build rule. So it wouldn\u0027t work for a rule which already has static_libs.",
+      "parentUuid": "2fb9cdef_15d0d677",
+      "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
