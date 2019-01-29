@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcab2bcb_0dad13bf",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-29T10:03:30Z",
+      "side": 1,
+      "message": "s/The hack/This/, it\u0027s a well thought engineering decision :D",
+      "range": {
+        "startLine": 293,
+        "startChar": 6,
+        "endLine": 293,
+        "endChar": 10
+      },
+      "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b1054ad_30bc0401",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-29T10:03:30Z",
+      "side": 1,
+      "message": "I think this is unnecessary, build_with_android and build_standalone are mutually exclusive.\nLook at perfetto.gni",
+      "range": {
+        "startLine": 295,
+        "startChar": 36,
+        "endLine": 295,
+        "endChar": 61
+      },
+      "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4df94281_6900be5d",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-29T10:03:30Z",
+      "side": 1,
+      "message": "imo slightly more readable if you do (indentation is only for the sake of explaining better):\n\n\n#if defined(PERFETTO_ANDROID_ASYNC_SAFE_LOG)\n   #if !PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || !(PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)\n     #error ...\n   #endif\n   #include \u003casync_safe/log.h\u003e\n\n#elif PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)\n  #include \u003candroid/log.h\u003e\n#endif\n\nSo you check that you don\u0027t:\n1) try to use PERFETTO_ANDROID_ASYNC_SAFE_LOG outside of android\n2) try to use PERFETTO_ANDROID_ASYNC_SAFE_LOG outside of in-tree builds",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26018181_f7489985",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-29T10:03:30Z",
+      "side": 1,
+      "message": "at this point this first condition is redundant",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 48
+      },
+      "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb9cdef_15d0d677",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-29T10:03:30Z",
+      "side": 1,
+      "message": "Not opposed but, just out of curiosity, why this change? we were using static_libs before .",
+      "revId": "ff3fba2a5de085e1f7f446f33fe80aa9e9f9af6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
