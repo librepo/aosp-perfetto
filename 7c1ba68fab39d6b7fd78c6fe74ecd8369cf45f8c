@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "063fbab0_7a989ace",
+        "filename": "ui/src/base/binary_search.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-01-29T16:23:10Z",
+      "side": 1,
+      "message": "Add a short comment for this and searchRange just to make the difference clear",
+      "revId": "7c1ba68fab39d6b7fd78c6fe74ecd8369cf45f8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c0a0305_e107634b",
         "filename": "ui/src/tracks/process_scheduling/common.ts",
         "patchSetId": 5
