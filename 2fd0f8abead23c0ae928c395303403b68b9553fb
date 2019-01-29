@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bf78c8b0_df1cbfa8",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-29T09:56:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf221c4_b80e3029",
+      "revId": "2fd0f8abead23c0ae928c395303403b68b9553fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60cca52e_e8802372",
         "filename": "src/android_internal/power_stats_hal.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "2fd0f8abead23c0ae928c395303403b68b9553fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5846ba67_788f2391",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-29T09:56:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60cca52e_e8802372",
+      "revId": "2fd0f8abead23c0ae928c395303403b68b9553fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "cbf54896_2c4f0845",
+        "filename": "src/android_internal/power_stats_hal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-29T09:56:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0559242_92e1aa1f",
+      "revId": "2fd0f8abead23c0ae928c395303403b68b9553fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae35ec77_05f6708e",
         "filename": "src/android_internal/power_stats_hal.h",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "2fd0f8abead23c0ae928c395303403b68b9553fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "290982c0_c7d36442",
+        "filename": "src/android_internal/power_stats_hal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-29T09:56:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae35ec77_05f6708e",
+      "revId": "2fd0f8abead23c0ae928c395303403b68b9553fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
