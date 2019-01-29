@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0ddf95a_a6a41c48",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-29T17:00:38Z",
+      "side": 1,
+      "message": "I\u0027m not sure how awkward this makes the rest of the code but here I would do:\n\nselectedSlice: SliceSelection|null;\n\nThat way code that uses selectedSlice can do:\n\nif (state.selectedSlice) {\n  // ... do stuff with selected slice\n}\n\ninstead of\n\nif (state.selectedSlice.utid !\u003d\u003d 0 \u0026\u0026 state.selectedSlice.timestamp !\u003d\u003d 0) {\n  // ... do stuff with selected slice\n}",
+      "range": {
+        "startLine": 156,
+        "startChar": 17,
+        "endLine": 156,
+        "endChar": 32
+      },
+      "revId": "fed7923cf93fbe429be4c1bb5609d239d12de1eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f9e1c74_ac46cfca",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-29T17:00:38Z",
+      "side": 1,
+      "message": "Replying on toNs(fromNs(ts)) \u003d\u003d\u003d ts seems a little fragile maybe we could store the rowid in the selectedSlice instead.",
+      "range": {
+        "startLine": 44,
+        "startChar": 35,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "fed7923cf93fbe429be4c1bb5609d239d12de1eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159304c1_cf2cc377",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-29T17:00:38Z",
+      "side": 1,
+      "message": "nit: might be a bit nicer with the two checks first:\n\nif (result.numRecords !\u003d\u003d 1 || globals.state.selectedSlice !\u003d\u003d selectedSlice)\n  return;\n\n// ...\nglobals.publish(\u0027SliceDetails\u0027, selected);\n\nThen there is a bit less nesting.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "fed7923cf93fbe429be4c1bb5609d239d12de1eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3395b636_d141d15f",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-29T17:00:38Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 7
+      },
+      "revId": "fed7923cf93fbe429be4c1bb5609d239d12de1eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeebd935_b73cb56d",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-29T17:00:38Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 35,
+        "startChar": 32,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "fed7923cf93fbe429be4c1bb5609d239d12de1eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab8b85da_9c993116",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-29T17:00:38Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 245,
+        "startChar": 6,
+        "endLine": 245,
+        "endChar": 7
+      },
+      "revId": "fed7923cf93fbe429be4c1bb5609d239d12de1eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0508b606_add9d3be",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-29T17:00:38Z",
+      "side": 1,
+      "message": "We try to keep all timestamps in the frontend \u0026 state in seconds, that way we only have to convert once (when reading from the table). I would either make this rename this field to be timestampNs or do the conversion in the controller instead.",
+      "range": {
+        "startLine": 292,
+        "startChar": 55,
+        "endLine": 292,
+        "endChar": 70
+      },
+      "revId": "fed7923cf93fbe429be4c1bb5609d239d12de1eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
