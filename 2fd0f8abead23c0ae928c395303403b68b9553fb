@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdf221c4_b80e3029",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-29T09:38:18Z",
+      "side": 1,
+      "message": "I wouldn\u0027t do that because the caller cannot depend on Status (which is a HIDL generated thing) and you don\u0027t want your caller to depend/hard-code those values.\nJust return false.",
+      "revId": "2fd0f8abead23c0ae928c395303403b68b9553fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60cca52e_e8802372",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-29T09:38:18Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "2fd0f8abead23c0ae928c395303403b68b9553fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0559242_92e1aa1f",
+        "filename": "src/android_internal/power_stats_hal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-29T09:38:18Z",
+      "side": 1,
+      "message": "Plz add a comment saying what is the return value, not 100% sure how to interpret something that both returns an uint32 and an output size_t argument.\nAlso be consistent with comment styles, either // or /* (we tend to use // everywhere)",
+      "revId": "2fd0f8abead23c0ae928c395303403b68b9553fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae35ec77_05f6708e",
+        "filename": "src/android_internal/power_stats_hal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-29T09:38:18Z",
+      "side": 1,
+      "message": "I think these can be bools",
+      "revId": "2fd0f8abead23c0ae928c395303403b68b9553fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

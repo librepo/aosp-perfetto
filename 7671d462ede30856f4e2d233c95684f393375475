@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "7acb02f7_c45e486a",
+        "filename": "src/android_internal/power_stats_hal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-29T09:38:18Z",
+      "side": 1,
+      "message": "I usually have clang-format hooked up in my IDE.\nIn lack of that, as per https://docs.perfetto.dev/#/contributing.md\n---\ngit cl upload from [Chromium depot tools] is the preferred workflow to upload patches, as it supports presubmits and code formatting via git cl format.\n---\n\n[Chromium depot tools] points ultimately to\nhttps://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up",
+      "parentUuid": "10cae8df_c0149f84",
+      "revId": "7671d462ede30856f4e2d233c95684f393375475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e8ec8ce_e7236389",
         "filename": "src/android_internal/power_stats_hal.cc",
         "patchSetId": 1
