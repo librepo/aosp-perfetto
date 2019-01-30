@@ -22,6 +22,30 @@
       "revId": "4fe06e0d73e74ccdb11b0c3cafcce155a94ecbb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8df91882_6431d990",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-30T18:00:30Z",
+      "side": 1,
+      "message": "Indeed. Thanks. Copy-paste of an ancient mistake.",
+      "parentUuid": "267b7428_e6f7bcb9",
+      "range": {
+        "startLine": 104,
+        "startChar": 14,
+        "endLine": 104,
+        "endChar": 22
+      },
+      "revId": "4fe06e0d73e74ccdb11b0c3cafcce155a94ecbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
