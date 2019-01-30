@@ -46,6 +46,30 @@
       "revId": "e12f8088012c761d82a18c6f10e554e372d37b41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f1dfdbe_2b27afc0",
+        "filename": "gn/standalone/BUILDCONFIG.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-30T17:30:40Z",
+      "side": 1,
+      "message": "Thanks. Maybe note this reasoning somewhere in a comment?",
+      "parentUuid": "4a96c5c8_c74f13b7",
+      "range": {
+        "startLine": 66,
+        "startChar": 34,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "e12f8088012c761d82a18c6f10e554e372d37b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
