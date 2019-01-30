@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "267b7428_e6f7bcb9",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-30T17:56:39Z",
+      "side": 1,
+      "message": "from a skimming pass, so might be a silly question - I don\u0027t understand this bit, should it be set_unit()? (also below).",
+      "range": {
+        "startLine": 104,
+        "startChar": 14,
+        "endLine": 104,
+        "endChar": 22
+      },
+      "revId": "4fe06e0d73e74ccdb11b0c3cafcce155a94ecbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
