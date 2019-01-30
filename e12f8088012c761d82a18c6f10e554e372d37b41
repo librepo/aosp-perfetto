@@ -70,6 +70,30 @@
       "revId": "e12f8088012c761d82a18c6f10e554e372d37b41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94ac4241_0b16d605",
+        "filename": "gn/standalone/BUILDCONFIG.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-30T17:48:12Z",
+      "side": 1,
+      "message": "Added some words to the android_liblog config definition.",
+      "parentUuid": "7f1dfdbe_2b27afc0",
+      "range": {
+        "startLine": 66,
+        "startChar": 34,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "e12f8088012c761d82a18c6f10e554e372d37b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
