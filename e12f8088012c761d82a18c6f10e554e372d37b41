@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b789839_63691593",
+        "filename": "gn/standalone/BUILDCONFIG.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-30T17:19:01Z",
+      "side": 1,
+      "message": "Why don\u0027t we put \"//gn/standalone:android_liblog\" here? Then presumably the static_library rules would not change.",
+      "range": {
+        "startLine": 66,
+        "startChar": 34,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "e12f8088012c761d82a18c6f10e554e372d37b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
