@@ -22,6 +22,30 @@
       "revId": "e12f8088012c761d82a18c6f10e554e372d37b41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a96c5c8_c74f13b7",
+        "filename": "gn/standalone/BUILDCONFIG.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-01-30T17:29:26Z",
+      "side": 1,
+      "message": "Then the dependencies (i.e. the source_sets) would also have this config applied to them -\u003e the liblog gets forced onto the leaf target, as it\u0027s then a library needed by a leaf\u0027s dependency.\n\nOn static_lib changes - I think we do want to *not* emit the liblog there by default (and we do want it dropped from current cases afaiu).",
+      "parentUuid": "0b789839_63691593",
+      "range": {
+        "startLine": 66,
+        "startChar": 34,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "e12f8088012c761d82a18c6f10e554e372d37b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
