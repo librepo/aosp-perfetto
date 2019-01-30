@@ -53,6 +53,7 @@ enum TableId : uint8_t {
   kCounters = 1,
   kRawEvents = 2,
   kInstants = 3,
+  kSched = 4,
 };
 
 // The top 8 bits are set to the TableId and the bottom 32 to the row of the
@@ -137,6 +138,11 @@ class TraceStorage {
       };
     };
 
+    struct RowAndCount {
+      uint32_t start = 0;
+      uint32_t count = 0;
+    };
+
     const std::deque<RowId>& ids() const { return ids_; }
     const std::deque<StringId>& flat_keys() const { return flat_keys_; }
     const std::deque<StringId>& keys() const { return keys_; }
@@ -144,25 +150,36 @@ class TraceStorage {
     const std::multimap<RowId, uint32_t>& args_for_id() const {
       return args_for_id_;
     }
-    size_t args_count() const { return ids_.size(); }
+    const std::deque<RowAndCount>& raw_table_args_for_id_2() const {
+      return raw_table_args_for_id_2_;
+    }
+    uint32_t args_count() const { return static_cast<uint32_t>(ids_.size()); }
 
-    void AddArg(RowId id, StringId flat_key, StringId key, Variadic value) {
-      // TODO(b/123252504): disable this code to stop blow-ups in ingestion time
-      // and memory.
-      perfetto::base::ignore_result(id);
-      perfetto::base::ignore_result(flat_key);
-      perfetto::base::ignore_result(key);
-      perfetto::base::ignore_result(value);
-      /*
+    void AddArg(RowId id, StringId, StringId key, Variadic value) {
       if (id == kInvalidRowId)
         return;
 
       ids_.emplace_back(id);
-      flat_keys_.emplace_back(flat_key);
+      // flat_keys_.emplace_back(flat_key);
       keys_.emplace_back(key);
       arg_values_.emplace_back(value);
-      args_for_id_.emplace(id, static_cast<uint32_t>(args_count() - 1));
-      */
+
+      auto pair = ParseRowId(id);
+      if (pair.first == TableId::kRawEvents) {
+        if (pair.second != raw_table_args_for_id_2_.size() - 1) {
+          raw_table_args_for_id_2_.emplace_back();
+          auto* last = &raw_table_args_for_id_2_.back();
+          if (raw_table_args_for_id_2_.size() > 1) {
+            auto new_size = raw_table_args_for_id_2_.size();
+            auto* penult = &raw_table_args_for_id_2_[new_size - 2];
+            last->start = penult->start + penult->count;
+          } else {
+            last->start = 0;
+          }
+        }
+        raw_table_args_for_id_2_.back().count++;
+      }
+      // args_for_id_.emplace(id, static_cast<uint32_t>(args_count() - 1));
     }
 
    private:
@@ -171,6 +188,7 @@ class TraceStorage {
     std::deque<StringId> keys_;
     std::deque<Variadic> arg_values_;
     std::multimap<RowId, uint32_t> args_for_id_;
+    std::deque<RowAndCount> raw_table_args_for_id_2_;
   };
 
   class Slices {
@@ -187,7 +205,7 @@ class TraceStorage {
       utids_.emplace_back(utid);
       end_states_.emplace_back(end_state);
       priorities_.emplace_back(priority);
-      rows_for_utids_.emplace(utid, slice_count() - 1);
+      // rows_for_utids_.emplace(utid, slice_count() - 1);
       return slice_count() - 1;
     }
 
@@ -199,7 +217,9 @@ class TraceStorage {
       end_states_[index] = end_state;
     }
 
-    size_t slice_count() const { return start_ns_.size(); }
+    uint32_t slice_count() const {
+      return static_cast<uint32_t>(start_ns_.size());
+    }
 
     const std::deque<uint32_t>& cpus() const { return cpus_; }
 
@@ -396,7 +416,9 @@ class TraceStorage {
                          static_cast<uint32_t>(raw_event_count() - 1));
     }
 
-    size_t raw_event_count() const { return timestamps_.size(); }
+    uint32_t raw_event_count() const {
+      return static_cast<uint32_t>(timestamps_.size());
+    }
 
     const std::deque<int64_t>& timestamps() const { return timestamps_; }
 
@@ -519,6 +541,14 @@ class TraceStorage {
   static RowId CreateRowId(TableId table, uint32_t row) {
     static constexpr uint8_t kRowIdTableShift = 32;
     return (static_cast<RowId>(table) << kRowIdTableShift) | row;
+  }
+
+  static std::pair<uint8_t, uint32_t> ParseRowId(RowId rowid) {
+    static constexpr uint8_t kRowIdTableShift = 32;
+    auto id = static_cast<uint64_t>(rowid);
+    auto table_id = static_cast<uint8_t>(id >> kRowIdTableShift);
+    auto row = static_cast<uint32_t>(id & ((1ul << kRowIdTableShift) - 1));
+    return std::make_pair(table_id, row);
   }
 
   const Slices& slices() const { return slices_; }
