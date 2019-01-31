@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61b43ee3_64c99200",
+        "filename": "ui/src/tracks/android_log/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T17:43:14Z",
+      "side": 1,
+      "message": "nit 2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "328099be4c870750f4b56a0fb93b62922b9e2a81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61ba16b_3574c54b",
+        "filename": "ui/src/tracks/android_log/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T17:43:14Z",
+      "side": 1,
+      "message": "250 also here?",
+      "range": {
+        "startLine": 85,
+        "startChar": 48,
+        "endLine": 85,
+        "endChar": 51
+      },
+      "revId": "328099be4c870750f4b56a0fb93b62922b9e2a81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
