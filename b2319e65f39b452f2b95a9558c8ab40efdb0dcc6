@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20b824ec_176937ba",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-31T16:32:34Z",
+      "side": 1,
+      "message": "Primiano, do you know why this appears as removed?",
+      "range": {
+        "startLine": 2499,
+        "startChar": 4,
+        "endLine": 2499,
+        "endChar": 31
+      },
+      "revId": "b2319e65f39b452f2b95a9558c8ab40efdb0dcc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
