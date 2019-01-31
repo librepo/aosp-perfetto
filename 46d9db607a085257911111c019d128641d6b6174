@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d93b174_dbad7bd3",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T17:30:31Z",
+      "side": 1,
+      "message": "// Where available enables per-power-rail measurements.\nbool collect_power_rails \u003d 3;",
+      "range": {
+        "startLine": 332,
+        "startChar": 16,
+        "endLine": 332,
+        "endChar": 33
+      },
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11b81b66_b862a87b",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T17:30:31Z",
+      "side": 1,
+      "message": "ah sorry this is always mysterious, we should fix it.\nJust add your proto to tools/gen_merged_protos",
+      "range": {
+        "startLine": 2499,
+        "startChar": 8,
+        "endLine": 2499,
+        "endChar": 31
+      },
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b70ae85a_307281ab",
+        "filename": "protos/perfetto/trace/power/power_rails.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T17:30:31Z",
+      "side": 1,
+      "message": "add a comment saying \"This is only emitted at the beginning of the trace\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a0a968_0c44974c",
+        "filename": "protos/perfetto/trace/power/power_rails.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T17:30:31Z",
+      "side": 1,
+      "message": "timestamp_ms",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dd01ea8_f5c60125",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T17:30:31Z",
+      "side": 1,
+      "message": "I think what you want here is \nif (counter_enabled_.none())\n   return\n\nsize() is a static property of the array and will always return 8",
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15f39204_334fe0b8",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T17:30:31Z",
+      "side": 1,
+      "message": "auto",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 50
+      },
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45009207_bbf8abf3",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T17:30:31Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ffbb143_f138b42a",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T17:30:31Z",
+      "side": 1,
+      "message": "const auto\u0026 : ...",
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3f7cc84_c575483d",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T17:30:31Z",
+      "side": 1,
+      "message": "just checking (I don\u0027t remember the other cl): are these guaranteed to be null terminated?",
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
