@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e133cf02_52af3fe1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T13:21:16Z",
+      "side": 1,
+      "message": "\"with the same values\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 50,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "a8a5c3f48b843a80e660c4f9c67a0b07b1adfa35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c126bc0f_74e161c4",
+        "filename": "src/trace_processor/args_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T13:21:16Z",
+      "side": 1,
+      "message": "who resizes this?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "a8a5c3f48b843a80e660c4f9c67a0b07b1adfa35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12cd608b_e1870047",
+        "filename": "src/trace_processor/args_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T13:21:16Z",
+      "side": 1,
+      "message": "unused",
+      "revId": "a8a5c3f48b843a80e660c4f9c67a0b07b1adfa35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6b40e11_9a1da77f",
+        "filename": "src/trace_processor/args_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T13:21:16Z",
+      "side": 1,
+      "message": "can you add a comment to have a quick explanation of what this does?",
+      "revId": "a8a5c3f48b843a80e660c4f9c67a0b07b1adfa35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e15ce1_df76d775",
+        "filename": "src/trace_processor/args_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T13:21:16Z",
+      "side": 1,
+      "message": "add a comment to explain what this does",
+      "revId": "a8a5c3f48b843a80e660c4f9c67a0b07b1adfa35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e55934_f36bcc43",
+        "filename": "src/trace_processor/args_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T13:21:16Z",
+      "side": 1,
+      "message": "is this vector going to be relatively small, just to keep args for a given event, right?",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "a8a5c3f48b843a80e660c4f9c67a0b07b1adfa35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5851cf2_16434180",
+        "filename": "src/trace_processor/args_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T13:21:16Z",
+      "side": 1,
+      "message": "+const",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 25
+      },
+      "revId": "a8a5c3f48b843a80e660c4f9c67a0b07b1adfa35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "051e3401_bc5ff987",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T13:21:16Z",
+      "side": 1,
+      "message": "can you clarify which flush method is this (there are many)",
+      "range": {
+        "startLine": 272,
+        "startChar": 42,
+        "endLine": 272,
+        "endChar": 47
+      },
+      "revId": "a8a5c3f48b843a80e660c4f9c67a0b07b1adfa35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ba96c6e_d77abdd0",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T13:21:16Z",
+      "side": 1,
+      "message": "I think the way to do this is defining, at the end of the file:\n\nnamespace std {\n  template \u003c\u003e struct hash\u003c::perfetto::trace_processor::Arg\u003e\n  ...\n\nso you can use std::hash, which is more composable.\nand add a comment here saying \"see end of the file for the hash() function\"",
+      "revId": "a8a5c3f48b843a80e660c4f9c67a0b07b1adfa35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d33034a_b5c78049",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T13:21:16Z",
+      "side": 1,
+      "message": "should just one of the keys (the one with the [index] notation) be enough right?\nThe other should always be a subset of that.",
+      "range": {
+        "startLine": 153,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 51
+      },
+      "revId": "a8a5c3f48b843a80e660c4f9c67a0b07b1adfa35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa44fdba_7313c904",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T13:21:16Z",
+      "side": 1,
+      "message": "Hmm the 16 here is a bit arbitrary. gut feeling is that there is never going to be a value that is a good tradeoff between memory waste and enough args.\n\nCould this be:\n- a global vector\u003cArg\u003e (for all args)\n- argset having just a {uint32_t begin, uint32_t end} of indexes into that vector?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 39
+      },
+      "revId": "a8a5c3f48b843a80e660c4f9c67a0b07b1adfa35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b72484a4_2c1e0fef",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T13:21:16Z",
+      "side": 1,
+      "message": "add a comment to tell that the return type is table_id, row_id, even just\nstd::pair\u003cint8_t /*table*/, uint32_t /*row*/\u003e",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 62
+      },
+      "revId": "a8a5c3f48b843a80e660c4f9c67a0b07b1adfa35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
