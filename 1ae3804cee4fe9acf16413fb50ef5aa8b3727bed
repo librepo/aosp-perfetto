@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40c29572_9e2b6ef0",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-31T15:26:36Z",
+      "side": 1,
+      "message": "Should this be kInitialized for consistency?",
+      "revId": "1ae3804cee4fe9acf16413fb50ef5aa8b3727bed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce0305db_3405d8d3",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-31T15:26:36Z",
+      "side": 1,
+      "message": "this is C++. Use g_client_state.compare_exchange_strong",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 51
+      },
+      "revId": "1ae3804cee4fe9acf16413fb50ef5aa8b3727bed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01427602_67aae65a",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-01-31T15:26:36Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 321,
+        "startChar": 12,
+        "endLine": 321,
+        "endChar": 51
+      },
+      "revId": "1ae3804cee4fe9acf16413fb50ef5aa8b3727bed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
