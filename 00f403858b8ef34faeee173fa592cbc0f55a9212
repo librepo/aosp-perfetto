@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b795bc3c_791ce650",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T06:01:37Z",
+      "side": 1,
+      "message": "IMHO this is a bit misleading, this seems more \"adapt call-sites to API changes in libprocinfo\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "00f403858b8ef34faeee173fa592cbc0f55a9212",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
