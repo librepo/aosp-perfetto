@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d88d3eb0_de47b1b3",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-31T17:08:04Z",
+      "side": 1,
+      "message": "if id \u003d\u003d\u003d null we now do nothing, maybe we should remove the \"| null\" here and instead have a\ndeslectAll() action.",
+      "range": {
+        "startLine": 282,
+        "startChar": 50,
+        "endLine": 282,
+        "endChar": 56
+      },
+      "revId": "32d970785e63e824368d8937a34d2998ac24fa43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8940aac5_6da1893c",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-31T17:08:04Z",
+      "side": 1,
+      "message": "nit: extracting currentSelection might make the cleaner.",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "32d970785e63e824368d8937a34d2998ac24fa43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e78edc72_7663f0d7",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-31T17:08:04Z",
+      "side": 1,
+      "message": "It would be nice to avoid this assert. We shouldn\u0027t need it since we only get to this point if\ncurrentSelection.kind \u003d\u003d\u003d \u0027SLICE\u0027 however typescript is not clever enough to prove that kind \u003d\u003d\u003d SLICE implies args is a SliceSelection the interface:\n\nexport interface Selection {\n  kind: \u0027SLICE\u0027|\u0027NOTE\u0027;\n  args: SliceSelection | string;\n}\n\nWe can slightly rejig the interface definitions to give it a hand:\n\nhttps://www.typescriptlang.org/play/#src\u003dinterface%20NoteSelection%20%7B%0D%0A%20%20%20%20kind%3A%20\u0027NOT\u0027%3B%0D%0A%20%20%20%20id%3A%20string%3B%0D%0A%7D%0D%0A%0D%0Ainterface%20SliceSelection%20%7B%0D%0A%20%20%20%20kind%3A%20\u0027SLICE\u0027%3B%0D%0A%20%20%20%20utid%3A%20number%3B%0D%0A%20%20%20%20id%3A%20number%3B%0D%0A%7D%0D%0A%0D%0Atype%20ASelection%20%3D%20NoteSelection%20%7C%20SliceSelection%20%7C%20null%3B%0D%0A%0D%0Afunction%20foo(s%3A%20ASelection)%20%7B%0D%0A%20%20%20%20if%20(!s%20%7C%7C%20s.kind%20%3D%3D%3D%20\u0027NOTE\u0027)%20return%3B%0D%0A%20%20%20%20console.log(s.utid)%3B%0D%0A%7D",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 73
+      },
+      "revId": "32d970785e63e824368d8937a34d2998ac24fa43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae729fe1_d0aa7a0e",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-31T17:08:04Z",
+      "side": 1,
+      "message": "we should be able to avoid these casts, see comment in selection_controller",
+      "range": {
+        "startLine": 243,
+        "startChar": 50,
+        "endLine": 243,
+        "endChar": 59
+      },
+      "revId": "32d970785e63e824368d8937a34d2998ac24fa43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ef5b76_6bd1d5b8",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-01-31T17:08:04Z",
+      "side": 1,
+      "message": "nit: you could make this a switch statement",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 12
+      },
+      "revId": "32d970785e63e824368d8937a34d2998ac24fa43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
