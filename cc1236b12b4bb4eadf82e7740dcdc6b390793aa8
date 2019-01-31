@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3142dd38_8234b1ba",
+        "filename": "src/trace_processor/args_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T15:47:07Z",
+      "side": 1,
+      "message": "add a comment explaining that the tracker might have args for different row ids.\nalso maybe have a try to see if using the \"bool needs_sorting\"",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 52
+      },
+      "revId": "cc1236b12b4bb4eadf82e7740dcdc6b390793aa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b94bdac7_dd5bc4fb",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T15:47:07Z",
+      "side": 1,
+      "message": "add a comment explaining why flat_key is not hashed, so it doesn\u0027t look like an omission",
+      "range": {
+        "startLine": 156,
+        "startChar": 49,
+        "endLine": 156,
+        "endChar": 51
+      },
+      "revId": "cc1236b12b4bb4eadf82e7740dcdc6b390793aa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c8b8ec_e22603b7",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T15:47:07Z",
+      "side": 1,
+      "message": "plz use expanded \"begin\" and \"end\", or start_idx/end_idx. took me a while to figure out what these were before I realized I suggested this :D",
+      "range": {
+        "startLine": 181,
+        "startChar": 50,
+        "endLine": 181,
+        "endChar": 73
+      },
+      "revId": "cc1236b12b4bb4eadf82e7740dcdc6b390793aa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e7c738d_82c8e4c2",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T15:47:07Z",
+      "side": 1,
+      "message": "maybe AddArgSet() is slightly more easier to reason about",
+      "range": {
+        "startLine": 181,
+        "startChar": 13,
+        "endLine": 181,
+        "endChar": 20
+      },
+      "revId": "cc1236b12b4bb4eadf82e7740dcdc6b390793aa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
