@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d41b51a_19c6f0f4",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-31T17:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d93b174_dbad7bd3",
+      "range": {
+        "startLine": 332,
+        "startChar": 16,
+        "endLine": 332,
+        "endChar": 33
+      },
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11b81b66_b862a87b",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "46d9db607a085257911111c019d128641d6b6174",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aede6fd4_165e98a0",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-31T17:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11b81b66_b862a87b",
+      "range": {
+        "startLine": 2499,
+        "startChar": 8,
+        "endLine": 2499,
+        "endChar": 31
+      },
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fc3359dc_b1518967",
+        "filename": "protos/perfetto/trace/power/power_rails.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-31T17:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b70ae85a_307281ab",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0a0a968_0c44974c",
         "filename": "protos/perfetto/trace/power/power_rails.proto",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b14a7b3d_6840898f",
+        "filename": "protos/perfetto/trace/power/power_rails.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-31T17:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a0a968_0c44974c",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dd01ea8_f5c60125",
         "filename": "src/traced/probes/power/android_power_data_source.cc",
         "patchSetId": 2
@@ -108,6 +204,24 @@
       "revId": "46d9db607a085257911111c019d128641d6b6174",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea1131a_0fc5d770",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-31T17:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dd01ea8_f5c60125",
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "8942ac52_6c7d254e",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-31T17:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15f39204_334fe0b8",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 50
+      },
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45009207_bbf8abf3",
         "filename": "src/traced/probes/power/android_power_data_source.cc",
         "patchSetId": 2
@@ -148,6 +286,24 @@
       "revId": "46d9db607a085257911111c019d128641d6b6174",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfb17078_2a898f59",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-31T17:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45009207_bbf8abf3",
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +324,24 @@
     },
     {
       "key": {
+        "uuid": "ab4d9ef6_9cf4ad29",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-31T17:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ffbb143_f138b42a",
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3f7cc84_c575483d",
         "filename": "src/traced/probes/power/android_power_data_source.cc",
         "patchSetId": 2
@@ -182,6 +356,24 @@
       "revId": "46d9db607a085257911111c019d128641d6b6174",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "847b0d1b_b21b4acf",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-01-31T17:52:04Z",
+      "side": 1,
+      "message": "Yep",
+      "parentUuid": "c3f7cc84_c575483d",
+      "revId": "46d9db607a085257911111c019d128641d6b6174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
