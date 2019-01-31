@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0f2f553a_50cfb49d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T12:06:08Z",
+      "side": 1,
+      "message": "\u003e  I assume the task runner waits for all callbacks to execute no?\n\nAFAIK in chrome, no. It does within some limit, but then just quits.",
+      "parentUuid": "44bff8cf_57feaf3b",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 45
+      },
+      "revId": "fd53b6a8f956d542aba0b0f5dde2ac3b51dfcc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ffcd60d_daace62c",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 2

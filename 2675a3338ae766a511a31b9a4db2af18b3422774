@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "715d29ba_15d904cc",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-01-31T12:06:08Z",
+      "side": 1,
+      "message": "should we remove this thread checker? The code below now deals with the \"called form other thread case\" so this seems to negate that (I think it works in practice because perfetto thread checkers in chrome are no-ops in chrome)",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 42
+      },
+      "revId": "2675a3338ae766a511a31b9a4db2af18b3422774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
