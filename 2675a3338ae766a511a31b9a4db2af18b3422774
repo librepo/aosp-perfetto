@@ -22,6 +22,30 @@
       "revId": "2675a3338ae766a511a31b9a4db2af18b3422774",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1977c44_4f504264",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-01-31T12:19:04Z",
+      "side": 1,
+      "message": "Yeah I think that makes sense eventually chrome will probably use sequence checkers, but we will still handle the case where we are on the same sequence or not correctly so probably don\u0027t need to check fail on it.\n\nRemoved.",
+      "parentUuid": "715d29ba_15d904cc",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 42
+      },
+      "revId": "2675a3338ae766a511a31b9a4db2af18b3422774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
