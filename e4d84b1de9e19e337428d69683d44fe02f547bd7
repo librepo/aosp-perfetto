@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a939011_7835d966",
+        "filename": "src/trace_processor/ftrace_descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-01T13:56:05Z",
+      "side": 1,
+      "message": "num_fields?\nAlso if you move it before, the generated code looks a bit more easier to guess",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "e4d84b1de9e19e337428d69683d44fe02f547bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "201a643a_b4de0255",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-01T13:56:05Z",
+      "side": 1,
+      "message": "add a small comment saying what this loop builds.",
+      "revId": "e4d84b1de9e19e337428d69683d44fe02f547bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f062203_e2393f49",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-01T13:56:05Z",
+      "side": 1,
+      "message": "is this guaranteed to be null_initializeD?",
+      "range": {
+        "startLine": 223,
+        "startChar": 45,
+        "endLine": 223,
+        "endChar": 46
+      },
+      "revId": "e4d84b1de9e19e337428d69683d44fe02f547bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "876ec392_e99d745d",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-01T13:56:05Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 233,
+        "startChar": 33,
+        "endLine": 233,
+        "endChar": 45
+      },
+      "revId": "e4d84b1de9e19e337428d69683d44fe02f547bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ddc9d4_b90b344b",
+        "filename": "src/trace_processor/proto_trace_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-01T13:56:05Z",
+      "side": 1,
+      "message": "add a ocmment on what is this. There are lot of \"name ids\" at this point :)",
+      "revId": "e4d84b1de9e19e337428d69683d44fe02f547bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "366b36b1_3eaa5b3e",
+        "filename": "src/trace_processor/proto_trace_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-01T13:56:05Z",
+      "side": 1,
+      "message": "you could make this a std::array as well, as it\u0027ll be at most the size of the other array, right? It will speed up lookups alitle bit",
+      "revId": "e4d84b1de9e19e337428d69683d44fe02f547bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
