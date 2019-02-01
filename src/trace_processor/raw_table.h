@@ -34,6 +34,10 @@ class RawTable : public StorageTable {
   uint32_t RowCount() override;
   int BestIndex(const QueryConstraints&, BestIndexInfo*) override;
 
+ private:
+  int FormatSystraceArgs(ArgSetId arg_set_id, base::StringWriter* writer);
+  void ToSystrace(sqlite3_context* ctx, int argc, sqlite3_value** argv);
+
   const TraceStorage* const storage_;
 };
 
