@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2e494cd7_b8e82697",
+        "filename": "src/trace_processor/args_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-01T13:00:23Z",
+      "side": 1,
+      "message": "Trying to figure out whether we need to sort or not is more trouble than the cost it saves. Just added a comment.",
+      "parentUuid": "3142dd38_8234b1ba",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 52
+      },
+      "revId": "cc1236b12b4bb4eadf82e7740dcdc6b390793aa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b94bdac7_dd5bc4fb",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "cc1236b12b4bb4eadf82e7740dcdc6b390793aa8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9d32471_86b2241e",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-01T13:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b94bdac7_dd5bc4fb",
+      "range": {
+        "startLine": 156,
+        "startChar": 49,
+        "endLine": 156,
+        "endChar": 51
+      },
+      "revId": "cc1236b12b4bb4eadf82e7740dcdc6b390793aa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,54 @@
       "revId": "cc1236b12b4bb4eadf82e7740dcdc6b390793aa8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3060284e_f9ba4266",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-01T13:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e7c738d_82c8e4c2",
+      "range": {
+        "startLine": 181,
+        "startChar": 13,
+        "endLine": 181,
+        "endChar": 20
+      },
+      "revId": "cc1236b12b4bb4eadf82e7740dcdc6b390793aa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50d12919_0c7149bc",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-01T13:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c8b8ec_e22603b7",
+      "range": {
+        "startLine": 181,
+        "startChar": 50,
+        "endLine": 181,
+        "endChar": 73
+      },
+      "revId": "cc1236b12b4bb4eadf82e7740dcdc6b390793aa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
