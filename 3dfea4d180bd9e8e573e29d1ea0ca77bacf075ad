@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d1d34a2_e06a730a",
+        "filename": "src/trace_processor/run_metric.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-01T09:08:09Z",
+      "side": 1,
+      "message": "AFAICT, std::moving a const ref doesn\u0027t help much (since it can\u0027t modify the referenced struct). I\u0027d assume this does a deep-copy. protos have a Swap() that\u0027s more efficient though, if you can get a hold of a non-const ref/pointer. Or if you can make tp-\u003eExecuteQuery(Sync) return the RawQueryResult directly, that should help too (copy elision).",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 53
+      },
+      "revId": "3dfea4d180bd9e8e573e29d1ea0ca77bacf075ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
