@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6276cd99_8971b864",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-01T11:19:42Z",
+      "side": 1,
+      "message": "Yes, will do in my next CL",
+      "parentUuid": "d88d3eb0_de47b1b3",
+      "range": {
+        "startLine": 282,
+        "startChar": 50,
+        "endLine": 282,
+        "endChar": 56
+      },
+      "revId": "32d970785e63e824368d8937a34d2998ac24fa43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8940aac5_6da1893c",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "32d970785e63e824368d8937a34d2998ac24fa43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff976a6_4a43f6f9",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-01T11:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8940aac5_6da1893c",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "32d970785e63e824368d8937a34d2998ac24fa43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "deaf6ffb_da1e7c5e",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-01T11:19:42Z",
+      "side": 1,
+      "message": "Ah I knew there had to be a better way but did not know the typescript magic required. Done!",
+      "parentUuid": "e78edc72_7663f0d7",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 73
+      },
+      "revId": "32d970785e63e824368d8937a34d2998ac24fa43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae729fe1_d0aa7a0e",
         "filename": "ui/src/frontend/viewer_page.ts",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bd57a6c2_a8547550",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-01T11:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae729fe1_d0aa7a0e",
+      "range": {
+        "startLine": 243,
+        "startChar": 50,
+        "endLine": 243,
+        "endChar": 59
+      },
+      "revId": "32d970785e63e824368d8937a34d2998ac24fa43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5ef5b76_6bd1d5b8",
         "filename": "ui/src/frontend/viewer_page.ts",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "32d970785e63e824368d8937a34d2998ac24fa43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336f5a2c_147f5dbc",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-01T11:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5ef5b76_6bd1d5b8",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 12
+      },
+      "revId": "32d970785e63e824368d8937a34d2998ac24fa43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
