@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3c958eb_d43bf4c2",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-01T16:44:18Z",
+      "side": 1,
+      "message": "comment can be removed?",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 27
+      },
+      "revId": "ae265a64f4a7f2204b15d56cf63f50bab872009c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
