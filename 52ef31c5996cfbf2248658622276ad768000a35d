@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db51525b_9fa9cbaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-01T09:01:17Z",
+      "side": 1,
+      "message": "Add a link to the bug that initially dealt with this plz",
+      "revId": "52ef31c5996cfbf2248658622276ad768000a35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fab727a5_133ba281",
+        "filename": "perfetto.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-01T09:01:17Z",
+      "side": 1,
+      "message": "did you check that it can be effectively unset with the new code? If not, \"2\" might be a safer choice here",
+      "range": {
+        "startLine": 41,
+        "startChar": 61,
+        "endLine": 41,
+        "endChar": 62
+      },
+      "revId": "52ef31c5996cfbf2248658622276ad768000a35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
