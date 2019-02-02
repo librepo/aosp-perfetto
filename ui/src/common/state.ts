@@ -63,45 +63,6 @@ export interface PermalinkConfig {
   hash?: string;       // Set by the controller when the link has been created.
 }
 
-export interface RecordConfig {
-  [key: string]: null|number|boolean|string|string[];
-
-  // Global settings
-  durationSeconds: number;
-  writeIntoFile: boolean;
-  fileWritePeriodMs: number|null;
-
-  // Buffer setup
-  bufferSizeMb: number;
-
-  // Ftrace
-  ftrace: boolean;
-  ftraceEvents: string[];
-  atraceCategories: string[];
-  atraceApps: string[];
-  ftraceDrainPeriodMs: number|null;
-  ftraceBufferSizeKb: number|null;
-
-  // Ps
-  processMetadata: boolean;
-  scanAllProcessesOnStart: boolean;
-  procStatusPeriodMs: number|null;
-
-  // SysStats
-  sysStats: boolean;
-  meminfoPeriodMs: number|null;
-  meminfoCounters: string[];
-  vmstatPeriodMs: number|null;
-  vmstatCounters: string[];
-  statPeriodMs: number|null;
-  statCounters: string[];
-
-  // Battery and power
-  power: boolean;
-  batteryPeriodMs: number|null;
-  batteryCounters: string[];
-}
-
 export interface TraceTime {
   startSec: number;
   endSec: number;
@@ -169,6 +130,105 @@ export const defaultTraceTime = {
   endSec: 10,
 };
 
+export declare type RecordMode =
+    'STOP_WHEN_FULL' | 'RING_BUFFER' | 'LONG_TRACE';
+
+export interface RecordConfig {
+  [key: string]: null|number|boolean|string|string[];
+
+  // Global settings
+  mode: RecordMode;
+  durationMs: number;
+  bufferSizeMb: number;
+
+  // Valid only when mode == 'LONG_TRACE'.
+  maxFileSizeMb: number;
+  fileWritePeriodMs: number;
+
+  // CPU probes
+  cpuSched: boolean;
+  cpuLatency: boolean;
+  cpuFreq: boolean;
+
+  cpuCoarse: boolean;
+  cpuCoarsePollMs: number;
+
+  // Ftrace and atrace.
+  ftrace: boolean;
+  atrace: boolean;
+  ftraceEvents: string[];
+  atraceCats: string[];
+  atraceApps: string[];
+  ftraceBufferSizeKb: number;
+
+  batteryDrain: boolean;
+  batteryDrainPollMs: number;
+
+  boardSensors: boolean;
+
+  // Memory probes
+  meminfo: boolean;
+  meminfoPeriodMs: number;
+  meminfoCounters: string[];
+
+  vmstat: boolean;
+  vmstatPeriodMs: number;
+  vmstatCounters: string[];
+
+  memLmk: boolean;
+
+  // Ps
+  procStats: boolean;
+  procStatsPeriodMs: number;
+  processMetadata: boolean;
+  scanAllProcessesOnStart: boolean;
+}
+
+export function createEmptyRecordConfig(): RecordConfig {
+  return {
+    mode: 'STOP_WHEN_FULL',
+    durationMs: 10000.0,
+    maxFileSizeMb: 100,
+    fileWritePeriodMs: 2500,
+    bufferSizeMb: 10.0,
+
+    cpuSched: false,
+    cpuLatency: false,
+    cpuFreq: false,
+
+    ftrace: false,
+    atrace: false,
+    ftraceEvents: [],
+    atraceApps: [],
+    atraceCats: [],
+    ftraceBufferSizeKb: 2 * 1024,
+
+    cpuCoarse: false,
+    cpuCoarsePollMs: 1000,
+
+    batteryDrain: false,
+    batteryDrainPollMs: 1000,
+
+    boardSensors: false,
+
+    meminfo: false,
+    meminfoPeriodMs: 1000,
+    meminfoCounters: [],
+
+    vmstat: false,
+    vmstatPeriodMs: 1000,
+    vmstatCounters: [],
+
+    memLmk: false,
+    procStats: false,
+    procStatsPeriodMs: 1000,
+    ///
+
+    processMetadata: false,
+    scanAllProcessesOnStart: false,
+  };
+}
+
 export function createEmptyState(): State {
   return {
     route: null,
@@ -194,37 +254,5 @@ export function createEmptyState(): State {
     status: {msg: '', timestamp: 0},
     selectedNote: null,
     selectedSlice: null,
-  };
-}
-
-export function createEmptyRecordConfig(): RecordConfig {
-  return {
-    durationSeconds: 10.0,
-    writeIntoFile: false,
-    fileWritePeriodMs: null,
-    bufferSizeMb: 10.0,
-
-    ftrace: false,
-    ftraceEvents: [],
-    atraceApps: [],
-    atraceCategories: [],
-    ftraceDrainPeriodMs: null,
-    ftraceBufferSizeKb: 2 * 1024,
-
-    processMetadata: false,
-    scanAllProcessesOnStart: false,
-    procStatusPeriodMs: null,
-
-    sysStats: false,
-    meminfoPeriodMs: null,
-    meminfoCounters: [],
-    vmstatPeriodMs: null,
-    vmstatCounters: [],
-    statPeriodMs: null,
-    statCounters: [],
-
-    power: false,
-    batteryPeriodMs: 1000,
-    batteryCounters: [],
   };
 }
