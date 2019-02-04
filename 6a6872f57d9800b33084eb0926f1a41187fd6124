@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcac8c86_90a8fab7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-04T16:59:57Z",
+      "side": 1,
+      "message": "Could you expand a bit on how these behave, what are the uniqueness guarantees, how they relate to writers, etc?",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9943ba_2b7f4b9f",
+        "filename": "protos/perfetto/trace/trusted_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-04T16:59:57Z",
+      "side": 1,
+      "message": "Mind updating this to packet_stream_validator.cc?",
+      "range": {
+        "startLine": 39,
+        "startChar": 42,
+        "endLine": 39,
+        "endChar": 64
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4b5b3b5_be2c22d9",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-04T16:59:57Z",
+      "side": 1,
+      "message": "Should we name these trusted_producer_uid, trusted_producer_id and trusted_writer_id to match the parameters given to CopyChunkUntrusted? Alternatively it might be time to wrap these into a PacketSequenceProperties struct (or something to that effect)?",
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ba502e_cabc6e8a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-04T16:59:57Z",
+      "side": 1,
+      "message": "Could you please change PacketStreamValidator to actually do this? :)",
+      "range": {
+        "startLine": 1032,
+        "startChar": 26,
+        "endLine": 1032,
+        "endChar": 35
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67028415_eaa112f5",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-04T16:59:57Z",
+      "side": 1,
+      "message": "This is still big enough I think?",
+      "range": {
+        "startLine": 1043,
+        "startChar": 30,
+        "endLine": 1043,
+        "endChar": 45
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4df3d657_abf899ba",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-04T16:59:57Z",
+      "side": 1,
+      "message": "s/Writer/Packet/?",
+      "range": {
+        "startLine": 300,
+        "startChar": 21,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81759ae0_6842d0dd",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-04T16:59:57Z",
+      "side": 1,
+      "message": "nit: Use the named constant here.",
+      "range": {
+        "startLine": 308,
+        "startChar": 16,
+        "endLine": 308,
+        "endChar": 17
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17238a81_9cc7ceab",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-04T16:59:57Z",
+      "side": 1,
+      "message": "This works but alternatively we could also use the size of the map as the next id as long as we never remove stuff from it.",
+      "range": {
+        "startLine": 309,
+        "startChar": 39,
+        "endLine": 309,
+        "endChar": 62
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
