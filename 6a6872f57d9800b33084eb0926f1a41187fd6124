@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a6fc536_f13f311d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-05T15:32:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcac8c86_90a8fab7",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9335aee1_d529de79",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 1
