@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "3be8718b_c2a46e6c",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2552,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-05T16:25:54Z",
+      "side": 1,
+      "message": "Reverted :)",
+      "parentUuid": "5d1b076a_85fff176",
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c9943ba_2b7f4b9f",
         "filename": "protos/perfetto/trace/trusted_packet.proto",
         "patchSetId": 1
@@ -502,6 +520,30 @@
       "side": 1,
       "message": "Overflow on 64bit can\u0027t practically happen.even if you assume your code getanetuck in a loop and increments it all the time oncce per nanosecond,it takes hundreds of years before it wraps.\nHavijn said this I am fine either way. I just tend to prefer avoiding branches if we can.",
       "parentUuid": "11b9527b_fafef8ec",
+      "range": {
+        "startLine": 306,
+        "startChar": 6,
+        "endLine": 308,
+        "endChar": 17
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a1a61ca_889c09c0",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-05T16:25:54Z",
+      "side": 1,
+      "message": "Alright, I made this a DCHECK instead, but left it at 32bit. Practically, this can\u0027t happen with 32bit either, given writer IDs are limited to 1024 per producer, and producer IDs are limited to 16bit...",
+      "parentUuid": "035c2de7_b21085c2",
       "range": {
         "startLine": 306,
         "startChar": 6,
