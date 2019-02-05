@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "9335aee1_d529de79",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2552,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-05T14:24:12Z",
+      "side": 1,
+      "message": "given that 0 is invalid, I thionk this doesn\u0027t need the wrapping trick.\nIIRC that was required for trusted_uid just because 0 is a valid uid",
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c9943ba_2b7f4b9f",
         "filename": "protos/perfetto/trace/trusted_packet.proto",
         "patchSetId": 1
@@ -88,6 +105,29 @@
     },
     {
       "key": {
+        "uuid": "071f613e_64182740",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-05T14:24:12Z",
+      "side": 1,
+      "message": "for a future CL: maybe we should change this and emit it only once per sequence it.",
+      "range": {
+        "startLine": 1040,
+        "startChar": 0,
+        "endLine": 1040,
+        "endChar": 73
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67028415_eaa112f5",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 1
@@ -99,6 +139,30 @@
       "writtenOn": "2019-02-04T16:59:57Z",
       "side": 1,
       "message": "This is still big enough I think?",
+      "range": {
+        "startLine": 1043,
+        "startChar": 30,
+        "endLine": 1043,
+        "endChar": 45
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ce3f723_ec34b2ee",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-05T14:24:12Z",
+      "side": 1,
+      "message": "would probably bump to 32 just to be super safe (in the unlikely case of 2 full int64 they take 10+10 byes)",
+      "parentUuid": "67028415_eaa112f5",
       "range": {
         "startLine": 1043,
         "startChar": 30,
@@ -148,6 +212,29 @@
       "range": {
         "startLine": 308,
         "startChar": 16,
+        "endLine": 308,
+        "endChar": 17
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "179c2489_bad0fbbc",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-05T14:24:12Z",
+      "side": 1,
+      "message": "should we just use an int64 for PacketSequenceID? We can avoid thinking about this case then.\nIf we encode as a varint it won\u0027t make a difference.",
+      "range": {
+        "startLine": 306,
+        "startChar": 6,
         "endLine": 308,
         "endChar": 17
       },
