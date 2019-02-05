@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "5d1b076a_85fff176",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2552,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-05T15:38:57Z",
+      "side": 1,
+      "message": "Ahhh you are right I didn\u0027t consider that.a producer could clear its seq id.\nI think you were holding it right, sorry",
+      "parentUuid": "45e324a4_65e0b9f3",
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c9943ba_2b7f4b9f",
         "filename": "protos/perfetto/trace/trusted_packet.proto",
         "patchSetId": 1
@@ -460,6 +478,30 @@
       "side": 1,
       "message": "I dunno. There really shouldn\u0027t be that many packet sequences in a single session (think of all the interning indexes you\u0027d have to keep around!)... Even if we use int64 I\u0027d be inclined to handle the overflow for correctness :P",
       "parentUuid": "179c2489_bad0fbbc",
+      "range": {
+        "startLine": 306,
+        "startChar": 6,
+        "endLine": 308,
+        "endChar": 17
+      },
+      "revId": "6a6872f57d9800b33084eb0926f1a41187fd6124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "035c2de7_b21085c2",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-05T15:38:57Z",
+      "side": 1,
+      "message": "Overflow on 64bit can\u0027t practically happen.even if you assume your code getanetuck in a loop and increments it all the time oncce per nanosecond,it takes hundreds of years before it wraps.\nHavijn said this I am fine either way. I just tend to prefer avoiding branches if we can.",
+      "parentUuid": "11b9527b_fafef8ec",
       "range": {
         "startLine": 306,
         "startChar": 6,
