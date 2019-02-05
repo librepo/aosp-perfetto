@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0130d525_3c4eff40",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-05T14:30:43Z",
+      "side": 1,
+      "message": "the main issue is that this requires an at-exit dtor, which is bad.\nThe usual way to deal with this is to make this a raw pointer to a shared_ptr, but then in this case you have the problem of racing on its initialization.\n\nGiven that:\n1) you\u0027ll need a mutex/spinlock anyways.\n2) You seem to have some extra atomic state\n\nHow about simplifying all this and having:\n- one struct that wraps {MallocDispatch, Client*, client_state}, without being atomic\n- one spinlock/mutext that protects them, and you do everything behind that mutext.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 65
+      },
+      "revId": "c6ccdb6896c56343b91d07e7f902c85fcc50af48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
