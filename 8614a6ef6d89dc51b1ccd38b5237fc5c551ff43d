@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64b91586_c41af77d",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-06T16:58:56Z",
+      "side": 1,
+      "message": "nit: if you add this, maybe also add an empty line after namespace {?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "8614a6ef6d89dc51b1ccd38b5237fc5c551ff43d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
