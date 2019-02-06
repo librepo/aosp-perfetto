@@ -1,0 +1,324 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed418641_d04644ae",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bc87490_d27dd1ba",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "add a comment saying that this is used in the TraceProcessor where we write O(GB) of strings, and printf has proven to be too slow.",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a928c549_0d60d04d",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "n_ -\u003e size_",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d941d1ac_66b1dc11",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "const is irrelevant here",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd0957ee_c55ad147",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "s/Write/Append/ here and elsewhere",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59be5559_a0195d51",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "just call WriteString(data.data(), data.size()).\nThe compiler will be smart enough to inline the call",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24e46da_6513e06f",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "do you ever care about the case of data containing a \\0? That will prematurely truncate your string... unless you return a stringview instead.",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b35c819b_8c38ebdc",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "nit: lowercase (same for Padding) ?",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5c4fc3f_f19796e3",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "kSizeNeeded",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "868b82c8_bef1f905",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "isn\u0027t this really std::max(Padding, digits10 + 2) ?",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 61
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abf0a078_4319b850",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "const bool negate \u003d std::signbit(value);\nuint64_t value \u003d static_cast\u003cuint64_t\u003e(std::abs(value))",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d20702d_b5aed37d",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "I think all can be simplified as:\n\nint padding_left \u003d padding;\nsize_t idx \u003d kStrSize - 1;\ndo {\n  str[idx--] \u003d \u00270\u0027 + (val % 10);\n  val /\u003d 10;\n  padding_left--;\n} while (val \u003e 0 || padding \u003e 0)",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48d6bb5c_88bb8a7f",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "memmove, compiler can be more clever about it",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9181b1d8_6a1f4bd8",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "great choice :D",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "814c032d_1a9e96f3",
+        "filename": "src/base/string_writer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26dd8987_6019f053",
+        "filename": "src/base/string_writer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T22:50:15Z",
+      "side": 1,
+      "message": "cover INT_MAX, INT_MIN\n\nAlso negatives\nalso what happens if you try to write a long int into a small buf?",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
