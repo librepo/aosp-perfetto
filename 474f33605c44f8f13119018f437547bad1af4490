@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d78be6b8_023d92d8",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-06T14:34:03Z",
+      "side": 1,
+      "message": "nit: Think you don\u0027t need this",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 50
+      },
+      "revId": "474f33605c44f8f13119018f437547bad1af4490",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
