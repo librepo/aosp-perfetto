@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72bb6087_e34c1700",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-06T13:26:46Z",
+      "side": 1,
+      "message": "nit: hash\nbut don\u0027t hold this up if this is the only comment",
+      "range": {
+        "startLine": 158,
+        "startChar": 20,
+        "endLine": 158,
+        "endChar": 23
+      },
+      "revId": "813b76026dee7343f28582e9c4dce5bf1c090a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75590d9d_524e50e9",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-06T13:26:46Z",
+      "side": 1,
+      "message": "is this uint64_t?",
+      "range": {
+        "startLine": 161,
+        "startChar": 32,
+        "endLine": 161,
+        "endChar": 46
+      },
+      "revId": "813b76026dee7343f28582e9c4dce5bf1c090a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5341c650_24311ed8",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-06T13:26:46Z",
+      "side": 1,
+      "message": "Do these constants have to match above?\nEither way might be nice to extract them to constants",
+      "range": {
+        "startLine": 186,
+        "startChar": 24,
+        "endLine": 186,
+        "endChar": 42
+      },
+      "revId": "813b76026dee7343f28582e9c4dce5bf1c090a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba268de_74e3a581",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-06T13:26:46Z",
+      "side": 1,
+      "message": "nit: maybe this and kRowIdTableShift be combined to a single constant at global scope",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 51
+      },
+      "revId": "813b76026dee7343f28582e9c4dce5bf1c090a8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
