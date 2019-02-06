@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a67b95fe_d154f0a6",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T08:38:21Z",
+      "side": 1,
+      "message": "Ah correct, this notifies in all cases. forgot to update this.\n\n\u003e Does that flag only take effect in detached mode?\n\nNo, it was a stale comment.",
+      "parentUuid": "cea090b5_9b4f8d57",
+      "revId": "921ea267dcf2f5ea5f33656537ad12a9ea2d1d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a3db5ea_b6a9f8d1",
         "filename": "protos/perfetto/config/trace_config.proto",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2019-02-06T06:53:28Z",
       "side": 1,
       "message": "same comment question here!",
+      "revId": "921ea267dcf2f5ea5f33656537ad12a9ea2d1d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06f0071e_c1b05080",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T08:38:21Z",
+      "side": 1,
+      "message": "No, this file is just auto-generated from the other one :D it\u0027s an auto-copy-paste. Fixed here as well.",
+      "parentUuid": "3a3db5ea_b6a9f8d1",
       "revId": "921ea267dcf2f5ea5f33656537ad12a9ea2d1d97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "921ea267dcf2f5ea5f33656537ad12a9ea2d1d97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edad1f27_4a3d580b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T08:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c31f81b_2d78a7c0",
+      "revId": "921ea267dcf2f5ea5f33656537ad12a9ea2d1d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
