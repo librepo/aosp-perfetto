@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a10ff2f_5ff5e11f",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-06T18:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a2c05bb_3b69899c",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 9
+      },
+      "revId": "6ac24075d9f386c54b024e007b158f8d5a168882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b11eb93b_2fcef3f5",
         "filename": "ui/src/frontend/viewer_page.ts",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "6ac24075d9f386c54b024e007b158f8d5a168882",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "135da864_41ef6942",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-06T18:29:05Z",
+      "side": 1,
+      "message": "Seems to Just Work™. I tried some things and it all was expected behaviour.",
+      "parentUuid": "b11eb93b_2fcef3f5",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 13
+      },
+      "revId": "6ac24075d9f386c54b024e007b158f8d5a168882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
