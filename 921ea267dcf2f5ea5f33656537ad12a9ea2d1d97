@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c31f81b_2d78a7c0",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2019-02-06T04:55:44Z",
+      "side": 1,
+      "message": "update this to sys.trace.trace_end_signal per the update here:\nhttps://android-review.googlesource.com/c/platform/packages/apps/Traceur/+/886616/12/traceur.rc#3",
+      "revId": "921ea267dcf2f5ea5f33656537ad12a9ea2d1d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
