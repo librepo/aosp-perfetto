@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "001b7e38_7899d5e4",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-06T18:29:46Z",
+      "side": 1,
+      "message": "PTAL. I added an assertion that the buffers returned are valid memory.",
+      "parentUuid": "2195c929_c04294b3",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "5905efa8a53570ebb4a4e5f1adab36474c369ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7168c4eb_8f7e9e8e",
         "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
         "patchSetId": 4
