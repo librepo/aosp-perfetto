@@ -16,12 +16,25 @@
 
 #include "src/trace_processor/raw_table.h"
 
+#include <inttypes.h>
+
+#include "src/trace_processor/ftrace_descriptors.h"
 #include "src/trace_processor/sqlite_utils.h"
+
+#include "perfetto/trace/ftrace/ftrace_event.pb.h"
 
 namespace perfetto {
 namespace trace_processor {
 
-RawTable::RawTable(sqlite3*, const TraceStorage* storage) : storage_(storage) {}
+RawTable::RawTable(sqlite3* db, const TraceStorage* storage)
+    : storage_(storage) {
+  auto fn = [](sqlite3_context* ctx, int argc, sqlite3_value** argv) {
+    auto* thiz = static_cast<RawTable*>(sqlite3_user_data(ctx));
+    thiz->ToSystrace(ctx, argc, argv);
+  };
+  sqlite3_create_function(db, "systrace", 1, SQLITE_UTF8 | SQLITE_DETERMINISTIC,
+                          this, fn, nullptr, nullptr);
+}
 
 void RawTable::RegisterTable(sqlite3* db, const TraceStorage* storage) {
   Table::Register<RawTable>(db, storage, "raw");
@@ -54,6 +67,113 @@ int RawTable::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
   }
 
   return SQLITE_OK;
+}
+
+int RawTable::FormatSystraceArgs(const std::string& event_name,
+                                 ArgSetId arg_set_id,
+                                 base::StringWriter* writer) {
+  const auto& args = storage_->args();
+
+  const auto& set_ids = args.set_ids();
+  auto lb = std::lower_bound(set_ids.begin(), set_ids.end(), arg_set_id);
+  auto ub = std::find(lb, set_ids.end(), arg_set_id + 1);
+
+  auto start_row = static_cast<uint32_t>(std::distance(set_ids.begin(), lb));
+
+  auto write_row = [this, &args, writer, start_row](uint32_t arg_row) {
+    if (arg_row != start_row)
+      writer->WriteChar(' ');
+    const auto& key = storage_->GetString(args.keys()[arg_row]);
+    const auto& value = args.arg_values()[arg_row];
+
+    writer->WriteString(key.c_str(), key.length());
+
+    writer->WriteChar('=');
+
+    switch (value.type) {
+      case TraceStorage::Args::Variadic::kInt:
+        writer->WriteInt(value.int_value);
+        break;
+      case TraceStorage::Args::Variadic::kReal:
+        // n += sprintf(&line[n], "%f", value.real_value);
+        break;
+      case TraceStorage::Args::Variadic::kString: {
+        const auto& str = storage_->GetString(value.string_value);
+        writer->WriteString(str.c_str(), str.size());
+      }
+    }
+  };
+
+  if (event_name == "sched_switch") {
+    using SS = protos::SchedSwitchFtraceEvent;
+    write_row(start_row + SS::kPrevCommFieldNumber - 1);
+    write_row(start_row + SS::kPrevPidFieldNumber - 1);
+    write_row(start_row + SS::kPrevPrioFieldNumber - 1);
+
+    const auto& key = storage_->GetString(
+        args.keys()[start_row + SS::kPrevStateFieldNumber - 1]);
+    writer->WriteChar(' ');
+    writer->WriteString(key.c_str(), key.length());
+    writer->WriteChar('=');
+
+    const auto& value =
+        args.arg_values()[start_row + SS::kPrevStateFieldNumber - 1];
+    auto state = static_cast<uint16_t>(value.int_value);
+    writer->WriteString(ftrace_utils::TaskState(state).ToString().data());
+
+    constexpr char kDelimiter[] = " ==>";
+    writer->WriteString(kDelimiter, sizeof(kDelimiter) - 1);
+    write_row(start_row + SS::kNextCommFieldNumber - 1);
+    write_row(start_row + SS::kNextPidFieldNumber - 1);
+    write_row(start_row + SS::kNextPrioFieldNumber - 1);
+    return 0;
+  }
+
+  uint32_t current_row = start_row;
+  for (auto it = lb; it != ub; it++) {
+    write_row(current_row++);
+  }
+  return 0;
+}
+
+void RawTable::ToSystrace(sqlite3_context* ctx,
+                          int argc,
+                          sqlite3_value** argv) {
+  if (argc != 1 || sqlite3_value_type(argv[0]) != SQLITE_INTEGER) {
+    sqlite3_result_error(ctx, "Usage: systrace(id)", -1);
+    return;
+  }
+  RowId id = sqlite3_value_int64(argv[0]);
+  auto pair = TraceStorage::ParseRowId(id);
+  auto row = pair.second;
+
+  const auto& raw = storage_->raw_events();
+
+  UniqueTid utid = raw.utids()[row];
+  const auto& thread = storage_->GetThread(utid);
+  uint32_t tgid = 0;
+  if (thread.upid.has_value()) {
+    tgid = storage_->GetProcess(thread.upid.value()).pid;
+  }
+  const auto& name = storage_->GetString(thread.name_id);
+
+  char line[2048];
+  base::StringWriter writer(line, sizeof(line));
+
+  ftrace_utils::FormatSystracePrefix(raw.timestamps()[row], raw.cpus()[row],
+                                     thread.tid, tgid, base::StringView(name),
+                                     &writer);
+
+  const auto& event_name = storage_->GetString(raw.name_ids()[row]);
+  writer.WriteChar(' ');
+  writer.WriteString(event_name.c_str(), event_name.size());
+
+  constexpr char kNameSuffix[] = ": ";
+  writer.WriteString(kNameSuffix, sizeof(kNameSuffix) - 1);
+
+  FormatSystraceArgs(event_name, raw.arg_set_ids()[row], &writer);
+  sqlite3_result_text(ctx, writer.GetCString(), -1,
+                      sqlite_utils::kSqliteTransient);
 }
 
 }  // namespace trace_processor
