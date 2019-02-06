@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a2c05bb_3b69899c",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-06T16:10:01Z",
+      "side": 1,
+      "message": "Do you need to do this also in track_group_panel?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 9
+      },
+      "revId": "6ac24075d9f386c54b024e007b158f8d5a168882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b11eb93b_2fcef3f5",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-06T16:10:01Z",
+      "side": 1,
+      "message": "How robust is this? If you do things like mousedown in the window, pan, mouse up outside of the window then click do we ignore the deselect?",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 13
+      },
+      "revId": "6ac24075d9f386c54b024e007b158f8d5a168882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
