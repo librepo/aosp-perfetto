@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c82b1d0a_fb6cfa43",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T09:06:54Z",
+      "side": 1,
+      "message": "ah sorry I realized only now, use \u003d 8 for this.\nThis field will be emitted all the times, using an ID \u003c 8 will save one byte, because the proto preamble for stating the field type and field id fits in one byte if field id \u003c 32.\nWe reserved ids \u003c 33 for special occasions (See comment on line 56-57). This is a special occasion :D",
+      "range": {
+        "startLine": 89,
+        "startChar": 40,
+        "endLine": 89,
+        "endChar": 42
+      },
+      "revId": "968a59751b4f5e11ce5b69a41030c2bb19a2924a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9be87ce_dac354ea",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T09:06:54Z",
+      "side": 1,
+      "message": "{}, or  msan might bark",
+      "range": {
+        "startLine": 77,
+        "startChar": 48,
+        "endLine": 77,
+        "endChar": 49
+      },
+      "revId": "968a59751b4f5e11ce5b69a41030c2bb19a2924a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647a8ecd_27dc7eb3",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T09:06:54Z",
+      "side": 1,
+      "message": "nice !",
+      "revId": "968a59751b4f5e11ce5b69a41030c2bb19a2924a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
