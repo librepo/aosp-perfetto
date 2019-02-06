@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f57e13e_0087308a",
+        "filename": "src/trace_processor/counters_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-02-06T17:51:01Z",
+      "side": 1,
+      "message": "I\u0027d move it out of CountersTable (but if the plan is to make it go away might as well ignore this)",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "a93cce348accb1ce19ff5b6f7c95ad34fe6683b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
