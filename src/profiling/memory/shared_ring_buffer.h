@@ -108,6 +108,8 @@ class SharedRingBuffer {
   }
 
  private:
+  friend int FuzzRingBuffer(const uint8_t* data, size_t size);
+
   struct alignas(base::kPageSize) MetadataPage {
     std::atomic<bool> spinlock;
     uint64_t read_pos;
@@ -137,6 +139,9 @@ class SharedRingBuffer {
 
   inline size_t read_avail(const ScopedSpinlock&) {
     PERFETTO_DCHECK(meta_->write_pos >= meta_->read_pos);
+    if (meta_->read_pos > meta_->write_pos)
+      return 0;
+
     auto res = static_cast<size_t>(meta_->write_pos - meta_->read_pos);
     PERFETTO_DCHECK(res <= size_);
     return res;
