@@ -22,6 +22,30 @@
       "revId": "8614a6ef6d89dc51b1ccd38b5237fc5c551ff43d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6597e2_5769fb4d",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-06T19:44:43Z",
+      "side": 1,
+      "message": "kk will fix in a followup to not lose trehugger +1",
+      "parentUuid": "64b91586_c41af77d",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "8614a6ef6d89dc51b1ccd38b5237fc5c551ff43d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
