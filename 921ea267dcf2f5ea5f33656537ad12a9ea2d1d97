@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "cea090b5_9b4f8d57",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2019-02-06T06:53:28Z",
+      "side": 1,
+      "message": "nit: this comment isn\u0027t quite accurate, right? The trace must specifically pass the notify_traceur flag in the proto. Does that flag only take effect in detached mode?",
+      "revId": "921ea267dcf2f5ea5f33656537ad12a9ea2d1d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a3db5ea_b6a9f8d1",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2019-02-06T06:53:28Z",
+      "side": 1,
+      "message": "same comment question here!",
+      "revId": "921ea267dcf2f5ea5f33656537ad12a9ea2d1d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c31f81b_2d78a7c0",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 8
