@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9f65795d_9b2800a4",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-06T22:22:13Z",
+      "side": 1,
+      "message": "std::functions are a type-erased wrapper that have significant runtime overhead, which is not what we want here.",
+      "parentUuid": "37efc3d3_ea051c9b",
+      "revId": "b5407373e3723c6ed0db691febcfcc5bcbe6ea73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61daedd2_f21d2b67",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2019-02-06T22:04:09Z",
       "side": 1,
       "message": "From the last chat on the train feels everything can be dealt with using one spinlock for everything, which is a common pattern easy to reason about. \nWhy are you playing these dangerous games? \nYou are trying to be too clever, and I feel you don\u0027t really need to.\n\nI really invite you folks to look at this series of great talks:\nhttps://channel9.msdn.com/Shows/Going+Deep/Cpp-and-Beyond-2012-Herb-Sutter-atomic-Weapons-2-of-2\n\nAround T\u003d1:23.00 Herb explains how Visual C++ authors got shared_ptr wrong.\nHere, by doing this, you are declaring yourself to be more clever than VC++ authors, by coming up with an even more clever shared_ptr pattern.\n\"And it makes me wonder\" (cit. Led Zeppelin)",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 59
+      },
+      "revId": "b5407373e3723c6ed0db691febcfcc5bcbe6ea73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d7dbbd8_485c73e4",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-06T22:22:13Z",
+      "side": 1,
+      "message": "Leaving this to Ryan, sent this to him with the agreement that he would continue working on this.",
+      "parentUuid": "61daedd2_f21d2b67",
       "range": {
         "startLine": 57,
         "startChar": 0,
