@@ -128,7 +128,10 @@ SharedRingBuffer::~SharedRingBuffer() {
 void SharedRingBuffer::Initialize(base::ScopedFile mem_fd) {
   struct stat stat_buf = {};
   int res = fstat(*mem_fd, &stat_buf);
-  PERFETTO_CHECK(res == 0 && stat_buf.st_size > 0);
+  if (res != 0 || stat_buf.st_size == 0) {
+    PERFETTO_PLOG("Could not attach to fd.");
+    return;
+  }
   auto size_with_meta = static_cast<size_t>(stat_buf.st_size);
   auto size = size_with_meta - kMetaPageSize;
 
@@ -136,7 +139,9 @@ void SharedRingBuffer::Initialize(base::ScopedFile mem_fd) {
   // metadata).
   if (size_with_meta < 2 * base::kPageSize || size % base::kPageSize ||
       (size & (size - 1))) {
+#ifndef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
     PERFETTO_ELOG("SharedRingBuffer size is invalid (%zu)", size_with_meta);
+#endif
     return;
   }
 
