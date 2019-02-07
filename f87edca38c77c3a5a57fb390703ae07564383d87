@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9e477a1e_e5ea8520",
+        "filename": "tools/add_tp_diff_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T16:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eda33f89_5dc242ef",
+      "revId": "f87edca38c77c3a5a57fb390703ae07564383d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c091ae6e_ed5723ac",
         "filename": "tools/add_tp_diff_test.sh",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "f87edca38c77c3a5a57fb390703ae07564383d87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a785a8_3b5868a8",
+        "filename": "tools/add_tp_diff_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T16:35:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c091ae6e_ed5723ac",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 72
+      },
+      "revId": "f87edca38c77c3a5a57fb390703ae07564383d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "715ae1bc_8f487fbb",
+        "filename": "tools/add_tp_diff_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T16:35:59Z",
+      "side": 1,
+      "message": "We\u0027re allowed to have traces in test/trace_processor for python scripts though. I\u0027ll change this to be under test/",
+      "parentUuid": "b3a7358a_c98cae90",
+      "range": {
+        "startLine": 3,
+        "startChar": 9,
+        "endLine": 3,
+        "endChar": 27
+      },
+      "revId": "f87edca38c77c3a5a57fb390703ae07564383d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35a5fd39_23d09001",
         "filename": "tools/add_tp_diff_test.sh",
         "patchSetId": 2
@@ -85,6 +151,30 @@
       "revId": "f87edca38c77c3a5a57fb390703ae07564383d87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f50563b_5e1d6040",
+        "filename": "tools/add_tp_diff_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T16:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35a5fd39_23d09001",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "f87edca38c77c3a5a57fb390703ae07564383d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
