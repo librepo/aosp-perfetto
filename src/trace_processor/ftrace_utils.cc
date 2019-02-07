@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/ftrace_utils.h"
 
+#include <inttypes.h>
 #include <algorithm>
 
 #include "perfetto/base/logging.h"
@@ -23,6 +24,16 @@
 namespace perfetto {
 namespace trace_processor {
 namespace ftrace_utils {
+
+namespace {
+int64_t TimestampToSeconds(int64_t timestamp) {
+  return timestamp / 1000000000l;
+}
+
+int64_t TimestampToMicroseconds(int64_t timestamp) {
+  return (timestamp / 1000) % 1000000l;
+}
+}  // namespace
 
 TaskState::TaskState(const char* state_str) {
   bool invalid_char = false;
@@ -136,6 +147,44 @@ TaskState::TaskStateStr TaskState::ToString() const {
   TaskStateStr output{};
   memcpy(output.data(), buffer, std::min(pos, output.size() - 1));
   return output;
+}
+
+void FormatSystracePrefix(int64_t timestamp,
+                          uint32_t cpu,
+                          uint32_t pid,
+                          uint32_t tgid,
+                          base::StringView name,
+                          base::StringWriter* writer) {
+  int64_t seconds = TimestampToSeconds(timestamp);
+  int64_t useconds = TimestampToMicroseconds(timestamp);
+  if (pid == 0) {
+    name = "<idle>";
+  }
+
+  writer->WriteString(name);
+  writer->WriteChar('-');
+  writer->WriteInt(pid);
+
+  constexpr char kTgidPrefix[] = "     (";
+  writer->WriteString(kTgidPrefix, sizeof(kTgidPrefix) - 1);
+  if (tgid == 0) {
+    constexpr char kNoTgid[] = "-----";
+    writer->WriteString(kNoTgid, sizeof(kNoTgid) - 1);
+  } else {
+    writer->WritePaddedInt<' ', 5>(tgid);
+  }
+  constexpr char kTgidSuffix[] = ") [";
+  writer->WriteString(kTgidSuffix, sizeof(kTgidSuffix) - 1);
+
+  writer->WritePaddedInt<'0', 3>(cpu);
+
+  constexpr char kCpuSuffix[] = "] d..3 ";
+  writer->WriteString(kCpuSuffix, sizeof(kCpuSuffix) - 1);
+
+  writer->WriteInt(seconds);
+  writer->WriteChar('.');
+  writer->WritePaddedInt<'0', 6>(useconds);
+  writer->WriteChar(':');
 }
 
 }  // namespace ftrace_utils
