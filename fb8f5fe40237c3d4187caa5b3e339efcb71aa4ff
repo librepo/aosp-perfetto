@@ -1,0 +1,227 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14b1c6cf_2a7007b4",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T11:01:25Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "fb8f5fe40237c3d4187caa5b3e339efcb71aa4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a743754_f9eb83f2",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T11:01:25Z",
+      "side": 1,
+      "message": "I\u0027ve seen other implementations doing the lucky case (this if) in the header, and then delegating to a LockSlow() in the .cc if that fails",
+      "revId": "fb8f5fe40237c3d4187caa5b3e339efcb71aa4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d8e8e3_90de3a0f",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T11:01:25Z",
+      "side": 1,
+      "message": "nit: s/an/a/",
+      "revId": "fb8f5fe40237c3d4187caa5b3e339efcb71aa4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f22f27e0_d0bbc53a",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T11:01:25Z",
+      "side": 1,
+      "message": "honestly feels like at() should return a std::atomic*, you keep casting all the times. (and in the few cases where you don\u0027t, make it a relaxed load)",
+      "revId": "fb8f5fe40237c3d4187caa5b3e339efcb71aa4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c93c4e4_374d64b4",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T11:01:25Z",
+      "side": 1,
+      "message": "DCHECK is aligned to kAlignment?",
+      "range": {
+        "startLine": 205,
+        "startChar": 42,
+        "endLine": 205,
+        "endChar": 43
+      },
+      "revId": "fb8f5fe40237c3d4187caa5b3e339efcb71aa4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "debf44da_aec4d3df",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T11:01:25Z",
+      "side": 1,
+      "message": "inline this in the header?",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 36
+      },
+      "revId": "fb8f5fe40237c3d4187caa5b3e339efcb71aa4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d574f0a6_4bfd53de",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T11:01:25Z",
+      "side": 1,
+      "message": "2019",
+      "revId": "fb8f5fe40237c3d4187caa5b3e339efcb71aa4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e10afbd7_f3443091",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T11:01:25Z",
+      "side": 1,
+      "message": "minor thing, but if you make the Buffer move-only, and you take a Buffer (without const\u0026) here, lifetime becomes a bit more explicit.",
+      "range": {
+        "startLine": 102,
+        "startChar": 16,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "fb8f5fe40237c3d4187caa5b3e339efcb71aa4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f046efa_37bd80df",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T11:01:25Z",
+      "side": 1,
+      "message": "1) add a \\n\n2) add a comment clarifying in which case the caller is expected to use this.\n\nIs this really needed only for writing? Doesn\u0027t BeginRead() need the spinlock as well?\nOr is this assuming that there is only one reader? (I guess it\u0027s the case, add little comment saying sort of \"it\u0027s fine\")",
+      "revId": "fb8f5fe40237c3d4187caa5b3e339efcb71aa4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d39015f6_25f2e0ff",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T11:01:25Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 34
+      },
+      "revId": "fb8f5fe40237c3d4187caa5b3e339efcb71aa4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "726fcf09_de41f092",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T11:01:25Z",
+      "side": 1,
+      "message": "maybe dcheck the spinlock is locked given that you have it :)",
+      "range": {
+        "startLine": 141,
+        "startChar": 33,
+        "endLine": 141,
+        "endChar": 34
+      },
+      "revId": "fb8f5fe40237c3d4187caa5b3e339efcb71aa4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
