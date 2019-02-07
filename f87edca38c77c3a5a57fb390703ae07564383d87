@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eda33f89_5dc242ef",
+        "filename": "tools/add_tp_diff_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:27:35Z",
+      "side": 1,
+      "message": "nit: set -e",
+      "revId": "f87edca38c77c3a5a57fb390703ae07564383d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c091ae6e_ed5723ac",
+        "filename": "tools/add_tp_diff_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:27:35Z",
+      "side": 1,
+      "message": "Ideally these would be arguments but it\u0027s not a big deal here I guess",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 72
+      },
+      "revId": "f87edca38c77c3a5a57fb390703ae07564383d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a7358a_c98cae90",
+        "filename": "tools/add_tp_diff_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:27:35Z",
+      "side": 1,
+      "message": "The trace basically has to already be in buildtools/test_data already right otherwise this won\u0027t work on other peoples machines - if so maybe this could be:\n\n\"Name of trace file (in test/data/):\"\n\nthat way you can avoid the awkward basename bits",
+      "range": {
+        "startLine": 3,
+        "startChar": 9,
+        "endLine": 3,
+        "endChar": 27
+      },
+      "revId": "f87edca38c77c3a5a57fb390703ae07564383d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35a5fd39_23d09001",
+        "filename": "tools/add_tp_diff_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:27:35Z",
+      "side": 1,
+      "message": "This could be:\n\necho \u003e\u003e $ROOTDIR/test/tace_processor/index\necho \"$RELTRACE $sqlfile $OUT_FILE\" \u003e\u003e $ROOTDIR/test/tace_processor/index\n\nAvoiding a manual step",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "f87edca38c77c3a5a57fb390703ae07564383d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
