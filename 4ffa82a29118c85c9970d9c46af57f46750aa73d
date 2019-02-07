@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1842609b_45931de2",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T15:29:20Z",
+      "side": 1,
+      "message": "Do we have an idea of what the max size used by \"our\" fuzzer impls is? (i.e. is it sufficient for us to cover interesting scenarios). In particular, we probably want to test \u003e1 page of data.",
+      "range": {
+        "startLine": 34,
+        "startChar": 47,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "4ffa82a29118c85c9970d9c46af57f46750aa73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81b66f7c_b1930318",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T15:29:20Z",
+      "side": 1,
+      "message": "redundant due to L35?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "4ffa82a29118c85c9970d9c46af57f46750aa73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

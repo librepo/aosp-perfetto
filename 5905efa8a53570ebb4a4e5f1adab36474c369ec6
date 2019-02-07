@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "07e5a14b_82d83fdf",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T15:29:20Z",
+      "side": 1,
+      "message": "Is this the approach we want to take in fuzzing the buffer?\n\nIt\u0027s directly setting the rd/wr pointers to fuzzer-provided values, which is either or both of:\n- invariant-invalidating (hence the introduction of the new fuzzer-only bounds check in |read_avail()|).\n- wasteful as we\u0027re not actually testing cases where the pointers are pointing into the ring buffer.\n\n(I\u0027m of the opinion that what we want to fuzz is the public API, and ensure that the buffer doesn\u0027t get corrupted, not so much that all functions can cope with an already-corrupted buffer).",
+      "parentUuid": "4018faee_a36183be",
+      "revId": "5905efa8a53570ebb4a4e5f1adab36474c369ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3df27328_e1dee04b",
         "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
         "patchSetId": 4
