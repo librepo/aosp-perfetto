@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1109199b_7d84a968",
+        "filename": "src/base/string_writer_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T18:34:19Z",
+      "side": 1,
+      "message": "non-actionable meta note (from previous experience): if this output ever gets fed back into parsers, do remember that this would be octal under c-style parsing.",
+      "range": {
+        "startLine": 51,
+        "startChar": 39,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "20cbe654e756ef014c289db91f555e82f3e128dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

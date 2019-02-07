@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36db0efa_8fcc548e",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T18:34:19Z",
+      "side": 1,
+      "message": "I see that there\u0027s a test showing it works in practice, but going by the reference alone, I think this isn\u0027t guaranteed as the abs goes signed_t -\u003e signed_t?\nc.f. https://en.cppreference.com/w/c/numeric/math/abs\n\nNot insisting on changing it, as in practice everything should be compiled down to bit-twiddling.",
+      "range": {
+        "startLine": 67,
+        "startChar": 43,
+        "endLine": 67,
+        "endChar": 46
+      },
+      "revId": "c31589aa4efdb371f694f7cf202df44650183052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
