@@ -22,6 +22,30 @@
       "revId": "a93cce348accb1ce19ff5b6f7c95ad34fe6683b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d30db10_268b054a",
+        "filename": "src/trace_processor/counters_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T10:00:21Z",
+      "side": 1,
+      "message": "Yeah we definitely want to get rid of this entirely so I\u0027m just trying to have a smaller change footprint.",
+      "parentUuid": "6f57e13e_0087308a",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "a93cce348accb1ce19ff5b6f7c95ad34fe6683b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
