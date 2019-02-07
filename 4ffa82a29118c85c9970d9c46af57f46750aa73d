@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6fb975c_d8f90f81",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-07T15:51:25Z",
+      "side": 1,
+      "message": "4096",
+      "parentUuid": "1842609b_45931de2",
+      "range": {
+        "startLine": 34,
+        "startChar": 47,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "4ffa82a29118c85c9970d9c46af57f46750aa73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81b66f7c_b1930318",
         "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "4ffa82a29118c85c9970d9c46af57f46750aa73d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94e38c0_e36b9253",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-07T15:51:25Z",
+      "side": 1,
+      "message": "No, not the way it is now. I can make L35 into \u003c\u003d",
+      "parentUuid": "81b66f7c_b1930318",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "4ffa82a29118c85c9970d9c46af57f46750aa73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
