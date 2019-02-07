@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "1882d8a5_a7a6a8ee",
+        "filename": "test/cts/debuggable_app/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T11:18:37Z",
+      "side": 1,
+      "message": "This file should be a .bp file modelled on aosp/871174 I think.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd99f7a9_23462255",
         "filename": "test/cts/debuggable_app/AndroidManifest.xml",
         "patchSetId": 1
@@ -104,6 +127,29 @@
         "startChar": 0,
         "endLine": 24,
         "endChar": 5
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f093c636_1d81ff95",
+        "filename": "test/cts/debuggable_app/jni/target.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T11:18:37Z",
+      "side": 1,
+      "message": "Bit unclear on why x \u003d\u003d null is not a CHECK. Is silently ignoring null the right thing to do?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 12
       },
       "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -334,6 +380,23 @@
       "writtenOn": "2019-02-07T11:13:22Z",
       "side": 1,
       "message": "std::move for good measure?",
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88cf0259_5cbd3381",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T11:18:37Z",
+      "side": 1,
+      "message": "As below with mutable references.",
       "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
