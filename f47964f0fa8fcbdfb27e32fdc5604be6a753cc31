@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ff870ed_167485d5",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-07T13:03:07Z",
+      "side": 1,
+      "message": "nit: TODO to pass in a PacketStreamProperties here.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 57
+      },
+      "revId": "f47964f0fa8fcbdfb27e32fdc5604be6a753cc31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
