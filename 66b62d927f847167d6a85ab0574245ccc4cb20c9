@@ -22,6 +22,30 @@
       "revId": "66b62d927f847167d6a85ab0574245ccc4cb20c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31dd4a16_e389ee40",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-07T13:57:01Z",
+      "side": 1,
+      "message": "Oops I got confused and thought search had been deleted.\nReverted to original.",
+      "parentUuid": "a9400253_0f573df9",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 64
+      },
+      "revId": "66b62d927f847167d6a85ab0574245ccc4cb20c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
