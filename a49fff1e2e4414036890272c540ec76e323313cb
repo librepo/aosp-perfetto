@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "f7ffab96_29d20831",
+        "filename": "test/cts/debuggable_app/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Thanks for the pointer, done.",
+      "parentUuid": "1882d8a5_a7a6a8ee",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2032085f_69f542d0",
+        "filename": "test/cts/debuggable_app/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f49292e_8df90bc8",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd99f7a9_23462255",
         "filename": "test/cts/debuggable_app/AndroidManifest.xml",
         "patchSetId": 1
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "07fb1dec_f2bfa8b9",
+        "filename": "test/cts/debuggable_app/AndroidManifest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd99f7a9_23462255",
+      "range": {
+        "startLine": 3,
+        "startChar": 17,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b62325f9_c0b914d2",
         "filename": "test/cts/debuggable_app/jni/Android.bp",
         "patchSetId": 1
@@ -85,6 +157,24 @@
       "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc5fb32_9fbc028f",
+        "filename": "test/cts/debuggable_app/jni/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Is it necessary on android.bp files? Scanning existing files in aosp, I see plenty of files without one.",
+      "parentUuid": "b62325f9_c0b914d2",
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "055bceef_b94a7332",
+        "filename": "test/cts/debuggable_app/jni/target.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a42489_8059ba89",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8f3aac3_b174636c",
         "filename": "test/cts/debuggable_app/jni/target.cc",
         "patchSetId": 1
@@ -131,6 +245,30 @@
       "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99eaa263_d31ab922",
+        "filename": "test/cts/debuggable_app/jni/target.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "meh, doesn\u0027t make a difference here, done.",
+      "parentUuid": "e8f3aac3_b174636c",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "05b6fb78_d3325cdb",
+        "filename": "test/cts/debuggable_app/jni/target.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "We don\u0027t expect this to ever fail, but can also tolerate some failures (test will not pass if all allocations fail however). So I don\u0027t see a good reason to do hard-checks here.",
+      "parentUuid": "f093c636_1d81ff95",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c124ef3_57d565f9",
         "filename": "test/cts/debuggable_app/jni/target.cc",
         "patchSetId": 1
@@ -177,6 +339,30 @@
       "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0201691a_27e5dad6",
+        "filename": "test/cts/debuggable_app/jni/target.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "For readability purposes?\nConstant folding already removes the multiplication.",
+      "parentUuid": "1c124ef3_57d565f9",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "7e6de304_47e2b8c6",
+        "filename": "test/cts/debuggable_app/src/android/perfetto/debuggable/app/MainActivity.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d527e860_805b5ab7",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a958015_93595d5a",
         "filename": "test/cts/debuggable_app/src/android/perfetto/debuggable/app/MainActivity.java",
         "patchSetId": 1
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "56d79854_73f41159",
+        "filename": "test/cts/debuggable_app/src/android/perfetto/debuggable/app/MainActivity.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a958015_93595d5a",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3ff1019_7c9b5938",
         "filename": "test/cts/debuggable_app/src/android/perfetto/debuggable/app/MainActivity.java",
         "patchSetId": 1
@@ -240,6 +474,24 @@
       "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47768425_89a7caa9",
+        "filename": "test/cts/debuggable_app/src/android/perfetto/debuggable/app/MainActivity.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3ff1019_7c9b5938",
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -260,6 +512,24 @@
     },
     {
       "key": {
+        "uuid": "10854a6b_ff88acbb",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ff38c14_d3567737",
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7399889_1c2a8b26",
         "filename": "test/cts/heapprofd_test_cts.cc",
         "patchSetId": 1
@@ -274,6 +544,24 @@
       "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b66b2e_af3fabf9",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Not used to nesting anonymous namespaces within named ones (I usually do parallel ones, which is less convenient here). Done.",
+      "parentUuid": "a7399889_1c2a8b26",
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -300,6 +588,30 @@
     },
     {
       "key": {
+        "uuid": "38389eed_e8c8c361",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be814ca6_62c05823",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d45c9f18_549c28c6",
         "filename": "test/cts/heapprofd_test_cts.cc",
         "patchSetId": 1
@@ -320,6 +632,30 @@
       "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b27a16f_f97ba48d",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d45c9f18_549c28c6",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -346,6 +682,30 @@
     },
     {
       "key": {
+        "uuid": "c49ce539_86ab0df5",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "ah right, I\u0027ve overlooked that this is the c++17 version. Changed to 2-arg.",
+      "parentUuid": "0dfd2472_f4e03ea7",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d18543b3_3ae7e9e8",
         "filename": "test/cts/heapprofd_test_cts.cc",
         "patchSetId": 1
@@ -369,6 +729,30 @@
     },
     {
       "key": {
+        "uuid": "aa8c8f2e_f0f67fec",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Imo that name implies waiting inside the function, which isn\u0027t the case. Will keep as-is unless you feel strongly.",
+      "parentUuid": "d18543b3_3ae7e9e8",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7d2c187_4365bfd0",
         "filename": "test/cts/heapprofd_test_cts.cc",
         "patchSetId": 1
@@ -386,6 +770,24 @@
     },
     {
       "key": {
+        "uuid": "ebc4eab2_b0a2d51d",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d2c187_4365bfd0",
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88cf0259_5cbd3381",
         "filename": "test/cts/heapprofd_test_cts.cc",
         "patchSetId": 1
@@ -400,6 +802,24 @@
       "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12452854_064342ea",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88cf0259_5cbd3381",
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -426,6 +846,30 @@
     },
     {
       "key": {
+        "uuid": "b6c18fca_da96e897",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "The difference is just one lambda capture, so I don\u0027t see either being significantly better than the other. Keeping as-is.",
+      "parentUuid": "90cc52c2_3d6ad09d",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 32
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d041472f_bac6d569",
         "filename": "test/cts/heapprofd_test_cts.cc",
         "patchSetId": 1
@@ -440,6 +884,24 @@
       "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e505443_3b332ffc",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d041472f_bac6d569",
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -466,6 +928,30 @@
     },
     {
       "key": {
+        "uuid": "88c3a97e_a0666ccc",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "24192e4d_4a1c6a5c",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4659d4c_b252a964",
         "filename": "test/cts/heapprofd_test_cts.cc",
         "patchSetId": 1
@@ -477,6 +963,30 @@
       "writtenOn": "2019-02-07T11:13:22Z",
       "side": 1,
       "message": "EXPECT_EQ(self_freed % kExpectedIndividualAllocSz, 0)?",
+      "range": {
+        "startLine": 208,
+        "startChar": 10,
+        "endLine": 208,
+        "endChar": 29
+      },
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5ddf9c0_63795aaa",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "Not guaranteed? I thought it\u0027s valid to observe the malloc under normal operation?",
+      "parentUuid": "e4659d4c_b252a964",
       "range": {
         "startLine": 208,
         "startChar": 10,
@@ -503,6 +1013,24 @@
       "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4d48945_35f55384",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-07T12:40:29Z",
+      "side": 1,
+      "message": "The nested loops? Not a fan of overly factoring assertions away from the test body. Will reconsider if it gets duplicated beyond x2.",
+      "parentUuid": "2712a890_e0fe4fa5",
+      "revId": "a49fff1e2e4414036890272c540ec76e323313cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
