@@ -655,6 +655,24 @@
       "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "836e7df1_ff45072c",
+        "filename": "src/base/string_writer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T13:53:32Z",
+      "side": 1,
+      "message": "Well all the code in the string_writer DCHECKs when the buffer is too small.",
+      "parentUuid": "6d4d6669_5b1d563c",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "94092531_2f35ae65",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T13:53:32Z",
+      "side": 1,
+      "message": "Thinking more this wouldn\u0027t work with the AppendString call below because that reads left to right.",
+      "parentUuid": "212c9090_53933469",
+      "revId": "ac79a650761c7c0bb0715d4a1ad87b531d1a96eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b8df089_43869d9f",
         "filename": "include/perfetto/base/string_writer.h",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "ac79a650761c7c0bb0715d4a1ad87b531d1a96eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37578b89_f0ff5ad3",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T13:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b8df089_43869d9f",
+      "revId": "ac79a650761c7c0bb0715d4a1ad87b531d1a96eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "ac79a650761c7c0bb0715d4a1ad87b531d1a96eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf52d38d_ce9a551b",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T13:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42615905_5d0c7c5f",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "ac79a650761c7c0bb0715d4a1ad87b531d1a96eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
