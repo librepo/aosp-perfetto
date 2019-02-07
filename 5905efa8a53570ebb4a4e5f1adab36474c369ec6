@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "d1fa131a_d22632f3",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-07T16:20:58Z",
+      "side": 1,
+      "message": "I think it is preferable to have separate fuzzers for Write and Read, and then give a corpus of well-formed inputs for the fuzzer to derive more well-formed ones from.\n\nNormal usage should be covered in unit-tests.",
+      "parentUuid": "139c511b_960668a5",
+      "revId": "5905efa8a53570ebb4a4e5f1adab36474c369ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3df27328_e1dee04b",
         "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
         "patchSetId": 4
