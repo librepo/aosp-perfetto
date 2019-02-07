@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "751a0dc5_aa0be8c4",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:06:50Z",
+      "side": 1,
+      "message": "We\u0027d definitely want this code to fail if for some reason sched_switch started getting new events so I think it\u0027s OK if it\u0027s \u003d\u003d?",
+      "parentUuid": "0950c8db_74754d66",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 43
+      },
+      "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc95a711_1660bf44",
         "filename": "src/trace_processor/event_tracker.cc",
         "patchSetId": 8
@@ -39,6 +63,24 @@
       "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e509aad6_1655b07f",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc95a711_1660bf44",
+      "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "55b01e73_bd3e9a51",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9798d74_8baa1370",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "930926e3_7b267577",
         "filename": "src/trace_processor/event_tracker.cc",
         "patchSetId": 8
@@ -76,6 +142,30 @@
       "writtenOn": "2019-02-07T09:37:55Z",
       "side": 1,
       "message": "is this if going to be hit 100% time % the very first time?\nIf so maybe you might be able to avoid it, e.g.:\n- when creating the storage push a dummy slice in the storage\n- when failing to match the slice (in the else part below), if the size \u003d\u003d 0 do nothing.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 55
+      },
+      "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea3da7ba_d2a9e667",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:06:50Z",
+      "side": 1,
+      "message": "It\u0027s a bit trickier than that because it\u0027s going to be hit the first time for each CPU not just first time this function is called. Unless we know how many CPUs there are, we can\u0027t push dummy slices I think?",
+      "parentUuid": "930926e3_7b267577",
       "range": {
         "startLine": 81,
         "startChar": 2,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "76d54bce_2831d180",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6beb1788_b916fddc",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ad14e93_2354eba4",
         "filename": "src/trace_processor/event_tracker.cc",
         "patchSetId": 8
@@ -131,6 +245,30 @@
       "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a752683b_8d572056",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ad14e93_2354eba4",
+      "range": {
+        "startLine": 95,
+        "startChar": 12,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "783198f2_8002f0c5",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23474c80_051b7cae",
+      "range": {
+        "startLine": 101,
+        "startChar": 50,
+        "endLine": 101,
+        "endChar": 79
+      },
+      "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b48ae58f_f8675fa7",
         "filename": "src/trace_processor/event_tracker.cc",
         "patchSetId": 8
@@ -171,6 +333,24 @@
       "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14f10461_75d109d9",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b48ae58f_f8675fa7",
+      "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "2f590af0_7c2c90bb",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2de5537b_9e2712a9",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 1
+      },
+      "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b3995d4_88796a92",
         "filename": "src/trace_processor/event_tracker.h",
         "patchSetId": 8
@@ -211,6 +415,24 @@
       "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2fe46d5_c9d4d0b6",
+        "filename": "src/trace_processor/event_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b3995d4_88796a92",
+      "revId": "36bed8d500d2699c04e76e0cf9322dd4c4b74c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
