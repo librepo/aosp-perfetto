@@ -22,6 +22,30 @@
       "revId": "a4f48151e4c184201e222337c480f5dd6febf7bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8970cfe8_44039b9c",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T10:12:32Z",
+      "side": 1,
+      "message": "This code will be used to dedupe counters so not changing that just yet.",
+      "parentUuid": "2a45e496_9592d0e1",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 3
+      },
+      "revId": "a4f48151e4c184201e222337c480f5dd6febf7bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
