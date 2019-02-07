@@ -1,0 +1,302 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96174c58_d39e40f9",
+        "filename": "src/trace_processor/ftrace_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "you seem to use only stdint.h not inttypes (inttypes IIRC is for PRId32 \u0026 co)",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "949aaa06_fb2dbe3b",
+        "filename": "src/trace_processor/ftrace_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "LL, you almost never want single Ls. On windows Long is still 32 bit.",
+      "range": {
+        "startLine": 30,
+        "startChar": 31,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f09bc785_b7a3dbac",
+        "filename": "src/trace_processor/ftrace_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "honestly I think it\u0027s nicer to see this as:\n\nstruct FtraceTime {\n  FtraceTime(int64_t ns) {\n    secs \u003d ns / 1000000000LL;\n    micros \u003d (ns - secs * 1000000000LL) / 1000;\n  } \n  const int64_t secs;\n  const int64_t micros;\n }\n\nTimestampToMicros as is is very misleading, because really returns only the remainder.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a77a0161_c47c5b61",
+        "filename": "src/trace_processor/ftrace_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "This seems a recurring pattern.\nInstead I think you could have, in the writer, a function like this:\n\ntemplate\u003csize_t N\u003e\ninline void AppendLiteral(const char (\u0026str)[N]) {\n ... //printf(\"%zu: %s\\n\", N, str);\n}\n\n(N includes the null terminator, so N\u003d4 for AppendLiteral(\"foo\"))",
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454a96d1_34ad7465",
+        "filename": "src/trace_processor/ftrace_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "I\u0027d just s/d..3/..../, not sure why you should hardcode to d..3 IMO too misleading.\nI don\u0027t think catapult really cares about those values",
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d46985_3c2aa383",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "I\u0027d s/systrace/to_ftrace/",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e28605e_e33a4e46",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "is this really UTF8? Is it because of java strings? Not sure if UI and all the rest digest UTF8",
+      "range": {
+        "startLine": 35,
+        "startChar": 45,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c4654e2_6bbce068",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "c_str(). It\u0027s the same in practice but guarnatees that the string is null terminated",
+      "range": {
+        "startLine": 119,
+        "startChar": 68,
+        "endLine": 119,
+        "endChar": 72
+      },
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3546eac4_39e7e89c",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "row_id",
+      "range": {
+        "startLine": 142,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 10
+      },
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6777616_fcd75f20",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "dcheck that pair.first matches the table you expect?\nalso uint32_t instead of auto might make this a bit more readable",
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dc6ad56_9619bd3c",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "can you avoid \"row\" and \"raw\", hurts readability a bit. maybe raw_evt?",
+      "range": {
+        "startLine": 146,
+        "startChar": 14,
+        "endLine": 146,
+        "endChar": 17
+      },
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9560edad_71d31302",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "4096, I\u0027ve seen some scarily long atrace events with whole stack traces.. IIRC atrace itself is limited to 2048",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 156,
+        "endChar": 16
+      },
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42555a79_aed8a4e6",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "instead of copying the string you could have a method that returns a dup()-ed string and then you could pass \"free\" as destructor function here.",
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489c6149_cf5f31b7",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T23:41:58Z",
+      "side": 1,
+      "message": "isn\u0027t this going to allocate an enormous amount of memory on the heap to hold the results?\nShouldn\u0027t you at least handle pagination doing LIMIT queries?\nNot sure how this is going to scale with a 10GB trace",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 5
+      },
+      "revId": "fc58396881f2790d21db6a0d691064c93eedb96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
