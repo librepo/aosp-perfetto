@@ -637,6 +637,24 @@
       "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4d6669_5b1d563c",
+        "filename": "src/base/string_writer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T13:30:35Z",
+      "side": 1,
+      "message": "That seems overkill. Why would you dcheck btw?",
+      "parentUuid": "c7fea0f0_ac769dde",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

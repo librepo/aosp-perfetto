@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "212c9090_53933469",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T13:30:35Z",
+      "side": 1,
+      "message": "maybe slightly easier to read (and I supposed could be optimized more) if you memset data with padchar, and then you just write left to write.",
+      "revId": "ac79a650761c7c0bb0715d4a1ad87b531d1a96eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b8df089_43869d9f",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T13:30:35Z",
+      "side": 1,
+      "message": "you were right above, I think just abs for consistency? Otherwise technically you should include \u003ccmath\u003e, which we don\u0027t do.",
+      "revId": "ac79a650761c7c0bb0715d4a1ad87b531d1a96eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42615905_5d0c7c5f",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-07T13:30:35Z",
+      "side": 1,
+      "message": "call AppendString()",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "ac79a650761c7c0bb0715d4a1ad87b531d1a96eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
