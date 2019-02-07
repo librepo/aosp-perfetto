@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bc89793_efe30881",
+        "filename": "ui/src/assets/.gitignore",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "Did you mean to check in:\nui/src/assets/vector/perfetto-ui.sketch\nGiven this line?",
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdcd7c52_106a8c7e",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 15
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "nit: left over?",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 39
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "063249d8_022d7849",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 15
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "nit: left over?",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 34
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "855c7db1_358d0e9e",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 15
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "nit: -",
+      "range": {
+        "startLine": 537,
+        "startChar": 9,
+        "endLine": 537,
+        "endChar": 10
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4020171c_cd4306f2",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 15
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 541,
+        "startChar": 9,
+        "endLine": 541,
+        "endChar": 10
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a993eeb_a3b33de9",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 15
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 545,
+        "startChar": 16,
+        "endLine": 545,
+        "endChar": 17
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97513909_e809a8a0",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 15
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "This looks a bit odd:\nhttps://screenshot.googleplex.com/h1WUFUXisDJ",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 24
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d1a7674_225ac2e1",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "nit: can this go in the state? Otherwise we won\u0027t preserve this in a permalink.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9efba901_41213a0f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "If we\u0027re going to do this we should delete all the Actions.addConfigControl etc",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 38
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d7665b4_96ae7d4b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "Don\u0027t shadow this, this in js is confusing enough already XD",
+      "range": {
+        "startLine": 137,
+        "startChar": 28,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "013b18bb_3951d076",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "nit: If is has both config/attrs and children it should probably be a Component",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 58
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7433b5cc_9d1333fc",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "This pattern seems to come up a lot, maybe it could be extracted:\n\n\nfunction updateConfig\u003cT\u003e(setter: Setter\u003cT\u003e): T \u003d\u003e void {\n  return value \u003d\u003e {\n    const config \u003d produce(globals.state.recordConfig, draft \u003d\u003e {\n      setter(draft, value);\n    });\n    globals.dispatch(Actions.setConfig({config}));\n  };\n}\n\nThen you can do:\n\nonchange: m.withAttr(\u0027checked\u0027, updateConfig(cfg.setEnabled)),\n\netc",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 0
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e9a7704_d8400f61",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "nit: can you iterate with idx rather than iterating with i then doing idx \u003d i;\n\nOr even:\n\nlet idx \u003d 0;\nfor (; idx \u003c cfg.values.length \u0026\u0026 cfg.values[idx] \u003c val; idx++);",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 3
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c6217e_833aa82b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d\u003d tune is unnecessary",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 25
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f44e3b99_0b7056db",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "There is something a bit weird with the rendering of time sliders: https://screenshot.googleplex.com/8LG45ng0kGg",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 11
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "896ef491_fe73f892",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "nit: can this outside of this function? Otherwise it happens on every render",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 42
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11f23504_fd325706",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-07T16:16:08Z",
+      "side": 1,
+      "message": "nit: dito here",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 0
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
