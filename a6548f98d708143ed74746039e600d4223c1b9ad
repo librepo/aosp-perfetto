@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8072dba_cb75f059",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed418641_d04644ae",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bc87490_d27dd1ba",
         "filename": "include/perfetto/base/string_writer.h",
         "patchSetId": 4
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "36b9c778_7678cde1",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bc87490_d27dd1ba",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a928c549_0d60d04d",
         "filename": "include/perfetto/base/string_writer.h",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e62a2bd_e78fc40a",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a928c549_0d60d04d",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +159,48 @@
     },
     {
       "key": {
+        "uuid": "7bc90907_67f9fea4",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd0957ee_c55ad147",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1aa38bc_ae182641",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d941d1ac_66b1dc11",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59be5559_a0195d51",
         "filename": "include/perfetto/base/string_writer.h",
         "patchSetId": 4
@@ -113,6 +215,24 @@
       "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf565675_0626199a",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59be5559_a0195d51",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "f89bd90a_15e0be1f",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Very good point... I think we should be OK as we will always have null terminated strings we will want to write. We may need to revisit this in the future. Adding a TODO",
+      "parentUuid": "a24e46da_6513e06f",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b35c819b_8c38ebdc",
         "filename": "include/perfetto/base/string_writer.h",
         "patchSetId": 4
@@ -159,6 +303,30 @@
       "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3be5a3fe_0a976697",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b35c819b_8c38ebdc",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -185,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "0d3eb79f_8b3a46f8",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5c4fc3f_f19796e3",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "868b82c8_bef1f905",
         "filename": "include/perfetto/base/string_writer.h",
         "patchSetId": 4
@@ -205,6 +397,30 @@
       "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "695f54f1_860ce9b4",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "868b82c8_bef1f905",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 61
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -231,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "a742c1ef_bce2b081",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abf0a078_4319b850",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d20702d_b5aed37d",
         "filename": "include/perfetto/base/string_writer.h",
         "patchSetId": 4
@@ -254,6 +494,30 @@
     },
     {
       "key": {
+        "uuid": "189d62d5_05ab10c6",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Doesn\u0027t quite work because of padchar !\u003d \u00270\u0027.",
+      "parentUuid": "1d20702d_b5aed37d",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48d6bb5c_88bb8a7f",
         "filename": "include/perfetto/base/string_writer.h",
         "patchSetId": 4
@@ -271,6 +535,24 @@
     },
     {
       "key": {
+        "uuid": "2571df9a_68383a0d",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48d6bb5c_88bb8a7f",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9181b1d8_6a1f4bd8",
         "filename": "include/perfetto/base/string_writer.h",
         "patchSetId": 4
@@ -285,6 +567,24 @@
       "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e458388_57fe14de",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Haha thanks :D",
+      "parentUuid": "9181b1d8_6a1f4bd8",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -316,6 +616,24 @@
       "writtenOn": "2019-02-06T22:50:15Z",
       "side": 1,
       "message": "cover INT_MAX, INT_MIN\n\nAlso negatives\nalso what happens if you try to write a long int into a small buf?",
+      "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7fea0f0_ac769dde",
+        "filename": "src/base/string_writer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-07T12:02:33Z",
+      "side": 1,
+      "message": "Done for INT_MAX, INT_MIN\n\nFor negatives, I\u0027d need to do death tests because of the DCHECKs?",
+      "parentUuid": "26dd8987_6019f053",
       "revId": "a6548f98d708143ed74746039e600d4223c1b9ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
