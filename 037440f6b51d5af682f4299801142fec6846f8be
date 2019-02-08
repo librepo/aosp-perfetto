@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c260d9f7_7a2cfa2a",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-08T11:32:22Z",
+      "side": 1,
+      "message": "nit: would probably embed the IsPow2 check here",
+      "revId": "037440f6b51d5af682f4299801142fec6846f8be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
