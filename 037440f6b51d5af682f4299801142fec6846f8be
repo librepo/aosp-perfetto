@@ -16,6 +16,24 @@
       "revId": "037440f6b51d5af682f4299801142fec6846f8be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50786b5d_e9c94ad4",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-08T11:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c260d9f7_7a2cfa2a",
+      "revId": "037440f6b51d5af682f4299801142fec6846f8be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
