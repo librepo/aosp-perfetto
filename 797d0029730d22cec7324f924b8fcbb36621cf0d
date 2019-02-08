@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "beb1f381_f79dbf36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-08T11:37:15Z",
+      "side": 1,
+      "message": "I can comment for the whole file for normal files which isn\u0027t very useful whereas commenting on the whole file for binary files seems to be impossible even though that would actually be useful, so, imagine this is on: ui/src/assets/vector/perfetto-ui.sketch:\n\nStill seems to be added, is that on purpose?",
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99bf7f58_4ef425bb",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-08T11:37:15Z",
+      "side": 1,
+      "message": "nit: just x is x is definitely a string",
+      "range": {
+        "startLine": 247,
+        "startChar": 10,
+        "endLine": 247,
+        "endChar": 15
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e0ac44_fc62ab27",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-08T11:37:15Z",
+      "side": 1,
+      "message": "nit: just x without the ${} if x is definitely a string",
+      "range": {
+        "startLine": 254,
+        "startChar": 9,
+        "endLine": 254,
+        "endChar": 14
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbd773a4_a97709f4",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-08T11:37:15Z",
+      "side": 1,
+      "message": "nit: if (SECTIONS[routePage] !\u003d\u003d undefined)\nor\nif (!Object.keys(SECTIONS).includes(routePage))",
+      "range": {
+        "startLine": 527,
+        "startChar": 8,
+        "endLine": 527,
+        "endChar": 52
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9384312e_ce62e204",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-08T11:37:15Z",
+      "side": 1,
+      "message": "nit: think you can do:\nfor (const [key, value] of SECTIONS)\n\nthen have value(cssClass) here which is a bit nicer.",
+      "range": {
+        "startLine": 532,
+        "startChar": 17,
+        "endLine": 532,
+        "endChar": 30
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46e2ad0e_3d8d8c49",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-08T11:37:15Z",
+      "side": 1,
+      "message": "nit: don\u0027t need brackets here",
+      "range": {
+        "startLine": 114,
+        "startChar": 37,
+        "endLine": 114,
+        "endChar": 40
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b9b00d7_e4efcc2f",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-08T11:37:15Z",
+      "side": 1,
+      "message": "nit: don\u0027t need brackets here",
+      "range": {
+        "startLine": 120,
+        "startChar": 37,
+        "endLine": 120,
+        "endChar": 40
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de46b6e9_4b4cc6fb",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-08T11:37:15Z",
+      "side": 1,
+      "message": "nit: don\u0027t need brackets here",
+      "range": {
+        "startLine": 128,
+        "startChar": 40,
+        "endLine": 128,
+        "endChar": 43
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23c2ef85_cceaa522",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-08T11:37:15Z",
+      "side": 1,
+      "message": "nit: selItems.includes(key)\n(It only took js 20 years to get .contains() and then they spelt is wrong...)",
+      "range": {
+        "startLine": 174,
+        "startChar": 19,
+        "endLine": 174,
+        "endChar": 26
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
