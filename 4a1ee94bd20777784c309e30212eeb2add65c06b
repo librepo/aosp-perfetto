@@ -22,6 +22,30 @@
       "revId": "4a1ee94bd20777784c309e30212eeb2add65c06b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e4dce6b_c2002320",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-08T15:53:39Z",
+      "side": 1,
+      "message": "Thanks for catching this. It\u0027s not actually an issue (because move on POD is copy), but still this is not the right thing to do.\n\nSee http://r.android.com/898648",
+      "parentUuid": "c4a4f454_3010a69d",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 21
+      },
+      "revId": "4a1ee94bd20777784c309e30212eeb2add65c06b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
