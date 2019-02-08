@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5af1566_d07c10d3",
+        "filename": "protos/perfetto/common/trace_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T14:54:35Z",
+      "side": 1,
+      "message": "Can you add a comment saying:\n\n// The fields below have been introduced in Android Q.",
+      "revId": "5ca18fe345aa15d248d4269033884630e2d0a29d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
