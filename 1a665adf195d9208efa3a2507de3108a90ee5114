@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cf95e311_8aafd6de",
+        "filename": "ui/src/assets/.gitignore",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "I was going to but then decided to ignore it, it\u0027s a ~5 MB zip-like file.\nOn one side I\u0027m not a huge fan of checkin-in binaries.\nOn the other side, we\u0027ll easily lose track of it if we don\u0027t.\nRight now I put it in the internal drive.",
+      "parentUuid": "0bc89793_efe30881",
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdcd7c52_106a8c7e",
         "filename": "ui/src/assets/record.scss",
         "patchSetId": 15
@@ -39,6 +57,30 @@
       "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "745232c0_28249478",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 15
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdcd7c52_106a8c7e",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 39
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "2c666482_46218a47",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 15
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "063249d8_022d7849",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 34
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "855c7db1_358d0e9e",
         "filename": "ui/src/assets/record.scss",
         "patchSetId": 15
@@ -85,6 +151,30 @@
       "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f8abfc_c1322529",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 15
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "855c7db1_358d0e9e",
+      "range": {
+        "startLine": 537,
+        "startChar": 9,
+        "endLine": 537,
+        "endChar": 10
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "54a8c356_e6e24944",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 15
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4020171c_cd4306f2",
+      "range": {
+        "startLine": 541,
+        "startChar": 9,
+        "endLine": 541,
+        "endChar": 10
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a993eeb_a3b33de9",
         "filename": "ui/src/assets/record.scss",
         "patchSetId": 15
@@ -131,6 +245,30 @@
       "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b6cb344_fc137008",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 15
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a993eeb_a3b33de9",
+      "range": {
+        "startLine": 545,
+        "startChar": 16,
+        "endLine": 545,
+        "endChar": 17
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "6798b63a_1a75fbb5",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 15
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97513909_e809a8a0",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 24
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d1a7674_225ac2e1",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 15
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "71f54f46_fd2d412a",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d1a7674_225ac2e1",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9efba901_41213a0f",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 15
@@ -191,6 +377,30 @@
       "writtenOn": "2019-02-07T16:16:08Z",
       "side": 1,
       "message": "If we\u0027re going to do this we should delete all the Actions.addConfigControl etc",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 38
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "236eb2af_ad59e410",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "So this compiler take 30 min to build and doesn\u0027t even figure out dead code. Sweet.\nRemoved those.",
+      "parentUuid": "9efba901_41213a0f",
       "range": {
         "startLine": 121,
         "startChar": 21,
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "f822d7d0_fa2084f9",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d7665b4_96ae7d4b",
+      "range": {
+        "startLine": 137,
+        "startChar": 28,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "013b18bb_3951d076",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 15
@@ -237,6 +471,30 @@
       "writtenOn": "2019-02-07T16:16:08Z",
       "side": 1,
       "message": "nit: If is has both config/attrs and children it should probably be a Component",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 58
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67ee004e_f72cf6da",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Right. Made everything a mithril Component and split them under record_widgets.ts",
+      "parentUuid": "013b18bb_3951d076",
       "range": {
         "startLine": 150,
         "startChar": 15,
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "79b56b77_d7a54f42",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Hmm I tried but I got lost while refactoring because there are way too many layers of lambdas and generics. There are 4 of them in total, I think they are fine.",
+      "parentUuid": "7433b5cc_9d1333fc",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 0
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e9a7704_d8400f61",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 15
@@ -292,6 +574,30 @@
       "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eedaba03_cfcb97e1",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e9a7704_d8400f61",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 3
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "953ec999_7fdcc81a",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c6217e_833aa82b",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 25
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f44e3b99_0b7056db",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 15
@@ -338,6 +668,30 @@
       "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1592a15d_b7a7dad6",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Ahhh damn, didn\u0027t realize they use AM/PM from the locale. It just happened that my locale is 24h and not 12.\nFixed",
+      "parentUuid": "f44e3b99_0b7056db",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 11
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -364,6 +718,30 @@
     },
     {
       "key": {
+        "uuid": "d40c65af_8321c0c3",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "896ef491_fe73f892",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 42
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11f23504_fd325706",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 15
@@ -384,6 +762,30 @@
       "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1965188_01420308",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-08T09:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f23504_fd325706",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 0
+      },
+      "revId": "1a665adf195d9208efa3a2507de3108a90ee5114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
