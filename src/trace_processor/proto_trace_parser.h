@@ -86,6 +86,7 @@ class ProtoTraceParser {
   void ParseBatteryCounters(int64_t ts, TraceBlobView);
   void ParseOOMScoreAdjUpdate(int64_t ts, TraceBlobView);
   void ParseMmEventRecordField(int64_t ts, uint32_t pid, TraceBlobView);
+  void ParseSysEvent(int64_t ts, uint32_t pid, bool is_enter, TraceBlobView);
   void ParseClockSnapshot(TraceBlobView);
   std::pair<int /*type*/, int64_t> ParseClockField(TraceBlobView);
   void ParseAndroidLogPacket(TraceBlobView);
@@ -105,6 +106,11 @@ class ProtoTraceParser {
   void ParseTraceStats(TraceBlobView);
   void ParseFtraceStats(TraceBlobView);
   void ParseProfilePacket(TraceBlobView);
+  void ParseChromeBundlePacket(TraceBlobView);
+  void ParseChromeTraceEvent(TraceBlobView, const std::vector<StringId>&);
+  void ParseChromeStringTable(TraceBlobView, std::vector<StringId>*);
+
+  void Flush();
 
  private:
   TraceProcessorContext* context_;
@@ -134,6 +140,8 @@ class ProtoTraceParser {
   const StringId oom_score_adj_id_;
   const StringId ion_total_unknown_id_;
   const StringId ion_change_unknown_id_;
+  const StringId thread_name_id_;
+  const StringId process_name_id_;
   std::vector<StringId> meminfo_strs_id_;
   std::vector<StringId> vmstat_strs_id_;
   std::vector<StringId> rss_members_;
@@ -165,6 +173,10 @@ class ProtoTraceParser {
   // Keep kMmEventCounterSize equal to mm_event_type::MM_TYPE_NUM in the kernel.
   static constexpr size_t kMmEventCounterSize = 7;
   std::array<MmEventCounterNames, kMmEventCounterSize> mm_event_counter_names_;
+
+  // Keep this in sync with the Linux syscall count.
+  static constexpr size_t kSysNameIdSize = 13;
+  std::array<StringId, kSysNameIdSize> sys_name_ids_;
 };
 
 }  // namespace trace_processor

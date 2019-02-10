@@ -154,7 +154,9 @@ ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
       oom_score_adj_id_(context->storage->InternString("oom_score_adj")),
       ion_total_unknown_id_(context->storage->InternString("mem.ion.unknown")),
       ion_change_unknown_id_(
-          context->storage->InternString("mem.ion_change.unknown")) {
+          context->storage->InternString("mem.ion_change.unknown")),
+      thread_name_id_(context->storage->InternString("thread_name")),
+      process_name_id_(context->storage->InternString("process_name")) {
   for (const auto& name : BuildMeminfoCounterNames()) {
     meminfo_strs_id_.emplace_back(context->storage->InternString(name));
   }
@@ -188,34 +190,50 @@ ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
   proc_stats_process_names_[ProcessStats::Process::kOomScoreAdjFieldNumber] =
       oom_score_adj_id_;
 
-  mm_event_counter_names_[0] = MmEventCounterNames(
-      context->storage->InternString("mem.mm.min_flt.count"),
-      context->storage->InternString("mem.mm.min_flt.max_lat"),
-      context->storage->InternString("mem.mm.min_flt.avg_lat"));
-  mm_event_counter_names_[1] = MmEventCounterNames(
-      context->storage->InternString("mem.mm.maj_flt.count"),
-      context->storage->InternString("mem.mm.maj_flt.max_lat"),
-      context->storage->InternString("mem.mm.maj_flt.avg_lat"));
-  mm_event_counter_names_[2] = MmEventCounterNames(
-      context->storage->InternString("mem.mm.read_io.count"),
-      context->storage->InternString("mem.mm.read_io.max_lat"),
-      context->storage->InternString("mem.mm.read_io.avg_lat"));
-  mm_event_counter_names_[3] = MmEventCounterNames(
-      context->storage->InternString("mem.mm.compaction.count"),
-      context->storage->InternString("mem.mm.compaction.max_lat"),
-      context->storage->InternString("mem.mm.compaction.avg_lat"));
-  mm_event_counter_names_[4] = MmEventCounterNames(
-      context->storage->InternString("mem.mm.reclaim.count"),
-      context->storage->InternString("mem.mm.reclaim.max_lat"),
-      context->storage->InternString("mem.mm.reclaim.avg_lat"));
-  mm_event_counter_names_[5] = MmEventCounterNames(
-      context->storage->InternString("mem.mm.swp_flt.count"),
-      context->storage->InternString("mem.mm.swp_flt.max_lat"),
-      context->storage->InternString("mem.mm.swp_flt.avg_lat"));
-  mm_event_counter_names_[6] = MmEventCounterNames(
-      context->storage->InternString("mem.mm.kern_alloc.count"),
-      context->storage->InternString("mem.mm.kern_alloc.max_lat"),
-      context->storage->InternString("mem.mm.kern_alloc.avg_lat"));
+  mm_event_counter_names_ = {
+      {MmEventCounterNames(
+           context->storage->InternString("mem.mm.min_flt.count"),
+           context->storage->InternString("mem.mm.min_flt.max_lat"),
+           context->storage->InternString("mem.mm.min_flt.avg_lat")),
+       MmEventCounterNames(
+           context->storage->InternString("mem.mm.maj_flt.count"),
+           context->storage->InternString("mem.mm.maj_flt.max_lat"),
+           context->storage->InternString("mem.mm.maj_flt.avg_lat")),
+       MmEventCounterNames(
+           context->storage->InternString("mem.mm.read_io.count"),
+           context->storage->InternString("mem.mm.read_io.max_lat"),
+           context->storage->InternString("mem.mm.read_io.avg_lat")),
+       MmEventCounterNames(
+           context->storage->InternString("mem.mm.compaction.count"),
+           context->storage->InternString("mem.mm.compaction.max_lat"),
+           context->storage->InternString("mem.mm.compaction.avg_lat")),
+       MmEventCounterNames(
+           context->storage->InternString("mem.mm.reclaim.count"),
+           context->storage->InternString("mem.mm.reclaim.max_lat"),
+           context->storage->InternString("mem.mm.reclaim.avg_lat")),
+       MmEventCounterNames(
+           context->storage->InternString("mem.mm.swp_flt.count"),
+           context->storage->InternString("mem.mm.swp_flt.max_lat"),
+           context->storage->InternString("mem.mm.swp_flt.avg_lat")),
+       MmEventCounterNames(
+           context->storage->InternString("mem.mm.kern_alloc.count"),
+           context->storage->InternString("mem.mm.kern_alloc.max_lat"),
+           context->storage->InternString("mem.mm.kern_alloc.avg_lat"))}};
+
+  sys_name_ids_ = {{
+	  context->storage->InternString("sys_restart_syscall"),
+          context->storage->InternString("sys_exit"),
+          context->storage->InternString("sys_fork"),
+          context->storage->InternString("sys_read"),
+          context->storage->InternString("sys_write"),
+          context->storage->InternString("sys_open"),
+          context->storage->InternString("sys_close"),
+          context->storage->InternString("sys_creat"),
+          context->storage->InternString("sys_link"),
+          context->storage->InternString("sys_unlink"),
+          context->storage->InternString("sys_execve"),
+          context->storage->InternString("sys_chdir"),
+          context->storage->InternString("sys_time")}};
 
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
@@ -291,6 +309,11 @@ void ProtoTraceParser::ParseTracePacket(int64_t ts, TraceBlobView packet) {
       case protos::TracePacket::kProfilePacketFieldNumber: {
         const size_t fld_off = packet.offset_of(fld.data());
         ParseProfilePacket(packet.slice(fld_off, fld.size()));
+        break;
+      }
+      case protos::TracePacket::kChromeEventsFieldNumber: {
+        const size_t fld_off = packet.offset_of(fld.data());
+        ParseChromeBundlePacket(packet.slice(fld_off, fld.size()));
         break;
       }
       default:
@@ -711,6 +734,14 @@ void ProtoTraceParser::ParseFtracePacket(uint32_t cpu,
                                 ftrace.slice(fld_off, fld.size()));
         break;
       }
+      case protos::FtraceEvent::kSysEnterFieldNumber: {
+        ParseSysEvent(timestamp, pid, true, ftrace.slice(fld_off, fld.size()));
+        break;
+      }
+      case protos::FtraceEvent::kSysExit: {
+        ParseSysEvent(timestamp, pid, false, ftrace.slice(fld_off, fld.size()));
+        break;
+      }
       default:
         break;
     }
@@ -1116,6 +1147,42 @@ void ProtoTraceParser::ParseMmEventRecordField(int64_t ts,
                                        RefType::kRefUtidLookupUpid);
 
   PERFETTO_DCHECK(decoder.IsEndOfBuffer());
+}
+
+void ProtoTraceParser::ParseSysEvent(int64_t ts,
+                                     uint32_t pid,
+                                     bool is_enter,
+                                     TraceBlobView view) {
+  ProtoDecoder decoder(view.data(), view.length());
+
+  uint32_t id = 0;
+  for (auto fld = decoder.ReadField(); fld.id != 0; fld = decoder.ReadField()) {
+    switch (fld.id) {
+      case protos::SysEnterFtraceEvent::kIdFieldNumber:
+        id = fld.as_uint32();
+        break;
+    }
+  }
+
+  if (id >= sys_name_ids_.size()) {
+    context_->storage->IncrementStats(stats::sys_unknown_sys_id);
+    return;
+  }
+
+  StringId sys_name_id = sys_name_ids_[id];
+  UniqueTid utid = context_->process_tracker->UpdateThread(ts, pid, 0);
+  if (is_enter) {
+    context_->slice_tracker->BeginSyscall(ts, utid, sys_name_id);
+  } else {
+    context_->slice_tracker->EndSyscall(ts, utid, sys_name_id);
+  }
+
+  // We are reusing the same function for sys_enter and sys_exit.
+  // It is fine as the arguments are the same, but we need to be sure that the
+  // protobuf field id for both are the same.
+  static_assert(protos::SysEnterFtraceEvent::kIdFieldNumber ==
+                    protos::SysExitFtraceEvent::kIdFieldNumber,
+                "field mismatch");
 }
 
 void ProtoTraceParser::ParseGenericFtrace(int64_t timestamp,
@@ -1696,6 +1763,169 @@ void ProtoTraceParser::ParseProfilePacket(TraceBlobView packet) {
     }
   }
   PERFETTO_DCHECK(decoder.IsEndOfBuffer());
+}
+
+void ProtoTraceParser::Flush() {
+  context_->slice_tracker->Flush();
+}
+
+void ProtoTraceParser::ParseChromeBundlePacket(TraceBlobView packet) {
+  ProtoDecoder decoder(packet.data(), packet.length());
+  std::vector<StringId> string_table;
+  TraceBlobView events(nullptr, 0, 0);
+  for (auto fld = decoder.ReadField(); fld.id != 0; fld = decoder.ReadField()) {
+    switch (fld.id) {
+      case protos::ChromeEventBundle::kTraceEventsFieldNumber: {
+        const size_t fld_off = packet.offset_of(fld.data());
+        events = packet.slice(fld_off, fld.size());
+        break;
+      }
+      case protos::ChromeEventBundle::kStringTableFieldNumber: {
+        const size_t fld_off = packet.offset_of(fld.data());
+        ParseChromeStringTable(packet.slice(fld_off, fld.size()),
+                               &string_table);
+        break;
+      }
+    }
+  }
+
+  // We need to parse events after having parsed the string table.
+  ParseChromeTraceEvent(std::move(events), string_table);
+}
+
+void ProtoTraceParser::ParseChromeStringTable(
+    TraceBlobView table,
+    std::vector<StringId>* string_table) {
+  ProtoDecoder decoder(table.data(), table.length());
+  StringId value_id = 0;
+  uint32_t index = 0;
+  for (auto fld = decoder.ReadField(); fld.id != 0; fld = decoder.ReadField()) {
+    switch (fld.id) {
+      case protos::ChromeStringTableEntry::kValueFieldNumber:
+        value_id = context_->storage->InternString(fld.as_string());
+        break;
+      case protos::ChromeStringTableEntry::kIndexFieldNumber:
+        index = fld.as_uint32();
+        break;
+    }
+  }
+  if (index >= string_table->size()) {
+    PERFETTO_DCHECK(index >= 0);
+    string_table->resize(index + 1);
+  }
+  StringId* cur_value = &(*string_table)[index];
+  if (*cur_value != 0 && *cur_value != value_id) {
+    PERFETTO_ELOG("Chrome string table collision @ index %d (%s vs %s)", index,
+                  context_->storage->GetString(*cur_value).c_str(),
+                  context_->storage->GetString(value_id).c_str());
+  }
+  *cur_value = value_id;
+}
+
+void ProtoTraceParser::ParseChromeTraceEvent(
+    TraceBlobView event,
+    const std::vector<StringId>& string_table) {
+  ProtoDecoder decoder(event.data(), event.length());
+  StringId name_id = 0;
+  StringId cat_id = 0;
+  std::string arg_value;
+  uint32_t name_intern_id = 0;
+  uint32_t cat_intern_id = 0;
+  int64_t ts = 0;    // Timestamp, unit: ns.
+  int64_t tts = 0;   // Thread timestamp, unit: ns.
+  int64_t dur = 0;   // Duration, unit: ns.
+  int64_t tdur = 0;  // Thread duration, unit: ns.
+  uint32_t pid = 0;
+  uint32_t tid = 0;
+  int phase = 0;
+
+  for (auto fld = decoder.ReadField(); fld.id != 0; fld = decoder.ReadField()) {
+    switch (fld.id) {
+      case protos::ChromeTraceEvent::kNameFieldNumber:
+        name_id = context_->storage->InternString(fld.as_string());
+        break;
+      case protos::ChromeTraceEvent::kCategoryGroupNameFieldNumber:
+        cat_id = context_->storage->InternString(fld.as_string());
+        break;
+      case protos::ChromeTraceEvent::kNameIndexFieldNumber:
+        name_intern_id = fld.as_uint32();
+        break;
+      case protos::ChromeTraceEvent::kCategoryGroupNameIndexFieldNumber:
+        cat_intern_id = fld.as_uint32();
+        break;
+      case protos::ChromeTraceEvent::kTimestampFieldNumber:
+        ts = fld.as_int64() * 1000;
+        break;
+      case protos::ChromeTraceEvent::kThreadTimestampFieldNumber:
+        tts = fld.as_int64() * 1000;
+        break;
+      case protos::ChromeTraceEvent::kPhaseFieldNumber:
+        phase = fld.as_int32();
+        break;
+      case protos::ChromeTraceEvent::kThreadIdFieldNumber:
+        tid = fld.as_uint32();
+        break;
+      case protos::ChromeTraceEvent::kProcessIdFieldNumber:
+        pid = fld.as_uint32();
+        break;
+      case protos::ChromeTraceEvent::kDurationFieldNumber:
+        dur = fld.as_int64() * 1000;
+        break;
+      case protos::ChromeTraceEvent::kThreadDurationFieldNumber:
+        tdur = fld.as_int64() * 1000;
+        break;
+      case protos::ChromeTraceEvent::kArgsFieldNumber: {
+        const size_t fld_off = event.offset_of(fld.data());
+        TraceBlobView args = event.slice(fld_off, fld.size());
+        ProtoDecoder d(args.data(), args.length());
+        for (auto arg = d.ReadField(); arg.id != 0; arg = d.ReadField()) {
+          switch (arg.id) {
+            case protos::ChromeTraceEvent::Arg::kStringValueFieldNumber: {
+              arg_value = arg.as_string().ToStdString();
+              break;
+            }
+          }
+        }
+        break;
+      }
+    }
+  }
+
+  base::Optional<int64_t> opt_trace_time =
+    context_->clock_tracker->ToTraceTime(ClockDomain::kMonotonic, ts);
+  PERFETTO_DCHECK(opt_trace_time.has_value());
+  ts = *opt_trace_time;
+
+  if (name_id == 0) {
+    PERFETTO_DCHECK(name_intern_id < string_table.size());
+    name_id = string_table[name_intern_id];
+  }
+  if (cat_id == 0) {
+    PERFETTO_DCHECK(cat_intern_id < string_table.size());
+    cat_id = string_table[cat_intern_id];
+  }
+  PERFETTO_DCHECK(name_id && cat_id);
+  SliceTracker* slice_tracker = context_->slice_tracker.get();
+  UniqueTid utid = context_->process_tracker->UpdateThread(tid, pid);
+  if (phase == 'B') {
+    slice_tracker->Begin(ts, utid, cat_id, name_id);
+  } else if (phase == 'E') {
+    slice_tracker->End(ts, utid, cat_id, name_id);
+  } else if (phase == 'X' && dur) {
+    // PERFETTO_DLOG("X %u ts: %.3f c:'%s' n:'%s'", utid, ts/1e6,
+                  // context_->storage->GetString(cat_id).c_str(),
+                  // context_->storage->GetString(name_id).c_str());
+    /// THIS IS THE PROBLEM, comment out the line below to make it work-ish!!!!!!!
+    slice_tracker->Scoped(ts, utid, cat_id, name_id, dur);
+  } else if (phase == 'M') {
+    if (name_id == thread_name_id_) {
+      context_->process_tracker->UpdateThreadName(tid, pid,
+                                                  base::StringView(arg_value));
+    } else if (name_id == process_name_id_) {
+      context_->process_tracker->UpdateProcess(pid,
+                                               base::StringView(arg_value));
+    }
+  }
 }
 
 }  // namespace trace_processor
