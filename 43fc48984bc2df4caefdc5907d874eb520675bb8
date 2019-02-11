@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e20d9f65_f3ea92e2",
+        "filename": "test/cts/heapprofd_test_apps/AndroidManifest_debuggable.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-11T10:47:54Z",
+      "side": 1,
+      "message": "Neat! I didn\u0027t actually know this was a thing :D",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "43fc48984bc2df4caefdc5907d874eb520675bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c008815e_71121456",
         "filename": "test/cts/heapprofd_test_cts.cc",
         "patchSetId": 1
