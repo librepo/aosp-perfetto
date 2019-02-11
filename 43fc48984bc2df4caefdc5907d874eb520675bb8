@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9042973e_c5e03472",
+        "filename": "test/cts/heapprofd_test_apps/AndroidManifest_debuggable.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-11T12:38:39Z",
+      "side": 1,
+      "message": "Took longer than what I\u0027m willing to admit.",
+      "parentUuid": "e20d9f65_f3ea92e2",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "43fc48984bc2df4caefdc5907d874eb520675bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c008815e_71121456",
         "filename": "test/cts/heapprofd_test_cts.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "54a0fe22_ccea4bd1",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-11T12:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c008815e_71121456",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 3
+      },
+      "revId": "43fc48984bc2df4caefdc5907d874eb520675bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1622758_41d13a9b",
         "filename": "test/cts/heapprofd_test_cts.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "43fc48984bc2df4caefdc5907d874eb520675bb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6d56eb6_60ff5694",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-11T12:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1622758_41d13a9b",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 3
+      },
+      "revId": "43fc48984bc2df4caefdc5907d874eb520675bb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
