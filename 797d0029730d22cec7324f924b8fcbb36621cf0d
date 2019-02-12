@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bc7bbdee_96337a91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-12T10:27:23Z",
+      "side": 1,
+      "message": "Ah, didn\u0027t realize. No I\u0027m try deliberately to NOT add it.",
+      "parentUuid": "beb1f381_f79dbf36",
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99bf7f58_4ef425bb",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 16
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ccfe1f0f_960f41ed",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-12T10:27:23Z",
+      "side": 1,
+      "message": "Hmm i think you can\u0027t be guaranteed that all x in an enum are strings, can\u0027t find the stackoverflow page right now. Will stay safe for now.",
+      "parentUuid": "99bf7f58_4ef425bb",
+      "range": {
+        "startLine": 247,
+        "startChar": 10,
+        "endLine": 247,
+        "endChar": 15
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4e0ac44_fc62ab27",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 16
@@ -53,6 +95,30 @@
       "writtenOn": "2019-02-08T11:37:15Z",
       "side": 1,
       "message": "nit: just x without the ${} if x is definitely a string",
+      "range": {
+        "startLine": 254,
+        "startChar": 9,
+        "endLine": 254,
+        "endChar": 14
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af373b38_450cdb7d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-12T10:27:23Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "b4e0ac44_fc62ab27",
       "range": {
         "startLine": 254,
         "startChar": 9,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "87bfdcb6_1644b440",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-12T10:27:23Z",
+      "side": 1,
+      "message": "Aaaaa, done!",
+      "parentUuid": "cbd773a4_a97709f4",
+      "range": {
+        "startLine": 527,
+        "startChar": 8,
+        "endLine": 527,
+        "endChar": 52
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9384312e_ce62e204",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 16
@@ -99,6 +189,30 @@
       "writtenOn": "2019-02-08T11:37:15Z",
       "side": 1,
       "message": "nit: think you can do:\nfor (const [key, value] of SECTIONS)\n\nthen have value(cssClass) here which is a bit nicer.",
+      "range": {
+        "startLine": 532,
+        "startChar": 17,
+        "endLine": 532,
+        "endChar": 30
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea8fb329_c1e5d02d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-12T10:27:23Z",
+      "side": 1,
+      "message": "Hmm doesn\u0027t work iunfortunately, I tried that before:\n../../ui/src/frontend/record_page.ts(530,32): error TS2488: Type \u0027{ [property: string]: (cssClass: string) \u003d\u003e Child; }\u0027 must have a \u0027[Symbol.iterator]()\u0027 method that returns an iterator.\n\nI think it\u0027s some TSC inference bug.",
+      "parentUuid": "9384312e_ce62e204",
       "range": {
         "startLine": 532,
         "startChar": 17,
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "9399ca91_535497b1",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-12T10:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e2ad0e_3d8d8c49",
+      "range": {
+        "startLine": 114,
+        "startChar": 37,
+        "endLine": 114,
+        "endChar": 40
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b9b00d7_e4efcc2f",
         "filename": "ui/src/frontend/record_widgets.ts",
         "patchSetId": 16
@@ -154,6 +292,30 @@
       "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d159d37_3c01a318",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-12T10:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b9b00d7_e4efcc2f",
+      "range": {
+        "startLine": 120,
+        "startChar": 37,
+        "endLine": 120,
+        "endChar": 40
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "72e59649_a081f716",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-12T10:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de46b6e9_4b4cc6fb",
+      "range": {
+        "startLine": 128,
+        "startChar": 40,
+        "endLine": 128,
+        "endChar": 43
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c2ef85_cceaa522",
         "filename": "ui/src/frontend/record_widgets.ts",
         "patchSetId": 16
@@ -191,6 +377,30 @@
       "writtenOn": "2019-02-08T11:37:15Z",
       "side": 1,
       "message": "nit: selItems.includes(key)\n(It only took js 20 years to get .contains() and then they spelt is wrong...)",
+      "range": {
+        "startLine": 174,
+        "startChar": 19,
+        "endLine": 174,
+        "endChar": 26
+      },
+      "revId": "797d0029730d22cec7324f924b8fcbb36621cf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4d8e26_95c47a8e",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-12T10:27:23Z",
+      "side": 1,
+      "message": "\"includes\" ..... WHAT THE .....\nDone.",
+      "parentUuid": "23c2ef85_cceaa522",
       "range": {
         "startLine": 174,
         "startChar": 19,
