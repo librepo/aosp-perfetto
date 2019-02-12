@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7c92d14_cee378c0",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-12T09:46:13Z",
+      "side": 1,
+      "message": "add the same stornger comment here \"this must happen iff we are on the IPC thread, not doing this will cause deadlocks, doing this on the wrong thread causes OOO data commits (crbug.com/xx)",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 13
+      },
+      "revId": "44333ee61add4971fbe5945711f0d28f5569fcca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a933fc6e_8c69cade",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-12T09:46:13Z",
+      "side": 1,
+      "message": "plz add a link to crbug.com/919187#c28, this is very subtle and we will 100% forget about that in a month. I want to prevent that we accidentally remove this check in the future.\nI\u0027d also make the comment a bit stronger,\nfrom: This only makes sense \nto something like: the RunsTasksOnCurrentThread() is required to prevent racing on out-of-order  commits, see crbug.com/919187#c28",
+      "range": {
+        "startLine": 190,
+        "startChar": 63,
+        "endLine": 190,
+        "endChar": 64
+      },
+      "revId": "44333ee61add4971fbe5945711f0d28f5569fcca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
