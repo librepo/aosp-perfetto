@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96adcb2b_575cf993",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-12T12:58:14Z",
+      "side": 1,
+      "message": "imo the structure looks off, the checks are now both overly spread out, and there are now redundancies (e.g. read_avail() comparing positions). Also, it\u0027s less clear what purpose some of the dchecks serve (I\u0027m assuming they exist to check that we ourselves aren\u0027t invalidating the buffer, but some of them also reassert the same precondtions as IsCorrupt?).\n\nInstead of mostly-appending code, can we rewrite the checks s.t. most of them are in the same place as the position \"getter\"? Maybe even return a struct with all the precalculated values. I think the only calculation that\u0027s can\u0027t be checked immediately is that the |size| read out of the buffer is valid?",
+      "range": {
+        "startLine": 232,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 35
+      },
+      "revId": "e28d63c3f0a74eae7137a38fb231e8f1a63fa642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

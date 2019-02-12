@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1e6e082_6907d492",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-12T12:58:14Z",
+      "side": 0,
+      "message": "For maintainability, there should be comments making it very clear under which assumptions BeginRead() and the like must be written.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "65ae740301148459d479a1349b2c6c47f93f3171",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
