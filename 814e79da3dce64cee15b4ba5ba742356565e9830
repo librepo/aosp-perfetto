@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "73d09fd1_cf21f5ea",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-13T13:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c3fb46_d03f8b7d",
+      "range": {
+        "startLine": 103,
+        "startChar": 31,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "814e79da3dce64cee15b4ba5ba742356565e9830",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09ff920c_75924ae0",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "814e79da3dce64cee15b4ba5ba742356565e9830",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33ebccfc_aee85cb6",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-13T13:41:39Z",
+      "side": 1,
+      "message": "lastX gets updated every time (line 107) but I want to keep track of the very start of the drag/pan",
+      "parentUuid": "09ff920c_75924ae0",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "814e79da3dce64cee15b4ba5ba742356565e9830",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
