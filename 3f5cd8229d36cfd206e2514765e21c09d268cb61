@@ -22,6 +22,30 @@
       "revId": "3f5cd8229d36cfd206e2514765e21c09d268cb61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81fef4ec_f2fd03ff",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-13T16:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "845536d8_2a7ef8d0",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 3
+      },
+      "revId": "3f5cd8229d36cfd206e2514765e21c09d268cb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
