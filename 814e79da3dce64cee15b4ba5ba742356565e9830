@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61c3fb46_d03f8b7d",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-13T11:04:09Z",
+      "side": 1,
+      "message": "If this is only used for this.onDragSelect maybe it should be this.dragStartPx",
+      "range": {
+        "startLine": 103,
+        "startChar": 31,
+        "endLine": 103,
+        "endChar": 41
+      },
+      "revId": "814e79da3dce64cee15b4ba5ba742356565e9830",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09ff920c_75924ae0",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-13T11:04:09Z",
+      "side": 1,
+      "message": "What\u0027s the difference between this.panStartPx and lastX? Seems like we might be able to get away with one of these.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "814e79da3dce64cee15b4ba5ba742356565e9830",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
