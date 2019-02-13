@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f432e33_721daee3",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-13T14:00:32Z",
+      "side": 1,
+      "message": "Add a TODO here saying we need to add the missing syscalls + also make syscall translation dependent on arch.",
+      "revId": "86f310ef55b04c346ec5ef03b98b4b8df4ab4b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
