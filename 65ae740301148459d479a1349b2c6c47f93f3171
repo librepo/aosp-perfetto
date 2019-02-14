@@ -22,6 +22,30 @@
       "revId": "65ae740301148459d479a1349b2c6c47f93f3171",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc2df3b8_385e1912",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-14T11:50:51Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e1e6e082_6907d492",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "65ae740301148459d479a1349b2c6c47f93f3171",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

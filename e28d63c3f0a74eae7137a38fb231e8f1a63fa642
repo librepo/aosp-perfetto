@@ -22,6 +22,30 @@
       "revId": "e28d63c3f0a74eae7137a38fb231e8f1a63fa642",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ec410b3_a1afff60",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-14T11:50:51Z",
+      "side": 1,
+      "message": "The two DCHECKs in here do not assert what IsCorrupt asserts, as IsCorrupt does not use at().\n\nFixed the double check in read_avail (that was brittle because it messes with write_avail).\n\nMade GetPointerPosition run IsCorrupt and return a base::Optional, so you can\u0027t get an invalid PointerPositions.",
+      "parentUuid": "96adcb2b_575cf993",
+      "range": {
+        "startLine": 232,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 35
+      },
+      "revId": "e28d63c3f0a74eae7137a38fb231e8f1a63fa642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
