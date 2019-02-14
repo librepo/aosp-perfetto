@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcda7161_a4bcb444",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-14T16:35:02Z",
+      "side": 1,
+      "message": "Can you call ColumnValue(blah) if Next returns an error on the first call?",
+      "range": {
+        "startLine": 56,
+        "startChar": 42,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fd673ba_b246e404",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-14T16:35:02Z",
+      "side": 1,
+      "message": "at least once",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 14
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dee96c7_9ea22e39",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-14T16:35:02Z",
+      "side": 1,
+      "message": "nit: // |col| must be less than the result of ColumnCount.",
+      "range": {
+        "startLine": 57,
+        "startChar": 41,
+        "endLine": 57,
+        "endChar": 44
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "391da757_2e23b85e",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-14T16:35:02Z",
+      "side": 1,
+      "message": "nit: Do you have to call Next at least once before calling this?",
+      "range": {
+        "startLine": 59,
+        "startChar": 61,
+        "endLine": 59,
+        "endChar": 62
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c848283_fcb5a366",
+        "filename": "src/trace_processor/trace_processor_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-14T16:35:02Z",
+      "side": 1,
+      "message": "lifetime is a bit weird here, you have to ensure this outlives TraceProcessorImpl, maybe could have a weak pointer to db although maybe that would hurt perf to much.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
