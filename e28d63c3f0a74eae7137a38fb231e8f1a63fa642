@@ -46,6 +46,30 @@
       "revId": "e28d63c3f0a74eae7137a38fb231e8f1a63fa642",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d9ca652_5fd3c1da",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-14T13:19:28Z",
+      "side": 1,
+      "message": "regarding read_avail \u0026 rd_ptr (+ similar for writing): I was suggesting calculating and returning them from GetPointerPositions(). read_pos isn\u0027t useful to the caller (besides logging), and calculating rd_ptr here makes the reader have to double-check whether the results of read_avail() need extra validation.\n\nHowever, not insisting. The dchecks in read_avail() still look somewhat weird, but the removal of the \"if (meta_-\u003eread_pos \u003e meta_-\u003ewrite_pos)\" check  helped clarify that it\u0027s not supposed to validate the positions.",
+      "parentUuid": "2ec410b3_a1afff60",
+      "range": {
+        "startLine": 232,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 35
+      },
+      "revId": "e28d63c3f0a74eae7137a38fb231e8f1a63fa642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
