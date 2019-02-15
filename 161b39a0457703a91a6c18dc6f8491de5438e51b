@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e76eea2_172636ff",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T21:55:19Z",
+      "side": 1,
+      "message": "I\u0027d not play too much with optional and ternary operator, I\u0027d do something like:\n\nuint32_t col_count \u003d 0;\nbase::Optional\u003cstd::string\u003e error;\n\nif (err) {\n  error \u003d ...\n} else {\n  col_count \u003d ...\n}",
+      "revId": "161b39a0457703a91a6c18dc6f8491de5438e51b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bfed8cb_47433aa0",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T21:55:19Z",
+      "side": 1,
+      "message": "error_.emplace(sqlite3_errmsg(db_))?",
+      "range": {
+        "startLine": 375,
+        "startChar": 9,
+        "endLine": 375,
+        "endChar": 61
+      },
+      "revId": "161b39a0457703a91a6c18dc6f8491de5438e51b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cffc4866_dfd59a7c",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T21:55:19Z",
+      "side": 1,
+      "message": "kString",
+      "revId": "161b39a0457703a91a6c18dc6f8491de5438e51b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87d89930_deacacd8",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T21:55:19Z",
+      "side": 1,
+      "message": "here you need to implement also the non-Impl methods, to fwd calls to the impl.",
+      "revId": "161b39a0457703a91a6c18dc6f8491de5438e51b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b37e7eef_9bc2cb6b",
+        "filename": "src/trace_processor/trace_processor_impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T21:55:19Z",
+      "side": 1,
+      "message": "I\u0027d probably inline these, so you pay only one call cost (the one from the Iterator -\u003e impl)",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "161b39a0457703a91a6c18dc6f8491de5438e51b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
