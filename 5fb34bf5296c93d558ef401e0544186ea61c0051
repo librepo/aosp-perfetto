@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "d1d0f9b1_92c0bf1f",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T08:37:26Z",
+      "side": 1,
+      "message": "maybe make kNull \u003d 0 at the beginning, to me feels more natural thinking that a default-initialized value is null.",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 9
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a86d650_68000c15",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T08:37:26Z",
+      "side": 1,
+      "message": "clarify what\u0027s the memory ownership of this?\nIs this supposed to be only an indefinitely lived string?\nIs this supposed to be only interned strings?\nCan this be a temporary / strdup()-ed?",
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fef01e8_abedeaac",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T08:37:26Z",
+      "side": 1,
+      "message": "this nesting is IMHO quite clunky, as you start getting into first/second, second.has_value().\nThe caller code will be unreadable.\nI\u0027d:\n\nenum { kEOF \u003d 0, kError \u003d -1, kHasNext \u003d 1} NextResult;\nvirtual NextResult Next()\n\noptional\u003cstring\u003e GetLastError()\n\nNext() is going to be a fastpath and I\u0027d keep it as lean as we can.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 54
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcda7161_a4bcb444",
         "filename": "include/perfetto/trace_processor/trace_processor.h",
         "patchSetId": 5
@@ -71,6 +134,29 @@
     },
     {
       "key": {
+        "uuid": "f8ffa047_714639c8",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T08:37:26Z",
+      "side": 1,
+      "message": "can we just call this Get() ? I think there is very little ambiguity w.r.t the expectations of a SQL iterator API.\n\nAlso why col is a uint8_t? Seems a bit aggressive. Can it be just a uint32_t?",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "391da757_2e23b85e",
         "filename": "include/perfetto/trace_processor/trace_processor.h",
         "patchSetId": 5
@@ -94,6 +180,92 @@
     },
     {
       "key": {
+        "uuid": "e752726a_89718f2a",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T08:37:26Z",
+      "side": 1,
+      "message": "ditto, just uint32_t?",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fad6212_53e900ee",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T08:37:26Z",
+      "side": 1,
+      "message": "Should you at least log something?",
+      "range": {
+        "startLine": 327,
+        "startChar": 1,
+        "endLine": 328,
+        "endChar": 19
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e520369c_8037df7a",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T08:37:26Z",
+      "side": 1,
+      "message": "32",
+      "range": {
+        "startLine": 329,
+        "startChar": 31,
+        "endLine": 329,
+        "endChar": 38
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e94789_cb67d30d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T08:37:26Z",
+      "side": 1,
+      "message": "32",
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c848283_fcb5a366",
         "filename": "src/trace_processor/trace_processor_impl.h",
         "patchSetId": 5
@@ -110,6 +282,70 @@
         "startChar": 2,
         "endLine": 78,
         "endChar": 27
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89b8ebd6_76abbbf2",
+        "filename": "src/trace_processor/trace_processor_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T08:37:26Z",
+      "side": 1,
+      "message": "+1\n\nWhat I\u0027d do is:\n\n1) Return an Iterator by value and not by unique_ptr (and add a bool is_valid() method to it). Make it std::move-able.\n\n2) Instead of using virtual functions, use a PIMPL pattern, something like:\n\nin the public trace_processor.h\n\nclass IteratorImpl;  // Fwd decl\nclass Iterator {\n public:\n  move-ctors();  // Allow\n  copy-ctors() \u003d delete;\n   \n  bool Next();\n  SqlValue Get(...)\n  bool is_valid() { return impl_ !\u003d nullptr }; \n\n private:\n  unique_ptr\u003cIteratorImpl\u003e impl_;\n} \n\n3) In trace_processor_impl.h you could maintain a vector\u003cIterator*\u003e (unregistering them on dtor).\nIf the TraceProcessorImpl goes away, in its dtor you:\nfor(iterator* : iterator_)\n  iterator_-\u003eimpl_ \u003d nullptr;\n\nSo you get a clear nullptr deref if one tries to use the iterator after destroying TP.",
+      "parentUuid": "5c848283_fcb5a366",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d0bb8fb_984cb14d",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T08:37:26Z",
+      "side": 1,
+      "message": "I realized about this only now. How come did we invent ScopedString? Why StringWriter::CreateStringCopy doesn\u0027t return just a std::string?",
+      "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62a5be9f_d77117e2",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-15T08:37:26Z",
+      "side": 1,
+      "message": "you see, now I can\u0027t tell if is_done means EOF or means has_next_row :)",
+      "range": {
+        "startLine": 156,
+        "startChar": 3,
+        "endLine": 156,
+        "endChar": 32
       },
       "revId": "5fb34bf5296c93d558ef401e0544186ea61c0051",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
