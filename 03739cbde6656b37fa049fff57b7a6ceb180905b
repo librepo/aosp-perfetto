@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dd2c014_6b2e00cb",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-18T13:05:17Z",
+      "side": 1,
+      "message": "perhaps would be good to have a short comment highlighting that this relies on the host build having the same mangling as whatever was profiled.",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "03739cbde6656b37fa049fff57b7a6ceb180905b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
