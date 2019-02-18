@@ -293,6 +293,30 @@
     },
     {
       "key": {
+        "uuid": "095e74b1_96509333",
+        "filename": "protos/perfetto/trace/event/thread_descriptor.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-18T16:01:43Z",
+      "side": 1,
+      "message": "I think we need it to associate the packet sequence with the correct ProcessDescriptor.",
+      "parentUuid": "c9b74531_0988c3b4",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5898164_d754a853",
         "filename": "protos/perfetto/trace/event/thread_descriptor.proto",
         "patchSetId": 14
@@ -403,6 +427,30 @@
     },
     {
       "key": {
+        "uuid": "177be184_f02ea143",
+        "filename": "protos/perfetto/trace/event/trace_event.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-18T16:01:43Z",
+      "side": 1,
+      "message": "I\u0027m not super happy about these fields either. See comments here about their need:  https://docs.google.com/a/google.com/document/d/1H6hJ1x8WmEcswlKNa5M-gdeAdMBZaCsw-XZ6ok4uBWQ/edit?hl\u003den\u0026disco\u003dAAAACfAPP_o. And codesearch: https://cs.chromium.org/search/?q\u003dtrace_event.*with.*_tid%7Ctrace_event.*with.*process_id\u0026type\u003dcs\n\nWe could also put these fields into LegacyEvent if we think we can remove their necessity / replace them, wdyt?",
+      "parentUuid": "221d104e_900f65db",
+      "range": {
+        "startLine": 62,
+        "startChar": 17,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee7ed612_ca2a4490",
         "filename": "protos/perfetto/trace/event/trace_event.proto",
         "patchSetId": 14
@@ -414,6 +462,30 @@
       "writtenOn": "2019-02-18T15:26:27Z",
       "side": 1,
       "message": "Should we make this oneof or optional? I could imagine the same event wanting to have some combination of these",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 7
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd51418_7a31be52",
+        "filename": "protos/perfetto/trace/event/trace_event.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-18T16:01:43Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m not sure :) Would it be a combination of DebugAnnotations + oneof (other) args, or combination of N arbitrary args types? I think we discussed that we wanted to avoid the latter (arbitrary arg types combinations), but I can\u0027t remember why.\n\nFWIW, we can always make these optional fields after the fact, since their wire representation is the same AFAIU.",
+      "parentUuid": "ee7ed612_ca2a4490",
       "range": {
         "startLine": 70,
         "startChar": 2,
@@ -449,6 +521,30 @@
     },
     {
       "key": {
+        "uuid": "fed49498_5c6ddcaa",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 2571,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-18T16:01:43Z",
+      "side": 1,
+      "message": "\"key\" makes it sound like they aren\u0027t numbers. And you\u0027re right, I didn\u0027t use \"index\" because the interning index is an \"index\" .. though I guess I could name it \"interning table\"...\n\nI don\u0027t really mind the \"iid\" thing, since you can go codesearch for it and find this comment. Also hints at \"something fancy\" is happening here, which it is :P\n\nwdyt?",
+      "parentUuid": "62d6f3c6_ede4c27a",
+      "range": {
+        "startLine": 2571,
+        "startChar": 73,
+        "endLine": 2571,
+        "endChar": 76
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0fc8069c_333af0df",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 14
@@ -472,6 +568,30 @@
     },
     {
       "key": {
+        "uuid": "7b7c70a6_8113159e",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 2590,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-18T16:01:43Z",
+      "side": 1,
+      "message": "Dunno. The problem is that this field (reset) is set by the writer, but the \"missing_packets\" one is set by the service. The writer doesn\u0027t know when something becomes invalid. The service doesn\u0027t know when reset happens.",
+      "parentUuid": "0fc8069c_333af0df",
+      "range": {
+        "startLine": 2590,
+        "startChar": 16,
+        "endLine": 2590,
+        "endChar": 37
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "067c46a2_801469dc",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 14
@@ -483,6 +603,30 @@
       "writtenOn": "2019-02-18T15:26:27Z",
       "side": 1,
       "message": "Does this strictly have to be the same one? Is there something stopping us gradually building up the index before we start referring to it?",
+      "range": {
+        "startLine": 2600,
+        "startChar": 45,
+        "endLine": 2600,
+        "endChar": 49
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03fbd301_98c97e48",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 2600,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-18T16:01:43Z",
+      "side": 1,
+      "message": "Don\u0027t think so. I wanted to call out that it\u0027s possible that the same packet\u0027s data refers to these entries already. Will reword.",
+      "parentUuid": "067c46a2_801469dc",
       "range": {
         "startLine": 2600,
         "startChar": 45,
