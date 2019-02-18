@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9be7dca_9f175b0a",
+        "filename": "protos/perfetto/trace/event/debug_annotations.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-18T13:37:07Z",
+      "side": 1,
+      "message": "I\u0027d say \"and are not considered a stable API surface. As such shouldn\u0027t be used to implement (new metrics)\"",
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c1f362_acaa78dd",
+        "filename": "protos/perfetto/trace/event/debug_annotations.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-18T13:37:07Z",
+      "side": 1,
+      "message": "IMHO this should just be a repeated field in the container, not sure the nested message buys anything, but makes all the code harder to read and write",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdb8a086_efa88b47",
+        "filename": "protos/perfetto/trace/event/process_descriptor.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-18T13:37:07Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be a repeated so we can tokenize the cmdline args? \nDoes chrome provide this or can we only get the full long string?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c67dda4_f22e2d07",
+        "filename": "protos/perfetto/trace/event/tasks.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-18T13:37:07Z",
+      "side": 1,
+      "message": "name this task_execution.proto to match the main event name?",
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4361edfb_b2215d86",
+        "filename": "protos/perfetto/trace/event/tasks.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-18T13:37:07Z",
+      "side": 1,
+      "message": "source_location_iid?",
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64ba3888_cb154659",
+        "filename": "protos/perfetto/trace/event/trace_event.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-18T13:37:07Z",
+      "side": 1,
+      "message": "Hmm would be nice to find something a bit more descriptive than this.\nExplaining the difference between a TracePacket and a TraceEvent it\u0027s going to be tricky.\nWhat were the options in the doc?",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c10fa7ae_4e1a429c",
+        "filename": "protos/perfetto/trace/event/trace_event.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-18T13:37:07Z",
+      "side": 1,
+      "message": "add a comment saying this is the CPU time for the current thread (e.g., CLOCK_THREAD_CPUTIME_ID)",
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2c190ef_6ad2733d",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-18T13:37:07Z",
+      "side": 1,
+      "message": "ah you are right I did the math wrong, should have started at 16 instead of 33.\nMind rewording this as:\n\n// IDs up to 15 are reserved, they take only ....\n\nAnd whatever, we\u0027ll backfill 16-32 over time",
+      "range": {
+        "startLine": 64,
+        "startChar": 33,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3f17a7_dc040945",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-18T13:37:07Z",
+      "side": 1,
+      "message": "I\u0027d call this reset_incremental_state, because it\u0027s not going to be only for strictly interning, right?",
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "231346bc_83dce566",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-18T13:37:07Z",
+      "side": 1,
+      "message": "when the trace is configured in ring buffer mode",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 133,
+        "endChar": 10
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "026ce4ad_9087a4b0",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-18T13:37:07Z",
+      "side": 1,
+      "message": "I\u0027d probably moved this section up (after the ------) and keep the debugging fields last",
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8aa6903_51399f71",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-18T13:37:07Z",
+      "side": 1,
+      "message": "so my main reaction of having all them here in the root level packet, is that I\u0027d expect then that all incremental / interning things must be here.\nThis is already not true, e.g. ProcessTree already does some implicit interning but it\u0027s too late to have it here.\nNot sure what\u0027s a better option though :/ thoughts?",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 50
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
