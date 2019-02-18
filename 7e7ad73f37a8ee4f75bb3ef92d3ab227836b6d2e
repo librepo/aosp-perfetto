@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "972b26a4_7c5326b5",
+        "filename": "include/perfetto/base/circular_queue.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-18T14:36:48Z",
+      "side": 1,
+      "message": "nit: unneeded?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "7e7ad73f37a8ee4f75bb3ef92d3ab227836b6d2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a98aab4_b834a900",
+        "filename": "include/perfetto/base/circular_queue.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-18T14:36:48Z",
+      "side": 1,
+      "message": "nit: should probably be on 62",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 11
+      },
+      "revId": "7e7ad73f37a8ee4f75bb3ef92d3ab227836b6d2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7af0ae6_105108de",
+        "filename": "include/perfetto/base/circular_queue.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-18T14:36:48Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 232,
+        "startChar": 58,
+        "endLine": 232,
+        "endChar": 59
+      },
+      "revId": "7e7ad73f37a8ee4f75bb3ef92d3ab227836b6d2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb2ce957_441f9147",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-18T14:36:48Z",
+      "side": 1,
+      "message": "When I saw this I like \"I can\u0027t believe It\u0027s been so long...\" then I checked git log and luckily it hasn\u0027t XD",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "7e7ad73f37a8ee4f75bb3ef92d3ab227836b6d2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
