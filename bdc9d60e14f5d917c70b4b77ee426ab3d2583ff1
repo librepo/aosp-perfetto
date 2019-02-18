@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5abdc46_1eb8a1ac",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-18T13:55:17Z",
+      "side": 1,
+      "message": "for my sake: why is this necessary? Is the alignment on the struct not guaranteeing same alignment on the first member? Or is this for clarity?",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 22
+      },
+      "revId": "bdc9d60e14f5d917c70b4b77ee426ab3d2583ff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
