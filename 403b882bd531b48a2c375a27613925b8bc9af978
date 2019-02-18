@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "1d741c1b_0aae8435",
+        "filename": "protos/perfetto/trace/event/debug_annotations.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-18T13:57:23Z",
+      "side": 1,
+      "message": "I need to wrap the repeated field if we want to keep it inside the oneof in the TraceEvent.",
+      "parentUuid": "f7c1f362_acaa78dd",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdb8a086_efa88b47",
         "filename": "protos/perfetto/trace/event/process_descriptor.proto",
         "patchSetId": 14
@@ -53,6 +77,30 @@
       "writtenOn": "2019-02-18T13:37:07Z",
       "side": 1,
       "message": "shouldn\u0027t this be a repeated so we can tokenize the cmdline args? \nDoes chrome provide this or can we only get the full long string?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f26c2ac_a7689057",
+        "filename": "protos/perfetto/trace/event/process_descriptor.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-18T13:57:23Z",
+      "side": 1,
+      "message": "Not sure if chrome provides this right now at all, maybe I should just get rid of it for now. It\u0027s probably not important for v0.",
+      "parentUuid": "cdb8a086_efa88b47",
       "range": {
         "startLine": 28,
         "startChar": 2,
@@ -99,6 +147,24 @@
     },
     {
       "key": {
+        "uuid": "634812b1_49fdc564",
+        "filename": "protos/perfetto/trace/event/tasks.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-18T13:57:23Z",
+      "side": 1,
+      "message": "Dunno, it\u0027s the source location it\u0027s posted from (as opposed to the location of the code it executes). I could name it \"posted_from_source_location_iid\", but the comment next to it also states the interned data type. wdyt?",
+      "parentUuid": "4361edfb_b2215d86",
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64ba3888_cb154659",
         "filename": "protos/perfetto/trace/event/trace_event.proto",
         "patchSetId": 14
@@ -110,6 +176,30 @@
       "writtenOn": "2019-02-18T13:37:07Z",
       "side": 1,
       "message": "Hmm would be nice to find something a bit more descriptive than this.\nExplaining the difference between a TracePacket and a TraceEvent it\u0027s going to be tricky.\nWhat were the options in the doc?",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a404b73_f67a52fd",
+        "filename": "protos/perfetto/trace/event/trace_event.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-18T13:57:23Z",
+      "side": 1,
+      "message": "We had a few (SequenceEvent, TimelineEvent, TimeEvent, SliceEvent, NestableEvent). Old comment on doc: https://docs.google.com/a/google.com/document/d/1H6hJ1x8WmEcswlKNa5M-gdeAdMBZaCsw-XZ6ok4uBWQ/edit?hl\u003den\u0026disco\u003dAAAACfAgTZM\n\nWe didn\u0027t really like any of them (for different reasons each). We couldn\u0027t really come up with something that\u0027s generic enough, other than TraceEvent. One advantage of TraceEvent is that it matches the naming of the current trace macros. Our feeling was that it\u0027s the lesser evil to accept the TracePacket vs. TraceEvent conundrum... But if you can come up with a good alternative... ;)",
+      "parentUuid": "64ba3888_cb154659",
       "range": {
         "startLine": 42,
         "startChar": 8,
@@ -179,6 +269,24 @@
     },
     {
       "key": {
+        "uuid": "e6864854_1cfb01da",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-18T13:57:23Z",
+      "side": 1,
+      "message": "sgtm!",
+      "parentUuid": "4f3f17a7_dc040945",
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "231346bc_83dce566",
         "filename": "protos/perfetto/trace/trace_packet.proto",
         "patchSetId": 14
@@ -230,6 +338,30 @@
       "writtenOn": "2019-02-18T13:37:07Z",
       "side": 1,
       "message": "so my main reaction of having all them here in the root level packet, is that I\u0027d expect then that all incremental / interning things must be here.\nThis is already not true, e.g. ProcessTree already does some implicit interning but it\u0027s too late to have it here.\nNot sure what\u0027s a better option though :/ thoughts?",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 50
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b3a6f3a_7859af6e",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-18T13:57:23Z",
+      "side": 1,
+      "message": "The important bit about these fields is that there\u0027s a way to add many of them in the same TracePacket as the \"oneof data\" that refers to them. We could put them into a submessage of course (InternedData?) if you prefer?",
+      "parentUuid": "c8aa6903_51399f71",
       "range": {
         "startLine": 147,
         "startChar": 2,
