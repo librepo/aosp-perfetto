@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0905c0c0_67b48182",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-19T12:54:18Z",
+      "side": 1,
+      "message": "nit: could we do this in notes_panel.ts and pass hue/color as an arg? It\u0027s nice to keep the actions pure functions if possible.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 41
+      },
+      "revId": "7079eb53a7bb35fb5a784068a86f55f7d68eeca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
