@@ -22,6 +22,30 @@
       "revId": "7079eb53a7bb35fb5a784068a86f55f7d68eeca8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fca3d97_1135fae8",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-19T13:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0905c0c0_67b48182",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 41
+      },
+      "revId": "7079eb53a7bb35fb5a784068a86f55f7d68eeca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
