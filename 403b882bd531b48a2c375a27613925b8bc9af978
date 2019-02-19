@@ -451,6 +451,30 @@
     },
     {
       "key": {
+        "uuid": "8fa8adc6_060af88b",
+        "filename": "protos/perfetto/trace/event/trace_event.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-19T11:14:36Z",
+      "side": 1,
+      "message": "Moving these to LegacyEvent seems preferable to me.",
+      "parentUuid": "177be184_f02ea143",
+      "range": {
+        "startLine": 62,
+        "startChar": 17,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee7ed612_ca2a4490",
         "filename": "protos/perfetto/trace/event/trace_event.proto",
         "patchSetId": 14
@@ -486,6 +510,30 @@
       "side": 1,
       "message": "Yeah, I\u0027m not sure :) Would it be a combination of DebugAnnotations + oneof (other) args, or combination of N arbitrary args types? I think we discussed that we wanted to avoid the latter (arbitrary arg types combinations), but I can\u0027t remember why.\n\nFWIW, we can always make these optional fields after the fact, since their wire representation is the same AFAIU.",
       "parentUuid": "ee7ed612_ca2a4490",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 7
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4312780_ac685963",
+        "filename": "protos/perfetto/trace/event/trace_event.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-19T11:14:36Z",
+      "side": 1,
+      "message": "I can\u0027t remember why we decided against these either, but oneof would avoid situations like these where we need to stack duplicate events to capture all the information we need: https://chromium-review.googlesource.com/c/chromium/src/+/1475756",
+      "parentUuid": "bfd51418_7a31be52",
       "range": {
         "startLine": 70,
         "startChar": 2,
@@ -545,6 +593,30 @@
     },
     {
       "key": {
+        "uuid": "4a42133a_e6cebad3",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 2571,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-19T11:14:36Z",
+      "side": 1,
+      "message": "Not sure if \"id\" is any more or less of a number than \"key\" :) But fair enough, let\u0027s stick with \"iid\". (Other options I had in mind: \"ref\", \"ptr\", \"slot\")",
+      "parentUuid": "fed49498_5c6ddcaa",
+      "range": {
+        "startLine": 2571,
+        "startChar": 73,
+        "endLine": 2571,
+        "endChar": 76
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fc8069c_333af0df",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 14
@@ -580,6 +652,30 @@
       "side": 1,
       "message": "Dunno. The problem is that this field (reset) is set by the writer, but the \"missing_packets\" one is set by the service. The writer doesn\u0027t know when something becomes invalid. The service doesn\u0027t know when reset happens.",
       "parentUuid": "0fc8069c_333af0df",
+      "range": {
+        "startLine": 2590,
+        "startChar": 16,
+        "endLine": 2590,
+        "endChar": 37
+      },
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21264040_044b8a57",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 2590,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-19T11:14:36Z",
+      "side": 1,
+      "message": "Ah, I see. I was thinking if the writer should tell the service about changes to the interning state, but that seems pretty tricky to get right. Let\u0027s keep these separate then -- although I\u0027d suggest moving this to the separate interning state message if we choose to add one.",
+      "parentUuid": "7b7c70a6_8113159e",
       "range": {
         "startLine": 2590,
         "startChar": 16,
@@ -691,6 +787,24 @@
       "side": 1,
       "message": "sgtm!",
       "parentUuid": "4f3f17a7_dc040945",
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2370523_416371ec",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-02-19T11:14:36Z",
+      "side": 1,
+      "message": "I guess that only refers to incremental state in this particular sequence, right? We don\u0027t want to require the writers to collaborate setting this bit I think.",
+      "parentUuid": "e6864854_1cfb01da",
       "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
