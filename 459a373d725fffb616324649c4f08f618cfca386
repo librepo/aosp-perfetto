@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2afd3d68_654e5d37",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-19T11:23:27Z",
+      "side": 1,
+      "message": "Surely this variable should just be called |has_non_empty_queue| because that\u0027s what it actually rerepsents?",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 51
+      },
+      "revId": "459a373d725fffb616324649c4f08f618cfca386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e09ff6_6c4d8e93",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-19T11:23:27Z",
+      "side": 1,
+      "message": "I think all of this comment is no longer valid.",
+      "range": {
+        "startLine": 51,
+        "startChar": 78,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "459a373d725fffb616324649c4f08f618cfca386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb87b837_cce0008a",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-19T11:23:27Z",
+      "side": 1,
+      "message": "nit: ignoring",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "459a373d725fffb616324649c4f08f618cfca386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2dfb6e2_4de05b5e",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-19T11:23:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure I buy PERFETTO_UNLIKELY around this condition check. What\u0027s the motivation?",
+      "revId": "459a373d725fffb616324649c4f08f618cfca386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
