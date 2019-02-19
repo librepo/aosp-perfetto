@@ -811,6 +811,24 @@
     },
     {
       "key": {
+        "uuid": "48a5c994_710ddfe1",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-19T11:18:31Z",
+      "side": 1,
+      "message": "Correct, this is only for the current packet sequence. Will update the comment to make this crystal clear :)",
+      "parentUuid": "b2370523_416371ec",
+      "revId": "403b882bd531b48a2c375a27613925b8bc9af978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "231346bc_83dce566",
         "filename": "protos/perfetto/trace/trace_packet.proto",
         "patchSetId": 14
