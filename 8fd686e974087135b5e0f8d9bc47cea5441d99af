@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "41d37aa2_dda7dc25",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-20T23:35:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c19c495_338fef62",
+      "revId": "8fd686e974087135b5e0f8d9bc47cea5441d99af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbcb6be3_8a67c9ce",
         "filename": "include/perfetto/base/unix_socket.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8534765d_e78378d8",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-20T23:35:25Z",
+      "side": 1,
+      "message": "Done. Also, since I am there: the \u003d delete should be in public. Putting them in private makes weird things happen (see also https://abseil.io/tips/143, at the bottom).",
+      "parentUuid": "cbcb6be3_8a67c9ce",
+      "revId": "8fd686e974087135b5e0f8d9bc47cea5441d99af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd7c906e_22a3017d",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "8fd686e974087135b5e0f8d9bc47cea5441d99af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "999355f8_b26ffc09",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-20T23:35:25Z",
+      "side": 1,
+      "message": "The state_ \u003d kDisconnected handles invalidating callbacks. This is the same issue we face when disconnecting without destroying the socket, which also works.",
+      "parentUuid": "cd7c906e_22a3017d",
+      "revId": "8fd686e974087135b5e0f8d9bc47cea5441d99af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
