@@ -32,6 +32,8 @@ export class FrontendLocalState {
   hoveredUtid = -1;
   hoveredPid = -1;
   hoveredTimestamp = -1;
+  timeSelectPreviewPos = -1;
+  showTimeSelectPreview = false;
 
   // TODO: there is some redundancy in the fact that both |visibleWindowTime|
   // and a |timeScale| have a notion of time range. That should live in one
@@ -85,4 +87,15 @@ export class FrontendLocalState {
     this.hoveredTimestamp = ts;
     globals.rafScheduler.scheduleRedraw();
   }
+
+  setTimeSelectPreviewPos(mousePos: number) {
+    this.timeSelectPreviewPos = mousePos;
+    globals.rafScheduler.scheduleRedraw();
+  }
+
+  setShowTimeSelectPreview(show: boolean) {
+    this.showTimeSelectPreview = show;
+    globals.rafScheduler.scheduleRedraw();
+  }
+
 }
