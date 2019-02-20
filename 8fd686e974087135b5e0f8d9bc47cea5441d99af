@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c19c495_338fef62",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-20T23:23:59Z",
+      "side": 1,
+      "message": "add a comment here.\nI think the UnixSocket will become unusable after doing this (which is fine), but let\u0027s mention this.",
+      "revId": "8fd686e974087135b5e0f8d9bc47cea5441d99af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbcb6be3_8a67c9ce",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-20T23:23:59Z",
+      "side": 1,
+      "message": "Since you are here can you explicitly delete also move ctors/Assignment and add a comment saying that moving a UnixSocket is not straightforward because of the task FD watch. \nSo we don\u0027t accidentally do this in future saying \"this seems fine\".",
+      "revId": "8fd686e974087135b5e0f8d9bc47cea5441d99af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd7c906e_22a3017d",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-20T23:23:59Z",
+      "side": 1,
+      "message": "should we also reset the weak_ptr_factory_, so any posted task gets cancelled?\n\nHonestly it\u0027s a bit scary to have to think to what happens to posted tasks, might be just easier to allow only this when destroying fully the socket\n\nI wonder if this method should be stronger and require that you destroy the UnixSocket to release the RawSocket, something like:\n\nstatic UnixSocketRaw UnixSocket::ReleaseSocket(std::unique_ptr\u003cUnixSocket\u003e)\n\ndownside is that it works only if you originally retain the UnixSocket in a uniqueptr. In practice you do already in the profiling code, so it might be fine and safer.",
+      "revId": "8fd686e974087135b5e0f8d9bc47cea5441d99af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
