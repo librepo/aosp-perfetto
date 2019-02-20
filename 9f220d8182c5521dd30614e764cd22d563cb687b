@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5220d67_8c4c6854",
+        "filename": "tools/trace_to_text/process_formatter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-20T16:37:37Z",
+      "side": 1,
+      "message": "nit: maybe const\u0026",
+      "range": {
+        "startLine": 63,
+        "startChar": 25,
+        "endLine": 63,
+        "endChar": 41
+      },
+      "revId": "9f220d8182c5521dd30614e764cd22d563cb687b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc87efc7_a6bba0c5",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-20T16:37:37Z",
+      "side": 1,
+      "message": "nit: since the calling code has to surface this anyway and here we only return 0 or 1 maybe this could be bool then you can write:\n\nif (!RunTraceProcessorQuery(...))\n  return 1;\n\ninstead of:\n\nint result \u003d RunTraceProcessorQuery(...);\nif (result \u003e 0)\n  return result;",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 3
+      },
+      "revId": "9f220d8182c5521dd30614e764cd22d563cb687b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc091bc1_092da8e0",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-20T16:37:37Z",
+      "side": 1,
+      "message": "It\u0027s a bit unfortunate you have to pass this in as the calling code doesn\u0027t seem to use it at all and if it did it would almost certainly cause a bug. However it is nice to avoid mallocing the buffer twice. Maybe this could be a class which has a base::StringWriter as a member to hide the implementation detail?",
+      "range": {
+        "startLine": 112,
+        "startChar": 27,
+        "endLine": 112,
+        "endChar": 61
+      },
+      "revId": "9f220d8182c5521dd30614e764cd22d563cb687b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d254a2_f62a24b0",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-20T16:37:37Z",
+      "side": 1,
+      "message": "I think base::ArraySize is better iirc, otherwise it\u0027s easy to get a bug if this one day becomes a pointer.",
+      "range": {
+        "startLine": 135,
+        "startChar": 38,
+        "endLine": 135,
+        "endChar": 44
+      },
+      "revId": "9f220d8182c5521dd30614e764cd22d563cb687b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f6b25d5_e2d09f12",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-20T16:37:37Z",
+      "side": 1,
+      "message": "nit: In some other places we do:\nstd::unique_ptr\u003cchar, base::FreeDeleter\u003e s(static_cast\u003cchar*\u003e(malloc(kBlah)));",
+      "range": {
+        "startLine": 188,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 27
+      },
+      "revId": "9f220d8182c5521dd30614e764cd22d563cb687b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81515060_ad8f095b",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-20T16:37:37Z",
+      "side": 1,
+      "message": "nit: check output",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 26
+      },
+      "revId": "9f220d8182c5521dd30614e764cd22d563cb687b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae1689e_dc3bcc00",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-20T16:37:37Z",
+      "side": 1,
+      "message": "nit: check output",
+      "range": {
+        "startLine": 214,
+        "startChar": 3,
+        "endLine": 214,
+        "endChar": 26
+      },
+      "revId": "9f220d8182c5521dd30614e764cd22d563cb687b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27adb527_432ede00",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-20T16:37:37Z",
+      "side": 1,
+      "message": "nit: check output",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 24
+      },
+      "revId": "9f220d8182c5521dd30614e764cd22d563cb687b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
