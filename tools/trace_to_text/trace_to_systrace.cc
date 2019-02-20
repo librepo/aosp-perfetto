@@ -107,9 +107,66 @@ const char kFtraceJsonHeader[] =
     "#           TASK-PID    TGID   CPU#  ||||    TIMESTAMP  FUNCTION\\n"
     "#              | |        |      |   ||||       |         |\\n";
 
+class QueryWriter {
+ public:
+  QueryWriter(trace_processor::TraceProcessor* tp, std::ostream* output)
+      : tp_(tp),
+        buffer_(new char[kBufferSize]),
+        global_writer_(buffer_.get(), kBufferSize),
+        output_(output) {}
+
+  template <typename Callback>
+  bool RunQuery(base::StringView sql, Callback callback) {
+    auto iterator = tp_->ExecuteQuery(sql);
+    if (!iterator.IsValid()) {
+      PERFETTO_ELOG("Error creating SQL iterator");
+      return 1;
+    }
+
+    char buffer[2048];
+    for (uint32_t rows = 0;; rows++) {
+      using Result = trace_processor::TraceProcessor::Iterator::NextResult;
+
+      auto result = iterator.Next();
+      if (PERFETTO_UNLIKELY(result == Result::kError)) {
+        PERFETTO_ELOG("Error while writing systrace %s",
+                      iterator.GetLastError().value().c_str());
+        return 1;
+      } else if (result == Result::kEOF) {
+        break;
+      }
+
+      base::StringWriter writer(buffer, base::ArraySize(buffer));
+      callback(&iterator, &writer);
+
+      if (global_writer_.pos() + writer.pos() >= global_writer_.size()) {
+        fprintf(stderr, "\x1b[2K\rWritten %" PRIu32 " rows\r", rows);
+        *output_ << global_writer_.GetCString();
+        global_writer_.Reset();
+      }
+      global_writer_.AppendString(writer.GetCString(), writer.pos());
+    }
+
+    // Flush any dangling pieces in the global writer.
+    *output_ << global_writer_.GetCString();
+    global_writer_.Reset();
+    return 0;
+  }
+
+ private:
+  static constexpr uint32_t kBufferSize = 1024u * 1024u * 16u;
+
+  trace_processor::TraceProcessor* tp_ = nullptr;
+  std::unique_ptr<char[]> buffer_;
+  base::StringWriter global_writer_;
+  std::ostream* output_ = nullptr;
+};
+
 }  // namespace
 
-int TraceToExperimentalSystrace(std::istream* input, std::ostream* output) {
+int TraceToExperimentalSystrace(std::istream* input,
+                                std::ostream* output,
+                                bool wrap_in_json) {
   trace_processor::Config config;
   config.optimization_mode = trace_processor::OptimizationMode::kMaxBandwidth;
   std::unique_ptr<trace_processor::TraceProcessor> tp =
@@ -138,42 +195,66 @@ int TraceToExperimentalSystrace(std::istream* input, std::ostream* output) {
   }
   tp->NotifyEndOfFile();
 
-  *output << "TRACE:\n";
-  *output << kFtraceHeader;
+  using Iterator = trace_processor::TraceProcessor::Iterator;
 
-  auto iterator = tp->ExecuteQuery("select to_ftrace(id) from raw");
-  if (!iterator.IsValid()) {
-    PERFETTO_ELOG("Error creating SQL iterator");
-    return 1;
+  QueryWriter q_writer(tp.get(), output);
+  if (wrap_in_json) {
+    *output << kTraceHeader;
+
+    *output << kProcessDumpHeader;
+    static const char kPSql[] = "select pid, 0 as ppid, name from process";
+    q_writer.RunQuery(kPSql, [](Iterator* it, base::StringWriter* writer) {
+      uint32_t pid = static_cast<uint32_t>(it->Get(0 /* col */).long_value);
+      uint32_t ppid = static_cast<uint32_t>(it->Get(1 /* col */).long_value);
+      const char* name = it->Get(2 /* col */).string_value;
+      FormatProcess(pid, ppid, name, writer);
+    });
+
+    *output << kThreadHeader;
+    static const char kTSql[] =
+        "select tid, COALESCE(upid, 0), thread.name "
+        "from thread inner join process using (upid)";
+    q_writer.RunQuery(kTSql, [](Iterator* it, base::StringWriter* writer) {
+      uint32_t tid = static_cast<uint32_t>(it->Get(0 /* col */).long_value);
+      uint32_t tgid = static_cast<uint32_t>(it->Get(1 /* col */).long_value);
+      const char* name = it->Get(2 /* col */).string_value;
+      FormatThread(tid, tgid, name, writer);
+    });
+
+    *output << "\",";
+    *output << kSystemTraceEvents;
+    *output << kFtraceJsonHeader;
+  } else {
+    *output << "TRACE:\n";
+    *output << kFtraceHeader;
   }
 
-  constexpr uint32_t kBufferSize = 1024u * 1024u * 16u;
-  base::ScopedString buffer(static_cast<char*>(malloc(kBufferSize)));
-  base::StringWriter writer(*buffer, kBufferSize);
+  auto raw_callback = [wrap_in_json](Iterator* it, base::StringWriter* writer) {
+    const char* line = it->Get(0 /* col */).string_value;
+    if (wrap_in_json) {
+      for (uint32_t i = 0; line[i] != '\0'; i++) {
+        char c = line[i];
+        if (c == '\n') {
+          writer->AppendLiteral("\\n");
+          continue;
+        }
 
-  for (uint32_t rows = 0;; rows++) {
-    using Result = trace_processor::TraceProcessor::Iterator::NextResult;
-
-    auto result = iterator.Next();
-    if (PERFETTO_UNLIKELY(result == Result::kError)) {
-      PERFETTO_ELOG("Error while writing systrace %s",
-                    iterator.GetLastError().value().c_str());
-      return 1;
-    } else if (result == Result::kEOF) {
-      break;
+        if (c == '\\' || c == '"')
+          writer->AppendChar('\\');
+        writer->AppendChar(c);
+      }
+      writer->AppendChar('\\');
+      writer->AppendChar('n');
+    } else {
+      writer->AppendString(line);
+      writer->AppendChar('\n');
     }
+  };
+  static const char kRawSql[] = "select to_ftrace(id) from raw";
+  q_writer.RunQuery(kRawSql, raw_callback);
 
-    const char* line = iterator.Get(0 /* col */).string_value;
-    size_t length = strlen(line);
-    if (writer.pos() + length >= kBufferSize) {
-      fprintf(stderr, "\x1b[2K\rWritten %" PRIu32 " rows\r", rows);
-
-      *output << writer.GetCString();
-      writer = base::StringWriter(*buffer, kBufferSize);
-    }
-    writer.AppendString(line, length);
-    writer.AppendChar('\n');
-  }
+  if (wrap_in_json)
+    *output << kTraceFooter;
 
   return 0;
 }
