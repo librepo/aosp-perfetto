@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc133b83_672b1cce",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T11:27:15Z",
+      "side": 1,
+      "message": "Add a comment saying this can\u0027t be easily moved because of the FDwatch tasks.",
+      "revId": "6b02aff19e142e155f643a9b567b5f8c2a1c1fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

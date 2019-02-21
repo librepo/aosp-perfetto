@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "e81e3f24_d379ca65",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T11:27:15Z",
+      "side": 1,
+      "message": "Can\u0027t see the \"weird things happen\"? That link seems to say \"private and \u003ddelete doesn’t make much sense\". Which I fully agree.\nAnyhow, ack.",
+      "parentUuid": "8534765d_e78378d8",
+      "revId": "8fd686e974087135b5e0f8d9bc47cea5441d99af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd7c906e_22a3017d",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "The state_ \u003d kDisconnected handles invalidating callbacks. This is the same issue we face when disconnecting without destroying the socket, which also works.",
       "parentUuid": "cd7c906e_22a3017d",
+      "revId": "8fd686e974087135b5e0f8d9bc47cea5441d99af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e2ee659_ee5543c3",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T11:27:15Z",
+      "side": 1,
+      "message": "\u003e The state_ \u003d kDisconnected handles invalidating callbacks.\n\nNot in all cases, only when we post OnEvent. E.g. Shutdown does:\nvoid UnixSocket::Shutdown(bool notify) {\n...\n      task_runner_-\u003ePostTask([weak_ptr] {\n        if (weak_ptr)\n          weak_ptr-\u003eevent_listener_-\u003eOnDisconnect(weak_ptr.get());\n\nwhich means that if you:\n- Shutdown()\n- ReleaseSocket()\n\nthe listener for the socket still sees the notification.\n\n\nAnyhow, seems a corner case so perhaps doesn\u0027t matter?\nUp to you, it\u0027s fine as-is although I still feel that forcing destruction is more future-proof",
+      "parentUuid": "999355f8_b26ffc09",
       "revId": "8fd686e974087135b5e0f8d9bc47cea5441d99af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
