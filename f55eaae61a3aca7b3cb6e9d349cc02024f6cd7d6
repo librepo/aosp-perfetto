@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "0ff6ae9e_07e77a7f",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-21T11:40:31Z",
+      "side": 1,
+      "message": "I think if you put a malloc\u0027d ptr in a unique_ptr you need to use base::FreeDeleter but I can\u0027t remember why.",
+      "range": {
+        "startLine": 125,
+        "startChar": 27,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "f55eaae61a3aca7b3cb6e9d349cc02024f6cd7d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57c73c48_25060224",
         "filename": "src/trace_processor/raw_table.cc",
         "patchSetId": 6
@@ -48,6 +71,52 @@
     },
     {
       "key": {
+        "uuid": "91a5f520_5c327577",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-21T11:40:31Z",
+      "side": 1,
+      "message": "nit: /*wrap_in_json\u003d*/",
+      "range": {
+        "startLine": 78,
+        "startChar": 37,
+        "endLine": 78,
+        "endChar": 38
+      },
+      "revId": "f55eaae61a3aca7b3cb6e9d349cc02024f6cd7d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b010449_350ddd93",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-21T11:40:31Z",
+      "side": 1,
+      "message": "nit: /*wrap_in_json\u003d*/",
+      "range": {
+        "startLine": 84,
+        "startChar": 37,
+        "endLine": 84,
+        "endChar": 38
+      },
+      "revId": "f55eaae61a3aca7b3cb6e9d349cc02024f6cd7d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "086c943c_9a3c1a44",
         "filename": "tools/trace_to_text/trace_to_systrace.cc",
         "patchSetId": 6
@@ -59,6 +128,29 @@
       "writtenOn": "2019-02-21T11:39:12Z",
       "side": 1,
       "message": "add somme comments about what this is generating.\nIs this the process table?",
+      "revId": "f55eaae61a3aca7b3cb6e9d349cc02024f6cd7d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b73bd93e_715085bf",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-21T11:40:31Z",
+      "side": 1,
+      "message": "if this will always be zero can\u0027t you do ppid \u003d 0 below instead?",
+      "range": {
+        "startLine": 206,
+        "startChar": 45,
+        "endLine": 206,
+        "endChar": 54
+      },
       "revId": "f55eaae61a3aca7b3cb6e9d349cc02024f6cd7d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
