@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bafb7b15_fe176612",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T11:13:17Z",
+      "side": 1,
+      "message": "Hmm not really.\nThis is about having found a queue that:\n1) Is not empty\n2) Has min(ts) (i.e. index 0) behind the sorting window\n\n\nrenamed to has_queues_with_expired_events, hopefully it\u0027s clearer",
+      "parentUuid": "2afd3d68_654e5d37",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 51
+      },
+      "revId": "459a373d725fffb616324649c4f08f618cfca386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58e09ff6_6c4d8e93",
         "filename": "src/trace_processor/trace_sorter.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-19T11:23:27Z",
       "side": 1,
       "message": "I think all of this comment is no longer valid.",
+      "range": {
+        "startLine": 51,
+        "startChar": 78,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "459a373d725fffb616324649c4f08f618cfca386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "952bb781_21b46911",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T11:13:17Z",
+      "side": 1,
+      "message": "It is, we still do all that.\nWe definitely do for queue[0] (the non-ftrace one) and even for ftrace, we \"speculate but not assume\" that they area going to be sorted. If they are unsorted for any reason, sorting will kick in.",
+      "parentUuid": "58e09ff6_6c4d8e93",
       "range": {
         "startLine": 51,
         "startChar": 78,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "231bcba5_0365daa2",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T11:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb87b837_cce0008a",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "459a373d725fffb616324649c4f08f618cfca386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2dfb6e2_4de05b5e",
         "filename": "src/trace_processor/trace_sorter.h",
         "patchSetId": 2
@@ -82,6 +154,24 @@
       "writtenOn": "2019-02-19T11:23:27Z",
       "side": 1,
       "message": "I\u0027m not sure I buy PERFETTO_UNLIKELY around this condition check. What\u0027s the motivation?",
+      "revId": "459a373d725fffb616324649c4f08f618cfca386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "063706d9_e8b98bb8",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T11:13:17Z",
+      "side": 1,
+      "message": "Mostly documentation.\nIn essence was a way to say: if mis-ordering is detected, the \"this is the first time we detect mis-ordering\" is the unlikely case.\nRemoved the unlikely though.",
+      "parentUuid": "a2dfb6e2_4de05b5e",
       "revId": "459a373d725fffb616324649c4f08f618cfca386",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
