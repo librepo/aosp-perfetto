@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c05d8251_b4e39fdb",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-21T18:17:58Z",
+      "side": 1,
+      "message": "renamed to TrackEvent.",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "939816509c34ab2233a82c01a246a2a257a2ce5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7805c912_439832bb",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-21T18:17:58Z",
+      "side": 1,
+      "message": "moved to InternedData",
+      "range": {
+        "startLine": 133,
+        "startChar": 11,
+        "endLine": 133,
+        "endChar": 24
+      },
+      "revId": "939816509c34ab2233a82c01a246a2a257a2ce5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bba5562a_a0992805",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-21T18:17:58Z",
+      "side": 1,
+      "message": "renamed to previous_packet_dropped",
+      "revId": "939816509c34ab2233a82c01a246a2a257a2ce5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

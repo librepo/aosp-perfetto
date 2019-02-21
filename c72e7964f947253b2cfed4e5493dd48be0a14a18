@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b02dd2a6_67be89e8",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_packet.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-21T18:17:58Z",
+      "side": 1,
+      "message": "this is the packet, just chrome\u0027s version of it (since we don\u0027t want to depend on trace_packet.proto).",
+      "parentUuid": "7d47f5a2_43feb72b",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "768b209f_5bbad5d4",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 22
@@ -168,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "2312b75d_fd302bdc",
+        "filename": "protos/perfetto/trace/track_event/process_descriptor.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-21T18:17:58Z",
+      "side": 1,
+      "message": "it\u0027s int32 already? other places also seem to use int32 in perfetto protos.",
+      "parentUuid": "01b044d2_bc5fb2eb",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20ba12e7_ee52e429",
         "filename": "protos/perfetto/trace/track_event/process_descriptor.proto",
         "patchSetId": 22
@@ -199,6 +247,24 @@
       "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb3517ee_3844f0d4",
+        "filename": "protos/perfetto/trace/track_event/task_execution.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-21T18:17:58Z",
+      "side": 1,
+      "message": "See comments on earlier patch sets. We might want to add a source_location_iid later (which would then be the location of the code that executes rather than the location from where the task was posted).",
+      "parentUuid": "e98b2a18_05db95d1",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -264,6 +330,24 @@
       "writtenOn": "2019-02-21T17:31:08Z",
       "side": 1,
       "message": "int64 (see other comment).\n\nsame elsewhere",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2677479_e4c7dace",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-21T18:17:58Z",
+      "side": 1,
+      "message": "Should we allow negative deltas? I think keeping these uint if we don\u0027t would make more sense.",
+      "parentUuid": "5123b294_91cd7169",
       "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
