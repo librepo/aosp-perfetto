@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19a9b176_9a59f0a2",
+        "filename": ".travis.yml",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:13:14Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "revId": "bc41f73226ea08c5d362c5d2cdc67b02be71234c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96c89941_b13ea7eb",
+        "filename": "src/trace_processor/trace_parsing_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:13:14Z",
+      "side": 1,
+      "message": "leftovers?",
+      "revId": "bc41f73226ea08c5d362c5d2cdc67b02be71234c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
