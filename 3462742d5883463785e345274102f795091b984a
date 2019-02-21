@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6e47196_31ac38cf",
+        "filename": "protos/perfetto/trace/event/trace_event.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-02-21T03:25:27Z",
+      "side": 1,
+      "message": "It might be easier to look for all \"iid\" fields in the protos if they were all named as \"iid\", or \"interned_id\"",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "3462742d5883463785e345274102f795091b984a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f710896_d05cba5d",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-02-21T03:25:27Z",
+      "side": 1,
+      "message": "Consider adding a comment that says packets with a sequence id only can refer to the interened data from packets with the same sequence id?",
+      "range": {
+        "startLine": 105,
+        "startChar": 36,
+        "endLine": 105,
+        "endChar": 62
+      },
+      "revId": "3462742d5883463785e345274102f795091b984a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80eecd95_f66e4f1c",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-02-21T03:25:27Z",
+      "side": 1,
+      "message": "hole is the sequence does not mean much. Maybe explicitly specify some interning data is not recoverable due to lost packets?",
+      "range": {
+        "startLine": 116,
+        "startChar": 54,
+        "endLine": 116,
+        "endChar": 75
+      },
+      "revId": "3462742d5883463785e345274102f795091b984a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f59de979_76e10995",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-02-21T03:25:27Z",
+      "side": 1,
+      "message": "This comment only explains when this case happens. Does not tell the reader what it means to the output trace if this is true. Should the parser be aware of lost data? Should the parser always be able to handle lost interning data?",
+      "revId": "3462742d5883463785e345274102f795091b984a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
