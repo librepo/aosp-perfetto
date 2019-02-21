@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eadacd8d_c433baa6",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-21T15:32:45Z",
+      "side": 1,
+      "message": "Changed to use hoveredTimestamp and add a boolean for when notePreview should be shown.",
+      "parentUuid": "9d030795_626023da",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "75efcaf54acb375a49709b726d2ad56ce4c0371d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c66fe175_267c2c19",
         "filename": "ui/src/frontend/keyboard_event_handler.ts",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "75efcaf54acb375a49709b726d2ad56ce4c0371d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97796c53_b8575641",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-21T15:32:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c66fe175_267c2c19",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "75efcaf54acb375a49709b726d2ad56ce4c0371d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e33b02b4_d0561d6c",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-21T15:32:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f1e5af_175cd974",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "75efcaf54acb375a49709b726d2ad56ce4c0371d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b608562_7df93564",
         "filename": "ui/src/frontend/keyboard_event_handler.ts",
         "patchSetId": 3
@@ -85,6 +157,24 @@
       "revId": "75efcaf54acb375a49709b726d2ad56ce4c0371d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "913a1d2e_e1385b6f",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-02-21T15:32:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b608562_7df93564",
+      "revId": "75efcaf54acb375a49709b726d2ad56ce4c0371d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
