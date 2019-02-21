@@ -16,6 +16,24 @@
       "revId": "6b02aff19e142e155f643a9b567b5f8c2a1c1fe3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a2168f4_64510c34",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-21T23:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc133b83_672b1cce",
+      "revId": "6b02aff19e142e155f643a9b567b5f8c2a1c1fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "2c3f3bc0_741ac47b",
+        "filename": "include/perfetto/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-02-21T23:54:16Z",
+      "side": 1,
+      "message": "I think essentially it leads to confusing error messages, because it will complain about visibility, rather than say it was deleted.",
+      "parentUuid": "e81e3f24_d379ca65",
+      "revId": "8fd686e974087135b5e0f8d9bc47cea5441d99af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd7c906e_22a3017d",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 1
