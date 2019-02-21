@@ -1,0 +1,272 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d47f5a2_43feb72b",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_packet.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "why here and not using the one in the outer packet?\nIs it some temporary solution?",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "768b209f_5bbad5d4",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "maybe \"within the scope of the same |trusted_packet_sequence_id|\" ?",
+      "range": {
+        "startLine": 2563,
+        "startChar": 53,
+        "endLine": 2563,
+        "endChar": 77
+      },
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efadb17b_737bfb5e",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "\"(see |trusted_packet_sequence_id|)\"",
+      "range": {
+        "startLine": 2573,
+        "startChar": 13,
+        "endLine": 2573,
+        "endChar": 14
+      },
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d3dae42_00973525",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 2583,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "incremental_state_cleared ?\nThis seems more a method name.\n(anyhow fine both ways, so whatever you decide I don\u0027t even want to know :D)",
+      "range": {
+        "startLine": 2583,
+        "startChar": 16,
+        "endLine": 2583,
+        "endChar": 39
+      },
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425545e9_c7dd72ec",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "internal google3 linters want the 0 value to be called UNSPECIFIED.\nSee go/smvye",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37579f6e_55208864",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "maybe nicer if the field IDsd matches the ones in value (e.g. bool_value was 2 in both cases)",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b526a17_62758978",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "do you really need both of these? can\u0027t you cast offline?",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01b044d2_bc5fb2eb",
+        "filename": "protos/perfetto/trace/track_event/process_descriptor.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "not a huge deal but IIRC we used int32 for pids elsewhere. Don\u0027t think makes a practical differenve but might be nice to be consistent.",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20ba12e7_ee52e429",
+        "filename": "protos/perfetto/trace/track_event/process_descriptor.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "UNSPECIFIED (See other comment).\nIf you need a distinguishable \"other\" use another enum (but maybe the default UNSPECIFIED is fine)",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e98b2a18_05db95d1",
+        "filename": "protos/perfetto/trace/track_event/task_execution.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "Maybe source_lòcation_iid ?\n\nNever been a huge fan of names that change on the flight for no good reason (class between instance)",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9489d595_c7b508b1",
+        "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "uint32 (see other comment)",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78651855_51840581",
+        "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "UNSPECIFIED (see other comment)",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4989fe8b_7a6efeb8",
+        "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "we used int64 elsewhere for timestmaps,  let\u0027s be consistent",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5123b294_91cd7169",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T17:31:08Z",
+      "side": 1,
+      "message": "int64 (see other comment).\n\nsame elsewhere",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
