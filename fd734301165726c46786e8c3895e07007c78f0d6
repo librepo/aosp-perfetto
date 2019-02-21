@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6922f79d_058ebdd9",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T11:32:21Z",
+      "side": 1,
+      "message": "check that this doesn\u0027t require another selinux permission like \"OMG now you want also to getattr fd or similar\"",
+      "revId": "fd734301165726c46786e8c3895e07007c78f0d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
