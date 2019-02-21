@@ -169,6 +169,24 @@
     },
     {
       "key": {
+        "uuid": "8362d98f_907a1b02",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-02-21T18:31:04Z",
+      "side": 1,
+      "message": "IIRC I ran into some finicky bugs before with trace events that use the full uint64 range.",
+      "parentUuid": "7b526a17_62758978",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01b044d2_bc5fb2eb",
         "filename": "protos/perfetto/trace/track_event/process_descriptor.proto",
         "patchSetId": 22
@@ -302,6 +320,23 @@
     },
     {
       "key": {
+        "uuid": "c6048816_89bb88d1",
+        "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-02-21T18:31:04Z",
+      "side": 1,
+      "message": "Did we figure out if this can ever be set from a dynamic string?",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4989fe8b_7a6efeb8",
         "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
         "patchSetId": 22
@@ -348,6 +383,41 @@
       "side": 1,
       "message": "Should we allow negative deltas? I think keeping these uint if we don\u0027t would make more sense.",
       "parentUuid": "5123b294_91cd7169",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2021d20_e593e7f9",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-02-21T18:31:04Z",
+      "side": 1,
+      "message": "Keeping this monotonically increasing would make things conceptually a lot simpler, and keeping non-monotonic ones as absolute timestamps.\n\nnit: \"cumulative\" in the name makes it sounds like it\u0027s the accumulated value, rather than a value that should be accumulated. I\u0027d just call it \"timestamp_delta_us\".",
+      "parentUuid": "f2677479_e4c7dace",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27318219_a0f895c4",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-02-21T18:31:04Z",
+      "side": 1,
+      "message": "Phase should be int32 (or at least it currently is)",
       "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
