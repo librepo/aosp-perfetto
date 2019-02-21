@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3a9fb33_979062a5",
+        "filename": "include/perfetto/base/string_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T11:39:12Z",
+      "side": 1,
+      "message": "new char[pos_ + 1]\n\notherwise you have an unbalanced malloc() + delete[] (it should be either malloc+free or new+delete or new[]+delete[])\n\nIt works in 99% of the cases but might trigger failures in sanitizers.",
+      "range": {
+        "startLine": 120,
+        "startChar": 16,
+        "endLine": 120,
+        "endChar": 57
+      },
+      "revId": "f55eaae61a3aca7b3cb6e9d349cc02024f6cd7d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57c73c48_25060224",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T11:39:12Z",
+      "side": 1,
+      "message": "this is imho overkill. This should just be: delete [] ptr?",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 179,
+        "endChar": 64
+      },
+      "revId": "f55eaae61a3aca7b3cb6e9d349cc02024f6cd7d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "086c943c_9a3c1a44",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-21T11:39:12Z",
+      "side": 1,
+      "message": "add somme comments about what this is generating.\nIs this the process table?",
+      "revId": "f55eaae61a3aca7b3cb6e9d349cc02024f6cd7d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
