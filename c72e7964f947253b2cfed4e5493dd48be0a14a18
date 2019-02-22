@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "607080c8_22adf3e4",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-22T12:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "768b209f_5bbad5d4",
+      "range": {
+        "startLine": 2563,
+        "startChar": 53,
+        "endLine": 2563,
+        "endChar": 77
+      },
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efadb17b_737bfb5e",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 22
@@ -92,6 +116,30 @@
       "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d3aa784_9d2e314c",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-22T12:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efadb17b_737bfb5e",
+      "range": {
+        "startLine": 2573,
+        "startChar": 13,
+        "endLine": 2573,
+        "endChar": 14
+      },
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "91dc3517_08a24c94",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 2583,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-22T12:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d3dae42_00973525",
+      "range": {
+        "startLine": 2583,
+        "startChar": 16,
+        "endLine": 2583,
+        "endChar": 39
+      },
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "425545e9_c7dd72ec",
         "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
         "patchSetId": 22
@@ -135,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "bb1166f3_ac8ecf1b",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-22T12:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "425545e9_c7dd72ec",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37579f6e_55208864",
         "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
         "patchSetId": 22
@@ -149,6 +239,24 @@
       "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d3150bc_0c7aa279",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-22T12:15:02Z",
+      "side": 1,
+      "message": "dunno, feels like this is bound to diverge eventually (e.g. uint vs int value below). I think you shouldn\u0027t even be tempted to assume that NestedValue and DebugAnnotation have some binary representation in common, so I\u0027ll keep this as-is.",
+      "parentUuid": "37579f6e_55208864",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -269,6 +377,24 @@
     },
     {
       "key": {
+        "uuid": "dbbde6a4_938549eb",
+        "filename": "protos/perfetto/trace/track_event/process_descriptor.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-22T12:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20ba12e7_ee52e429",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e98b2a18_05db95d1",
         "filename": "protos/perfetto/trace/track_event/task_execution.proto",
         "patchSetId": 22
@@ -321,6 +447,24 @@
     },
     {
       "key": {
+        "uuid": "4ecdd49f_359d5780",
+        "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-22T12:15:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9489d595_c7b508b1",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78651855_51840581",
         "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
         "patchSetId": 22
@@ -335,6 +479,24 @@
       "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f986ea6_86e8fd12",
+        "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-22T12:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78651855_51840581",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -355,6 +517,24 @@
     },
     {
       "key": {
+        "uuid": "89ddc7d6_61fdc11f",
+        "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-22T12:15:02Z",
+      "side": 1,
+      "message": "It\u0027s not impossible. The thread name is provided in the constructor of base::Thread in chromium, which can take dynamic strings, e.g. https://cs.chromium.org/chromium/src/components/services/heap_profiling/connection_manager.cc?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d80. So not sure if we can upload this without some way to ensure we only upload static strings.",
+      "parentUuid": "c6048816_89bb88d1",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4989fe8b_7a6efeb8",
         "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
         "patchSetId": 22
@@ -369,6 +549,24 @@
       "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc640d56_67c1a2b5",
+        "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-22T12:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4989fe8b_7a6efeb8",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -425,6 +623,24 @@
     },
     {
       "key": {
+        "uuid": "9ef5757f_81e83253",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-22T12:15:02Z",
+      "side": 1,
+      "message": "Renamed. Added a comment that this should always be positive.",
+      "parentUuid": "d2021d20_e593e7f9",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27318219_a0f895c4",
         "filename": "protos/perfetto/trace/track_event/track_event.proto",
         "patchSetId": 22
@@ -439,6 +655,24 @@
       "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64b13646_b13c8bba",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-22T12:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27318219_a0f895c4",
+      "revId": "c72e7964f947253b2cfed4e5493dd48be0a14a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
