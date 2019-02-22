@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d59459f5_ec471f22",
+        "filename": "tools/run_trace_to_text",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-22T00:45:55Z",
+      "side": 1,
+      "message": "Mind adding this:\n\nBASH_FALLBACK\u003d\"\"\" \"\necho You are holding it wrong. Pipe this command into python, not bash.\nexit 1\n: \u003c\u003cIGNORE_UNTIL_END_OF_FILE\n\"\"\"\n\n(including the trailing triple quotes)\n\nSo it\u0027s more bullet proof for my plans for\ncurl get.perfetto.dev/trace_to_text | python\n\n;)",
+      "revId": "133824350b0637001b212498bbe593e02c25ef42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c9d4e5b_50c81b5a",
+        "filename": "tools/run_trace_to_text",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-22T00:45:55Z",
+      "side": 1,
+      "message": "I don\u0027t even want to know why! :)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "133824350b0637001b212498bbe593e02c25ef42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbdb44c3_398a8b3c",
+        "filename": "tools/run_trace_to_text",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-22T00:45:55Z",
+      "side": 1,
+      "message": "I\u0027d get rid of this. It\u0027s fine and we\u0027ll realistically never fix this.\nHashing a file of ~MB in memory it\u0027s fine, considering that we\u0027ll use O(GB)  when running it",
+      "revId": "133824350b0637001b212498bbe593e02c25ef42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
