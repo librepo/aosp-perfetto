@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b440a699_666a1b40",
+        "filename": "infra/perfetto-get.appspot.com/main.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-22T11:36:55Z",
+      "side": 1,
+      "message": "traceconv",
+      "range": {
+        "startLine": 25,
+        "startChar": 28,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "a53719fb456ffb763739606561ace11784ac1adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ea344a_c1b8c821",
+        "filename": "infra/perfetto-get.appspot.com/main.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-22T11:36:55Z",
+      "side": 1,
+      "message": "traceconv",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "a53719fb456ffb763739606561ace11784ac1adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4724f14b_15ad44e4",
+        "filename": "infra/perfetto-get.appspot.com/main.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-22T11:36:55Z",
+      "side": 1,
+      "message": "Super nit: Think most of our python code is two space indent",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "a53719fb456ffb763739606561ace11784ac1adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c44bb0b_e0e84f0f",
+        "filename": "infra/perfetto-get.appspot.com/main.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-22T11:36:55Z",
+      "side": 1,
+      "message": "Even in the prod version?",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 13
+      },
+      "revId": "a53719fb456ffb763739606561ace11784ac1adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
