@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af064480_9df7c4a5",
+        "filename": "docs/traceconv.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-22T13:33:53Z",
+      "side": 1,
+      "message": "Converting between trace formats",
+      "revId": "65030638810b394c040d4633de12228f95d8852e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64521212_b7b6959c",
+        "filename": "docs/traceconv.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-22T13:33:53Z",
+      "side": 1,
+      "message": "Perfetto traces can be converted into other trace formats using the `traceconv` tool.",
+      "revId": "65030638810b394c040d4633de12228f95d8852e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "824f504a_df7383d3",
+        "filename": "docs/traceconv.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-22T13:33:53Z",
+      "side": 1,
+      "message": "s/as follows//",
+      "revId": "65030638810b394c040d4633de12228f95d8852e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74200c9b_03f1bd5c",
+        "filename": "docs/traceconv.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-22T13:33:53Z",
+      "side": 1,
+      "message": "typo: standard",
+      "revId": "65030638810b394c040d4633de12228f95d8852e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac237808_ffbdc8a5",
+        "filename": "docs/traceconv.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-22T13:33:53Z",
+      "side": 1,
+      "message": "the ftrace text format used by Android systrace",
+      "revId": "65030638810b394c040d4633de12228f95d8852e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60bca4fd_5373db70",
+        "filename": "docs/traceconv.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-22T13:33:53Z",
+      "side": 1,
+      "message": "pprof-like format. This is only valid for traces with [heap profiler](src/profiling/memory/README.md) dumps.",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "65030638810b394c040d4633de12228f95d8852e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73a1cd89_b918e0c3",
+        "filename": "docs/traceconv.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-22T13:33:53Z",
+      "side": 1,
+      "message": "the legacy systrace UI (Catapult\u0027s chrome://tracing)",
+      "range": {
+        "startLine": 14,
+        "startChar": 45,
+        "endLine": 14,
+        "endChar": 62
+      },
+      "revId": "65030638810b394c040d4633de12228f95d8852e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c092803_5831e2fc",
+        "filename": "docs/traceconv.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-22T13:33:53Z",
+      "side": 1,
+      "message": "chrome://tracing -\u003e the legacy systrace UI",
+      "revId": "65030638810b394c040d4633de12228f95d8852e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
