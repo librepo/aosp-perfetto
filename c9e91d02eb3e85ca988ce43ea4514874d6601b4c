@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "809f0e84_1c118ca8",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-22T11:41:55Z",
+      "side": 1,
+      "message": "do you actually want to set the variable directly here? Or go via the setter",
+      "range": {
+        "startLine": 215,
+        "startChar": 35,
+        "endLine": 215,
+        "endChar": 57
+      },
+      "revId": "c9e91d02eb3e85ca988ce43ea4514874d6601b4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
