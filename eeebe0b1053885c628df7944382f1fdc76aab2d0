@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e58ca4e_1aadaf87",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-02-22T18:19:02Z",
+      "side": 1,
+      "message": "nit: this can probably be removed \u0026 replaced since we already search for the columns here",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "eeebe0b1053885c628df7944382f1fdc76aab2d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d4637f0_23f34c93",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-02-22T18:19:02Z",
+      "side": 1,
+      "message": "I think this can be removed",
+      "range": {
+        "startLine": 461,
+        "startChar": 2,
+        "endLine": 461,
+        "endChar": 72
+      },
+      "revId": "eeebe0b1053885c628df7944382f1fdc76aab2d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
