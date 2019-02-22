@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1ac1e954_85fbd35e",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-02-22T15:12:09Z",
+      "side": 1,
+      "message": "The ELOG is part of the parsing already (as it\u0027s a more specific error) and the failure is propagated to the init caller already (table.cc already handles empty schema)",
+      "parentUuid": "d4fdec3e_7dad9ba4",
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f5f093a_c7a70507",
         "filename": "src/trace_processor/span_join_operator_table.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c02e2391_9dde9777",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-02-22T15:12:09Z",
+      "side": 1,
+      "message": "As above",
+      "parentUuid": "1f5f093a_c7a70507",
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "08eb9def_eb54275e",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-02-22T15:12:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b63cfe5e_e613136c",
+      "range": {
+        "startLine": 281,
+        "startChar": 50,
+        "endLine": 282,
+        "endChar": 25
+      },
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8c926f4_6ad2d34f",
         "filename": "src/trace_processor/span_join_operator_table.cc",
         "patchSetId": 3
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "38468672_22318667",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-02-22T15:12:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8c926f4_6ad2d34f",
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f7d7312_8aca41d5",
         "filename": "src/trace_processor/span_join_operator_table.cc",
         "patchSetId": 3
@@ -90,6 +168,24 @@
       "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08e1b4ca_6c66e0dd",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-02-22T15:12:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7d7312_8aca41d5",
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "b32e8b6d_b2438967",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-02-22T15:12:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73ede4b9_896254f6",
+      "range": {
+        "startLine": 324,
+        "startChar": 5,
+        "endLine": 327,
+        "endChar": 5
+      },
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78442062_57903dc0",
         "filename": "src/trace_processor/span_join_operator_table.cc",
         "patchSetId": 3
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "ed40aebe_82463c35",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-02-22T15:12:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78442062_57903dc0",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 5
+      },
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15fbf9f3_4cbd4ac0",
         "filename": "src/trace_processor/span_join_operator_table.cc",
         "patchSetId": 3
@@ -159,6 +303,30 @@
       "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3dbce8f_e5d2b103",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-02-22T15:12:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15fbf9f3_4cbd4ac0",
+      "range": {
+        "startLine": 430,
+        "startChar": 47,
+        "endLine": 431,
+        "endChar": 76
+      },
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
