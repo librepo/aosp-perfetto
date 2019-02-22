@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4fdec3e_7dad9ba4",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-22T13:24:13Z",
+      "side": 1,
+      "message": "We should have an ELOG here (and also maybe a TODO saying that this should be propogated to the Init caller).",
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f5f093a_c7a70507",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-22T13:24:13Z",
+      "side": 1,
+      "message": "Ditto above.",
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b63cfe5e_e613136c",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-22T13:24:13Z",
+      "side": 1,
+      "message": "Add a TODO saying we should pass this error to the table\u0027s errMsg.",
+      "range": {
+        "startLine": 281,
+        "startChar": 50,
+        "endLine": 282,
+        "endChar": 25
+      },
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8c926f4_6ad2d34f",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-22T13:24:13Z",
+      "side": 1,
+      "message": "Add a TODO saying we should pass this error to the table\u0027s errMsg.",
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f7d7312_8aca41d5",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-22T13:24:13Z",
+      "side": 1,
+      "message": "Can we add a comment here saying that Eof() \u003d\u003d t1_.Eof(). It helps with the flow of the code because we have t2_.Eof() below.",
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73ede4b9_896254f6",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-22T13:24:13Z",
+      "side": 1,
+      "message": "No braces to be consistent with surrounding style",
+      "range": {
+        "startLine": 324,
+        "startChar": 5,
+        "endLine": 327,
+        "endChar": 5
+      },
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78442062_57903dc0",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-22T13:24:13Z",
+      "side": 1,
+      "message": "Ditto no braces",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 5
+      },
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15fbf9f3_4cbd4ac0",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-02-22T13:24:13Z",
+      "side": 1,
+      "message": "Pretty sure this TODO is redundant.",
+      "range": {
+        "startLine": 430,
+        "startChar": 47,
+        "endLine": 431,
+        "endChar": 76
+      },
+      "revId": "d6ce37d44c840fc9d6de0abbfd3f53eefcd59467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
