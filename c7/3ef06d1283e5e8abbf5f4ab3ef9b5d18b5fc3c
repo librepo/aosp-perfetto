@@ -1,0 +1,8 @@
+Verified+1: kokoro <noreply+kokoro@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Eric Seckler <eseckler@google.com>
+Submitted-by: Eric Seckler <eseckler@google.com>
+Submitted-at: Mon, 25 Feb 2019 17:34:47 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/898646
+Project: platform/external/perfetto
+Branch: refs/heads/master
