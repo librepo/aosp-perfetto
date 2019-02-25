@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc8f8ca2_78a06c5b",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-25T10:44:35Z",
+      "side": 1,
+      "message": "I think last we discussed this, we didn\u0027t even want to allow overriding in between resets. Added a comment - as you say, we can always relax this if we need to (e.g. allow override after reset of emitted state).",
+      "parentUuid": "ed13a26c_b96feb4f",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 4
+      },
+      "revId": "128e18da135abf1b65a3c0c9e1dd1406055382b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ced4b8e_e5a0e87b",
         "filename": "protos/perfetto/trace/trace_packet.proto",
         "patchSetId": 28
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "58aa9f4c_edeb9175",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-25T10:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ced4b8e_e5a0e87b",
+      "range": {
+        "startLine": 118,
+        "startChar": 43,
+        "endLine": 118,
+        "endChar": 70
+      },
+      "revId": "128e18da135abf1b65a3c0c9e1dd1406055382b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "193de407_5a2cd6e7",
         "filename": "protos/perfetto/trace/trace_packet.proto",
         "patchSetId": 28
@@ -59,6 +107,30 @@
       "writtenOn": "2019-02-25T03:25:53Z",
       "side": 1,
       "message": "I\u0027m trying to imagine if the fact that this is all-or-nothing could come back to bite us, but my imagination is failing me at the moment :)",
+      "range": {
+        "startLine": 121,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "128e18da135abf1b65a3c0c9e1dd1406055382b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d65eec8a_083f09b8",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-25T10:44:35Z",
+      "side": 1,
+      "message": "Hm, I think keeping this all-or-nothing simplifies things a lot (thinking about the signalling mechanism for the reset for example). I remember we were considering special casing the Process/ThreadDescriptors, but we concluded that we don\u0027t really gain much by doing that other than added complexity :)\n\nSince this is supposed to help us safely detect that we didn\u0027t lose any data, having this affect all of the data seems logical to me.",
+      "parentUuid": "193de407_5a2cd6e7",
       "range": {
         "startLine": 121,
         "startChar": 16,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7dc78416_5735837a",
+        "filename": "protos/perfetto/trace/track_event/process_descriptor.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-25T10:44:35Z",
+      "side": 1,
+      "message": "I dunno if it\u0027s realistic to keep the actual values in sync with chromium\u0027s type (since we should maintain binary backwards compat, but chromium doesn\u0027t necessarily), so I didn\u0027t attempt to. Added a comment where it came from though.",
+      "parentUuid": "241e3618_f0caea74",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "128e18da135abf1b65a3c0c9e1dd1406055382b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e43dc3fa_b2cf03ef",
         "filename": "protos/perfetto/trace/track_event/track_event.proto",
         "patchSetId": 28
@@ -114,6 +210,30 @@
       "revId": "128e18da135abf1b65a3c0c9e1dd1406055382b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b456466_efe80df6",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-25T10:44:35Z",
+      "side": 1,
+      "message": "I need it for the time being, since we emit COMPLETE events out-of-order, and any out-of-order timestamp becomes an absolute one :(\n\nOnce we split them into BEGIN/END, we should be able to remove it. Added a TODO.",
+      "parentUuid": "e43dc3fa_b2cf03ef",
+      "range": {
+        "startLine": 63,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 33
+      },
+      "revId": "128e18da135abf1b65a3c0c9e1dd1406055382b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
