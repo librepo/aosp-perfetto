@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "adb10f65_557d2b10",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "Noted, keeping as-is for this cl for consistency, and on the premise that it\u0027s easier to merge fine-grained targets than split globs.",
+      "parentUuid": "d4ac6b71_f0165404",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b389468_d2d6bb08",
         "filename": "src/profiling/memory/client.h",
         "patchSetId": 5
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "cfeb8ca1_79255b84",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b1a2491_00489401",
+      "range": {
+        "startLine": 117,
+        "startChar": 25,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8c32fff_3ccbe2e2",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "Added a comment. Couldn\u0027t (and still can\u0027t) find a non-overly-java-esque name for this (which is why I left it with an implied verb originally). Suggestions welcomed.",
+      "parentUuid": "6b389468_d2d6bb08",
+      "range": {
+        "startLine": 117,
+        "startChar": 9,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a96c2dd4_c94f7c45",
         "filename": "src/profiling/memory/client.h",
         "patchSetId": 5
@@ -82,6 +154,24 @@
       "writtenOn": "2019-02-25T09:16:49Z",
       "side": 1,
       "message": "meta-comment: \"require external synchronization\" is a bit vague, I initially thought to that as a \"requires some sort of handshake\".\n\nIn other classes we do things like:\n\n// These fields are only accessed by the main thread\nint foo_;\nint bar_;\n\n// These fields are thread-safe and can be accessed by any thread.\nstd::atomic....\n\n// These fields never change after initialization\n...",
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4614cb9_d08832e6",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "I was planning to lift the sampler_ outside of Client (and into global malloc_hooks scope) shortly, so this file ended up being a bit placeholdery.\n\nCleaned up naming and comments a bit. PTAL. Avoided making statements regarding other member fields atm (would need to re-review specific guarantees, and don\u0027t want to do that within this cl).",
+      "parentUuid": "a96c2dd4_c94f7c45",
       "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "ce60e9c5_4c584cef",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a24e44f2_ccbdc0ed",
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "674738f0_517b837d",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 5
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "b14e63ce_7020a03c",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "674738f0_517b837d",
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bcc3089_2223b334",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 5
@@ -133,6 +259,24 @@
       "writtenOn": "2019-02-25T09:16:49Z",
       "side": 1,
       "message": "IMO returning a unique_ptr here (and CreateClientANdPrivateDaemon() below) is still fine.\nThat highlights the fact that the client is still unique until then.\nYou can always assign a shared_ptr by std::move-ing a unique-ptr without weird release(). \nSo the code below should still work keeping these unique_ptr.",
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f65114_c4a7ac78",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "I agree that std::unique_ptr is a more natural return value, however I am specifically using std::make_shared as it does a single allocation for both the control block, and the managed object. Since g_client shared_ptr\u0027s control block will be manipulated a lot, I think the memory contiguity is more important than clearer return types.\n\nhttps://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared",
+      "parentUuid": "0bcc3089_2223b334",
       "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -162,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "110382bb_ec7669b7",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "Dropped the template (ftr there would be exactly two instantiations). Added a short comment. PTAL.\n\n(It\u0027s not so much tls that we\u0027re paying for here, but rather not leaking the clients).\n(P.S. yuuuuuuck @ the comma operator, imo it often hurts readability).",
+      "parentUuid": "c5449c56_267a3a2c",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 21
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b31e38_847c709b",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 5
@@ -182,6 +350,30 @@
       "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "120585b0_e2498f4b",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7b31e38_847c709b",
+      "range": {
+        "startLine": 303,
+        "startChar": 9,
+        "endLine": 303,
+        "endChar": 25
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -208,6 +400,30 @@
     },
     {
       "key": {
+        "uuid": "765f1c65_40787275",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44d5f604_e0b20408",
+      "range": {
+        "startLine": 305,
+        "startChar": 53,
+        "endLine": 305,
+        "endChar": 62
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95290c2b_72a75119",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 5
@@ -231,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "c665ff97_23d51fe3",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95290c2b_72a75119",
+      "range": {
+        "startLine": 362,
+        "startChar": 54,
+        "endLine": 362,
+        "endChar": 61
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2837f6b_c4b90472",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 5
@@ -242,6 +482,30 @@
       "writtenOn": "2019-02-25T09:16:49Z",
       "side": 1,
       "message": "Why all this?\nCan\u0027t this just be:\n\n- call realloc\n- Obtain a sharted_ptr copy\n- if (! client) ShutdownLazy()\n- client-\u003eRecordFree()\n- if (new_size !\u003d 0) MaybeSampleAllocation(new_size)",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 13
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37de9cd0_a9c603e3",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "The \"cleverness\" here is primarily for two purposes:\n* we want to record deallocations (includes assigning a unique sequence id) before the backing implementation releases the address (which would open up a corner-case race condition where the address gets reused before we process this deallocation). So the backing realloc call is interleaved between recoding the free, and recording the malloc (which needs the address). I\u0027ve added comments highlighting this.\n* I wanted to minimize the number of times we take the spinlock (even in the \"slow\" path), and I believe it\u0027s correct with a single acquire as presented (as with the more straightforward cases, we make the sampling decision in advance. But also always take a shared_ptr copy to at least process the Free).\n\nSo assuming the above interleaved structure, the if-s are to handle situations such as:\n* client is gone, but we still need to call the backing impl\n* client is fine, but we\u0027re not sampling (still need to record free \u0026 call backing impl)\n\n(your proposal, as sketched out above, would require two spinlock grabs, and possibly two separate shared_ptr copies)\n\nWDYT?",
+      "parentUuid": "d2837f6b_c4b90472",
       "range": {
         "startLine": 375,
         "startChar": 0,
@@ -277,6 +541,30 @@
     },
     {
       "key": {
+        "uuid": "56f75015_6e9b68eb",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "701020cd_d90b4e7d",
+      "range": {
+        "startLine": 383,
+        "startChar": 54,
+        "endLine": 383,
+        "endChar": 61
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27489d11_3406703d",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 5
@@ -297,6 +585,30 @@
       "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5308f8e2_e0a12bdb",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "refactoring leftover, changed to a scoped block",
+      "parentUuid": "27489d11_3406703d",
+      "range": {
+        "startLine": 384,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 6
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -323,6 +635,30 @@
     },
     {
       "key": {
+        "uuid": "f6b90d29_d9cd56f3",
+        "filename": "src/profiling/memory/sampler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49ac1d3f_6ea34bd0",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5197487_135f8022",
         "filename": "src/profiling/memory/scoped_spinlock.cc",
         "patchSetId": 5
@@ -334,6 +670,24 @@
       "writtenOn": "2019-02-25T09:16:49Z",
       "side": 1,
       "message": "these thre (move-ctor, assign-ctor and dtor) are so simple that I\u0027d inline them",
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bb19fef_44b72f16",
+        "filename": "src/profiling/memory/scoped_spinlock.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-25T22:33:35Z",
+      "side": 1,
+      "message": "Done. I forgot which things are visible within the class\u0027 declaration, thought at least the destructor\u0027s definition needed to be separate if I wanted its declaration before Unlock().\n\nKept LockSlow here to not make the header pull in extra deps (though maybe we want the inlining opportunities from making the whole thing header-only?).",
+      "parentUuid": "f5197487_135f8022",
       "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
