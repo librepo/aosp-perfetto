@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e90be7c_eeeb2ca2",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T11:18:04Z",
+      "side": 1,
+      "message": "not sure about the \"be corrupted\", it\u0027s more about \"will miss important data\" or similar right?",
+      "range": {
+        "startLine": 37,
+        "startChar": 65,
+        "endLine": 37,
+        "endChar": 77
+      },
+      "revId": "b2e2966035978f1918afe74c691b49d68bbbb8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6759171a_69064ecd",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 2536,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T11:18:04Z",
+      "side": 1,
+      "message": "mind adding the .proto files you are adding to gen_merged_protos so they don\u0027t show up as \"removed field\" in the fused trace?\n(We should fix that, I don\u0027t remember why we have that parallel list at all. Anyhow not for this cl)",
+      "range": {
+        "startLine": 2535,
+        "startChar": 3,
+        "endLine": 2536,
+        "endChar": 31
+      },
+      "revId": "b2e2966035978f1918afe74c691b49d68bbbb8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce545297_76d9bfc7",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T11:18:04Z",
+      "side": 1,
+      "message": "add a comment and says that these two for now are used only by TrackEvents (currently used only by chrome). So we reduce confusion when ppl are looking for Android\u0027s ps tree",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "b2e2966035978f1918afe74c691b49d68bbbb8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53cd8397_bef6f25e",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T11:18:04Z",
+      "side": 1,
+      "message": "I\u0027d omit this part, just saying not relied upon / new metrics should be fine",
+      "range": {
+        "startLine": 24,
+        "startChar": 31,
+        "endLine": 24,
+        "endChar": 47
+      },
+      "revId": "b2e2966035978f1918afe74c691b49d68bbbb8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "689503fe_4e4b7977",
+        "filename": "protos/perfetto/trace/track_event/process_descriptor.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T11:18:04Z",
+      "side": 1,
+      "message": "if this is called argv, I\u0027d expect also argv(0). If it\u0027s not there, maybe call it \"cmdline\"",
+      "revId": "b2e2966035978f1918afe74c691b49d68bbbb8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aad70c9_830844be",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T11:18:04Z",
+      "side": 1,
+      "message": "ditto, I\u0027d just say \"for metrics use\"",
+      "revId": "b2e2966035978f1918afe74c691b49d68bbbb8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
