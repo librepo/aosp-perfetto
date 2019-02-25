@@ -1,0 +1,342 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4ac6b71_f0165404",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "I am not sure how profiling/ got into this state where there is a source_set per translation-unit (I understand you are trying to be consistent in doubt).\nOkay for this CL, but at this point this is overkill, source_set granularity is all about:\n- are these source sets part of one or more targets (i.e. split source_set if you want to build a file only in client vs daemon)\n- cflags (i.e. split if different cflags are needed).\n\nIMHO this file should have something like:\n\nsource_set(\"client\") {}\nsource_set(\"service\") {}\nsource_set(\"common\") {}\n\nAnyhow, not for this CL, fine to stay consistent for now.",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b389468_d2d6bb08",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "Also, naming nit: Not sure what\u0027s the semantic of this method from the name. Method names should be generally verbs (unless they are trivial_accessors()).\nIs this called to find out if an alloc should be sampled?\nIs this called after an alloc has been sampled?\nWhat is the size_t return value?",
+      "range": {
+        "startLine": 117,
+        "startChar": 9,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1a2491_00489401",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "add a comment saying which lock is supposed to be held here,  Can\u0027t immediately tell by looking at this class.\nI guess the lock is outside and you are saying this one method is not thread safe.\nIf that\u0027s the case I\u0027d add a comment to the top of this class saying:\n\n// Methods of this class are thread-safe unless otherwise stated, in which case the caller needs to synchronize calls behind a mutex or similar.",
+      "range": {
+        "startLine": 117,
+        "startChar": 25,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a96c2dd4_c94f7c45",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "meta-comment: \"require external synchronization\" is a bit vague, I initially thought to that as a \"requires some sort of handshake\".\n\nIn other classes we do things like:\n\n// These fields are only accessed by the main thread\nint foo_;\nint bar_;\n\n// These fields are thread-safe and can be accessed by any thread.\nstd::atomic....\n\n// These fields never change after initialization\n...",
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24e44f2_ccbdc0ed",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "Just to clarify I\u0027d say \"The shared_ptr itself is protected by g_client_lock. std::shared_ptr handles are not thread-safe themselves, see https://en.cppreference.com/w/cpp/memory/shared_ptr/atomic.\n\nI am pretty sure I will forget about the discussion we had the other day (on shared_ptr shell being not thread-safe) in a month or so.",
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "674738f0_517b837d",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "nit: add \\n",
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bcc3089_2223b334",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "IMO returning a unique_ptr here (and CreateClientANdPrivateDaemon() below) is still fine.\nThat highlights the fact that the client is still unique until then.\nYou can always assign a shared_ptr by std::move-ing a unique-ptr without weird release(). \nSo the code below should still work keeping these unique_ptr.",
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5449c56_267a3a2c",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "I knew there was a price to pay for getting rid of all the TLS. One can never have everything :)\nJoking aside, plz add a comment explaining what this function does and what is T. I really can\u0027t guess without looking at the rest of the file.\nAlso, this function seems to always return |result| as-is. Unless I am missing something, this could be an un-templated function the caller should not pass result to just get it out?\n\nEDIT after reading the rest of the file:\nOoooh you are doing so you can do just a return. Now you are really causing me an internal fight: my love for reducing code lines vs not-so-much-love for templates. Tough!\n\nRegardless of the template, I\u0027d avoid this honestly.\nYou are adding quite some layers to the reader of the code to then find out that the passed argument doesn\u0027t do anything. This is IMO overkill. I\u0027d make this an untemplated void.\nMaybe you can achieve the same below by doing:\n\nreturn MaybeSampleAllocation(...), addr;",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 21
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b31e38_847c709b",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "naming-wise this seems a MaybeSampleAllocation",
+      "range": {
+        "startLine": 303,
+        "startChar": 9,
+        "endLine": 303,
+        "endChar": 25
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44d5f604_e0b20408",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "{nullptr} is unnecessary. shared_ptrs have a defined default ctor, so are always null-initialized",
+      "range": {
+        "startLine": 305,
+        "startChar": 53,
+        "endLine": 305,
+        "endChar": 62
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95290c2b_72a75119",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "ditto on nullptr",
+      "range": {
+        "startLine": 362,
+        "startChar": 54,
+        "endLine": 362,
+        "endChar": 61
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2837f6b_c4b90472",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "Why all this?\nCan\u0027t this just be:\n\n- call realloc\n- Obtain a sharted_ptr copy\n- if (! client) ShutdownLazy()\n- client-\u003eRecordFree()\n- if (new_size !\u003d 0) MaybeSampleAllocation(new_size)",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 13
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "701020cd_d90b4e7d",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "ditto nullptr",
+      "range": {
+        "startLine": 383,
+        "startChar": 54,
+        "endLine": 383,
+        "endChar": 61
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27489d11_3406703d",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "why an inline lambda + exec? Isn\u0027t this the same of enclosing this in a block?",
+      "range": {
+        "startLine": 384,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 6
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ac1d3f_6ea34bd0",
+        "filename": "src/profiling/memory/sampler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "honestly these methods are so trivial now that I\u0027d consider moving them o the header and make Sampler a header-only class.",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5197487_135f8022",
+        "filename": "src/profiling/memory/scoped_spinlock.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-25T09:16:49Z",
+      "side": 1,
+      "message": "these thre (move-ctor, assign-ctor and dtor) are so simple that I\u0027d inline them",
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
