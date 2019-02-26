@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a0e3e096_9fb29b17",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-26T14:22:16Z",
+      "side": 1,
+      "message": "done for inlining opportunities, otherwise I would\u0027ve preferred to keep the implementations mostly in .cc s.t. the reader doesn\u0027t have to jump across files as much.",
+      "parentUuid": "77c83268_927a63a1",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 61
+      },
+      "revId": "fb2e37f3a4ecccde1bfa2eb7e1d94a709c232792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "310b488b_8151c5bc",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1e58c386_f8ba5821",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-26T14:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "310b488b_8151c5bc",
+      "range": {
+        "startLine": 282,
+        "startChar": 54,
+        "endLine": 283,
+        "endChar": 16
+      },
+      "revId": "fb2e37f3a4ecccde1bfa2eb7e1d94a709c232792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62473255_77f97a2b",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "fb2e37f3a4ecccde1bfa2eb7e1d94a709c232792",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa2c980_a2aa4ec8",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-26T14:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62473255_77f97a2b",
+      "range": {
+        "startLine": 374,
+        "startChar": 9,
+        "endLine": 374,
+        "endChar": 12
+      },
+      "revId": "fb2e37f3a4ecccde1bfa2eb7e1d94a709c232792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
