@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "2834f94d_2c5755a9",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-26T08:39:00Z",
+      "side": 1,
+      "message": "\u003e Suggestions welcomed.\n\nGetNextSampleSizeLocked(...)\nCalcSampleSizeLocked(...)\nGetSampleSizeLocked(...)\n\n(\"alloc\" is IMO redundant from the argment and from the fact that this is a profiler).\n\nNot a huge deal though, so whatever you end up choosing, not worth spinning another discussion on this.",
+      "parentUuid": "a8c32fff_3ccbe2e2",
+      "range": {
+        "startLine": 117,
+        "startChar": 9,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a96c2dd4_c94f7c45",
         "filename": "src/profiling/memory/client.h",
         "patchSetId": 5
@@ -277,6 +301,24 @@
       "side": 1,
       "message": "I agree that std::unique_ptr is a more natural return value, however I am specifically using std::make_shared as it does a single allocation for both the control block, and the managed object. Since g_client shared_ptr\u0027s control block will be manipulated a lot, I think the memory contiguity is more important than clearer return types.\n\nhttps://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared",
       "parentUuid": "0bcc3089_2223b334",
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8709670e_d1994a93",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-26T08:39:00Z",
+      "side": 1,
+      "message": "Ah didn\u0027t consider this. Good point. Ack.",
+      "parentUuid": "25f65114_c4a7ac78",
       "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -518,6 +560,30 @@
     },
     {
       "key": {
+        "uuid": "cd831f26_647d04bd",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-26T08:39:00Z",
+      "side": 1,
+      "message": "Ah okay. I completely forgot that frees needs to be recorded before they happen.\nThe rest all follows from there. ack.",
+      "parentUuid": "37de9cd0_a9c603e3",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 13
+      },
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "701020cd_d90b4e7d",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 5
@@ -688,6 +754,24 @@
       "side": 1,
       "message": "Done. I forgot which things are visible within the class\u0027 declaration, thought at least the destructor\u0027s definition needed to be separate if I wanted its declaration before Unlock().\n\nKept LockSlow here to not make the header pull in extra deps (though maybe we want the inlining opportunities from making the whole thing header-only?).",
       "parentUuid": "f5197487_135f8022",
+      "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7300bb8_bff452b8",
+        "filename": "src/profiling/memory/scoped_spinlock.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-26T08:39:00Z",
+      "side": 1,
+      "message": "\u003e Kept LockSlow here to not make the header pull in extra deps (though maybe we want the inlining opportunities from making the whole thing header-only?).\n\nI think this is fine, this is the design I see in chromium spinlock:\nfastpath in header and call for the slowpath. This also makes the call-sites small (binary size wise) which is usually an overall win.",
+      "parentUuid": "2bb19fef_44b72f16",
       "revId": "a658f34699ee95e53a9e9f0cd42ba2fae8a274d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true

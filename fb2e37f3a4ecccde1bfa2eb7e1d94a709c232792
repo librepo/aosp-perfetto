@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77c83268_927a63a1",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-26T08:39:00Z",
+      "side": 1,
+      "message": "this is so trivial now that looks like could be inlined in the header?",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 61
+      },
+      "revId": "fb2e37f3a4ecccde1bfa2eb7e1d94a709c232792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "310b488b_8151c5bc",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-26T08:39:00Z",
+      "side": 1,
+      "message": "IMO the \"as client already exists\" doesn\u0027t add too much.\n\n\"Rejecting concurrent profiling initialization\" is enough to be code-searchable (which is IMO the real deal for logs)",
+      "range": {
+        "startLine": 282,
+        "startChar": 54,
+        "endLine": 283,
+        "endChar": 16
+      },
+      "revId": "fb2e37f3a4ecccde1bfa2eb7e1d94a709c232792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62473255_77f97a2b",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-26T08:39:00Z",
+      "side": 1,
+      "message": "s/res/0/ is imo clearer to read",
+      "range": {
+        "startLine": 374,
+        "startChar": 9,
+        "endLine": 374,
+        "endChar": 12
+      },
+      "revId": "fb2e37f3a4ecccde1bfa2eb7e1d94a709c232792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
