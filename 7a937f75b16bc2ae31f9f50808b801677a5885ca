@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e89be5eb_37126d32",
+        "filename": "include/perfetto/base/hasher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-27T15:51:53Z",
+      "side": 1,
+      "message": "you say FNV-1a, but this seems a FNV-1 instead. \nFNV-1a sequence is (xor, mul)\nFNV-1 is (mul, xor)\nI\u0027d consider switching to FNV1a",
+      "revId": "7a937f75b16bc2ae31f9f50808b801677a5885ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db6183f_4c923c4f",
+        "filename": "include/perfetto/base/hasher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-27T15:51:53Z",
+      "side": 1,
+      "message": "// WARNING: This hash function should not be used for any cryptographic purpose.",
+      "revId": "7a937f75b16bc2ae31f9f50808b801677a5885ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b8dbb15_1c824717",
+        "filename": "include/perfetto/base/hasher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-27T15:51:53Z",
+      "side": 1,
+      "message": "just Hash (and hash.h)",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "7a937f75b16bc2ae31f9f50808b801677a5885ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eadc8839_06032141",
+        "filename": "include/perfetto/base/hasher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-27T15:51:53Z",
+      "side": 1,
+      "message": "I\u0027d call these methods Update(), both chromium and python hash class use that convention",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "7a937f75b16bc2ae31f9f50808b801677a5885ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab1e7c4_49be9e2b",
+        "filename": "include/perfetto/base/hasher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-27T15:51:53Z",
+      "side": 1,
+      "message": "I think you don\u0027t need a memcpy to reinterpret a double into a char array.\nI am pretty sure you need it to go the other way round though. Ask Florian/Ryan.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "7a937f75b16bc2ae31f9f50808b801677a5885ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72386abc_6c3e1209",
+        "filename": "include/perfetto/base/hasher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-27T15:51:53Z",
+      "side": 1,
+      "message": "I\u0027d just call Hash(reinterpret_cast\u003c\u003e)\nThe endianness is irrelevant and you avoid having to think to another code path.\nAlso it\u0027s simpler for the compiler (I think), because you don\u0027t force endianness.",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "7a937f75b16bc2ae31f9f50808b801677a5885ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8835ee77_ace720de",
+        "filename": "include/perfetto/base/hasher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-27T15:51:53Z",
+      "side": 1,
+      "message": "byte array",
+      "revId": "7a937f75b16bc2ae31f9f50808b801677a5885ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14684a05_8586fe44",
+        "filename": "include/perfetto/base/hasher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-27T15:51:53Z",
+      "side": 1,
+      "message": "s/result/digest/",
+      "range": {
+        "startLine": 60,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "7a937f75b16bc2ae31f9f50808b801677a5885ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
