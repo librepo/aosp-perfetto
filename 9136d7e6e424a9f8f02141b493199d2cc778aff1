@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b7176b3_edf6f944",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-27T09:13:03Z",
+      "side": 1,
+      "message": "maybe instead: \"This method must call TracingServiceImpl\u0027s CommitData synchronously, without ..\"",
+      "revId": "9136d7e6e424a9f8f02141b493199d2cc778aff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f77c27ae_2df42078",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-27T09:13:03Z",
+      "side": 1,
+      "message": "Maybe we can be more specific here. Does this refer to the Producer or ProducerEndpoint, or both? What does \"live\" mean? AFAIU this means:\n 1) the service will call Producer::* methods on the service\u0027s task runner and\n 2) the producer should call ProducerEndpoint::* methods only on the service\u0027s task runner except for ProducerEndpoint::CreateTraceWriter().",
+      "range": {
+        "startLine": 193,
+        "startChar": 23,
+        "endLine": 193,
+        "endChar": 27
+      },
+      "revId": "9136d7e6e424a9f8f02141b493199d2cc778aff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef43592_163edfc7",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-27T09:13:03Z",
+      "side": 1,
+      "message": "ProducerEndpoint::CreateTraceWriter() ?",
+      "revId": "9136d7e6e424a9f8f02141b493199d2cc778aff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e869f9f_fc5ed209",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-27T09:13:03Z",
+      "side": 1,
+      "message": "Should we allow this, though? I think we could require a PostTask to the right sequence for this method for consistency with the other ProducerEndpoint methods.\n\nIf we do allow it, maybe we should mention that ProducerEndpoint::NotifyFlushComplete is thread-safe in a comment in ProducerEndpoint.",
+      "range": {
+        "startLine": 1995,
+        "startChar": 0,
+        "endLine": 1995,
+        "endChar": 31
+      },
+      "revId": "9136d7e6e424a9f8f02141b493199d2cc778aff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af9bae5_789d17d5",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-27T09:13:03Z",
+      "side": 1,
+      "message": "nit: maybe instead: \"The mutex protects concurrent construction of |inproc_shmem_arbiter_|; SharedMemoryArbiterImpl itself is thread-safe.\"",
+      "range": {
+        "startLine": 140,
+        "startChar": 55,
+        "endLine": 143,
+        "endChar": 24
+      },
+      "revId": "9136d7e6e424a9f8f02141b493199d2cc778aff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
