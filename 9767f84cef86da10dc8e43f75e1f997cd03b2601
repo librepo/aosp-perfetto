@@ -22,6 +22,30 @@
       "revId": "9767f84cef86da10dc8e43f75e1f997cd03b2601",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18c84215_bb687894",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-27T19:14:33Z",
+      "side": 1,
+      "message": "w.r.t. the overflow, makes perfect sense, I\u0027ve done that bit\n\nRegarding field_intvalue \u003e\u003d proto_utils::kMaxMessageLength I think that breaks the assumption in our code that if you call ReadField enough you eventually get to the end of the buffer[1]\n\nIt would kind of nice to advance current_position_ past the bad field, maybe:\n\n      if (new_pos \u003d\u003d pos || field_intvalue \u003e static_cast\u003cuint64_t\u003e(end - new_pos)) {\n        return field;\n      }\n\n      // If the message is larger than 256 MiB silently skip it.\n      if (field_intvalue \u003e\u003d proto_utils::kMaxMessageLength) {\n        current_position_ \u003d new_pos + field_intvalue;\n        return ReadField();\n      }\n\nThat way we avoid the zero len field but also eventually get to the eof\n\n\n[1]: https://cs.corp.google.com/clankium/src/third_party/perfetto/src/trace_processor/proto_trace_tokenizer.cc?type\u003dcs\u0026q\u003df:perfetto+IsEndOfBuffer\u0026g\u003d0\u0026l\u003d178",
+      "parentUuid": "798c9b3a_793e934f",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 58
+      },
+      "revId": "9767f84cef86da10dc8e43f75e1f997cd03b2601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
