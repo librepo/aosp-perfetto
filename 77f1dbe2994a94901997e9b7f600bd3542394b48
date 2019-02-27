@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4ff66b3_b2a58912",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-27T13:23:31Z",
+      "side": 1,
+      "message": "Is it possible for there to be embedded newlines? (not at the end I mean)",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 190,
+        "endChar": 73
+      },
+      "revId": "77f1dbe2994a94901997e9b7f600bd3542394b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
