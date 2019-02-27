@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31be6e5c_d0bf0307",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-27T09:23:31Z",
+      "side": 1,
+      "message": "This seems to also allow adding new data sources to the session, even if they weren\u0027t in the original config (and regardless of producer_name_filters). That\u0027s probably fine, but maybe it needs to be renamed to EnableAdditionalDataSourcesOrProducers?\n\nI wonder though if we should make this a more generic UpdateTraceConfig(). Not sure which \"updates\" we can/want to support though. Would removing a DS from the trace config mean that we stop it? What if you remove it and add it back via another UpdateTraceConfig()?",
+      "range": {
+        "startLine": 144,
+        "startChar": 17,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "df609d99ae5858a82dd00b884582fb7b4a6a32d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
