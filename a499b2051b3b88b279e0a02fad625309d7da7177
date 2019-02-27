@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84d7419c_ea08ddcf",
+        "filename": "ui/src/frontend/time_axis_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-27T16:14:27Z",
+      "side": 1,
+      "message": "I would have thought this ended up being delayed because we don\u0027t do a dom redraw as we pan?\nIf not we probably have a bug with panning",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "a499b2051b3b88b279e0a02fad625309d7da7177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
