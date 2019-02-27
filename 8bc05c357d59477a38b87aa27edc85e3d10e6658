@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "343a3b01_9559af46",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-27T11:57:42Z",
+      "side": 1,
+      "message": "Maybe this could be:\n\nprivate resize: (height: number) \u003d\u003e void \u003d () \u003d\u003e {};\n\nThat way we could avoid the ifs below",
+      "range": {
+        "startLine": 109,
+        "startChar": 18,
+        "endLine": 109,
+        "endChar": 55
+      },
+      "revId": "8bc05c357d59477a38b87aa27edc85e3d10e6658",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93d8539d_c1de6d5e",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-27T11:57:42Z",
+      "side": 1,
+      "message": "Rather than keeping track whether the icon should be pointing up/down everywhere the height is\nmodified it might be easier to compute it in the view function every time:\n\nconst isClosed \u003d this.height \u003d\u003d\u003d DRAG_HANDLE_HEIGHT_PX;\nconst icon \u003d isClosed ? UP_ICON : DOWN_ICON;\nconst title \u003d isClosed ? \u0027\u0027Show panel\u0027 : \u0027Hide panel;\n\nor something",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 42
+      },
+      "revId": "8bc05c357d59477a38b87aa27edc85e3d10e6658",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4f38e7e_f022f3da",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-27T11:57:42Z",
+      "side": 1,
+      "message": "nit: would probably make this .handle-title or something if it is only going to live here",
+      "range": {
+        "startLine": 150,
+        "startChar": 11,
+        "endLine": 150,
+        "endChar": 34
+      },
+      "revId": "8bc05c357d59477a38b87aa27edc85e3d10e6658",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a402018_fce49d56",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-02-27T11:57:42Z",
+      "side": 1,
+      "message": "nit: can this and keyboard_arrow_down be extracted into constants",
+      "range": {
+        "startLine": 165,
+        "startChar": 34,
+        "endLine": 165,
+        "endChar": 51
+      },
+      "revId": "8bc05c357d59477a38b87aa27edc85e3d10e6658",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
