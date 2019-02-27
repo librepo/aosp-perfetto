@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "798c9b3a_793e934f",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-27T15:11:59Z",
+      "side": 1,
+      "message": "just realized that this might be subject to int overflow.\nI suspect this is happening in the fuzzer, otherwise I won\u0027t explain how you managed to hit the CHECK below.\n\nMaybe should be written as\n|| field_intvalue \u003e end - new_pos\n\n\nI\u0027d also move the check there, so\n\n if (new_pos \u003d\u003d pos ||\n    field_intvalue  \u003e end - new_pos ||\n    field_intvalue \u003e\u003d proto_utils::kMaxMessageLength\n  ) {\n return field;\n}\n\n\nso this will stop prematurely the parsing, not presenting a weird 0-len field.\n\nWDYT?",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 58
+      },
+      "revId": "9767f84cef86da10dc8e43f75e1f997cd03b2601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
