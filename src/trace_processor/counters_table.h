@@ -67,6 +67,8 @@ class CountersTable : public StorageTable {
   };
 
  private:
+  uint32_t EstimateCost(const QueryConstraints&);
+
   std::deque<std::string> ref_types_;
   const TraceStorage* const storage_;
 };
