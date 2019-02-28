@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad7ea227_a63e715a",
+        "filename": "src/profiling/memory/shared_ring_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-02-28T14:01:47Z",
+      "side": 1,
+      "message": "nit: the name only describes the situation (some shutdown scenario), but not what is being checked. That\u0027d be fine if the test itself had clear assertions, but they are absent/implied (\"nothing crashes/hangs\"). I can see this being unnecessarily more difficult to understand for someone unfamiliar with this code.\n\nAnd less subjectively, perhaps we do want to assert that the reader can still read the data already there (some small magic value written prior to shutdown) in this test? I believe that should be guaranteed if BeginRead() succeeds.",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 29
+      },
+      "revId": "27b066ff966d20590a7933758beb41bc7e6bad50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
