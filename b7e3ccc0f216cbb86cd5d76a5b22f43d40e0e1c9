@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e3e6529_29759dd3",
+        "filename": "src/base/task_runner_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-02-28T11:59:47Z",
+      "side": 1,
+      "message": "nit: rolled (same elsewhere)\n\nmaybe also make this a TODO?",
+      "revId": "b7e3ccc0f216cbb86cd5d76a5b22f43d40e0e1c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
