@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ea89c3f_31958fa9",
+        "filename": "include/perfetto/base/hash.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-02-28T21:20:02Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be a const T\u0026, to avoid creating a copy?",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "1f46474fb9be46ab4c671c94be6072d0fd62bae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
