@@ -102,7 +102,13 @@ TEST_P(AllTranslationTableTest, Create) {
   }
 }
 
-INSTANTIATE_TEST_CASE_P(ByDevice, AllTranslationTableTest, ValuesIn(kDevices));
+
+// This #define can be removed after googletest is rollled in Android.
+#if !defined(INSTANTIATE_TEST_SUITE_P)
+#define INSTANTIATE_TEST_SUITE_P(...) INSTANTIATE_TEST_CASE_P(__VA_ARGS__)
+#endif
+
+INSTANTIATE_TEST_SUITE_P(ByDevice, AllTranslationTableTest, ValuesIn(kDevices));
 
 TEST(TranslationTableTest, Seed) {
   std::string path =
@@ -256,7 +262,7 @@ print fmt: "some format")"));
   EXPECT_EQ(field_e.strategy, kUint32ToUint64);
 }
 
-INSTANTIATE_TEST_CASE_P(BySize, TranslationTableCreationTest, Values(4, 8));
+INSTANTIATE_TEST_SUITE_P(BySize, TranslationTableCreationTest, Values(4, 8));
 
 TEST(TranslationTableTest, InferFtraceType) {
   FtraceFieldType type;
