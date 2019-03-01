@@ -22,6 +22,30 @@
       "revId": "1f46474fb9be46ab4c671c94be6072d0fd62bae1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e5222dd_46482f31",
+        "filename": "include/perfetto/base/hash.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-01T11:23:03Z",
+      "side": 1,
+      "message": "We force is_arithmetic so no not necessary. I don\u0027t want to support hashing arbitary classes until we find a use for it and verify it works consistently.",
+      "parentUuid": "7ea89c3f_31958fa9",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "1f46474fb9be46ab4c671c94be6072d0fd62bae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
