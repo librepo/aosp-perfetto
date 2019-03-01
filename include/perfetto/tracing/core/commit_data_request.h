@@ -57,6 +57,7 @@ class PERFETTO_EXPORT CommitDataRequest {
     ChunksToMove& operator=(ChunksToMove&&);
     ChunksToMove(const ChunksToMove&);
     ChunksToMove& operator=(const ChunksToMove&);
+    bool operator==(const ChunksToMove&) const;
 
     // Conversion methods from/to the corresponding protobuf types.
     void FromProto(const perfetto::protos::CommitDataRequest_ChunksToMove&);
@@ -91,6 +92,7 @@ class PERFETTO_EXPORT CommitDataRequest {
       Patch& operator=(Patch&&);
       Patch(const Patch&);
       Patch& operator=(const Patch&);
+      bool operator==(const Patch&) const;
 
       // Conversion methods from/to the corresponding protobuf types.
       void FromProto(
@@ -122,6 +124,7 @@ class PERFETTO_EXPORT CommitDataRequest {
     ChunkToPatch& operator=(ChunkToPatch&&);
     ChunkToPatch(const ChunkToPatch&);
     ChunkToPatch& operator=(const ChunkToPatch&);
+    bool operator==(const ChunkToPatch&) const;
 
     // Conversion methods from/to the corresponding protobuf types.
     void FromProto(const perfetto::protos::CommitDataRequest_ChunkToPatch&);
@@ -142,6 +145,7 @@ class PERFETTO_EXPORT CommitDataRequest {
       patches_.emplace_back();
       return &patches_.back();
     }
+    void clear_patches() { patches_.clear(); }
 
     bool has_more_patches() const { return has_more_patches_; }
     void set_has_more_patches(bool value) { has_more_patches_ = value; }
@@ -164,6 +168,7 @@ class PERFETTO_EXPORT CommitDataRequest {
   CommitDataRequest& operator=(CommitDataRequest&&);
   CommitDataRequest(const CommitDataRequest&);
   CommitDataRequest& operator=(const CommitDataRequest&);
+  bool operator==(const CommitDataRequest&) const;
 
   // Conversion methods from/to the corresponding protobuf types.
   void FromProto(const perfetto::protos::CommitDataRequest&);
@@ -179,6 +184,7 @@ class PERFETTO_EXPORT CommitDataRequest {
     chunks_to_move_.emplace_back();
     return &chunks_to_move_.back();
   }
+  void clear_chunks_to_move() { chunks_to_move_.clear(); }
 
   int chunks_to_patch_size() const {
     return static_cast<int>(chunks_to_patch_.size());
@@ -190,6 +196,7 @@ class PERFETTO_EXPORT CommitDataRequest {
     chunks_to_patch_.emplace_back();
     return &chunks_to_patch_.back();
   }
+  void clear_chunks_to_patch() { chunks_to_patch_.clear(); }
 
   uint64_t flush_request_id() const { return flush_request_id_; }
   void set_flush_request_id(uint64_t value) { flush_request_id_ = value; }

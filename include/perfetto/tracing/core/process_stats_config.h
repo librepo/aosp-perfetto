@@ -57,6 +57,7 @@ class PERFETTO_EXPORT ProcessStatsConfig {
   ProcessStatsConfig& operator=(ProcessStatsConfig&&);
   ProcessStatsConfig(const ProcessStatsConfig&);
   ProcessStatsConfig& operator=(const ProcessStatsConfig&);
+  bool operator==(const ProcessStatsConfig&) const;
 
   // Conversion methods from/to the corresponding protobuf types.
   void FromProto(const perfetto::protos::ProcessStatsConfig&);
@@ -68,6 +69,7 @@ class PERFETTO_EXPORT ProcessStatsConfig {
     quirks_.emplace_back();
     return &quirks_.back();
   }
+  void clear_quirks() { quirks_.clear(); }
 
   bool scan_all_processes_on_start() const {
     return scan_all_processes_on_start_;

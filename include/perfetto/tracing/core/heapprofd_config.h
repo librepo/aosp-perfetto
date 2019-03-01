@@ -55,6 +55,7 @@ class PERFETTO_EXPORT HeapprofdConfig {
     ContinuousDumpConfig& operator=(ContinuousDumpConfig&&);
     ContinuousDumpConfig(const ContinuousDumpConfig&);
     ContinuousDumpConfig& operator=(const ContinuousDumpConfig&);
+    bool operator==(const ContinuousDumpConfig&) const;
 
     // Conversion methods from/to the corresponding protobuf types.
     void FromProto(
@@ -82,6 +83,7 @@ class PERFETTO_EXPORT HeapprofdConfig {
   HeapprofdConfig& operator=(HeapprofdConfig&&);
   HeapprofdConfig(const HeapprofdConfig&);
   HeapprofdConfig& operator=(const HeapprofdConfig&);
+  bool operator==(const HeapprofdConfig&) const;
 
   // Conversion methods from/to the corresponding protobuf types.
   void FromProto(const perfetto::protos::HeapprofdConfig&);
@@ -102,6 +104,7 @@ class PERFETTO_EXPORT HeapprofdConfig {
     process_cmdline_.emplace_back();
     return &process_cmdline_.back();
   }
+  void clear_process_cmdline() { process_cmdline_.clear(); }
 
   int pid_size() const { return static_cast<int>(pid_.size()); }
   const std::vector<uint64_t>& pid() const { return pid_; }
@@ -109,6 +112,7 @@ class PERFETTO_EXPORT HeapprofdConfig {
     pid_.emplace_back();
     return &pid_.back();
   }
+  void clear_pid() { pid_.clear(); }
 
   bool all() const { return all_; }
   void set_all(bool value) { all_ = value; }
