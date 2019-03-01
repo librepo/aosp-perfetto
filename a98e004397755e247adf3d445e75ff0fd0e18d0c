@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d842fb2_caa3575a",
+        "filename": "src/trace_processor/counter_definitions_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-01T13:09:54Z",
+      "side": 1,
+      "message": "nit: 19",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a98e004397755e247adf3d445e75ff0fd0e18d0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaa4e163_c151fbd8",
+        "filename": "src/trace_processor/counter_definitions_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-01T13:09:54Z",
+      "side": 1,
+      "message": "nit: could this be a method? There are a lot of lambda layers here",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "a98e004397755e247adf3d445e75ff0fd0e18d0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b51fc37_b16f3d86",
+        "filename": "src/trace_processor/counter_definitions_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-01T13:09:54Z",
+      "side": 1,
+      "message": "nit: Might be clearer as:\n\nbool has_f \u003d val_f.has_value();\nbool has_s \u003d val_s.has_value();\nif (has_f \u0026\u0026 has_f) {\n  return sqlite_utils::CompareValuesAsc(val_f.value(), val_s.value());\n} else if (has_f \u0026\u0026 !has_s)\n  return ...;\n} else if (!has_f \u0026\u0026 has_s) {\n  return ...;\n} else {\n  return 0;\n}\n\nbut this is also fine",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 3
+      },
+      "revId": "a98e004397755e247adf3d445e75ff0fd0e18d0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e10a74ff_d60bbf07",
+        "filename": "src/trace_processor/counter_values_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-01T13:09:54Z",
+      "side": 1,
+      "message": "nit: 19",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "a98e004397755e247adf3d445e75ff0fd0e18d0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fd75cb7_7e221021",
+        "filename": "src/trace_processor/counter_values_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-01T13:09:54Z",
+      "side": 1,
+      "message": "Is this the same logic as the other file?\nMaybe it should become a utility function or a method in a base class.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 4
+      },
+      "revId": "a98e004397755e247adf3d445e75ff0fd0e18d0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b1ccc6_64d2ae33",
+        "filename": "src/trace_processor/counter_values_table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-01T13:09:54Z",
+      "side": 1,
+      "message": "nit: 19",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a98e004397755e247adf3d445e75ff0fd0e18d0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aceda9c3_1e9183db",
+        "filename": "src/trace_processor/counter_values_table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-01T13:09:54Z",
+      "side": 1,
+      "message": "nit: unneeded",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "a98e004397755e247adf3d445e75ff0fd0e18d0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
