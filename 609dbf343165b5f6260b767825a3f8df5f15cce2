@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f0eca3e_771e454c",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-04T11:05:52Z",
+      "side": 1,
+      "message": "I understand this is existing behaviour, but in what context will be ts be undefined?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "609dbf343165b5f6260b767825a3f8df5f15cce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
