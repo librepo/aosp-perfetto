@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "949edbf6_8c12c9cd",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-04T18:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a03515b3_066d9869",
+      "range": {
+        "startLine": 150,
+        "startChar": 56,
+        "endLine": 150,
+        "endChar": 60
+      },
+      "revId": "7ce737595c00ca8a8f9ff5788241a0f66c09b2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3bab6f4_fa54b8cd",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 4
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "c2888034_d347f33f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-04T18:57:28Z",
+      "side": 1,
+      "message": "IMO sending in unsupported config changes is more of an implementation error than a handleable runtime error, and generally it looks like Perfetto just prints out errors in those cases rather than returning error codes. From what I can tell the API is designed to be fully async so a success bool would have to be some kind of callback which seems overkill; wdyt?",
+      "parentUuid": "a3bab6f4_fa54b8cd",
+      "revId": "7ce737595c00ca8a8f9ff5788241a0f66c09b2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca8ae6fe_d0c84476",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 4
@@ -53,6 +95,30 @@
       "writtenOn": "2019-03-04T08:45:45Z",
       "side": 1,
       "message": "why this? AFAICT, we don\u0027t support updating the chrome config for existing data source instances. If the problem is that the process filter is also present in the chrome config, maybe we should remove it from there when writing the chrome config into the perfetto config?",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 466,
+        "endChar": 75
+      },
+      "revId": "7ce737595c00ca8a8f9ff5788241a0f66c09b2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06b6cd3f_5fc44b5f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-04T18:57:28Z",
+      "side": 1,
+      "message": "The process filter is present in the chrome config yes; my initial thought was that it\u0027d be nice to pass it through still for the DCHECK in the beginning of TraceLog::EnableTracing and that Perfetto doesn\u0027t really know what\u0027s changeable in the parts of the config that\u0027s just passed through to the producers and hence shouldn\u0027t reject a ChangeTraceConfig call because of it, but yeah it\u0027s a good point that this becomes unintuitive since we don\u0027t have an equivalent Producer::ChangeTraceConfig call. I removed this now and strip it on the Chrome side instead.",
+      "parentUuid": "ca8ae6fe_d0c84476",
       "range": {
         "startLine": 466,
         "startChar": 0,
@@ -99,6 +165,30 @@
       "writtenOn": "2019-03-04T11:02:10Z",
       "side": 1,
       "message": "Should we also scan the enabled producers and see if they were disabled by the new config?",
+      "range": {
+        "startLine": 482,
+        "startChar": 60,
+        "endLine": 482,
+        "endChar": 72
+      },
+      "revId": "7ce737595c00ca8a8f9ff5788241a0f66c09b2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033b8000_e8c583c1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-04T18:57:28Z",
+      "side": 1,
+      "message": "The old Chrome implementation doesn\u0027t do this (only supports adding new processes); in this particular case it\u0027s not really needed since producers that are removed, are processes that will get killed anyway. Okay to leave this as a future enhancement if it\u0027s needed for another usecase?",
+      "parentUuid": "755d4b11_ad1e0bc1",
       "range": {
         "startLine": 482,
         "startChar": 60,
