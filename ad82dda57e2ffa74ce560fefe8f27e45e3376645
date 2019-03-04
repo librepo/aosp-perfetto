@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30a0fc42_c9572fc9",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-04T19:34:00Z",
+      "side": 1,
+      "message": "Overall change LGTM, but I\u0027d suggest reading \u0026 checking that the mode sysprop is in the expected state before each testcase body. It\u0027d be rather annoying to debug this in the future if the test passes/fails/flakes due to sysprop setting/clearing issues.\n\n(noting that the code above doesn\u0027t check the return value of __system_property_set. Though we don\u0027t particularly care about it failing as long as we\u0027re in the expected state for the test body itself).",
+      "range": {
+        "startLine": 451,
+        "startChar": 2,
+        "endLine": 451,
+        "endChar": 7
+      },
+      "revId": "ad82dda57e2ffa74ce560fefe8f27e45e3376645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
