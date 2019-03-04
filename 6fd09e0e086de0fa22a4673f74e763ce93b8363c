@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d06119a9_16d52f5f",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-04T18:59:27Z",
+      "side": 1,
+      "message": "nit: wakee_pid",
+      "range": {
+        "startLine": 1019,
+        "startChar": 8,
+        "endLine": 1019,
+        "endChar": 11
+      },
+      "revId": "6fd09e0e086de0fa22a4673f74e763ce93b8363c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "929b8862_863fabbe",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-04T18:59:27Z",
+      "side": 1,
+      "message": "nit: /* value */\nMaybe there should be an overload if this is common (AddInstantEvent, AddInstantEventWithValue)",
+      "range": {
+        "startLine": 1026,
+        "startChar": 40,
+        "endLine": 1026,
+        "endChar": 41
+      },
+      "revId": "6fd09e0e086de0fa22a4673f74e763ce93b8363c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
