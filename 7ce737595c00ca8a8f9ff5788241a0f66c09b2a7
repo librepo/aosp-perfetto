@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a03515b3_066d9869",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-04T08:45:45Z",
+      "side": 1,
+      "message": "looks like a second \"only\" snuck in here.",
+      "range": {
+        "startLine": 150,
+        "startChar": 56,
+        "endLine": 150,
+        "endChar": 60
+      },
+      "revId": "7ce737595c00ca8a8f9ff5788241a0f66c09b2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca8ae6fe_d0c84476",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-04T08:45:45Z",
+      "side": 1,
+      "message": "why this? AFAICT, we don\u0027t support updating the chrome config for existing data source instances. If the problem is that the process filter is also present in the chrome config, maybe we should remove it from there when writing the chrome config into the perfetto config?",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 466,
+        "endChar": 75
+      },
+      "revId": "7ce737595c00ca8a8f9ff5788241a0f66c09b2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
