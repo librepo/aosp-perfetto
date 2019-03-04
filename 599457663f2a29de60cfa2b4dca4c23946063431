@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6646d826_4bd2361c",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 2859,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-03-04T22:41:55Z",
+      "side": 1,
+      "message": "nit: thread_duration_us, and above?",
+      "range": {
+        "startLine": 2859,
+        "startChar": 19,
+        "endLine": 2859,
+        "endChar": 34
+      },
+      "revId": "599457663f2a29de60cfa2b4dca4c23946063431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14bcbbb6_6b0648af",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 2865,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-03-04T22:41:55Z",
+      "side": 1,
+      "message": "Is scope only for non-instant events now?",
+      "range": {
+        "startLine": 2865,
+        "startChar": 20,
+        "endLine": 2865,
+        "endChar": 25
+      },
+      "revId": "599457663f2a29de60cfa2b4dca4c23946063431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b611f3f_73bfcc5c",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 2867,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-03-04T22:41:55Z",
+      "side": 1,
+      "message": "will it make sense to be oneof?",
+      "range": {
+        "startLine": 2865,
+        "startChar": 0,
+        "endLine": 2867,
+        "endChar": 1
+      },
+      "revId": "599457663f2a29de60cfa2b4dca4c23946063431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef3bf2f_54a7b86a",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 2873,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-03-04T22:41:55Z",
+      "side": 1,
+      "message": "nit: comment to explain what this field is",
+      "revId": "599457663f2a29de60cfa2b4dca4c23946063431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
