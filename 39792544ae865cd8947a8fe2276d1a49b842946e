@@ -22,6 +22,30 @@
       "revId": "39792544ae865cd8947a8fe2276d1a49b842946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42132aed_ad98a7cc",
+        "filename": "ui/src/tracks/cpu_freq/common.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-03-04T11:36:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07f4e440_12ee6bae",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "39792544ae865cd8947a8fe2276d1a49b842946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
