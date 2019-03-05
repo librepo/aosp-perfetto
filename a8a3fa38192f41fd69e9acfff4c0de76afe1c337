@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "961f6b53_4f75175c",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-05T12:26:34Z",
+      "side": 1,
+      "message": "is it intended that deps \u003d link_deps here? What\u0027s the rationale?",
+      "revId": "a8a3fa38192f41fd69e9acfff4c0de76afe1c337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
