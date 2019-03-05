@@ -16,6 +16,24 @@
       "revId": "a8a3fa38192f41fd69e9acfff4c0de76afe1c337",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af03632c_1d9c97b2",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2019-03-05T14:07:04Z",
+      "side": 1,
+      "message": "In https://chromium-review.googlesource.com/c/chromium/src/+/1498264\nI introduced link_deps and proto_deps, and I will remove deps from proto_library.\nChanging deps to link_deps here is to follow that change.\n\nI will remove deps from proto_library in chrome. So not use invoker.deps here.",
+      "parentUuid": "961f6b53_4f75175c",
+      "revId": "a8a3fa38192f41fd69e9acfff4c0de76afe1c337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
