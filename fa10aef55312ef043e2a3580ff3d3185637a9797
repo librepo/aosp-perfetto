@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "376b0d72_64fb7aa0",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-05T23:17:04Z",
+      "side": 1,
+      "message": "can you move this below after the \n\n\"All methods below have been introduced in Android Q.\"\n\nmarker?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2eff0a5_5b4f12f9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-05T23:17:04Z",
+      "side": 1,
+      "message": "should we bail out if tracing_session-\u003estate !\u003d (STARTED|CONFIGURED) ?",
+      "range": {
+        "startLine": 458,
+        "startChar": 18,
+        "endLine": 458,
+        "endChar": 33
+      },
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6981441_58cecd86",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-05T23:17:04Z",
+      "side": 1,
+      "message": "\"can i buy a vowel\"? (at this point just call it s/cpy/copy/) :P\nOr if you to be short, new_cfg_copy",
+      "range": {
+        "startLine": 463,
+        "startChar": 14,
+        "endLine": 463,
+        "endChar": 28
+      },
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63fd5e84_66961c70",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-05T23:17:04Z",
+      "side": 1,
+      "message": "Two things:\n1) See my reply to the thread with Sami, I wouldn\u0027t hard fail here for future-compat reasons, just warn with PERFETTO_LOG\n2) I\u0027d mention ChangeTraceConfig() in the error, which is the API name, easier to root cause the error. So something like \"ChangeTraceConfig() supports only updating the producer_name_filter\". \n3)  clang-format is doing something weird here",
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cfd31bb_9bfdb5d2",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-05T23:17:04Z",
+      "side": 1,
+      "message": "here I\u0027d iterate on tracing_session-\u003econfig.data_source() using a non-const ref.\nYou also need to set the updated mutable_producer_name_filter, otherwise the master config stays stale.",
+      "range": {
+        "startLine": 481,
+        "startChar": 56,
+        "endLine": 481,
+        "endChar": 59
+      },
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb2fe5a_5b8b8e08",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-05T23:17:04Z",
+      "side": 1,
+      "message": "mind adding a comment to the copy in ::SetupDataSource saying\n// TODO: This logic is duplicated in ChangeTraceConfig, consider refactoring it. Meanwhile update both.\n\nIt\u0027s fine to copy-paste this for now (especially given the timeline of the release, I am way more comfortable copy-pasting into the new feature then trying adventurous refactoring)\nBut let\u0027s just leave a comment to prevent that we forget to update this if we update the filter logic.",
+      "range": {
+        "startLine": 488,
+        "startChar": 6,
+        "endLine": 488,
+        "endChar": 66
+      },
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdaf7fd6_0c0ed233",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-05T23:17:04Z",
+      "side": 1,
+      "message": "maybe add a\n// We currently support only expanding the data source filters, not shrinking that.\n\nbefore the continue, so it\u0027s more obvious that it\u0027s WAI and not an accidental bug",
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "977a4c93_ae0e5721",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-05T23:17:04Z",
+      "side": 1,
+      "message": "tracing_session-\u003econfig.producers()",
+      "range": {
+        "startLine": 515,
+        "startChar": 26,
+        "endLine": 515,
+        "endChar": 29
+      },
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b46593_8dd1b286",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-05T23:17:04Z",
+      "side": 1,
+      "message": "// The per-producer config is optional\n\n(I have been wondering why the copy for a bit before realizing that)",
+      "range": {
+        "startLine": 517,
+        "startChar": 34,
+        "endLine": 517,
+        "endChar": 35
+      },
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
