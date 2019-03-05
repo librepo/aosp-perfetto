@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "67793c91_adb23731",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-05T18:02:49Z",
+      "side": 1,
+      "message": "I don\u0027t know too well how the IPC layer works, but as far as I can tell the *Response calls in consumer_ipc_service.cc are mainly used as a way of signaling that the service has processed the calls (essentially a ping/pong thing), not as a way of communicating a result. The exceptions seem to be Flush() which does some manual bookkeeping to keep track of the proper response to call when a callback which is passed to Consumer::Flush is finally called, and GetTraceStats, which is missing the bookkeeping (I suspect means it\u0027ll currently crash if a second call is issued before the first call is resolved?).\n\nI could add something similar, but what I briefly discussed with Primiano a few days ago is that the exact same issue applies to EnableTracing() and a more generic ability to do feature-detection for what\u0027s possible or not (both initial configs and config changes) is probably the way to evolve this, rather than trying/failing calls.",
+      "parentUuid": "da1f2ead_6be19783",
+      "revId": "7ce737595c00ca8a8f9ff5788241a0f66c09b2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca8ae6fe_d0c84476",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 4
@@ -231,6 +249,30 @@
       "side": 1,
       "message": "Fair enough, but maybe we should still reject the config if it tries to do that?",
       "parentUuid": "033b8000_e8c583c1",
+      "range": {
+        "startLine": 482,
+        "startChar": 60,
+        "endLine": 482,
+        "endChar": 72
+      },
+      "revId": "7ce737595c00ca8a8f9ff5788241a0f66c09b2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d104d09f_4b545fb0",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-05T18:02:49Z",
+      "side": 1,
+      "message": "Oh, what eseckler@ referred to above is that Chrome already does send a subset of the list in the TraceConfig. It doesn\u0027t do any bookkeeping to keep a list of \"already sent PIDs\"; it will initially send the GPU PID + browser PID + any PIDs in the current frame tree to BeginTracing, then on any navigation commits it\u0027ll send browser PID + any PIDs in the *new* frame tree (and omit the GPU PID), and *then* when it gets notified that a new process associated with that frame tree is ready, it\u0027ll send a BeginTracing with *just* that single PID. So it\u0027s wholly structured to be additive (the DevTools part)\n\nMeaning that if we change the Perfetto side to reject any config changes that remove items from the producer_name_filter, we\u0027d then have to add some bookkeeping in the PerfettoTracingHandler.cc to keep track of PIDs we\u0027ve previously sent Perfetto so we can re-send them with any new config change. Which we could do but it does add a bit of complexity which I\u0027m not sure if is worth it for now?\n\nhttps://cs.chromium.org/chromium/src/content/browser/devtools/protocol/tracing_handler.cc?q\u003dTracingHandler::SetupProcessFilter\u0026sq\u003dpackage:chromium\u0026dr\u003dCSs\u0026l\u003d448",
+      "parentUuid": "b16f4da2_4ffd962b",
       "range": {
         "startLine": 482,
         "startChar": 60,
