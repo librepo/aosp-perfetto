@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "265a6d59_44cedf21",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "nit: dropped mention that this is a transmit timeout. Intentional?",
+      "range": {
+        "startLine": 59,
+        "startChar": 32,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebbac8c_5b46e85f",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "(1) I think the argument test should check both the presence of the Optional\u003c\u003e, and the validity of the contained UnixSocketRaw (it has an operator bool()).\n\n(2) I don\u0027t see a reason for sock_ to be Optional\u003c\u003e? Is the optionality only to match the constructor\u0027s argument type?\nNote that the UnixSocketRaw itself has an invalid state, so you could leave it default-constructed until the constructor\u0027s argument socket has been checked to be valid.",
+      "range": {
+        "startLine": 157,
+        "startChar": 7,
+        "endLine": 157,
+        "endChar": 12
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c10e089_71cdc26c",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "similarly to sock_, I don\u0027t think shmem_ has to be Optional\u003c\u003e? Can store it directly after checking the Attach() return value.",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 8
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e9181d5_9f9e8420",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "nit: s/create/attach to/?",
+      "range": {
+        "startLine": 172,
+        "startChar": 31,
+        "endLine": 172,
+        "endChar": 37
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b95cf30_92f4b2ca",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "Can the producer send the client config \u0026 shmem fd after receiving the /proc/ fds (similar to what\u0027s being done now)? Then we won\u0027t need this extra synchronisation step.",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 35
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7ab7155_0e08eee0",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "nit: comment stale (still refers to borrowing sockets)",
+      "range": {
+        "startLine": 43,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b59b4c1_58e89f87",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "optional for this cl: imo the naming here is odd, at least when looking at the code using the object.\nThere\u0027s a FreePage class, which has a free_page_ field, which is of a completely different type, and the type itself (FreeMetadata) is very generic (at least from the point of the Client).\n\nWould it make sense to rename things to something like:\nFreeMetadata -\u003e FreeBatch (to indicate that it\u0027s a block of deallocation records)\nFreePage -\u003e FreeCache || FreeBuffer (to indicate that its purpose is to buffer the batch)\nfree_page_ -\u003e batch_ (to suggest the type of the field to the reader)\n\nNot insisting on the specific names, but do think a rename could be warranted. WDYT? (To reiterate, it doesn\u0027t have to be in this cl.)\n\n---\n\nAlternatively, now that FreePage is effectively a pair of {FreeMetadata, lock}, and its only method requires a pointer to the Client, WDYT about inlining the contents directly into Client? It\u0027s already odd encapsulation-wise that Client::FlushFrees() is tied to this nested |mutex_| field after this cl.",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd37b70a_a8d073c9",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "don\u0027t need these fields anymore afaict",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db3add40_ebd5c8aa",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "This really wants a better name.\n\nWe\u0027re in a situation where the HeapprofdProducer needs to declare callbacks for (a) the traced-facing socket, (b) client-facing listening socket (if kCentral), (c) client-facing connected sockets. \"SocketDelegate\" doesn\u0027t describe that this is the object for (b) \u0026 (c) callbacks. How about something like \"ClientSocketDelegate\" instead (+ possibly a short comment highlighting the purpose of the class)?\n\nSeparately, without a particularly strong opinion one way or another - would it be excessive to also factor out the traced-facing callbacks into a delegate? They\u0027re already directly handled by HeapprofdProducer. And with the addition of the client-facing delegate, would it be more readable if the traced-facing callbacks had the same structure?",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e79d3295_c80a6c88",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "Afaict, both the task runner \u0026 std::thread could be fields within UnwinderThread without any issues (which would avoid both structural \u0026 naming issues with these matching-length vectors)?",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 48
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b146e8_961105e5",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "nit: this has a \"surprising\" validity lifetime (only between calls to AdoptConnectedSocket and UseAdoptedSocket), which is worth documenting.",
+      "range": {
+        "startLine": 186,
+        "startChar": 19,
+        "endLine": 186,
+        "endChar": 32
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "272dfe78_f3b4a69f",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "nit: \"inherited_sock_fd\" to match definition.",
+      "range": {
+        "startLine": 41,
+        "startChar": 41,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0caa8dc_6cedab4c",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "personal naming opinion: I find this style of naming (the Thread suffix) confusing, since it ends up being used as a field whose declaration looks like:\nUnwinderThread unwinder_thread_;\nBut when I see \"unwinder_thread_\" used in code, I expect that to be the literal thread handle, e.g. a std::thread.\nIs the suffix there to suggest that the internal callbacks run on a dedicated thread (and/or that this object is associated/owns a thread)? Imo the threading is an implementation detail as far as callers of PostX are concerned.\n\nI\u0027d rename this to \"UnwinderWorker\" or similar. Which I think is clearer in terms of this being an api-like object.",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 20
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6a83892_a8584e0e",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "Consider putting these methods at the top \u0026 commenting that they are the \"API\", callable from any thread. While the rest (more specifically, the callbacks) must not be called directly.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 0
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed5e894_73499657",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "I think this warrants a more descriptive name, how about something like ClientConnectionState?",
+      "range": {
+        "startLine": 162,
+        "startChar": 9,
+        "endLine": 162,
+        "endChar": 19
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0af2ef2_7199253a",
+        "filename": "src/profiling/memory/wire_protocol.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "This has to be 3 now, otherwise the arraysize calculation is not behaving as described.",
+      "range": {
+        "startLine": 50,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f818a88e_024cf013",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "Not for this cl, but there should probably be a method that handles both the ringbuf, and the control socket byte send (simpler abstraction imo).",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 20
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

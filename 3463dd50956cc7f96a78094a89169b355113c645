@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9e509b9_118115b9",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "non-actionable for this cl, but I\u0027m reminded that this could be 1 for forked case.",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40df6bf1_caf59e92",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "nit: stale comment",
+      "range": {
+        "startLine": 58,
+        "startChar": 37,
+        "endLine": 58,
+        "endChar": 50
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dc97fff_28b81856",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "nit: comment looks stale (could also fold the above TODO with the one you\u0027re adding to HandleSocketDisconnected).",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 0
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "472fb7fe_a5696ef3",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "This looks like a refactoring leftover. There\u0027s now an unconditional erase above, the else branch\u0027s logic is now at the start, and the kChild branch is never taken (so we\u0027ll be leaking forked heapprofds).",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 337,
+        "endChar": 3
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c2a2de9_4ed9428f",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "nit: comment stale (worth moving the main point to UseAdoptedSocket).\n\nShould we just fold this into an extra arg to SetTargetProcess? (And then maybe rename UseAdoptedSocket to something like UseRememberedSocket since the names are no longer related).",
+      "range": {
+        "startLine": 96,
+        "startChar": 36,
+        "endLine": 97,
+        "endChar": 66
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "781a7ff5_1c296d13",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "nit: also perform the CHECK for this flag? (imo all or none).",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17be4baf_e39f0967",
+        "filename": "src/profiling/memory/queue_messages.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-05T21:32:37Z",
+      "side": 1,
+      "message": "nit: comment stale (optionally: filename could also be renamed?)",
+      "range": {
+        "startLine": 17,
+        "startChar": 61,
+        "endLine": 17,
+        "endChar": 73
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
