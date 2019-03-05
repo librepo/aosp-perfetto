@@ -52,6 +52,13 @@ class TraceBuffer;
 class TraceConfig;
 class TracePacket;
 
+class TracingSessionObserver {
+ public:
+  virtual void StartTracing(TracingSessionID, const TraceConfig&) = 0;
+  virtual void StopTracing(TracingSessionID) = 0;
+  virtual ~TracingSessionObserver();
+};
+
 // The tracing service business logic.
 class TracingServiceImpl : public TracingService {
  public:
@@ -236,6 +243,10 @@ class TracingServiceImpl : public TracingService {
 
   void SetSMBScrapingEnabled(bool enabled) override {
     smb_scraping_enabled_ = enabled;
+  }
+
+  void SetTracingSessionObserver(TracingSessionObserver* observer) {
+    tracing_session_observer_ = observer;
   }
 
   // Exposed mainly for testing.
@@ -446,6 +457,8 @@ class TracingServiceImpl : public TracingService {
   // Stats.
   uint64_t chunks_discarded_ = 0;
   uint64_t patches_discarded_ = 0;
+
+  TracingSessionObserver* tracing_session_observer_ = nullptr;
 
   PERFETTO_THREAD_CHECKER(thread_checker_)
 

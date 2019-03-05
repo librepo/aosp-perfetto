@@ -112,6 +112,8 @@ constexpr size_t TracingServiceImpl::kMaxShmSize;
 constexpr uint32_t TracingServiceImpl::kDataSourceStopTimeoutMs;
 constexpr uint8_t TracingServiceImpl::kSyncMarker[];
 
+TracingSessionObserver::~TracingSessionObserver() = default;
+
 // static
 std::unique_ptr<TracingService> TracingService::CreateInstance(
     std::unique_ptr<SharedMemory::Factory> shm_factory,
@@ -342,6 +344,9 @@ bool TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
   }
 
   const TracingSessionID tsid = ++last_tracing_session_id_;
+  if (tracing_session_observer_)
+    tracing_session_observer_->StartTracing(tsid, cfg);
+
   tracing_session =
       &tracing_sessions_.emplace(tsid, TracingSession(tsid, consumer, cfg))
            .first->second;
@@ -896,6 +901,9 @@ void TracingServiceImpl::FlushAndDisableTracing(TracingSessionID tsid) {
                   success, tsid);
     if (!weak_this)
       return;
+    if (weak_this->tracing_session_observer_)
+      weak_this->tracing_session_observer_->StopTracing(tsid);
+
     TracingSession* session = weak_this->GetTracingSession(tsid);
     if (session->consumer_maybe_null) {
       // If the consumer is still attached, just disable the session but give it
