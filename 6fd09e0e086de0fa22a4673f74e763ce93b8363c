@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a082059_f6d36088",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-05T10:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d06119a9_16d52f5f",
+      "range": {
+        "startLine": 1019,
+        "startChar": 8,
+        "endLine": 1019,
+        "endChar": 11
+      },
+      "revId": "6fd09e0e086de0fa22a4673f74e763ce93b8363c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "929b8862_863fabbe",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "6fd09e0e086de0fa22a4673f74e763ce93b8363c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bd31767_c710eb30",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-05T10:35:42Z",
+      "side": 1,
+      "message": "Right now we don\u0027t have too many users but moving forward yes this is an overload we should add.\n\nDone.",
+      "parentUuid": "929b8862_863fabbe",
+      "range": {
+        "startLine": 1026,
+        "startChar": 40,
+        "endLine": 1026,
+        "endChar": 41
+      },
+      "revId": "6fd09e0e086de0fa22a4673f74e763ce93b8363c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
