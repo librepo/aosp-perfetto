@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "818c45ab_96e0a493",
+        "filename": "include/perfetto/base/string_view.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-05T15:08:27Z",
+      "side": 1,
+      "message": "This might be nicer as an explicit constructor.",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "10ac6349c8d94521454fd9d675c00117ddfaf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "918f7f34_81d42ee1",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-05T15:08:27Z",
+      "side": 1,
+      "message": "You should not rely on StringViews being null terminated.",
+      "range": {
+        "startLine": 87,
+        "startChar": 54,
+        "endLine": 87,
+        "endChar": 61
+      },
+      "revId": "10ac6349c8d94521454fd9d675c00117ddfaf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80e395b_fcf55fc6",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-05T15:08:27Z",
+      "side": 1,
+      "message": "nit: AppendStringView",
+      "range": {
+        "startLine": 238,
+        "startChar": 9,
+        "endLine": 238,
+        "endChar": 21
+      },
+      "revId": "10ac6349c8d94521454fd9d675c00117ddfaf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aabc2f5b_a398f73d",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-05T15:08:27Z",
+      "side": 1,
+      "message": "Maybe we should instead have:\n\nReportSqliteResult(sqlite3_context* ctx, base::StringView view) {\n  if (view.data() \u003d\u003d nullptr) {\n    sqlite3_result_null(ctx);\n  } else {\n    sqlite3_result_text(ctx, view.data(), view.size(), kSqliteStatic);\n  }\n}\n\nThat way you can avoid assuming the string views are null terminated at each call site.",
+      "range": {
+        "startLine": 351,
+        "startChar": 12,
+        "endLine": 351,
+        "endChar": 30
+      },
+      "revId": "10ac6349c8d94521454fd9d675c00117ddfaf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4614971d_76912c29",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-05T15:08:27Z",
+      "side": 1,
+      "message": "This again relies on the StringViews being secretly null terminated, maybe we should implement cmp on StringView instead? (Should even be faster as the cpu can load many chars in parallel)",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 1
+      },
+      "revId": "10ac6349c8d94521454fd9d675c00117ddfaf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255ba216_9cd8130f",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-05T15:08:27Z",
+      "side": 1,
+      "message": "Feel a bit weird about the memory management here :S\nWould be nice not to have to manually free here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "10ac6349c8d94521454fd9d675c00117ddfaf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea008ea5_236f47e1",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-05T15:08:27Z",
+      "side": 1,
+      "message": "If we\u0027re doing this would rather just malloc+memcpy, strndup could cause some unfortunate bugs here. For example if |str| contains an embedded null character then we made a segfault here because the copy strndup allocates will be shorter than str.size().",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "10ac6349c8d94521454fd9d675c00117ddfaf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8d14c11_785278d4",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-05T15:08:27Z",
+      "side": 1,
+      "message": "Not sure about this, we end up with an unowned c-string with a corresponding StringView which\n*doesn\u0027t* include the null char in it\u0027s size but code that uses the StringView relies on it actually being null terminated under the hoods.\n\nOriginal Hello, world\n     str ^----------|\n strndup Hello, world\\0\n    view ^----------|",
+      "range": {
+        "startLine": 71,
+        "startChar": 56,
+        "endLine": 71,
+        "endChar": 66
+      },
+      "revId": "10ac6349c8d94521454fd9d675c00117ddfaf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
