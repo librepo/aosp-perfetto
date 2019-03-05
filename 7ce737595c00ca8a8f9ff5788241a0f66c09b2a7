@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "da1f2ead_6be19783",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-05T12:00:05Z",
+      "side": 1,
+      "message": "Oh, I thought we had a response already (ChangeTraceConfigResponse)? The scenario I\u0027m thinking of is the UI connecting to an old system daemon that doesn\u0027t support the config change the UI is attempting. Failing silently in that case seems bad.",
+      "parentUuid": "c2888034_d347f33f",
+      "revId": "7ce737595c00ca8a8f9ff5788241a0f66c09b2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca8ae6fe_d0c84476",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 4
@@ -189,6 +207,30 @@
       "side": 1,
       "message": "The old Chrome implementation doesn\u0027t do this (only supports adding new processes); in this particular case it\u0027s not really needed since producers that are removed, are processes that will get killed anyway. Okay to leave this as a future enhancement if it\u0027s needed for another usecase?",
       "parentUuid": "755d4b11_ad1e0bc1",
+      "range": {
+        "startLine": 482,
+        "startChar": 60,
+        "endLine": 482,
+        "endChar": 72
+      },
+      "revId": "7ce737595c00ca8a8f9ff5788241a0f66c09b2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b16f4da2_4ffd962b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-05T12:00:05Z",
+      "side": 1,
+      "message": "Fair enough, but maybe we should still reject the config if it tries to do that?",
+      "parentUuid": "033b8000_e8c583c1",
       "range": {
         "startLine": 482,
         "startChar": 60,
