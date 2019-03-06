@@ -52,6 +52,24 @@
       "revId": "cbb8603574adcc661fb7e94eebf7006e926c58a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db990f7a_074e57ee",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-06T23:38:43Z",
+      "side": 1,
+      "message": "Ah right I actually missed a couple of cases:\n* When there\u0027s multiple producers with the same name (which would add duplicates)\n* If we\u0027re adding filter entries for producers which haven\u0027t connected yet, these wouldn\u0027t be added to the global config and wouldn\u0027t start tracing when connected.\n\nI moved the code a bit up (to not run per-producer) for the former case and did as you suggested to just replace filter. Added a TODO for the second case; feels like it\u0027s enough of an edge-case that it\u0027s not worth dealing with for now (just means it\u0027s up the consumer here to not remove entries if future producers with that name will connect).",
+      "parentUuid": "ed161624_4a39157c",
+      "revId": "cbb8603574adcc661fb7e94eebf7006e926c58a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
