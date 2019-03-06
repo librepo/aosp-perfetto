@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc54c60f_02caa1ea",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-06T17:09:21Z",
+      "side": 1,
+      "message": "We DFATAL, which shows the errno.",
+      "parentUuid": "b8076bf7_ab79c1b5",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 18
+      },
+      "revId": "3ab77e18db2cb334ff9c9c741c70e8b6501c3302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c368237_d9f5f049",
         "filename": "src/profiling/memory/unwinding.h",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "3ab77e18db2cb334ff9c9c741c70e8b6501c3302",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1465c47f_98262b0a",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-06T17:09:21Z",
+      "side": 1,
+      "message": "Hm, this is pretty common in Perfetto codebase. Not sure if that reduces or increases confusion, tbh,",
+      "parentUuid": "9c368237_d9f5f049",
+      "range": {
+        "startLine": 177,
+        "startChar": 12,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "3ab77e18db2cb334ff9c9c741c70e8b6501c3302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
