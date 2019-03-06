@@ -16,6 +16,24 @@
       "revId": "1505e97f44adc2afac5ccd9946779905b841e866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb27645_ec8ca8a3",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-06T21:06:25Z",
+      "side": 1,
+      "message": "\u003e Would this be passed in the TracingService::ConnectProducer call? \n\nYup\n\n\u003e May be growing to the point where a \"ProducerConfig\" struct or something is needed.\n\nYeah I feel we might have just passed the \"three strikes and you refactor rule\"\n\n\u003e Random question: is the PID currently available on the host side of the IPC layer?\n\nNo but it\u0027s quite trivial, because UnixSocket has it (caveat Linux/Android only but we care only about that in the perfetto ipc layer). Essentially it\u0027s a matter of updating\nipc/host_impl.cc\n service-\u003eclient_info_ \u003d ClientInfo(client-\u003eid, client-\u003esock-\u003epeer_uid());\n \nand propagate also client-\u003esock-\u003epeer_pid()\n\nI guess/hope that mojo has a similar concept, the old chrome IPC did.\n\n\u003e  I\u0027m guessing we shouldn\u0027t trust the client to supply its PID (since the consumer might be trusting it to be correct).\n\nAgree",
+      "parentUuid": "52b9514a_f2296a4d",
+      "revId": "1505e97f44adc2afac5ccd9946779905b841e866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
