@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c433b7a0_92e40ac1",
+        "filename": "include/perfetto/base/string_view.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-06T00:12:48Z",
+      "side": 1,
+      "message": "Hmm makes it a bit less ergonomic though.  Even in chrome\u0027s base::StringPiece,  that has a strong disregard for implicit ctors, this ctor is implicit",
+      "parentUuid": "818c45ab_96e0a493",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "10ac6349c8d94521454fd9d675c00117ddfaf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "918f7f34_81d42ee1",
         "filename": "src/trace_processor/args_table.cc",
         "patchSetId": 28
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-05T15:08:27Z",
       "side": 1,
       "message": "You should not rely on StringViews being null terminated.",
+      "range": {
+        "startLine": 87,
+        "startChar": 54,
+        "endLine": 87,
+        "endChar": 61
+      },
+      "revId": "10ac6349c8d94521454fd9d675c00117ddfaf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1151e34d_34b45654",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-06T00:12:48Z",
+      "side": 1,
+      "message": "The bad news is that if that\u0027s the case, sqlite is awfully slow because it will copy the string all the time.\nDo you have any case where strings are not null-terminated?\nIf the aswer is yes, then my worry is: this will make perf slower.\nIf the answe is no, then my question is: why using stringview and not just const char* ?",
+      "parentUuid": "918f7f34_81d42ee1",
       "range": {
         "startLine": 87,
         "startChar": 54,
@@ -82,6 +130,30 @@
       "writtenOn": "2019-03-05T15:08:27Z",
       "side": 1,
       "message": "Maybe we should instead have:\n\nReportSqliteResult(sqlite3_context* ctx, base::StringView view) {\n  if (view.data() \u003d\u003d nullptr) {\n    sqlite3_result_null(ctx);\n  } else {\n    sqlite3_result_text(ctx, view.data(), view.size(), kSqliteStatic);\n  }\n}\n\nThat way you can avoid assuming the string views are null terminated at each call site.",
+      "range": {
+        "startLine": 351,
+        "startChar": 12,
+        "endLine": 351,
+        "endChar": 30
+      },
+      "revId": "10ac6349c8d94521454fd9d675c00117ddfaf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d36f6946_14baee4a",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-06T00:12:48Z",
+      "side": 1,
+      "message": "note that sqlite3_result_text(ctx, view.data(), view.size(), kSqliteStatic);\nimplies a copy and is waaaaay slower on a large scale.\n\nI don\u0027t know how yo uended up with StringView everywhere, but if you really need this it\u0027s worth an extra check here (size() \u003e 1 \u0026\u0026 data()[size-1] \u003d\u003d \u0027\\0\u0027) and have different paths for the case of non-null-terminated strings",
+      "parentUuid": "aabc2f5b_a398f73d",
       "range": {
         "startLine": 351,
         "startChar": 12,
@@ -174,6 +246,30 @@
       "writtenOn": "2019-03-05T15:08:27Z",
       "side": 1,
       "message": "Not sure about this, we end up with an unowned c-string with a corresponding StringView which\n*doesn\u0027t* include the null char in it\u0027s size but code that uses the StringView relies on it actually being null terminated under the hoods.\n\nOriginal Hello, world\n     str ^----------|\n strndup Hello, world\\0\n    view ^----------|",
+      "range": {
+        "startLine": 71,
+        "startChar": 56,
+        "endLine": 71,
+        "endChar": 66
+      },
+      "revId": "10ac6349c8d94521454fd9d675c00117ddfaf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7ec785b_2404ba46",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-06T00:12:48Z",
+      "side": 1,
+      "message": "Also remember that the pool is never freed really (or is freed in block).\nSo if you get here, I\u0027d consider having a linear pool for string where you just keep appending them (with null terminators) so they are all compact in memory\n\nIn theory something like a std::vector\u003cchar\u003e, but it can\u0027t be that because expansions will re-allocate and the pointers won\u0027t be stable.\n\nSo you need something like:\n\nstruct StringPoolBlock {\n  static constexpr size_t kPoolSize \u003d 1024*1024*4;\n  char pool[kPoolSize]\n  size_t used;\n}\n\nand then you have a std::forward_list\u003cStringPoolBlock\u003e... on top of the deque of const char* or StringViews",
+      "parentUuid": "a8d14c11_785278d4",
       "range": {
         "startLine": 71,
         "startChar": 56,
