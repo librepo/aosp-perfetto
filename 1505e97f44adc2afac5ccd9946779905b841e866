@@ -34,6 +34,24 @@
       "revId": "1505e97f44adc2afac5ccd9946779905b841e866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02fa9dc8_d8bfb63f",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-06T21:13:27Z",
+      "side": 1,
+      "message": "Yep I already implemented stuff in the tracing service on the Chrome side which binds the PID as the context of incoming Mojo calls (with the PID supplied by the service_manager), so similarly easy: https://chromium-review.googlesource.com/c/chromium/src/+/1481797",
+      "parentUuid": "7bb27645_ec8ca8a3",
+      "revId": "1505e97f44adc2afac5ccd9946779905b841e866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
