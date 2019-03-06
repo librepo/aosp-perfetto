@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb59737b_63b65575",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T17:27:26Z",
+      "side": 1,
+      "message": "fds[2] is also one past the end of the array.\n\nAny reason this code doesn\u0027t use the named enums? i.e. \nfds[kHandshakeMaps] || fds[kHandshakeMem]",
+      "range": {
+        "startLine": 545,
+        "startChar": 30,
+        "endLine": 545,
+        "endChar": 39
+      },
+      "revId": "5a0b1bbd9acfa7fbf5fc644ca3936f1293189d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f96c243_b9005281",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T17:27:26Z",
+      "side": 1,
+      "message": "should also use WeakPtr",
+      "range": {
+        "startLine": 624,
+        "startChar": 16,
+        "endLine": 624,
+        "endChar": 24
+      },
+      "revId": "5a0b1bbd9acfa7fbf5fc644ca3936f1293189d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af6ccbf_e41dc43a",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T17:27:26Z",
+      "side": 1,
+      "message": "(I meant this as a \"find a better name for SocketDelegate, so it\u0027s not ambiguous with the traced-facing socket\", fine to keep it as one for both the listener \u0026 the connected sockets.)",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "5a0b1bbd9acfa7fbf5fc644ca3936f1293189d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
