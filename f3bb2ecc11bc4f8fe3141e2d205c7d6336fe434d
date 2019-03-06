@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7124506_8abcfa2e",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-06T00:27:17Z",
+      "side": 1,
+      "message": "are you sure you didn\u0027t want round here?\n\nBe mindful that 1.000001 * 1e9 \u003d 1000000999.9999999",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "f3bb2ecc11bc4f8fe3141e2d205c7d6336fe434d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55145e1f_0b897da7",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-06T00:27:17Z",
+      "side": 1,
+      "message": "I woudlnt\u0027 be fancy with the \"micro\" UTF8, can have unexpected effects when copying into vim :D\n\nAlso I\u0027d add ns as well",
+      "revId": "f3bb2ecc11bc4f8fe3141e2d205c7d6336fe434d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b727179a_689e6f14",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-06T00:27:17Z",
+      "side": 1,
+      "message": "Math.round, but I\u0027d consider expressing the values in the array directly in ns",
+      "revId": "f3bb2ecc11bc4f8fe3141e2d205c7d6336fe434d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d7c6e32_850458e7",
+        "filename": "ui/src/common/time_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-06T00:27:17Z",
+      "side": 1,
+      "message": "try 0.000001 and 0.000003 ;)",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "f3bb2ecc11bc4f8fe3141e2d205c7d6336fe434d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
