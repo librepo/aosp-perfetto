@@ -201,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "5da59226_01c875c1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-06T18:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cfd31bb_9bfdb5d2",
+      "range": {
+        "startLine": 481,
+        "startChar": 56,
+        "endLine": 481,
+        "endChar": 59
+      },
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcb2fe5a_5b8b8e08",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 5
@@ -224,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "6b3aca2f_1eca6de1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-06T18:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcb2fe5a_5b8b8e08",
+      "range": {
+        "startLine": 488,
+        "startChar": 6,
+        "endLine": 488,
+        "endChar": 66
+      },
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdaf7fd6_0c0ed233",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 5
@@ -238,6 +286,24 @@
       "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f5ac33f_c84ba06a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-06T18:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdaf7fd6_0c0ed233",
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -311,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "2e250a2e_a4ef8bcd",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-06T18:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66b46593_8dd1b286",
+      "range": {
+        "startLine": 517,
+        "startChar": 34,
+        "endLine": 517,
+        "endChar": 35
+      },
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d48741c_50701b55",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 5
@@ -322,6 +412,30 @@
       "writtenOn": "2019-03-06T12:17:57Z",
       "side": 1,
       "message": "Reminder to remove this check if we require STARTED like Primiano suggested above.",
+      "range": {
+        "startLine": 525,
+        "startChar": 21,
+        "endLine": 525,
+        "endChar": 36
+      },
+      "revId": "fa10aef55312ef043e2a3580ff3d3185637a9797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1479fb51_a7071af1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-06T18:39:33Z",
+      "side": 1,
+      "message": "We require either STARTED or CONFIGURED, so this is still needed I think?",
+      "parentUuid": "0d48741c_50701b55",
       "range": {
         "startLine": 525,
         "startChar": 21,
