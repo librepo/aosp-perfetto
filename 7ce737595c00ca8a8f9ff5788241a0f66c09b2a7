@@ -138,6 +138,24 @@
     },
     {
       "key": {
+        "uuid": "ff55c1cf_4c773ebc",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-06T12:17:57Z",
+      "side": 1,
+      "message": "Alright, leaving this to a separate feature detection API sounds good to me. (Let\u0027s avoid reinventing the user agent string however :)",
+      "parentUuid": "bc051e93_b74147ec",
+      "revId": "7ce737595c00ca8a8f9ff5788241a0f66c09b2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca8ae6fe_d0c84476",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 4
@@ -291,6 +309,30 @@
       "side": 1,
       "message": "Oh, what eseckler@ referred to above is that Chrome already does send a subset of the list in the TraceConfig. It doesn\u0027t do any bookkeeping to keep a list of \"already sent PIDs\"; it will initially send the GPU PID + browser PID + any PIDs in the current frame tree to BeginTracing, then on any navigation commits it\u0027ll send browser PID + any PIDs in the *new* frame tree (and omit the GPU PID), and *then* when it gets notified that a new process associated with that frame tree is ready, it\u0027ll send a BeginTracing with *just* that single PID. So it\u0027s wholly structured to be additive (the DevTools part)\n\nMeaning that if we change the Perfetto side to reject any config changes that remove items from the producer_name_filter, we\u0027d then have to add some bookkeeping in the PerfettoTracingHandler.cc to keep track of PIDs we\u0027ve previously sent Perfetto so we can re-send them with any new config change. Which we could do but it does add a bit of complexity which I\u0027m not sure if is worth it for now?\n\nhttps://cs.chromium.org/chromium/src/content/browser/devtools/protocol/tracing_handler.cc?q\u003dTracingHandler::SetupProcessFilter\u0026sq\u003dpackage:chromium\u0026dr\u003dCSs\u0026l\u003d448",
       "parentUuid": "b16f4da2_4ffd962b",
+      "range": {
+        "startLine": 482,
+        "startChar": 60,
+        "endLine": 482,
+        "endChar": 72
+      },
+      "revId": "7ce737595c00ca8a8f9ff5788241a0f66c09b2a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f01cce9_7d47bf56",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-06T12:17:57Z",
+      "side": 1,
+      "message": "Ah, I see. Let\u0027s document the semantic then: you can only ever add new data sources and never remove existing ones.",
+      "parentUuid": "d104d09f_4b545fb0",
       "range": {
         "startLine": 482,
         "startChar": 60,
