@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52b9514a_f2296a4d",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-06T20:56:44Z",
+      "side": 1,
+      "message": "Would this be passed in the TracingService::ConnectProducer call? May be growing to the point where a \"ProducerConfig\" struct or something is needed.\n\nRandom question: is the PID currently available on the host side of the IPC layer? I\u0027m guessing we shouldn\u0027t trust the client to supply its PID (since the consumer might be trusting it to be correct).",
+      "revId": "1505e97f44adc2afac5ccd9946779905b841e866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
