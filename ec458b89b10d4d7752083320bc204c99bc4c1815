@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "57b0921a_45bf0943",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-06T15:01:26Z",
+      "side": 1,
+      "message": "As discussed, perhaps another alternative would be to offload the complexity of the left join cursor to the table state reader emitting phantom (null) spans for the gaps of a partition. Not sure how much better it would be - but it would eliminate the cursor edge cases",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 48
+      },
+      "revId": "ec458b89b10d4d7752083320bc204c99bc4c1815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0165e183_91ae52ba",
         "filename": "src/trace_processor/span_join_operator_table.cc",
         "patchSetId": 9
@@ -91,6 +114,30 @@
       "revId": "ec458b89b10d4d7752083320bc204c99bc4c1815",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d090b5e_e4dc91e2",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-06T15:01:26Z",
+      "side": 1,
+      "message": "Thanks for the discussion, I had misunderstood",
+      "parentUuid": "a0a5f33c_38a7a661",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 51
+      },
+      "revId": "ec458b89b10d4d7752083320bc204c99bc4c1815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
