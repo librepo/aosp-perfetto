@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8076bf7_ab79c1b5",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "optional: I don\u0027t really see this tying into the rest of the cl, do we actually want to clobber the errno? I also don\u0027t see us Plogging it.",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 18
+      },
+      "revId": "3ab77e18db2cb334ff9c9c741c70e8b6501c3302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c368237_d9f5f049",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "nit: should we just call this |producer_| or similar? Implementation lines such as:\ndelegate_-\u003ePostSocketDisconnected(ds_id, self-\u003epeer_pid());\nlook more opaque than they have to be. And I don\u0027t think we have any other delegates planned, besides possibly testing fakes?",
+      "range": {
+        "startLine": 177,
+        "startChar": 12,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "3ab77e18db2cb334ff9c9c741c70e8b6501c3302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -425,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "28659264_58da0592",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "Sorry, I slightly confused myself with Producer.OnDisconnect vs EventListener.OnDisconnect. Disregard the above wording, let me try again:\n\nThe HeapprofdProducer itself has an implied socket (to the traced), as well as some callbacks pertaining to that connection (OnConnect / OnDisconnect). What I meant to say is that we want to rename SocketDelegate s.t. it\u0027s clearer that it handles the [optional listening sock for clients + connected client socks], and is unrelated to the Producer-traced connection callbacks.\n\n(in other words, I find the word \"socket\" by itself to be abmiguous within the HeapprofdProducer).",
+      "parentUuid": "df07b04f_a79c295f",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e79d3295_c80a6c88",
         "filename": "src/profiling/memory/heapprofd_producer.h",
         "patchSetId": 10
@@ -742,6 +766,30 @@
       "side": 1,
       "message": "Well, it still works, because it\u0027s all zeroed. But yes, 3 is better.",
       "parentUuid": "c0af2ef2_7199253a",
+      "range": {
+        "startLine": 50,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "a61796d0759530eadc909bd2c2df22565d3996b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49129e17_0c5e8679",
+        "filename": "src/profiling/memory/wire_protocol.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "Yeah, was fine in practice, but the l76 comment was misleading as a result.",
+      "parentUuid": "bdc0a3a3_dea6a1fa",
       "range": {
         "startLine": 50,
         "startChar": 22,

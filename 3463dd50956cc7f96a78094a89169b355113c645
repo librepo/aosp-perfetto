@@ -190,6 +190,167 @@
     },
     {
       "key": {
+        "uuid": "10efe825_fbfc5a49",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "nit: this \"if\" is now implicitly related to kHandshakeSize. Add a static assert s.t. we don\u0027t forget, should this ever change? (not worth turning this into a loop).",
+      "range": {
+        "startLine": 552,
+        "startChar": 30,
+        "endLine": 552,
+        "endChar": 31
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec95c7f_cddf4b9e",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "Could you please add a todo for us to take a closer look on how to make sure heapprofd doesn\u0027t get stuck on unixsocket operations (such as this send).",
+      "range": {
+        "startLine": 554,
+        "startChar": 10,
+        "endLine": 554,
+        "endChar": 14
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8061e3bb_7234e405",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "Does this also need to respect ds.config.all? (or should we drop support for it entirely?).",
+      "range": {
+        "startLine": 583,
+        "startChar": 50,
+        "endLine": 583,
+        "endChar": 73
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ff2fb30_5cb3f711",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "|process| argument already has a pid (possibly parsed from the flag in forked case), if we rely on peer_pid of the socket, it\u0027s worth checking that they match (and then we can use them interchangeably).",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 44
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67e308cd_39f1e9d7",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "here and elsewhere: as mentioned f2f, please apply WeakPtr treatment (at least for Restart()).",
+      "range": {
+        "startLine": 630,
+        "startChar": 24,
+        "endLine": 630,
+        "endChar": 25
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8eb82f6_648c1105",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "(1) Both here and in AllocRecord, need to free the heap.\n\n(2) Please add a todo for avoiding leaks even when interleaving with Reset().",
+      "range": {
+        "startLine": 636,
+        "startChar": 14,
+        "endLine": 636,
+        "endChar": 26
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf12b317_79e99586",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "nit: worth a dfatal?",
+      "range": {
+        "startLine": 689,
+        "startChar": 4,
+        "endLine": 689,
+        "endChar": 10
+      },
+      "revId": "3463dd50956cc7f96a78094a89169b355113c645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c2a2de9_4ed9428f",
         "filename": "src/profiling/memory/heapprofd_producer.h",
         "patchSetId": 11

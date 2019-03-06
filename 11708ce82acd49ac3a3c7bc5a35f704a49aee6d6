@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eea2ad5_5721a03b",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "not for this cl, but does it make sense to re-read the shmem here? In case we didn\u0027t consume all the messages in the ring buffer since the last OnDataAvailable?",
+      "range": {
+        "startLine": 235,
+        "startChar": 22,
+        "endLine": 235,
+        "endChar": 34
+      },
+      "revId": "11708ce82acd49ac3a3c7bc5a35f704a49aee6d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f30f8ad_0060f8a3",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "We should probably be using the timeout mode on the spinlock acquisition when doing these reads (if the client gets stuck holding the lock, we\u0027ll indefinitely spin an unwinder worker). For this cl, a TODO will suffice.",
+      "range": {
+        "startLine": 259,
+        "startChar": 16,
+        "endLine": 259,
+        "endChar": 25
+      },
+      "revId": "11708ce82acd49ac3a3c7bc5a35f704a49aee6d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab508b59_e094bdf2",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "Tangent: a bit odd that we have a bool-returning method where we don\u0027t check the return value. But I can see that it\u0027s not actionable atm.",
+      "range": {
+        "startLine": 284,
+        "startChar": 4,
+        "endLine": 284,
+        "endChar": 12
+      },
+      "revId": "11708ce82acd49ac3a3c7bc5a35f704a49aee6d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b30b2e5d_32cd7c47",
+        "filename": "src/profiling/memory/wire_protocol.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-06T16:48:13Z",
+      "side": 1,
+      "message": "it\u0027s worth (d)logging the cause, since this returning false will cause a full client shutdown.",
+      "range": {
+        "startLine": 85,
+        "startChar": 6,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "11708ce82acd49ac3a3c7bc5a35f704a49aee6d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
