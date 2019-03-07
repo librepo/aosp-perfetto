@@ -1,0 +1,358 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff1e282e_a82913f7",
+        "filename": "src/trace_processor/counter_definitions_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "can we just call it \"counter_id\" ? definition_row imho is very generic.\nAlso never been a huge fan of a column that is named \"row\"",
+      "range": {
+        "startLine": 43,
+        "startChar": 29,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36fae170_8fc947c4",
+        "filename": "src/trace_processor/counter_definitions_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "shouldn\u0027t the primary key be just counter_id?",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "878e89f8_aeaba7cb",
+        "filename": "src/trace_processor/counter_definitions_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "isn\u0027t more readable to say omit \u003d ... \u003d\u003d  id || ... \u003d\u003d ref ?",
+      "range": {
+        "startLine": 65,
+        "startChar": 36,
+        "endLine": 66,
+        "endChar": 71
+      },
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6b4fdb_97087cc1",
+        "filename": "src/trace_processor/counter_definitions_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "isn\u0027t it also 1 if you query by counter_id equality?",
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fc1b6de_da1d3c34",
+        "filename": "src/trace_processor/counter_definitions_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "do we have a plan to get rid of this?",
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61763634_9b1daeee",
+        "filename": "src/trace_processor/counter_values_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "counter_id",
+      "range": {
+        "startLine": 34,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a54011f5_432c1e0c",
+        "filename": "src/trace_processor/counter_values_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "isn\u0027t |id| the primary key?",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40716f0a_3640c5ec",
+        "filename": "src/trace_processor/counter_values_table.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "comments plz",
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5f9a17_06fb3945",
+        "filename": "src/trace_processor/instants_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "this seems a bit of a hack? fine for now but add a todo to cleanup?",
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b446fb2_bb93fcc3",
+        "filename": "src/trace_processor/storage_columns.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "+static constexpr.\ns/lowest/min/ (they are the same, unless floating point)-.\nAlso I\u0027d define them in BoundsFilter cause you use them onlyu there, I think",
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc1b2fa5_e0fba446",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be a uint64_t ?",
+      "range": {
+        "startLine": 346,
+        "startChar": 6,
+        "endLine": 346,
+        "endChar": 10
+      },
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1913a809_4bae3aea",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "Add a TODO mentioning this is a perf bottleneck.\nPart of me thinks we can do something clever there.",
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "885cee7d_b52faf4c",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "just size()",
+      "range": {
+        "startLine": 358,
+        "startChar": 13,
+        "endLine": 358,
+        "endChar": 29
+      },
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1181b8_ec1370d4",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "Having have base::Hash and then a locally aliased Hash to uint64_t is evil :P\nI\u0027d just use uint64_t directly. Or define a base::Hash::digest_type  (but then it\u0027s a long name)",
+      "range": {
+        "startLine": 369,
+        "startChar": 10,
+        "endLine": 369,
+        "endChar": 14
+      },
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "472f5ff6_3999410f",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "counter_ids_",
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "081519db_7149042a",
+        "filename": "test/trace_processor/counters_group_by_freq.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "nit 2019",
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a95f81_d973453e",
+        "filename": "test/trace_processor/counters_order_ref.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "nit 2019",
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3295b33d_4862e887",
+        "filename": "test/trace_processor/counters_where_cpu.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T11:14:01Z",
+      "side": 1,
+      "message": "nit 2019",
+      "revId": "9991eb1fd59efbf89e0508f544e2c8eab9d68709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
