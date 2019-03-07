@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2688064d_43eeea67",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T14:14:04Z",
+      "side": 1,
+      "message": "Specify if this affects only module name (liblah.so) or also symbol name (e.g. namespace::DoWork())",
+      "revId": "799a6fa44ba38d5e3654e7ef39423ed8abc710ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93bdd1bc_095ea7e2",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T14:14:04Z",
+      "side": 1,
+      "message": "Maybe label them as \"FILTERED\" or similar for debugging?",
+      "revId": "799a6fa44ba38d5e3654e7ef39423ed8abc710ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
