@@ -46,6 +46,30 @@
       "revId": "24712181b087a6da0f869e065c82070157c75e25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65dd400e_472e90ea",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-07T14:00:23Z",
+      "side": 1,
+      "message": "sizeof is correct here. We need number of bytes not elements.",
+      "parentUuid": "459c6916_60772673",
+      "range": {
+        "startLine": 256,
+        "startChar": 26,
+        "endLine": 256,
+        "endChar": 32
+      },
+      "revId": "24712181b087a6da0f869e065c82070157c75e25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
