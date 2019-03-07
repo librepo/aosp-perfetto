@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "593d5339_4e45b558",
+        "filename": "src/trace_processor/sqlite3_str_split.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T21:59:02Z",
+      "side": 1,
+      "message": "crashing the trace processor if one screws up the syntax seems excessive, can we sqlite3_result_error instead?",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "c1be08079dc2adbd292ce350d0e1d3624ed3ab76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a7f2c0d_5a8caf63",
+        "filename": "src/trace_processor/sqlite3_str_split.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T21:59:02Z",
+      "side": 1,
+      "message": "nit: here and below: either you \\n all of them or keep the if blocks all compact",
+      "revId": "c1be08079dc2adbd292ce350d0e1d3624ed3ab76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ff0084f_b426fab8",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T21:59:02Z",
+      "side": 1,
+      "message": "can we have everything under here? Not sure there is a good reason to keep some stuff under ::perfetto::trace_processor::(anonymous namespace) and something else under ::(anonymous namespace)",
+      "revId": "c1be08079dc2adbd292ce350d0e1d3624ed3ab76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
