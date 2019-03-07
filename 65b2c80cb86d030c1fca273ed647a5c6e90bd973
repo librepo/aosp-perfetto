@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bdd2795_4d9c792e",
+        "filename": "src/traced/service/lazy_producers.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T09:29:50Z",
+      "side": 1,
+      "message": "c\u0027mon this is a bit overkill.We\u0027ll have 2 props ... 10 at best.\nCan this be just a :\n\n\nstruct ProducerProp {\n  const char* producer_name;\n  const char* property_name;\n};\n\nstd::array\u003cProducerProp, 2\u003e arr{{{\"android.heapprofd\",\"persist.heapprofd.enable\"}}};\n\n\nAbout prop-name, maybe we should have a non-persist property (let\u0027s do if in another CL), it\u0027s a bit contra-intuitive that a dynamically spawned service goes via a persist property.",
+      "revId": "65b2c80cb86d030c1fca273ed647a5c6e90bd973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
