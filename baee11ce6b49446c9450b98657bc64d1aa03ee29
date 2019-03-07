@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45183f01_2446a9f8",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T13:09:14Z",
+      "side": 1,
+      "message": "honestly this isn\u0027t worth checking IMO.\nIf a producer sets that flag it\u0027s bad for them, but won\u0027t cause side effects to others.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "baee11ce6b49446c9450b98657bc64d1aa03ee29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbf8ac1a_9dd90679",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T13:09:14Z",
+      "side": 1,
+      "message": "should we *previous_packet_on_sequence_dropped \u003d false just in case of early returns?",
+      "revId": "baee11ce6b49446c9450b98657bc64d1aa03ee29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9051e80_baac7304",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T13:09:14Z",
+      "side": 1,
+      "message": "can we set only if(previous_packet_dropped)? it will save a couple of bytes in 99% of the cases",
+      "revId": "baee11ce6b49446c9450b98657bc64d1aa03ee29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
