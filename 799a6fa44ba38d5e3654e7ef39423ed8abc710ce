@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "bb0f5269_f4313097",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-07T18:30:08Z",
+      "side": 1,
+      "message": "\"functions\" is what mislead me, cause I first read \"function names\" so I thought \"this is about function name filtering\" but then I read mappings.\nRe-reading carefully after your comment makes me realize what you really intended.\nI\u0027d probably jusr say \"emit empty frames\" for mappings starting with this prefix.\nanyhow not a huge deal anyways, not worth another patchset",
+      "parentUuid": "c543f866_c2ef1eb1",
+      "revId": "799a6fa44ba38d5e3654e7ef39423ed8abc710ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93bdd1bc_095ea7e2",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 3
