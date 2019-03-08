@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5523b1ef_5105a17c",
+        "filename": "include/perfetto/base/scoped_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-08T23:16:45Z",
+      "side": 1,
+      "message": "are you sure that this is a property of the compiler?\nI think this is an issue with the DDK which is unrelated from the compiler.\nAFAICT this code works on (chrome builds of) windows with clang.\nMaybe make it if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) \u0026\u0026 !PERFETTO_BUILDFLAG(PERFETTO_COMPILER_GCC) if needed?",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "4bffd591ba67c10144541746bf7f63ba28eb31c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
