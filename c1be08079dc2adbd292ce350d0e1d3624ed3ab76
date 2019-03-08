@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bbbaf491_70ed8ab4",
+        "filename": "src/trace_processor/sqlite3_str_split.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-08T13:26:44Z",
+      "side": 1,
+      "message": "This should indicate an internal failure. We already specify the expected number of args in init, so we should never be dispatched such a call. E.g.:\n\u003e SELECT STR_SPLIT(\u0027ABC\u0027);\ntrace_processor_shell.cc SQLite error: wrong number of arguments to function STR_SPLIT()\n\n\nAs a matter of fact, changed to a DCHECK to avoid the check penalty.",
+      "parentUuid": "593d5339_4e45b558",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "c1be08079dc2adbd292ce350d0e1d3624ed3ab76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a7f2c0d_5a8caf63",
         "filename": "src/trace_processor/sqlite3_str_split.cc",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "e78690f0_5f6109bd",
+        "filename": "src/trace_processor/sqlite3_str_split.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-08T13:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a7f2c0d_5a8caf63",
+      "revId": "c1be08079dc2adbd292ce350d0e1d3624ed3ab76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ff0084f_b426fab8",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "c1be08079dc2adbd292ce350d0e1d3624ed3ab76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c98470_4c36de03",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-08T13:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ff0084f_b426fab8",
+      "revId": "c1be08079dc2adbd292ce350d0e1d3624ed3ab76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
