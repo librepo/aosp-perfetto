@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5d8bf29_27dc81a7",
+        "filename": "docs/heapprofd.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-08T16:26:07Z",
+      "side": 1,
+      "message": "opinion/nit: \"snapshot of the heap\" implies (to me) that it gives a view of all the allocations at a given point in time, while heapprofd only tracks changes within a given time frame. Would you agree?\n\nI gave a shot at wording this myself, but I\u0027m not necessarily suggesting it\u0027s better (feel free to keep as is):\n\n\"\"\"\nHeapprofd is a tool that tracks native heap allocations \u0026 deallocations of an Android process within a given time period. The resulting profile can be used to attribute memory usage to particular function callstacks, supporting a mix of both native and java code. The tool should be useful to Android platform developers, and app developers investigating memory issues.\n\nOn debug Android builds, you can profile all apps and most system services. On \"user\" builds, you can only use it on apps with the debuggable or profileable manifest flag.\n\"\"\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "a7ee5fd977bcf486c160750eb3219cf891572ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
