@@ -22,6 +22,30 @@
       "revId": "4bffd591ba67c10144541746bf7f63ba28eb31c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f42c727_ec52ad23",
+        "filename": "include/perfetto/base/scoped_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-03-09T00:25:13Z",
+      "side": 1,
+      "message": "Indeed. Further research shows this header is part of the Windows SDK and MinGW\u0027s version of the SDK just doesn\u0027t have it, probably because the functions are covered by unistd.h. I have updated the compiler macros to detect clang and gcc as well (clang likes to pretend it\u0027s gcc, so it headbutted it\u0027s way in here).",
+      "parentUuid": "5523b1ef_5105a17c",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "4bffd591ba67c10144541746bf7f63ba28eb31c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
