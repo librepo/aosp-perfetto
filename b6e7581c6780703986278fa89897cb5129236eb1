@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb17d465_b3a2c73c",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-11T23:36:40Z",
+      "side": 1,
+      "message": "I think we can avoid recomputing this all the time - this is !kMixedPartitioning? If we want to avoid going through ptr indirections we could make it a member of the cursor",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 71
+      },
+      "revId": "b6e7581c6780703986278fa89897cb5129236eb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2d35100_480a2ff1",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-11T23:36:40Z",
+      "side": 1,
+      "message": "Change to do {} while (!IsOverlappingSpan()) ?",
+      "range": {
+        "startLine": 335,
+        "startChar": 1,
+        "endLine": 337,
+        "endChar": 3
+      },
+      "revId": "b6e7581c6780703986278fa89897cb5129236eb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c58ac904_1846825d",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-11T23:36:40Z",
+      "side": 1,
+      "message": "place this after the check for SQLITE_ROW as it\u0027s the common case?",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 5
+      },
+      "revId": "b6e7581c6780703986278fa89897cb5129236eb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
