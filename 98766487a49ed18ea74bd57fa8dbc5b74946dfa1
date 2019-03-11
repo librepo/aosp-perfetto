@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b32efa48_69beffc3",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-11T18:04:42Z",
+      "side": 1,
+      "message": "At this point you could almost make this one static (and public for testing) and pass everything in (you would have to pass data_source_instance_id, metadata, and delegate_ I guess) that way you could avoid constructing shmem, sock and client_data at all.",
+      "range": {
+        "startLine": 274,
+        "startChar": 22,
+        "endLine": 274,
+        "endChar": 34
+      },
+      "revId": "98766487a49ed18ea74bd57fa8dbc5b74946dfa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
