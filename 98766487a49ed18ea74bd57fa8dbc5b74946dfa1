@@ -22,6 +22,30 @@
       "revId": "98766487a49ed18ea74bd57fa8dbc5b74946dfa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d2aae2_b20546fe",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-11T19:09:51Z",
+      "side": 1,
+      "message": "Good point, I got too hung up on preserving ClientData as an argument. It\u0027s much clearer to pass only the necessary subset of fields directly to HandleBuffer.\n\nNot making it static just yet as the construction of UnwindingWorker (\u0026 test task runner) should be cheap, and it then looks closer to the other HandleX methods.",
+      "parentUuid": "b32efa48_69beffc3",
+      "range": {
+        "startLine": 274,
+        "startChar": 22,
+        "endLine": 274,
+        "endChar": 34
+      },
+      "revId": "98766487a49ed18ea74bd57fa8dbc5b74946dfa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
