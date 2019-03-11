@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "944be914_16d2aebb",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-11T23:51:27Z",
+      "side": 1,
+      "message": "Done. This is only needed in the Eof case so the cost should be minimal.",
+      "parentUuid": "eb17d465_b3a2c73c",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 71
+      },
+      "revId": "b6e7581c6780703986278fa89897cb5129236eb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2d35100_480a2ff1",
         "filename": "src/trace_processor/span_join_operator_table.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4b507386_e56e3ccf",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-11T23:51:27Z",
+      "side": 1,
+      "message": "Sadly can\u0027t do that because all the continues in the loop will cause IsOverlappingSpan to be evaluated [1] which would be a) wasteful b) incorrect in a lot of the cases (e.g. when Eof).\n\n[1] https://en.cppreference.com/w/cpp/language/continue",
+      "parentUuid": "f2d35100_480a2ff1",
+      "range": {
+        "startLine": 335,
+        "startChar": 1,
+        "endLine": 337,
+        "endChar": 3
+      },
+      "revId": "b6e7581c6780703986278fa89897cb5129236eb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c58ac904_1846825d",
         "filename": "src/trace_processor/span_join_operator_table.cc",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "b6e7581c6780703986278fa89897cb5129236eb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d6c973_9124bb62",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-11T23:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c58ac904_1846825d",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 5
+      },
+      "revId": "b6e7581c6780703986278fa89897cb5129236eb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
