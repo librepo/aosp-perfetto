@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "832a5c2d_cd511021",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-11T11:28:02Z",
+      "side": 1,
+      "message": "nit: Should we this into an enum bitmask here at the service level since we\u0027re going to add a handful of more categories here soon anyway?",
+      "range": {
+        "startLine": 197,
+        "startChar": 17,
+        "endLine": 197,
+        "endChar": 30
+      },
+      "revId": "a77b60536dd86c73185c64d48e248f139f3f5ce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b40bdec3_21635c95",
+        "filename": "protos/perfetto/common/observable_events.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-11T11:28:02Z",
+      "side": 1,
+      "message": "\"Note that not all data sources may support these notifications.\"",
+      "revId": "a77b60536dd86c73185c64d48e248f139f3f5ce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e86b795_06b13a52",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-11T11:28:02Z",
+      "side": 1,
+      "message": "nit: We don\u0027t need to change anything here when we extend this, right? I\u0027d leave this out since you already have this TODO elsewhere.",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 99,
+        "endChar": 9
+      },
+      "revId": "a77b60536dd86c73185c64d48e248f139f3f5ce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "200f75e7_9bebeef9",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-11T11:28:02Z",
+      "side": 1,
+      "message": "nit: You can still remove individual event categories by sending a request with just the remaining bits enabled, right?",
+      "range": {
+        "startLine": 208,
+        "startChar": 30,
+        "endLine": 208,
+        "endChar": 35
+      },
+      "revId": "a77b60536dd86c73185c64d48e248f139f3f5ce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c235794_a8852353",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-11T11:28:02Z",
+      "side": 1,
+      "message": "Mega bikeshed, but \"observable event\" and \"observed event\" are slightly incongruous: the event hasn\u0027t been \"observed\" before the client has seen it, and it turns back to an \"observable\" event when we send it to the client. Should we just call them \"observable\" events thoughout?",
+      "range": {
+        "startLine": 192,
+        "startChar": 22,
+        "endLine": 192,
+        "endChar": 39
+      },
+      "revId": "a77b60536dd86c73185c64d48e248f139f3f5ce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f72a4332_2c56c1df",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-11T11:28:02Z",
+      "side": 1,
+      "message": "Is it setup as in \"has been set up\" or setup as in \"in the process of being set up\"? Would something like IDLE work instead?",
+      "range": {
+        "startLine": 304,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 11
+      },
+      "revId": "a77b60536dd86c73185c64d48e248f139f3f5ce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c59693e_4bfab279",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-11T11:28:02Z",
+      "side": 1,
+      "message": "When does the service generate empty events? Could we avoid doing that there?",
+      "range": {
+        "startLine": 320,
+        "startChar": 32,
+        "endLine": 320,
+        "endChar": 54
+      },
+      "revId": "a77b60536dd86c73185c64d48e248f139f3f5ce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
