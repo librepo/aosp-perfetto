@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51abd59f_7b7402d3",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-12T14:08:45Z",
+      "side": 1,
+      "message": "I am wondering if we can simplify this even more.\n\nGiven that we now have the concept of emit_shadow_slices, can we totally hide all details inside the Query by leveraging StepToPartition and looking ahead by 1?\n\nEssentially I\u0027d expect a query with emit shadow slices containing tuples:\n(ts: 10, dur:100, partition: 123, data1...)\n(ts : 500, dur: 10, partition: 123, data2...)\n(EOF)\n\nto emit:\n(ts: 0, dur: 10, partition: 123, null)\n(ts: 10, dur: 100, partition:123, data1...)\n(ts: 110, dur: 390, partition, 123, null)\n(ts: 500, dur: 10, partition: 123, data2)\n(ts: 510, dur: int_max - 510, null)\n(EOF)\n\nWhen being called with StepToPartition that differs from the last target partition we reset to 0.\n\nThat way we can avoid cursor changes - is there something I\u0027m missing?",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 29
+      },
+      "revId": "9545d90e51b13025cab9dcd91e0f16ffc0359f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ed3c180_a4d2f2c6",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-12T14:08:45Z",
+      "side": 1,
+      "message": "Do we need this check?",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 320,
+        "endChar": 45
+      },
+      "revId": "9545d90e51b13025cab9dcd91e0f16ffc0359f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb2795e2_5e13af9f",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-12T14:08:45Z",
+      "side": 1,
+      "message": "Why does this invariant hold? Could you add some comments documenting the overall execution?",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 72
+      },
+      "revId": "9545d90e51b13025cab9dcd91e0f16ffc0359f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0452668_647c414c",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-12T14:08:45Z",
+      "side": 1,
+      "message": "reference?",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 20
+      },
+      "revId": "9545d90e51b13025cab9dcd91e0f16ffc0359f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
