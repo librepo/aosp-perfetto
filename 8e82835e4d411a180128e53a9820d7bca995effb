@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac342fb3_10a53b30",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2019-03-12T18:40:02Z",
+      "side": 1,
+      "message": "Is this something that is machine specific for app specific..\neg if i run the 32bit app on a 64bit device what size should it use?",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "8e82835e4d411a180128e53a9820d7bca995effb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
