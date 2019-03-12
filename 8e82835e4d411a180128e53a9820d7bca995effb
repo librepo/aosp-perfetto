@@ -46,6 +46,30 @@
       "revId": "8e82835e4d411a180128e53a9820d7bca995effb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a30624ee_a217fa6e",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-12T22:26:34Z",
+      "side": 1,
+      "message": "This, I think, it\u0027s always 8 (unless I screwed up something, didn\u0027t check 32 bit).\nIn any case all this ftrace stuff is always dependent on the bitness of the kernel, not the biness of the userspace.\n\n\n\u003e Also what version should the \"armv8l\" use?\n\nI think you won\u0027t see armv8l  but \"aarch64\". Armv8 is the hw architecture, aarch64 is the instruction set mode you run. You can run arm or aarch64 on an armv8.\nAFAIK:\nuname() should always return either arm or aarch64\ncat /proc/cpuinfo will instead say armv8, armv7 etc",
+      "parentUuid": "7c696270_8759e1f6",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "8e82835e4d411a180128e53a9820d7bca995effb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
