@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b02f02a2_f19c2146",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-12T22:21:22Z",
+      "side": 1,
+      "message": "TTR it\u0027s good enough for me. The other task runner implementation (AndroidTaskRunner) is very niche.",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afc8ebb9_7b11aa40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-12T22:21:22Z",
+      "side": 1,
+      "message": "base seems fine, at the end this is self contained and doesn\u0027t introduce new deps. Seems also general enough.",
+      "range": {
+        "startLine": 19,
+        "startChar": 24,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42022425_6b0a9d89",
+        "filename": "include/perfetto/base/thread_task_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-12T22:21:22Z",
+      "side": 1,
+      "message": "This is not really a handle. I\u0027d say here:\nA TaskRunner backed by a dedicated thread.",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acbf727e_b42b0ada",
+        "filename": "include/perfetto/base/thread_task_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-12T22:21:22Z",
+      "side": 1,
+      "message": "I\u0027d just go for get(), the thing that you get is quite obvious given the name (ThreadTaskRunner()).\nAlso twinking more wouln\u0027t be opposed to an operator-\u003e, but I leave this up to you",
+      "range": {
+        "startLine": 55,
+        "startChar": 18,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b00f4e6_e06b7c04",
+        "filename": "include/perfetto/base/thread_task_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-12T22:21:22Z",
+      "side": 1,
+      "message": "minor nit, but we called this task_runner_ everywhere else, let\u0027s be consistent",
+      "range": {
+        "startLine": 62,
+        "startChar": 18,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6051ef42_6587d692",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-12T22:21:22Z",
+      "side": 1,
+      "message": "I\u0027d do this in a task posted in the task runner.\nBefore Run() the UnixTaskRunner is not fully initialized. I think right now might still work, but in future (or maybe even now?) you can have some weird races  in terms of the caller thread seeing a task runner that is not fully initialized, depending on how soon it reaches into that.\n\n\nWhat I\u0027d do here is:\n\n1. Make RunTaskThread take an initializer std::function, like: RunTaskThread(std::function\u003cvoid(void)\u003e initializer)\n2. PostTask the initializer, so the body here becomes\n   UnixTaskRunner task_runner\n   task_runner.PostTask(initializer);\n   task_runner.Run();\n\nThis would make me a bit more comfortable\n\n3. Bind the lock and cv pointers into the std::function that you pass from the ctor.",
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd48461a_9daad643",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-12T22:21:22Z",
+      "side": 1,
+      "message": "I\u0027d put a bool quit_request_ (set to true in the dtor) and CHECK it here to ensure we never end up accidentally quitting the task runner from the outside (i.e. via TTR-\u003etask_runner()-\u003eQuit()).\nCan\u0027t rule out it might happen without us realizing, and would be a hard to debug UAF. If that happens I prefer a strong and clear signal rather than a UAF which might or might not crash with an obscure message.",
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b12a822_88ff8052",
+        "filename": "src/base/thread_task_runner_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-12T22:21:22Z",
+      "side": 1,
+      "message": "there we go, for instance this statement itself is racy, because RunsTasksOnCurrentThread depends on created_thread_id_ which is initialized only during Run(). One extra argument for moving the signalling within a task after the Run()",
+      "range": {
+        "startLine": 43,
+        "startChar": 37,
+        "endLine": 43,
+        "endChar": 61
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60be1ac3_12e45213",
+        "filename": "src/base/thread_task_runner_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-12T22:21:22Z",
+      "side": 1,
+      "message": "nice",
+      "range": {
+        "startLine": 113,
+        "startChar": 29,
+        "endLine": 113,
+        "endChar": 64
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "334b3f53_b284c000",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-12T22:21:22Z",
+      "side": 1,
+      "message": "THis seems a bit spammy if it\u0027s expected. Should it be a dlog?",
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
