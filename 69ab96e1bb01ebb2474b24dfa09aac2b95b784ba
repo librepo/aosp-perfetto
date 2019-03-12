@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bde5b73_67ae834c",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-12T17:50:31Z",
+      "side": 0,
+      "message": "For clarity keep this but commented /* !defn_-\u003e.. */",
+      "range": {
+        "startLine": 454,
+        "startChar": 13,
+        "endLine": 454,
+        "endChar": 40
+      },
+      "revId": "69ab96e1bb01ebb2474b24dfa09aac2b95b784ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
