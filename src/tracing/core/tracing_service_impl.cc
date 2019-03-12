@@ -809,6 +809,10 @@ void TracingServiceImpl::ActivateTriggers(
           // shouldn't destroy this task now.
           tracing_session->config.set_duration_ms(
               trigger->finalize_trace_delay_ms());
+          PERFETTO_DLOG("Triggering TracingSession %" PRIu64
+                        " with duration of %" PRIu32 "ms",
+                        iter->second.session,
+                        trigger->finalize_trace_delay_ms());
           StartTracing(iter->second.session);
           break;
         case TraceConfig::TriggerConfig::UNSPECIFIED:
@@ -2183,6 +2187,11 @@ SharedMemory* TracingServiceImpl::ProducerEndpointImpl::shared_memory() const {
 size_t TracingServiceImpl::ProducerEndpointImpl::shared_buffer_page_size_kb()
     const {
   return shared_buffer_page_size_kb_;
+}
+
+void TracingServiceImpl::ProducerEndpointImpl::ActivateTriggers(
+    const ActivateTriggersRequest& triggers) {
+  service_->ActivateTriggers(id_, triggers);
 }
 
 void TracingServiceImpl::ProducerEndpointImpl::StopDataSource(
