@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "888a5586_4a4fe397",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-13T18:59:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b02f02a2_f19c2146",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afc8ebb9_7b11aa40",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b95a82e_e37409cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-13T18:59:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "afc8ebb9_7b11aa40",
+      "range": {
+        "startLine": 19,
+        "startChar": 24,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "eef239f4_c98455b8",
+        "filename": "include/perfetto/base/thread_task_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-13T18:59:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42022425_6b0a9d89",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acbf727e_b42b0ada",
         "filename": "include/perfetto/base/thread_task_runner.h",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99676cb4_a5f1bf08",
+        "filename": "include/perfetto/base/thread_task_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-13T18:59:58Z",
+      "side": 1,
+      "message": "get() -\u003e done.\n\nI don\u0027t like the idea of implementing \"operator-\u003e\", it\u0027ll make it easier to forget that this is not a normal task runner pointer (and I think they differ significantly enough - e.g. one owns, the other doesn\u0027t - to ask for explicit dereferencing).",
+      "parentUuid": "acbf727e_b42b0ada",
+      "range": {
+        "startLine": 55,
+        "startChar": 18,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4963d067_837471fd",
+        "filename": "include/perfetto/base/thread_task_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-13T18:59:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b00f4e6_e06b7c04",
+      "range": {
+        "startLine": 62,
+        "startChar": 18,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6051ef42_6587d692",
         "filename": "src/base/thread_task_runner.cc",
         "patchSetId": 4
@@ -134,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "44bc6a68_68644a0a",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-13T18:59:58Z",
+      "side": 1,
+      "message": "Good point, it\u0027s more correct if the runner is truly active by the time we return from the constructor.\n\nDone, but with a slightly different code structure.",
+      "parentUuid": "6051ef42_6587d692",
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd48461a_9daad643",
         "filename": "src/base/thread_task_runner.cc",
         "patchSetId": 4
@@ -145,6 +283,24 @@
       "writtenOn": "2019-03-12T22:21:22Z",
       "side": 1,
       "message": "I\u0027d put a bool quit_request_ (set to true in the dtor) and CHECK it here to ensure we never end up accidentally quitting the task runner from the outside (i.e. via TTR-\u003etask_runner()-\u003eQuit()).\nCan\u0027t rule out it might happen without us realizing, and would be a hard to debug UAF. If that happens I prefer a strong and clear signal rather than a UAF which might or might not crash with an obscure message.",
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46aaabd4_3e03d63d",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-13T18:59:58Z",
+      "side": 1,
+      "message": "I was thinking how to do this, the complication is that since the destructor is on a different thread, we need to synchronize to make sure the flag write is properly observed.\n\nWe could throw in a std::atomic\u003cbool\u003e quit_request_, but it makes this class slightly less nice. Also, it would only catch the issues probabilistically - since it\u0027d only check that the destructor started executing before the UTR has quit, which could still be satisfied if the offending code destructs the TTR shortly after calling UTR::Quit(), *and* the quit task is delayed until after the TTR\u0027s destructor has set the flag.\n\nOne thing we could do is for the UTR to have a method like:\nbool UnixTaskRunner::QuitCalled() {\n  std::lock_guard\u003cstd::mutex\u003e lock(lock_);\n  return quit_;\n}\n \nThen we could CHECK in TTR\u0027s destructor that nobody else has requested the quit prior, WDYT?",
+      "parentUuid": "bd48461a_9daad643",
       "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "4f1707c5_4920500a",
+        "filename": "src/base/thread_task_runner_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-13T18:59:58Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve overlooked this. Addressed in the .cc file.",
+      "parentUuid": "8b12a822_88ff8052",
+      "range": {
+        "startLine": 43,
+        "startChar": 37,
+        "endLine": 43,
+        "endChar": 61
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60be1ac3_12e45213",
         "filename": "src/base/thread_task_runner_unittest.cc",
         "patchSetId": 4
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "79bf3b26_dcf79585",
+        "filename": "src/base/thread_task_runner_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-13T18:59:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60be1ac3_12e45213",
+      "range": {
+        "startLine": 113,
+        "startChar": 29,
+        "endLine": 113,
+        "endChar": 64
+      },
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "334b3f53_b284c000",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 4
@@ -211,6 +415,24 @@
       "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "806d4cba_9d2e141a",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-13T18:59:58Z",
+      "side": 1,
+      "message": "Not really spammy - if we\u0027re periodically dumping, then there has to be a dump attempt that notices that the data source has been stopped, and that we shouldn\u0027t reschedule the dumping for this source. That is the \"harmless\" scenario in which this log is emitted.\n\nStill, I thought the wording was worth clarifying as a drive-by as it showed up while I was manually testing the change. Will consider rewording further later.",
+      "parentUuid": "334b3f53_b284c000",
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
