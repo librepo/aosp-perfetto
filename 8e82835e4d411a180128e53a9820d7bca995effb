@@ -70,6 +70,30 @@
       "revId": "8e82835e4d411a180128e53a9820d7bca995effb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8baac608_e0765901",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2019-03-13T16:21:39Z",
+      "side": 1,
+      "message": "Yea, did some research and ended up here. https://unix.stackexchange.com/questions/136407/is-my-linux-arm-32-or-64-bit\n\nthe 3 solutions are\n1 add armv8 to the check (note what happens when armv9 becomes available? seems unreliable)\n2 run cat /proc/cpuinfo and look at the the processor line\n    [Processor\t: AArch64 Processor rev 4 (aarch64)]\n3 run file /bin/sh and look for the bitness in there.\n/bin/sh: ELF shared object, 64-bit LSB arm64, dynamic (/system/bin/linker64), for Android 28, BuildID\u003d99758a7d442aa753bf097d00ee351034, stripped",
+      "parentUuid": "a30624ee_a217fa6e",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "8e82835e4d411a180128e53a9820d7bca995effb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
