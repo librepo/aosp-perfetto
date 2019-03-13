@@ -1,0 +1,7 @@
+Code-Review+2: Ioannis Ilkos <ilkos@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Submitted-by: Lalit Maganti <lalitm@google.com>
+Submitted-at: Wed, 13 Mar 2019 20:13:51 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/927056
+Project: platform/external/perfetto
+Branch: refs/heads/master
