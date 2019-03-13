@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd8b5097_3398b695",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:30:03Z",
+      "side": 1,
+      "message": "need to check if (weak_this) before calling this.",
+      "range": {
+        "startLine": 480,
+        "startChar": 41,
+        "endLine": 480,
+        "endChar": 50
+      },
+      "revId": "5da3b9375dad9ea549f7c7a1bc84762cc09a5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd7a30ab_df7088bc",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:30:03Z",
+      "side": 1,
+      "message": "should we write these into the trace during ReadBuffers? (Maybe a TODO would suffice for now)",
+      "range": {
+        "startLine": 809,
+        "startChar": 27,
+        "endLine": 809,
+        "endChar": 44
+      },
+      "revId": "5da3b9375dad9ea549f7c7a1bc84762cc09a5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a51317f5_442ff7ea",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:30:03Z",
+      "side": 1,
+      "message": "I think we need to make sure these things don\u0027t happen until we see the start trigger.",
+      "range": {
+        "startLine": 1192,
+        "startChar": 2,
+        "endLine": 1202,
+        "endChar": 49
+      },
+      "revId": "5da3b9375dad9ea549f7c7a1bc84762cc09a5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
