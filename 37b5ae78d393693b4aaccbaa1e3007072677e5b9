@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abc18aa6_057cb089",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-13T10:36:27Z",
+      "side": 1,
+      "message": "I would add some comments to explain the e2e (we emit shadow slices, we look ahead in order to do so) and some more specific to what the code does",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 38
+      },
+      "revId": "37b5ae78d393693b4aaccbaa1e3007072677e5b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
