@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdd6f733_6b07429d",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:06:26Z",
+      "side": 1,
+      "message": "Maybe we can make this more explicit describing e.g. one or two use cases genericly?\n\ne.g. Triggers allow producers or consumers to start or stop the tracing session when an event occurs. For example, producers may activate a trigger to start a pending tracing session when a user performs a specific action that is known to cause jankiness, or a consumer may trigger finalization of a trace after the device temperature reached a threshold.",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 78
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922762a9_217aa611",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:06:26Z",
+      "side": 1,
+      "message": ".. When this mode is chosen, the tracing session starts out in an \"idle\" state until a trigger has been seen. On triggering, the session will then record for |finalize_trace_delay_ms|. If no trigger is seen after |duration_ms| (?), the session will be stopped and no data will be returned.",
+      "range": {
+        "startLine": 181,
+        "startChar": 59,
+        "endLine": 181,
+        "endChar": 63
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15796cd6_414e3452",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:06:26Z",
+      "side": 1,
+      "message": ".. When this mode is chosen, the session will be started via Enable/StartTracing(). It is stopped |finalize_trace_delay_ms| after a trigger is seen. If no trigger is seen after |duration_ms| (?), the session will be stopped and no data will be returned.",
+      "range": {
+        "startLine": 186,
+        "startChar": 30,
+        "endLine": 186,
+        "endChar": 31
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a22271a_73a595d2",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:06:26Z",
+      "side": 1,
+      "message": "This name needs to be specified by a producer or consumer to activate the trigger.",
+      "range": {
+        "startLine": 192,
+        "startChar": 38,
+        "endLine": 192,
+        "endChar": 39
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfe1f94f_adcdcaa3",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:06:26Z",
+      "side": 1,
+      "message": "nit: period",
+      "range": {
+        "startLine": 195,
+        "startChar": 78,
+        "endLine": 195,
+        "endChar": 79
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1748c585_34473c03",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:06:26Z",
+      "side": 1,
+      "message": "or the consumer itself (?)",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 31
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a55479d3_df140e5a",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:06:26Z",
+      "side": 1,
+      "message": "nit: activate",
+      "range": {
+        "startLine": 196,
+        "startChar": 36,
+        "endLine": 196,
+        "endChar": 42
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9e21305_702d196c",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:06:26Z",
+      "side": 1,
+      "message": "trigger?",
+      "range": {
+        "startLine": 199,
+        "startChar": 17,
+        "endLine": 199,
+        "endChar": 22
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f77702_7d72e781",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:06:26Z",
+      "side": 1,
+      "message": "nit: START_TRACING",
+      "range": {
+        "startLine": 199,
+        "startChar": 45,
+        "endLine": 199,
+        "endChar": 50
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ffebdb_73ec6015",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-13T16:06:26Z",
+      "side": 1,
+      "message": "nit: FINALIZE_TRACE",
+      "range": {
+        "startLine": 199,
+        "startChar": 54,
+        "endLine": 199,
+        "endChar": 62
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
