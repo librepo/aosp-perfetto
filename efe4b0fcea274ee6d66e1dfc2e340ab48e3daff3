@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d9ee1af_1a2b9946",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-13T21:26:07Z",
+      "side": 1,
+      "message": "can we dup2 stdin and stdout against /dev/null instead of closing them?\nIn hindsight, closing stdin wasn\u0027t a great choice (I think I did that, my bad)",
+      "range": {
+        "startLine": 68,
+        "startChar": 15,
+        "endLine": 68,
+        "endChar": 27
+      },
+      "revId": "efe4b0fcea274ee6d66e1dfc2e340ab48e3daff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
