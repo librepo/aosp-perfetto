@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e346c1fe_b75a8fac",
+        "filename": "src/tracing/test/mock_consumer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T14:17:56Z",
+      "side": 1,
+      "message": "I think the service should call OnTraceData() with an empty list of packets and has_more \u003d false to unblock the consumer in this case. Then you won\u0027t need the param here either :)",
+      "revId": "796742c48aaedc151e877a9bf8cbb57b74d92b8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
