@@ -22,6 +22,30 @@
       "revId": "3a37bf9ba2434ef6f1be833378bff1263b108262",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6960429_bd7dab5a",
+        "filename": "src/traced/service/lazy_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-14T20:40:02Z",
+      "side": 1,
+      "message": "Oh, yeah, thanks. I changed the implementation and forgot that I no longer need that.",
+      "parentUuid": "4256f8b0_41ae217b",
+      "range": {
+        "startLine": 86,
+        "startChar": 26,
+        "endLine": 86,
+        "endChar": 44
+      },
+      "revId": "3a37bf9ba2434ef6f1be833378bff1263b108262",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
