@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4256f8b0_41ae217b",
+        "filename": "src/traced/service/lazy_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2019-03-14T15:50:13Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be referenced anywhere.\nWhich makes me wonder if you actually need get_prop access?",
+      "range": {
+        "startLine": 86,
+        "startChar": 26,
+        "endLine": 86,
+        "endChar": 44
+      },
+      "revId": "3a37bf9ba2434ef6f1be833378bff1263b108262",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
