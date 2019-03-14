@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61d56101_30f08dc5",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T11:44:11Z",
+      "side": 1,
+      "message": "strike this then :)",
+      "range": {
+        "startLine": 174,
+        "startChar": 30,
+        "endLine": 174,
+        "endChar": 42
+      },
+      "revId": "8779bc420432e9d1f954cee60eb9925ec5eecdbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18165ca0_a405ca16",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T11:44:11Z",
+      "side": 1,
+      "message": "Maybe add: \"Triggers allow us to keep only the interesting ones, such as those traces during which the device temperature reached a certain threshold. In this case, a producer can activate a trigger to keep the trace ...\"",
+      "range": {
+        "startLine": 178,
+        "startChar": 19,
+        "endLine": 178,
+        "endChar": 20
+      },
+      "revId": "8779bc420432e9d1f954cee60eb9925ec5eecdbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32224001_185c54f8",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T11:44:11Z",
+      "side": 1,
+      "message": "somehow a duplicate if snuck in here :)",
+      "revId": "8779bc420432e9d1f954cee60eb9925ec5eecdbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7677bf20_6dc786b5",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T11:44:11Z",
+      "side": 1,
+      "message": "maybe just replace this with \"otherwise\"",
+      "revId": "8779bc420432e9d1f954cee60eb9925ec5eecdbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3faadc_8fb3efc2",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T11:44:11Z",
+      "side": 1,
+      "message": "nit: add semicolon",
+      "revId": "8779bc420432e9d1f954cee60eb9925ec5eecdbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

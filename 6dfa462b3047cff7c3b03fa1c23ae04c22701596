@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "698d2182_715a83d5",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T11:44:11Z",
+      "side": 1,
+      "message": "Ah, cool. Makes sense!",
+      "parentUuid": "390206c9_99b1cca8",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 31
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9e21305_702d196c",
         "filename": "protos/perfetto/config/trace_config.proto",
         "patchSetId": 5
