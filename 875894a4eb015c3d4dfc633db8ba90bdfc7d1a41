@@ -22,6 +22,30 @@
       "revId": "875894a4eb015c3d4dfc633db8ba90bdfc7d1a41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88cfa864_285c20e1",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-14T20:45:13Z",
+      "side": 1,
+      "message": "Sort of. Only the first event will be emitted. I think we should change the lead query to consider end_ts from trace_bounds if the value is missing as that makes more sense?",
+      "parentUuid": "2e24283b_d1255995",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 67
+      },
+      "revId": "875894a4eb015c3d4dfc633db8ba90bdfc7d1a41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
