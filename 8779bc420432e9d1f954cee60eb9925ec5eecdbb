@@ -216,6 +216,24 @@
       "revId": "8779bc420432e9d1f954cee60eb9925ec5eecdbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bbeda95_eca0ec75",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T15:51:04Z",
+      "side": 1,
+      "message": "Yeah I guessed which you might mean. Apparently wrongly :)",
+      "parentUuid": "1ecb161a_b4b8c699",
+      "revId": "8779bc420432e9d1f954cee60eb9925ec5eecdbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
