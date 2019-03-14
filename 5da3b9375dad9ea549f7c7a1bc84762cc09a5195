@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "11d25231_da4a9a34",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T10:19:01Z",
+      "side": 1,
+      "message": "I\u0027ll add a TODO. My plan was to leave this for later, but this vector will contain all the info we would need, to add the packets.\n\nBasically I\u0027m trying to keep the CLs relatively small, and I also wanted to verify the threading story here before I implemented the read. Just to make sure ReadBuffers will operate on the same sequence so there is no data race.",
+      "parentUuid": "bd7a30ab_df7088bc",
+      "range": {
+        "startLine": 809,
+        "startChar": 27,
+        "endLine": 809,
+        "endChar": 44
+      },
+      "revId": "5da3b9375dad9ea549f7c7a1bc84762cc09a5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a51317f5_442ff7ea",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 8
@@ -59,6 +83,30 @@
       "writtenOn": "2019-03-13T16:30:03Z",
       "side": 1,
       "message": "I think we need to make sure these things don\u0027t happen until we see the start trigger.",
+      "range": {
+        "startLine": 1192,
+        "startChar": 2,
+        "endLine": 1202,
+        "endChar": 49
+      },
+      "revId": "5da3b9375dad9ea549f7c7a1bc84762cc09a5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f96d28ce_7a04e887",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T10:19:01Z",
+      "side": 1,
+      "message": "Why? This is the same as the current behaviour of deferred_start no? In that mode you have these packets as well if you call ReadBuffers before StartTracing. I was talking to Hector about how these packets are very hacky currently, so I\u0027m not sure how much we should prevent this. I guess this would be important if we want the client to see an empty trace afterwards.\n\nThe easy thing would be to check tracing_session-\u003estate \u003d\u003d TracingSession::CONFIGURED, but that would change deferred_start, so would that be acceptable?\n\nThe other option would be\n\nif (!tracing_session-\u003econfig.trigger_config().triggers().empty() \u0026\u0026 tracing_session-\u003estate \u003d\u003d TracingSession::CONFIGURED)\n\nThis would work for both StartTracing and FinalizeTracing in that case so might be fine to do. The question is does Perfetto want deferred start to act similar or should I just cause it to be empty for triggers?",
+      "parentUuid": "a51317f5_442ff7ea",
       "range": {
         "startLine": 1192,
         "startChar": 2,
