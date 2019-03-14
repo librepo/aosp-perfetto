@@ -198,6 +198,24 @@
       "revId": "8779bc420432e9d1f954cee60eb9925ec5eecdbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ecb161a_b4b8c699",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T14:02:17Z",
+      "side": 1,
+      "message": "I actually meant this to refer to \"config must\" -\u003e \"config; must\". Weirdly I think the gerrit UI screwed up that marker.",
+      "parentUuid": "299b50ac_4b9abc99",
+      "revId": "8779bc420432e9d1f954cee60eb9925ec5eecdbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
