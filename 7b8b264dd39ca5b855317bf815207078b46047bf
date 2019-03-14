@@ -307,6 +307,24 @@
     },
     {
       "key": {
+        "uuid": "b57c4149_6b541254",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-14T09:44:15Z",
+      "side": 1,
+      "message": "\u003e I was thinking how to do this, the complication is that since the destructor is on a different thread, we need to synchronize to make sure the flag write is properly observed.\n\u003e \n\u003e We could throw in a std::atomic\u003cbool\u003e quit_request_, but it makes this class slightly less nice. Also, it would only catch the issues probabilistically - since it\u0027d only check that the destructor started executing before the UTR has quit, which could still be satisfied if the offending code destructs the TTR shortly after calling UTR::Quit(), *and* the quit task is delayed until after the TTR\u0027s destructor has set the flag.\n\u003e \n\u003e One thing we could do is for the UTR to have a method like:\n\u003e bool UnixTaskRunner::QuitCalled() {\n\u003e   std::lock_guard\u003cstd::mutex\u003e lock(lock_);\n\u003e   return quit_;\n\u003e\n\u003e  \n\u003e Then we could CHECK in TTR\u0027s destructor that nobody else has requested the quit prior, WDYT?\n\nI like this because, practically, Quit is never a fast path",
+      "parentUuid": "46aaabd4_3e03d63d",
+      "revId": "7b8b264dd39ca5b855317bf815207078b46047bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b12a822_88ff8052",
         "filename": "src/base/thread_task_runner_unittest.cc",
         "patchSetId": 4
