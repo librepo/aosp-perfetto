@@ -116,6 +116,30 @@
       "revId": "5da3b9375dad9ea549f7c7a1bc84762cc09a5195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6551f597_b71f860f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T10:34:38Z",
+      "side": 1,
+      "message": "I think the important aspect is that these should not be emitted if the session goes from CONFIGURED directly to DISABLED (i.e. the |duration_ms| timeout hits instead of a trigger). In that case, the trace should remain empty if you subsequently call ReadBuffers().\n\nFrom my POV, that would also make sense for deferred start (if you go from CONFIGURED directly to DISABLED without ever starting). And not seeing any events until you actually start (i.e. transition away from CONFIGURED) also makes sense to me.",
+      "parentUuid": "f96d28ce_7a04e887",
+      "range": {
+        "startLine": 1192,
+        "startChar": 2,
+        "endLine": 1202,
+        "endChar": 49
+      },
+      "revId": "5da3b9375dad9ea549f7c7a1bc84762cc09a5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
