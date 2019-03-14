@@ -22,6 +22,30 @@
       "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c701cc_ddf3cec9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T16:04:58Z",
+      "side": 1,
+      "message": "Which early out? Or all of them?\n\nLooking at this function there are 5 ways to return without calling OnTraceData\n\n1) If the tracing session is not active. Probably correct to not call OnTraceData as noted by the TODO about signalling this failure back to the consumer. We haven\u0027t actually got trace data even empty trace data.\n\n2) We are not tracing into a file and we don\u0027t have a consumer. The comment implies this happened because the trace reached the max file size, and the periodic poll of ReadBuffers for writing into a file ran again before the trace was disabled.\n\n3) Tracing into a file and a consumer is connected. This results in a DFATAL. Probably don\u0027t need to call OnTraceData to unlock consumer since this shouldn\u0027t be happening.\n\n4) If we just finished writing into the file (so no consumer).\n\n5) the one we are just adding.\n\nSo looking at these it seems that returning is safe if we don\u0027t have a consumer to block. However since the one we\u0027re adding 5) and it can have both I do see what you mean, but I don\u0027t think any of the others should call OnTraceData, unless you think if (consumer) in the 1) case should also call OnTraceData? But the TODO makes it sound like primiano wanted a different route to report that back. And it feels like OnTraceData when we haven\u0027t started isn\u0027t quite correct either.",
+      "parentUuid": "abd51583_d155de7b",
+      "range": {
+        "startLine": 1186,
+        "startChar": 0,
+        "endLine": 1186,
+        "endChar": 11
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
