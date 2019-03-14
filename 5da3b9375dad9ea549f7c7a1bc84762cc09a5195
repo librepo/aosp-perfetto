@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e18e4d79_771877c7",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:42:48Z",
+      "side": 1,
+      "message": "Yup my mistake. Fixed.",
+      "parentUuid": "bd8b5097_3398b695",
+      "range": {
+        "startLine": 480,
+        "startChar": 41,
+        "endLine": 480,
+        "endChar": 50
+      },
+      "revId": "5da3b9375dad9ea549f7c7a1bc84762cc09a5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd7a30ab_df7088bc",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 8
@@ -69,6 +93,30 @@
       "revId": "5da3b9375dad9ea549f7c7a1bc84762cc09a5195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec8d5cdc_ac220291",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:42:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11d25231_da4a9a34",
+      "range": {
+        "startLine": 809,
+        "startChar": 27,
+        "endLine": 809,
+        "endChar": 44
+      },
+      "revId": "5da3b9375dad9ea549f7c7a1bc84762cc09a5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +188,30 @@
       "revId": "5da3b9375dad9ea549f7c7a1bc84762cc09a5195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64383ce1_f45138ba",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:42:48Z",
+      "side": 1,
+      "message": "Done. I added a boolean that encapsulates this because otherwise there is no way in ReadBuffers to tell if you went directly to DISABLED.",
+      "parentUuid": "6551f597_b71f860f",
+      "range": {
+        "startLine": 1192,
+        "startChar": 2,
+        "endLine": 1202,
+        "endChar": 49
+      },
+      "revId": "5da3b9375dad9ea549f7c7a1bc84762cc09a5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
