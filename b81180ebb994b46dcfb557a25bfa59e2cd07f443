@@ -328,6 +328,30 @@
       "revId": "b81180ebb994b46dcfb557a25bfa59e2cd07f443",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535e8a11_654e8bfc",
+        "filename": "tools/gen_tracing_cpp_headers_from_protos",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T14:10:56Z",
+      "side": 1,
+      "message": "Without this cpp type, we could just convert the string list to a mojo array\u003cstring\u003e. I don\u0027t mind really, I\u0027ll accept whatever folks prefer :)",
+      "parentUuid": "66d901a7_5af8afb3",
+      "range": {
+        "startLine": 21,
+        "startChar": 19,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "b81180ebb994b46dcfb557a25bfa59e2cd07f443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
