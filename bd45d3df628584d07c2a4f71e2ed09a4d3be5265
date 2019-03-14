@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a46f5ed9_a52b64aa",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-14T15:41:16Z",
+      "side": 1,
+      "message": "nit: OnDataSourceInstanceStateChange to match existing naming?",
+      "range": {
+        "startLine": 179,
+        "startChar": 9,
+        "endLine": 179,
+        "endChar": 45
+      },
+      "revId": "bd45d3df628584d07c2a4f71e2ed09a4d3be5265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
