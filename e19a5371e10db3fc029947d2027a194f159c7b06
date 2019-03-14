@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "402020b2_b4c6def5",
+        "filename": "src/trace_processor/process_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-14T09:36:14Z",
+      "side": 1,
+      "message": "I\u0027d consider adding a \u003cStringView\u003eReportSqliteResult in sqlite_utils and using that",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 25
+      },
+      "revId": "e19a5371e10db3fc029947d2027a194f159c7b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4dd6b3b_2298fd46",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-14T09:36:14Z",
+      "side": 1,
+      "message": "we can\u0027t just do that for BLOB, you need to build a string using the (char* + size) snd use  value_blob + value_bytes",
+      "revId": "e19a5371e10db3fc029947d2027a194f159c7b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a7d1dc1_acecbb22",
+        "filename": "src/trace_processor/stats_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-14T09:36:14Z",
+      "side": 1,
+      "message": "strlen, sizeof(name) is always 4/8 cause it\u0027s a pointer",
+      "range": {
+        "startLine": 60,
+        "startChar": 37,
+        "endLine": 60,
+        "endChar": 50
+      },
+      "revId": "e19a5371e10db3fc029947d2027a194f159c7b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad8f8cb9_8514dadc",
+        "filename": "src/trace_processor/stats_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-14T09:36:14Z",
+      "side": 1,
+      "message": "here and below:\njust use strlen, the compiler is smart enough to resolve it at compile time if the arg is an inline string\n\nBut in general,should we bother setting everything to blob here? This should work anywyas if you keep setting them to _text right? I assume we can always access a text field using the  column_blob interface?",
+      "range": {
+        "startLine": 73,
+        "startChar": 43,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "revId": "e19a5371e10db3fc029947d2027a194f159c7b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a03e21b_7a8a7662",
+        "filename": "src/trace_processor/trace_processor_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-14T09:36:14Z",
+      "side": 1,
+      "message": "at very least can you add a CHECK on the presence of the null terminator?\nOtherwise we risk propagating invalid (non-null-terminated) pointers to callers.\n\nBut in general why we don\u0027t fix it now? I don\u0027t like leaving this CL in limbo state, if we don\u0027t follow up we just make things worse because we won\u0027t remember of sublte details like this",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 36
+      },
+      "revId": "e19a5371e10db3fc029947d2027a194f159c7b06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
