@@ -376,6 +376,30 @@
       "revId": "b81180ebb994b46dcfb557a25bfa59e2cd07f443",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c672d0f4_28ce9641",
+        "filename": "tools/gen_tracing_cpp_headers_from_protos",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T17:03:49Z",
+      "side": 1,
+      "message": "I was thinking we wouldn\u0027t need any struct traits. We could just define an interface method with an array\u003cstring\u003e param:\n\ninterface ProducerHost {\n  ...\n  ActivateTriggers(array\u003cstring\u003e trigger_names);\n}\n\nThis gets translated into a \"const std::vector\u003cstd::string\u003e\u0026\" in the method signature in cpp, see e.g. [1]. That\u0027s similar to most other ProducerEndpoint methods, just in this case we have an array value param instead of primitive value ones. Either way, the ProducerHost mojo interface class in cpp won\u0027t inherit from perfetto::ProducerEndpoint, so ProducerClient (or something like it) needs to proxy to it, right?\n\n[1] https://cs.chromium.org/chromium/src/chrome/browser/importer/external_process_importer_client.h?type\u003dcs\u0026q\u003dOnFirefoxSearchEngineDataReceived\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d81",
+      "parentUuid": "7c419a6f_08f95896",
+      "range": {
+        "startLine": 21,
+        "startChar": 19,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "b81180ebb994b46dcfb557a25bfa59e2cd07f443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

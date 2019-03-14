@@ -46,6 +46,30 @@
       "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1726090_5bb0b564",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T17:03:49Z",
+      "side": 1,
+      "message": "Right, maybe this is the time where we think about how to signal failure. Dunno if Primiano had something in mind for this already. Blocking forever definitely won\u0027t work for us. One option would be to extend the ReadBuffersResponse with a success field and relay that in OnTraceData() by changing the method signature to OnTraceData(bool success, std::vector\u003cTracePacket\u003e, bool has_more).\n\nDunno if we want to make such a change - the alternative is to ignore the existing early outs and simply implement an OnTraceData(std::vector\u003cTracePacket\u003e(), false) only for case 5 and leave the others as TODO :P",
+      "parentUuid": "e6c701cc_ddf3cec9",
+      "range": {
+        "startLine": 1186,
+        "startChar": 0,
+        "endLine": 1186,
+        "endChar": 11
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
