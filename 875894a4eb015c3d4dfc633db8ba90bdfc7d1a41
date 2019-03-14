@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e24283b_d1255995",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-14T20:37:19Z",
+      "side": 1,
+      "message": "Question: if we have a sequence of identical values, will we end up only having a single value emitted in the end?\n\nThis will break the notion of spans (there will be no last sample to form the span duration in the typical LEAD window query)",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 67
+      },
+      "revId": "875894a4eb015c3d4dfc633db8ba90bdfc7d1a41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
