@@ -28,6 +28,7 @@
 #include "perfetto/base/optional.h"
 #include "perfetto/base/time.h"
 #include "perfetto/base/weak_ptr.h"
+#include "perfetto/tracing/core/activate_triggers_request.h"
 #include "perfetto/tracing/core/basic_types.h"
 #include "perfetto/tracing/core/commit_data_request.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
@@ -207,6 +208,7 @@ class TracingServiceImpl : public TracingService {
                          const std::vector<CommitDataRequest::ChunkToPatch>&);
   void NotifyFlushDoneForProducer(ProducerID, FlushRequestID);
   void NotifyDataSourceStopped(ProducerID, const DataSourceInstanceID);
+  void ActivateTriggers(ProducerID, const ActivateTriggersRequest& triggers);
 
   // Called by ConsumerEndpointImpl.
   bool DetachConsumer(ConsumerEndpointImpl*, const std::string& key);
@@ -333,6 +335,18 @@ class TracingServiceImpl : public TracingService {
     // prevent that a consumer re-attaches to a session from a different uid.
     uid_t const consumer_uid;
 
+    // The list of triggers this session received while alive and the time they
+    // were received at. This is used to insert 'fake' packets back to the
+    // consumer so they can tell when some event happened. The order matches the
+    // order they were received.
+    std::vector<std::pair<uint64_t, const TraceConfig::TriggerConfig::Trigger*>>
+        received_triggers;
+
+    // Sometimes a session can go straight from CONFIGURED to DISABLED, in that
+    // case ReadBuffers returns no data including synthetic packets like clock
+    // snapshots.
+    bool session_ever_started = false;
+
     // The trace config provided by the Consumer when calling
     // EnableTracing(), plus any updates performed by ChangeTraceConfig.
     TraceConfig config;
@@ -383,6 +397,11 @@ class TracingServiceImpl : public TracingService {
     uint32_t write_period_ms = 0;
     uint64_t max_file_size_bytes = 0;
     uint64_t bytes_written_into_file = 0;
+  };
+
+  struct TriggerInfo {
+    TracingSessionID session;
+    const TraceConfig::TriggerConfig::Trigger* trigger;
   };
 
   TracingServiceImpl(const TracingServiceImpl&) = delete;
@@ -442,6 +461,10 @@ class TracingServiceImpl : public TracingService {
   std::set<ConsumerEndpointImpl*> consumers_;
   std::map<TracingSessionID, TracingSession> tracing_sessions_;
   std::map<BufferID, std::unique_ptr<TraceBuffer>> buffers_;
+
+  // A map of triggers to the TracingSessionIDs that care about that event.
+  // Cleaned up when the TracingSession destructs.
+  std::multimap<std::string, TriggerInfo> triggers_to_sessions_;
 
   bool smb_scraping_enabled_ = false;
   bool lockdown_mode_ = false;
