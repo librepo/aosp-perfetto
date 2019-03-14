@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abd51583_d155de7b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-14T14:15:33Z",
+      "side": 1,
+      "message": "Ah, actually, I think this should call OnTraceData() with no data and has_more \u003d false, so that the consumer is unblocked and doesn\u0027t wait forever for a callback. (We should probably also fix that in the early-out above...)",
+      "range": {
+        "startLine": 1186,
+        "startChar": 0,
+        "endLine": 1186,
+        "endChar": 11
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
