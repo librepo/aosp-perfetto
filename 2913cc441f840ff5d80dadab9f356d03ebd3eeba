@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7995e52_a09c3f9b",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T12:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac0606ba_7257108d",
+      "range": {
+        "startLine": 154,
+        "startChar": 43,
+        "endLine": 154,
+        "endChar": 49
+      },
+      "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed57179f_83331d56",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37296b62_7b23dcac",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T12:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed57179f_83331d56",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "501377b0_361da095",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T12:12:36Z",
+      "side": 1,
+      "message": "Done for now I just look that the TraceConfig is written with the correct |trigger_mode|. Eventually we can look for the actual triggers in the ReadBuffers call.",
+      "parentUuid": "f64c1349_6db25a10",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 37
+      },
+      "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c49439f0_af0ed89f",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f24d6ab2_2d2a8530",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T12:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c49439f0_af0ed89f",
+      "range": {
+        "startLine": 305,
+        "startChar": 30,
+        "endLine": 306,
+        "endChar": 34
+      },
+      "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +230,48 @@
     },
     {
       "key": {
+        "uuid": "31bd9276_151b8c20",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T12:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3d35abf_cff7760d",
+      "range": {
+        "startLine": 339,
+        "startChar": 53,
+        "endLine": 339,
+        "endChar": 54
+      },
+      "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d860209_7a4e4c25",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T12:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cba02b3_cda39fc8",
+      "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "376e4acf_c47a4126",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 7
@@ -154,6 +292,30 @@
       "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b62edb9_4c616b1f",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T12:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "376e4acf_c47a4126",
+      "range": {
+        "startLine": 352,
+        "startChar": 22,
+        "endLine": 352,
+        "endChar": 26
+      },
+      "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "83b76c3f_68a59ec1",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T12:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1066a2d2_ead19659",
+      "range": {
+        "startLine": 430,
+        "startChar": 74,
+        "endLine": 430,
+        "endChar": 75
+      },
+      "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cf46c7c_0603a4ed",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 7
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "fc7c97ff_c6284d4d",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T12:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cf46c7c_0603a4ed",
+      "range": {
+        "startLine": 489,
+        "startChar": 23,
+        "endLine": 489,
+        "endChar": 30
+      },
+      "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a88cf00e_fa327c0c",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 7
@@ -223,6 +433,30 @@
       "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315ef37a_8d55dc96",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T12:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a88cf00e_fa327c0c",
+      "range": {
+        "startLine": 564,
+        "startChar": 41,
+        "endLine": 564,
+        "endChar": 45
+      },
+      "revId": "2913cc441f840ff5d80dadab9f356d03ebd3eeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
