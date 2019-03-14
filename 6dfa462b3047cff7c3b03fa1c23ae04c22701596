@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "778bbaad_e261bbdc",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:25:12Z",
+      "side": 1,
+      "message": "Expanded the description PTAL.",
+      "parentUuid": "bdd6f733_6b07429d",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 78
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "922762a9_217aa611",
         "filename": "protos/perfetto/config/trace_config.proto",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d8a4cd_f9e190f4",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:25:12Z",
+      "side": 1,
+      "message": "Reworded this description. PTAL.",
+      "parentUuid": "922762a9_217aa611",
+      "range": {
+        "startLine": 181,
+        "startChar": 59,
+        "endLine": 181,
+        "endChar": 63
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "30007c87_004cbbf3",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:25:12Z",
+      "side": 1,
+      "message": "Reworded PTAL.",
+      "parentUuid": "15796cd6_414e3452",
+      "range": {
+        "startLine": 186,
+        "startChar": 30,
+        "endLine": 186,
+        "endChar": 31
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a22271a_73a595d2",
         "filename": "protos/perfetto/config/trace_config.proto",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c4e431b0_dc9b7952",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:25:12Z",
+      "side": 1,
+      "message": "Reworded.",
+      "parentUuid": "7a22271a_73a595d2",
+      "range": {
+        "startLine": 192,
+        "startChar": 38,
+        "endLine": 192,
+        "endChar": 39
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfe1f94f_adcdcaa3",
         "filename": "protos/perfetto/config/trace_config.proto",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d03b93_091f46ec",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe1f94f_adcdcaa3",
+      "range": {
+        "startLine": 195,
+        "startChar": 78,
+        "endLine": 195,
+        "endChar": 79
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -160,6 +280,54 @@
       "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "390206c9_99b1cca8",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:25:12Z",
+      "side": 1,
+      "message": "No we decided in the design that the consumer will never send a trigger, it will connect and send it as a producer.",
+      "parentUuid": "1748c585_34473c03",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 31
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf3db49a_7cb830cc",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a55479d3_df140e5a",
+      "range": {
+        "startLine": 196,
+        "startChar": 36,
+        "endLine": 196,
+        "endChar": 42
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +397,78 @@
       "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "572aefeb_598e9ae8",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9e21305_702d196c",
+      "range": {
+        "startLine": 199,
+        "startChar": 17,
+        "endLine": 199,
+        "endChar": 22
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "405159bf_00a96f37",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7ffebdb_73ec6015",
+      "range": {
+        "startLine": 199,
+        "startChar": 54,
+        "endLine": 199,
+        "endChar": 62
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80fa9b3d_2d7b5b29",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-14T11:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05f77702_7d72e781",
+      "range": {
+        "startLine": 199,
+        "startChar": 45,
+        "endLine": 199,
+        "endChar": 50
+      },
+      "revId": "6dfa462b3047cff7c3b03fa1c23ae04c22701596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
