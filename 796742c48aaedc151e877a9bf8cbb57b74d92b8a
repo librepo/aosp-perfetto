@@ -16,6 +16,24 @@
       "revId": "796742c48aaedc151e877a9bf8cbb57b74d92b8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce6be3c9_083a8fc0",
+        "filename": "src/tracing/test/mock_consumer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:50:48Z",
+      "side": 1,
+      "message": "agreed see my other comment in the previous cl",
+      "parentUuid": "e346c1fe_b75a8fac",
+      "revId": "796742c48aaedc151e877a9bf8cbb57b74d92b8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
