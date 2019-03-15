@@ -94,6 +94,30 @@
       "revId": "875894a4eb015c3d4dfc633db8ba90bdfc7d1a41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30c4027b_cacf588d",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-15T17:11:22Z",
+      "side": 1,
+      "message": "I totally agree w.r.t. not emitting duplicates. I am just wondering whether we should enhance thread / process with start_ts / end_ts if available",
+      "parentUuid": "ba7a061b_3dda68e2",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 67
+      },
+      "revId": "875894a4eb015c3d4dfc633db8ba90bdfc7d1a41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
