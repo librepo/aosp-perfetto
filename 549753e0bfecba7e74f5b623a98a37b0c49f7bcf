@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02a59606_5a53a535",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-15T22:11:58Z",
+      "side": 1,
+      "message": "maybe just uint64_t num_entries \u003d 0; above and let the compiler autogen the ctor?",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "549753e0bfecba7e74f5b623a98a37b0c49f7bcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
