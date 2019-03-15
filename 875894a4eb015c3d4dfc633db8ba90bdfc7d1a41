@@ -46,6 +46,30 @@
       "revId": "875894a4eb015c3d4dfc633db8ba90bdfc7d1a41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d99e6cd_e6d7cd22",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-15T13:22:10Z",
+      "side": 1,
+      "message": "For process / thread counters it would have to be task end ts, do we track them?\n\nAlso this is a change in table semantics - not sure what would be simpler and more efficient.",
+      "parentUuid": "88cfa864_285c20e1",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 67
+      },
+      "revId": "875894a4eb015c3d4dfc633db8ba90bdfc7d1a41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
