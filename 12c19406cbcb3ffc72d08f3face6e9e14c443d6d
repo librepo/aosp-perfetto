@@ -2,6 +2,126 @@
   "comments": [
     {
       "key": {
+        "uuid": "d9c19b48_691e6a3d",
+        "filename": "protos/perfetto/common/activate_triggers_request.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:47:18Z",
+      "side": 1,
+      "message": "how come we need a dedicated proto? Can\u0027t this just be an argument of the message of producer_port.proto?",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1dfed08_befc7724",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:47:18Z",
+      "side": 1,
+      "message": "has_start_triggers",
+      "range": {
+        "startLine": 320,
+        "startChar": 13,
+        "endLine": 320,
+        "endChar": 35
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b3d5f84_1fb96b7c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:47:18Z",
+      "side": 1,
+      "message": "I\u0027d say\n\nTraces with START_TRACE triggers must provide a duration_ms \u003e 0 for the timeout.",
+      "range": {
+        "startLine": 323,
+        "startChar": 9,
+        "endLine": 324,
+        "endChar": 76
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e297d892_88e771e9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:47:18Z",
+      "side": 1,
+      "message": "due to timeout -\u003e no triggers activated",
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d18d631_1a4f1ca4",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:47:18Z",
+      "side": 1,
+      "message": "TracingSession -\u003e tracing session",
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22889fd1_32e1d043",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:47:18Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be something like\n\nif (state !\u003d started \u0026\u0026 has_triggers)\n \nbut also we can\u0027t just return (See below)",
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abd51583_d155de7b",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 10
@@ -67,6 +187,139 @@
         "endLine": 1186,
         "endChar": 11
       },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14bc895_e6cc283f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:47:18Z",
+      "side": 1,
+      "message": "Might be missing something here. What I would do here is:\n\nif (has_triggers \u0026\u0026 state !\u003d started) {\n  consumer-\u003econsumer_-\u003eOnTraceData(empty_packet, /*has_more\u003d*/ false);\n  return;\n}\n\nI think it\u0027s legit that a consumer might ask for data, you just want to tell \"there is no data\".\n\nnote that has_more\u003dfalse is not an absolute EOF, i.e. does NOT mean \"there will never be other data in future\". It just tells the consumer the difference between \"I am sure there is more data, you\u0027ll receive in a subsequent IPC\" vs \"I have no other data for now (but maybe if you try again later there will be more again)\"",
+      "parentUuid": "d1726090_5bb0b564",
+      "range": {
+        "startLine": 1186,
+        "startChar": 0,
+        "endLine": 1186,
+        "endChar": 11
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec1c3bfb_7474c874",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:47:18Z",
+      "side": 1,
+      "message": "can we have copies, given that this is small and not a fasthpath?\nraw pointers make me always a bit uncomfortable, especially when it\u0027s not specified who owns them",
+      "range": {
+        "startLine": 342,
+        "startChar": 36,
+        "endLine": 342,
+        "endChar": 78
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66879dad_dcd017c1",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:47:18Z",
+      "side": 1,
+      "message": "Hmm this seems a bit odd, can\u0027t we use the existing state for taking this decision?",
+      "range": {
+        "startLine": 348,
+        "startChar": 9,
+        "endLine": 348,
+        "endChar": 29
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6673607_d256a34d",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:47:18Z",
+      "side": 1,
+      "message": "tracing_session_id",
+      "range": {
+        "startLine": 403,
+        "startChar": 21,
+        "endLine": 403,
+        "endChar": 28
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87b5b38b_fc69c5ba",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:47:18Z",
+      "side": 1,
+      "message": "make a copy plz, don\u0027t want to have to think about the relative destruction order of the trace config vs this",
+      "range": {
+        "startLine": 404,
+        "startChar": 38,
+        "endLine": 404,
+        "endChar": 45
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b78da9_cc807eec",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:47:18Z",
+      "side": 1,
+      "message": "do we really need this? Can\u0027t we just scan the triggers fo all existing sessions? There are realistically never be more than a few.",
       "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
