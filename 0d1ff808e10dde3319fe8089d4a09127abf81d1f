@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "6432e210_6637b8b3",
+        "filename": "protos/perfetto/common/observable_events.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:06:18Z",
+      "side": 1,
+      "message": "add a TYPE_UNSPECIFIED \u003d 0 (See go/protodosdonts)",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "0d1ff808e10dde3319fe8089d4a09127abf81d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af64fc56_66795033",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:06:18Z",
+      "side": 1,
+      "message": "Are we ever going to observe event sin the cmdline tool?\nIf not just remove this todo",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 716,
+        "endChar": 45
+      },
+      "revId": "0d1ff808e10dde3319fe8089d4a09127abf81d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52ad49f5_40e47415",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 8
