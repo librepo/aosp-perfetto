@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52ad49f5_40e47415",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-15T14:38:29Z",
+      "side": 1,
+      "message": "There\u0027s a risk of re-entrancy here if the consumer calls us back to do something that generates an event. Should we std::move observable_events_ to a local variable first before notifying?",
+      "range": {
+        "startLine": 2143,
+        "startChar": 28,
+        "endLine": 2143,
+        "endChar": 46
+      },
+      "revId": "0d1ff808e10dde3319fe8089d4a09127abf81d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
