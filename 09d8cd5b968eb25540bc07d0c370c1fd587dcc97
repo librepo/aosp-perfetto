@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cf9476b_a676944a",
+        "filename": "tools/tmux",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T20:57:04Z",
+      "side": 1,
+      "message": "this doesn\u0027t seem to work on mac.\nOn other platforms we do\n\nCUR_DIR\u003d\"$(realpath \"$(dirname \"${BASH_SOURCE[0]}\")\")\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "09d8cd5b968eb25540bc07d0c370c1fd587dcc97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
