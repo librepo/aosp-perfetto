@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "899cfed9_ebf937c9",
+        "filename": "src/traced/service/lazy_producer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T14:58:55Z",
+      "side": 1,
+      "message": "If you do this then yuou have to #if out the call sites.\nI\u0027d either:\nA. remove this FATAL let this go silently \nB. Not build this entire class on !android\n\nA seems easier and more pragmatic IMHO",
+      "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30e96393_75c0f1fc",
+        "filename": "src/traced/service/lazy_producer.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T14:58:55Z",
+      "side": 1,
+      "message": "not a huge fan of inlining vtables (I thought we had a clang warning for this), can you move the empty impl to the .cc file?",
+      "range": {
+        "startLine": 41,
+        "startChar": 31,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0841cdd_2983d709",
+        "filename": "src/traced/service/lazy_producer.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T14:58:55Z",
+      "side": 1,
+      "message": "move this above or below, not in the middle of the overides, otherwise seems a method of the Producer api",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 45
+      },
+      "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abdb3b98_0c530111",
+        "filename": "src/traced/service/lazy_producer.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T14:58:55Z",
+      "side": 1,
+      "message": "+ // Keep last.",
+      "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0575989b_4ed3cb50",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T14:58:55Z",
+      "side": 1,
+      "message": "/*delay_ms\u003d*/30000",
+      "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db272532_c5be7c7c",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T14:58:55Z",
+      "side": 1,
+      "message": "Can \"android.heapprofd\" become a constant shared with the data source name? I can see us forgetting about this if we ever change the name.",
+      "range": {
+        "startLine": 53,
+        "startChar": 52,
+        "endLine": 53,
+        "endChar": 69
+      },
+      "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
