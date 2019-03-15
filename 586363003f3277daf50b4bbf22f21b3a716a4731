@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fadbc257_8366a947",
+        "filename": "src/traced/service/lazy_producer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-15T21:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "899cfed9_ebf937c9",
+      "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30e96393_75c0f1fc",
         "filename": "src/traced/service/lazy_producer.h",
         "patchSetId": 26
@@ -39,6 +57,30 @@
       "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6031ce99_4723be96",
+        "filename": "src/traced/service/lazy_producer.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-15T21:30:47Z",
+      "side": 1,
+      "message": "This is not inlined as the ~LazyProducer is defined in the .cc file. As long as there is one non-inlined method, the vtable goes into that compilation unit.",
+      "parentUuid": "30e96393_75c0f1fc",
+      "range": {
+        "startLine": 41,
+        "startChar": 31,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "e349d54c_5a550cef",
+        "filename": "src/traced/service/lazy_producer.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-15T21:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0841cdd_2983d709",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 45
+      },
+      "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abdb3b98_0c530111",
         "filename": "src/traced/service/lazy_producer.h",
         "patchSetId": 26
@@ -79,6 +145,24 @@
       "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f912f437_1703efe3",
+        "filename": "src/traced/service/lazy_producer.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-15T21:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abdb3b98_0c530111",
+      "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +203,48 @@
       "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b786c815_855693e3",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-15T21:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0575989b_4ed3cb50",
+      "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff24d94a_74ce8a6e",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-15T21:30:47Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s really necessary, as that string is an API we need to maintain.",
+      "parentUuid": "db272532_c5be7c7c",
+      "range": {
+        "startLine": 53,
+        "startChar": 52,
+        "endLine": 53,
+        "endChar": 69
+      },
+      "revId": "586363003f3277daf50b4bbf22f21b3a716a4731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
