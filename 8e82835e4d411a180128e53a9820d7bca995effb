@@ -94,6 +94,30 @@
       "revId": "8e82835e4d411a180128e53a9820d7bca995effb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dca211b_8d9cf5d9",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T14:38:49Z",
+      "side": 1,
+      "message": "\u003e 1 add armv8 to the check (note what happens when armv9 becomes available? seems unreliable)\n\nNot nice but might be the only option left\n\n\u003e run cat /proc/cpuinfo and look at the the processor line\n\nNah as unreliable as 1 and requires adding and parsing a whole new file (+selinux)\n\n\u003e 3 run file /bin/sh and look for the bitness in there.\n\nNo that doesn\u0027t work. You cannot infer kernel bitness by the bitness of userspace programs. Many Go devices ship with 64 bit kernel but 32-bit userspace, so that would give a false positive.",
+      "parentUuid": "8baac608_e0765901",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "8e82835e4d411a180128e53a9820d7bca995effb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
