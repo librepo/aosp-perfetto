@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8131871_201866d9",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:15:18Z",
+      "side": 1,
+      "message": "maybe for symmetry this could be called just STOP_TRACING ? I feel is also easier to follow",
+      "revId": "933daa01b28a160b8380274d3c5f9191d5aad9c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8741006d_79214835",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:15:18Z",
+      "side": 1,
+      "message": "Perfetto -\u003e the service",
+      "range": {
+        "startLine": 210,
+        "startChar": 53,
+        "endLine": 210,
+        "endChar": 61
+      },
+      "revId": "933daa01b28a160b8380274d3c5f9191d5aad9c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2038c797_5782aaf3",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:15:18Z",
+      "side": 1,
+      "message": "all producer -\u003e any producer",
+      "revId": "933daa01b28a160b8380274d3c5f9191d5aad9c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e600586a_c3e85286",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T16:15:18Z",
+      "side": 1,
+      "message": "stop_delay_ms?",
+      "revId": "933daa01b28a160b8380274d3c5f9191d5aad9c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
