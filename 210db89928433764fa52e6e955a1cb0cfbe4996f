@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc21a7a7_59b5ca00",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-15T17:02:56Z",
+      "side": 1,
+      "message": "Just realized that the logic should be\n\ncommit_size \u003d sizeof(long);\n\nif (commit_size \u003c 8 \u0026\u0026 uname...)\n  ... 64 || armv8\n\nIn other words: if userspace is 64-bit there is no point checking the kernel because, to the best of my knowledge, there are no possible 64-bit user + 32-bit kernel configuration possible.\nTHe issue is only the other way round",
+      "revId": "210db89928433764fa52e6e955a1cb0cfbe4996f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
