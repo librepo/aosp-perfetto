@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05a4d64d_986d9940",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-16T00:26:16Z",
+      "side": 1,
+      "message": "Can this be wrapped with a PERFETTO_UNLIKELY. This is a very hot path.",
+      "range": {
+        "startLine": 1388,
+        "startChar": 8,
+        "endLine": 1388,
+        "endChar": 38
+      },
+      "revId": "855236f94e58f864bf267961526cfb55fc3a09d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
