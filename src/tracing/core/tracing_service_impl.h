@@ -22,6 +22,7 @@
 #include <memory>
 #include <mutex>
 #include <set>
+#include <vector>
 
 #include "perfetto/base/gtest_prod_util.h"
 #include "perfetto/base/logging.h"
@@ -216,6 +217,7 @@ class TracingServiceImpl : public TracingService {
   void NotifyFlushDoneForProducer(ProducerID, FlushRequestID);
   void NotifyDataSourceStarted(ProducerID, const DataSourceInstanceID);
   void NotifyDataSourceStopped(ProducerID, const DataSourceInstanceID);
+  void ActivateTriggers(ProducerID, const std::vector<std::string>& triggers);
 
   // Called by ConsumerEndpointImpl.
   bool DetachConsumer(ConsumerEndpointImpl*, const std::string& key);
@@ -375,6 +377,18 @@ class TracingServiceImpl : public TracingService {
     // prevent that a consumer re-attaches to a session from a different uid.
     uid_t const consumer_uid;
 
+    // The list of triggers this session received while alive and the time they
+    // were received at. This is used to insert 'fake' packets back to the
+    // consumer so they can tell when some event happened. The order matches the
+    // order they were received.
+    std::vector<std::pair<uint64_t, TraceConfig::TriggerConfig::Trigger>>
+        received_triggers;
+
+    // Sometimes a session can go straight from CONFIGURED to DISABLED, in that
+    // case ReadBuffers returns no data including synthetic packets like clock
+    // snapshots.
+    bool session_ever_started = false;
+
     // The trace config provided by the Consumer when calling
     // EnableTracing(), plus any updates performed by ChangeTraceConfig.
     TraceConfig config;
@@ -420,6 +434,11 @@ class TracingServiceImpl : public TracingService {
     uint32_t write_period_ms = 0;
     uint64_t max_file_size_bytes = 0;
     uint64_t bytes_written_into_file = 0;
+  };
+
+  struct TriggerInfo {
+    TracingSessionID session;
+    const TraceConfig::TriggerConfig::Trigger* trigger;
   };
 
   TracingServiceImpl(const TracingServiceImpl&) = delete;
