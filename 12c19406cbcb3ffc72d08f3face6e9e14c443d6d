@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f7a145e1_d3e790c6",
+        "filename": "protos/perfetto/common/activate_triggers_request.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-18T14:18:31Z",
+      "side": 1,
+      "message": "I think we can. I had the following reasons I did this.\n\n1) It seems like all the API requests have protos so I was attempting to follow the style.\n2) mojo struct traits require a type to map as the same in CPP. However Eric pointed out that array\u003cstring\u003e for mojo is already the same as std::vector\u003cstring\u003e so an additional struct trait isn\u0027t needed if all we ever need is a list of strings.\n\nSo I will remove this.",
+      "parentUuid": "d9c19b48_691e6a3d",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1dfed08_befc7724",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45ac8481_9fd319af",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-18T14:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1dfed08_befc7724",
+      "range": {
+        "startLine": 320,
+        "startChar": 13,
+        "endLine": 320,
+        "endChar": 35
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "98a29750_660e17c8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-18T14:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b3d5f84_1fb96b7c",
+      "range": {
+        "startLine": 323,
+        "startChar": 9,
+        "endLine": 324,
+        "endChar": 76
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e297d892_88e771e9",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 10
@@ -85,6 +157,24 @@
       "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6a012ea_aba8c5a1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-18T14:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e297d892_88e771e9",
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "2dbab028_41b16eda",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-18T14:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d18d631_1a4f1ca4",
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22889fd1_32e1d043",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 10
@@ -119,6 +227,24 @@
       "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41ce84be_f0b751bd",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-18T14:18:31Z",
+      "side": 1,
+      "message": "As stated on the TracingSession comment, state !\u003d started isn\u0027t a correct check, because if we are in DISABLED but never started the service will still add the TraceConfig and Snapshot packets to the trace. This would mean we would get a non-empty trace back and we might not be able to check that it is empty in the command line client.\n\nLets decide how we want to track this additional bit of information on the other comment thread.",
+      "parentUuid": "22889fd1_32e1d043",
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -217,6 +343,30 @@
     },
     {
       "key": {
+        "uuid": "d9d4a1f4_0f66944b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-18T14:18:31Z",
+      "side": 1,
+      "message": "As stated in the other comment state !\u003d started isn\u0027t correct because it returns data for a trace that never actually started.\n\nHowever I went ahead and added the OnTraceData call so now we just need to discuss the conditional in the other thread.",
+      "parentUuid": "b14bc895_e6cc283f",
+      "range": {
+        "startLine": 1186,
+        "startChar": 0,
+        "endLine": 1186,
+        "endChar": 11
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec1c3bfb_7474c874",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 10
@@ -240,6 +390,30 @@
     },
     {
       "key": {
+        "uuid": "95a50eb2_837db3d9",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-18T14:18:31Z",
+      "side": 1,
+      "message": "Sure This one actually has a pretty reasonable life time (The trigger is held in the tracing session which will only access this when the tracing session is around) but I completely understand the raw pointer dislike.",
+      "parentUuid": "ec1c3bfb_7474c874",
+      "range": {
+        "startLine": 342,
+        "startChar": 36,
+        "endLine": 342,
+        "endChar": 78
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66879dad_dcd017c1",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 10
@@ -251,6 +425,30 @@
       "writtenOn": "2019-03-15T16:47:18Z",
       "side": 1,
       "message": "Hmm this seems a bit odd, can\u0027t we use the existing state for taking this decision?",
+      "range": {
+        "startLine": 348,
+        "startChar": 9,
+        "endLine": 348,
+        "endChar": 29
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aedd514d_7e63d5bc",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-18T14:18:31Z",
+      "side": 1,
+      "message": "Sadly no.\n\nThere is no way to tell if we went from CONFIGURED -\u003e DISABLED. In that case we want to return no data (including the fake packets the service injects). This is because we want the command line client to not upload empty traces, but if we inject the fake packets when we ReadBuffers on DISABLED the trace is no longer empty but is effectively so.\n\nWould you like this to be changed in some other method?",
+      "parentUuid": "66879dad_dcd017c1",
       "range": {
         "startLine": 348,
         "startChar": 9,
@@ -286,6 +484,30 @@
     },
     {
       "key": {
+        "uuid": "a7c6c669_a2233a58",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-18T14:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6673607_d256a34d",
+      "range": {
+        "startLine": 403,
+        "startChar": 21,
+        "endLine": 403,
+        "endChar": 28
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87b5b38b_fc69c5ba",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 10
@@ -309,6 +531,30 @@
     },
     {
       "key": {
+        "uuid": "7cca4c9b_90ad7bc3",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-18T14:18:31Z",
+      "side": 1,
+      "message": "Done. Again pretty easy to prove this is safe but completely reasonable request.",
+      "parentUuid": "87b5b38b_fc69c5ba",
+      "range": {
+        "startLine": 404,
+        "startChar": 38,
+        "endLine": 404,
+        "endChar": 45
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30b78da9_cc807eec",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 10
@@ -323,6 +569,24 @@
       "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d65fd91_fb706554",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-18T14:18:31Z",
+      "side": 1,
+      "message": "Absolutely we can. I didn\u0027t really have a good handle on how many there could be so I figured since |tracing_sessions_| was a map we could do a map as well removed.",
+      "parentUuid": "30b78da9_cc807eec",
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
