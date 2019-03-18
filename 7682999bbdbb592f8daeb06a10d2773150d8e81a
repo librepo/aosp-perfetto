@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa7ad42_9e595445",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-18T13:58:51Z",
+      "side": 1,
+      "message": "Should we add a comment here that this is ignored if a trigger_config is set? (I\u0027m assuming that\u0027s the case?)",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "7682999bbdbb592f8daeb06a10d2773150d8e81a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
