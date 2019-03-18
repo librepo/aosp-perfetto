@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e5d00f3_e3f85a71",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-18T18:37:54Z",
+      "side": 1,
+      "message": "and the build system has reminded us that enable_extra_guardrails is on the TraceConfig, not DataSourceConfig that we have here.",
+      "range": {
+        "startLine": 169,
+        "startChar": 40,
+        "endLine": 169,
+        "endChar": 43
+      },
+      "revId": "d286cb4cc910a071f3566e8c3e8d1c691c33d516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
