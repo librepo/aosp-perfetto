@@ -112,22 +112,15 @@ export class TrackGroupPanel extends Panel<Attrs> {
     ctx.restore();
 
     const localState = globals.frontendLocalState;
-    // Draw vertical line when hovering on the the notes panel.
-    if (localState.showNotePreview) {
-      drawVerticalLineAtTime(ctx,
-                            localState.timeScale,
-                            localState.hoveredTimestamp,
-                            size.height,
-                            `#aaa`);
-    }
-    // Draw vertical line when shift is pressed.
-    if (localState.showTimeSelectPreview) {
-      drawVerticalLineAtTime(ctx,
-                            localState.timeScale,
-                            localState.hoveredTimestamp,
-                            size.height,
-                            `rgb(52,69,150)`);
-    }
+    drawVerticalLineAtTime(
+        ctx,
+        localState.timeScale,
+        localState.hoveredTimestamp,
+        size.height,
+        `#333`,
+        1 /* width */
+        );
+
     if (globals.state.currentSelection !== null) {
       if (globals.state.currentSelection.kind === 'NOTE') {
         const note = globals.state.notes[globals.state.currentSelection.id];

@@ -37,12 +37,13 @@ import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
 
 import {Child, Children, Controller} from './controller';
 import {globals} from './globals';
+import {LogsController} from './logs_controller';
 import {QueryController, QueryControllerArgs} from './query_controller';
-import {TrackControllerArgs, trackControllerRegistry} from './track_controller';
 import {
   SelectionController,
   SelectionControllerArgs
 } from './selection_controller';
+import {TrackControllerArgs, trackControllerRegistry} from './track_controller';
 
 type States = 'init'|'loading_trace'|'ready';
 
@@ -119,6 +120,11 @@ export class TraceController extends Controller<States> {
         const selectionArgs: SelectionControllerArgs = {engine};
         childControllers.push(
           Child('selection', SelectionController, selectionArgs));
+
+        childControllers.push(Child('logs', LogsController, {
+          engine,
+          app: globals,
+        }));
 
         return childControllers;
 
