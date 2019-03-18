@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a8bf998_ab205b0b",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-18T13:34:28Z",
+      "side": 1,
+      "message": "We have also base::AssumeLittleEndian which might be useful",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "d197261eb829d5ff6a091a8f2e45c047fab0d8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
