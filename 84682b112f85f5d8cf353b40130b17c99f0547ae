@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "386ccf64_7b82d266",
+        "filename": "src/profiling/memory/unwinding_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-18T18:43:54Z",
+      "side": 1,
+      "message": "I think the nicer way was adding a () around the new, i.e. new AllocMetadata().\nFOr aggregate types IIRC it makes the difference between leaving them uninitialized and actually initializing them.\nLGTM anyways given it\u0027s a test and not worth too much trouble.\nWe should probably have a presubmit to guard against new X without () though?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "84682b112f85f5d8cf353b40130b17c99f0547ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
