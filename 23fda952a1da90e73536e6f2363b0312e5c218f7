@@ -22,6 +22,30 @@
       "revId": "23fda952a1da90e73536e6f2363b0312e5c218f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea7ca84_14d36354",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-18T12:40:39Z",
+      "side": 1,
+      "message": "This is \u003d\u003d, the one above is !\u003d :)\n\nIt also needs to be re-checked after StopDataSource() which may set the state to STOPPING, so a simple if/else doesn\u0027t work either.",
+      "parentUuid": "16aaf923_9152a62b",
+      "range": {
+        "startLine": 1461,
+        "startChar": 9,
+        "endLine": 1461,
+        "endChar": 63
+      },
+      "revId": "23fda952a1da90e73536e6f2363b0312e5c218f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
