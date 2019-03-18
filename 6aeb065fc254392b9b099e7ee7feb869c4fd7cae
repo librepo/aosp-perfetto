@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e321bb7b_f629a022",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-18T11:00:21Z",
+      "side": 1,
+      "message": "In this context this means was full partition shadow slice right?",
+      "range": {
+        "startLine": 434,
+        "startChar": 17,
+        "endLine": 434,
+        "endChar": 43
+      },
+      "revId": "6aeb065fc254392b9b099e7ee7feb869c4fd7cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab989907_e03844d9",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-18T11:00:21Z",
+      "side": 1,
+      "message": "Rename this to target_partition? :)",
+      "range": {
+        "startLine": 508,
+        "startChar": 54,
+        "endLine": 508,
+        "endChar": 63
+      },
+      "revId": "6aeb065fc254392b9b099e7ee7feb869c4fd7cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
