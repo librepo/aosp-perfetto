@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16aaf923_9152a62b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-18T12:23:52Z",
+      "side": 1,
+      "message": "collapse with the same if() above and add a curly brace?",
+      "range": {
+        "startLine": 1461,
+        "startChar": 9,
+        "endLine": 1461,
+        "endChar": 63
+      },
+      "revId": "23fda952a1da90e73536e6f2363b0312e5c218f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
