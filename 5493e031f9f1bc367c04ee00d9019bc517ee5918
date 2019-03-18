@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc716e28_f90d4e22",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-18T18:58:01Z",
+      "side": 1,
+      "message": "I\u0027m somewhat concerned that this comment is becoming orphaned, the cflag -DPERFETTO_ANDROID_ASYNC_SAFE_LOG hack is not sane within the GN world - as one cannot push down flags like this (and instead relies on the cflags being pulled into a single generated self-contained Android.bp target). My concern is that now the cflags are further away from the big-scary-I-told-you-so-warning, so we\u0027ll forget and refactor the build deps it in a way that breaks the hack.\n\nI would keep the cflags entry on :heapprofd_client. Don\u0027t have any strong opinions on what :malloc_hooks_backport should do.",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 35
+      },
+      "revId": "5493e031f9f1bc367c04ee00d9019bc517ee5918",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c01d4e6_8d5f9f89",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-18T18:58:01Z",
+      "side": 1,
+      "message": "I\u0027m being quite nitpicky here, but consider rewriting the comment to highlight that this is not the normal target (but not necessary to explain the backporting specifics themselves).",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 65
+      },
+      "revId": "5493e031f9f1bc367c04ee00d9019bc517ee5918",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40e9ffde_a2454ff5",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-18T18:58:01Z",
+      "side": 1,
+      "message": "optional: would be nice to lift this into a separate file(s) with an appropriate name, this file is getting quite cluttered (and out-of-android-tree specific code is quite an unnecessary distraction to the reader).",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "5493e031f9f1bc367c04ee00d9019bc517ee5918",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b77b91a9_a4be9617",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-18T18:58:01Z",
+      "side": 1,
+      "message": "nit: s/ofo/of\n\nSeparately, Primiano wanted to avoid the global destructor, and suggested copying over chromium\u0027s NoDestructor:\nhttps://cs.chromium.org/chromium/src/base/no_destructor.h?l\u003d48\u0026rcl\u003d1c4ea009940dbca7b3087e1123631a3907ab0b84\nBut imo that\u0027s not urgent (also, complex)... My point here is that perhaps the comment should mention that we\u0027re ok with the global ctor, but that it\u0027d still be nice to avoid the global destructor (at some point in the future).",
+      "range": {
+        "startLine": 138,
+        "startChar": 53,
+        "endLine": 138,
+        "endChar": 56
+      },
+      "revId": "5493e031f9f1bc367c04ee00d9019bc517ee5918",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
