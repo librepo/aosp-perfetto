@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8f06afc_60a0c34d",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-18T18:46:44Z",
+      "side": 1,
+      "message": "Quit is called rarely enough for this not to matter, but in case you\u0027re curious here\u0027s what Chrome does to avoid increasing the lock scope:\n\nhttps://cs.chromium.org/chromium/src/base/run_loop.cc?rcl\u003d5e4ec2489fb091b79055fe8748530fb82b76becb\u0026l\u003d176",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 6
+      },
+      "revId": "0c11cb0b9692816f4b4f615bf3ac31e4df6f7a75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
