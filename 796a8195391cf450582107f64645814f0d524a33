@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cdc57e9b_f4770864",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T14:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d457a275_18d94151",
+      "range": {
+        "startLine": 132,
+        "startChar": 69,
+        "endLine": 132,
+        "endChar": 80
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6107803_60a9f83a",
         "filename": "protos/perfetto/ipc/producer_port.proto",
         "patchSetId": 13
@@ -60,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "fb4d0fc6_e61d1eef",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T14:36:36Z",
+      "side": 1,
+      "message": "Done I checked in CodeSearch: http://cs/aosp-pie/external/perfetto/protos/perfetto/ipc/producer_port.proto?rcl\u003df33903d03a446fd2ccdf4c8ee169ca9420cb6d17\n\nAnd NotifyDataSourceStopped is also a Q addition.",
+      "parentUuid": "55b15ee6_92cde28e",
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a909b11_338447d1",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 13
@@ -83,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "e8455c36_4d5829b4",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T14:36:36Z",
+      "side": 1,
+      "message": "I guess looking at this these are public variables, so the trailing underscore isn\u0027t strictly code style. I just thought task_runner was private. I will pretend I never saw this. :D",
+      "parentUuid": "9a909b11_338447d1",
+      "range": {
+        "startLine": 163,
+        "startChar": 34,
+        "endLine": 163,
+        "endChar": 35
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efa70d33_1a7a7072",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 13
@@ -94,6 +160,30 @@
       "writtenOn": "2019-03-19T11:19:10Z",
       "side": 1,
       "message": "Here and everywhere else in this file:\n10-100 ms is an odd time unit.\nIf the tests relies on this to make progress, this should be 1ms, because we shouldn\u0027t delay tests for 100ms for no reason.\nIf this is a timeout that should never be hit, please make this 30 seconds. Some emulators are awfully slow and this will be flaky otherwise.",
+      "range": {
+        "startLine": 245,
+        "startChar": 41,
+        "endLine": 245,
+        "endChar": 44
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9976467_eb1fbe01",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T14:36:36Z",
+      "side": 1,
+      "message": "There are a couple tests where I test we use the proper timeout value.\n\nI.E. if we trigger we should use stop_delay_ms and not |trigger_timeout_ms|.\n\nBut I should be able to set the one that we don\u0027t want to hit to 30 seconds so I made that change.\n\nAnd I changed the timeout that matters to 1ms, but I have some expectations that the value will be close to the actual timeout. Should I choose a bigger value to prevent flaking from emulators?",
+      "parentUuid": "efa70d33_1a7a7072",
       "range": {
         "startLine": 245,
         "startChar": 41,
@@ -129,6 +219,30 @@
     },
     {
       "key": {
+        "uuid": "26591c76_36886d6e",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T14:36:36Z",
+      "side": 1,
+      "message": "I copied this from the test for |deferred_start|. I\u0027m not entirely sure but I think this catches it because we run until idle, and then add a Checkpoint. If the DataSource gets started we won\u0027t ever hit that checkpoint and the test will fail.\n\nAt least I believe that is the case. I tested this by starting the trace and the adding a WaitForStartDataSource and indeed the test failed. So this does actually ensure we don\u0027t start anything because we drain the task runner so everything is idle.",
+      "parentUuid": "1561e45a_20da4979",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 30
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8de945f_b4c2695d",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 13
@@ -140,6 +254,30 @@
       "writtenOn": "2019-03-19T11:19:10Z",
       "side": 1,
       "message": "uhh nice!",
+      "range": {
+        "startLine": 330,
+        "startChar": 31,
+        "endLine": 330,
+        "endChar": 67
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65486b1b_5f7761d8",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T14:36:36Z",
+      "side": 1,
+      "message": "I generally name tests\n\nGeneralCategorySpecificTest\n\nSo StartTracingTrigger is general category\n\nDifferentProducer is the specific thing under test.\n\nDo you want me to find something less wordy?\n\nLike ProducerRestrictedTrigger?",
+      "parentUuid": "c8de945f_b4c2695d",
       "range": {
         "startLine": 330,
         "startChar": 31,
@@ -172,6 +310,30 @@
       "revId": "796a8195391cf450582107f64645814f0d524a33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59abfb12_3165f43f",
+        "filename": "src/tracing/test/fake_producer_endpoint.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T14:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eca72d1_4fc68045",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
