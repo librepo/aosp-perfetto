@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "791df3d3_0b75e188",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:39:28Z",
+      "side": 1,
+      "message": "Do we have a tracking bug?",
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "689d1053_3fe67bd1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:39:28Z",
+      "side": 1,
+      "message": "Should we also check that the normal trace duration \u003d\u003d 0?",
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a794e37_98f6336d",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:39:28Z",
+      "side": 1,
+      "message": "This function is already suuuper looong -- maybe move this into a helper like SetupStartTraceTrigger()?",
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81381a7_5bd48afa",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:39:28Z",
+      "side": 1,
+      "message": "Should we early-out if tsid doesn\u0027t match anymore? (For example if we started tracing with a different config?)",
+      "range": {
+        "startLine": 486,
+        "startChar": 14,
+        "endLine": 486,
+        "endChar": 33
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f63b1cd5_d5e4c8b9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:39:28Z",
+      "side": 1,
+      "message": "\" since no triggers activated.\"?",
+      "range": {
+        "startLine": 489,
+        "startChar": 28,
+        "endLine": 489,
+        "endChar": 30
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c55c23b_289ad2be",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:39:28Z",
+      "side": 1,
+      "message": "Do we ever clean up the tracing session in this case or do we just leak it?",
+      "range": {
+        "startLine": 496,
+        "startChar": 68,
+        "endLine": 497,
+        "endChar": 20
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b643e24e_822c26d1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:39:28Z",
+      "side": 1,
+      "message": "Let\u0027s add regex/prefix matching like we discussed.",
+      "range": {
+        "startLine": 871,
+        "startChar": 27,
+        "endLine": 871,
+        "endChar": 31
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a652f129_5b813ddf",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:39:28Z",
+      "side": 1,
+      "message": "Just checking: does this match the timebase of the root TracePacket?",
+      "range": {
+        "startLine": 890,
+        "startChar": 38,
+        "endLine": 890,
+        "endChar": 51
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b37cabf_a8625011",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:39:28Z",
+      "side": 1,
+      "message": "\"data. This\"",
+      "range": {
+        "startLine": 1270,
+        "startChar": 47,
+        "endLine": 1270,
+        "endChar": 57
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
