@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ac7ca8b_1e325327",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-19T09:33:36Z",
+      "side": 1,
+      "message": "maybe replace this with: \"If specified, the trace will be stopped |duration_ms| after starting.\"\n\n(since this is optional - consumer uses StopTracing if not specified).",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "f7299631e738437212985c87eb72295823e3cd9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
