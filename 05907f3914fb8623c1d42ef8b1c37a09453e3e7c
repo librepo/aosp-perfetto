@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cd2aadc_071042f4",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-03-19T11:44:45Z",
+      "side": 1,
+      "message": "I think we need to make either the name of this or the function below more descriptive. Or just add comments to explain exactly what each of them do.",
+      "revId": "05907f3914fb8623c1d42ef8b1c37a09453e3e7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c97f23b_d369c7ca",
+        "filename": "ui/src/frontend/logs_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-03-19T11:44:45Z",
+      "side": 1,
+      "message": "delete",
+      "revId": "05907f3914fb8623c1d42ef8b1c37a09453e3e7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6a75a4e_38fc390d",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-03-19T11:44:45Z",
+      "side": 1,
+      "message": "I think we still need the if checks above. At the moment the line remains after hovering on the note panel and doesn\u0027t move. It\u0027s a little confusing.",
+      "revId": "05907f3914fb8623c1d42ef8b1c37a09453e3e7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10849958_be269250",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-03-19T11:44:45Z",
+      "side": 1,
+      "message": "See comment in track group panel.",
+      "revId": "05907f3914fb8623c1d42ef8b1c37a09453e3e7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d57385_0b41a438",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-03-19T11:44:45Z",
+      "side": 1,
+      "message": "Something must be a little wrong here. Try: clicking on a slice or note and then on the track. It shows the logs panel but no logs. It takes another click before logs are shown.",
+      "revId": "05907f3914fb8623c1d42ef8b1c37a09453e3e7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
