@@ -461,6 +461,30 @@
     },
     {
       "key": {
+        "uuid": "e4935466_081550a6",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T13:25:04Z",
+      "side": 1,
+      "message": "Discussed offline we can do this by checking the tracing session\u0027s config and if we\u0027ve received any triggers yet to tell if this is the case.",
+      "parentUuid": "aedd514d_7e63d5bc",
+      "range": {
+        "startLine": 348,
+        "startChar": 9,
+        "endLine": 348,
+        "endChar": 29
+      },
+      "revId": "12c19406cbcb3ffc72d08f3face6e9e14c443d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6673607_d256a34d",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 10

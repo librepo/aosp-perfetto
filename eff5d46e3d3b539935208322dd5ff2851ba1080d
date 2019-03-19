@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e7c06ae6_51744956",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T13:25:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58f76e6b_4c962dc5",
+      "revId": "eff5d46e3d3b539935208322dd5ff2851ba1080d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6fe4eea_8d927693",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 13
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "1ee93674_cc851f6a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T13:25:04Z",
+      "side": 1,
+      "message": "I guess its a slightly stronger promise that nothing gets read, but in the START_TRACING we never actually have any data to begin with.\n\nAnd in the STOP_TRACING mode there will be data in the buffers so we need to FlushAndDisable, but ReadBuffers could be called in the middle of the trace so we still need the protection even if we did call FreeBuffers here.\n\nAs Eric says I think Disable is a more natural state to move into. But I\u0027m fine with it being either way.",
+      "parentUuid": "07f638ec_d0e114d8",
+      "range": {
+        "startLine": 493,
+        "startChar": 23,
+        "endLine": 493,
+        "endChar": 37
+      },
+      "revId": "eff5d46e3d3b539935208322dd5ff2851ba1080d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7042d8f6_d04af6d8",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 13
@@ -86,6 +128,30 @@
       "revId": "eff5d46e3d3b539935208322dd5ff2851ba1080d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73828c2b_01de48e3",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T13:25:04Z",
+      "side": 1,
+      "message": "Which ever one happens first will cause the trace to start.\n\n|deferred_start| requires that the consumer call StartTracing on the consumer port.\n\nand start_trigger requires that you send a trigger on the producer port and it will then call StartTracing.\n\nAfter the first call to StartTracing all future ones create debug log messages but don\u0027t do anything (State has already moved past CONFIGURED so it bails early).\n\nAdded a comment.",
+      "parentUuid": "7042d8f6_d04af6d8",
+      "range": {
+        "startLine": 502,
+        "startChar": 11,
+        "endLine": 502,
+        "endChar": 25
+      },
+      "revId": "eff5d46e3d3b539935208322dd5ff2851ba1080d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -112,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "dbafb2d7_8b4079a6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T13:25:04Z",
+      "side": 1,
+      "message": "Ah yeah in the switch to the N^2 algorithm this got moved in by mistake whoops.",
+      "parentUuid": "caf29505_2d7f2d5f",
+      "range": {
+        "startLine": 868,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 32
+      },
+      "revId": "eff5d46e3d3b539935208322dd5ff2851ba1080d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d548ce53_977c8e38",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 13
@@ -129,6 +219,24 @@
     },
     {
       "key": {
+        "uuid": "ddf7019b_e898f0f3",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T13:25:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d548ce53_977c8e38",
+      "revId": "eff5d46e3d3b539935208322dd5ff2851ba1080d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c374f104_ab8b81a7",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 13
@@ -143,6 +251,24 @@
       "revId": "eff5d46e3d3b539935208322dd5ff2851ba1080d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "434d37a9_2642476a",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T13:25:04Z",
+      "side": 1,
+      "message": "Yup removed the map that used it whoops.",
+      "parentUuid": "c374f104_ab8b81a7",
+      "revId": "eff5d46e3d3b539935208322dd5ff2851ba1080d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
