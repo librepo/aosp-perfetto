@@ -268,7 +268,7 @@ TEST_F(TracingServiceImplTest, StartTracingTriggerDeferredStart) {
 
   ASSERT_EQ(1u, tracing_session()->received_triggers.size());
   EXPECT_EQ("trigger_name",
-            tracing_session()->received_triggers[0].second.name());
+            tracing_session()->received_triggers[0].trigger.name());
 
   EXPECT_THAT(
       consumer->ReadBuffers(),
@@ -573,7 +573,7 @@ TEST_F(TracingServiceImplTest, StartTracingTriggerMultipleTraces) {
   auto* tracing_session_1 = GetTracingSession(tracing_session_1_id);
   ASSERT_EQ(1u, tracing_session_1->received_triggers.size());
   EXPECT_EQ("trigger_name",
-            tracing_session_1->received_triggers[0].second.name());
+            tracing_session_1->received_triggers[0].trigger.name());
 
   // This is actually dependent on the order in which the triggers were received
   // but there isn't really a better way than iteration order so probably not to
@@ -582,13 +582,13 @@ TEST_F(TracingServiceImplTest, StartTracingTriggerMultipleTraces) {
   ASSERT_EQ(2u, tracing_session_2->received_triggers.size());
 
   EXPECT_EQ("trigger_name",
-            tracing_session_2->received_triggers[0].second.name());
-  EXPECT_EQ(1, tracing_session_2->received_triggers[0].second.stop_delay_ms());
+            tracing_session_2->received_triggers[0].trigger.name());
+  EXPECT_EQ(1, tracing_session_2->received_triggers[0].trigger.stop_delay_ms());
 
   EXPECT_EQ("trigger_name_2",
-            tracing_session_2->received_triggers[1].second.name());
+            tracing_session_2->received_triggers[1].trigger.name());
   EXPECT_EQ(30000,
-            tracing_session_2->received_triggers[1].second.stop_delay_ms());
+            tracing_session_2->received_triggers[1].trigger.stop_delay_ms());
 
   auto writer1 = producer->CreateTraceWriter("ds_1");
   auto writer2 = producer->CreateTraceWriter("ds_2");
@@ -638,6 +638,179 @@ TEST_F(TracingServiceImplTest, StartTracingTriggerMultipleTraces) {
   EXPECT_TRUE(flushed_writer_2);
 }
 
+// Creates a tracing session with a START_TRACING trigger and checks that the
+// received_triggers are emitted as packets.
+TEST_F(TracingServiceImplTest, EmitReceivedTriggersStartTracingTrigger) {
+  std::unique_ptr<MockConsumer> consumer = CreateMockConsumer();
+  consumer->Connect(svc.get());
+
+  std::unique_ptr<MockProducer> producer = CreateMockProducer();
+  producer->Connect(svc.get(), "mock_producer");
+
+  // Create two data sources but enable only one of them.
+  producer->RegisterDataSource("ds_1");
+  producer->RegisterDataSource("ds_2");
+
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(128);
+  trace_config.add_data_sources()->mutable_config()->set_name("ds_1");
+  auto* trigger_config = trace_config.mutable_trigger_config();
+  trigger_config->set_trigger_mode(TraceConfig::TriggerConfig::START_TRACING);
+  auto* trigger = trigger_config->add_triggers();
+  trigger->set_name("trigger_name");
+  trigger->set_stop_delay_ms(30);
+  trigger->set_producer_name_regex("mock_produc[e-r]+");
+
+  trigger_config->set_trigger_timeout_ms(100);
+
+  consumer->EnableTracing(trace_config);
+  producer->WaitForTracingSetup();
+  producer->WaitForDataSourceSetup("ds_1");
+
+  // Just ensure the system is fully set up.
+  task_runner.RunUntilIdle();
+
+  // The trace won't start until we send the trigger since we have a
+  // START_TRACING trigger defined.
+  std::vector<std::string> req;
+  req.push_back("trigger_name");
+  req.push_back("trigger_name_2");
+  req.push_back("trigger_name_3");
+  producer->endpoint()->ActivateTriggers(req);
+
+  producer->WaitForDataSourceStart("ds_1");
+  auto writer1 = producer->CreateTraceWriter("ds_1");
+  producer->WaitForFlush(writer1.get());
+  producer->WaitForDataSourceStop("ds_1");
+  consumer->WaitForTracingDisabled();
+
+  ASSERT_EQ(1u, tracing_session()->received_triggers.size());
+  EXPECT_EQ("trigger_name",
+            tracing_session()->received_triggers[0].trigger.name());
+
+  auto buffers = consumer->ReadBuffers();
+  EXPECT_THAT(
+      buffers,
+      Contains(Property(
+          &protos::TracePacket::trace_config,
+          Property(
+              &protos::TraceConfig::trigger_config,
+              Property(
+                  &protos::TraceConfig::TriggerConfig::trigger_mode,
+                  Eq(protos::TraceConfig::TriggerConfig::START_TRACING))))));
+  auto expect_received_trigger = [&](const std::string& name) {
+    return Contains(Property(
+        &protos::TracePacket::received_triggers,
+        Property(
+            &protos::ReceivedTriggers::triggers,
+            Contains(Property(
+                &protos::ReceivedTrigger::trigger,
+                Property(&protos::TraceConfig::TriggerConfig::Trigger::name,
+                         Eq(name)))))));
+  };
+  EXPECT_THAT(buffers, expect_received_trigger("trigger_name"));
+  EXPECT_THAT(buffers,
+              ::testing::Not(expect_received_trigger("trigger_name_2")));
+  EXPECT_THAT(buffers,
+              ::testing::Not(expect_received_trigger("trigger_name_3")));
+  EXPECT_THAT(buffers,
+              Contains(Property(
+                  &protos::TracePacket::received_triggers,
+                  Property(&protos::ReceivedTriggers::triggers,
+                           Contains(Property(
+                               &protos::ReceivedTrigger::trigger,
+                               Property(&protos::TraceConfig::TriggerConfig::
+                                            Trigger::producer_name_regex,
+                                        Eq("mock_produc[e-r]+"))))))));
+  EXPECT_THAT(
+      buffers,
+      Contains(Property(
+          &protos::TracePacket::received_triggers,
+          Property(&protos::ReceivedTriggers::triggers,
+                   Contains(Property(&protos::ReceivedTrigger::producer_name,
+                                     Eq("mock_producer")))))));
+}
+
+// Creates a tracing session with a START_TRACING trigger and checks that the
+// received_triggers are emitted as packets.
+TEST_F(TracingServiceImplTest, EmitReceivedTriggersStopTracingTrigger) {
+  std::unique_ptr<MockConsumer> consumer = CreateMockConsumer();
+  consumer->Connect(svc.get());
+
+  std::unique_ptr<MockProducer> producer = CreateMockProducer();
+  producer->Connect(svc.get(), "mock_producer");
+
+  // Create two data sources but enable only one of them.
+  producer->RegisterDataSource("ds_1");
+  producer->RegisterDataSource("ds_2");
+
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(128);
+  trace_config.add_data_sources()->mutable_config()->set_name("ds_1");
+  auto* trigger_config = trace_config.mutable_trigger_config();
+  trigger_config->set_trigger_mode(TraceConfig::TriggerConfig::STOP_TRACING);
+  auto* trigger = trigger_config->add_triggers();
+  trigger->set_name("trigger_name");
+  trigger->set_stop_delay_ms(30);
+  trigger = trigger_config->add_triggers();
+  trigger->set_name("trigger_name_3");
+  trigger->set_stop_delay_ms(30);
+
+  trigger_config->set_trigger_timeout_ms(100);
+
+  consumer->EnableTracing(trace_config);
+  producer->WaitForTracingSetup();
+  producer->WaitForDataSourceSetup("ds_1");
+  producer->WaitForDataSourceStart("ds_1");
+
+  // Just ensure the system is fully set up.
+  task_runner.RunUntilIdle();
+
+  // The trace won't start until we send the trigger. since we have a
+  // START_TRACING trigger defined.
+  std::vector<std::string> req;
+  req.push_back("trigger_name");
+  req.push_back("trigger_name_2");
+  req.push_back("trigger_name_3");
+  producer->endpoint()->ActivateTriggers(req);
+
+  auto writer1 = producer->CreateTraceWriter("ds_1");
+  producer->WaitForFlush(writer1.get());
+  producer->WaitForDataSourceStop("ds_1");
+  consumer->WaitForTracingDisabled();
+
+  ASSERT_EQ(2u, tracing_session()->received_triggers.size());
+  EXPECT_EQ("trigger_name",
+            tracing_session()->received_triggers[0].trigger.name());
+  EXPECT_EQ("trigger_name_3",
+            tracing_session()->received_triggers[1].trigger.name());
+
+  auto buffers = consumer->ReadBuffers();
+  EXPECT_THAT(
+      buffers,
+      Contains(Property(
+          &protos::TracePacket::trace_config,
+          Property(
+              &protos::TraceConfig::trigger_config,
+              Property(
+                  &protos::TraceConfig::TriggerConfig::trigger_mode,
+                  Eq(protos::TraceConfig::TriggerConfig::STOP_TRACING))))));
+  auto expect_received_trigger = [&](const std::string& name) {
+    return Contains(Property(
+        &protos::TracePacket::received_triggers,
+        Property(
+            &protos::ReceivedTriggers::triggers,
+            Contains(Property(
+                &protos::ReceivedTrigger::trigger,
+                Property(&protos::TraceConfig::TriggerConfig::Trigger::name,
+                         Eq(name)))))));
+  };
+  EXPECT_THAT(buffers, expect_received_trigger("trigger_name"));
+  EXPECT_THAT(buffers,
+              ::testing::Not(expect_received_trigger("trigger_name_2")));
+  EXPECT_THAT(buffers, expect_received_trigger("trigger_name_3"));
+}
+
 // Creates a tracing session with a STOP_TRACING trigger and checks that the
 // session is cleaned up after |trigger_timeout_ms|.
 TEST_F(TracingServiceImplTest, StopTracingTriggerTimeout) {
@@ -658,18 +831,18 @@ TEST_F(TracingServiceImplTest, StopTracingTriggerTimeout) {
   trigger_config->set_trigger_mode(TraceConfig::TriggerConfig::STOP_TRACING);
   auto* trigger = trigger_config->add_triggers();
   trigger->set_name("trigger_name");
-  trigger->set_stop_delay_ms(100);
+  trigger->set_stop_delay_ms(30000);
 
-  trigger_config->set_trigger_timeout_ms(30);
+  trigger_config->set_trigger_timeout_ms(1);
 
-  auto start_ns = base::GetBootTimeNs().count();
   consumer->EnableTracing(trace_config);
   producer->WaitForTracingSetup();
 
   producer->WaitForDataSourceSetup("ds_1");
   producer->WaitForDataSourceStart("ds_1");
 
-  task_runner.RunUntilIdle();
+  // Make sure we don't get unexpected DataSourceStart() notifications yet.
+  EXPECT_CALL(*producer, StartDataSource(_, _)).Times(0);
 
   // The trace won't return data until unless we send a trigger at this point.
   EXPECT_THAT(consumer->ReadBuffers(), ::testing::IsEmpty());
@@ -681,8 +854,6 @@ TEST_F(TracingServiceImplTest, StopTracingTriggerTimeout) {
 
   producer->WaitForDataSourceStop("ds_1");
   consumer->WaitForTracingDisabled();
-  EXPECT_NEAR(base::GetBootTimeNs().count() - start_ns, 3e+7 /* 30ms */,
-              /* 10ms */ 1e+7);
   EXPECT_THAT(consumer->ReadBuffers(), ::testing::IsEmpty());
 }
 
@@ -707,11 +878,10 @@ TEST_F(TracingServiceImplTest, StopTracingTriggerRingBuffer) {
   trigger_config->set_trigger_mode(TraceConfig::TriggerConfig::STOP_TRACING);
   auto* trigger = trigger_config->add_triggers();
   trigger->set_name("trigger_name");
-  trigger->set_stop_delay_ms(100);
+  trigger->set_stop_delay_ms(1);
 
-  trigger_config->set_trigger_timeout_ms(30);
+  trigger_config->set_trigger_timeout_ms(30000);
 
-  auto start_ns = base::GetBootTimeNs().count();
   consumer->EnableTracing(trace_config);
   producer->WaitForTracingSetup();
 
@@ -755,19 +925,12 @@ TEST_F(TracingServiceImplTest, StopTracingTriggerRingBuffer) {
 
   ASSERT_EQ(1u, tracing_session()->received_triggers.size());
   EXPECT_EQ("trigger_name",
-            tracing_session()->received_triggers[0].second.name());
+            tracing_session()->received_triggers[0].trigger.name());
 
   producer->WaitForDataSourceStop("ds_1");
   consumer->WaitForTracingDisabled();
-  // In this trace we received a trigger so we should finish the trace after the
-  // |stop_delay_ms| (100ms) not the |trigger_timeout_ms| which is 30ms.
-  EXPECT_NEAR(base::GetBootTimeNs().count() - start_ns, 1e+8 /* 100ms */,
-              /* 10ms */ 1e+7);
-  // There are 5 preample packets plus the kNumTestPackets we wrote out. The
-  // large_payload one should be overwritten.
-  static const int kNumPreamblePackets = 5;
   auto buffers = consumer->ReadBuffers();
-  EXPECT_EQ(kNumTestPackets + kNumPreamblePackets, buffers.size());
+  EXPECT_LT(kNumTestPackets, buffers.size());
   // We expect for the TraceConfig preamble packet to be there correctly and
   // then we expect each payload to be there, but not the |large_payload|
   // packet.
@@ -845,9 +1008,9 @@ TEST_F(TracingServiceImplTest, StopTracingTriggerMultipleTriggers) {
 
   ASSERT_EQ(2u, tracing_session()->received_triggers.size());
   EXPECT_EQ("trigger_name",
-            tracing_session()->received_triggers[0].second.name());
+            tracing_session()->received_triggers[0].trigger.name());
   EXPECT_EQ("trigger_name_2",
-            tracing_session()->received_triggers[1].second.name());
+            tracing_session()->received_triggers[1].trigger.name());
 
   producer->WaitForDataSourceStop("ds_1");
   consumer->WaitForTracingDisabled();
