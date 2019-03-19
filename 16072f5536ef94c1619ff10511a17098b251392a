@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "24cbcbe4_6e90c9fd",
+        "filename": "src/protozero/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-19T19:47:22Z",
+      "side": 1,
+      "message": "+1 we definitely don\u0027t parse packed repeated fields and we should error here.",
+      "parentUuid": "bb549413_0fd03371",
+      "revId": "16072f5536ef94c1619ff10511a17098b251392a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b0de5ba_defcf67a",
         "filename": "src/trace_processor/trace_blob_view.h",
         "patchSetId": 11
