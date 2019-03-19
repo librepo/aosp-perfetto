@@ -220,6 +220,30 @@
     },
     {
       "key": {
+        "uuid": "07f20906_d334c686",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T16:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55d0ff1e_8936b647",
+      "range": {
+        "startLine": 245,
+        "startChar": 41,
+        "endLine": 245,
+        "endChar": 44
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1561e45a_20da4979",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 13
@@ -311,6 +335,30 @@
       "revId": "796a8195391cf450582107f64645814f0d524a33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "331f5275_7a1e29d9",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T16:15:15Z",
+      "side": 1,
+      "message": "Resolving reopen if you want a rename.",
+      "parentUuid": "65486b1b_5f7761d8",
+      "range": {
+        "startLine": 330,
+        "startChar": 31,
+        "endLine": 330,
+        "endChar": 67
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
