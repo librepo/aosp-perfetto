@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d457a275_18d94151",
+        "filename": "include/perfetto/tracing/core/tracing_service.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T11:19:10Z",
+      "side": 1,
+      "message": "s/the service/any tracing session/",
+      "range": {
+        "startLine": 132,
+        "startChar": 69,
+        "endLine": 132,
+        "endChar": 80
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6107803_60a9f83a",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T11:19:10Z",
+      "side": 1,
+      "message": "Since you are here, mind adding a section like:\n\n// ----------------------------------------------------\n// All methods below have been introduced in Android Q.\n// ----------------------------------------------------\n\nAnd moving ActivateTriggers, RegisterTraceWriter, UnregisterTraceWriter below it?\n(Check with Eric or with git log, I think these are the only three introduced after P)",
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a909b11_338447d1",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T11:19:10Z",
+      "side": 1,
+      "message": "I don\u0027t disagree with the change, but now the two vars (runner and svc) are inconsistent.\nEither consistently update both or pretend you never saw this :D",
+      "range": {
+        "startLine": 163,
+        "startChar": 34,
+        "endLine": 163,
+        "endChar": 35
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa70d33_1a7a7072",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T11:19:10Z",
+      "side": 1,
+      "message": "Here and everywhere else in this file:\n10-100 ms is an odd time unit.\nIf the tests relies on this to make progress, this should be 1ms, because we shouldn\u0027t delay tests for 100ms for no reason.\nIf this is a timeout that should never be hit, please make this 30 seconds. Some emulators are awfully slow and this will be flaky otherwise.",
+      "range": {
+        "startLine": 245,
+        "startChar": 41,
+        "endLine": 245,
+        "endChar": 44
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1561e45a_20da4979",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T11:19:10Z",
+      "side": 1,
+      "message": "Not sure  this RunUntilIdle buys anything. Even if you get an unexpected DataSourceStart that shoudl reasonably happen before the Stop or TracingDisabled below",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 30
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8de945f_b4c2695d",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T11:19:10Z",
+      "side": 1,
+      "message": "uhh nice!",
+      "range": {
+        "startLine": 330,
+        "startChar": 31,
+        "endLine": 330,
+        "endChar": 67
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eca72d1_4fc68045",
+        "filename": "src/tracing/test/fake_producer_endpoint.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T11:19:10Z",
+      "side": 1,
+      "message": "in general not required if the classes are from method signatures inherited by the parent class (hence expected to be included by tracing_service.h)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "796a8195391cf450582107f64645814f0d524a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
