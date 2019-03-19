@@ -108,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "30c70849_8c6be8f0",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T13:25:13Z",
+      "side": 1,
+      "message": "ahh fair enough, forgot about that.\nMaybe add a comment then to explain this.",
+      "parentUuid": "07f638ec_d0e114d8",
+      "range": {
+        "startLine": 493,
+        "startChar": 23,
+        "endLine": 493,
+        "endChar": 37
+      },
+      "revId": "eff5d46e3d3b539935208322dd5ff2851ba1080d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7042d8f6_d04af6d8",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 13
@@ -234,6 +258,24 @@
       "revId": "eff5d46e3d3b539935208322dd5ff2851ba1080d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac48888c_7aac5f4d",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T13:25:13Z",
+      "side": 1,
+      "message": "Yeah let\u0027s keep DisableTracing for now and then look at doing that after Q.\nDon\u0027t want to make too many unnecessary changes to the existing code paths.\nFine enough with disabletracing for now.",
+      "parentUuid": "d548ce53_977c8e38",
+      "revId": "eff5d46e3d3b539935208322dd5ff2851ba1080d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
