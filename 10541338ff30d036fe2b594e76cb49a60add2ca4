@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32e359cd_bf196e29",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:24:48Z",
+      "side": 1,
+      "message": "A word missing around here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 53,
+        "endLine": 24,
+        "endChar": 55
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561cf764_59800f5d",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:24:48Z",
+      "side": 1,
+      "message": "Could we use the timestamp in the root tracepacket instead of adding another one?",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4165c9b_9d5f03e4",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:24:48Z",
+      "side": 1,
+      "message": "Let\u0027s add the producer name here too like discussed.",
+      "range": {
+        "startLine": 28,
+        "startChar": 45,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84d54518_e11c700e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:24:48Z",
+      "side": 1,
+      "message": "Hmm, we don\u0027t actually need to write things into the trace in time order, so we could write the triggers whenever -- as long as they\u0027re not duplicated.",
+      "range": {
+        "startLine": 2126,
+        "startChar": 5,
+        "endLine": 2126,
+        "endChar": 18
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22714dd4_e8cee663",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:24:48Z",
+      "side": 1,
+      "message": "Is there a reason to not always write these?",
+      "range": {
+        "startLine": 2129,
+        "startChar": 6,
+        "endLine": 2129,
+        "endChar": 21
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd2171a4_b98a6e44",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:24:48Z",
+      "side": 1,
+      "message": "nit: braces",
+      "range": {
+        "startLine": 2130,
+        "startChar": 45,
+        "endLine": 2130,
+        "endChar": 46
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0575f408_8589d7cf",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:24:48Z",
+      "side": 1,
+      "message": "s/.//",
+      "range": {
+        "startLine": 688,
+        "startChar": 52,
+        "endLine": 688,
+        "endChar": 53
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def584e9_724ec980",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:24:48Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 703,
+        "startChar": 17,
+        "endLine": 703,
+        "endChar": 20
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ef6873e_66ed35a0",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:24:48Z",
+      "side": 1,
+      "message": "Even this might be too flaky -- maybe just check it\u0027s between when we sent the config and now?",
+      "range": {
+        "startLine": 703,
+        "startChar": 36,
+        "endLine": 703,
+        "endChar": 46
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32351f97_13f08a58",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:24:48Z",
+      "side": 1,
+      "message": "Mind checking the uid too?",
+      "range": {
+        "startLine": 729,
+        "startChar": 23,
+        "endLine": 729,
+        "endChar": 46
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "303c1ba7_066585cf",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-19T17:24:48Z",
+      "side": 1,
+      "message": "Could this be a shared utility function?",
+      "range": {
+        "startLine": 803,
+        "startChar": 7,
+        "endLine": 803,
+        "endChar": 30
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
