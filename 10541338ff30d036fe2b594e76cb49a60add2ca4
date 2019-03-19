@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47bcd9cf_0ce622dc",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T18:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32e359cd_bf196e29",
+      "range": {
+        "startLine": 24,
+        "startChar": 53,
+        "endLine": 24,
+        "endChar": 55
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "561cf764_59800f5d",
         "filename": "protos/perfetto/trace/received_trigger.proto",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c815c26f_b3d6fb67",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T18:20:55Z",
+      "side": 1,
+      "message": "No, because ordering is important in the trace processor and being crazy out of order would require a lot of memory to be help (all the trace would have to be loaded). And for STOP_TRACING this is completely out of order relative to the time received. I originally asked hjd@ about using the root trace packet timestamp field but he suggested it would be better for now to not set a real time field that would cause problems in the UI.",
+      "parentUuid": "561cf764_59800f5d",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3943e72b_bfa074b9",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T18:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4165c9b_9d5f03e4",
+      "range": {
+        "startLine": 28,
+        "startChar": 45,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84d54518_e11c700e",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8de7f836_f5695bce",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T18:20:55Z",
+      "side": 1,
+      "message": "Ordering matter because of something about sorting in the trace processor if its out of order the packet has to be held and they have to sort the entire trace together. So we only emit once so it can be handled as a special packet.",
+      "parentUuid": "84d54518_e11c700e",
+      "range": {
+        "startLine": 2126,
+        "startChar": 5,
+        "endLine": 2126,
+        "endChar": 18
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22714dd4_e8cee663",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2019-03-19T17:24:48Z",
       "side": 1,
       "message": "Is there a reason to not always write these?",
+      "range": {
+        "startLine": 2129,
+        "startChar": 6,
+        "endLine": 2129,
+        "endChar": 21
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41074f66_36755600",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T18:20:55Z",
+      "side": 1,
+      "message": "Just wasted noise if the session doesn\u0027t have any triggers it will be a packet of \n\n{\ntrusted_uid\ntrusted_packet_sequence_id\n{}\n}\n\nSeems like its better to just not emit it, but if you think its better to emit an empty one.",
+      "parentUuid": "22714dd4_e8cee663",
       "range": {
         "startLine": 2129,
         "startChar": 6,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "f6764fce_18e76531",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T18:20:55Z",
+      "side": 1,
+      "message": "Yeah I agree but I was following the style of the other Emit functions that don\u0027t use braces. I went ahead and added them.\n\nLooking at it apparently I habitually added it to the previous one at some point :D",
+      "parentUuid": "bd2171a4_b98a6e44",
+      "range": {
+        "startLine": 2130,
+        "startChar": 45,
+        "endLine": 2130,
+        "endChar": 46
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0575f408_8589d7cf",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 2
@@ -160,6 +304,30 @@
       "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccc8dde9_bcb27df1",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T18:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0575f408_8589d7cf",
+      "range": {
+        "startLine": 688,
+        "startChar": 52,
+        "endLine": 688,
+        "endChar": 53
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +377,54 @@
     },
     {
       "key": {
+        "uuid": "1380ece0_aa8c2717",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T18:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "def584e9_724ec980",
+      "range": {
+        "startLine": 703,
+        "startChar": 17,
+        "endLine": 703,
+        "endChar": 20
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dc93a87_c1d26178",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T18:20:55Z",
+      "side": 1,
+      "message": "Yeah this was a left over before primiano pointed out that this would be flaky :( wish I could inject clocks.",
+      "parentUuid": "6ef6873e_66ed35a0",
+      "range": {
+        "startLine": 703,
+        "startChar": 36,
+        "endLine": 703,
+        "endChar": 46
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32351f97_13f08a58",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 2
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "2b7791d3_ecd9345e",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T18:20:55Z",
+      "side": 1,
+      "message": "That hard to do because the uid is in the trusted packet section not the ReceivedTriggers message itself. I\u0027m going to leave this untested for now let me know if you feel strongly about this.",
+      "parentUuid": "32351f97_13f08a58",
+      "range": {
+        "startLine": 729,
+        "startChar": 23,
+        "endLine": 729,
+        "endChar": 46
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "303c1ba7_066585cf",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 2
@@ -252,6 +492,30 @@
       "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1960b47_d40fc4c9",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-19T18:20:55Z",
+      "side": 1,
+      "message": "How about this you tell me how to correctly define the return type of this function and I\u0027ll move it to a utility.\n\nThe only way I know how is to explicitly instantiate all the templates or use decltype.\n\nBoth are really ugly and this is only duplicated in these two tests.",
+      "parentUuid": "303c1ba7_066585cf",
+      "range": {
+        "startLine": 803,
+        "startChar": 7,
+        "endLine": 803,
+        "endChar": 30
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
