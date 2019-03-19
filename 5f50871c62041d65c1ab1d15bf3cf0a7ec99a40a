@@ -1,0 +1,490 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5931c05_e2e37571",
+        "filename": "include/perfetto/base/string_view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "should this return StringView(\"\", 0) ?",
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06236b67_3a354798",
+        "filename": "include/perfetto/base/string_view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "this needs to check if data_ is null now and return \"\" if it\u0027s the case.",
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a5e4dc3_34a8d99f",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "NullTermStringView should probablyh have a c_str() method to make it clear that it\u0027s null terminated",
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b88ea5e0_f4f29d97",
+        "filename": "src/trace_processor/null_term_string_view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5840abb_cf1b15df",
+        "filename": "src/trace_processor/null_term_string_view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "Can you add some tests to make sure that \u003d\u003d, !\u003d and comparison operators still work?",
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0406b24e_39c5d38a",
+        "filename": "src/trace_processor/null_term_string_view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "move these up after the ctor.",
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "142dc79f_d030a431",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "Maybe you should build a StringView from this and use stringview comparisons below?",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 77
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da1a0e4_172a5252",
+        "filename": "src/trace_processor/sqlite_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "can we use StringView\u0027s operator\u003e (I think you need to introduce it though)?\n\nThe mix of c-str functions and StringView is really confusing.",
+      "range": {
+        "startLine": 464,
+        "startChar": 9,
+        "endLine": 464,
+        "endChar": 15
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa502ae_ad496804",
+        "filename": "src/trace_processor/storage_columns.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "why this layer of magic?",
+      "range": {
+        "startLine": 264,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 14
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4a7dd33_94d5b620",
+        "filename": "src/trace_processor/storage_schema.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "all this is very hard to read and at very least needs some comments.\nI got lost, you have a vector of strings and you end up deriving string bview out of this?\nHow are you guaranteed that pointers inside std::string(s) are stable?",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b5a7196_275ca081",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "consider inlining this check if you speculate will happen frequently",
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "558fac66_765a4ef0",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "maybe this should be inlined as well? seems a hotpath",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 3
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c74b134f_1c2534d4",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "souldn\u0027t you\n1) first check that the string size \u003c 64K\n2) cast to uint16_t ?",
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96e8e868_5e327625",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "please comment, this stuff is not obvious at all",
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a9a605e_06ad9c9f",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "why don\u0027t you just memcpy(ptr, str.data(), 2) ? (same backwards)",
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd5a9f0_aa52aa4a",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "in O(1)",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6a3fbbb_588491db",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "don\u0027t we have already StringId for this?",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "204bfc8a_0d80d860",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "there doesn\u0027t seem to be a good reason to inline the dtor, can you move this to the .cc file?",
+      "range": {
+        "startLine": 52,
+        "startChar": 18,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9950cff_955eaf29",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "ditto here and below",
+      "range": {
+        "startLine": 55,
+        "startChar": 38,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5077206_63d70483",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "this should be a constexpr static field.",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18b3a9f3_f29cb068",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "pretty sure these ALWAYS_INLINE are useless given that you are defining an inline function in a header",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 24
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1933014a_b1b9d32f",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "add some comments, this is very magical without them.\nAlso typically I see sizeof(void*) for checking size of a pointer",
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f356f3a8_0a8190de",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "this should be uintptr_t",
+      "range": {
+        "startLine": 128,
+        "startChar": 44,
+        "endLine": 128,
+        "endChar": 52
+      },
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ef2347f_8e4e8314",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-19T12:17:54Z",
+      "side": 1,
+      "message": "comments plz",
+      "revId": "5f50871c62041d65c1ab1d15bf3cf0a7ec99a40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
