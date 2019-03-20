@@ -22,6 +22,30 @@
       "revId": "a95aef97b6519a34a6c3c638a6db666e13fb6ed4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdefc99e_b4fd0020",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T12:08:50Z",
+      "side": 1,
+      "message": "Or also set self to null so the error would be more explicit",
+      "parentUuid": "c91fa526_fd82845b",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 24
+      },
+      "revId": "a95aef97b6519a34a6c3c638a6db666e13fb6ed4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
