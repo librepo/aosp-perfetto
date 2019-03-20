@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "88803e92_edb10a14",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-20T22:49:43Z",
+      "side": 1,
+      "message": "Hmmm I think there is some misunderstanding. All my uint8_t* pointers always point to the start of the whole metadata block of the string (i.e. the first byte of the size) - this is consistent throughout. Whenever I have a pointer to the start of the string, I immediately cast it to a char*.",
+      "parentUuid": "8c8950f5_efd0aaea",
+      "range": {
+        "startLine": 167,
+        "startChar": 28,
+        "endLine": 167,
+        "endChar": 38
+      },
+      "revId": "7f0faf357e0af6373b899f2b889380df6aa49ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2aa28e13_4661aca9",
         "filename": "src/trace_processor/string_pool_unittest.cc",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "7f0faf357e0af6373b899f2b889380df6aa49ef8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b40e6cd_09754cc6",
+        "filename": "src/trace_processor/string_pool_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-20T22:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa28e13_4661aca9",
+      "range": {
+        "startLine": 76,
+        "startChar": 29,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "revId": "7f0faf357e0af6373b899f2b889380df6aa49ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
