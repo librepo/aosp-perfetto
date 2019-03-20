@@ -130,10 +130,23 @@ const MallocDispatch* GetDispatch() {
   return g_dispatch.load(std::memory_order_relaxed);
 }
 
+void SpinlockFailed() {
+  // This is damage control. If we are stuck on the spinlock something is very
+  // wrong. Uninstall hooks and leak the client to avoid slowing down every
+  // malloc for 10ms trying to aquire the spinlock.
+  PERFETTO_ELOG("Failed to acquire spinlock.");
+  if (!android_mallopt(M_RESET_HOOKS, nullptr, 0))
+    PERFETTO_PLOG("Unpatching heapprofd hooks failed.");
+}
+
 // Note: android_mallopt(M_RESET_HOOKS) is mutually exclusive with initialize
 // (concurrent calls get discarded).
 void ShutdownLazy() {
-  ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Blocking);
+  ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
+  if (PERFETTO_UNLIKELY(!s.locked())) {
+    SpinlockFailed();
+    return;
+  }
   if (!g_client)  // other invocation already initiated shutdown
     return;
 
@@ -277,9 +290,16 @@ bool HEAPPROFD_ADD_PREFIX(_initialize)(const MallocDispatch* malloc_dispatch,
   // Table of pointers to backing implementation.
   g_dispatch.store(malloc_dispatch, std::memory_order_relaxed);
 
-  ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Blocking);
+  ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
+  if (PERFETTO_UNLIKELY(!s.locked())) {
+    SpinlockFailed();
+    return false;
+  }
 
-  if (g_client) {
+  // In case we failed to grab the spinlock in LazyShutdown, we can have a stale
+  // client. We check if heapprofd has disconnected to determine that this has
+  // happened.
+  if (g_client && g_client->IsConnected()) {
     PERFETTO_LOG("Rejecting concurrent profiling initialization.");
     return true;  // success as we're in a valid state
   }
@@ -317,7 +337,11 @@ static void MaybeSampleAllocation(size_t size, void* addr) {
   size_t sampled_alloc_sz = 0;
   std::shared_ptr<perfetto::profiling::Client> client;
   {
-    ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Blocking);
+    ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
+    if (PERFETTO_UNLIKELY(!s.locked())) {
+      SpinlockFailed();
+      return;
+    }
     if (!g_client)  // no active client (most likely shutting down)
       return;
 
@@ -381,8 +405,11 @@ void HEAPPROFD_ADD_PREFIX(_free)(void* pointer) {
   const MallocDispatch* dispatch = GetDispatch();
   std::shared_ptr<perfetto::profiling::Client> client;
   {
-    ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Blocking);
-    client = g_client;  // owning copy (or empty)
+    ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
+    if (PERFETTO_UNLIKELY(!s.locked()))
+      SpinlockFailed();
+    else
+      client = g_client;  // owning copy (or empty)
   }
 
   if (client) {
@@ -406,10 +433,10 @@ void* HEAPPROFD_ADD_PREFIX(_realloc)(void* pointer, size_t size) {
   size_t sampled_alloc_sz = 0;
   std::shared_ptr<perfetto::profiling::Client> client;
   {
-    ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Blocking);
-    // If there is no active client, we still want to reach the backing realloc,
-    // so keep going.
-    if (g_client) {
+    ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
+    if (PERFETTO_UNLIKELY(!s.locked())) {
+      SpinlockFailed();
+    } else if (g_client) {
       client = g_client;  // owning copy
       sampled_alloc_sz = g_client->GetSampleSizeLocked(size);
     }

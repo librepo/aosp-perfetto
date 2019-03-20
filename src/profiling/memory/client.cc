@@ -168,6 +168,8 @@ Client::Client(base::Optional<base::UnixSocketRaw> sock)
     return;
   }
 
+  sock_.SetBlocking(false);
+
   auto shmem = SharedRingBuffer::Attach(std::move(shmem_fd));
   if (!shmem || !shmem->is_valid()) {
     PERFETTO_DFATAL("Failed to attach to shmem.");
@@ -245,7 +247,10 @@ bool Client::RecordMalloc(uint64_t alloc_size,
     Shutdown();
     return false;
   }
-  if (sock_.Send(kSingleByte, sizeof(kSingleByte)) == -1) {
+
+  PERFETTO_DCHECK(!sock_.IsBlocking());
+  if (sock_.Send(kSingleByte, sizeof(kSingleByte)) == -1 && errno != EAGAIN &&
+      errno != EWOULDBLOCK) {
     PERFETTO_PLOG("Failed to send wire message.");
     Shutdown();
     return false;
@@ -301,6 +306,19 @@ bool Client::FlushFreesLocked() {
 
 void Client::Shutdown() {
   inited_.store(false, std::memory_order_release);
+}
+
+bool Client::IsConnected() {
+  PERFETTO_DCHECK(!sock_.IsBlocking());
+
+  char buf[1];
+  ssize_t recv_bytes =
+      PERFETTO_EINTR(sock_.Receive(buf, sizeof(buf), nullptr, 0));
+  if (recv_bytes == 0)
+    return false;
+  else if (recv_bytes > 0)
+    return true;
+  return errno == EAGAIN || errno == EWOULDBLOCK;
 }
 
 }  // namespace profiling
