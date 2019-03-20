@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c8950f5_efd0aaea",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T21:22:05Z",
+      "side": 1,
+      "message": "This is a bit confusing, in the functions above ptr is the pointer to the start of the string, but here ptr is 2 bytes ahead of that. \nI find very confusing having to reason and remember that both cases are possible.\nPick one and either here do -2 or do always +2 in the others",
+      "range": {
+        "startLine": 167,
+        "startChar": 28,
+        "endLine": 167,
+        "endChar": 38
+      },
+      "revId": "7f0faf357e0af6373b899f2b889380df6aa49ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa28e13_4661aca9",
+        "filename": "src/trace_processor/string_pool_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T21:22:05Z",
+      "side": 1,
+      "message": "don\u0027t use random() is not stable across platform. We used std::minstd_rand0 everywhere else",
+      "range": {
+        "startLine": 76,
+        "startChar": 29,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "revId": "7f0faf357e0af6373b899f2b889380df6aa49ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
