@@ -1,0 +1,485 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee36f8fe_40160383",
+        "filename": "include/perfetto/base/string_view.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "return return !(y \u003c x)",
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f911cc33_9ef68f55",
+        "filename": "include/perfetto/base/string_view.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "return y \u003c x",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f834b8b_e2cbbf51",
+        "filename": "src/base/string_view_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "cover the cases where one or both strings are empty or null\n\ndefinitely cover things like:\n StringView(nullptr, 0) \u003c\u003d StringView(nullptr, 0) \n StringView(nullptr, 0) \u003c\u003d StringView(\"foo\", 0) \n\nDitto for substr-ing a null string, hasing a null string and similar",
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6248ea50_d7d3fe68",
+        "filename": "src/trace_processor/null_term_string_view_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "2019",
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76cfd69f_b8669e43",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "Not sure just Reserve(1) is the right thing to do.\nIf you only reserve 1 byte and try to lookup string id 0, this will access uninitialized memory trying to fetch the 16 bits for the lengt hof id 1.\nSee my comment on Reserve, that should be just TryInsert",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 44
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d97255d_4b6f32f9",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "this should be a CHECK, not DCHECK",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0150e959_1c28560f",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "Why this special casing is needed? Can\u0027t you skip the null string view completely when creating the iterator, starting @ block 0 offset\u003d3 ?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 3
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20d1d787_176dd435",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "this special casing should be unneeded.\nIn general all this can be simplified and made more readagble if you split into bool() and ++(), see my comment in the .h file",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 22
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86525fc1_9b8079b4",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "do you really want this?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 32
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b0fec3_28817472",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "and this",
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40122b51_0c4c623d",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "add a comment explaining the 32 vs 64 bit stuff",
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd95972_540632d9",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "Split this into two:\nexplicit operator bool() const;\noperator++()\n\nSo the caller just writes:\nfor (it \u003d pool.GetIterator(); it; ++it)\n\nthe upside is that you\u0027ll realize the iterator code is simpler to write and will have less special casing",
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf2324d_28ef7a29",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "just checking: do you intend to have a different id for null and empty string?",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 29
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "144fca03_c5c7739f",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "Not sure I fully buy the need of the extra Reserve() here.\nShould this be just an out-of-line \nuint8_t* TryInsert(StringView) which if succeeds copies the string, adds the header and the null terminator. if fails returns nullptr",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 5
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e38015_46b4b280",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "dcheck that ptr is within the block",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 112,
+        "endChar": 12
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fe936d2_0508e1d6",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "mem_ or data_ ?",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 28
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a223fd2_a5f451bd",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "archs",
+      "range": {
+        "startLine": 144,
+        "startChar": 41,
+        "endLine": 144,
+        "endChar": 47
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d49479a_a3adb1bd",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "why this PERFETTO_ALWAYS_INLINE ? Isn\u0027t is always inlined anywyas?",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 24
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47254fca_048781a9",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "at some point we should benchmark just using a static hashtable of 1M elements, we can afford paying a fixed 8MB here",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 51
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "011a1057_b009fb3a",
+        "filename": "src/trace_processor/string_pool_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "try accessing the pool before you ever insert something",
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0ad1050_f5cc18fd",
+        "filename": "src/trace_processor/string_pool_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "this could be part of the previous TEST, no need for another one",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098e0342_8a0be2f1",
+        "filename": "src/trace_processor/string_pool_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "should this always \u003d\u003d 0?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 43
+      },
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d502a60_aa3c3462",
+        "filename": "src/trace_processor/string_pool_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T00:23:26Z",
+      "side": 1,
+      "message": "add a test where:\n1) You allocate a 128MB buffer and fill it with random chars\n2) Use a random number generator to derive N strings (N up to get to 128 MB) of random size uniformly distributed within the range [0-64k].\n3) Intern each random string and insert it into a side multimap, storing its id as well.\n4) After inserting iterate through the map and check that for each element in the map, the Get(ID) \u003d\u003d stringview in the map.\n5) then use Iterate() and remove every time the multimap entry.\n6) Check that at the end the map is empty",
+      "revId": "d6cb20d2eb6957855164f0c81c5caaa5ee4e4eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
