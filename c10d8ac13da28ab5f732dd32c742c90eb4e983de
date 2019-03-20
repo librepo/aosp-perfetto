@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3475a37e_c18896b9",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-20T12:55:13Z",
+      "side": 1,
+      "message": "Let\u0027s remove this or update the comment to sth along the lines of \"for oneof in TracePacket\"",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 66
+      },
+      "revId": "c10d8ac13da28ab5f732dd32c742c90eb4e983de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e898915_dc8c2d47",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-20T12:55:13Z",
+      "side": 1,
+      "message": "as discussed, let\u0027s add timestamps in a future change once we know how the trace processor should deal with out-of-order packets more generally, since that\u0027s something it\u0027ll also need to deal with for chromium + streaming use cases.",
+      "range": {
+        "startLine": 401,
+        "startChar": 15,
+        "endLine": 401,
+        "endChar": 27
+      },
+      "revId": "c10d8ac13da28ab5f732dd32c742c90eb4e983de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
