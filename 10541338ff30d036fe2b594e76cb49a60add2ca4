@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "eef11a25_cca90cf5",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-20T11:38:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow -- this timestamp is going to be out of order no matter what, because it\u0027s not emitted when it\u0027s received. Also, we already have to deal with out-of-order events from Chrome, so I don\u0027t think this is making things worse.\n\nRegardless of out-of-orderness or not, what I meant more is that with this setup we\u0027ll have two timestamps on the event, requiring the receiver to have special knowledge to look at the right one. I think having just one would be less error prone.",
+      "parentUuid": "c815c26f_b3d6fb67",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4165c9b_9d5f03e4",
         "filename": "protos/perfetto/trace/received_trigger.proto",
         "patchSetId": 2
@@ -190,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "dbb606b2_31af79d9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-20T11:38:26Z",
+      "side": 1,
+      "message": "See my other comment: I think we\u0027re just pushing the ordering problem on the user if we\u0027re not using the received timestamp here. Assuming we can do a full sort, I\u0027d imagine this function would emit all the received triggers for the session every time we call this and clear the trigger set as a side effect.",
+      "parentUuid": "8de7f836_f5695bce",
+      "range": {
+        "startLine": 2126,
+        "startChar": 5,
+        "endLine": 2126,
+        "endChar": 18
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22714dd4_e8cee663",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -225,6 +273,30 @@
       "side": 1,
       "message": "Just wasted noise if the session doesn\u0027t have any triggers it will be a packet of \n\n{\ntrusted_uid\ntrusted_packet_sequence_id\n{}\n}\n\nSeems like its better to just not emit it, but if you think its better to emit an empty one.",
       "parentUuid": "22714dd4_e8cee663",
+      "range": {
+        "startLine": 2129,
+        "startChar": 6,
+        "endLine": 2129,
+        "endChar": 21
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ded2fa0_111fe85c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-20T11:38:26Z",
+      "side": 1,
+      "message": "Oh, I meant more always emitting them *if* we have received a trigger regardless of the tracing config -- it may be an important clue as to what\u0027s happening on the device.",
+      "parentUuid": "41074f66_36755600",
       "range": {
         "startLine": 2129,
         "startChar": 6,
@@ -472,6 +544,30 @@
     },
     {
       "key": {
+        "uuid": "12e5da9c_5c01c44b",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-20T11:38:26Z",
+      "side": 1,
+      "message": "Hmm, can we not have an assert like that on line 1120: https://cs.chromium.org/chromium/src/third_party/perfetto/src/tracing/core/tracing_service_impl_unittest.cc?rcl\u003d91c4a41613b36db6ff5d7398dff0dc42f9a264ca\u0026l\u003d1120",
+      "parentUuid": "2b7791d3_ecd9345e",
+      "range": {
+        "startLine": 729,
+        "startChar": 23,
+        "endLine": 729,
+        "endChar": 46
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "303c1ba7_066585cf",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 2
@@ -507,6 +603,30 @@
       "side": 1,
       "message": "How about this you tell me how to correctly define the return type of this function and I\u0027ll move it to a utility.\n\nThe only way I know how is to explicitly instantiate all the templates or use decltype.\n\nBoth are really ugly and this is only duplicated in these two tests.",
       "parentUuid": "303c1ba7_066585cf",
+      "range": {
+        "startLine": 803,
+        "startChar": 7,
+        "endLine": 803,
+        "endChar": 30
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e6d4a2b_275beab5",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-20T11:38:26Z",
+      "side": 1,
+      "message": "Fair enough :)",
+      "parentUuid": "f1960b47_d40fc4c9",
       "range": {
         "startLine": 803,
         "startChar": 7,
