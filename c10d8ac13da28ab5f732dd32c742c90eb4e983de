@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cc9e548a_9fdb7c59",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T15:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3475a37e_c18896b9",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 66
+      },
+      "revId": "c10d8ac13da28ab5f732dd32c742c90eb4e983de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e898915_dc8c2d47",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-20T12:55:13Z",
       "side": 1,
       "message": "as discussed, let\u0027s add timestamps in a future change once we know how the trace processor should deal with out-of-order packets more generally, since that\u0027s something it\u0027ll also need to deal with for chromium + streaming use cases.",
+      "range": {
+        "startLine": 401,
+        "startChar": 15,
+        "endLine": 401,
+        "endChar": 27
+      },
+      "revId": "c10d8ac13da28ab5f732dd32c742c90eb4e983de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "360716aa_1c979ff4",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T15:08:30Z",
+      "side": 1,
+      "message": "Ignoring this until I discuss with primiano since he expressed he\u0027d prefer the boot time rather then a bool of which trigger is first.\n\nThough I did make it so that all received triggers are eventually emitted.",
+      "parentUuid": "9e898915_dc8c2d47",
       "range": {
         "startLine": 401,
         "startChar": 15,

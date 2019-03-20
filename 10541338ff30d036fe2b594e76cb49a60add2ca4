@@ -309,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "6217653b_1888d246",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T15:08:30Z",
+      "side": 1,
+      "message": "But isn\u0027t a trigger config sort of like a data source? If you aren\u0027t configured to read it should you really see it in your trace?",
+      "parentUuid": "9ded2fa0_111fe85c",
+      "range": {
+        "startLine": 2129,
+        "startChar": 6,
+        "endLine": 2129,
+        "endChar": 21
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd2171a4_b98a6e44",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -565,6 +589,30 @@
       "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "474656f4_1abaca08",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T15:08:30Z",
+      "side": 1,
+      "message": "Neat that does do the right thing. It is non-obvious to me that AllOf does, but code inspection seems to support this.\n\nHowever I can\u0027t test uid because uid of the tracing service is not fixed in this test as far as I can see.\n\nHowever the trusted_packet_sequence_id is a constant so I check against that.\n\nHowever as discussed you actually want to know the producer UID so I added it to TriggerInfo and updated the tests.",
+      "parentUuid": "12e5da9c_5c01c44b",
+      "range": {
+        "startLine": 729,
+        "startChar": 23,
+        "endLine": 729,
+        "endChar": 46
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
