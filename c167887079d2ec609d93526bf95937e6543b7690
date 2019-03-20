@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69658e70_3990f189",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-20T19:31:19Z",
+      "side": 1,
+      "message": "Add a comment on this method since it\u0027s public?",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 3
+      },
+      "revId": "c167887079d2ec609d93526bf95937e6543b7690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6856101c_82b69df2",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-20T19:31:19Z",
+      "side": 1,
+      "message": "A brief comment on what this is doing would be nice as it\u0027s not obvious from the name.",
+      "revId": "c167887079d2ec609d93526bf95937e6543b7690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
