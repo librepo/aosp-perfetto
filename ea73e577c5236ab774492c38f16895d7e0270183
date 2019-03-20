@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7cd6a9bf_42534e4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T13:28:05Z",
+      "side": 1,
+      "message": "b/128966650",
+      "parentUuid": "b0652476_5436962f",
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "689d1053_3fe67bd1",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 15
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "2dc066ad_4ddf4983",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T13:28:05Z",
+      "side": 1,
+      "message": "I went ahead and added it but might still be a over check.",
+      "parentUuid": "03bec6d1_29aad82b",
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a794e37_98f6336d",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 15
@@ -86,6 +122,24 @@
       "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b22a91af_c9441d02",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T13:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a794e37_98f6336d",
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -112,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "abb888fe_05a85232",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T13:28:05Z",
+      "side": 1,
+      "message": "I can make it early out if you think its more readable. Doesn\u0027t change the function behaviour.",
+      "parentUuid": "c81381a7_5bd48afa",
+      "range": {
+        "startLine": 486,
+        "startChar": 14,
+        "endLine": 486,
+        "endChar": 33
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f63b1cd5_d5e4c8b9",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 15
@@ -132,6 +210,30 @@
       "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d0bee7b_77e73dae",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T13:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f63b1cd5_d5e4c8b9",
+      "range": {
+        "startLine": 489,
+        "startChar": 28,
+        "endLine": 489,
+        "endChar": 30
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -170,6 +272,30 @@
       "side": 1,
       "message": "DisableTracing posts a task to clean up the session after a certain amount of time. So it is cleaned up like normal.",
       "parentUuid": "5c55c23b_289ad2be",
+      "range": {
+        "startLine": 496,
+        "startChar": 68,
+        "endLine": 497,
+        "endChar": 20
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e2831c7_80ca2cc3",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T13:28:05Z",
+      "side": 1,
+      "message": "Eric pointed out I was incorrect. This will hang out until the consumer calls ReadBuffers but this is apparently the normal flow.",
+      "parentUuid": "5f0a81ae_35047f89",
       "range": {
         "startLine": 496,
         "startChar": 68,
@@ -226,6 +352,30 @@
       "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daa5ef1e_741257b6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T13:28:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ba4acf7_1b737604",
+      "range": {
+        "startLine": 871,
+        "startChar": 27,
+        "endLine": 871,
+        "endChar": 31
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -296,6 +446,30 @@
       "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc32545_5c24b872",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T13:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b37cabf_a8625011",
+      "range": {
+        "startLine": 1270,
+        "startChar": 47,
+        "endLine": 1270,
+        "endChar": 57
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
