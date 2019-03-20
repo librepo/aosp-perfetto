@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b0652476_5436962f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T10:28:08Z",
+      "side": 1,
+      "message": "No should probably file one :D This is a perfetto thing. Where do they file their bugs? crbug/ is chromium.",
+      "parentUuid": "791df3d3_0b75e188",
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "689d1053_3fe67bd1",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 15
@@ -30,6 +48,24 @@
       "writtenOn": "2019-03-19T17:39:28Z",
       "side": 1,
       "message": "Should we also check that the normal trace duration \u003d\u003d 0?",
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03bec6d1_29aad82b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T10:28:08Z",
+      "side": 1,
+      "message": "Since its ignored I\u0027m not sure we need to. How many checks do we want in EnableTracing? Do we just want to protect against things that will mess us up later? Like no clean up time or duplicate triggers? Or do we want to fully validate and ensure the configuration makes 100% sense?",
+      "parentUuid": "689d1053_3fe67bd1",
       "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -122,6 +158,30 @@
     },
     {
       "key": {
+        "uuid": "5f0a81ae_35047f89",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T10:28:08Z",
+      "side": 1,
+      "message": "DisableTracing posts a task to clean up the session after a certain amount of time. So it is cleaned up like normal.",
+      "parentUuid": "5c55c23b_289ad2be",
+      "range": {
+        "startLine": 496,
+        "startChar": 68,
+        "endLine": 497,
+        "endChar": 20
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b643e24e_822c26d1",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 15
@@ -133,6 +193,30 @@
       "writtenOn": "2019-03-19T17:39:28Z",
       "side": 1,
       "message": "Let\u0027s add regex/prefix matching like we discussed.",
+      "range": {
+        "startLine": 871,
+        "startChar": 27,
+        "endLine": 871,
+        "endChar": 31
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba4acf7_1b737604",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T10:28:08Z",
+      "side": 1,
+      "message": "We don\u0027t need regex matching on trigger names do we?",
+      "parentUuid": "b643e24e_822c26d1",
       "range": {
         "startLine": 871,
         "startChar": 27,
@@ -165,6 +249,30 @@
       "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aee9d9f3_de26b813",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-20T10:28:08Z",
+      "side": 1,
+      "message": "There is no timestamp in the root trace packet for received triggers.\n\nBut this is the timestamp that it would normally use.",
+      "parentUuid": "a652f129_5b813ddf",
+      "range": {
+        "startLine": 890,
+        "startChar": 38,
+        "endLine": 890,
+        "endChar": 51
+      },
+      "revId": "ea73e577c5236ab774492c38f16895d7e0270183",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
