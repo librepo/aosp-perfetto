@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98ede1a9_29627a98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-20T11:42:45Z",
+      "side": 1,
+      "message": "nit: strike",
+      "range": {
+        "startLine": 10,
+        "startChar": 48,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "66823bf3fad55e326f79ecf3897e434f3c98b4a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2187d25f_198dba24",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-20T11:42:45Z",
+      "side": 1,
+      "message": "I\u0027m surprised this exists in perfetto code :P",
+      "range": {
+        "startLine": 670,
+        "startChar": 14,
+        "endLine": 670,
+        "endChar": 41
+      },
+      "revId": "66823bf3fad55e326f79ecf3897e434f3c98b4a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f73697a_ee52192b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-20T11:42:45Z",
+      "side": 1,
+      "message": "\"Only stop the trace once to avoid confusing log messages\"?",
+      "range": {
+        "startLine": 936,
+        "startChar": 15,
+        "endLine": 938,
+        "endChar": 24
+      },
+      "revId": "66823bf3fad55e326f79ecf3897e434f3c98b4a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "675ebd96_2932389f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-20T11:42:45Z",
+      "side": 1,
+      "message": "also should be in the if\u0027s body :)",
+      "range": {
+        "startLine": 952,
+        "startChar": 16,
+        "endLine": 952,
+        "endChar": 25
+      },
+      "revId": "66823bf3fad55e326f79ecf3897e434f3c98b4a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b945e5_9e9e6084",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-20T11:42:45Z",
+      "side": 1,
+      "message": "What if this isn\u0027t set? I guess a 0 timeout by default isn\u0027t a bad idea, so maybe this \"just works\"? Might justify a comment though :)",
+      "range": {
+        "startLine": 954,
+        "startChar": 20,
+        "endLine": 954,
+        "endChar": 33
+      },
+      "revId": "66823bf3fad55e326f79ecf3897e434f3c98b4a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a69573_e74fd6a5",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-20T11:42:45Z",
+      "side": 1,
+      "message": "1?",
+      "range": {
+        "startLine": 663,
+        "startChar": 41,
+        "endLine": 663,
+        "endChar": 43
+      },
+      "revId": "66823bf3fad55e326f79ecf3897e434f3c98b4a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3025a59_b4e5e1bb",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-20T11:42:45Z",
+      "side": 1,
+      "message": "do we need these? (all test cases)",
+      "range": {
+        "startLine": 672,
+        "startChar": 14,
+        "endLine": 672,
+        "endChar": 26
+      },
+      "revId": "66823bf3fad55e326f79ecf3897e434f3c98b4a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88d38114_70855dd8",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-20T11:42:45Z",
+      "side": 1,
+      "message": "maybe use larger timeouts here and for trigger_timeout_ms again too",
+      "range": {
+        "startLine": 710,
+        "startChar": 29,
+        "endLine": 710,
+        "endChar": 32
+      },
+      "revId": "66823bf3fad55e326f79ecf3897e434f3c98b4a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f957fe5_30279ed6",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-20T11:42:45Z",
+      "side": 1,
+      "message": "nit: packets",
+      "range": {
+        "startLine": 769,
+        "startChar": 7,
+        "endLine": 769,
+        "endChar": 14
+      },
+      "revId": "66823bf3fad55e326f79ecf3897e434f3c98b4a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
