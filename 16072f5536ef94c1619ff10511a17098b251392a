@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "80088a78_ed2d6602",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T11:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3488b0b3_c68cff14",
+      "range": {
+        "startLine": 203,
+        "startChar": 44,
+        "endLine": 203,
+        "endChar": 50
+      },
+      "revId": "16072f5536ef94c1619ff10511a17098b251392a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb549413_0fd03371",
         "filename": "src/protozero/protoc_plugin/protozero_generator.cc",
         "patchSetId": 11
@@ -60,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "35c040f8_df766263",
+        "filename": "src/protozero/protoc_plugin/protozero_generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T11:31:20Z",
+      "side": 1,
+      "message": "Added an explicit abort, but we had one already in the generation of the encoder",
+      "parentUuid": "24cbcbe4_6e90c9fd",
+      "revId": "16072f5536ef94c1619ff10511a17098b251392a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b0de5ba_defcf67a",
         "filename": "src/trace_processor/trace_blob_view.h",
         "patchSetId": 11
@@ -80,6 +122,30 @@
       "revId": "16072f5536ef94c1619ff10511a17098b251392a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1be106_e37fd84e",
+        "filename": "src/trace_processor/trace_blob_view.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-20T11:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b0de5ba_defcf67a",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 72
+      },
+      "revId": "16072f5536ef94c1619ff10511a17098b251392a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
