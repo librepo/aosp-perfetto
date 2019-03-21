@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ee1bf70_57e529dd",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:16:47Z",
+      "side": 1,
+      "message": "maybe instead of keeping changing the tracing session config we should perhaps have a tracing_session-\u003estop_timeout_ms field and stop looking at duration_ms() everywhere.\nAnyhow, let\u0027s keep that for a different CL, things are already complicated enough :D",
+      "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a999d4_92befab9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:16:47Z",
+      "side": 1,
+      "message": "nit: no need for braces for single-line if. Both are fine, but at least let\u0027s stay consistent in this file",
+      "range": {
+        "startLine": 644,
+        "startChar": 26,
+        "endLine": 644,
+        "endChar": 27
+      },
+      "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfa5ee17_881cf753",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:16:47Z",
+      "side": 1,
+      "message": "this could be nullptr if the session is gone, check for that and return",
+      "range": {
+        "startLine": 647,
+        "startChar": 16,
+        "endLine": 647,
+        "endChar": 35
+      },
+      "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7abf86ff_b4bbd927",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:16:47Z",
+      "side": 1,
+      "message": "Imho this switch is overkill. I\u0027d do here:\n\nif (tracing_session_ptr-\u003econfig.trigger_config().trigger_mode() \u003d\u003d STOP_TRACING \u0026\u0026 !tracing_session_ptr-\u003ereceived_triggers.empty()) {\n  return;\n}\n\nweak_this-\u003eFlushAndDisableTracing(tsid);",
+      "range": {
+        "startLine": 648,
+        "startChar": 9,
+        "endLine": 648,
+        "endChar": 80
+      },
+      "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45af2791_b5591b50",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:16:47Z",
+      "side": 1,
+      "message": "Not sure where this is coming from. I think might accidentally leak from protobuf headers.",
+      "range": {
+        "startLine": 656,
+        "startChar": 14,
+        "endLine": 656,
+        "endChar": 41
+      },
+      "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73f65de2_7ec1a1f9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:16:47Z",
+      "side": 1,
+      "message": "Hmm  if you receive two triggers and transition form 0 to 2 you still want to hit this.\nI would cache the previous state before doing the push_back and here do:\n\nbool triggers_already_received \u003d !tracing_session.received_triggers.empty();\n\nif (triggers_already_received)\n  break",
+      "range": {
+        "startLine": 921,
+        "startChar": 14,
+        "endLine": 921,
+        "endChar": 59
+      },
+      "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
