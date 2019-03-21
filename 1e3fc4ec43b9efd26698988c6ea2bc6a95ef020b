@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ed33e03_afd26124",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-21T19:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ddb237d_046e6aab",
+      "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a57487dc_58989ede",
         "filename": "src/traced/probes/ps/process_stats_data_source.h",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d71de62b_088ccbf4",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-21T19:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a57487dc_58989ede",
+      "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d442a1fc_046eb2b5",
         "filename": "src/traced/probes/ps/process_stats_data_source.h",
         "patchSetId": 2
@@ -47,6 +83,30 @@
       "writtenOn": "2019-03-21T10:12:27Z",
       "side": 1,
       "message": "I\u0027d just make these 0, not sure 0xffffff buys us anything",
+      "range": {
+        "startLine": 77,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 63
+      },
+      "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65cb78c4_46329f3c",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-21T19:05:18Z",
+      "side": 1,
+      "message": "I was trying to avoid the case where one of these fields was 0 - in that case this counter would never be emitted. I\u0027d like to be safer here if that\u0027s ok?",
+      "parentUuid": "d442a1fc_046eb2b5",
       "range": {
         "startLine": 77,
         "startChar": 25,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "0c5465c3_a27ae97c",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-21T19:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7557f79b_ea508a5b",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 28
+      },
+      "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b157a345_42e8f800",
         "filename": "src/traced/probes/ps/process_stats_data_source.h",
         "patchSetId": 2
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "84d4962b_d5a2ba24",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-21T19:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b157a345_42e8f800",
+      "range": {
+        "startLine": 136,
+        "startChar": 43,
+        "endLine": 136,
+        "endChar": 61
+      },
+      "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e50b929_5a9f1d1f",
         "filename": "src/traced/probes/ps/process_stats_data_source_unittest.cc",
         "patchSetId": 2
@@ -119,6 +227,24 @@
       "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0496ff6d_c028f13e",
+        "filename": "src/traced/probes/ps/process_stats_data_source_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-21T19:05:18Z",
+      "side": 1,
+      "message": "We don\u0027t need this at all. This was a mistake I accidentally kept in.",
+      "parentUuid": "5e50b929_5a9f1d1f",
+      "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
