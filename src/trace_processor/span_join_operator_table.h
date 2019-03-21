@@ -163,7 +163,7 @@ class SpanJoinOperatorTable : public Table {
 
     StepRet Step();
     StepRet StepToNextPartition();
-    StepRet StepToPartition(int64_t partition);
+    StepRet StepToPartition(int64_t target_partition);
     StepRet StepUntil(int64_t timestamp);
 
     void ReportSqliteResult(sqlite3_context* context, size_t index);
@@ -201,6 +201,11 @@ class SpanJoinOperatorTable : public Table {
       PERFETTO_DCHECK(defn_->IsPartitioned());
       auto partition_idx = static_cast<int>(defn_->partition_idx());
       return sqlite3_column_int64(stmt_.get(), partition_idx);
+    }
+
+    bool IsFullPartitionShadowSlice() const {
+      return mode_ == Mode::kShadowSlice && ts_start_ == 0 &&
+             ts_end_ == std::numeric_limits<int64_t>::max();
     }
 
     std::string sql_query_;
