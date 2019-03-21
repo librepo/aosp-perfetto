@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5b48cb30_f6aa08c0",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-21T18:48:36Z",
+      "side": 1,
+      "message": "Ack. Added a TODO.",
+      "parentUuid": "6ee1bf70_57e529dd",
+      "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09a999d4_92befab9",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 8
@@ -39,6 +57,30 @@
       "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b382e271_922a6a04",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-21T18:48:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09a999d4_92befab9",
+      "range": {
+        "startLine": 644,
+        "startChar": 26,
+        "endLine": 644,
+        "endChar": 27
+      },
+      "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "9a8ef561_6f592c27",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-21T18:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfa5ee17_881cf753",
+      "range": {
+        "startLine": 647,
+        "startChar": 16,
+        "endLine": 647,
+        "endChar": 35
+      },
+      "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7abf86ff_b4bbd927",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 8
@@ -85,6 +151,30 @@
       "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "808bc88b_31079109",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-21T18:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7abf86ff_b4bbd927",
+      "range": {
+        "startLine": 648,
+        "startChar": 9,
+        "endLine": 648,
+        "endChar": 80
+      },
+      "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "bef92001_02bd7a5c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-21T18:48:36Z",
+      "side": 1,
+      "message": "That is what Eric and I figured. The interesting thing is clang knew to recommend I use this macro instead of a compiler attribute. Removed switch statement.",
+      "parentUuid": "45af2791_b5591b50",
+      "range": {
+        "startLine": 656,
+        "startChar": 14,
+        "endLine": 656,
+        "endChar": 41
+      },
+      "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73f65de2_7ec1a1f9",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 8
@@ -131,6 +245,30 @@
       "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aceb0569_c4559b8a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-21T18:48:36Z",
+      "side": 1,
+      "message": "We\u0027re iterating in a single thread adding one trigger at a time. This can\u0027t go from 0 to 2.\n\nBut a bool makes this more readable so done.",
+      "parentUuid": "73f65de2_7ec1a1f9",
+      "range": {
+        "startLine": 921,
+        "startChar": 14,
+        "endLine": 921,
+        "endChar": 59
+      },
+      "revId": "4ae7eb820a9298ddd4594ff6641c32416e34abfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
