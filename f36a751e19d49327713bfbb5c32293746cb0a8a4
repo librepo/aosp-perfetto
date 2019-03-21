@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b1f88ea_942f3953",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T10:44:44Z",
+      "side": 1,
+      "message": "this test as is will pass in any case, right? You don\u0027t tell the diffeerence between disabling because timeout or disabling because we actually matched the trigger. Maybe you should factor that EXPECT_THAT(....) into a HasTriggers(consumer-\u003eReadBuffers(),)",
+      "revId": "f36a751e19d49327713bfbb5c32293746cb0a8a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1cb1617_32cdaccb",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T10:44:44Z",
+      "side": 1,
+      "message": "make this way longer (like a day) otherwise you won\u0027t tell the difference between  matching the trigger or accidentally hitting timeout and waiting 30s.\nSame in all other places where you have 30s",
+      "range": {
+        "startLine": 482,
+        "startChar": 41,
+        "endLine": 482,
+        "endChar": 46
+      },
+      "revId": "f36a751e19d49327713bfbb5c32293746cb0a8a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
