@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "155dc9dc_74f64db5",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-21T11:11:47Z",
+      "side": 1,
+      "message": "Why do we need to do that? Is it because the first slice emitted after a step is a shadow slice? Should it be in the comment and also an assertion?",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 20
+      },
+      "revId": "aaac0e58292c7140d0e8cdfdf9a48cc8b306fa8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
