@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bd0e04c8_3e987b97",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-21T18:32:44Z",
+      "side": 1,
+      "message": "Added a new MATCHER_P to help out to keep error messages local. Also went ahead and added them to all tests here to assert either buffers are empty or have the TriggerMode set.",
+      "parentUuid": "4b1f88ea_942f3953",
+      "revId": "f36a751e19d49327713bfbb5c32293746cb0a8a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1cb1617_32cdaccb",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 21
@@ -39,6 +57,30 @@
       "revId": "f36a751e19d49327713bfbb5c32293746cb0a8a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75fbf59e_431d8d3e",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-21T18:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1cb1617_32cdaccb",
+      "range": {
+        "startLine": 482,
+        "startChar": 41,
+        "endLine": 482,
+        "endChar": 46
+      },
+      "revId": "f36a751e19d49327713bfbb5c32293746cb0a8a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
