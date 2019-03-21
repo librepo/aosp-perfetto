@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc9a67fc_6fd3d319",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T10:29:18Z",
+      "side": 1,
+      "message": "given that timeout is a uint, this will fire only if \u003d\u003d 0, which makes printing the value rendudant, because this can\u0027t possibly print anything other than 0.\n\nBut also we should perhaps check that timeout \u003c kMaxTracingDurationMillis (7 days)",
+      "range": {
+        "startLine": 326,
+        "startChar": 13,
+        "endLine": 326,
+        "endChar": 37
+      },
+      "revId": "e3d9e77ea0ab4cd76511b16e1ac2d95c55d580b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfad286a_e94b749b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T10:29:18Z",
+      "side": 1,
+      "message": "here I\u0027d :\n\ntask_runner_-\u003ePostDelayedTask(\n[weak_this, tsid] {\n  if (weak_this)\n    weak_this-\u003eOnStartTriggersTimeout();\n}\n, timeout);\n\nand then do all the logic (and the nice comments) in OnStartTriggersTimeout.",
+      "range": {
+        "startLine": 480,
+        "startChar": 3,
+        "endLine": 481,
+        "endChar": 57
+      },
+      "revId": "e3d9e77ea0ab4cd76511b16e1ac2d95c55d580b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
