@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ddb237d_046e6aab",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T10:12:27Z",
+      "side": 1,
+      "message": "add a comment to process_stats.proto to explain the new behavior (i.e. the fact that not all of them might be present and that counters that don\u0027t change might not show up)",
+      "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57487dc_58989ede",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T10:12:27Z",
+      "side": 1,
+      "message": "if you decide to stick with numeric_limits, add \u003climits\u003e or GCC is unhappy.\nBut maybe you don\u0027t need it, see below",
+      "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d442a1fc_046eb2b5",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T10:12:27Z",
+      "side": 1,
+      "message": "I\u0027d just make these 0, not sure 0xffffff buys us anything",
+      "range": {
+        "startLine": 77,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 63
+      },
+      "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7557f79b_ea508a5b",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T10:12:27Z",
+      "side": 1,
+      "message": "just ClearCache",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 28
+      },
+      "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b157a345_42e8f800",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T10:12:27Z",
+      "side": 1,
+      "message": "can we make this configurable via trace config?",
+      "range": {
+        "startLine": 136,
+        "startChar": 43,
+        "endLine": 136,
+        "endChar": 61
+      },
+      "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e50b929_5a9f1d1f",
+        "filename": "src/traced/probes/ps/process_stats_data_source_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T10:12:27Z",
+      "side": 1,
+      "message": "why this?\nIf you need it can you WaitForCheckpoint()?\nthese days we should use RunUntilIdle only to check that some non-expected callback does NOT happen.",
+      "revId": "1e3fc4ec43b9efd26698988c6ea2bc6a95ef020b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
