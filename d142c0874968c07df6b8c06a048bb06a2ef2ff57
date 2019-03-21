@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b014aa3_62e49ec7",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T09:59:33Z",
+      "side": 1,
+      "message": "I would format this as\npower.%s_uws  (uws : micro-watt second)",
+      "revId": "d142c0874968c07df6b8c06a048bb06a2ef2ff57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
