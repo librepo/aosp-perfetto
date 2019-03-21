@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6edd2e5a_3c728d89",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 2658,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:35:55Z",
+      "side": 1,
+      "message": "add the new .proto to the list in tools/gen_merged_protos to avoid this",
+      "range": {
+        "startLine": 2658,
+        "startChar": 0,
+        "endLine": 2658,
+        "endChar": 31
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32e359cd_bf196e29",
         "filename": "protos/perfetto/trace/received_trigger.proto",
         "patchSetId": 2
@@ -120,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "e6bc14de_c98424a4",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:35:55Z",
+      "side": 1,
+      "message": "The problem is not OOO, the problem is \"too much OOO\".\nTraceProcessor has a sorting stage, but that has a sliding window and assumes that events are ordererd within a window of 30 seconds. If you emit a packet that is completely off (like you emit at the beginning but with a very late timestamp) trace processor will start logging errors.\n\nIf we used the root timestamp we should then add them to the real buffer, but then the problem becomes \"which one\"",
+      "parentUuid": "eef11a25_cca90cf5",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4165c9b_9d5f03e4",
         "filename": "protos/perfetto/trace/received_trigger.proto",
         "patchSetId": 2
@@ -164,6 +211,53 @@
       "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2af936ca_c4cee3fd",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:35:55Z",
+      "side": 1,
+      "message": "let\u0027s just have string trigger and string producer id.\nthe trigger config is redundant because the full trace config is already part of the trace",
+      "parentUuid": "3943e72b_bfa074b9",
+      "range": {
+        "startLine": 28,
+        "startChar": 45,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "883303d8_9ec311e5",
+        "filename": "protos/perfetto/trace/trusted_packet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:35:55Z",
+      "side": 1,
+      "message": "just trigger.proto ?",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
@@ -226,6 +320,30 @@
       "side": 1,
       "message": "See my other comment: I think we\u0027re just pushing the ordering problem on the user if we\u0027re not using the received timestamp here. Assuming we can do a full sort, I\u0027d imagine this function would emit all the received triggers for the session every time we call this and clear the trigger set as a side effect.",
       "parentUuid": "8de7f836_f5695bce",
+      "range": {
+        "startLine": 2126,
+        "startChar": 5,
+        "endLine": 2126,
+        "endChar": 18
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8c3e657_1c920b7b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:35:55Z",
+      "side": 1,
+      "message": "Sending them OOO is fine. Realistically the trace processor will just flatten them into a list where the relative order won\u0027t matter.\nThe reason for not using the root timestamp is another (is to avoid screwing up the windowing logic, see my other comment).\n\nThis could just keep track of the last number of triggers emitted and if there are new ones, could emit the new ones.",
+      "parentUuid": "dbb606b2_31af79d9",
       "range": {
         "startLine": 2126,
         "startChar": 5,
@@ -377,6 +495,76 @@
       "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "699be81d_10f26f3c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:35:55Z",
+      "side": 1,
+      "message": "The general rule we used elsewhere is:\nno braces if the if is single-line, braces otherwise",
+      "parentUuid": "f6764fce_18e76531",
+      "range": {
+        "startLine": 2130,
+        "startChar": 45,
+        "endLine": 2130,
+        "endChar": 46
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c71f796a_46bf52fe",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:35:55Z",
+      "side": 1,
+      "message": "can this be only trigger() ? ToProto should take a const iirc",
+      "range": {
+        "startLine": 2137,
+        "startChar": 45,
+        "endLine": 2137,
+        "endChar": 53
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4aa797b_3e4c277b",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:35:55Z",
+      "side": 1,
+      "message": "can we avoid RunUntilIdle plz? \nThese days the only legitimate use is to check that a callback/event that shouldn\u0027t happen doesn\u0027t actually happen (i.e. you cant WaitFor something that is not supposed to happen)",
+      "range": {
+        "startLine": 686,
+        "startChar": 15,
+        "endLine": 686,
+        "endChar": 27
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {

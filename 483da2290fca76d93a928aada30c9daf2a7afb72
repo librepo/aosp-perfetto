@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a2a015f_5f8d072b",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T11:35:55Z",
+      "side": 1,
+      "message": "just string trigger\nThe config itself is already part of the TraceConfig\nalso not a huge fan of mixing config and trace other than the whole dump of the config",
+      "revId": "483da2290fca76d93a928aada30c9daf2a7afb72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
