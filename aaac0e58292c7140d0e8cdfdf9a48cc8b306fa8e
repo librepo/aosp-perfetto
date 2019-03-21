@@ -22,6 +22,30 @@
       "revId": "aaac0e58292c7140d0e8cdfdf9a48cc8b306fa8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf3535b_920e41b4",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-21T20:30:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "155dc9dc_74f64db5",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 20
+      },
+      "revId": "aaac0e58292c7140d0e8cdfdf9a48cc8b306fa8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
