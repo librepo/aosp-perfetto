@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "17fa45d8_f474e1b9",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T00:14:22Z",
+      "side": 1,
+      "message": "this seems unnecessary given the return below",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "7f0faf357e0af6373b899f2b889380df6aa49ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c8950f5_efd0aaea",
         "filename": "src/trace_processor/string_pool.h",
         "patchSetId": 13
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "Hmmm I think there is some misunderstanding. All my uint8_t* pointers always point to the start of the whole metadata block of the string (i.e. the first byte of the size) - this is consistent throughout. Whenever I have a pointer to the start of the string, I immediately cast it to a char*.",
       "parentUuid": "8c8950f5_efd0aaea",
+      "range": {
+        "startLine": 167,
+        "startChar": 28,
+        "endLine": 167,
+        "endChar": 38
+      },
+      "revId": "7f0faf357e0af6373b899f2b889380df6aa49ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fddc3d74_4e918665",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-21T00:14:22Z",
+      "side": 1,
+      "message": "Ah I think I did misread everything then.\nMind adding a comment to the various function that ttakeds uint8_t ptr saying that it points to the beginning of the metadata not string itself?",
+      "parentUuid": "88803e92_edb10a14",
       "range": {
         "startLine": 167,
         "startChar": 28,
