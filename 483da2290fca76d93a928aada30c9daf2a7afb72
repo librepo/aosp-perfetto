@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d9cb1cb3_e56f47fb",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:22:22Z",
+      "side": 1,
+      "message": "Thats fair I forgot that the config would be there when I did this.",
+      "parentUuid": "1a2a015f_5f8d072b",
+      "revId": "483da2290fca76d93a928aada30c9daf2a7afb72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "318eea3b_3a5b7d9b",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "483da2290fca76d93a928aada30c9daf2a7afb72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c914d93_a0b34b38",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318eea3b_3a5b7d9b",
+      "range": {
+        "startLine": 2143,
+        "startChar": 27,
+        "endLine": 2143,
+        "endChar": 33
+      },
+      "revId": "483da2290fca76d93a928aada30c9daf2a7afb72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

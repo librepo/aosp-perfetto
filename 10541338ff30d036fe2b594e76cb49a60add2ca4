@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "07338d0c_d041b268",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 2658,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6edd2e5a_3c728d89",
+      "range": {
+        "startLine": 2658,
+        "startChar": 0,
+        "endLine": 2658,
+        "endChar": 31
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32e359cd_bf196e29",
         "filename": "protos/perfetto/trace/received_trigger.proto",
         "patchSetId": 2
@@ -191,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "096de7ac_416f5c99",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:22:22Z",
+      "side": 1,
+      "message": "I\u0027m going to leave this open but I\u0027ve scheduled a quick stand up talk for interested parties so we can resolve this end of day Wednesday (first time everyone is available on this thread).",
+      "parentUuid": "ccfdb7d1_f9d5abf3",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4165c9b_9d5f03e4",
         "filename": "protos/perfetto/trace/received_trigger.proto",
         "patchSetId": 2
@@ -282,6 +330,30 @@
       "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc55dd9e_4cca057d",
+        "filename": "protos/perfetto/trace/trusted_packet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:22:22Z",
+      "side": 1,
+      "message": "Sure if you want. trigger seems to me to be the configuration which is why I called out the received part but I\u0027m fine condensing it to trigger.",
+      "parentUuid": "883303d8_9ec311e5",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -380,6 +452,30 @@
     },
     {
       "key": {
+        "uuid": "6b2aa33e_3149531c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:22:22Z",
+      "side": 1,
+      "message": "I actually already switched it to emitting new ones as we see them (I don\u0027t clear them from the vector because they should be small and its easy to keep them around in case we want them). But we could clear the vector easy enough if we ant.",
+      "parentUuid": "a8c3e657_1c920b7b",
+      "range": {
+        "startLine": 2126,
+        "startChar": 5,
+        "endLine": 2126,
+        "endChar": 18
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22714dd4_e8cee663",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -463,6 +559,30 @@
       "side": 1,
       "message": "But isn\u0027t a trigger config sort of like a data source? If you aren\u0027t configured to read it should you really see it in your trace?",
       "parentUuid": "9ded2fa0_111fe85c",
+      "range": {
+        "startLine": 2129,
+        "startChar": 6,
+        "endLine": 2129,
+        "endChar": 21
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0eb1b1_cdb0a07c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:22:22Z",
+      "side": 1,
+      "message": "Leaving this open for others to comment on. I think we can agree we shouldn\u0027t emit a TracePacket if there have been no triggers. So the question is.\n\nShould we\n\nA) Emit any triggers we\u0027ve seen regardless of the config of the tracing session or\n\nB) Only emit the triggers this session is configured to look at.\n\nMy understanding is Sami is suggesting A) and I\u0027m suggesting/implemented B).\n\nPrimiano thoughts? Either are easy to do so this really is just a question about relevance and how much data we want to put into it.",
+      "parentUuid": "6217653b_1888d246",
       "range": {
         "startLine": 2129,
         "startChar": 6,
@@ -570,6 +690,30 @@
     },
     {
       "key": {
+        "uuid": "6d4b3f5a_018759cc",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:22:22Z",
+      "side": 1,
+      "message": "welp I\u0027m on Oystein\u0027s side then :p I always put brackets but will try to remember perfetto doesn\u0027t. :)",
+      "parentUuid": "bbe3002b_780d2104",
+      "range": {
+        "startLine": 2130,
+        "startChar": 45,
+        "endLine": 2130,
+        "endChar": 46
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c71f796a_46bf52fe",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -593,6 +737,30 @@
     },
     {
       "key": {
+        "uuid": "ee4ab8a4_f293afe8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2137,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:22:22Z",
+      "side": 1,
+      "message": "ToProto fills in the provided proto. It needs a mutable reference to build it in place.",
+      "parentUuid": "c71f796a_46bf52fe",
+      "range": {
+        "startLine": 2137,
+        "startChar": 45,
+        "endLine": 2137,
+        "endChar": 53
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4aa797b_3e4c277b",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 2
@@ -613,6 +781,30 @@
       "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e91e09_60e6ccca",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:22:22Z",
+      "side": 1,
+      "message": "Done Sure removed them all.",
+      "parentUuid": "b4aa797b_3e4c277b",
+      "range": {
+        "startLine": 686,
+        "startChar": 15,
+        "endLine": 686,
+        "endChar": 27
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
