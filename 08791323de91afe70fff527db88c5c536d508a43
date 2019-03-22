@@ -22,6 +22,46 @@
       "revId": "08791323de91afe70fff527db88c5c536d508a43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9925d240_dc7a4be8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-22T13:03:41Z",
+      "side": 1,
+      "message": "nit: no braces",
+      "revId": "08791323de91afe70fff527db88c5c536d508a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7edffcb7_1c05b163",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-22T13:03:41Z",
+      "side": 1,
+      "message": "nit: no braces",
+      "range": {
+        "startLine": 1266,
+        "startChar": 18,
+        "endLine": 1266,
+        "endChar": 19
+      },
+      "revId": "08791323de91afe70fff527db88c5c536d508a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
