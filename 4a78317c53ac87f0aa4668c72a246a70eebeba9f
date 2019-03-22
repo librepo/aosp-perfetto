@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07c30708_416aa00e",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-22T11:07:12Z",
+      "side": 1,
+      "message": "Let\u0027s maybe use (…) unless we actually want struct initialization?",
+      "range": {
+        "startLine": 179,
+        "startChar": 17,
+        "endLine": 179,
+        "endChar": 41
+      },
+      "revId": "4a78317c53ac87f0aa4668c72a246a70eebeba9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c31f12_58b3053f",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-22T11:07:12Z",
+      "side": 1,
+      "message": "nit: space after this.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 78
+      },
+      "revId": "4a78317c53ac87f0aa4668c72a246a70eebeba9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38b34758_f81ba2ce",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-22T11:07:12Z",
+      "side": 1,
+      "message": "We could use a default constructed UnixSocketRaw (which has a bool method that evaluates false) instead of the optional here.",
+      "revId": "4a78317c53ac87f0aa4668c72a246a70eebeba9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6520714b_ea0b87f6",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-22T11:07:12Z",
+      "side": 1,
+      "message": "I would leave this as is. The std::atomic is just {} because it cannot be \u003d 0.",
+      "revId": "4a78317c53ac87f0aa4668c72a246a70eebeba9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
