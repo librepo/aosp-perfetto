@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "143873bc_18793cce",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-22T13:04:04Z",
+      "side": 1,
+      "message": "nit: no braces",
+      "revId": "b66c5780bf692f672f486c0e3dc5e5cdd323f758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
