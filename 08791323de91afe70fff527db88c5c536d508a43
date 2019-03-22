@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48c041a7_095374ff",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-22T12:58:33Z",
+      "side": 1,
+      "message": "nit: this comment isn\u0027t correct here anymore, since the session check is in OnStartTriggersTimeout.",
+      "range": {
+        "startLine": 485,
+        "startChar": 10,
+        "endLine": 486,
+        "endChar": 71
+      },
+      "revId": "08791323de91afe70fff527db88c5c536d508a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
