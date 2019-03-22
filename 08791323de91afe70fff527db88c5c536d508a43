@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2eff8b44_b21a9506",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:54:27Z",
+      "side": 1,
+      "message": "This comment is still sort of correct. If |weak_this| doesn\u0027t exist the tracing_session definitely doesn\u0027t :D\n\nMoved it in anyway since the check of weak_this is probably pretty self apparent.",
+      "parentUuid": "48c041a7_095374ff",
+      "range": {
+        "startLine": 485,
+        "startChar": 10,
+        "endLine": 486,
+        "endChar": 71
+      },
+      "revId": "08791323de91afe70fff527db88c5c536d508a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9925d240_dc7a4be8",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 20
@@ -39,6 +63,24 @@
       "revId": "08791323de91afe70fff527db88c5c536d508a43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6246ed4_8a25b63f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9925d240_dc7a4be8",
+      "revId": "08791323de91afe70fff527db88c5c536d508a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "08791323de91afe70fff527db88c5c536d508a43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9376c7ea_ff30d64e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-22T13:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7edffcb7_1c05b163",
+      "range": {
+        "startLine": 1266,
+        "startChar": 18,
+        "endLine": 1266,
+        "endChar": 19
+      },
+      "revId": "08791323de91afe70fff527db88c5c536d508a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
