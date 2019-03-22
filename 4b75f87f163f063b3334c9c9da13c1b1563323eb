@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64c5982f_c95af9bb",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-22T13:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ccebcf_eaf84eaa",
+      "range": {
+        "startLine": 86,
+        "startChar": 54,
+        "endLine": 86,
+        "endChar": 60
+      },
+      "revId": "4b75f87f163f063b3334c9c9da13c1b1563323eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2422063f_24c2fef2",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-21T18:49:42Z",
       "side": 1,
       "message": "including repeated fields?",
+      "range": {
+        "startLine": 217,
+        "startChar": 33,
+        "endLine": 217,
+        "endChar": 42
+      },
+      "revId": "4b75f87f163f063b3334c9c9da13c1b1563323eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c72d193_17a7e39a",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-22T13:01:28Z",
+      "side": 1,
+      "message": "That is my reading of the code, updated the comment to reflect that.",
+      "parentUuid": "2422063f_24c2fef2",
       "range": {
         "startLine": 217,
         "startChar": 33,
