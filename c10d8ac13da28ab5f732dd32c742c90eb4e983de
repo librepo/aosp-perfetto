@@ -93,6 +93,30 @@
       "revId": "c10d8ac13da28ab5f732dd32c742c90eb4e983de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347bd230_1ae48a01",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-22T10:12:31Z",
+      "side": 1,
+      "message": "If we preserve the order of emitted ReceivedTriggers, isn\u0027t it always the first one that \"caused\" the trace? i.e. you could use the order of the ReceivedTriggers to determine this, no need for bool.",
+      "parentUuid": "360716aa_1c979ff4",
+      "range": {
+        "startLine": 401,
+        "startChar": 15,
+        "endLine": 401,
+        "endChar": 27
+      },
+      "revId": "c10d8ac13da28ab5f732dd32c742c90eb4e983de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

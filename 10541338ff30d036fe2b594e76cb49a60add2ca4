@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "ccfdb7d1_f9d5abf3",
+        "filename": "protos/perfetto/trace/received_trigger.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-22T10:12:31Z",
+      "side": 1,
+      "message": "Alternatively, the trace processor could also special-case its handling of the root TracePacket\u0027s timestamp if its data is a ReceivedTriggers message (.. until it can handle out-of-order packet timestamps more generally?, see below) instead of introducing another timestamp field whose existence seems to be motivated only by trace processor internals.\n\nLonger question: Do we want trace processor to be able to handle such occasional events with out-of-order timestamps more generally eventually?\n\nFor example, legacy chrome tracing supports manually overriding the timestamp/tid/pid of an event, so instrumentation can theoretically emit events with badly ordered timestamps (c/f dproy@ having to extend the sorting window for legacy JSON import).\n\nIt seems that we are finding more and more such exceptions with occasional out-of-order timestamps. Might be worth thinking about whether we could make the trace processor handle them somehow.\n\n(For example, assuming there are \"few\" of such out-of-order events: We could store these occasional events with timestamps outside the sorting window into a separate table and then either sort and merge this much smaller table with the \"regular\" sorted table in an additional processing step, or just scan both tables under the hood when querying the storage ~handwave~.)\n\nAlso not sure how the processor would handle streamed trace packets, might make sense to consider that at the same time, too.\n\nAnyway, because we didn\u0027t quite manage to agree on this, we thought we might just not emit the timestamp for ReceivedTrigger at all until we know how we would want it.",
+      "parentUuid": "e6bc14de_c98424a4",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4165c9b_9d5f03e4",
         "filename": "protos/perfetto/trace/received_trigger.proto",
         "patchSetId": 2
@@ -510,6 +534,30 @@
       "side": 1,
       "message": "The general rule we used elsewhere is:\nno braces if the if is single-line, braces otherwise",
       "parentUuid": "f6764fce_18e76531",
+      "range": {
+        "startLine": 2130,
+        "startChar": 45,
+        "endLine": 2130,
+        "endChar": 46
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe3002b_780d2104",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-22T10:12:31Z",
+      "side": 1,
+      "message": "Some confusion here might also be because us London folks like to avoid the braces for single-line ifs (i.e. ifs where statement/condition is one line and body is one line), but Oystein likes to put them everywhere. So perfetto avoids the braces for single-line ifs, but chromium tracing code often doesn\u0027t :)",
+      "parentUuid": "699be81d_10f26f3c",
       "range": {
         "startLine": 2130,
         "startChar": 45,
