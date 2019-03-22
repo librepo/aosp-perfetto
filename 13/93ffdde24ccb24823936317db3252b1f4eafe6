@@ -1,0 +1,9 @@
+Autosubmit+1: Stephen Nusko <nuskos@google.com>
+Presubmit-Ready+1: Stephen Nusko <nuskos@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Code-Review+2: Eric Seckler <eseckler@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 22 Mar 2019 15:29:16 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/926858
+Project: platform/external/perfetto
+Branch: refs/heads/master
