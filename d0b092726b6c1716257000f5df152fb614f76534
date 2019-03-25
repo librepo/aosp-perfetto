@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b681d96e_1b781cb9",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-25T15:47:10Z",
+      "side": 1,
+      "message": "you probably wouldn\u0027t need this if you check instead that only one of --config and --activate-trigger is provided (in your base patch)",
+      "range": {
+        "startLine": 501,
+        "startChar": 4,
+        "endLine": 506,
+        "endChar": 5
+      },
+      "revId": "d0b092726b6c1716257000f5df152fb614f76534",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
