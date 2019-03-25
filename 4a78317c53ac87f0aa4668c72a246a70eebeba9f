@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "af532e12_a71d3634",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T18:12:26Z",
+      "side": 1,
+      "message": "Using the terminology from https://en.cppreference.com/w/cpp/language/list_initialization :\nAfaiu, this is direct-list-initialization that picks the single matching user-declared constructor. \nChanging to \"Sampler sampler(client_config.interval);\" would be ~identical, modulo narrowing conversions. So I don\u0027t see a reason to prefer \"()\"? Or do you think they\u0027re less surprising than braced style?",
+      "parentUuid": "07c30708_416aa00e",
+      "range": {
+        "startLine": 179,
+        "startChar": 17,
+        "endLine": 179,
+        "endChar": 41
+      },
+      "revId": "4a78317c53ac87f0aa4668c72a246a70eebeba9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0c31f12_58b3053f",
         "filename": "src/profiling/memory/client.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "52bf63f0_994c2a9d",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T18:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0c31f12_58b3053f",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 78
+      },
+      "revId": "4a78317c53ac87f0aa4668c72a246a70eebeba9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38b34758_f81ba2ce",
         "filename": "src/profiling/memory/client.h",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2019-03-22T11:07:12Z",
       "side": 1,
       "message": "We could use a default constructed UnixSocketRaw (which has a bool method that evaluates false) instead of the optional here.",
+      "revId": "4a78317c53ac87f0aa4668c72a246a70eebeba9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea331d98_af828b01",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T18:12:26Z",
+      "side": 1,
+      "message": "This previously came up here:\nhttps://android-review.googlesource.com/c/platform/external/perfetto/+/915280/10/src/profiling/memory/client.cc#157\n\nI can see both sides of the argument - explicit Optional\u003c\u003e is redundant (and might make the caller forget to deep-check the socket itself), but at the same more explicit about not guaranteeing success.\n\nDo you have a strong opinion one way or the other?",
+      "parentUuid": "38b34758_f81ba2ce",
       "revId": "4a78317c53ac87f0aa4668c72a246a70eebeba9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -79,6 +145,24 @@
       "revId": "4a78317c53ac87f0aa4668c72a246a70eebeba9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4990f06_c80ea29a",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T18:12:26Z",
+      "side": 1,
+      "message": "Should be the same in practice, right? I changed it to be consistent with the next line as otherwise the contrast stood out at a skim -\u003e you had to remind yourself that atomics only work with the {} syntax -\u003e by which point you\u0027ve gotten distracted.",
+      "parentUuid": "6520714b_ea0b87f6",
+      "revId": "4a78317c53ac87f0aa4668c72a246a70eebeba9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
