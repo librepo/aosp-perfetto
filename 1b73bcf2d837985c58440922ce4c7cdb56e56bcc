@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c4b8bc7_ea92021e",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-03-25T16:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4963c6ff_07f227a8",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "1b73bcf2d837985c58440922ce4c7cdb56e56bcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d2fceac_801d4b3f",
         "filename": "ui/src/tracks/thread_state/common.ts",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "700659df_ddb8bb39",
+        "filename": "ui/src/tracks/thread_state/common.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-03-25T16:47:49Z",
+      "side": 1,
+      "message": "Leaving this as a future improvement as discussed.",
+      "parentUuid": "3d2fceac_801d4b3f",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "1b73bcf2d837985c58440922ce4c7cdb56e56bcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56e4b9dc_26252b05",
         "filename": "ui/src/tracks/thread_state/controller.ts",
         "patchSetId": 5
@@ -62,6 +110,24 @@
       "revId": "1b73bcf2d837985c58440922ce4c7cdb56e56bcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd04b1a3_23ece854",
+        "filename": "ui/src/tracks/thread_state/controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-03-25T16:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e4b9dc_26252b05",
+      "revId": "1b73bcf2d837985c58440922ce4c7cdb56e56bcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "e0fb7d0b_d12190a7",
+        "filename": "ui/src/tracks/thread_state/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-03-25T16:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b426daad_9b5fb248",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 17
+      },
+      "revId": "1b73bcf2d837985c58440922ce4c7cdb56e56bcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca7e1250_015245f0",
         "filename": "ui/src/tracks/thread_state/frontend.ts",
         "patchSetId": 5
@@ -108,6 +198,30 @@
       "revId": "1b73bcf2d837985c58440922ce4c7cdb56e56bcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e84e6b_93e649bb",
+        "filename": "ui/src/tracks/thread_state/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-03-25T16:47:49Z",
+      "side": 1,
+      "message": "Yeah I just copied this from previous code, I don\u0027t think there is a reason! I\u0027ll update the other code at some point but I don\u0027t want to make this CL any larger.",
+      "parentUuid": "ca7e1250_015245f0",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 21
+      },
+      "revId": "1b73bcf2d837985c58440922ce4c7cdb56e56bcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
