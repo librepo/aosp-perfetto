@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4963c6ff_07f227a8",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-25T13:28:16Z",
+      "side": 1,
+      "message": "nit: this might be clearer as\n  \n  if (ns \u003c 1) return \u00270s \u0027;\n\non line 36. But up to you, this is fine also.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "1b73bcf2d837985c58440922ce4c7cdb56e56bcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d2fceac_801d4b3f",
+        "filename": "ui/src/tracks/thread_state/common.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-25T13:28:16Z",
+      "side": 1,
+      "message": "Bit frustrating to have to pass the strings around everywhere,\nmaybe we can avoid it, lets discuss offline.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "1b73bcf2d837985c58440922ce4c7cdb56e56bcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e4b9dc_26252b05",
+        "filename": "ui/src/tracks/thread_state/controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-25T13:28:16Z",
+      "side": 1,
+      "message": "I think you might want the views also ideally: sched_wakeup, current, fill, span_view, full_sched_wakeup",
+      "revId": "1b73bcf2d837985c58440922ce4c7cdb56e56bcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b426daad_9b5fb248",
+        "filename": "ui/src/tracks/thread_state/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-25T13:28:16Z",
+      "side": 1,
+      "message": "nit: destructuring this might might it clearer:\n\n  const [startIndex, endIndex] \u003d \n\nor something",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 17
+      },
+      "revId": "1b73bcf2d837985c58440922ce4c7cdb56e56bcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca7e1250_015245f0",
+        "filename": "ui/src/tracks/thread_state/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-25T13:28:16Z",
+      "side": 1,
+      "message": "I suspect there is a reason I\u0027m forgetting, can we use strokeRect here?\nhttps://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/strokeRect",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 21
+      },
+      "revId": "1b73bcf2d837985c58440922ce4c7cdb56e56bcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
