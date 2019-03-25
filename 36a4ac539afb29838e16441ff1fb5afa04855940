@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9bd7224a_b7f70625",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T17:27:22Z",
+      "side": 1,
+      "message": "Got it. However, I was pointing out the BeginWrite, which is the only place I see modifying bytes_written, side-by-side the non-atomic RMW to num_writes_succeeded:\n\n  meta_-\u003ebytes_written.fetch_add(size, std::memory_order_relaxed);\n  meta_-\u003estats.num_writes_succeeded++;\n\nWhich looks weird.",
+      "parentUuid": "40a76c97_9730b671",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "36a4ac539afb29838e16441ff1fb5afa04855940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f502fe4_3899dbfc",
         "filename": "src/profiling/memory/shared_ring_buffer.h",
         "patchSetId": 1
