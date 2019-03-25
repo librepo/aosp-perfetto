@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbc9fd46_4e0555b4",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T16:07:41Z",
+      "side": 1,
+      "message": "for my sake: why do these no longer have to be atomic? I don\u0027t fully know how necessary the atomic style of access is for cross-process shmem with only one side incrementing, but if |bytes_written| is atomic, why aren\u0027t these fields? (they\u0027re incremented in the same place).",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "36a4ac539afb29838e16441ff1fb5afa04855940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f502fe4_3899dbfc",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T16:07:41Z",
+      "side": 1,
+      "message": "to clarify, are we relying on MAP_ANONYMOUS mmap to zero-initialize the counters?",
+      "range": {
+        "startLine": 132,
+        "startChar": 10,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "36a4ac539afb29838e16441ff1fb5afa04855940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
