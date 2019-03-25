@@ -595,6 +595,30 @@
     },
     {
       "key": {
+        "uuid": "accc3b09_4a3f6794",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-25T14:57:54Z",
+      "side": 1,
+      "message": "Hm, would we be inviting malicious producers to spam us with triggers to bloat traces? ;)\n\nAnyway, I sorta agree with Stephen - seeing only those triggers that you configured for the session seems more intuitive to me. It might also be confusing to see a trigger that wasn\u0027t relevant (or we\u0027d have to add a bool to the trigger proto for that). Either way, producers can still log the events that cause triggers to their data sources, too.",
+      "parentUuid": "7f0eb1b1_cdb0a07c",
+      "range": {
+        "startLine": 2129,
+        "startChar": 6,
+        "endLine": 2129,
+        "endChar": 21
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd2171a4_b98a6e44",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
