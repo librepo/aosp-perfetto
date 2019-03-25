@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2ebc7b4_9bd4ab29",
+        "filename": "src/perfetto_cmd/activate_triggers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-25T15:21:10Z",
+      "side": 1,
+      "message": "nit: make this a DFATAL to save on production binary size (no string). same below.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9decf92a_d9195b5d",
+        "filename": "src/perfetto_cmd/activate_triggers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-25T15:21:10Z",
+      "side": 1,
+      "message": "PERFETTO_DCHECK these conditions instead?",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 3
+      },
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6625e0bd_b329be9a",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-25T15:21:10Z",
+      "side": 1,
+      "message": "nit: add a class comment mentioning this is a producer we use only to activate triggers. Doesn\u0027t register any data sources.",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 30
+      },
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157080fd_4b262ae7",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-25T15:21:10Z",
+      "side": 1,
+      "message": "also mention that, if this is specified, no additional tracing session is started, so --config should not be provided.",
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d5c675_ed268159",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-25T15:21:10Z",
+      "side": 1,
+      "message": "nit: no braces (or remove the if alltogether, we seem not to check for optarg existence in most other places).",
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bffe31c_88a88755",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-03-25T15:21:10Z",
+      "side": 1,
+      "message": "should this be true in this case? Looks like this informs the rate limiter\u0027s decision to update its state. Does this make sense if we discard the session?",
+      "range": {
+        "startLine": 627,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 27
+      },
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
