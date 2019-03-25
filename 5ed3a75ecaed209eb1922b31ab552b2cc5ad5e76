@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37b06135_2a2ea691",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T15:29:31Z",
+      "side": 1,
+      "message": "nit: the rest of this proto defines a nested message type directly after declaring a repeated field of that type, let\u0027s be consistent and shift the ProcessStats declaration s.t. it\u0027s not interleaved.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 62
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5f666be_8b837969",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T15:29:31Z",
+      "side": 1,
+      "message": "nit: typo: signalled (or signaled, if we\u0027re going be the more american spelling). Also, maybe we should instead say \"this process was already running when profiling started\". Using \"signalling\" as a term here assumes that the reader is already familiar with the specifics of the implementation, and it\u0027s nice to keep proto comments as a more general documentation.",
+      "range": {
+        "startLine": 76,
+        "startChar": 34,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12bcdd86_4ed7717e",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T15:29:31Z",
+      "side": 1,
+      "message": "This name is a bit opaque, how about \"fill_process_header\"? To clarify that the function isn\u0027t filling the samples (that\u0027s done in this method), but rather just the per-process info.",
+      "range": {
+        "startLine": 128,
+        "startChar": 60,
+        "endLine": 128,
+        "endChar": 75
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96bd1471_52571f6d",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T15:29:31Z",
+      "side": 1,
+      "message": "\"ValidateSampleSizes\" or something similar? Current name looks quite opaque at the call sites.",
+      "range": {
+        "startLine": 201,
+        "startChar": 7,
+        "endLine": 201,
+        "endChar": 23
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94157151_8f0c0e8a",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T15:29:31Z",
+      "side": 1,
+      "message": "tangent: should this be above the kChild check? (even considering that we don\u0027t expect to hit this).",
+      "range": {
+        "startLine": 205,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 0
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "741e9bfd_b60d6b31",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T15:29:31Z",
+      "side": 1,
+      "message": "For the \u003e1 DS targeting the same process + child mode, even if the SetupDataSource wrote out a \"rejected\" packet, we should also handle it here. Not sure if it\u0027d be simpler, but maybe we should move both types of rejections into this step.",
+      "range": {
+        "startLine": 249,
+        "startChar": 24,
+        "endLine": 249,
+        "endChar": 39
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4bd80b7_89254caf",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T15:29:31Z",
+      "side": 1,
+      "message": "nit: might need a static_cast for portability",
+      "range": {
+        "startLine": 291,
+        "startChar": 60,
+        "endLine": 291,
+        "endChar": 63
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65950ece_203ebafc",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T15:29:31Z",
+      "side": 1,
+      "message": "|signaled_pids| looks like a misnomer, since it\u0027s being assigned the full set of pids in the data source. Looks like the field is only used for figuring out |from_startup|, can we clear the naming/purpose up?",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 301,
+        "endChar": 48
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc98f3c1_e77ef7f0",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T15:29:31Z",
+      "side": 1,
+      "message": "* This method is named \u0026 called in a way that wouldn\u0027t suggest that it mutates class state. So I don\u0027t like the mutations here.\n\n* This record-implicit-rejections logic is very strongly tied to the current single call site (HandleClientConnection), again I worry that the method is no longer doing what it looks to be doing.\n\n* Probably not practically relevant, but a DS could name an explicit pid \u0026 a cmdline that match the same process, in which case this new iteration structure would record it as rejected.",
+      "range": {
+        "startLine": 599,
+        "startChar": 50,
+        "endLine": 599,
+        "endChar": 73
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7504889_d83f31ee",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-25T15:29:31Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 29
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
