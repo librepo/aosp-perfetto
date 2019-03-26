@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7daa552_5a5c0ef6",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-26T16:36:44Z",
+      "side": 1,
+      "message": "optional: could lift the utility into a local helper function, as it\u0027s self-contained (i.e. a receive loop), and not otherwise \"interesting\" to the reader of this method imo.",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 40
+      },
+      "revId": "0e26d71e4db5f97f742c78ec3124fc184c76c3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
