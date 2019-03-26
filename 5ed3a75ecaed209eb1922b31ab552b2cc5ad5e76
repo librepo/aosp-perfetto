@@ -378,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "a30a3a72_d668a975",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-26T13:27:53Z",
+      "side": 1,
+      "message": "*Not going to insist*, but imo this loop of \"skip signalling some PIDs, then stick them into a field called |signalled_pids| anyway\" looks wrong (i.e. like a bug) as a result of the naming choice. And surprising naming could bite a refactoring in the future. I\u0027d consider calling it smtn like |runtime_pids|.",
+      "parentUuid": "7cf12daf_7d3d5fdd",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 301,
+        "endChar": 48
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc98f3c1_e77ef7f0",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 8

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e41ce959_41628b49",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-26T13:27:53Z",
+      "side": 1,
+      "message": "nit: no longer matches the name in the definition.",
+      "range": {
+        "startLine": 251,
+        "startChar": 10,
+        "endLine": 251,
+        "endChar": 25
+      },
+      "revId": "3373cb6d70be968cb2f37e6fe2a6bcf40964d9fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b5a308c_199dc39f",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-26T13:27:53Z",
+      "side": 1,
+      "message": "this looks like a copypaste of SourceMatchesTarget, we should dedupe.\nOne way would be to make target_pid_ \u0026 target_cmdline_ into a \"Process target_process_\", and call DataSourceTargetsProcess in both places (also, take a HeapprofdConfig instead of DataSource for first arg).",
+      "range": {
+        "startLine": 597,
+        "startChar": 24,
+        "endLine": 597,
+        "endChar": 48
+      },
+      "revId": "3373cb6d70be968cb2f37e6fe2a6bcf40964d9fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f6bb58e_9d72ad8b",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-26T13:27:53Z",
+      "side": 1,
+      "message": "optional: a long name, but how about \"RecordOtherSourcesAsRejected\"? Without knowing the implementation, \"reject\" can imply that there\u0027s more work done (e.g. signalling the tracing service) than in practice.",
+      "range": {
+        "startLine": 628,
+        "startChar": 24,
+        "endLine": 628,
+        "endChar": 46
+      },
+      "revId": "3373cb6d70be968cb2f37e6fe2a6bcf40964d9fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
