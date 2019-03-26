@@ -619,6 +619,30 @@
     },
     {
       "key": {
+        "uuid": "8a172408_4624c857",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-26T19:07:13Z",
+      "side": 1,
+      "message": "Fair enough -- just seeing your own triggers is probably good enough for now. I was thinking of a hypothetical case where I for some reason desperately want to get more traces with a specific trigger in them without necessarily worrying about whether it was *that* trigger that caused the trace to be recorded in the first place. If that really is a thing, we can always add a smoke kind of \"ambient trigger\" section here that records everything.",
+      "parentUuid": "accc3b09_4a3f6794",
+      "range": {
+        "startLine": 2129,
+        "startChar": 6,
+        "endLine": 2129,
+        "endChar": 21
+      },
+      "revId": "10541338ff30d036fe2b594e76cb49a60add2ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd2171a4_b98a6e44",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
