@@ -16,6 +16,24 @@
       "revId": "b66b4e0b328bcb1af62701cd76b1475ebf06a438",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d58ccf_5d4aa08f",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-26T16:40:04Z",
+      "side": 0,
+      "message": "Ambiguous use of \"this flag\" (afaiu it refers to incremental_state_cleared).\nAnd imo the last sentence is redundant. The preceding one already says which range of packets to invalidate, and the other flag already has a comment on how to deal with the skip.",
+      "parentUuid": "f4380ad4_54379836",
+      "revId": "b66b4e0b328bcb1af62701cd76b1475ebf06a438",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
