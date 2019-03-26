@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bfc922e_6b032327",
+        "filename": "src/traced/probes/ftrace/atrace_hal_wrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-26T16:26:19Z",
+      "side": 1,
+      "message": "I don\u0027t know enough about how shared libs work to know if it is bad to load one twice, we\u0027ll have to ask Priminao when they are back.",
+      "range": {
+        "startLine": 33,
+        "startChar": 18,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "f3edbfaaa7c7f819b5bf052a7e479b27d6e6e56a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
