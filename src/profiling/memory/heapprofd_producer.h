@@ -143,13 +143,21 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   // from the target process, invoking the on-connection callback.
   void AdoptTargetProcessSocket();
 
+  struct ProcessState {
+    ProcessState(GlobalCallstackTrie* callsites) : heap_tracker(callsites) {}
+    uint64_t unwinding_errors = 0;
+    HeapTracker heap_tracker;
+  };
+
   struct DataSource {
     DataSourceInstanceID id;
     std::unique_ptr<TraceWriter> trace_writer;
     HeapprofdConfig config;
     ClientConfiguration client_configuration;
     std::vector<SystemProperties::Handle> properties;
-    std::map<pid_t, HeapTracker> heap_trackers;
+    std::set<pid_t> signaled_pids;
+    std::set<pid_t> rejected_pids;
+    std::map<pid_t, ProcessState> process_states;
   };
 
   struct PendingProcess {
@@ -160,7 +168,11 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
 
   std::map<pid_t, PendingProcess> pending_processes_;
 
+  bool IsPidProfiled(pid_t);
   DataSource* GetDataSourceForProcess(const Process& proc);
+  bool DataSourceTargetsProcess(HeapprofdProducer::DataSource& ds,
+                                const Process& proc);
+  void RejectOtherDataSources(DataSource* active_ds, const Process& proc);
 
   std::map<DataSourceInstanceID, DataSource> data_sources_;
   std::map<FlushRequestID, size_t> flushes_in_progress_;
@@ -183,7 +195,7 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   // state specific to mode_ == kChild
   pid_t target_pid_ = base::kInvalidPid;
   std::string target_cmdline_;
-  // This is a valid FD between SetTargetProcess and UseTargetProcessSocket
+  // This is a valid FD between SetTargetProcess and AdoptTargetProcessSocket
   // only.
   base::ScopedFile inherited_fd_;
 
