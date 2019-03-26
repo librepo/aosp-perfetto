@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a5a6457_41cac2f1",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-26T11:34:45Z",
+      "side": 1,
+      "message": "This is on purpose, as we will put other stats (the ones from the shared memory buffer) here as well. This is a different kind of information, because this is about heapprofd. The other ones (from_startup | rejected_concurrent) are about the target process.",
+      "parentUuid": "37b06135_2a2ea691",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 62
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f666be_8b837969",
         "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b36535a8_80a42d7b",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-26T11:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5f666be_8b837969",
+      "range": {
+        "startLine": 76,
+        "startChar": 34,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "96445885_9367f6fa",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-26T11:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12bcdd86_4ed7717e",
+      "range": {
+        "startLine": 128,
+        "startChar": 60,
+        "endLine": 128,
+        "endChar": 75
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96bd1471_52571f6d",
         "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd051c3_d9e538d2",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-26T11:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96bd1471_52571f6d",
+      "range": {
+        "startLine": 201,
+        "startChar": 7,
+        "endLine": 201,
+        "endChar": 23
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "bed56e16_4970a331",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-26T11:34:45Z",
+      "side": 1,
+      "message": "Sure, I guess it makes more sense there.",
+      "parentUuid": "94157151_8f0c0e8a",
+      "range": {
+        "startLine": 205,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 0
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "741e9bfd_b60d6b31",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9db5db80_161bd553",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-26T11:34:45Z",
+      "side": 1,
+      "message": "I think it\u0027s fine as is. Removed the DFATAL for child mode as this is expected, added comment why. But we do not emplace the data sources we skip, so we just hit line 262. We can remove 256-260.",
+      "parentUuid": "741e9bfd_b60d6b31",
+      "range": {
+        "startLine": 249,
+        "startChar": 24,
+        "endLine": 249,
+        "endChar": 39
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "77a4ee5b_6656f9a6",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-26T11:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4bd80b7_89254caf",
+      "range": {
+        "startLine": 291,
+        "startChar": 60,
+        "endLine": 291,
+        "endChar": 63
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65950ece_203ebafc",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 8
@@ -183,6 +351,30 @@
       "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf12daf_7d3d5fdd",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-26T11:34:45Z",
+      "side": 1,
+      "message": "The full set of PIDs in the data source is the ones we tried to signal (% not bothering with the ones that we know will reject the initialization, and setting them as rejected).",
+      "parentUuid": "65950ece_203ebafc",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 301,
+        "endChar": 48
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "66f23647_b7a04127",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-26T11:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc98f3c1_e77ef7f0",
+      "range": {
+        "startLine": 599,
+        "startChar": 50,
+        "endLine": 599,
+        "endChar": 73
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7504889_d83f31ee",
         "filename": "src/profiling/memory/heapprofd_producer.h",
         "patchSetId": 8
@@ -229,6 +445,30 @@
       "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ad2fbf9_395eb9db",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-26T11:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7504889_d83f31ee",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 29
+      },
+      "revId": "5ed3a75ecaed209eb1922b31ab552b2cc5ad5e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
