@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "32341e69_5c445b92",
+        "filename": "src/perfetto_cmd/activate_triggers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-26T11:49:25Z",
+      "side": 1,
+      "message": "Done I wasn\u0027t sure what the policy of killing the command line client versus just silently failing is.",
+      "parentUuid": "a2ebc7b4_9bd4ab29",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9decf92a_d9195b5d",
         "filename": "src/perfetto_cmd/activate_triggers.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716097a8_406b6752",
+        "filename": "src/perfetto_cmd/activate_triggers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-26T11:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9decf92a_d9195b5d",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 3
+      },
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b5c5d022_944ee07d",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-26T11:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6625e0bd_b329be9a",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 30
+      },
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "157080fd_4b262ae7",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 3
@@ -85,6 +157,24 @@
       "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c25be58_87fc02d8",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-26T11:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157080fd_4b262ae7",
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "e41c6ced_6d41446b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-26T11:49:25Z",
+      "side": 1,
+      "message": "Above (OPT_DROPBOX) they do this check. So I\u0027m not sure what the policy is so I err\u0027d on the side of caution.\n\nRemoved.",
+      "parentUuid": "07d5c675_ed268159",
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bffe31c_88a88755",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 3
@@ -116,6 +224,30 @@
       "writtenOn": "2019-03-25T15:21:10Z",
       "side": 1,
       "message": "should this be true in this case? Looks like this informs the rate limiter\u0027s decision to update its state. Does this make sense if we discard the session?",
+      "range": {
+        "startLine": 627,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 27
+      },
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bcc38f7_4fdfd3ca",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-26T11:49:25Z",
+      "side": 1,
+      "message": "I would vote yes. This is still a properly finishing trace, just because we statistically sampled and didn\u0027t get any data I think it still ran the trace and should effect the rate limiter\u0027s decision.\n\nOn the flip side if I don\u0027t set this the commandline client ends with an error.\n\nSo if we don\u0027t want to set this we need to set some other (better named perhaps) bool to make it not an error.",
+      "parentUuid": "0bffe31c_88a88755",
       "range": {
         "startLine": 627,
         "startChar": 4,
