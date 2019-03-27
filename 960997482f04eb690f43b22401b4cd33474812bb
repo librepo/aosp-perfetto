@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e61e2c7_e05f081f",
+        "filename": "src/trace_processor/fuchsia_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-03-27T23:17:36Z",
+      "side": 1,
+      "message": "So I noticed when looking through the source code that Perfetto ideally wants the trace parsers to work in a streaming context. Is there some document I can read that would give me an overview of the reasons for that decision, such as where a streaming context would be used?\n\nOne option that would work for our case is if the Parser class could have a function that\u0027s called once all the data has finished coming in. Then we could continue to do a simple depth assignment like this during the parsing, with a complete recalculation at the end to ensure that everything is correct.\n\nIn my limited testing, I have seen a case where a large slice that should be at depth 0 ends up at depth 3 below all of its children. It\u0027s pretty obvious what the correct interpretation should be when looking at it as a human, but it would be nice to have them right for anything automated.\n\nIs there something along these lines that would make sense in Perfetto\u0027s design? There is also the option to be continually recomputing depths during parsing, but this would take quite a bit of care in order to not get quadratic time behavior, and in any case would be less efficient than a single pass at the end.",
+      "revId": "960997482f04eb690f43b22401b4cd33474812bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7768d36c_9135b85a",
+        "filename": "src/trace_processor/fuchsia_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-03-27T23:17:36Z",
+      "side": 1,
+      "message": "It looks like Perfetto has support for args on just Counter and Instant events currently, is that correct? Are args on nestable slices in the plan?",
+      "revId": "960997482f04eb690f43b22401b4cd33474812bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94848ecf_6c000db2",
+        "filename": "src/trace_processor/fuchsia_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-03-27T23:17:36Z",
+      "side": 1,
+      "message": "This issue comes up again a bit later on, and I want to give some context here.\n\nOur tids and pids are both drawn from a 64-bit space of kernel object IDs, which are never reused. In the traces I\u0027ve seen, the normal tids and pids don\u0027t get close to approaching 2^32, but I am not sure if that would change in a long-running system.\n\nHowever, only the first 2^63 ids are actually available for the kernel to assign. The second half is used for \"artificial\" kernel objects, which is used to create a concept of virtual threads. So in practice our traces do have some TIDs above 2^63, and we would ideally like to be able to represent those exactly.\n\nIncidentally, the chrome trace viewer doesn\u0027t properly handle these either, since JS numbers are doubles, the virtual thread IDs look like they\u0027re getting rounded to the nearest thousand.\n\nWhat would it take for the thread table to have 64 bit TID/PID fields? My impression is that it shouldn\u0027t cause much trouble, but I certainly don\u0027t have full context. In general, what\u0027s the development process around modifying the in-memory table structures?",
+      "revId": "960997482f04eb690f43b22401b4cd33474812bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
