@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a7597da_83a2dc80",
+        "filename": "src/trace_processor/syscall_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-27T17:07:59Z",
+      "side": 1,
+      "message": "Was thinking about this today. I think the correct (and only real) solution is to retroactively invalidate the write syscalls somehow. Duration \u003d\u003d 0 is an option but that will then clash with instant events which will also have duration \u003d\u003d 0.",
+      "revId": "97c553e1e4c1d075ddbaf3c7c0fca9869d93ab6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd84cf9_57dad857",
+        "filename": "src/trace_processor/syscall_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-27T17:07:59Z",
+      "side": 1,
+      "message": "nit: can inline this",
+      "range": {
+        "startLine": 139,
+        "startChar": 11,
+        "endLine": 139,
+        "endChar": 22
+      },
+      "revId": "97c553e1e4c1d075ddbaf3c7c0fca9869d93ab6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
