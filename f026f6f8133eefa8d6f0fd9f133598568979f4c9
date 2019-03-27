@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78ee8f21_913f2fa1",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-27T15:10:45Z",
+      "side": 1,
+      "message": "why have all this logic and not just always step t1?",
+      "range": {
+        "startLine": 363,
+        "startChar": 23,
+        "endLine": 363,
+        "endChar": 37
+      },
+      "revId": "f026f6f8133eefa8d6f0fd9f133598568979f4c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
