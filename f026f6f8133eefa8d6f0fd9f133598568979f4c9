@@ -22,6 +22,30 @@
       "revId": "f026f6f8133eefa8d6f0fd9f133598568979f4c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad5f84c2_43f8b248",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-27T17:10:51Z",
+      "side": 1,
+      "message": "We need to step the earliest table otherwise we will miss slices if t1 does not finish before t2. This is because after a shadow slice, we\u0027ll almost always have a real slice so stepping the wrong table will lead to missing the start of that slice.",
+      "parentUuid": "78ee8f21_913f2fa1",
+      "range": {
+        "startLine": 363,
+        "startChar": 23,
+        "endLine": 363,
+        "endChar": 37
+      },
+      "revId": "f026f6f8133eefa8d6f0fd9f133598568979f4c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
