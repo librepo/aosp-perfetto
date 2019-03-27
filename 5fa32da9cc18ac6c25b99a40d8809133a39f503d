@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecb2824a_070c8e7b",
+        "filename": "Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-27T18:08:02Z",
+      "side": 0,
+      "message": "is this really intended? seems a rebase conflict?",
+      "revId": "5fa32da9cc18ac6c25b99a40d8809133a39f503d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

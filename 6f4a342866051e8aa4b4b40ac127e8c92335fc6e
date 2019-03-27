@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3dcd5be_daf863d7",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-27T18:08:02Z",
+      "side": 1,
+      "message": "I\u0027d simplify all this, to me:\n\nprocess_stats_cache_ttl_ticks_ \u003d std::max(proc_stats_ttl_ms / poll_period_ms_, 1);\n\nand live happy",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 5
+      },
+      "revId": "6f4a342866051e8aa4b4b40ac127e8c92335fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42a33906_33f002cf",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-27T18:08:02Z",
+      "side": 1,
+      "message": "this change seems unneeded (probably a leftover)",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 24
+      },
+      "revId": "6f4a342866051e8aa4b4b40ac127e8c92335fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b10294dc_c3ce0eac",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-27T18:08:02Z",
+      "side": 1,
+      "message": "% is a bit overkill here and also incorrect wrt wrapping.\nWhat I\u0027d do is*:\n\nif (++ticks_ \u003d\u003d ttl_ticks_) {\n  ticks_ \u003d 0;\n  clear();\n}",
+      "revId": "6f4a342866051e8aa4b4b40ac127e8c92335fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
