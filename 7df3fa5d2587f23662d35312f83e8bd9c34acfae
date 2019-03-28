@@ -76,6 +76,69 @@
     },
     {
       "key": {
+        "uuid": "cd8016c9_cd8ea587",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-28T18:49:57Z",
+      "side": 1,
+      "message": "I think if you do something like this:\n\n#if PERFETTO_BUILDFLAG(PERFETTO_STANDALONE_BUILD)\n#include \u003cjson/value.h\u003e\n#elseif\nnamespace Json {\nstruct Value {\n};\n}\n#endif\n\nYou can avoid a lot of ifdefs.",
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81ed07d1_cc45c486",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-28T18:49:57Z",
+      "side": 1,
+      "message": "nit: name or bug",
+      "range": {
+        "startLine": 89,
+        "startChar": 17,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f241fe5_39155ab1",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-28T18:49:57Z",
+      "side": 1,
+      "message": "nit: I might just check json_value directly in the one or two places rather than this method.\nsuper-nit: Naming wise if we keep this I would probably go for IsJson/IsJsonTracePiece to make it more clear it is exclusive with blob_view",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b955445_d8cc3e41",
         "filename": "src/trace_processor/trace_sorter.h",
         "patchSetId": 7
