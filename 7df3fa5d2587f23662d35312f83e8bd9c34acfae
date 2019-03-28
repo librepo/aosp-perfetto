@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0205d07c_23b9af7b",
+        "filename": "src/trace_processor/json_trace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-28T16:30:52Z",
+      "side": 1,
+      "message": "Can these lines be changed to be a base::StringView with the else case being base::StringView(). This helps me down the line when I start using StringPool in trace processor.",
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f658484f_9c267e5a",
+        "filename": "src/trace_processor/json_trace_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-28T16:30:52Z",
+      "side": 1,
+      "message": "Can you put these functions inside a namepsace called json_trace_utils to avoid polluting the trace_processor namespace?",
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fdb0f1d_2a79f807",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-28T16:30:52Z",
+      "side": 1,
+      "message": "const?",
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0494716b_aca6779f",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-28T16:30:52Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 498,
+        "startChar": 2,
+        "endLine": 498,
+        "endChar": 40
+      },
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b955445_d8cc3e41",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-28T16:30:52Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused about this change? Is it because Chrome can have ts \u003d\u003d 0 traces?",
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
