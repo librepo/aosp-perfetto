@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9eac97f8_d92d2ea0",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-28T14:18:46Z",
+      "side": 1,
+      "message": "Ah yes, tasks posted from other threads, I don\u0027t know what I was thinking about anymore (I think I assumed a single task runner at some point). Nvm me.",
+      "parentUuid": "c500efae_69815152",
+      "range": {
+        "startLine": 283,
+        "startChar": 2,
+        "endLine": 283,
+        "endChar": 75
+      },
+      "revId": "50dc19afe64566adf90b8efbe920b680dd4be670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13f03010_db34fdc8",
         "filename": "src/profiling/memory/unwinding.h",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "50dc19afe64566adf90b8efbe920b680dd4be670",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a960749a_6361171f",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-28T14:18:46Z",
+      "side": 1,
+      "message": "nitty nit: but ReadAndHandle is also public for test reasons? Maybe clearer to just make L167+:\n public: // public for testing/fuzzing\n  void ReadAndHandle(pid_t pid);\n  static void HandleBuffer(const SharedRingBuffer::Buffer\u0026 buf,\n...",
+      "parentUuid": "21d33801_7f983e0f",
+      "range": {
+        "startLine": 168,
+        "startChar": 3,
+        "endLine": 168,
+        "endChar": 42
+      },
+      "revId": "50dc19afe64566adf90b8efbe920b680dd4be670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
