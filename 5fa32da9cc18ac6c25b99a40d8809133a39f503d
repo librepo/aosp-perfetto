@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d6ee470_ab8ccd36",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-28T10:36:49Z",
+      "side": 0,
+      "message": "Is this a merge conflict?",
+      "revId": "5fa32da9cc18ac6c25b99a40d8809133a39f503d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
