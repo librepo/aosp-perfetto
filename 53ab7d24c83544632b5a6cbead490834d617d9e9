@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a820c3c2_cec164b3",
+        "filename": "test/trace_processor/ts_desc_filter.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-03-28T15:50:17Z",
+      "side": 1,
+      "message": "space",
+      "revId": "53ab7d24c83544632b5a6cbead490834d617d9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
