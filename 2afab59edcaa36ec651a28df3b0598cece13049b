@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "291f35aa_8bf3c9b4",
+        "filename": "src/trace_processor/syscall_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-28T18:14:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d57fc2a_d8318ce2",
+      "range": {
+        "startLine": 783,
+        "startChar": 65,
+        "endLine": 783,
+        "endChar": 66
+      },
+      "revId": "2afab59edcaa36ec651a28df3b0598cece13049b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f9c4c13_6e40af1b",
         "filename": "src/trace_processor/syscall_tracker.cc",
         "patchSetId": 3
@@ -53,6 +77,30 @@
       "writtenOn": "2019-03-28T14:00:58Z",
       "side": 1,
       "message": "I\u0027d either inline this or define in the anonymous namespace of the .cc file",
+      "range": {
+        "startLine": 810,
+        "startChar": 25,
+        "endLine": 810,
+        "endChar": 48
+      },
+      "revId": "2afab59edcaa36ec651a28df3b0598cece13049b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90dc999b_a4f03537",
+        "filename": "src/trace_processor/syscall_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-28T18:14:13Z",
+      "side": 1,
+      "message": "bit confused, do you mean to define it in .h file? Or give it the \"inline\" keyword?",
+      "parentUuid": "1f9c4c13_6e40af1b",
       "range": {
         "startLine": 810,
         "startChar": 25,
