@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7cedbd8_51805a48",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-28T11:53:27Z",
+      "side": 1,
+      "message": "nit: comment, what if you set this to 0, very big etc.",
+      "revId": "8c0f387131afb52b5ae46ef50ee180ef6e02c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08605ab7_36f056d3",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-28T11:53:27Z",
+      "side": 1,
+      "message": "nit: shmem_size_bytes",
+      "range": {
+        "startLine": 53,
+        "startChar": 18,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "8c0f387131afb52b5ae46ef50ee180ef6e02c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fcb3961_44b5fa76",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-28T11:53:27Z",
+      "side": 1,
+      "message": "You should prevent this is set to O(gb) by accident",
+      "revId": "8c0f387131afb52b5ae46ef50ee180ef6e02c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
