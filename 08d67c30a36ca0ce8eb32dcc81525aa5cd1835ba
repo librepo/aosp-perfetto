@@ -22,6 +22,30 @@
       "revId": "08d67c30a36ca0ce8eb32dcc81525aa5cd1835ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec437c1_c584fd9f",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-28T16:09:26Z",
+      "side": 1,
+      "message": "Hmm, bailing out after regs \u003d\u003d nullptr (which really only happens if the arch is invalid) doesn\u0027t really do any unwinding.",
+      "parentUuid": "9ea28951_19ec3bda",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 13
+      },
+      "revId": "08d67c30a36ca0ce8eb32dcc81525aa5cd1835ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
