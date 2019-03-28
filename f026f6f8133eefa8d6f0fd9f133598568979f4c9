@@ -46,6 +46,53 @@
       "revId": "f026f6f8133eefa8d6f0fd9f133598568979f4c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18021aa4_dadc43e7",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-28T13:44:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad5f84c2_43f8b248",
+      "range": {
+        "startLine": 363,
+        "startChar": 23,
+        "endLine": 363,
+        "endChar": 37
+      },
+      "revId": "f026f6f8133eefa8d6f0fd9f133598568979f4c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07bb41ca_a012b250",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-03-28T13:44:20Z",
+      "side": 1,
+      "message": "This statement is hard to understand (what is t1_.partition() in this context)",
+      "range": {
+        "startLine": 372,
+        "startChar": 56,
+        "endLine": 372,
+        "endChar": 71
+      },
+      "revId": "f026f6f8133eefa8d6f0fd9f133598568979f4c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
