@@ -16,6 +16,24 @@
       "revId": "53ab7d24c83544632b5a6cbead490834d617d9e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bcd0ac3_e53dd1a6",
+        "filename": "test/trace_processor/ts_desc_filter.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-28T15:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a820c3c2_cec164b3",
+      "revId": "53ab7d24c83544632b5a6cbead490834d617d9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
