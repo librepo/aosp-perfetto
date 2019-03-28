@@ -46,6 +46,30 @@
       "revId": "08d67c30a36ca0ce8eb32dcc81525aa5cd1835ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b965d22f_b0ecc450",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-28T16:20:45Z",
+      "side": 1,
+      "message": "Agree that it doesn\u0027t make much of a difference atm, but I think it\u0027s less surprising to time all invocations (and this might be less brittle if we decide to add extra returns to DoUnwind).\n\nUp to you, not insisting.",
+      "parentUuid": "6ec437c1_c584fd9f",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 13
+      },
+      "revId": "08d67c30a36ca0ce8eb32dcc81525aa5cd1835ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
