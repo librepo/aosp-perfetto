@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c500efae_69815152",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-28T13:38:46Z",
+      "side": 1,
+      "message": "The whole point is to allow other tasks to be interleaved, e.g. t he PostDisconnectSocket, or OnDataAvailable for other sockets, etc.",
+      "parentUuid": "1e585d18_2172586d",
+      "range": {
+        "startLine": 283,
+        "startChar": 2,
+        "endLine": 283,
+        "endChar": 75
+      },
+      "revId": "50dc19afe64566adf90b8efbe920b680dd4be670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13f03010_db34fdc8",
         "filename": "src/profiling/memory/unwinding.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "50dc19afe64566adf90b8efbe920b680dd4be670",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21d33801_7f983e0f",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-28T13:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13f03010_db34fdc8",
+      "range": {
+        "startLine": 168,
+        "startChar": 3,
+        "endLine": 168,
+        "endChar": 42
+      },
+      "revId": "50dc19afe64566adf90b8efbe920b680dd4be670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
