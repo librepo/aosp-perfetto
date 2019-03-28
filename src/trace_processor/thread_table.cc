@@ -118,7 +118,7 @@ int ThreadTable::Cursor::Column(sqlite3_context* context, int N) {
     }
     case Column::kName: {
       const auto& name = storage_->GetString(thread.name_id);
-      sqlite3_result_text(context, name.c_str(), -1, kSqliteStatic);
+      sqlite_utils::ReportSqliteResult(context, NullTermStringView(name));
       break;
     }
     case Column::kTid: {

@@ -53,11 +53,12 @@ int StatsTable::BestIndex(const QueryConstraints&, BestIndexInfo*) {
 StatsTable::Cursor::Cursor(const TraceStorage* storage) : storage_(storage) {}
 
 int StatsTable::Cursor::Column(sqlite3_context* ctx, int N) {
-  const auto kSqliteStatic = sqlite_utils::kSqliteStatic;
   switch (N) {
-    case Column::kName:
-      sqlite3_result_text(ctx, stats::kNames[key_], -1, kSqliteStatic);
+    case Column::kName: {
+      const auto* name = stats::kNames[key_];
+      sqlite_utils::ReportSqliteResult(ctx, name);
       break;
+    }
     case Column::kIndex:
       if (stats::kTypes[key_] == stats::kIndexed) {
         sqlite3_result_int(ctx, index_->first);
@@ -68,20 +69,20 @@ int StatsTable::Cursor::Column(sqlite3_context* ctx, int N) {
     case Column::kSeverity:
       switch (stats::kSeverities[key_]) {
         case stats::kInfo:
-          sqlite3_result_text(ctx, "info", -1, kSqliteStatic);
+          sqlite_utils::ReportSqliteResult(ctx, "info");
           break;
         case stats::kError:
-          sqlite3_result_text(ctx, "error", -1, kSqliteStatic);
+          sqlite_utils::ReportSqliteResult(ctx, "error");
           break;
       }
       break;
     case Column::kSource:
       switch (stats::kSources[key_]) {
         case stats::kTrace:
-          sqlite3_result_text(ctx, "trace", -1, kSqliteStatic);
+          sqlite_utils::ReportSqliteResult(ctx, "trace");
           break;
         case stats::kAnalysis:
-          sqlite3_result_text(ctx, "analysis", -1, kSqliteStatic);
+          sqlite_utils::ReportSqliteResult(ctx, "analysis");
           break;
       }
       break;
