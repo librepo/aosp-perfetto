@@ -93,6 +93,30 @@
       "revId": "f026f6f8133eefa8d6f0fd9f133598568979f4c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a251e63a_b0f996a6",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-28T15:53:08Z",
+      "side": 1,
+      "message": "Added a comment about this.",
+      "parentUuid": "07bb41ca_a012b250",
+      "range": {
+        "startLine": 372,
+        "startChar": 56,
+        "endLine": 372,
+        "endChar": 71
+      },
+      "revId": "f026f6f8133eefa8d6f0fd9f133598568979f4c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
