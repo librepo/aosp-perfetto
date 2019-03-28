@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aef9b9e6_83ad613e",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-28T19:38:26Z",
+      "side": 1,
+      "message": "s/privacy sensitive/potentially privacy sensitive/",
+      "revId": "b35cbcf0ffcb71ad702c44e0d6a556720bffb3af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
