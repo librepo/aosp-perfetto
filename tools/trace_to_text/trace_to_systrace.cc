@@ -237,7 +237,7 @@ int TraceToSystrace(std::istream* input,
     auto p_callback = [](Iterator* it, base::StringWriter* writer) {
       uint32_t pid = static_cast<uint32_t>(it->Get(0 /* col */).long_value);
       uint32_t ppid = static_cast<uint32_t>(it->Get(1 /* col */).long_value);
-      const char* name = it->Get(2 /* col */).string_value;
+      base::StringView name = it->Get(2 /* col */).string_value;
       FormatProcess(pid, ppid, name, writer);
     };
     if (!q_writer.RunQuery(kPSql, p_callback))
@@ -252,7 +252,7 @@ int TraceToSystrace(std::istream* input,
     auto t_callback = [](Iterator* it, base::StringWriter* writer) {
       uint32_t tid = static_cast<uint32_t>(it->Get(0 /* col */).long_value);
       uint32_t tgid = static_cast<uint32_t>(it->Get(1 /* col */).long_value);
-      const char* name = it->Get(2 /* col */).string_value;
+      base::StringView name = it->Get(2 /* col */).string_value;
       FormatThread(tid, tgid, name, writer);
     };
     if (!q_writer.RunQuery(kTSql, t_callback))
@@ -271,10 +271,10 @@ int TraceToSystrace(std::istream* input,
 
   static const char kRawSql[] = "select to_ftrace(id) from raw";
   auto raw_callback = [wrap_in_json](Iterator* it, base::StringWriter* writer) {
-    const char* line = it->Get(0 /* col */).string_value;
+    base::StringView line = it->Get(0 /* col */).string_value;
     if (wrap_in_json) {
-      for (uint32_t i = 0; line[i] != '\0'; i++) {
-        char c = line[i];
+      for (uint32_t i = 0; i < line.size(); i++) {
+        char c = line.data()[i];
         if (c == '\n') {
           writer->AppendLiteral("\\n");
           continue;

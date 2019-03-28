@@ -78,10 +78,11 @@ int StringTable::Cursor::Column(sqlite3_context* context, int col) {
     case Column::kStringId:
       sqlite3_result_int64(context, static_cast<sqlite3_int64>(row_));
       break;
-    case Column::kString:
-      sqlite3_result_text(context, storage_->GetString(string_id).c_str(), -1,
-                          sqlite_utils::kSqliteStatic);
+    case Column::kString: {
+      const auto& str = storage_->GetString(string_id);
+      sqlite_utils::ReportSqliteResult(context, NullTermStringView(str));
       break;
+    }
   }
   return SQLITE_OK;
 }
