@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ec3cf8a_761de7b5",
+        "filename": "src/protozero/proto_decoder_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-28T11:01:27Z",
+      "side": 0,
+      "message": "oops, sorry",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 27
+      },
+      "revId": "49fd5ba902230cdc06e578f8e4aa977b5ca6fd2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
