@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b0a11a0_70708c88",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3024,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-28T16:14:06Z",
+      "side": 1,
+      "message": "Maybe we should give this a little bit more of a specific name; there\u0027s all kinds of filtering we could do. \"dynamic_data_filtering_enabled\"? \"privacy_filtering_enabled\"?",
+      "revId": "2a1b836a1278075ede9de7afbad32d8d3e825c37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
