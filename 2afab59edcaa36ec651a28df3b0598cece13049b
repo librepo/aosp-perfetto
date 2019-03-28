@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ed21389_f0637093",
+        "filename": "src/trace_processor/syscall_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-28T14:00:58Z",
+      "side": 1,
+      "message": "discussed offline: well intended but wrong table :)\nuse https://github.com/torvalds/linux/blob/v4.17/include/uapi/asm-generic/unistd.h",
+      "revId": "2afab59edcaa36ec651a28df3b0598cece13049b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d57fc2a_d8318ce2",
+        "filename": "src/trace_processor/syscall_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-28T14:00:58Z",
+      "side": 1,
+      "message": "maybe \"UNKNOWN SYSCALL\" so if something goes wrong we see that in the ui?",
+      "range": {
+        "startLine": 783,
+        "startChar": 65,
+        "endLine": 783,
+        "endChar": 66
+      },
+      "revId": "2afab59edcaa36ec651a28df3b0598cece13049b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f9c4c13_6e40af1b",
+        "filename": "src/trace_processor/syscall_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-28T14:00:58Z",
+      "side": 1,
+      "message": "I\u0027d either inline this or define in the anonymous namespace of the .cc file",
+      "range": {
+        "startLine": 810,
+        "startChar": 25,
+        "endLine": 810,
+        "endChar": 48
+      },
+      "revId": "2afab59edcaa36ec651a28df3b0598cece13049b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
