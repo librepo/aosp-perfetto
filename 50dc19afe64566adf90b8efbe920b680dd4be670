@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e585d18_2172586d",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-28T12:26:04Z",
+      "side": 1,
+      "message": "Checking my reasoning: since PostTask is a FIFO queue, we\u0027re effectively guaranteed that there won\u0027t be other callbacks interleaved between the ReadAndHandles (as unix_socket doesn\u0027t use delayed tasks)? \n\n(In any case, doesn\u0027t look like there would be any issues even if an OnDisconnect were to be interleaved.)",
+      "range": {
+        "startLine": 283,
+        "startChar": 2,
+        "endLine": 283,
+        "endChar": 75
+      },
+      "revId": "50dc19afe64566adf90b8efbe920b680dd4be670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13f03010_db34fdc8",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-28T12:26:04Z",
+      "side": 1,
+      "message": "nit: comment now in the wrong place (or requires an update)",
+      "range": {
+        "startLine": 168,
+        "startChar": 3,
+        "endLine": 168,
+        "endChar": 42
+      },
+      "revId": "50dc19afe64566adf90b8efbe920b680dd4be670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
