@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3abe286_7ca65cfe",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-03-28T17:08:03Z",
+      "side": 1,
+      "message": "optional: might be cleaner to include the reason (i.e. that it\u0027s cleaning up after a crash), since it might make it clearer to an unfamiliar reader that this is not the normal mode of operation.",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 46
+      },
+      "revId": "9bd8647555778ab6743b3aa223f2c47bf61b4dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
