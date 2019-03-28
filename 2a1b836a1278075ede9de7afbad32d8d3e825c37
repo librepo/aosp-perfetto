@@ -34,6 +34,24 @@
       "revId": "2a1b836a1278075ede9de7afbad32d8d3e825c37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c2321fa_1965a608",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3024,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-03-28T18:38:17Z",
+      "side": 1,
+      "message": "I was worried if it might be controversial to include \"privacy_filter\" in the name. Also the old option was called argument_filtering in general and didn\u0027t mention privacy.\nAnyway changed to privacy_filtering_enabled.",
+      "parentUuid": "4434feb1_df818ead",
+      "revId": "2a1b836a1278075ede9de7afbad32d8d3e825c37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
