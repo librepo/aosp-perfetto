@@ -22,6 +22,30 @@
       "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d21e810_13b61050",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-29T10:27:42Z",
+      "side": 1,
+      "message": "There has to be one bucket thats [x, inf], that is the max bucket.\n\nif you have buckets with\n[ upper_limit: 10,\n  upper_limit: 20,\n  max_bucket\n]\n\nyou get\n[-inf, 10]\n[10, 20]\n[20, inf]",
+      "parentUuid": "464e0e64_a9210af7",
+      "range": {
+        "startLine": 2462,
+        "startChar": 37,
+        "endLine": 2462,
+        "endChar": 75
+      },
+      "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
