@@ -34,6 +34,24 @@
       "revId": "9aeefb028edbb0bb8754aa22b62bc5523fbf23ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425e2c1a_ea7c47fb",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-03-29T20:27:06Z",
+      "side": 1,
+      "message": "Ah of course. Good old Clang defines __GNUG__ and __GNUC__. Added a !defined(clang) to ensure this branch always is taken on Clang.",
+      "parentUuid": "a06843c5_1aa1ae1e",
+      "revId": "9aeefb028edbb0bb8754aa22b62bc5523fbf23ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
