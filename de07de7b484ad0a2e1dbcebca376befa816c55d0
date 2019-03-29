@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "464e0e64_a9210af7",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:01:23Z",
+      "side": 1,
+      "message": "quite confused by how upper_limit and max_bucket work really.\nIn my mind a histogram has N buckets, each bucket has a boundary (say [10ms, 20ms]) and a number of entries. Can\u0027t tell how upper_limit and max_bucket map to that",
+      "range": {
+        "startLine": 2462,
+        "startChar": 37,
+        "endLine": 2462,
+        "endChar": 75
+      },
+      "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
