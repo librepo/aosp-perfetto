@@ -1,0 +1,329 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0004ba0c_a51969e8",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "since you are here can you remove the \"source_set(\"ipc_consumer\")\"  from tracing/BUILD.gn?\nSeems this was the only user left.",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c29ebf_ecd1da78",
+        "filename": "src/perfetto_cmd/activate_triggers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "Producer connected, sending triggers",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ff464e2_5bcc1a1a",
+        "filename": "src/perfetto_cmd/activate_triggers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "I\u0027d remove this, this might be called as well, can\u0027t remember. In general doesn\u0027t feel something completely unexpected.",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81f093f3_2c0b575d",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "I\u0027d call this trigger_producer or similar. ActivateTriggers seems a method name, class names should be nouns not actions (as opposite to method names)",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a22deefc_26811b2b",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "Why don\u0027t you just take a TaskRunner? You should never depend on knowing which impl of the task runner you are using",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b775a8_9e271682",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "this is a bit of a weird responsibility split.\nI\u0027d just call a callback from here, and Quit() form the caller side. It\u0027s also easier to test.",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24cc2100_2e254339",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "bool* const success_; (to make unambiguous this is only set by the ctor and is not accidentally left uninitialized).\nDitto below",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e14fc08_f1d24711",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "just --trigger",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69b8ec99_077516fe",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "What I\u0027d do here is:\n\nbool success \u003d false;\nauto callback \u003d [\u0026success, this] (bool success_arg) {\n  success \u003d success_arg;\n  task_runner_.Quit();\n};\nActivateTriggers(triggers_to_activate, \u0026task_runner, callback);\ntask_runner.Run();\nreturn success ? 0 : 1;",
+      "range": {
+        "startLine": 506,
+        "startChar": 3,
+        "endLine": 509,
+        "endChar": 23
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f01aa46_0e3d1050",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "why this change? we shouldn\u0027t be writing any file at all right?",
+      "range": {
+        "startLine": 615,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 3
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d03db0f2_cf000a55",
+        "filename": "src/perfetto_cmd/platform_task_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "this seems unneeded, I\u0027d put back is it was. Nothing else should know about this. Leave this in perfetto_cmd.cc",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b08362a4_98695b6f",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "for consistency can we use the proto builder as we do in the other tests?",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "368bf9ce_0aa9ab7d",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "/tmp/ this is not going to work on android.\nMaybe -o - so it goes on stdout?",
+      "range": {
+        "startLine": 651,
+        "startChar": 32,
+        "endLine": 651,
+        "endChar": 37
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c9fbce_f125ff8b",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a79163e1_6b982a95",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "these seems all unnecessary maintenance pain. We can\u0027t update this test every time we add a new packet",
+      "range": {
+        "startLine": 689,
+        "startChar": 6,
+        "endLine": 706,
+        "endChar": 44
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "803d1746_e27121fe",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e09b51_b36b13ae",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:39:29Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 816,
+        "startChar": 6,
+        "endLine": 836,
+        "endChar": 45
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
