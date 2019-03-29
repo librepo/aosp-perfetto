@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "33f06d53_94ac135c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T18:38:34Z",
+      "side": 1,
+      "message": "Whoops was missed in my refactor sorry.",
+      "parentUuid": "1e6ce146_9e17b947",
+      "revId": "c0d2c4286b317db129fedde1aeb9abeb06630003",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b768c744_c422c2c0",
         "filename": "src/perfetto_cmd/trigger_producer.cc",
         "patchSetId": 7
@@ -39,6 +57,30 @@
       "revId": "c0d2c4286b317db129fedde1aeb9abeb06630003",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c96c75_c26f9ce1",
+        "filename": "src/perfetto_cmd/trigger_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T18:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b768c744_c422c2c0",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "c0d2c4286b317db129fedde1aeb9abeb06630003",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "41a20422_423c1ad2",
+        "filename": "src/perfetto_cmd/trigger_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T18:38:34Z",
+      "side": 1,
+      "message": "Yeah I think you are right originally I was going to have it all wrapped in the function and have the class be in the .cc, but then found out/recalled that the connection is async and thus the Producer has to live long enough to actually connect. So I modified the function to return the class but there is no reason why they can\u0027t construct it directly.",
+      "parentUuid": "c5dc115f_cdb14150",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 72
+      },
+      "revId": "c0d2c4286b317db129fedde1aeb9abeb06630003",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e365ef6d_373f5502",
         "filename": "src/perfetto_cmd/trigger_producer.h",
         "patchSetId": 7
@@ -85,6 +151,30 @@
       "revId": "c0d2c4286b317db129fedde1aeb9abeb06630003",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7686e7b_dea91763",
+        "filename": "src/perfetto_cmd/trigger_producer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T18:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e365ef6d_373f5502",
+      "range": {
+        "startLine": 66,
+        "startChar": 50,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "c0d2c4286b317db129fedde1aeb9abeb06630003",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

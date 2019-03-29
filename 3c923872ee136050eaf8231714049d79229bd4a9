@@ -730,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "af7c34f3_88470298",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T18:38:34Z",
+      "side": 1,
+      "message": "Yes 1) never happens. Nor did I mean to imply it did.\n\n2) does happen but you could be tracing to a file or dropbox. Do you only want to bail if its drop box? I had assumed you\u0027d want to bail for all empty files because why would you want an empty file left around on the system?\n\nNote that as perfetto works currently it never emits an empty trace (the service will always append at least the TraceConfig) so the file will only be empty if triggers are in play.\n\nEasy to go either way.",
+      "parentUuid": "9c2b0248_a25ffae8",
+      "range": {
+        "startLine": 615,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 3
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d03db0f2_cf000a55",
         "filename": "src/perfetto_cmd/platform_task_runner.h",
         "patchSetId": 4
@@ -939,6 +963,30 @@
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9550954f_b9096559",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T18:38:34Z",
+      "side": 1,
+      "message": "Done\n\n...\n\naccidentally made this change on the next CL in the change. Hopefully thats fine I\u0027ll submit them together. Otherwise I\u0027ll fix it on Monday.",
+      "parentUuid": "354b64f5_fb0f70ef",
+      "range": {
+        "startLine": 651,
+        "startChar": 32,
+        "endLine": 651,
+        "endChar": 37
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
