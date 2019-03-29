@@ -94,6 +94,30 @@
       "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd654580_289c5e7d",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-29T10:49:31Z",
+      "side": 1,
+      "message": "ad 0, sure, in this case. But we will want to add other distribution metrics later, some of which might not be positive only.",
+      "parentUuid": "647741a5_f7d1737a",
+      "range": {
+        "startLine": 2462,
+        "startChar": 37,
+        "endLine": 2462,
+        "endChar": 75
+      },
+      "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
