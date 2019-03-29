@@ -110,6 +110,30 @@
       "revId": "2afab59edcaa36ec651a28df3b0598cece13049b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0a53715_c7dd6c90",
+        "filename": "src/trace_processor/syscall_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T07:54:46Z",
+      "side": 1,
+      "message": "the former. inline on a method defined in a .cc file and declared elsewhere is often useless (in those cases I thin you need PERFETTO_ALWAYS_INLINE)",
+      "parentUuid": "90dc999b_a4f03537",
+      "range": {
+        "startLine": 810,
+        "startChar": 25,
+        "endLine": 810,
+        "endChar": 48
+      },
+      "revId": "2afab59edcaa36ec651a28df3b0598cece13049b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
