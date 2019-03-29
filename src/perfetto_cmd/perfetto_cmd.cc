@@ -202,7 +202,7 @@ int PerfettoCmd::Main(int argc, char** argv) {
       {"config-uid", required_argument, nullptr, OPT_CONFIG_UID},
       {"subscription-id", required_argument, nullptr, OPT_SUBSCRIPTION_ID},
       {"reset-guardrails", no_argument, nullptr, OPT_RESET_GUARDRAILS},
-      {"activate-trigger", required_argument, nullptr, OPT_TRIGGER},
+      {"trigger", required_argument, nullptr, OPT_TRIGGER},
       {"detach", required_argument, nullptr, OPT_DETACH},
       {"attach", required_argument, nullptr, OPT_ATTACH},
       {"is_detached", required_argument, nullptr, OPT_IS_DETACHED},
@@ -501,18 +501,27 @@ int PerfettoCmd::Main(int argc, char** argv) {
     }
   }
 
+  // |activate_triggers| in the trace config is shorthand for --trigger. In this
+  // case we don't intend to send any trace config to the service, rather use
+  // that as a signal to the cmdline client to connect as a producer and
+  // activate triggers.
+  if (!trace_config_->activate_triggers().empty()) {
+    for (const auto& trigger : trace_config_->activate_triggers()) {
+      triggers_to_activate.push_back(trigger);
+    }
+  }
+
   // If we are just activating triggers then we don't need to rate limit,
   // connect as a consumer or run the trace. So bail out after processing all
   // the options.
   if (!triggers_to_activate.empty()) {
     bool finished_with_success = false;
-    std::unique_ptr<TriggerProducer> producer =
-        ActivateTriggers(triggers_to_activate,
-                         [this, &finished_with_success](bool success) {
-                           finished_with_success = success;
-                           task_runner_.Quit();
-                         },
-                         &task_runner_);
+    TriggerProducer producer(&task_runner_,
+                             [this, &finished_with_success](bool success) {
+                               finished_with_success = success;
+                               task_runner_.Quit();
+                             },
+                             &triggers_to_activate);
     task_runner_.Run();
     return finished_with_success ? 0 : 1;
   }
