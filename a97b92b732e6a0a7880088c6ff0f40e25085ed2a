@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dd52d53_316a3fe3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:45:26Z",
+      "side": 1,
+      "message": "Is this still correct with the latest patch?",
+      "revId": "a97b92b732e6a0a7880088c6ff0f40e25085ed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bee4fbf_ef056710",
+        "filename": "protos/perfetto/trace/trigger.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:45:26Z",
+      "side": 1,
+      "message": "nit: Why not 1?",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "a97b92b732e6a0a7880088c6ff0f40e25085ed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9124d3ef_c08a512b",
+        "filename": "protos/perfetto/trace/trigger.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:45:26Z",
+      "side": 1,
+      "message": "Maybe trusted_producer_uid so this is self-documenting?",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "a97b92b732e6a0a7880088c6ff0f40e25085ed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b7c8d1_d3d905b5",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:45:26Z",
+      "side": 1,
+      "message": "This is fine, but perhaps a simpler way would be storing these into a deque and removing them from the front as we emit triggers into the output.",
+      "range": {
+        "startLine": 2138,
+        "startChar": 35,
+        "endLine": 2138,
+        "endChar": 66
+      },
+      "revId": "a97b92b732e6a0a7880088c6ff0f40e25085ed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31cf9959_698eb2c2",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:45:26Z",
+      "side": 1,
+      "message": "nit: EmitTriggersWithStartTracingTrigger or something to make this easier to scan :)",
+      "range": {
+        "startLine": 661,
+        "startChar": 31,
+        "endLine": 661,
+        "endChar": 62
+      },
+      "revId": "a97b92b732e6a0a7880088c6ff0f40e25085ed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0c09c50_c516afb6",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:45:26Z",
+      "side": 1,
+      "message": "Could we simplify this to one?",
+      "range": {
+        "startLine": 742,
+        "startChar": 12,
+        "endLine": 742,
+        "endChar": 19
+      },
+      "revId": "a97b92b732e6a0a7880088c6ff0f40e25085ed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe2ff7ff_00217a3a",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:45:26Z",
+      "side": 1,
+      "message": "s/.//",
+      "range": {
+        "startLine": 765,
+        "startChar": 52,
+        "endLine": 765,
+        "endChar": 53
+      },
+      "revId": "a97b92b732e6a0a7880088c6ff0f40e25085ed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db9135d0_b40949de",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:45:26Z",
+      "side": 1,
+      "message": "Ditto about simplifying this to just the triggers.",
+      "revId": "a97b92b732e6a0a7880088c6ff0f40e25085ed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
