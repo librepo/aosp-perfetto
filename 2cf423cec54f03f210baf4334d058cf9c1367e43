@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16e37127_fc33afad",
+        "filename": "gn/standalone/sanitizers/vars.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-29T17:36:51Z",
+      "side": 1,
+      "message": "nit: Maybe rephrase as \"This is useful for component builds by enabling sanitizers for only some components\".",
+      "revId": "2cf423cec54f03f210baf4334d058cf9c1367e43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
