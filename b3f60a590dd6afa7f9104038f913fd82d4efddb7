@@ -48,6 +48,46 @@
     },
     {
       "key": {
+        "uuid": "a5317a0b_7084fd65",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:27:44Z",
+      "side": 1,
+      "message": "typo: stopping",
+      "range": {
+        "startLine": 690,
+        "startChar": 51,
+        "endLine": 690,
+        "endChar": 58
+      },
+      "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce23aaf_c5029c06",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:27:44Z",
+      "side": 1,
+      "message": "nit: \"... triggers, potentially ...\"",
+      "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "79a4b81f_c362641b",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 4
