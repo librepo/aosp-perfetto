@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "1affdf71_db993404",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T17:36:34Z",
+      "side": 1,
+      "message": "Oh, I just meant turning tracing_session-\u003ereceived_triggers into a std::deque. When we receive a trigger, we push_back() it on the queue and here we pop_front() until the queue is empty. Or did I miss something?\n\nI\u0027m not really worried about memory overhead -- just code complexity.",
+      "parentUuid": "203ae68a_abead828",
+      "range": {
+        "startLine": 2138,
+        "startChar": 35,
+        "endLine": 2138,
+        "endChar": 66
+      },
+      "revId": "a97b92b732e6a0a7880088c6ff0f40e25085ed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31cf9959_698eb2c2",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 12
