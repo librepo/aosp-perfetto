@@ -118,6 +118,30 @@
       "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc31cbf3_b68b1523",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T16:55:48Z",
+      "side": 1,
+      "message": "\u003e You do not need to repeat the min, as it is always the maximum of the previous one. Also 0xffffff is clumsy (IMHO) and does not encode well.\n\nI get that, but then I don\u0027t understand what \"max_bucket\" is then.\nI mean why that is not just:\n[\n  Bucket{upper_limit: 10, count:1234},\n  Bucket{upper_limit: 20, count:42},\n  Bucket{upper_limit: (inf^), count:...},\n]",
+      "parentUuid": "fd654580_289c5e7d",
+      "range": {
+        "startLine": 2462,
+        "startChar": 37,
+        "endLine": 2462,
+        "endChar": 75
+      },
+      "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
