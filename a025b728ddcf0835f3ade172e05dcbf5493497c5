@@ -46,6 +46,30 @@
       "revId": "a025b728ddcf0835f3ade172e05dcbf5493497c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44a295b5_c70983dc",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2520,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-03-29T16:41:26Z",
+      "side": 1,
+      "message": "Changed to PERFETTO_FATAL. Added a DCHECK for in_process_.",
+      "parentUuid": "05068a36_e488e2f1",
+      "range": {
+        "startLine": 2520,
+        "startChar": 4,
+        "endLine": 2520,
+        "endChar": 17
+      },
+      "revId": "a025b728ddcf0835f3ade172e05dcbf5493497c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
