@@ -202,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "a853929f_c320913c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T17:46:45Z",
+      "side": 1,
+      "message": "Hmm IIRC think there is some other code that needs to know whether we received any triggers at all (The one that decides if ReadBuffers should just give up)",
+      "parentUuid": "1affdf71_db993404",
+      "range": {
+        "startLine": 2138,
+        "startChar": 35,
+        "endLine": 2138,
+        "endChar": 66
+      },
+      "revId": "a97b92b732e6a0a7880088c6ff0f40e25085ed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31cf9959_698eb2c2",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 12
