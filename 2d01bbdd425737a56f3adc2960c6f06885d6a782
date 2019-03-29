@@ -22,6 +22,30 @@
       "revId": "2d01bbdd425737a56f3adc2960c6f06885d6a782",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb8fe10_9fded55f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-03-29T11:53:54Z",
+      "side": 1,
+      "message": "Thanks! Nice catch :)",
+      "parentUuid": "b722a0e7_6ad230ab",
+      "range": {
+        "startLine": 15,
+        "startChar": 44,
+        "endLine": 15,
+        "endChar": 62
+      },
+      "revId": "2d01bbdd425737a56f3adc2960c6f06885d6a782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
