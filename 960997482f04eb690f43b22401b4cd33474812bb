@@ -276,6 +276,30 @@
       "revId": "960997482f04eb690f43b22401b4cd33474812bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1440a3d4_4c39237f",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T20:21:27Z",
+      "side": 1,
+      "message": "\u003e \u003e \u003e Hm. We don\u0027t currently have a magic number, or anything like that. I think it\u0027s possible for us to add one but I don\u0027t currently feel like this is a compelling enough reason to do so. If the situation were reversed (trying to detect a proto trace file, with a different default), then we\u0027d have a similar issue, since proto files don\u0027t have any indication of their file type either.\n\u003e \u003e \n\u003e \u003e We added a magic to proto files only in Q, but we don\u0027t have one in P.\n\u003e \n\u003e What are Q and P here?\n\nAh sorry. android P and Q releases (Q being the latest upcoming one), P last year\u0027s one when we introduced perfetto\n\n\u003e \n\u003e \u003e \u003e Do you think it makes sense to use file extension for this purpose? We\u0027re using a \".fxt\" extension to indicate a file in our trace format, and I think it\u0027s OK if Perfetto doesn\u0027t load a trace if someone renames away the extension.\n\u003e \u003e \n\u003e \u003e I\u0027d try to avoid extensions, they have very subtle failure cases (e.g. reading from stdin, piping with bash).\n\u003e \u003e \n\u003e \u003e Can you try to decode the first record and see if is well formed (instead of just looking at 8 bytes)? \n\u003e \n\u003e Yes, that sounds like a reasonable plan.",
+      "parentUuid": "70e09949_580297d4",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 67
+      },
+      "revId": "960997482f04eb690f43b22401b4cd33474812bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
