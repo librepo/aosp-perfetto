@@ -96,6 +96,24 @@
     },
     {
       "key": {
+        "uuid": "4dec9a2e_4eb78343",
+        "filename": "src/trace_processor/fuchsia_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-03-29T18:37:21Z",
+      "side": 1,
+      "message": "I see. Our traces are much smaller, so TraceSorter will probably work, if only because it will effectively buffer the entire trace. I\u0027ll take a look.",
+      "parentUuid": "162701dc_ff2ca0fc",
+      "revId": "960997482f04eb690f43b22401b4cd33474812bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7768d36c_9135b85a",
         "filename": "src/trace_processor/fuchsia_trace_parser.cc",
         "patchSetId": 3
@@ -225,6 +243,30 @@
       "side": 1,
       "message": "\u003e Hm. We don\u0027t currently have a magic number, or anything like that. I think it\u0027s possible for us to add one but I don\u0027t currently feel like this is a compelling enough reason to do so. If the situation were reversed (trying to detect a proto trace file, with a different default), then we\u0027d have a similar issue, since proto files don\u0027t have any indication of their file type either.\n\nWe added a magic to proto files only in Q, but we don\u0027t have one in P.\n\n\n\u003e Do you think it makes sense to use file extension for this purpose? We\u0027re using a \".fxt\" extension to indicate a file in our trace format, and I think it\u0027s OK if Perfetto doesn\u0027t load a trace if someone renames away the extension.\n\nI\u0027d try to avoid extensions, they have very subtle failure cases (e.g. reading from stdin, piping with bash).\n\nCan you try to decode the first record and see if is well formed (instead of just looking at 8 bytes)? \n\n\u003e \n\u003e P.S. JSON traces outputted by Fuchsia\u0027s current tooling don\u0027t get detected as JSON here, since they start {\"displayTimeUnit\":\"ns\",\"traceEvents\":[\n\u003e \n\u003e Happy to discuss more about the best way to go about this.\n\nYeah the JSON decoder is very prototypal at this stage. Happy to accept a patch to fix it better.",
       "parentUuid": "ed082c76_ef313882",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 67
+      },
+      "revId": "960997482f04eb690f43b22401b4cd33474812bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70e09949_580297d4",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-03-29T18:37:21Z",
+      "side": 1,
+      "message": "\u003e \u003e Hm. We don\u0027t currently have a magic number, or anything like that. I think it\u0027s possible for us to add one but I don\u0027t currently feel like this is a compelling enough reason to do so. If the situation were reversed (trying to detect a proto trace file, with a different default), then we\u0027d have a similar issue, since proto files don\u0027t have any indication of their file type either.\n\u003e \n\u003e We added a magic to proto files only in Q, but we don\u0027t have one in P.\n\nWhat are Q and P here?\n\n\u003e \u003e Do you think it makes sense to use file extension for this purpose? We\u0027re using a \".fxt\" extension to indicate a file in our trace format, and I think it\u0027s OK if Perfetto doesn\u0027t load a trace if someone renames away the extension.\n\u003e \n\u003e I\u0027d try to avoid extensions, they have very subtle failure cases (e.g. reading from stdin, piping with bash).\n\u003e \n\u003e Can you try to decode the first record and see if is well formed (instead of just looking at 8 bytes)? \n\nYes, that sounds like a reasonable plan.",
+      "parentUuid": "44b3becb_96d357c7",
       "range": {
         "startLine": 159,
         "startChar": 0,
