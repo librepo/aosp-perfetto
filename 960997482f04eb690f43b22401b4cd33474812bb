@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "6ac5ac4a_2e67aa3a",
+        "filename": "src/trace_processor/fuchsia_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-03-29T18:18:50Z",
+      "side": 1,
+      "message": "Ok, so here\u0027s the general form of the problem, which is both present here and in SliceTracker:\n\nGiven a set of properly nested (paren-like) time intervals, compute for each one how many containing intervals it has.\n\nSliceTracker does this by simulating a stack: Whenever a new interval is encountered, it closes any stack frames whose end time is earlier than the new start time, and then pushes the new interval onto the stack. This works when the intervals are sorted by start time, because at all times the bottom of the stack has the earliest start time and the latest end time, while the top of the stack has the latest start time and the earliest end time.\n\nThe problem (which I believe is what TraceSorter is trying to solve) is that when collecting traces, the natural order of interval events is by end time rather than start time. This is problematic when slices get too large. For example (A contrived case, but one that is unfortunately sometimes similar to reality):\n\n* Slice from 0s to 2s\n* 1000 child slices that are each 2ms\n\nAt the time that we see the first child slice, the trace processor doesn\u0027t even know that the parent slice exists, because the record doesn\u0027t show up until the 2s mark. In the worst case, the parent slice might not show up until the end of the trace. So we\u0027ve got roughly three options:\n\n* Defer storing the slice\n* Store the slice but (re)compute the depth field later\n* Be wrong if something like this happens\n\nIf this case is extremely rare, then the third option is very sensible. My feeling is that some situations that would be pathological/nonexistent in Android/Chrome traces are fairly common in Fuchsia, hence why I\u0027m looking for a solution closer to the second option. For example, I recently heard of a case where a trace had a frame lasting eight seconds!\n\nI\u0027ll take a closer look to see if TraceSorter can be reused, but here\u0027s a description of why I\u0027m a bit worried.\n\nSay we take a Fuchsia trace for 10 seconds with three providers. The trace file will look like this:\n\n* Record indicating Provider A\n* Provider A\u0027s records from 0s to 10s\n* Record indicating Provider B\n* Provider B\u0027s records from 0s to 10s\n* Record indicating Provider C\n* Provider C\u0027s records from 0s to 10s\n\nThe worry is about how to deal with the jumps backwards, where we go from 10s in one provider to 0s in the next. Currently most (practically all) traces that we take are with one-shot buffers, so each provider has only one section in the trace, but we are working towards supporting other buffering modes, so a future trace might look like this:\n\n* Record indicating Provider A\n* Provider A\u0027s records from 0s to 5s\n* Record indicating Provider B\n* Provider B\u0027s records from 0s to 5s\n* Record indicating Provider A\n* Provider A\u0027s records from 5s to 10s\n* Record indicating Provider B\n* Provider B\u0027s records from 5s to 10s\n\nI\u0027ve only briefly looked at TraceSorter because it seems to be heavily leaning on the assumption that we don\u0027t have large backwards jumps in time like this, but maybe it would be possible to reuse if we have a TraceSorter per provider.\n\nI\u0027ll also take a look at NotifyEndOfFile() and see if it suffices for our needs, especially since I agree that it is likely that we won\u0027t care about streaming situations.",
+      "parentUuid": "16588a14_fdcc3729",
+      "revId": "960997482f04eb690f43b22401b4cd33474812bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7768d36c_9135b85a",
         "filename": "src/trace_processor/fuchsia_trace_parser.cc",
         "patchSetId": 3
@@ -141,6 +159,30 @@
       "writtenOn": "2019-03-29T09:31:35Z",
       "side": 1,
       "message": "isn\u0027t there any more deterministic way to detect a fuchsia trace? this seems a bit fragile",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 67
+      },
+      "revId": "960997482f04eb690f43b22401b4cd33474812bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed082c76_ef313882",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-03-29T18:18:50Z",
+      "side": 1,
+      "message": "Hm. We don\u0027t currently have a magic number, or anything like that. I think it\u0027s possible for us to add one but I don\u0027t currently feel like this is a compelling enough reason to do so. If the situation were reversed (trying to detect a proto trace file, with a different default), then we\u0027d have a similar issue, since proto files don\u0027t have any indication of their file type either.\n\nDo you think it makes sense to use file extension for this purpose? We\u0027re using a \".fxt\" extension to indicate a file in our trace format, and I think it\u0027s OK if Perfetto doesn\u0027t load a trace if someone renames away the extension.\n\nP.S. JSON traces outputted by Fuchsia\u0027s current tooling don\u0027t get detected as JSON here, since they start {\"displayTimeUnit\":\"ns\",\"traceEvents\":[\n\nHappy to discuss more about the best way to go about this.",
+      "parentUuid": "991e0a01_b9b19cb2",
       "range": {
         "startLine": 159,
         "startChar": 0,
