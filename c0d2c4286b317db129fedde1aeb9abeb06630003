@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e6ce146_9e17b947",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T18:00:34Z",
+      "side": 1,
+      "message": "just trigger",
+      "revId": "c0d2c4286b317db129fedde1aeb9abeb06630003",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b768c744_c422c2c0",
+        "filename": "src/perfetto_cmd/trigger_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T18:00:34Z",
+      "side": 1,
+      "message": "This should check if you already called callback(true).\nYou sholdn\u0027t rely on this being destroyed soon after callback(true) or you could have a race where the caller sees both callback(true) and callback(False)",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "c0d2c4286b317db129fedde1aeb9abeb06630003",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5dc115f_cdb14150",
+        "filename": "src/perfetto_cmd/trigger_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T18:00:34Z",
+      "side": 1,
+      "message": "why this wrapper?\nCan\u0027t the caller just do:\n\nTriggerProducer(xtriggers, callback, task_runner)?\nNot sure what this wrapping into unique_ptr buys.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 72
+      },
+      "revId": "c0d2c4286b317db129fedde1aeb9abeb06630003",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e365ef6d_373f5502",
+        "filename": "src/perfetto_cmd/trigger_producer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T18:00:34Z",
+      "side": 1,
+      "message": "keep this consistent with the order of TriggerProducer\u0027s ctor ? Don\u0027t see a good reason why args should be reshuffled",
+      "range": {
+        "startLine": 66,
+        "startChar": 50,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "c0d2c4286b317db129fedde1aeb9abeb06630003",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

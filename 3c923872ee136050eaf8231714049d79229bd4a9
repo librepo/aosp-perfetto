@@ -706,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "9c2b0248_a25ffae8",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T18:00:34Z",
+      "side": 1,
+      "message": "Wait there are two things here:\n1) --trigger never hits this path, you enter the if loop and exit without ever connecting. You should never reach this path from --trigger (or am I missing something)\n\n2) In the case of trace-with-triggers (not the triggering one), WW uses --dropbox, so really the change should be bailing out from the dropbox path below if the size \u003d\u003d 0",
+      "parentUuid": "3f653116_eeb835a6",
+      "range": {
+        "startLine": 615,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 3
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d03db0f2_cf000a55",
         "filename": "src/perfetto_cmd/platform_task_runner.h",
         "patchSetId": 4
@@ -882,6 +906,30 @@
       "side": 1,
       "message": "We need a way to capture the output so I can parse it back and verify the trace end to end. Is there not a file path that works on android? \n\nWe can\u0027t use the same method of capturing stdout as stderr, because the second fork overwrites the mapping or at least it did when I tried it.",
       "parentUuid": "368bf9ce_0aa9ab7d",
+      "range": {
+        "startLine": 651,
+        "startChar": 32,
+        "endLine": 651,
+        "endChar": 37
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "354b64f5_fb0f70ef",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T18:00:34Z",
+      "side": 1,
+      "message": "Use base/temp_file.h",
+      "parentUuid": "3046ae7f_bd82d3b1",
       "range": {
         "startLine": 651,
         "startChar": 32,
