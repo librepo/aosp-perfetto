@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42b33e4c_f9eb857f",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:45:42Z",
+      "side": 1,
+      "message": "this part of the comment is unnecessary. Nobody can really setup WW configs without our reviews. \nI\u0027d remove also the deprecated part, you are just introducing this. We\u0027ll deprecate when we\u0027ll have a better option.",
+      "range": {
+        "startLine": 685,
+        "startChar": 16,
+        "endLine": 685,
+        "endChar": 58
+      },
+      "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d386e2_09bbf03e",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:45:42Z",
+      "side": 1,
+      "message": "nit add a new line before, so it\u0027s clear comments refer to the line below",
+      "range": {
+        "startLine": 685,
+        "startChar": 0,
+        "endLine": 685,
+        "endChar": 1
+      },
+      "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a4b81f_c362641b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:45:42Z",
+      "side": 1,
+      "message": "add a comment saying: \"activate_triggers in the trace config is a shorthand for --trigger. In this case we don\u0027t intend to send any trace config to the service, rather use that as a signal to the cmdline client to connect as producer and activate triggers.\n\nAlso isn\u0027t this supposed to be checked above?\nIf you do this here, you will not hit the path above that does:\n\n} else if (!triggers_to_activate.empty()) {\n    open_out_file \u003d false;\n  }",
+      "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b3283a2_f3e640c5",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:45:42Z",
+      "side": 1,
+      "message": "same comments I added to the other CL apply here.",
+      "range": {
+        "startLine": 896,
+        "startChar": 37,
+        "endLine": 896,
+        "endChar": 38
+      },
+      "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
