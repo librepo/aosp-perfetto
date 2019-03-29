@@ -70,6 +70,30 @@
       "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647741a5_f7d1737a",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-03-29T10:48:03Z",
+      "side": 1,
+      "message": "// This bucket counts values from the previous bucket\u0027s (or -infinity if\n      // this is the first bucket) upper_limit (inclusive) to this upper_limit\n      // (exclusive).\n\nYou do not need to repeat the min, as it is always the maximum of the previous one. Also 0xffffff is clumsy (IMHO) and does not encode well.",
+      "parentUuid": "f0aae3be_c33ced71",
+      "range": {
+        "startLine": 2462,
+        "startChar": 37,
+        "endLine": 2462,
+        "endChar": 75
+      },
+      "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
