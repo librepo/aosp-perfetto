@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b64708e_c5b2085c",
+        "filename": "src/trace_processor/storage_columns.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T09:09:21Z",
+      "side": 1,
+      "message": "why not keeping the same method name?\nNever been a fan of names that change along the way",
+      "range": {
+        "startLine": 214,
+        "startChar": 62,
+        "endLine": 214,
+        "endChar": 73
+      },
+      "revId": "d42618767b61f5b0383961fcf805708b5d466ce3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
