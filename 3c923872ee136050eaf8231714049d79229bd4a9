@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "244684ba_262ef3cd",
+        "filename": "src/perfetto_cmd/activate_triggers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:24:27Z",
+      "side": 1,
+      "message": "This isn\u0027t safe since |this| can go away before this task runs. Let\u0027s either use a weak pointer here, or have the caller deal with timeouts.",
+      "range": {
+        "startLine": 43,
+        "startChar": 16,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6c29ebf_ecd1da78",
         "filename": "src/perfetto_cmd/activate_triggers.cc",
         "patchSetId": 4
@@ -70,6 +93,29 @@
     },
     {
       "key": {
+        "uuid": "6762188c_3a69a362",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:24:27Z",
+      "side": 1,
+      "message": "Let\u0027s document what |success| is and when it makes sense to look at it. (Alternatively, should it be a callback instead?)",
+      "range": {
+        "startLine": 35,
+        "startChar": 33,
+        "endLine": 35,
+        "endChar": 40
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a22deefc_26811b2b",
         "filename": "src/perfetto_cmd/activate_triggers.h",
         "patchSetId": 4
@@ -110,6 +156,24 @@
     },
     {
       "key": {
+        "uuid": "6602f68e_9fe5a890",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:24:27Z",
+      "side": 1,
+      "message": "Yeah, +1.",
+      "parentUuid": "28b775a8_9e271682",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24cc2100_2e254339",
         "filename": "src/perfetto_cmd/activate_triggers.h",
         "patchSetId": 4
@@ -127,6 +191,29 @@
     },
     {
       "key": {
+        "uuid": "f723a772_98ef86f7",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:24:27Z",
+      "side": 1,
+      "message": "I think this speaks for a callback too.",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e14fc08_f1d24711",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 4
@@ -138,6 +225,52 @@
       "writtenOn": "2019-03-29T08:39:29Z",
       "side": 1,
       "message": "just --trigger",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdb7c001_9a88e938",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:24:27Z",
+      "side": 1,
+      "message": "nit: --trigger NAME  : Activate the NAME trigger on the service, ...",
+      "range": {
+        "startLine": 142,
+        "startChar": 30,
+        "endLine": 142,
+        "endChar": 42
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd15a6e_df4273a8",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:24:27Z",
+      "side": 1,
+      "message": "Wrap at 80 cols please.",
+      "range": {
+        "startLine": 142,
+        "startChar": 96,
+        "endLine": 142,
+        "endChar": 101
+      },
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -167,6 +300,30 @@
     },
     {
       "key": {
+        "uuid": "1479f1bc_a755fd29",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:24:27Z",
+      "side": 1,
+      "message": "Maybe also move this to a separate helper function to avoid doing too many things here.",
+      "parentUuid": "69b8ec99_077516fe",
+      "range": {
+        "startLine": 506,
+        "startChar": 3,
+        "endLine": 509,
+        "endChar": 23
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f01aa46_0e3d1050",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 4
@@ -178,6 +335,30 @@
       "writtenOn": "2019-03-29T08:39:29Z",
       "side": 1,
       "message": "why this change? we shouldn\u0027t be writing any file at all right?",
+      "range": {
+        "startLine": 615,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 3
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77874b2d_f2cbb7ef",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:24:27Z",
+      "side": 1,
+      "message": "This is needed so that we don\u0027t write an empty file for a trace when the trigger isn\u0027t received. Maybe we should only do this for trace configs with triggers? Otherwise it can be a little surprising that you don\u0027t even get an empty file back.",
+      "parentUuid": "4f01aa46_0e3d1050",
       "range": {
         "startLine": 615,
         "startChar": 2,
@@ -224,6 +405,29 @@
     },
     {
       "key": {
+        "uuid": "4c3c38a9_65c2cee2",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:24:27Z",
+      "side": 1,
+      "message": "Do we need all these buffers and fill policies? Just trying to keep the test minimal.",
+      "range": {
+        "startLine": 601,
+        "startChar": 4,
+        "endLine": 601,
+        "endChar": 11
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "368bf9ce_0aa9ab7d",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 4
@@ -235,6 +439,30 @@
       "writtenOn": "2019-03-29T08:39:29Z",
       "side": 1,
       "message": "/tmp/ this is not going to work on android.\nMaybe -o - so it goes on stdout?",
+      "range": {
+        "startLine": 651,
+        "startChar": 32,
+        "endLine": 651,
+        "endChar": 37
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "676934e1_759ceab4",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:24:27Z",
+      "side": 1,
+      "message": "Also, if we\u0027re using a real file, let\u0027s clean it up after the test.",
+      "parentUuid": "368bf9ce_0aa9ab7d",
       "range": {
         "startLine": 651,
         "startChar": 32,
@@ -320,6 +548,29 @@
         "startChar": 6,
         "endLine": 836,
         "endChar": 45
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59d08ab8_aad695e5",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-03-29T11:24:27Z",
+      "side": 1,
+      "message": "I don\u0027t think we should care about stderr here -- just that the data file isn\u0027t there.",
+      "range": {
+        "startLine": 889,
+        "startChar": 0,
+        "endLine": 890,
+        "endChar": 72
       },
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
