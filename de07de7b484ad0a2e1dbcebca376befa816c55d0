@@ -46,6 +46,30 @@
       "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0aae3be_c33ced71",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T10:45:02Z",
+      "side": 1,
+      "message": "Sure but isn\u0027t this just a min-max argument for each bucket? (also I doubt about -inf, I suppose timings are all positive)\nI think I can\u0027t understand  what mac_bucket and upper_limit really are.\n\nFor a histogram like the one above, I would expect\n\n[\n  Bucket{min: 0, max: 10, count: 1234},\n  Bucket{min: 10, max: 20, count: 42},\n  Bucket{min: 20, max: 0xffffff, count: ...},\n]",
+      "parentUuid": "6d21e810_13b61050",
+      "range": {
+        "startLine": 2462,
+        "startChar": 37,
+        "endLine": 2462,
+        "endChar": 75
+      },
+      "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
