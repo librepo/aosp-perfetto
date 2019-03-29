@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a124214_a06784fc",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2520,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T07:52:58Z",
+      "side": 1,
+      "message": "I wonder if this should be just PERFETTO_FATAL? Do we ever expect callers to handle nullptr returns? DCHECK might make errors more sublte to debug.",
+      "range": {
+        "startLine": 2520,
+        "startChar": 4,
+        "endLine": 2520,
+        "endChar": 17
+      },
+      "revId": "a025b728ddcf0835f3ade172e05dcbf5493497c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
