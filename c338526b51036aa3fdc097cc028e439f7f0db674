@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e4da959_85bbf3f7",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T07:57:54Z",
+      "side": 1,
+      "message": "nit add \\n before this (be consistent with the rest)\n\nAlso /has extra guardrails/requires extra guardrails/",
+      "revId": "c338526b51036aa3fdc097cc028e439f7f0db674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44f625b8_514e5254",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T07:57:54Z",
+      "side": 1,
+      "message": "I\u0027d mention the extra guardrails config thing, otherwise this error will be too obscure.",
+      "range": {
+        "startLine": 151,
+        "startChar": 40,
+        "endLine": 151,
+        "endChar": 41
+      },
+      "revId": "c338526b51036aa3fdc097cc028e439f7f0db674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
