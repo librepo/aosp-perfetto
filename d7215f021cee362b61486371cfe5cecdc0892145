@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "857cd618_6b35fbe6",
+        "filename": "protos/perfetto/trace/trigger.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:15:23Z",
+      "side": 1,
+      "message": "which \"pair\"?",
+      "range": {
+        "startLine": 22,
+        "startChar": 66,
+        "endLine": 22,
+        "endChar": 70
+      },
+      "revId": "d7215f021cee362b61486371cfe5cecdc0892145",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee7504ca_7f466b0a",
+        "filename": "protos/perfetto/trace/trigger.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:15:23Z",
+      "side": 1,
+      "message": "given that triggers are not going to happen at the same time (most of the times), isn\u0027t just easier to emit one TracePacket with 1 trigger each per-trigger? This seems a bit an unnecessary extra layer.",
+      "revId": "d7215f021cee362b61486371cfe5cecdc0892145",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fc55d81_ea7a315a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:15:23Z",
+      "side": 1,
+      "message": "You don\u0027t need this check given the for loop below\n\nI\u0027d also add a DCHECK(num_emitted_received_trigger \u003c\u003d received_triggers.size())",
+      "range": {
+        "startLine": 2138,
+        "startChar": 53,
+        "endLine": 2138,
+        "endChar": 54
+      },
+      "revId": "d7215f021cee362b61486371cfe5cecdc0892145",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2524e56f_8d3ba55a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2159,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:15:23Z",
+      "side": 1,
+      "message": "just tracing_session-\u003enum_emitted_received_triggers++ within the loop above?",
+      "range": {
+        "startLine": 2159,
+        "startChar": 2,
+        "endLine": 2159,
+        "endChar": 48
+      },
+      "revId": "d7215f021cee362b61486371cfe5cecdc0892145",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "826d8de7_03e11c7a",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T08:15:23Z",
+      "side": 1,
+      "message": "the \"emitted_received\" is a bit confusing, can this be renamed to something like num_triggers_dumped_into_trace or similar",
+      "range": {
+        "startLine": 440,
+        "startChar": 11,
+        "endLine": 440,
+        "endChar": 40
+      },
+      "revId": "d7215f021cee362b61486371cfe5cecdc0892145",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
