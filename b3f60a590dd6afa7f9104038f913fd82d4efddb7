@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "f8568ea2_49643908",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T18:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d386e2_09bbf03e",
+      "range": {
+        "startLine": 685,
+        "startChar": 0,
+        "endLine": 685,
+        "endChar": 1
+      },
+      "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "befb8181_d712db91",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T18:44:32Z",
+      "side": 1,
+      "message": "Fair enough we already have a better option (call the command line client with --trigger directly).\n\nThe only reason westworld isn\u0027t doing that is we don\u0027t want to change them to close to the release cut of Q.\n\nSo I figured a big scary warning was in order.\n\nBut removed.",
+      "parentUuid": "42b33e4c_f9eb857f",
+      "range": {
+        "startLine": 685,
+        "startChar": 16,
+        "endLine": 685,
+        "endChar": 58
+      },
+      "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5317a0b_7084fd65",
         "filename": "protos/perfetto/config/perfetto_config.proto",
         "patchSetId": 4
@@ -88,6 +136,48 @@
     },
     {
       "key": {
+        "uuid": "649b0aaf_8d4cec8e",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T18:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5317a0b_7084fd65",
+      "range": {
+        "startLine": 690,
+        "startChar": 51,
+        "endLine": 690,
+        "endChar": 58
+      },
+      "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a268522a_ebe6de18",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T18:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ce23aaf_c5029c06",
+      "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79a4b81f_c362641b",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 4
@@ -102,6 +192,24 @@
       "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da74a796_265f56b7",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T18:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a4b81f_c362641b",
+      "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +233,30 @@
       "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc0dec2a_00d68bad",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T18:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3283a2_f3e640c5",
+      "range": {
+        "startLine": 896,
+        "startChar": 37,
+        "endLine": 896,
+        "endChar": 38
+      },
+      "revId": "b3f60a590dd6afa7f9104038f913fd82d4efddb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
