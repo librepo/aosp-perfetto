@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "def17b2d_295f7525",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0004ba0c_a51969e8",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "244684ba_262ef3cd",
         "filename": "src/perfetto_cmd/activate_triggers.cc",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "7652ea43_67a66cea",
+        "filename": "src/perfetto_cmd/activate_triggers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Fixed, though it was completely safe for our use case it is a dangerous to leave it like that.",
+      "parentUuid": "244684ba_262ef3cd",
+      "range": {
+        "startLine": 43,
+        "startChar": 16,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6c29ebf_ecd1da78",
         "filename": "src/perfetto_cmd/activate_triggers.cc",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f2a1cc7_3904b299",
+        "filename": "src/perfetto_cmd/activate_triggers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6c29ebf_ecd1da78",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,41 @@
     },
     {
       "key": {
+        "uuid": "96665ad6_c2bf4d06",
+        "filename": "src/perfetto_cmd/activate_triggers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Removed. Did you want a DLOG left or just leave the method empty?",
+      "parentUuid": "7ff464e2_5bcc1a1a",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a2158f1_e3fc8c7c",
+        "filename": "src/perfetto_cmd/activate_triggers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Did you want this removed as well? You mentioned something about flush but since we don\u0027t have data sources this should be fine right?",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81f093f3_2c0b575d",
         "filename": "src/perfetto_cmd/activate_triggers.h",
         "patchSetId": 4
@@ -90,6 +185,24 @@
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b909b36_2fdde8af",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81f093f3_2c0b575d",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +229,30 @@
     },
     {
       "key": {
+        "uuid": "08a90d05_bcd7a2f7",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "That was primiano\u0027s suggestion so already done.",
+      "parentUuid": "6762188c_3a69a362",
+      "range": {
+        "startLine": 35,
+        "startChar": 33,
+        "endLine": 35,
+        "endChar": 40
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a22deefc_26811b2b",
         "filename": "src/perfetto_cmd/activate_triggers.h",
         "patchSetId": 4
@@ -136,6 +273,30 @@
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7727158b_3e666589",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "I tried to do that, but in the base interface implementation we can\u0027t call Quit(), but immediately after constructing this Producer the thing Main wants to do is call Run() and block and we need to call Quit(). The other option is to pass along some std::condition_value and wait on it I suppose.\n\nHowever this is the same way the perfetto_cmd implements the consumer if you think about it. However instead of it being implemented as |this| we use a separate file but we need access to the platform task runner just like Pperfetto_cmd does.\n\nIf you have other suggestions to block and wait for the connection to complete I\u0027m more then happy to do it, but since the main function currently does this exact thing for the consumer side I figured this was fine and has a separate file.\n\n\nNevermind your next comment had the suggestion I needed :)",
+      "parentUuid": "a22deefc_26811b2b",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "ad560196_80ff5bd9",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "whelp that would work.",
+      "parentUuid": "28b775a8_9e271682",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24cc2100_2e254339",
         "filename": "src/perfetto_cmd/activate_triggers.h",
         "patchSetId": 4
@@ -188,6 +367,24 @@
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa886fa5_386295e8",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24cc2100_2e254339",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -211,6 +408,30 @@
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28cc655_202880a0",
+        "filename": "src/perfetto_cmd/activate_triggers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f723a772_98ef86f7",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -277,6 +498,72 @@
     },
     {
       "key": {
+        "uuid": "4dfc5eac_727b5e8e",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e14fc08_f1d24711",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5468121f_9ea8ef07",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb7c001_9a88e938",
+      "range": {
+        "startLine": 142,
+        "startChar": 30,
+        "endLine": 142,
+        "endChar": 42
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c02624ec_38167f42",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure if that is consistent with the style around this. (only reason I left this unwrapped).\n\nOther lines here are exceeding the 80 cols. Though non exceed 100 cols and this line is longer then others.\n\nSince this is printed on the cmd line as is.\n\nShould the format be\n\n--trigger Name     : Activate the Name .....\n                     Cannot be used with --config or configuration flags?\n\nor\n\n--trigger Name     : Activate the Name .....\n                   : Cannot be used with --config or configuration flags?\n\nI went with the first but I did not wrap at 80 lines instead following the longest flag currently specified.",
+      "parentUuid": "4fd15a6e_df4273a8",
+      "range": {
+        "startLine": 142,
+        "startChar": 96,
+        "endLine": 142,
+        "endChar": 101
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69b8ec99_077516fe",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 4
@@ -321,6 +608,30 @@
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eb4e299_0d978363",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b8ec99_077516fe",
+      "range": {
+        "startLine": 506,
+        "startChar": 3,
+        "endLine": 509,
+        "endChar": 23
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -371,6 +682,30 @@
     },
     {
       "key": {
+        "uuid": "3f653116_eeb835a6",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "So if you are call --trigger then yes you won\u0027t open a file.\n\nBut for example westworld and other paths will open a file by default so they can stream the trace out to t. Only finalizing it here.\n\nHowever you can see that in the else below it will decide dup the file and copy it into dropbox. But this will be an empty file. We discussed in a meeting that we wanted to make sure the consumer wouldn\u0027t waste time uploading an empty file.\n\nBy code inspection and system checks it looks like it was going to unless I did this.\n\nThoughts?\n\n(note seeing Sami\u0027s comment now it would be possible to restrict this if needed, but I don\u0027t know if it makes much sense for a empty file to exist).",
+      "parentUuid": "4f01aa46_0e3d1050",
+      "range": {
+        "startLine": 615,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 3
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d03db0f2_cf000a55",
         "filename": "src/perfetto_cmd/platform_task_runner.h",
         "patchSetId": 4
@@ -388,6 +723,24 @@
     },
     {
       "key": {
+        "uuid": "3e209fa7_12697ace",
+        "filename": "src/perfetto_cmd/platform_task_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03db0f2_cf000a55",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b08362a4_98695b6f",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 4
@@ -402,6 +755,24 @@
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f38a75_9a5354aa",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "What proto builder? Do you just mean manually constructing the policy? sure.",
+      "parentUuid": "b08362a4_98695b6f",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -425,6 +796,30 @@
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8729b13d_64b9f8d9",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "I copied from the UI :p I\u0027m not sure what is minimal but it appears the buffer is set everywhere but the fill policy is not.",
+      "parentUuid": "4c3c38a9_65c2cee2",
+      "range": {
+        "startLine": 601,
+        "startChar": 4,
+        "endLine": 601,
+        "endChar": 11
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -475,6 +870,30 @@
     },
     {
       "key": {
+        "uuid": "3046ae7f_bd82d3b1",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "We need a way to capture the output so I can parse it back and verify the trace end to end. Is there not a file path that works on android? \n\nWe can\u0027t use the same method of capturing stdout as stderr, because the second fork overwrites the mapping or at least it did when I tried it.",
+      "parentUuid": "368bf9ce_0aa9ab7d",
+      "range": {
+        "startLine": 651,
+        "startChar": 32,
+        "endLine": 651,
+        "endChar": 37
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1c9fbce_f125ff8b",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 4
@@ -489,6 +908,24 @@
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e413d7_d5f16905",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e1c9fbce_f125ff8b",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -515,6 +952,30 @@
     },
     {
       "key": {
+        "uuid": "1f815041_ae38ec77",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "I would agree I originally tried to use\n\ndefault:\n  break;\n\nHowever the compiler rejects this:\n\n../../test/end_to_end_integrationtest.cc:673:13: error: 19 enumeration values not explicitly handled in switch: \u0027DATA_NOT_SET\u0027, \u0027kFtraceEvents\u0027, \u0027kProcessTree\u0027... [-Werror,-Wswitch-enum]\n\n\nSo I switched to explicit if statements.",
+      "parentUuid": "a79163e1_6b982a95",
+      "range": {
+        "startLine": 689,
+        "startChar": 6,
+        "endLine": 706,
+        "endChar": 44
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "803d1746_e27121fe",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 4
@@ -529,6 +990,24 @@
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c70044e_068422f5",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803d1746_e27121fe",
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -555,6 +1034,30 @@
     },
     {
       "key": {
+        "uuid": "f9fefcea_676774cb",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e09b51_b36b13ae",
+      "range": {
+        "startLine": 816,
+        "startChar": 6,
+        "endLine": 836,
+        "endChar": 45
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59d08ab8_aad695e5",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 4
@@ -575,6 +1078,30 @@
       "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1106ea7c_e0edb680",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "*shurg* if you are using stdout we want to verify that we informed the user on the std out that there was no trace to parse. This isn\u0027t brittle unless the actual log message get removed or changed and I think its a sensible thing to test for a command line client. If it was a library I would totally agree.\n\nI\u0027ll leave this for now but reopen if you feel strongly in which case I\u0027ll remove because it isn\u0027t a big deal to me.",
+      "parentUuid": "59d08ab8_aad695e5",
+      "range": {
+        "startLine": 889,
+        "startChar": 0,
+        "endLine": 890,
+        "endChar": 72
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

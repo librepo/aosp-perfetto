@@ -257,6 +257,30 @@
       "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12caba12_a0219f2c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-03-29T17:11:51Z",
+      "side": 1,
+      "message": "primiano@ thoughts?",
+      "parentUuid": "9bcc38f7_4fdfd3ca",
+      "range": {
+        "startLine": 627,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 27
+      },
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
