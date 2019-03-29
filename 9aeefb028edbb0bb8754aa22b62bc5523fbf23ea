@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba8209aa_179eb271",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-03-29T20:16:46Z",
+      "side": 1,
+      "message": "How can this work without passing Field as an argument?",
+      "revId": "9aeefb028edbb0bb8754aa22b62bc5523fbf23ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
