@@ -142,6 +142,30 @@
       "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09f131b7_2a6294fd",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-01T15:55:36Z",
+      "side": 1,
+      "message": "max_bucket is a way to encode the inf. I can change it to maxint if you  prefer, but I think this is more explicit and encodes better.",
+      "parentUuid": "cc31cbf3_b68b1523",
+      "range": {
+        "startLine": 2462,
+        "startChar": 37,
+        "endLine": 2462,
+        "endChar": 75
+      },
+      "revId": "de07de7b484ad0a2e1dbcebca376befa816c55d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
