@@ -281,6 +281,30 @@
       "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "babaa645_53acce98",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-04-01T18:50:32Z",
+      "side": 1,
+      "message": "From what I can tell, the rate limiter only cares about dropbox uploads. Calling the rate limiter\u0027s OnTraceDone with success \u003d true if we didn\u0027t upload doesn\u0027t seem to make much sense to me (it\u0027ll update the \"last upload\" timestamp, for example)... happy to defer this to Primiano though :)",
+      "parentUuid": "12caba12_a0219f2c",
+      "range": {
+        "startLine": 627,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 27
+      },
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
