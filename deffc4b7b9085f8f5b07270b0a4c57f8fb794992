@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78d2b15d_812abe89",
+        "filename": "tools/gen_build",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-04-01T16:12:33Z",
+      "side": 1,
+      "message": "nit: two vertical lines",
+      "revId": "deffc4b7b9085f8f5b07270b0a4c57f8fb794992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c56080bc_10f9534b",
+        "filename": "tools/gen_build",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-04-01T16:12:33Z",
+      "side": 1,
+      "message": "nit: two vertical lines",
+      "revId": "deffc4b7b9085f8f5b07270b0a4c57f8fb794992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
