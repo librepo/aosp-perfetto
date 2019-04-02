@@ -22,6 +22,30 @@
       "revId": "9f16288b21a4d3388eeb543b113467512073ddee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c5798c1_65ccd9cd",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-04-02T00:13:04Z",
+      "side": 0,
+      "message": "The trace sorter window size depends on whether it\u0027s a json or proto trace, which is why I moved it below. Let me know if I\u0027m missing something here.",
+      "parentUuid": "3c00c548_76cc9f32",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 76
+      },
+      "revId": "9f16288b21a4d3388eeb543b113467512073ddee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

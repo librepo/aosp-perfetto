@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "86502f53_3c878ba7",
+        "filename": "src/trace_processor/json_trace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-04-02T00:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0205d07c_23b9af7b",
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f658484f_9c267e5a",
         "filename": "src/trace_processor/json_trace_utils.cc",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "42680405_d71fd388",
+        "filename": "src/trace_processor/json_trace_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-04-02T00:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f658484f_9c267e5a",
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fdb0f1d_2a79f807",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 7
@@ -50,6 +86,24 @@
       "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e1ce8e3_0bfbe3c2",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-04-02T00:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fdb0f1d_2a79f807",
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "816e67da_1ba9e501",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-04-02T00:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0494716b_aca6779f",
+      "range": {
+        "startLine": 498,
+        "startChar": 2,
+        "endLine": 498,
+        "endChar": 40
+      },
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd8016c9_cd8ea587",
         "filename": "src/trace_processor/trace_sorter.h",
         "patchSetId": 7
@@ -87,6 +165,24 @@
       "writtenOn": "2019-03-28T18:49:57Z",
       "side": 1,
       "message": "I think if you do something like this:\n\n#if PERFETTO_BUILDFLAG(PERFETTO_STANDALONE_BUILD)\n#include \u003cjson/value.h\u003e\n#elseif\nnamespace Json {\nstruct Value {\n};\n}\n#endif\n\nYou can avoid a lot of ifdefs.",
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1789117f_2e3dd362",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-04-02T00:13:04Z",
+      "side": 1,
+      "message": "Fantastic idea. Thanks! Done.",
+      "parentUuid": "cd8016c9_cd8ea587",
       "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "2fa9e52b_7d7344a7",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-04-02T00:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ed07d1_cc45c486",
+      "range": {
+        "startLine": 89,
+        "startChar": 17,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f241fe5_39155ab1",
         "filename": "src/trace_processor/trace_sorter.h",
         "patchSetId": 7
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "c116ea23_1b8cd356",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-04-02T00:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f241fe5_39155ab1",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b955445_d8cc3e41",
         "filename": "src/trace_processor/trace_sorter.h",
         "patchSetId": 7
@@ -150,6 +294,24 @@
       "writtenOn": "2019-03-28T16:30:52Z",
       "side": 1,
       "message": "I\u0027m a bit confused about this change? Is it because Chrome can have ts \u003d\u003d 0 traces?",
+      "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50985997_de2df824",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-04-02T00:13:04Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "1b955445_d8cc3e41",
       "revId": "7df3fa5d2587f23662d35312f83e8bd9c34acfae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
