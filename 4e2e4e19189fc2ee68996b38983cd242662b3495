@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f69fdb7_a5dbaa05",
+        "filename": "heapprofd.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-02T15:39:40Z",
+      "side": 1,
+      "message": "nit: comment should go above the writepid line. Also, maybe clarify the \"this\" in the first sentence, e.g. \"This daemon is idle by default. However, when profiling...\".",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 65
+      },
+      "revId": "4e2e4e19189fc2ee68996b38983cd242662b3495",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
