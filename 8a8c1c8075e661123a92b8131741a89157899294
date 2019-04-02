@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30d2aba1_a85b0cc5",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-02T17:00:23Z",
+      "side": 1,
+      "message": "optional: might be easier to handle if it were all on one line? (considering it\u0027s prefaced by \"unwinding_time_us:\" on first line).",
+      "range": {
+        "startLine": 194,
+        "startChar": 52,
+        "endLine": 194,
+        "endChar": 57
+      },
+      "revId": "8a8c1c8075e661123a92b8131741a89157899294",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4caab1f0_c17a65d2",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-02T17:00:23Z",
+      "side": 1,
+      "message": "could refer to this as LogHistogram::kMaxBucket for readability?",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "8a8c1c8075e661123a92b8131741a89157899294",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd59caef_8791350e",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-02T17:00:23Z",
+      "side": 1,
+      "message": "optional: seems like GetData is there only for testability. We could also make it fill out the protos directly \u0026 assert the protos in the tests (which would cover the final output, and mean less code that formats the buckets).",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 7
+      },
+      "revId": "8a8c1c8075e661123a92b8131741a89157899294",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
