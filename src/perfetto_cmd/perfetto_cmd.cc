@@ -501,6 +501,16 @@ int PerfettoCmd::Main(int argc, char** argv) {
     }
   }
 
+  // |activate_triggers| in the trace config is shorthand for --trigger. In this
+  // case we don't intend to send any trace config to the service, rather use
+  // that as a signal to the cmdline client to connect as a producer and
+  // activate triggers.
+  if (!trace_config_->activate_triggers().empty()) {
+    for (const auto& trigger : trace_config_->activate_triggers()) {
+      triggers_to_activate.push_back(trigger);
+    }
+  }
+
   // If we are just activating triggers then we don't need to rate limit,
   // connect as a consumer or run the trace. So bail out after processing all
   // the options.
@@ -614,19 +624,6 @@ void PerfettoCmd::OnTracingDisabled() {
 
 void PerfettoCmd::FinalizeTraceAndExit() {
   fflush(*trace_out_stream_);
-  if (bytes_written_ == 0) {
-    if (trace_out_path_ != "-") {
-      if (remove(trace_out_path_.c_str())) {
-        PERFETTO_ELOG("Failed to clean up empty file '%s'",
-                      trace_out_path_.c_str());
-      } else {
-        PERFETTO_ILOG("No bytes written. Deleting file.");
-      }
-    }
-    did_process_full_trace_ = true;
-    task_runner_.Quit();
-    return;
-  }
   if (dropbox_tag_.empty()) {
     trace_out_stream_.reset();
     did_process_full_trace_ = true;
@@ -640,6 +637,12 @@ void PerfettoCmd::FinalizeTraceAndExit() {
     }
   } else {
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+    if (bytes_written_ == 0) {
+      PERFETTO_ILOG("Skipping upload to dropbox. Empty trace.");
+      did_process_full_trace_ = true;
+      task_runner_.Quit();
+      return;
+    }
     android::sp<android::os::DropBoxManager> dropbox =
         new android::os::DropBoxManager();
     fseek(*trace_out_stream_, 0, SEEK_SET);
