@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24261ad6_eea7a93e",
+        "filename": "src/trace_processor/json_trace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-02T19:39:47Z",
+      "side": 1,
+      "message": "can we have a stats::json_parser_failure ?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 52
+      },
+      "revId": "ddfa49fd31a8f0f63776bb4513c3d5970baa7eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
