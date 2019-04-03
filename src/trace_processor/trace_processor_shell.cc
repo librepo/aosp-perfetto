@@ -141,6 +141,65 @@ char* GetLine(const char* prompt) {
 
 #endif
 
+bool PrintStats() {
+  auto it = g_tp->ExecuteQuery(
+      "SELECT name, idx, source, value from stats "
+      "where severity = 'error' and value > 0");
+  if (!it.IsValid()) {
+    PERFETTO_ELOG("Error creating SQL iterator for printing stats");
+    return false;
+  }
+
+  std::vector<std::string> columns = {"name", "idx", "source", "value"};
+  bool first = true;
+  for (uint32_t rows = 0;; rows++) {
+    using Iterator = trace_processor::TraceProcessor::Iterator;
+    auto result = it.Next();
+    if (PERFETTO_UNLIKELY(result == Iterator::NextResult::kError)) {
+      PERFETTO_ELOG("Error while iterating stats %s",
+                    it.GetLastError().value().c_str());
+      return false;
+    } else if (result == Iterator::NextResult::kEOF) {
+      break;
+    }
+
+    if (first) {
+      fprintf(stderr, "Error stats for this trace:\n");
+
+      for (const auto& col : columns)
+        fprintf(stderr, "%40s ", col.c_str());
+      fprintf(stderr, "\n");
+
+      for (size_t i = 0; i < columns.size(); i++)
+        fprintf(stderr, "%40s ", "----------------------------------------");
+      fprintf(stderr, "\n");
+
+      first = false;
+    }
+
+    for (uint32_t c = 0; c < columns.size(); c++) {
+      auto value = it.Get(c);
+      switch (value.type) {
+        case SqlValue::Type::kNull:
+          fprintf(stderr, "%-40.40s", "[NULL]");
+          break;
+        case SqlValue::Type::kDouble:
+          fprintf(stderr, "%40f", value.double_value);
+          break;
+        case SqlValue::Type::kLong:
+          fprintf(stderr, "%40" PRIi64, value.long_value);
+          break;
+        case SqlValue::Type::kString:
+          fprintf(stderr, "%-40.40s", value.string_value);
+          break;
+      }
+      fprintf(stderr, " ");
+    }
+    fprintf(stderr, "\n");
+  }
+  return true;
+}
+
 int ExportTraceToDatabase(const std::string& output_name) {
   PERFETTO_CHECK(output_name.find("'") == std::string::npos);
   {
@@ -553,6 +612,11 @@ int TraceProcessorMain(int argc, char** argv) {
 #if PERFETTO_HAS_SIGNAL_H()
   signal(SIGINT, [](int) { g_tp->InterruptQuery(); });
 #endif
+
+  // Print out the stats to stderr for the trace.
+  if (!PrintStats()) {
+    return 1;
+  }
 
   // First, see if we have some metrics to run. If we do, just run them and
   // return.
