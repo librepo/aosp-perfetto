@@ -92,6 +92,30 @@
       "revId": "92c94ba349de2de80ac3eb049eacb326585681dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce81dc37_34409851",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-03T18:43:50Z",
+      "side": 1,
+      "message": "Can you elaborate on the situation that you believe is troublesome? Native startup doesn\u0027t install the signal handler until it has checked for at-startup init, post-fork-zygote should be mutually exclusive with signal handlers (as it invokes the handler directly).",
+      "parentUuid": "615c5671_335814a7",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 3
+      },
+      "revId": "92c94ba349de2de80ac3eb049eacb326585681dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
