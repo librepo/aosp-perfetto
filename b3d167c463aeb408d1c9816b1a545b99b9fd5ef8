@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c82309e_f3ce93e5",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-03T13:32:16Z",
+      "side": 1,
+      "message": "Should we merge this with PrintQueryResultInteractively ?",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 16
+      },
+      "revId": "b3d167c463aeb408d1c9816b1a545b99b9fd5ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
