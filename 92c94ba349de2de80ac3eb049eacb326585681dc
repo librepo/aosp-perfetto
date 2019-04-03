@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "da9f1c3d_8cc6f2d0",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-03T18:06:42Z",
+      "side": 1,
+      "message": "you could be even more explicit: Take a const ref and DCHECK the address is not g_client.\n\nOr DCHECK(g_client.use_count() \u003e 1)",
+      "parentUuid": "fc9ac0e6_e48f303c",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 60
+      },
+      "revId": "92c94ba349de2de80ac3eb049eacb326585681dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "615c5671_335814a7",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 5
