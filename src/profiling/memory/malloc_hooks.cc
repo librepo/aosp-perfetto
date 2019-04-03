@@ -37,9 +37,11 @@
 #include "src/profiling/memory/client.h"
 #include "src/profiling/memory/proc_utils.h"
 #include "src/profiling/memory/scoped_spinlock.h"
+#include "src/profiling/memory/unhooked_allocator.h"
 #include "src/profiling/memory/wire_protocol.h"
 
 using perfetto::profiling::ScopedSpinlock;
+using perfetto::profiling::UnhookedAllocator;
 
 // This is so we can make an so that we can swap out with the existing
 // libc_malloc_hooks.so
@@ -111,17 +113,20 @@ std::atomic<const MallocDispatch*> g_dispatch{nullptr};
 // copies (ensuring that the client stays alive until no longer needed), and do
 // nothing if this master pointer is empty.
 //
+// Note that to avoid on-destruction re-entrancy issues, this shared_ptr needs
+// to be constructed with an allocator that uses the unhooked malloc & free
+// functions. See UnhookedAllocator.
+//
 // This shared_ptr itself is protected by g_client_lock. Note that shared_ptr
 // handles are not thread-safe by themselves:
 // https://en.cppreference.com/w/cpp/memory/shared_ptr/atomic
+//
+// TODO(rsavitski): further elabortate on constraints regarding Client's usage
+// of the heap.
 std::shared_ptr<perfetto::profiling::Client> g_client;
 
 // Protects g_client, and serves as an external lock for sampling decisions (see
 // perfetto::profiling::Sampler).
-//
-// TODO(rsavitski): consider lifting Sampler into this global scope. Nesting
-// under client is not necessary (though it does highlight that their validity
-// is tied together).
 std::atomic<bool> g_client_lock{false};
 
 constexpr char kHeapprofdBinPath[] = "/system/bin/heapprofd";
@@ -180,7 +185,8 @@ bool ShouldForkPrivateDaemon() {
   return true;
 }
 
-std::shared_ptr<perfetto::profiling::Client> CreateClientForCentralDaemon() {
+std::shared_ptr<perfetto::profiling::Client> CreateClientForCentralDaemon(
+    UnhookedAllocator<perfetto::profiling::Client> unhooked_allocator) {
   PERFETTO_DLOG("Constructing client for central daemon.");
   using perfetto::profiling::Client;
 
@@ -188,10 +194,12 @@ std::shared_ptr<perfetto::profiling::Client> CreateClientForCentralDaemon() {
       Client::ConnectToHeapprofd(perfetto::profiling::kHeapprofdSocketFile);
   if (!sock)
     return nullptr;
-  return Client::CreateAndHandshake(std::move(sock.value()));
+  return Client::CreateAndHandshake(std::move(sock.value()),
+                                    unhooked_allocator);
 }
 
-std::shared_ptr<perfetto::profiling::Client> CreateClientAndPrivateDaemon() {
+std::shared_ptr<perfetto::profiling::Client> CreateClientAndPrivateDaemon(
+    UnhookedAllocator<perfetto::profiling::Client> unhooked_allocator) {
   PERFETTO_DLOG("Setting up fork mode profiling.");
   perfetto::base::UnixSocketRaw parent_sock;
   perfetto::base::UnixSocketRaw child_sock;
@@ -260,8 +268,8 @@ std::shared_ptr<perfetto::profiling::Client> CreateClientAndPrivateDaemon() {
     return nullptr;
   }
 
-  return perfetto::profiling::Client::CreateAndHandshake(
-      std::move(parent_sock));
+  return perfetto::profiling::Client::CreateAndHandshake(std::move(parent_sock),
+                                                         unhooked_allocator);
 }
 
 }  // namespace
@@ -289,9 +297,15 @@ bool HEAPPROFD_ADD_PREFIX(_initialize)(const MallocDispatch* malloc_dispatch,
     return true;  // success as we're in a valid state
   }
 
+  // The dispatch table never changes, so let the custom allocator retain the
+  // function pointers directly.
+  UnhookedAllocator<perfetto::profiling::Client> unhooked_allocator(
+      malloc_dispatch->malloc, malloc_dispatch->free);
+
   std::shared_ptr<perfetto::profiling::Client> client =
-      ShouldForkPrivateDaemon() ? CreateClientAndPrivateDaemon()
-                                : CreateClientForCentralDaemon();
+      ShouldForkPrivateDaemon()
+          ? CreateClientAndPrivateDaemon(unhooked_allocator)
+          : CreateClientForCentralDaemon(unhooked_allocator);
 
   if (!client) {
     PERFETTO_LOG("Client not initialized, not installing hooks.");
