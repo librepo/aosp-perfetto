@@ -22,6 +22,30 @@
       "revId": "b3d167c463aeb408d1c9816b1a545b99b9fd5ef8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a048c26_1702539d",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-03T13:37:00Z",
+      "side": 1,
+      "message": "Yes we definitely should but I\u0027d prefer to do that in another CL because they are both using different APIs right now (this one is iterator that one is proto) and I want to ensure the iterator API is stable with this before I shift to using it in the much more important cases there.",
+      "parentUuid": "9c82309e_f3ce93e5",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 16
+      },
+      "revId": "b3d167c463aeb408d1c9816b1a545b99b9fd5ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
