@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "74d6ad4b_f6e347e3",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-04T22:43:35Z",
+      "side": 1,
+      "message": "As written, I don\u0027t think so:\n* this is capturing process exit in addition to the controlled mallocs, so I would need to search for a particular allocation site.\n* I\u0027m not freeing to make sure there\u0027s no interference from an unflushed batch of frees.",
+      "parentUuid": "ae0ba6ab_eb3f7b7d",
+      "range": {
+        "startLine": 705,
+        "startChar": 0,
+        "endLine": 726,
+        "endChar": 34
+      },
+      "revId": "92c94ba349de2de80ac3eb049eacb326585681dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc9ac0e6_e48f303c",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 5
