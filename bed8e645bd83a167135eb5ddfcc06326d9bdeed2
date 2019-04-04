@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81e0623b_d686f8ed",
+        "filename": "include/perfetto/base/no_destructor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-04T20:29:30Z",
+      "side": 1,
+      "message": "I doubt we\u0027ll ever want to use it with non-trivial ctors. For our use case in fact I think you might even want the object to be trivially constructible?",
+      "revId": "bed8e645bd83a167135eb5ddfcc06326d9bdeed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d36ede3b_b95dd14c",
+        "filename": "include/perfetto/base/no_destructor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-04T20:29:30Z",
+      "side": 1,
+      "message": "can we have jusrt an operator-\u003e, I doubt we\u0027ll ever care about const correctness and refs.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "bed8e645bd83a167135eb5ddfcc06326d9bdeed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
