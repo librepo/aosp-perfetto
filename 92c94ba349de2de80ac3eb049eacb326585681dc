@@ -116,6 +116,30 @@
       "revId": "92c94ba349de2de80ac3eb049eacb326585681dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52ac3963_25d22584",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-04T13:44:16Z",
+      "side": 1,
+      "message": "Oh, sorry, I forgot about the sequencing of startup vs signal handlers.",
+      "parentUuid": "ce81dc37_34409851",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 3
+      },
+      "revId": "92c94ba349de2de80ac3eb049eacb326585681dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
