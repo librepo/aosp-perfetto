@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "09b5be36_3c74ce90",
+        "filename": "include/perfetto/base/no_destructor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-04T21:36:33Z",
+      "side": 1,
+      "message": "As discussed, I think the point of the class is to hold non-trivial types (and indeed that\u0027s how I\u0027ll be using it shortly).",
+      "parentUuid": "81e0623b_d686f8ed",
+      "revId": "bed8e645bd83a167135eb5ddfcc06326d9bdeed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d36ede3b_b95dd14c",
         "filename": "include/perfetto/base/no_destructor.h",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "bed8e645bd83a167135eb5ddfcc06326d9bdeed2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17bf11ab_65817188",
+        "filename": "include/perfetto/base/no_destructor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-04T21:36:33Z",
+      "side": 1,
+      "message": "Dropped all except for one \"T\u0026 ref()\". I still advise against defining either of operator*/operator-\u003e.",
+      "parentUuid": "d36ede3b_b95dd14c",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "bed8e645bd83a167135eb5ddfcc06326d9bdeed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
