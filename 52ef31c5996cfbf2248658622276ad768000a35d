@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cde519fc_466b01d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-04-05T15:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db51525b_9fa9cbaa",
+      "revId": "52ef31c5996cfbf2248658622276ad768000a35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fab727a5_133ba281",
         "filename": "perfetto.rc",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-02-01T09:01:17Z",
       "side": 1,
       "message": "did you check that it can be effectively unset with the new code? If not, \"2\" might be a safer choice here",
+      "range": {
+        "startLine": 41,
+        "startChar": 61,
+        "endLine": 41,
+        "endChar": 62
+      },
+      "revId": "52ef31c5996cfbf2248658622276ad768000a35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3243f3c4_fe7c5fc2",
+        "filename": "perfetto.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-04-05T15:30:38Z",
+      "side": 1,
+      "message": "I don\u0027t understand this, I believe we can unset the locally property (although I do not know if we can do so from phenotype). However I don\u0027t see how that affects this, once we set sys.traced.enable_override for the first time we forever have to make decisions about whether traced(_probes) is enabled for that device, there is no way to get back to the default setting.",
+      "parentUuid": "fab727a5_133ba281",
       "range": {
         "startLine": 41,
         "startChar": 61,
