@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c14fc607_9829a27a",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-05T13:57:21Z",
+      "side": 1,
+      "message": "you don\u0027t have to change this, but I personally don\u0027t understand what \"denormalize\" is supposed to mean for these tests",
+      "range": {
+        "startLine": 484,
+        "startChar": 20,
+        "endLine": 484,
+        "endChar": 32
+      },
+      "revId": "d3589c4a2553902090c5bfe94b670d23670e81f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c00253_ab1cf74c",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-05T13:57:21Z",
+      "side": 1,
+      "message": "The list of new tests looks weird:\n* odd count\n* the nativestartupdenormalized fork \u0026 central versions aren\u0027t next ot each other",
+      "range": {
+        "startLine": 933,
+        "startChar": 0,
+        "endLine": 933,
+        "endChar": 62
+      },
+      "revId": "d3589c4a2553902090c5bfe94b670d23670e81f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e67631_bf1a603f",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-05T13:57:21Z",
+      "side": 1,
+      "message": "can this live in proc_utils? I think we\u0027re putting too much not-strictly-relevant code (e.g. histogram bucketing/formatting) in this source file.",
+      "range": {
+        "startLine": 73,
+        "startChar": 25,
+        "endLine": 73,
+        "endChar": 42
+      },
+      "revId": "d3589c4a2553902090c5bfe94b670d23670e81f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45efc81a_194206fe",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-05T13:57:21Z",
+      "side": 1,
+      "message": "please use the 2-arg version of resize explicitly if relying on the fill-character (and then the comment might not even be necessary).",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 18
+      },
+      "revId": "d3589c4a2553902090c5bfe94b670d23670e81f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6f8401b_2115017e",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-05T13:57:21Z",
+      "side": 1,
+      "message": "cmdline.data() is simpler and generally safer (guaranteed behaviour on empty strings since c++11).",
+      "range": {
+        "startLine": 80,
+        "startChar": 26,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "d3589c4a2553902090c5bfe94b670d23670e81f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
