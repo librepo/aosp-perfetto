@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e13652a5_83baf40e",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-04-05T13:02:48Z",
+      "side": 1,
+      "message": "It might be nicer if the result of schedulingDetails could be directly passed to globals.publish\n\n{wakeupTs, wakerUtid: undefined|number, wakerCpu: undefined|number}",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 77
+      },
+      "revId": "0a721b0c32348c29a59413ae60815d1c0fd4ae70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a8e8682_512acf90",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-04-05T13:02:48Z",
+      "side": 1,
+      "message": "nit: Don\u0027t think this is needed.",
+      "range": {
+        "startLine": 78,
+        "startChar": 22,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "0a721b0c32348c29a59413ae60815d1c0fd4ae70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04031598_2c468bfd",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-04-05T13:02:48Z",
+      "side": 1,
+      "message": "nit: Don\u0027t think this is needed",
+      "range": {
+        "startLine": 82,
+        "startChar": 25,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "0a721b0c32348c29a59413ae60815d1c0fd4ae70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a025ccff_59103916",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-04-05T13:02:48Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "0a721b0c32348c29a59413ae60815d1c0fd4ae70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d83bfbb1_bc0ac136",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-04-05T13:02:48Z",
+      "side": 1,
+      "message": "nit:\n\nif (prevSchedRow[0] || wakeupRow[0] \u003c\u003d prevSchedRow[0]) {\n  return undefined;\n}\n\nconst wakeupTs \u003d wakeupRow[0];\n// ...\n\nmight be clearer",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "0a721b0c32348c29a59413ae60815d1c0fd4ae70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
