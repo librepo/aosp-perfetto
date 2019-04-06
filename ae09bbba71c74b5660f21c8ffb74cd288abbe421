@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e85b1687_155d90e9",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-06T02:13:17Z",
+      "side": 1,
+      "message": "should this be a vector\u003cstring\u003e ?",
+      "range": {
+        "startLine": 113,
+        "startChar": 28,
+        "endLine": 113,
+        "endChar": 56
+      },
+      "revId": "ae09bbba71c74b5660f21c8ffb74cd288abbe421",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
