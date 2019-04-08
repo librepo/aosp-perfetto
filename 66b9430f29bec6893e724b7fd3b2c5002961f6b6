@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ab7e3eb_62c488f2",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-08T14:01:49Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to strictly fit with EAGAIN (even if production code doesn\u0027t check errno atm), as it\u0027s an issue with the inputs alone. Up to you how to resolve.\n\nTangent: since errno involves TLS, should we avoid it outside of tests?",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 48
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aa0196b_412087b4",
+        "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-08T14:01:49Z",
+      "side": 1,
+      "message": "this is now the third definition of the metadata header\u0027s layout, can we instead make the real definition public-for-testing? Otherwise we\u0027ll forget to keep them in sync.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e898e96_3a559c5e",
+        "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-08T14:01:49Z",
+      "side": 1,
+      "message": "nit: the name of the struct \u0026 the field ordering is weird/misleading.\n\nthis struct seems to only exist to simplify fuzzer input casting, but otherwise the write_size \u0026 metadata_header are completely unrelated (and will live on different pages even).",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aecedd23_a61f1eed",
+        "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-08T14:01:49Z",
+      "side": 1,
+      "message": "optional: should we rename the existing fuzzer? Or not worth the effort?\n\nTangent: I\u0027d strongly consider instead having one fuzzer that does a mix of read/write ops instead of two independent ones.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "690b9c8e_bf172e35",
+        "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-08T14:01:49Z",
+      "side": 1,
+      "message": "it\u0027d be helpful to reword the comment (highlighting that we\u0027re testing a write to a buffer that\u0027s prefilled with fuzzer input), as the implementation is not immediately self-explanatory.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0818d236_0067a502",
+        "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-08T14:01:49Z",
+      "side": 1,
+      "message": "nit: comment not exactly relevant as copypasted.",
+      "range": {
+        "startLine": 73,
+        "startChar": 44,
+        "endLine": 73,
+        "endChar": 71
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
