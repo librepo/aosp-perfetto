@@ -22,6 +22,30 @@
       "revId": "ae09bbba71c74b5660f21c8ffb74cd288abbe421",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "000cb4fc_ebb1ed1b",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-08T08:36:22Z",
+      "side": 1,
+      "message": "I would say no because it allows us to report errors per metric whereas if we do vector\u003cstring\u003e we can either compute the metric as a whole or report an error for the whole computation.\n\nI\u0027m good with vector\u003cstring\u003e if there\u0027s a good reason for that though.",
+      "parentUuid": "e85b1687_155d90e9",
+      "range": {
+        "startLine": 113,
+        "startChar": 28,
+        "endLine": 113,
+        "endChar": 56
+      },
+      "revId": "ae09bbba71c74b5660f21c8ffb74cd288abbe421",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
