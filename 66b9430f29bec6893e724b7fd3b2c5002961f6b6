@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5bd029aa_8acde31d",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-08T15:43:51Z",
+      "side": 1,
+      "message": "Done.\n\nI think we won\u0027t be able to avoid errno because we use plenty of libc functions.",
+      "parentUuid": "8ab7e3eb_62c488f2",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 48
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aa0196b_412087b4",
         "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca914869_54515e75",
+        "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-08T15:43:51Z",
+      "side": 1,
+      "message": "Oh, I realized we do not actually need the alignment on the MetadataPage in SharedRingBuffer, as we make sure about the alignment using mmap anyway.",
+      "parentUuid": "3aa0196b_412087b4",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "69929d2b_69c56627",
+        "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-08T15:43:51Z",
+      "side": 1,
+      "message": "Renamed.",
+      "parentUuid": "4e898e96_3a559c5e",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aecedd23_a61f1eed",
         "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31bd3236_57b967fe",
+        "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-08T15:43:51Z",
+      "side": 1,
+      "message": "I do not want to rename the fuzzer to keep the corpus OSS-Fuzz has already.\n\nI think there is value on the independent ones. We want to test write / read operations on states of the shared memory buffer. We do not want to run multiple operations, because we can always reach that by putting the shared memory buffer in a different state.\n\nThe only thing that would be better would be one that tests truly parallel operations, but that is hard to implement in a way that makes the results actionable.",
+      "parentUuid": "aecedd23_a61f1eed",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f1385d84_e1ec927c",
+        "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-08T15:43:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "690b9c8e_bf172e35",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0818d236_0067a502",
         "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a88888b_432470e0",
+        "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-08T15:43:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0818d236_0067a502",
+      "range": {
+        "startLine": 73,
+        "startChar": 44,
+        "endLine": 73,
+        "endChar": 71
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
