@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c46ccecd_4fdb7be0",
+        "filename": "src/perfetto_cmd/trigger_producer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-08T15:35:18Z",
+      "side": 1,
+      "message": "For sure, I use ELOG when debugging because in Google3 error levels were flushed immediately and debug was buffered. So it was always better when printf debugging to use error level logs. :)\n\nI originally didn\u0027t even think we needed to log this at all (what else would the command line be connecting to? So I\u0027m going to remove it.",
+      "parentUuid": "de3d755e_fb9af918",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d0fae03_8c4465fd",
         "filename": "src/perfetto_cmd/trigger_producer.cc",
         "patchSetId": 21
@@ -45,6 +69,30 @@
       "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ced04004_2291f4fa",
+        "filename": "src/perfetto_cmd/trigger_producer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-08T15:35:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d0fae03_8c4465fd",
+      "range": {
+        "startLine": 45,
+        "startChar": 27,
+        "endLine": 45,
+        "endChar": 35
+      },
+      "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cf27697c_0db62e16",
+        "filename": "src/perfetto_cmd/trigger_producer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-08T15:35:18Z",
+      "side": 1,
+      "message": "For sure.",
+      "parentUuid": "5c16905a_8820b766",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 41
+      },
+      "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3beb8ff8_340b56c1",
         "filename": "src/perfetto_cmd/trigger_producer.cc",
         "patchSetId": 21
@@ -91,6 +163,30 @@
       "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b30e01be_e33dad28",
+        "filename": "src/perfetto_cmd/trigger_producer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-08T15:35:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3beb8ff8_340b56c1",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 15
+      },
+      "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f94624bc_51d47245",
+        "filename": "src/perfetto_cmd/trigger_producer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-08T15:35:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e129a8_ff2dfe7d",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40dc971b_a770de0d",
         "filename": "src/perfetto_cmd/trigger_producer.cc",
         "patchSetId": 21
@@ -137,6 +257,30 @@
       "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b76bdeb_64276d0f",
+        "filename": "src/perfetto_cmd/trigger_producer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-08T15:35:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40dc971b_a770de0d",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 47
+      },
+      "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "28928695_d35c0787",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-08T15:35:18Z",
+      "side": 1,
+      "message": "Done. yeah for sure.",
+      "parentUuid": "1681e368_5831dc7d",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 878,
+        "endChar": 67
+      },
+      "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a710bc17_4e0822a6",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 21
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "db523470_6d3633e8",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-08T15:35:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a710bc17_4e0822a6",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 40
+      },
+      "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ae49429_65ab65d9",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 21
@@ -206,6 +398,30 @@
       "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea163163_877db89d",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-08T15:35:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ae49429_65ab65d9",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 56
+      },
+      "revId": "59300deabbe233315a4ac435e5d1b67f33889ab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
