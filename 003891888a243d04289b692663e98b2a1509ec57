@@ -22,6 +22,30 @@
       "revId": "003891888a243d04289b692663e98b2a1509ec57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a9ff5a_a7dd07c3",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-08T17:02:13Z",
+      "side": 1,
+      "message": "Yeah, that was part of the reason why this had its own type defined in the first place.",
+      "parentUuid": "a3551fee_916499be",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "003891888a243d04289b692663e98b2a1509ec57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
