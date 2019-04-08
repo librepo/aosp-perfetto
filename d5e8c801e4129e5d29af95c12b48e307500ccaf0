@@ -22,6 +22,30 @@
       "revId": "d5e8c801e4129e5d29af95c12b48e307500ccaf0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd7b397_3b905ad1",
+        "filename": "src/base/no_destructor_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-08T12:55:34Z",
+      "side": 1,
+      "message": "good point, I started writing the change still with the multiprocess-static in mind, but it\u0027s not necessary for this test.",
+      "parentUuid": "83346bf3_bf5c09b7",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "d5e8c801e4129e5d29af95c12b48e307500ccaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
