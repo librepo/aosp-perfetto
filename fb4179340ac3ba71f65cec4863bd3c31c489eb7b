@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64b2ede0_2a386f7c",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-08T16:04:15Z",
+      "side": 1,
+      "message": "imo the name doesn\u0027t describe this operation well (it doesn\u0027t connect, nor is it clear what distinguishes it from ConnectService()). How about SetProducerEndpoint or similar?",
+      "range": {
+        "startLine": 538,
+        "startChar": 24,
+        "endLine": 538,
+        "endChar": 39
+      },
+      "revId": "fb4179340ac3ba71f65cec4863bd3c31c489eb7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cbfc501_263d58b3",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-08T16:04:15Z",
+      "side": 1,
+      "message": "nit: perhaps clarify in a short comment why this is exposed (it\u0027ll also help remove ambiguity around whether the SetTargetProcess()\u0027s comment applies to this method as well).\n\nSee also the .cc file re:naming.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 66
+      },
+      "revId": "fb4179340ac3ba71f65cec4863bd3c31c489eb7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
