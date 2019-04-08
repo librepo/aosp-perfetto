@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83346bf3_bf5c09b7",
+        "filename": "src/base/no_destructor_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-04-08T12:46:12Z",
+      "side": 1,
+      "message": "just for my edification, do these need to be atomic for some reason? It seems like bool* should be the same in situation (no threads etc).",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "d5e8c801e4129e5d29af95c12b48e307500ccaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
