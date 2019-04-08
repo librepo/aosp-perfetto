@@ -108,6 +108,12 @@ class TraceProcessor {
   // iterator can be used to load rows from the result.
   virtual Iterator ExecuteQuery(base::StringView sql) = 0;
 
+  // Computes the given metrics on the loded portion of the trace. The result
+  // will be written to the |metrics| byte buffer in proto format. The return
+  // value will be 0 if no error occured or non-zero otherwise.
+  virtual int ComputeMetric(const std::vector<std::string>& metric_names,
+                            std::vector<uint8_t>* metrics) = 0;
+
   // Interrupts the current query. Typically used by Ctrl-C handler.
   virtual void InterruptQuery() = 0;
 };
