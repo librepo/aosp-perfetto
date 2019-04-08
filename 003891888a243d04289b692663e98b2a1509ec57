@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3551fee_916499be",
+        "filename": "src/profiling/memory/shared_ring_buffer_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-08T16:33:46Z",
+      "side": 1,
+      "message": "non-actionable: technically now swallowing more input (since it now counts |Stats| and such), but I guess we can just rely on coverage-guided aspect quickly discovering that small inputs are uninteresting.",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "003891888a243d04289b692663e98b2a1509ec57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

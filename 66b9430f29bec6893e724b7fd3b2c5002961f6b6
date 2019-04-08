@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d8a63ab5_2d252b86",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-08T16:33:46Z",
+      "side": 1,
+      "message": "re: errno: ok, makes sense since the writes shouldn\u0027t happen in the fast path.",
+      "parentUuid": "5bd029aa_8acde31d",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 48
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aa0196b_412087b4",
         "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
         "patchSetId": 3
@@ -187,6 +211,30 @@
       "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ea2dc09_6d29555a",
+        "filename": "src/profiling/memory/shared_ring_buffer_write_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-08T16:33:46Z",
+      "side": 1,
+      "message": "re: renaming: yeah, figured as much, agreed to keep existing setup.\nre: multithreaded fuzzing: agreed that that\u0027s outside of current scope.\n\nre: individual vs merged fuzzers: I can see pros and cons for both, assorted throughts without insisting on either approach:\n* Putting the buffer in a particular state directly does help cover untrusted-writer cases, as normal operations might not put the buffer in such a state otherwise.\n* Setting state directly is in theory capable of catching everything that sequential operation fuzzing can (assuming 0 other state, which isn\u0027t quite true here since we carve the spinlock out of the test, so even if the read left the spinlock held in some corner-case, this wouldn\u0027t catch it). But it also would miss the functional aspect of making sure that sequences of read-write ops keep the buffer valid (think of this as the fuzzer being also a quickcheck), which I think would be nice to have covered (especially around nearly-full-buffer cases).\n* Properly synthesising sequences of operations out of fuzzer input might be time-consuming (in terms of programming effort).",
+      "parentUuid": "31bd3236_57b967fe",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "66b9430f29bec6893e724b7fd3b2c5002961f6b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
