@@ -22,6 +22,29 @@
       "revId": "a427d69dee44fb1a847af925dfc705efdbe75c9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc08c6a_a860dbb7",
+        "filename": "src/trace_processor/json_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-08T09:17:31Z",
+      "side": 1,
+      "message": "maybe instead of all these elogs we could print in the shell an error with the result of the query\nSELECT name, index, type FROM stats WHERE severity \u003d\u003d \u0027error\u0027 and value !\u003d 0\n(Fine if in separate CL)",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 52
+      },
+      "revId": "a427d69dee44fb1a847af925dfc705efdbe75c9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
