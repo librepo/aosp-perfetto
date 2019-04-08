@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b70fac26_1650a4f3",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-08T11:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad9a1ff3_9511cab5",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 6
+      },
+      "revId": "14fe5d4e0ff99b15bb808d946318734d1a901c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a8d9079_82ad292a",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "14fe5d4e0ff99b15bb808d946318734d1a901c48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7634e4d7_f12174d4",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-08T11:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a8d9079_82ad292a",
+      "range": {
+        "startLine": 210,
+        "startChar": 6,
+        "endLine": 210,
+        "endChar": 10
+      },
+      "revId": "14fe5d4e0ff99b15bb808d946318734d1a901c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9d5df576_2c975e26",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-08T11:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c9d9eb2_d682ce02",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 8
+      },
+      "revId": "14fe5d4e0ff99b15bb808d946318734d1a901c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38b29024_048b26f9",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "14fe5d4e0ff99b15bb808d946318734d1a901c48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c5f22a8_c6d61d43",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-08T11:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38b29024_048b26f9",
+      "range": {
+        "startLine": 227,
+        "startChar": 8,
+        "endLine": 227,
+        "endChar": 12
+      },
+      "revId": "14fe5d4e0ff99b15bb808d946318734d1a901c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ecd4e2a1_25aa7aad",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-08T11:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc1980b2_8bdf24a7",
+      "range": {
+        "startLine": 232,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 10
+      },
+      "revId": "14fe5d4e0ff99b15bb808d946318734d1a901c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12406884_e67205c1",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "14fe5d4e0ff99b15bb808d946318734d1a901c48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda1ba67_ee43caa0",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-08T11:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12406884_e67205c1",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 6
+      },
+      "revId": "14fe5d4e0ff99b15bb808d946318734d1a901c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "6467dbe7_115a203f",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-08T11:19:09Z",
+      "side": 1,
+      "message": "I don\u0027t particularly want to change the behaviour of this in this CL as it\u0027ll cause a bunch of tests to need to be updated. I will deal with this in a follow up.",
+      "parentUuid": "44ee2656_69f4aa26",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 0
+      },
+      "revId": "14fe5d4e0ff99b15bb808d946318734d1a901c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4dbe02a_1ae0b8a9",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 3
@@ -183,6 +351,30 @@
       "revId": "14fe5d4e0ff99b15bb808d946318734d1a901c48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61f33fc_bd14b9d2",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-08T11:19:09Z",
+      "side": 1,
+      "message": "As above. Bu that makes sense.",
+      "parentUuid": "c4dbe02a_1ae0b8a9",
+      "range": {
+        "startLine": 442,
+        "startChar": 4,
+        "endLine": 442,
+        "endChar": 50
+      },
+      "revId": "14fe5d4e0ff99b15bb808d946318734d1a901c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
