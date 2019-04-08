@@ -501,6 +501,16 @@ int PerfettoCmd::Main(int argc, char** argv) {
     }
   }
 
+  // |activate_triggers| in the trace config is shorthand for --trigger. In this
+  // case we don't intend to send any trace config to the service, rather use
+  // that as a signal to the cmdline client to connect as a producer and
+  // activate triggers.
+  if (!trace_config_->activate_triggers().empty()) {
+    for (const auto& trigger : trace_config_->activate_triggers()) {
+      triggers_to_activate.push_back(trigger);
+    }
+  }
+
   // If we are just activating triggers then we don't need to rate limit,
   // connect as a consumer or run the trace. So bail out after processing all
   // the options.
