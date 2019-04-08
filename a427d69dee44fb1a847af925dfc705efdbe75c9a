@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2a04c8f2_2d219f55",
+        "filename": "src/trace_processor/json_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-04-08T11:01:04Z",
+      "side": 1,
+      "message": "This one is a fatal unrecoverable error, so we\u0027ll never be able to see the stats table in this case.",
+      "parentUuid": "880ba9fc_8a6e1779",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 112,
+        "endChar": 18
+      },
+      "revId": "a427d69dee44fb1a847af925dfc705efdbe75c9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8cc08c6a_a860dbb7",
         "filename": "src/trace_processor/json_trace_tokenizer.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "a427d69dee44fb1a847af925dfc705efdbe75c9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aea1c77_432fe043",
+        "filename": "src/trace_processor/json_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-04-08T11:01:04Z",
+      "side": 1,
+      "message": "Lalit actually did this last week sometime! Removed the log",
+      "parentUuid": "8cc08c6a_a860dbb7",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 52
+      },
+      "revId": "a427d69dee44fb1a847af925dfc705efdbe75c9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
