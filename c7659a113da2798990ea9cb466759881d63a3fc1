@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e64c9186_a8a98069",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-08T09:14:51Z",
+      "side": 1,
+      "message": "Specify explicitly the path of the output proto, something like:\n\"\"\"\nIf successful, the output argument |metrics_proto| will be filled\nwith the proto-encoded bytes for the message perfetto/metrics/metrics.proto\n\"\"\"",
+      "revId": "c7659a113da2798990ea9cb466759881d63a3fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e3b3ea2_7efa13cf",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-08T09:14:51Z",
+      "side": 1,
+      "message": "s/metrics/metrics_proto/",
+      "range": {
+        "startLine": 115,
+        "startChar": 50,
+        "endLine": 115,
+        "endChar": 57
+      },
+      "revId": "c7659a113da2798990ea9cb466759881d63a3fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62840027_e67b53e0",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-08T09:14:51Z",
+      "side": 1,
+      "message": "metrics_proto",
+      "revId": "c7659a113da2798990ea9cb466759881d63a3fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
