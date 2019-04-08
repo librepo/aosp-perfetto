@@ -83,7 +83,10 @@ SharedRingBuffer::SharedRingBuffer(CreateFlag, size_t size) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   if (is_memfd) {
     res = fcntl(*fd, F_ADD_SEALS, kFDSeals);
-    PERFETTO_DCHECK(res == 0);
+    if (res != 0) {
+      PERFETTO_PLOG("Failed to seal FD.");
+      return;
+    }
   }
 #endif
   Initialize(std::move(fd));
@@ -105,6 +108,10 @@ SharedRingBuffer::~SharedRingBuffer() {
 void SharedRingBuffer::Initialize(base::ScopedFile mem_fd) {
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
   int seals = fcntl(*mem_fd, F_GET_SEALS);
+  if (seals == -1) {
+    PERFETTO_PLOG("Failed to get seals of FD.");
+    return;
+  }
   if ((seals & kFDSeals) != kFDSeals) {
     PERFETTO_ELOG("FD not properly sealed. Expected %x, got %x", kFDSeals,
                   seals);
