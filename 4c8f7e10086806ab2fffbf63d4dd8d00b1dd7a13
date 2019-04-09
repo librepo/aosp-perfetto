@@ -22,6 +22,30 @@
       "revId": "4c8f7e10086806ab2fffbf63d4dd8d00b1dd7a13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d20ef4e4_63e66998",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-09T17:37:50Z",
+      "side": 1,
+      "message": "I found --no-guardrails eventually.",
+      "parentUuid": "24d58ddb_ef86aaf3",
+      "range": {
+        "startLine": 815,
+        "startChar": 0,
+        "endLine": 815,
+        "endChar": 54
+      },
+      "revId": "4c8f7e10086806ab2fffbf63d4dd8d00b1dd7a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
