@@ -300,18 +300,33 @@ bool HEAPPROFD_ADD_PREFIX(_initialize)(const MallocDispatch* malloc_dispatch,
   // Table of pointers to backing implementation.
   g_dispatch.store(malloc_dispatch, std::memory_order_relaxed);
 
-  ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Blocking);
+  // In case there is an old client available but we still want to initialize a
+  // new client (because the old one has been disconnected), we need to be
+  // careful that it does not get destructed while we hold the spinlock. This
+  // would deadlock this function, as any re-entrancy into heapprofd_free would
+  // be disastrous.
+  std::shared_ptr<Client> old_client;
+  {
+    ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Blocking);
 
-  if (g_client.ref()) {
-    PERFETTO_LOG("Rejecting concurrent profiling initialization.");
-    return true;  // success as we're in a valid state
+    // Only reject concurrent session if the previous one is still active.
+    if (g_client.ref() && g_client.ref()->IsConnected()) {
+      PERFETTO_LOG("Rejecting concurrent profiling initialization.");
+      return true;  // success as we're in a valid state
+    }
+    old_client = g_client.ref();
+    g_client.ref().reset();
+
+    // The dispatch table never changes, so let the custom allocator retain the
+    // function pointers directly.
+    UnhookedAllocator<perfetto::profiling::Client> unhooked_allocator(
+        malloc_dispatch->malloc, malloc_dispatch->free);
   }
 
-  // The dispatch table never changes, so let the custom allocator retain the
-  // function pointers directly.
-  UnhookedAllocator<perfetto::profiling::Client> unhooked_allocator(
-      malloc_dispatch->malloc, malloc_dispatch->free);
+  old_client.reset();
 
+  // These factory functions use heap objects, so we need to run them without
+  // the spinlock held.
   std::shared_ptr<perfetto::profiling::Client> client =
       ShouldForkPrivateDaemon()
           ? CreateClientAndPrivateDaemon(unhooked_allocator)
@@ -322,8 +337,13 @@ bool HEAPPROFD_ADD_PREFIX(_initialize)(const MallocDispatch* malloc_dispatch,
     return false;
   }
   PERFETTO_DLOG("Client initialized.");
-
-  g_client.ref() = std::move(client);
+  {
+    ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Blocking);
+    // This cannot have been set in the meantime. There are never two concurrent
+    // calls to this function, as Bionic uses atomics to guard against that.
+    PERFETTO_DCHECK(g_client.ref() == nullptr);
+    g_client.ref() = std::move(client);
+  }
   return true;
 }
 
