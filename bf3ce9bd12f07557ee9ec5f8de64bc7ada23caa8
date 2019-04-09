@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3452d463_b4a8501b",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-09T16:52:33Z",
+      "side": 1,
+      "message": "as mentioned offline, dropping through here puts us in a scenario we didn\u0027t have to handle before - constructing a new client while the hooks are patched in. And with the current state of the implementation, this might deadlock due to std::string allocations.\n\nSo while we could make it work, _initialize seems to be an inconvenient place to prod the client (but might be the only place we have).\n\nFor completeness, reminder (to myself) that we cannot unpatch hooks while inside _initialize due to bionic\u0027s mutual-exclusion atomic flag.\n\nLet\u0027s think about this a bit more.",
+      "range": {
+        "startLine": 306,
+        "startChar": 21,
+        "endLine": 306,
+        "endChar": 53
+      },
+      "revId": "bf3ce9bd12f07557ee9ec5f8de64bc7ada23caa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
