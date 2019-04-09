@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24d58ddb_ef86aaf3",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-09T17:15:21Z",
+      "side": 1,
+      "message": "This doesn\u0027t work so the test still fails: https://sponge.corp.google.com/target?showTestCases\u003dFAILURE\u0026showTestCases\u003d\u0026id\u003d610be786-9acc-4fc0-ba9a-4a6728aa8a6e\u0026searchFor\u003d\u0026show\u003dFAILED\u0026tab\u003dTest+Cases\u0026target\u003dperfetto_integrationtests\u0026view\u003dFLAT\u0026sortMethodsBy\u003dSTATUS\u0026showRuns\u003dSHOW_ALL_RUNS\n\nPrimiano is there a way to reset dropbox state? so that this doesn\u0027t happen?",
+      "range": {
+        "startLine": 815,
+        "startChar": 0,
+        "endLine": 815,
+        "endChar": 54
+      },
+      "revId": "4c8f7e10086806ab2fffbf63d4dd8d00b1dd7a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
