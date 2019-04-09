@@ -22,6 +22,30 @@
       "revId": "bf3ce9bd12f07557ee9ec5f8de64bc7ada23caa8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bc204e1_873dfbfc",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-09T18:55:28Z",
+      "side": 1,
+      "message": "Yes, that is true.\n\nBut I think the problems when constructing a new client are orthogonal to that. We cannot rely on the mallopt to actually uninstall the hooks as it is currently constructed.\n\nI changed this code to run the factory function without the lock held, and also destruct the old client without the locks.",
+      "parentUuid": "3452d463_b4a8501b",
+      "range": {
+        "startLine": 306,
+        "startChar": 21,
+        "endLine": 306,
+        "endChar": 53
+      },
+      "revId": "bf3ce9bd12f07557ee9ec5f8de64bc7ada23caa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
