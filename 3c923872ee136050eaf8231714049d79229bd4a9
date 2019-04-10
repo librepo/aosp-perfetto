@@ -772,6 +772,30 @@
     },
     {
       "key": {
+        "uuid": "dad96de1_aef31ced",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-10T02:37:43Z",
+      "side": 1,
+      "message": "I ended up doing your suggestion and only skipping the uploading to dropbox. However note that this means that in some cases a empty file is created and is left on the device. This seems sub-optimal but perhaps its okay since the user knows they requested that file?\n\nLet me know if your opinion changes and I\u0027ll send a follow up CL.",
+      "parentUuid": "af7c34f3_88470298",
+      "range": {
+        "startLine": 615,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 3
+      },
+      "revId": "3c923872ee136050eaf8231714049d79229bd4a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d03db0f2_cf000a55",
         "filename": "src/perfetto_cmd/platform_task_runner.h",
         "patchSetId": 4

@@ -305,6 +305,30 @@
       "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fa29654_a798ae4e",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-10T02:37:43Z",
+      "side": 1,
+      "message": "I\u0027m assuming this is fine. Primiano let me know if that isn\u0027t the case and I\u0027ll send a follow up CL.",
+      "parentUuid": "babaa645_53acce98",
+      "range": {
+        "startLine": 627,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 27
+      },
+      "revId": "13dd40d6cad304deb4efe41259ded0dfad8d2c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
