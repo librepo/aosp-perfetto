@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "d6adef3d_11d7bfdf",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-10T16:40:01Z",
+      "side": 1,
+      "message": "We will add the underlying stat later (especially if we continue on overflow), and that one will go to the stats.\n\nAt this point, this is important to know how to interpret the disconnected field, that is, whether it was because of an error (the buffer overrun), or voluntary. This is also what the comment documents. I think this is closer to \"rejected_concurrent\" than it is to \"number of unwinds\", so I prefer this to be here.",
+      "parentUuid": "d328c272_2eaf44ce",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0b029a8_256e4b7c",
         "filename": "src/profiling/memory/unwinding.cc",
         "patchSetId": 3
@@ -188,6 +212,30 @@
       "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a5bf5cd_71e0f318",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-10T16:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95e5d4df_c4fe50f3",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 0
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
