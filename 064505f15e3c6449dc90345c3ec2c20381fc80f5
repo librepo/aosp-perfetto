@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78418735_38c09ec4",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-10T23:58:39Z",
+      "side": 1,
+      "message": "if you do this here, the open_out_file\u003dfalse logic above won\u0027t work.\nShouldn\u0027t this be on line 456?",
+      "revId": "064505f15e3c6449dc90345c3ec2c20381fc80f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
