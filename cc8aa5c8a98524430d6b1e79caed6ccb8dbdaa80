@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2191b0b_01221113",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-10T16:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2173ed87_94ec3dff",
+      "range": {
+        "startLine": 108,
+        "startChar": 65,
+        "endLine": 108,
+        "endChar": 75
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34f08089_237ebe39",
         "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e36fab8_90c507cc",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-10T16:01:29Z",
+      "side": 1,
+      "message": "I don\u0027t think so. This is not a stat but changes the interpretation of the profile in that it was  cut short.",
+      "parentUuid": "34f08089_237ebe39",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "502e4f2a_04eeb7d4",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-10T16:01:29Z",
+      "side": 1,
+      "message": "If we StopDataSource, the other end (% races we don\u0027t care about) won\u0027t have a buffer overrun, as it disconnects immediately after one.",
+      "parentUuid": "e0b029a8_256e4b7c",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 0
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cedfe33_d5829080",
         "filename": "src/profiling/memory/unwinding.cc",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "275949f6_4d9b7d3f",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-10T16:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cedfe33_d5829080",
+      "range": {
+        "startLine": 263,
+        "startChar": 53,
+        "endLine": 263,
+        "endChar": 62
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "453f2773_50012202",
         "filename": "src/profiling/memory/unwinding.h",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e54c7df_dee78684",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-10T16:01:29Z",
+      "side": 1,
+      "message": "Yes, once the TODO in OnDisconnect is addressed.",
+      "parentUuid": "453f2773_50012202",
+      "range": {
+        "startLine": 141,
+        "startChar": 40,
+        "endLine": 141,
+        "endChar": 69
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
