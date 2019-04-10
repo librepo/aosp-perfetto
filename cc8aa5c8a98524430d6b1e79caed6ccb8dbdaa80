@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2173ed87_94ec3dff",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-10T15:49:43Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 108,
+        "startChar": 65,
+        "endLine": 108,
+        "endChar": 75
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f08089_237ebe39",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-10T15:49:43Z",
+      "side": 1,
+      "message": "does it not make more sense for this to be in ProcessStats?",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0b029a8_256e4b7c",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-10T15:49:43Z",
+      "side": 1,
+      "message": "This only handles the case when the client disconnects before the session ends, no? What about the case when we\u0027re going through StopDataSource?",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 0
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cedfe33_d5829080",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-10T15:49:43Z",
+      "side": 1,
+      "message": "nit: misleading move of a POD.",
+      "range": {
+        "startLine": 263,
+        "startChar": 53,
+        "endLine": 263,
+        "endChar": 62
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "453f2773_50012202",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-10T15:49:43Z",
+      "side": 1,
+      "message": "is the type the full SharedRingBuffer::Stats in preparation for including more of the ring stats in the heap output?",
+      "range": {
+        "startLine": 141,
+        "startChar": 40,
+        "endLine": 141,
+        "endChar": 69
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
