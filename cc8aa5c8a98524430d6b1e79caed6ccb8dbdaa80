@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d328c272_2eaf44ce",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-10T16:28:01Z",
+      "side": 1,
+      "message": "I disagree, it\u0027s a counter/stat underneath, there\u0027s just a simplifying assumption made by the producer (that only zero-vs-not matters). Personally, I\u0027d put the optional metadata in the ProcessStats by default, unless it obviously doesn\u0027t fit. Otherwise it pollutes this outer proto. \n\nUp to you.",
+      "parentUuid": "9e36fab8_90c507cc",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0b029a8_256e4b7c",
         "filename": "src/profiling/memory/unwinding.cc",
         "patchSetId": 3
@@ -140,6 +164,30 @@
       "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95e5d4df_c4fe50f3",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-10T16:28:01Z",
+      "side": 1,
+      "message": "That\u0027s a very specific assumption (on the protocol) that isn\u0027t obvious when reading this implementation fragment, please comment appropriately.",
+      "parentUuid": "502e4f2a_04eeb7d4",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 0
+      },
+      "revId": "cc8aa5c8a98524430d6b1e79caed6ccb8dbdaa80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
