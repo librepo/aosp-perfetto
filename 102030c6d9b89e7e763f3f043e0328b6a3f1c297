@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1878f5ac_67d2f0bd",
+        "filename": "tools/dump_ftrace_stats/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-11T13:10:45Z",
+      "side": 1,
+      "message": "optional: could be nice to have a comment with the short description (in particular, where the data goes), could copypaste the cl\u0027s description:\n\"This dumps the ftrace stats into trace marker every 500ms. This is useful for debugging overruns over time.\"",
+      "revId": "102030c6d9b89e7e763f3f043e0328b6a3f1c297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
