@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a6f4a67_9e7a6859",
+        "filename": "tools/busy_threads/busy_threads.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-11T14:34:29Z",
+      "side": 1,
+      "message": "Should SleepMicroseconds be changed to just do thread::yield when sleep_us \u003d\u003d 0?",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "6ab448bf9720a2ebdd9bc9e59f105bc2b7708956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
