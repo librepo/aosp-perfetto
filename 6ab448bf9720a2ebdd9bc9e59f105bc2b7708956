@@ -22,6 +22,30 @@
       "revId": "6ab448bf9720a2ebdd9bc9e59f105bc2b7708956",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d74ff4d1_60f21fc2",
+        "filename": "tools/busy_threads/busy_threads.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-11T14:56:03Z",
+      "side": 1,
+      "message": "Depends on what we want out of 100% duty cycle. I interpreted it as a request for the threads to be purely busy-waiting without yields. But yield is fine as well. Added back.",
+      "parentUuid": "5a6f4a67_9e7a6859",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "6ab448bf9720a2ebdd9bc9e59f105bc2b7708956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
