@@ -81,6 +81,30 @@
       "revId": "52ef31c5996cfbf2248658622276ad768000a35d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4bd3c35_4da27c1f",
+        "filename": "perfetto.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-11T00:15:55Z",
+      "side": 1,
+      "message": "I think you can clear it by doning setprop prop \"\" [1]\n\nIn which case shouldn\u0027t we do:\n\non property:persist.device_config.global_settings.sys_traced\u003d2\n  setprop persist.traced.enable \"\"\n  \n\n[1] https://cs/search/?q\u003df:%5C.rc+setprop%5Cs%2B.*%5Cs%2B%5C%22%5C%22+package:%5Eandroid$\u0026type\u003dcs",
+      "parentUuid": "3243f3c4_fe7c5fc2",
+      "range": {
+        "startLine": 41,
+        "startChar": 61,
+        "endLine": 41,
+        "endChar": 62
+      },
+      "revId": "52ef31c5996cfbf2248658622276ad768000a35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
