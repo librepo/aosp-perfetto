@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "2b708823_d222bed6",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-11T22:09:53Z",
+      "side": 1,
+      "message": "Addendum: would also be nice to document that ShutdownLazy is no longer the only place where the Client\u0027s destruction can be initiated (for maintainability).",
+      "parentUuid": "14aaefa4_9bd760c9",
+      "range": {
+        "startLine": 297,
+        "startChar": 26,
+        "endLine": 297,
+        "endChar": 37
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d4c9cb1_4f7e7c6e",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 11
