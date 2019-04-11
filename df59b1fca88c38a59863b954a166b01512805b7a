@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "be2222bf_54ca5f4b",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-11T22:01:42Z",
+      "side": 1,
+      "message": "Please move this into the only caller (i.e. CreateAndHandshake). This constructor shouldn\u0027t have any logic of its own.",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 27
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae1221f_920767f8",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-11T22:01:42Z",
+      "side": 1,
+      "message": "Two separate points:\n* FlushFreesLocked wasn\u0027t changed, so the two now have inconsistent behaviour.\n* Not feeling strongly, but maybe we should just return false if the transmit buffer is full, I can\u0027t really imagine a situation where we overflow the ctrl socket without overflowing the shmem buffer. OTOH giving up only on the control socket send is also reasonable.",
+      "range": {
+        "startLine": 278,
+        "startChar": 57,
+        "endLine": 279,
+        "endChar": 26
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01188678_97267c43",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-11T22:01:42Z",
+      "side": 1,
+      "message": "imo this is two changes in one - poking the client in init \u0026 making the socket nonblocking after the initial setup. The latter also affects the what we do on a full socket buffer, so the change should be called out in the description.\n\nI\u0027d also say that it\u0027s worth documenting that the socket must be blocking when passed into CreateAndHandshake, but is then made non-blocking. I don\u0027t think it\u0027s obvious that the Client changes the blocking mode of the socket.",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 27
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14aaefa4_9bd760c9",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-11T22:01:42Z",
+      "side": 1,
+      "message": "Having thought about this a bit more:\n* I agree that we don\u0027t really have a good reason to rely on hook unpatching for correctness.\n* Relinquishing the spinlock while constructing the client SGTM.\n\n* We need to make a consistent call on whether we\u0027re banning heap state in Client or not. Atm it\u0027s fine to destruct the last client shared_ptr (so ctrl block \u0026 the client itself) even while holding the spinlock. So the comment \u0026 code in this cl stand out, as it\u0027s now the only place in the code that explicitly attempts to destroy things out of the spinlock.\n\nTangents:\n* So WDYT, do we have a good reason to get rid of heap usage (e.g. the std::string) during client construction? The string manipulation would become more unwieldy, and I no longer see good reasons for avoding the heap there after this change.\n* I no longer care about retrying-vs-not on unpatching failures. Should ~never happen anyway.",
+      "range": {
+        "startLine": 297,
+        "startChar": 26,
+        "endLine": 297,
+        "endChar": 37
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d4c9cb1_4f7e7c6e",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 11
@@ -22,6 +114,30 @@
       "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fbbaea3_870aa309",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-11T22:01:42Z",
+      "side": 1,
+      "message": "resolving",
+      "parentUuid": "3d4c9cb1_4f7e7c6e",
+      "range": {
+        "startLine": 307,
+        "startChar": 5,
+        "endLine": 307,
+        "endChar": 71
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
