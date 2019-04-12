@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4e73914_d9584592",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-12T17:59:01Z",
+      "side": 1,
+      "message": "kUnwindsPerTask or kUnwindTaskBatchSize? I think it\u0027d make the use of this for sizing the control socket\u0027s receive buffer more clear (otherwise \"char recv_buf[kUnwindChunkSize]\" looks like it\u0027ll hold the chunk itself).",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "ea2376701e9c1e7f931234604486af5bcc5146b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f344120_447185bc",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-12T17:59:01Z",
+      "side": 1,
+      "message": "nit: naming\u0027s weird since the call chain is OnDataAvailable-\u003eHandleBufferChunk-\u003eHandleBuffer. Looking at the names alone, I\u0027d expect HandleBuffer to be calling HandleBufferChunk.\n\nMaybe HandleBuffer is could have a better name, given that it handles one message from the ring buffer (while the name could also imply that it handles the full buffer).",
+      "range": {
+        "startLine": 181,
+        "startChar": 7,
+        "endLine": 181,
+        "endChar": 24
+      },
+      "revId": "ea2376701e9c1e7f931234604486af5bcc5146b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
