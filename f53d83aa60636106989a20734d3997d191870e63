@@ -22,6 +22,30 @@
       "revId": "f53d83aa60636106989a20734d3997d191870e63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b854a48_d3db8bc0",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-12T19:10:41Z",
+      "side": 0,
+      "message": "moved into the header (more sense to document threading at the class-level comment imo).",
+      "parentUuid": "5484c89a_7a6d2da8",
+      "range": {
+        "startLine": 100,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 51
+      },
+      "revId": "f53d83aa60636106989a20734d3997d191870e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
