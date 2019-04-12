@@ -286,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "9e86f84c_f6545a13",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-12T18:42:17Z",
+      "side": 1,
+      "message": "I meant that the state in the cl at the time of punt is imo the wrong way around (it\u0027s doing what the rest of the code doesn\u0027t assume at the time of writing).",
+      "parentUuid": "9d199868_599456af",
+      "range": {
+        "startLine": 297,
+        "startChar": 26,
+        "endLine": 297,
+        "endChar": 37
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d4c9cb1_4f7e7c6e",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 11
