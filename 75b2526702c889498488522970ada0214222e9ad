@@ -46,6 +46,30 @@
       "revId": "75b2526702c889498488522970ada0214222e9ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a9eedd1_cc587aad",
+        "filename": "src/profiling/memory/system_property.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-12T17:20:36Z",
+      "side": 1,
+      "message": "I think it\u0027s a communication channel between heapprofd and the client, so it isn\u0027t that misplaced there.\n\nNo strong opinions on this though.",
+      "parentUuid": "0b733048_0f3396f7",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 61
+      },
+      "revId": "75b2526702c889498488522970ada0214222e9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
