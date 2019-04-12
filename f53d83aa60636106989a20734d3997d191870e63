@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6c5ee4f_73a62ed7",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-12T15:56:26Z",
+      "side": 1,
+      "message": "Remove this. Say\n\n\"Unpatching fails if there …\"",
+      "range": {
+        "startLine": 314,
+        "startChar": 40,
+        "endLine": 314,
+        "endChar": 51
+      },
+      "revId": "f53d83aa60636106989a20734d3997d191870e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
