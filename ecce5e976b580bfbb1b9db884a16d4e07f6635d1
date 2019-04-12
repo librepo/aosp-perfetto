@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "791b76d4_e41de304",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-12T18:09:06Z",
+      "side": 1,
+      "message": "nit: UnixSocketRaw::Receive already retries on EINTR internally.",
+      "range": {
+        "startLine": 318,
+        "startChar": 21,
+        "endLine": 318,
+        "endChar": 34
+      },
+      "revId": "ecce5e976b580bfbb1b9db884a16d4e07f6635d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

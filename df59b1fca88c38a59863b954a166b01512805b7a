@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c3aaf2dc_84f29f38",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-12T18:09:06Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "ad4f3132_1f16e874",
+      "range": {
+        "startLine": 278,
+        "startChar": 57,
+        "endLine": 279,
+        "endChar": 26
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01188678_97267c43",
         "filename": "src/profiling/memory/client.h",
         "patchSetId": 11
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "Punting the call on heap allocations from this CL.",
       "parentUuid": "2b708823_d222bed6",
+      "range": {
+        "startLine": 297,
+        "startChar": 26,
+        "endLine": 297,
+        "endChar": 37
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2edc8f8_f5825d47",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-12T18:09:06Z",
+      "side": 1,
+      "message": "meh, fine",
+      "parentUuid": "7263ba08_5cd6c88c",
       "range": {
         "startLine": 297,
         "startChar": 26,
