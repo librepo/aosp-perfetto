@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "94589748_6d5978b5",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-12T17:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be2222bf_54ca5f4b",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 27
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ae1221f_920767f8",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ad4f3132_1f16e874",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-12T17:58:23Z",
+      "side": 1,
+      "message": "Factored out a function to send the byte on the control socket.",
+      "parentUuid": "7ae1221f_920767f8",
+      "range": {
+        "startLine": 278,
+        "startChar": 57,
+        "endLine": 279,
+        "endChar": 26
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01188678_97267c43",
         "filename": "src/profiling/memory/client.h",
         "patchSetId": 11
@@ -68,6 +116,30 @@
       "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b4eab7d_c9430e0d",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-12T17:58:23Z",
+      "side": 1,
+      "message": "Added DCHECK for the preconditions.",
+      "parentUuid": "01188678_97267c43",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 27
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -115,6 +187,30 @@
       "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7263ba08_5cd6c88c",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-12T17:58:23Z",
+      "side": 1,
+      "message": "Punting the call on heap allocations from this CL.",
+      "parentUuid": "2b708823_d222bed6",
+      "range": {
+        "startLine": 297,
+        "startChar": 26,
+        "endLine": 297,
+        "endChar": 37
+      },
+      "revId": "df59b1fca88c38a59863b954a166b01512805b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
