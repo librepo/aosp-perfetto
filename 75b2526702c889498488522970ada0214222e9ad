@@ -22,6 +22,30 @@
       "revId": "75b2526702c889498488522970ada0214222e9ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b733048_0f3396f7",
+        "filename": "src/profiling/memory/system_property.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-12T17:18:02Z",
+      "side": 1,
+      "message": "it doesn\u0027t belong there tbh, I\u0027d rather copypaste under the assumption that we\u0027ll never change it (and that it\u0027ll be fine even if we forget).",
+      "parentUuid": "bd09fa40_a873d4bd",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 61
+      },
+      "revId": "75b2526702c889498488522970ada0214222e9ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
