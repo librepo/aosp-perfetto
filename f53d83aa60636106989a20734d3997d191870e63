@@ -22,6 +22,30 @@
       "revId": "f53d83aa60636106989a20734d3997d191870e63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00997004_9b83d469",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-12T18:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c5ee4f_73a62ed7",
+      "range": {
+        "startLine": 314,
+        "startChar": 40,
+        "endLine": 314,
+        "endChar": 51
+      },
+      "revId": "f53d83aa60636106989a20734d3997d191870e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
