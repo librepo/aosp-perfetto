@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3965c0e_f51f0a2e",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-04-12T18:26:20Z",
+      "side": 1,
+      "message": "nit: This check isn\u0027t really necessary if there are triggers in the config.",
+      "range": {
+        "startLine": 450,
+        "startChar": 7,
+        "endLine": 450,
+        "endChar": 22
+      },
+      "revId": "7cd6f54b2c7a017e0cb16add0e8bc1e1a1180b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b1351be_e5237416",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-04-12T18:26:20Z",
+      "side": 1,
+      "message": "As a precaution we could clear trace_config_ here so we don\u0027t end up accidentally using some other parts of it in the future.",
+      "range": {
+        "startLine": 464,
+        "startChar": 4,
+        "endLine": 464,
+        "endChar": 5
+      },
+      "revId": "7cd6f54b2c7a017e0cb16add0e8bc1e1a1180b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
