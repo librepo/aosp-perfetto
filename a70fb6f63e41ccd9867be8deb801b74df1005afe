@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c748c69e_6c1e21b5",
+        "filename": "docs/heapprofd.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-12T18:49:44Z",
+      "side": 1,
+      "message": "one more technicality that\u0027s worth noting (not sure if here) is that allocations bigger than the sampling interval are recorded as-is.",
+      "revId": "a70fb6f63e41ccd9867be8deb801b74df1005afe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
