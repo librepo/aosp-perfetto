@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "814c3a63_48d84c0e",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-12T16:00:45Z",
+      "side": 1,
+      "message": "As below.",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 16
+      },
+      "revId": "bae239a3b3457f266de1734c180382efc656d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c94212_c18574a0",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-12T16:00:45Z",
+      "side": 1,
+      "message": "PLOG so we know which part failed?",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 14
+      },
+      "revId": "bae239a3b3457f266de1734c180382efc656d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6b032fb_c76fedc1",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-12T16:00:45Z",
+      "side": 1,
+      "message": "At least PLOG at error?",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 13
+      },
+      "revId": "bae239a3b3457f266de1734c180382efc656d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6e487d0_5d406454",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-12T16:00:45Z",
+      "side": 1,
+      "message": "nit: heapprofd client initialized, as this shows up as log tag perfetto.",
+      "range": {
+        "startLine": 363,
+        "startChar": 16,
+        "endLine": 363,
+        "endChar": 22
+      },
+      "revId": "bae239a3b3457f266de1734c180382efc656d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
