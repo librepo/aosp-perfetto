@@ -16,6 +16,24 @@
       "revId": "064505f15e3c6449dc90345c3ec2c20381fc80f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c572673_3ae5faec",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-12T16:00:50Z",
+      "side": 1,
+      "message": "You are correct. Good catch. I\u0027ve added a test to catch this and also fixed it.",
+      "parentUuid": "78418735_38c09ec4",
+      "revId": "064505f15e3c6449dc90345c3ec2c20381fc80f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
