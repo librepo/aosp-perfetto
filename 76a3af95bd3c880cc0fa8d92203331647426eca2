@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85b670f1_ae131b65",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-15T19:04:03Z",
+      "side": 1,
+      "message": "can we have a different source set to minimize binary size. Most of perfetto_cmd is actually unneeded for this",
+      "range": {
+        "startLine": 226,
+        "startChar": 11,
+        "endLine": 226,
+        "endChar": 23
+      },
+      "revId": "76a3af95bd3c880cc0fa8d92203331647426eca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6db9351_705151be",
+        "filename": "src/perfetto_cmd/trigger_perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-15T19:04:03Z",
+      "side": 1,
+      "message": "can this just be unnamed args, e.g.: trigger_perfetto foo bar, without --trigger?",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 70
+      },
+      "revId": "76a3af95bd3c880cc0fa8d92203331647426eca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d56ce87_ad7e04ae",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-15T19:04:03Z",
+      "side": 1,
+      "message": "leftover?",
+      "range": {
+        "startLine": 337,
+        "startChar": 4,
+        "endLine": 337,
+        "endChar": 17
+      },
+      "revId": "76a3af95bd3c880cc0fa8d92203331647426eca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
