@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a03ed43c_89ec41c2",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-15T18:59:17Z",
+      "side": 1,
+      "message": "deleting it first (+first)",
+      "range": {
+        "startLine": 699,
+        "startChar": 45,
+        "endLine": 699,
+        "endChar": 46
+      },
+      "revId": "3ab0220539dec2b7b4afd56bde3237b7ab87a59d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41084ff5_f2df416a",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-15T18:59:17Z",
+      "side": 1,
+      "message": "s/the/another/",
+      "range": {
+        "startLine": 699,
+        "startChar": 20,
+        "endLine": 699,
+        "endChar": 23
+      },
+      "revId": "3ab0220539dec2b7b4afd56bde3237b7ab87a59d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa65ecf_b87213d1",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-15T18:59:17Z",
+      "side": 1,
+      "message": "just return false, seems to do the right thing in the caller and is consistent with the dropbox failure above?",
+      "range": {
+        "startLine": 701,
+        "startChar": 0,
+        "endLine": 701,
+        "endChar": 12
+      },
+      "revId": "3ab0220539dec2b7b4afd56bde3237b7ab87a59d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
