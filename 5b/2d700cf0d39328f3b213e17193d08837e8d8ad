@@ -1,0 +1,9 @@
+Code-Review+2: Ryan Savitski <rsavitski@google.com>
+Autosubmit+1: Ryan Savitski <rsavitski@google.com>
+Presubmit-Ready+1: Ryan Savitski <rsavitski@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Submitted-by: Ryan Savitski <rsavitski@google.com>
+Submitted-at: Mon, 15 Apr 2019 17:08:39 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/944099
+Project: platform/external/perfetto
+Branch: refs/heads/master
