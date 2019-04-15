@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ece5cf5e_f4b0e6fb",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-15T08:06:45Z",
+      "side": 0,
+      "message": "I am bit confused, why removing this comment ?the override is still set on line 84",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 59
+      },
+      "revId": "e7d286efc8764138402b33c0f476025aded7c3fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

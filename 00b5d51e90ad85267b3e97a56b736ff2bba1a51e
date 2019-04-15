@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5766a417_fd722c98",
+        "filename": "tools/run_android_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-15T08:06:45Z",
+      "side": 1,
+      "message": "this might be problematic if the dir exists (i.e. if  running on P+). Doing so will not preserve the selinux labels.\nI think this should be something like\ntest -d \"%s\" || mkdir -p \"%s\"\n\nand then\nrm -rf \"%s/*\" (remove all files inside, but not the dir itself)",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "00b5d51e90ad85267b3e97a56b736ff2bba1a51e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
