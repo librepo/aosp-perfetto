@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5833938a_e579e487",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-15T19:19:23Z",
+      "side": 1,
+      "message": "Does this need a SELinux change to allow this binary to connect? Or is this covered in all apps SELinux domain?",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 78
+      },
+      "revId": "76a3af95bd3c880cc0fa8d92203331647426eca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85b670f1_ae131b65",
         "filename": "BUILD.gn",
         "patchSetId": 1
