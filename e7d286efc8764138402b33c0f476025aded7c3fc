@@ -22,6 +22,30 @@
       "revId": "e7d286efc8764138402b33c0f476025aded7c3fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb44479_f660e0ae",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-15T14:13:57Z",
+      "side": 0,
+      "message": "Originally I thought maybe I didn\u0027t need TMPDIR so I removed all references to it (patch set 1) however it is still needed for treehugger to pass. When I discovered that I decided to instead make the directory exist.\n\nHowever when readding the TMPDIR above I noticed that this comment was vestigial. It was left from when I set TMPDIR on the line below. I\u0027ll reword it so it actually makes sense. (Or I could just restore it if you prefer).",
+      "parentUuid": "ece5cf5e_f4b0e6fb",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 59
+      },
+      "revId": "e7d286efc8764138402b33c0f476025aded7c3fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

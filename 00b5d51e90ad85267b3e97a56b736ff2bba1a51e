@@ -22,6 +22,30 @@
       "revId": "00b5d51e90ad85267b3e97a56b736ff2bba1a51e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7fc6754_4dd4affd",
+        "filename": "tools/run_android_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-15T14:13:57Z",
+      "side": 1,
+      "message": "Done. Makes sense.\n\nCommand as now written:\n\n\u003e adb shell test -d \"/data/misc/perfetto-traces\" || mkdir -p \"/data/misc/perfetto-traces\"\n\u003e adb shell rm -rf \"/data/misc/perfetto-traces/*\";",
+      "parentUuid": "5766a417_fd722c98",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "00b5d51e90ad85267b3e97a56b736ff2bba1a51e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
