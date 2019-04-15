@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b975eff0_d7194119",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-15T19:38:25Z",
+      "side": 1,
+      "message": "no, this will be labelled as a default system_file (as opposite to /system/bin/perfetto which is special) and apps have already the ability to run that. Also this only uses the producer socket , which apps are already allowed to access.",
+      "parentUuid": "5833938a_e579e487",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 78
+      },
+      "revId": "76a3af95bd3c880cc0fa8d92203331647426eca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85b670f1_ae131b65",
         "filename": "BUILD.gn",
         "patchSetId": 1
