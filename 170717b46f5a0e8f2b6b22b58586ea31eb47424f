@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "816fdc2e_458f6292",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T19:17:07Z",
+      "side": 1,
+      "message": "also maybe __attribute__((noinline)) so it has its own stack frame and is easier to grep in crash reports?",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 26
+      },
+      "revId": "170717b46f5a0e8f2b6b22b58586ea31eb47424f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c379cd00_af6dbe83",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T19:17:07Z",
+      "side": 1,
+      "message": "didn\u0027t realize that Try tries spinning for 10ms before giving up. Anyhow too late to fix, just add a comment saying \"Fails if it cannot acquire the spinlock within 10ms\".\nAlso isn\u0027t 10ms a bit excessive? I can see cases where the system is hosed and you don\u0027t get cpu bandwidth for quite some time. I\u0027d put this in a loop and give up after a couple of seconds (or introduce a function to do the 10s count given that you\u0027ll need to repeat this below)",
+      "revId": "170717b46f5a0e8f2b6b22b58586ea31eb47424f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
