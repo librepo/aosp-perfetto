@@ -3256,6 +3256,7 @@ cc_binary {
   ],
   required: [
     "libperfetto_android_internal",
+    "trigger_perfetto",
   ],
 }
 
