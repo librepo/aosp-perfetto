@@ -15,6 +15,7 @@
 import * as m from 'mithril';
 
 import {assertTrue} from '../base/logging';
+import {updateTimeStamp} from './video_panel';
 
 import {
   debugNow,
@@ -129,6 +130,8 @@ export class RafScheduler {
     if (this.actionCallbacks.size !== 0 || force) {
       this.hasScheduledNextFrame = true;
       window.requestAnimationFrame(this.onAnimationFrame.bind(this));
+      
+      updateTimeStamp();
     }
   }
 

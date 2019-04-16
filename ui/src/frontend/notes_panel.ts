@@ -38,7 +38,7 @@ export class NotesPanel extends Panel {
   oncreate({dom}: m.CVnodeDOM) {
     dom.addEventListener('mousemove', (e: Event) => {
       this.hoveredX =
-        (e as MouseEvent).layerX - TRACK_SHELL_WIDTH - MOUSE_OFFSET;
+      (e as MouseEvent).layerX - TRACK_SHELL_WIDTH - MOUSE_OFFSET;
       globals.rafScheduler.scheduleRedraw();
     }, {passive: true});
     dom.addEventListener('mouseenter', (e: Event) => {
