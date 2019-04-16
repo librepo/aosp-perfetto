@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "206c4e6a_b689cd70",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T20:06:56Z",
+      "side": 1,
+      "message": "you need to add this to the required: section of \"perfetto\" in Android.bp or won\u0027t make it to the system image.",
+      "range": {
+        "startLine": 223,
+        "startChar": 14,
+        "endLine": 223,
+        "endChar": 30
+      },
+      "revId": "f7defb8e5a7ac6a5f85fbecf0c61697cdd219893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b8aae7c_0d658325",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T20:06:56Z",
+      "side": 1,
+      "message": "dupe",
+      "revId": "f7defb8e5a7ac6a5f85fbecf0c61697cdd219893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d91ef77_2314c37e",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T20:06:56Z",
+      "side": 1,
+      "message": "perfetto_trigger",
+      "range": {
+        "startLine": 437,
+        "startChar": 62,
+        "endLine": 437,
+        "endChar": 71
+      },
+      "revId": "f7defb8e5a7ac6a5f85fbecf0c61697cdd219893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37621cf4_3275bed9",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T20:06:56Z",
+      "side": 1,
+      "message": "FAIL() \u003c\u003c \"Unknown binary: %s\", argv0.c_str();",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 27
+      },
+      "revId": "f7defb8e5a7ac6a5f85fbecf0c61697cdd219893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
