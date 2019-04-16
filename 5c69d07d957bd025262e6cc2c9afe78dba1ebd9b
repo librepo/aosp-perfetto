@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ac3c2fe_610b016f",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T19:28:05Z",
+      "side": 1,
+      "message": "I think this is just OS_ANDROI not ANDROID_BUILD, system_properties.h is part of the NDK.\nThe underscore are aspirational! Originally was intended as an internal API, then we realized it was too late and the world was reflecting on that, so we gave up and made an official API.",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "5c69d07d957bd025262e6cc2c9afe78dba1ebd9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "037f735a_c0037021",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T19:28:05Z",
+      "side": 1,
+      "message": "since you are here maybe we should rename this to \"not storing into dropbox?\"",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "5c69d07d957bd025262e6cc2c9afe78dba1ebd9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7fc77fc_57017fab",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T19:28:05Z",
+      "side": 1,
+      "message": "why not inlining the call below?",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "5c69d07d957bd025262e6cc2c9afe78dba1ebd9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e1e0a6d_e6f3ce85",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T19:28:05Z",
+      "side": 1,
+      "message": "I\u0027d make this positive and say\ncan_trace_user_build must be explicitly set to true to trace on user builds",
+      "range": {
+        "startLine": 75,
+        "startChar": 30,
+        "endLine": 75,
+        "endChar": 73
+      },
+      "revId": "5c69d07d957bd025262e6cc2c9afe78dba1ebd9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
