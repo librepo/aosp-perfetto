@@ -39,6 +39,24 @@
       "revId": "170717b46f5a0e8f2b6b22b58586ea31eb47424f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b43d4468_8c5c51e4",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-16T20:20:04Z",
+      "side": 1,
+      "message": "I\u0027m now convinced the default timeout of ~10ms is too aggressive for this spinlock (the shmem one is less affected as it shouldn\u0027t normally be contended). Retracting patch for now. Thanks for highlighting this.",
+      "parentUuid": "c379cd00_af6dbe83",
+      "revId": "170717b46f5a0e8f2b6b22b58586ea31eb47424f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
