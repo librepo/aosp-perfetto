@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d54c048c_25be856a",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-16T17:12:42Z",
+      "side": 1,
+      "message": "Comment why this isn\u0027t PERFETTO_FATAL.",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 10
+      },
+      "revId": "8de744eacede7393e7c98a7335e6a7f340ce1cdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
