@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d6d2e58_846791b0",
+        "filename": "src/perfetto_cmd/trigger_perfetto.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-16T14:21:13Z",
+      "side": 1,
+      "message": "Doesn\u0027t this have to be a PlatformTaskRunner for android?",
+      "revId": "d3b5bd6bee27eb4a9d67e12b474cb055544d6ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83541ee9_93d33dca",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-04-16T14:21:13Z",
+      "side": 1,
+      "message": "This is also probably left over right?",
+      "range": {
+        "startLine": 950,
+        "startChar": 0,
+        "endLine": 950,
+        "endChar": 75
+      },
+      "revId": "d3b5bd6bee27eb4a9d67e12b474cb055544d6ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
