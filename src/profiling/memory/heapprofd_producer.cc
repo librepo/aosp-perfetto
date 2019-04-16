@@ -559,14 +559,17 @@ bool HeapprofdProducer::Dump(DataSourceInstanceID id,
   for (GlobalCallstackTrie::Node* node : dump_state.callstacks_to_dump) {
     // There need to be two separate loops over built_callstack because
     // protozero cannot interleave different messages.
-    auto built_callstack = callsites_.BuildCallstack(node);
+    auto built_callstack = callsites_.BuildInverseCallstack(node);
     for (const Interned<Frame>& frame : built_callstack)
       dump_state.WriteFrame(frame);
     ProfilePacket::Callstack* callstack =
         dump_state.current_profile_packet->add_callstacks();
     callstack->set_id(node->id());
-    for (const Interned<Frame>& frame : built_callstack)
+    for (auto frame_it = built_callstack.crbegin();
+         frame_it != built_callstack.crend(); ++frame_it) {
+      const Interned<Frame>& frame = *frame_it;
       callstack->add_frame_ids(frame.id());
+    }
   }
 
   dump_state.current_trace_packet->Finalize();

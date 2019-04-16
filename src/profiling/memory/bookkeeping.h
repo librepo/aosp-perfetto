@@ -177,7 +177,9 @@ class GlobalCallstackTrie {
   static void DecrementNode(Node* node);
   static void IncrementNode(Node* node);
 
-  std::vector<Interned<Frame>> BuildCallstack(const Node* node) const;
+  // Build a TOP DOWN list of frames for this callstack.
+  // Use reverse iterators on the result to get the bottom up callstack.
+  std::vector<Interned<Frame>> BuildInverseCallstack(const Node* node) const;
 
  private:
   Interned<Frame> InternCodeLocation(const FrameData& loc);
@@ -194,9 +196,7 @@ struct DumpState {
   DumpState(TraceWriter* tw, uint64_t* ni) : trace_writer(tw), next_index(ni) {
     last_written = trace_writer->written();
 
-    current_trace_packet = trace_writer->NewTracePacket();
-    current_profile_packet = current_trace_packet->set_profile_packet();
-    current_profile_packet->set_index((*next_index)++);
+    CreateNewTracePacket();
   }
 
   void WriteMap(const Interned<Mapping> map);
@@ -224,6 +224,10 @@ struct DumpState {
     last_written = trace_writer->written();
 
     current_trace_packet->Finalize();
+    CreateNewTracePacket();
+  }
+
+  void CreateNewTracePacket() {
     current_trace_packet = trace_writer->NewTracePacket();
     current_profile_packet = current_trace_packet->set_profile_packet();
     current_profile_packet->set_index((*next_index)++);

@@ -104,6 +104,10 @@ void DumpProfilePacket(std::vector<ProfilePacket>& packet_fragments,
     for (const ProfilePacket::Callstack& callstack : packet.callstacks()) {
       std::vector<uint64_t> frame_ids(
           static_cast<size_t>(callstack.frame_ids().size()));
+      // In profile.proto, the leaf is stored as the first element. We store
+      // callstacks bottom up.
+      //
+      // https://android.googlesource.com/platform/external/perfetto/+/master/protos/third_party/pprof/profile.proto#111.
       std::reverse_copy(callstack.frame_ids().cbegin(),
                         callstack.frame_ids().cend(), frame_ids.begin());
       callstack_lookup.emplace(callstack.id(), std::move(frame_ids));
