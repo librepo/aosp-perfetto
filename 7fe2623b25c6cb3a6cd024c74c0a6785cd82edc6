@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7708e4d7_ceb686f3",
+        "filename": "tools/load_tool",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T10:09:07Z",
+      "side": 1,
+      "message": "all our other scripts use just python (which is python2 on most distros and mac). Can we stick to python2?",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "7fe2623b25c6cb3a6cd024c74c0a6785cd82edc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b40fb61_636e67c7",
+        "filename": "tools/load_tool",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T10:09:07Z",
+      "side": 1,
+      "message": "nit single quotes",
+      "range": {
+        "startLine": 100,
+        "startChar": 56,
+        "endLine": 100,
+        "endChar": 57
+      },
+      "revId": "7fe2623b25c6cb3a6cd024c74c0a6785cd82edc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eae5b43_c5218961",
+        "filename": "tools/load_tool",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T10:09:07Z",
+      "side": 1,
+      "message": "For isolation would be nice to stop\u0026start traced and traced_probes, so any state doesn\u0027t leak.\n(I\u0027d do a stress test to check leaking state after the fact, in a separate CL and study. Something like, once we figure out a config that works, repeat the same for hundred times or so)",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 0
+      },
+      "revId": "7fe2623b25c6cb3a6cd024c74c0a6785cd82edc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b657355_5df2af8b",
+        "filename": "tools/load_tool",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-16T10:09:07Z",
+      "side": 1,
+      "message": "I\u0027d consider putting everything under /data/local/tmp/perfetto_load_test/ and rm -rf the directory every time, so you don\u0027t have to keep track of which files you push",
+      "range": {
+        "startLine": 265,
+        "startChar": 26,
+        "endLine": 265,
+        "endChar": 54
+      },
+      "revId": "7fe2623b25c6cb3a6cd024c74c0a6785cd82edc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
