@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "8bd07290_bab91f04",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-17T14:44:41Z",
+      "side": 1,
+      "message": "Discussed the final layout in person",
+      "parentUuid": "a2a8e9b7_11662f43",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 6
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3de57053_80f17ad7",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 4
@@ -177,6 +201,30 @@
       "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c233cec5_9f830795",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-17T14:44:41Z",
+      "side": 1,
+      "message": "Chatted in person, the actual selects will be in the files",
+      "parentUuid": "27c183f0_303119f2",
+      "range": {
+        "startLine": 332,
+        "startChar": 25,
+        "endLine": 332,
+        "endChar": 61
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
