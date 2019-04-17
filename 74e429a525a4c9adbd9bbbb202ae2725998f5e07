@@ -65,6 +65,29 @@
     },
     {
       "key": {
+        "uuid": "a2a8e9b7_11662f43",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-17T14:23:37Z",
+      "side": 1,
+      "message": "The plan is for all memory-related metrics to be here? Given there\u0027s a few more to port I fear this file will grow considerably - should it be named android_lmk.sql or something?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 6
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3de57053_80f17ad7",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 4
@@ -111,6 +134,52 @@
     },
     {
       "key": {
+        "uuid": "ba51e205_ba27f700",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-17T14:23:37Z",
+      "side": 1,
+      "message": "(Perhaps not for this CL)\nOne thing I really think we should support is comments. As metrics get more complicated, having a mechanism to document them will be important",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 37
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27c183f0_303119f2",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-17T14:23:37Z",
+      "side": 1,
+      "message": "(just to confirm) I assume the end state is that the SELECT queries will be in the .sql files?",
+      "range": {
+        "startLine": 332,
+        "startChar": 25,
+        "endLine": 332,
+        "endChar": 61
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd609c12_0673aa07",
         "filename": "tools/gen_merged_sql_metrics",
         "patchSetId": 4
@@ -127,6 +196,29 @@
         "startChar": 19,
         "endLine": 2,
         "endChar": 20
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d43ca294_dc543cd1",
+        "filename": "tools/gen_merged_sql_metrics",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-17T14:23:37Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 23
       },
       "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
