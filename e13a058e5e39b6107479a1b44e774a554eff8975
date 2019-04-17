@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a66d0ac_08db1f13",
+        "filename": "src/profiling/memory/shared_ring_buffer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-17T17:29:03Z",
+      "side": 1,
+      "message": "optional: could check that the write pointer is bumped correctly (to account for the size field of an otherwise empty write), but not insisting.",
+      "range": {
+        "startLine": 275,
+        "startChar": 2,
+        "endLine": 275,
+        "endChar": 31
+      },
+      "revId": "e13a058e5e39b6107479a1b44e774a554eff8975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
