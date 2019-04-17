@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "09768d5e_d9d75d3c",
+        "filename": "Android.bp.extras",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-17T14:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfaefb0f_a788bd6b",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 50
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1a3d81b_47b125ab",
         "filename": "BUILD",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ee03f637_93ed8aab",
+        "filename": "BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-17T14:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1a3d81b_47b125ab",
+      "range": {
+        "startLine": 735,
+        "startChar": 47,
+        "endLine": 735,
+        "endChar": 48
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "211932b9_e84908b2",
         "filename": "src/trace_processor/metrics/android/android_mem.sql",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "701a6c77_e7e268c5",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-17T14:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "211932b9_e84908b2",
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -135,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "3402f80a_86474827",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-17T14:58:55Z",
+      "side": 1,
+      "message": "Initially I thought yes but the problem is that base::StringSplitter works on character delimiters but I need string delimiters. We could probably retrofit StringSplitter to do this but I\u0027d prefer to do that in another CL.",
+      "parentUuid": "3de57053_80f17ad7",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 1
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35a9ab18_6bf675a0",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 4
@@ -158,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "6b64cd11_9f7d5a92",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-17T14:58:55Z",
+      "side": 1,
+      "message": "I guess that makes sense.",
+      "parentUuid": "35a9ab18_6bf675a0",
+      "range": {
+        "startLine": 314,
+        "startChar": 52,
+        "endLine": 314,
+        "endChar": 56
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba51e205_ba27f700",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 4
@@ -178,6 +292,30 @@
       "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca78df0_c4fcf9a4",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-17T14:58:55Z",
+      "side": 1,
+      "message": "Comments are implicitly supported I think. I\u0027ve added them now.",
+      "parentUuid": "ba51e205_ba27f700",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 37
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -251,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "a88517ac_83ab93c7",
+        "filename": "tools/gen_merged_sql_metrics",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-17T14:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd609c12_0673aa07",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d43ca294_dc543cd1",
         "filename": "tools/gen_merged_sql_metrics",
         "patchSetId": 4
@@ -271,6 +433,30 @@
       "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eba5fe6f_6c40053b",
+        "filename": "tools/gen_merged_sql_metrics",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-17T14:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d43ca294_dc543cd1",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "74e429a525a4c9adbd9bbbb202ae2725998f5e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
