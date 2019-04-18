@@ -28,7 +28,7 @@ namespace profiling {
 namespace {
 
 class NopDelegate : public UnwindingWorker::Delegate {
-  void PostAllocRecord(AllocRecord) override {}
+  void PostAllocRecords(std::vector<AllocRecord>) override {}
   void PostFreeRecord(FreeRecord) override {}
   void PostSocketDisconnected(DataSourceInstanceID,
                               pid_t,
@@ -40,12 +40,14 @@ int FuzzUnwinding(const uint8_t* data, size_t size) {
 
   pid_t self_pid = getpid();
   DataSourceInstanceID id = 0;
+  std::vector<AllocRecord> records;
   UnwindingMetadata metadata(self_pid,
                              base::OpenFile("/proc/self/maps", O_RDONLY),
                              base::OpenFile("/proc/self/mem", O_RDONLY));
 
   NopDelegate nop_delegate;
-  UnwindingWorker::HandleBuffer(buf, &metadata, id, self_pid, &nop_delegate);
+  UnwindingWorker::HandleBuffer(buf, &metadata, id, self_pid, &nop_delegate,
+                                &records);
   return 0;
 }
 
