@@ -121,12 +121,13 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   void DumpAll();
 
   // UnwindingWorker::Delegate impl:
-  void PostAllocRecord(AllocRecord) override;
+  void PostAllocRecords(std::vector<AllocRecord>) override;
   void PostFreeRecord(FreeRecord) override;
   void PostSocketDisconnected(DataSourceInstanceID,
                               pid_t,
                               SharedRingBuffer::Stats) override;
 
+  void HandleAllocRecords(std::vector<AllocRecord>);
   void HandleAllocRecord(AllocRecord);
   void HandleFreeRecord(FreeRecord);
   void HandleSocketDisconnected(DataSourceInstanceID,
