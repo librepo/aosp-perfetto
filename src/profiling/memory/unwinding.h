@@ -134,7 +134,7 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
  public:
   class Delegate {
    public:
-    virtual void PostAllocRecord(AllocRecord) = 0;
+    virtual void PostAllocRecords(std::vector<AllocRecord>) = 0;
     virtual void PostFreeRecord(FreeRecord) = 0;
     virtual void PostSocketDisconnected(DataSourceInstanceID,
                                         pid_t pid,
@@ -172,7 +172,8 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
                            UnwindingMetadata* unwinding_metadata,
                            DataSourceInstanceID data_source_instance_id,
                            pid_t peer_pid,
-                           Delegate* delegate);
+                           Delegate* delegate,
+                           std::vector<AllocRecord>* alloc_recs);
 
  private:
   void HandleHandoffSocket(HandoffData data);
@@ -185,6 +186,7 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
     std::unique_ptr<base::UnixSocket> sock;
     UnwindingMetadata metadata;
     SharedRingBuffer shmem;
+    bool has_task_scheduled;
   };
 
   // Task runner with a dedicated thread. Keep at the start of the data member

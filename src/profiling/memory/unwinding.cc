@@ -283,7 +283,18 @@ void UnwindingWorker::OnDataAvailable(base::UnixSocket* self) {
   // Drain buffer to clear the notification.
   char recv_buf[kUnwindBatchSize];
   self->Receive(recv_buf, sizeof(recv_buf));
-  HandleUnwindBatch(self->peer_pid());
+
+  auto it = client_data_.find(self->peer_pid());
+  if (it == client_data_.end()) {
+    // This can happen if the client disconnected before the buffer was fully
+    // handled.
+    PERFETTO_DLOG("Unexpected data.");
+    return;
+  }
+
+  ClientData& client_data = it->second;
+  if (!client_data.has_task_scheduled)
+    HandleUnwindBatch(self->peer_pid());
 }
 
 void UnwindingWorker::HandleUnwindBatch(pid_t peer_pid) {
@@ -299,6 +310,9 @@ void UnwindingWorker::HandleUnwindBatch(pid_t peer_pid) {
   SharedRingBuffer& shmem = client_data.shmem;
   SharedRingBuffer::Buffer buf;
 
+  std::vector<AllocRecord> alloc_recs;
+  alloc_recs.reserve(kUnwindBatchSize);
+
   size_t i;
   for (i = 0; i < kUnwindBatchSize; ++i) {
     // TODO(fmayer): Allow spinlock acquisition to fail and repost Task if it
@@ -308,13 +322,19 @@ void UnwindingWorker::HandleUnwindBatch(pid_t peer_pid) {
       break;
     HandleBuffer(buf, &client_data.metadata,
                  client_data.data_source_instance_id,
-                 client_data.sock->peer_pid(), delegate_);
+                 client_data.sock->peer_pid(), delegate_, &alloc_recs);
     shmem.EndRead(std::move(buf));
   }
 
+  if (!alloc_recs.empty())
+    delegate_->PostAllocRecords(std::move(alloc_recs));
+
   if (i == kUnwindBatchSize) {
+    client_data.has_task_scheduled = true;
     thread_task_runner_.get()->PostTask(
         [this, peer_pid] { HandleUnwindBatch(peer_pid); });
+  } else {
+    client_data.has_task_scheduled = false;
   }
 }
 
@@ -323,7 +343,8 @@ void UnwindingWorker::HandleBuffer(const SharedRingBuffer::Buffer& buf,
                                    UnwindingMetadata* unwinding_metadata,
                                    DataSourceInstanceID data_source_instance_id,
                                    pid_t peer_pid,
-                                   Delegate* delegate) {
+                                   Delegate* delegate,
+                                   std::vector<AllocRecord>* alloc_recs) {
   WireMessage msg;
   // TODO(fmayer): standardise on char* or uint8_t*.
   // char* has stronger guarantees regarding aliasing.
@@ -342,7 +363,7 @@ void UnwindingWorker::HandleBuffer(const SharedRingBuffer::Buffer& buf,
     DoUnwind(&msg, unwinding_metadata, &rec);
     rec.unwinding_time_us = static_cast<uint64_t>(
         ((base::GetWallTimeNs() / 1000) - start_time_us).count());
-    delegate->PostAllocRecord(std::move(rec));
+    alloc_recs->emplace_back(std::move(rec));
   } else if (msg.record_type == RecordType::Free) {
     FreeRecord rec;
     rec.pid = peer_pid;
@@ -378,8 +399,11 @@ void UnwindingWorker::HandleHandoffSocket(HandoffData handoff_data) {
                              std::move(handoff_data.fds[kHandshakeMaps]),
                              std::move(handoff_data.fds[kHandshakeMem]));
   ClientData client_data{
-      handoff_data.data_source_instance_id, std::move(sock),
-      std::move(metadata), std::move(handoff_data.shmem),
+      handoff_data.data_source_instance_id,
+      std::move(sock),
+      std::move(metadata),
+      std::move(handoff_data.shmem),
+      false,
   };
   client_data_.emplace(peer_pid, std::move(client_data));
 }

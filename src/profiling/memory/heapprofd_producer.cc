@@ -747,13 +747,14 @@ void HeapprofdProducer::HandleClientConnection(
   pending_processes_.emplace(peer_pid, std::move(pending_process));
 }
 
-void HeapprofdProducer::PostAllocRecord(AllocRecord alloc_rec) {
+void HeapprofdProducer::PostAllocRecords(std::vector<AllocRecord> alloc_recs) {
   // Once we can use C++14, this should be std::moved into the lambda instead.
-  AllocRecord* raw_alloc_rec = new AllocRecord(std::move(alloc_rec));
+  std::vector<AllocRecord>* raw_alloc_rec =
+      new std::vector<AllocRecord>(std::move(alloc_recs));
   auto weak_this = weak_factory_.GetWeakPtr();
   task_runner_->PostTask([weak_this, raw_alloc_rec] {
     if (weak_this)
-      weak_this->HandleAllocRecord(std::move(*raw_alloc_rec));
+      weak_this->HandleAllocRecords(std::move(*raw_alloc_rec));
     delete raw_alloc_rec;
   });
 }
@@ -777,6 +778,12 @@ void HeapprofdProducer::PostSocketDisconnected(DataSourceInstanceID ds_id,
     if (weak_this)
       weak_this->HandleSocketDisconnected(ds_id, pid, stats);
   });
+}
+
+void HeapprofdProducer::HandleAllocRecords(
+    std::vector<AllocRecord> alloc_recs) {
+  for (AllocRecord& alloc_rec : alloc_recs)
+    HandleAllocRecord(std::move(alloc_rec));
 }
 
 void HeapprofdProducer::HandleAllocRecord(AllocRecord alloc_rec) {
