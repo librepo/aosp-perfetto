@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "093d9851_60e89d83",
+        "filename": "src/profiling/memory/scoped_spinlock.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-18T04:31:00Z",
+      "side": 1,
+      "message": "imho slightly more readable if at this point you rewrite as:\n\nfor (size_t i \u003d 0;  mode \u003d\u003d Mode::Blocking || i \u003c kSleepAttempts; i++) {\n  for (size_t j \u003d 0; j \u003c  kLockAttemptsPerSleep; j++) {\n    if (!load...){locked_\u003dtrue; return;}  \n  }\n  usleep(kSleepDurationUs);\n}\n\nbut fine both ways.\n\nTip the reason why I picked 1024 instead of 1000 in kLockAttempsPerSleep was because of this:\nhttps://godbolt.org/z/MY2K3x\nNot going to have a difference in practice given that this is the unlucky path, but it\u0027s a bit less code.\n\nBut if you do the two loops this becomes irrelevant.",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 76
+      },
+      "revId": "b24d98135987e986855e5b7c486354037e51119e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
