@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a7b17d42_34499fbf",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-18T12:24:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "816fdc2e_458f6292",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 26
+      },
+      "revId": "170717b46f5a0e8f2b6b22b58586ea31eb47424f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c379cd00_af6dbe83",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 5
@@ -57,6 +81,24 @@
       "revId": "170717b46f5a0e8f2b6b22b58586ea31eb47424f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becc0c4b_eab895f7",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-18T12:24:23Z",
+      "side": 1,
+      "message": "Now ~1s due to aosp/946643.",
+      "parentUuid": "b43d4468_8c5c51e4",
+      "revId": "170717b46f5a0e8f2b6b22b58586ea31eb47424f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
