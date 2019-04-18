@@ -1,0 +1,9 @@
+Autosubmit+1: Florian Mayer <fmayer@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Code-Review+2: Ryan Savitski <rsavitski@google.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Thu, 18 Apr 2019 16:36:48 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/946646
+Project: platform/external/perfetto
+Branch: refs/heads/master
