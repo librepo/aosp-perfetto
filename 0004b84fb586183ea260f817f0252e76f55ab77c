@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f66b638c_0fe82908",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-23T16:55:22Z",
+      "side": 1,
+      "message": "Can this actually happen? Doesn\u0027t UnixSocket guarantee that we won\u0027t see OnDataAvailable after the disconnect (or destruction of the socket)?\n\nDefensive code is fine, but maybe it can be more concise (this looks like a straight up copypaste, and I question whether the comment is applicable, as well as whether we need the dlog).",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 3
+      },
+      "revId": "0004b84fb586183ea260f817f0252e76f55ab77c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac2050e_29601531",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-23T16:55:22Z",
+      "side": 1,
+      "message": "this loop counter is now far enough from the referencing logic that it\u0027s better off having a proper name imo.",
+      "range": {
+        "startLine": 316,
+        "startChar": 9,
+        "endLine": 316,
+        "endChar": 10
+      },
+      "revId": "0004b84fb586183ea260f817f0252e76f55ab77c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b3161ef_747eefdc",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-23T16:55:22Z",
+      "side": 1,
+      "message": "It\u0027s not great that the logic for handling the buffer \u0026 posting the bookkeeping task is now spread (and dependent on the type of the record - RecordType::Free posts here, RecordType::Malloc doesn\u0027t). Consider refactoring to avoid this scattered logic (otoh we\u0027d probably want an std::variant), but even if it\u0027s deemed to be out of scope of this cl, please then comment the idiosyncrasy of HandleBuffer\u0027s handling of the different record types.",
+      "range": {
+        "startLine": 347,
+        "startChar": 35,
+        "endLine": 347,
+        "endChar": 71
+      },
+      "revId": "0004b84fb586183ea260f817f0252e76f55ab77c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba36feab_9ab43cfb",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-23T16:55:22Z",
+      "side": 1,
+      "message": "nit: /*foo\u003d*/ style comment is helpful when using boolean args",
+      "range": {
+        "startLine": 406,
+        "startChar": 6,
+        "endLine": 406,
+        "endChar": 11
+      },
+      "revId": "0004b84fb586183ea260f817f0252e76f55ab77c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f94713e9_8d64d4a9",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-23T16:55:22Z",
+      "side": 1,
+      "message": "This name has exactly zero meaning at the point of declaration. What task? Why? Where? Please rename (\u0026 maybe comment).",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 27
+      },
+      "revId": "0004b84fb586183ea260f817f0252e76f55ab77c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
