@@ -73,6 +73,7 @@ source_set("lib") {
     "ftrace_utils.h",
     "instants_table.cc",
     "instants_table.h",
+    "metrics.descriptor.h",
     "null_term_string_view.h",
     "process_table.cc",
     "process_table.h",
