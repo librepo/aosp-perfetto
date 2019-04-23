@@ -42,8 +42,8 @@ uint32_t CounterValuesTable::RowCount() {
   return storage_->counter_values().size();
 }
 
-int CounterValuesTable::BestIndex(const QueryConstraints& qc,
-                                  BestIndexInfo* info) {
+int CounterValuesTable::BestStorageIndex(const QueryConstraints& qc,
+                                         BestIndexInfo* info) {
   info->estimated_cost = EstimateCost(qc);
 
   info->order_by_consumed = true;
