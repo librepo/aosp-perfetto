@@ -42,6 +42,7 @@ source_set("lib") {
     ":gen_merged_sql_metrics",
     "..:trace_processor_impl",
     "../../../gn:default_deps",
+    "../../../protos/perfetto/common:zero",
     "../../../protos/perfetto/metrics:zero",
     "../../../protos/perfetto/metrics/android:zero",
     "../../protozero:protozero",
