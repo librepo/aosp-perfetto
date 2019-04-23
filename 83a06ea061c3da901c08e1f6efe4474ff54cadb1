@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cb8390e_a638de5b",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3661,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-23T17:09:17Z",
+      "side": 1,
+      "message": "* caps are excessive.\n* comments that aren\u0027t pinned to a revision will quickly become useless. \n* I don\u0027t think we should be going into such precise details, as there are other gotchas (such as not all processes being profileable in general, or the very likely heapprofd overload). Still worth mentioning that zygote in particular is incompatible though.",
+      "range": {
+        "startLine": 3661,
+        "startChar": 5,
+        "endLine": 3661,
+        "endChar": 97
+      },
+      "revId": "83a06ea061c3da901c08e1f6efe4474ff54cadb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
