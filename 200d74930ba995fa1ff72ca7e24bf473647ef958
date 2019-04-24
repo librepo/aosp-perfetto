@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee3eaec6_315ea6da",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-24T13:22:09Z",
+      "side": 1,
+      "message": "optional: sum(int(line.split()[3]) for line in raw.splitlines())",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46819fdf_ef53b3eb",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-24T13:22:09Z",
+      "side": 1,
+      "message": "Add rationale for this in a comment?",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 56
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b801756b_9ec89281",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-24T13:22:09Z",
+      "side": 1,
+      "message": "Pull out into constant?",
+      "range": {
+        "startLine": 196,
+        "startChar": 30,
+        "endLine": 196,
+        "endChar": 32
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e090f627_757d7502",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-24T13:22:09Z",
+      "side": 1,
+      "message": "return 0 to match the sys.exit",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 8
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d0c887c_4980da37",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-24T13:22:09Z",
+      "side": 1,
+      "message": "What is this for?",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 18
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
