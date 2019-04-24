@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9eb2f1d6_002e6c99",
+        "filename": "src/trace_processor/fuchsia_provider_view.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-04-24T18:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8ec09f4_acf139e6",
+      "range": {
+        "startLine": 31,
+        "startChar": 44,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "236689ee56daf8482ae26315aae38586c7d1e554",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0942db20_40e65fb4",
         "filename": "src/trace_processor/fuchsia_provider_view.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "236689ee56daf8482ae26315aae38586c7d1e554",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f27886c_2c5dbc89",
+        "filename": "src/trace_processor/fuchsia_provider_view.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-04-24T18:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0942db20_40e65fb4",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "236689ee56daf8482ae26315aae38586c7d1e554",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "380bb80d_63489a94",
+        "filename": "src/trace_processor/fuchsia_provider_view.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-04-24T18:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10390de0_3c37f79a",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 1
+      },
+      "revId": "236689ee56daf8482ae26315aae38586c7d1e554",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07c1e2da_6917eee9",
         "filename": "src/trace_processor/fuchsia_trace_tokenizer.cc",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "169ccb47_5d5e203d",
+        "filename": "src/trace_processor/fuchsia_trace_tokenizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-04-24T18:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07c1e2da_6917eee9",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "236689ee56daf8482ae26315aae38586c7d1e554",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ee7454f_73b99b7b",
         "filename": "src/trace_processor/fuchsia_trace_tokenizer.cc",
         "patchSetId": 7
@@ -105,6 +201,30 @@
       "writtenOn": "2019-04-24T13:00:05Z",
       "side": 1,
       "message": "Maybe I\u0027m misunderstanding something but what\u0027s the guarantee here that this condition holds? Is it some property of fuschia traces that if you have the header, you have all the bytes for that header? A comment either way would be appreciated.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "236689ee56daf8482ae26315aae38586c7d1e554",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "291f0a55_674bed4d",
+        "filename": "src/trace_processor/fuchsia_trace_tokenizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-04-24T18:30:47Z",
+      "side": 1,
+      "message": "There\u0027s a mix of a few things here. This check is for one of the invariants described in the earlier comment. Your concern was well-founded, too, and I\u0027ve adjusted the code below to account for the possibility of not having the full record. Hopefully that makes it more clear!",
+      "parentUuid": "1ee7454f_73b99b7b",
       "range": {
         "startLine": 119,
         "startChar": 0,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "00f28eca_7d448718",
+        "filename": "src/trace_processor/fuchsia_trace_tokenizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-04-24T18:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d1b06c5_2e19dd13",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 5
+      },
+      "revId": "236689ee56daf8482ae26315aae38586c7d1e554",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd2525e8_79f75ad9",
         "filename": "src/trace_processor/fuchsia_trace_tokenizer.h",
         "patchSetId": 7
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "d1f6df99_aa5240db",
+        "filename": "src/trace_processor/fuchsia_trace_tokenizer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-04-24T18:30:47Z",
+      "side": 1,
+      "message": "Done, also OpenSlice was unused, oops :)",
+      "parentUuid": "bd2525e8_79f75ad9",
+      "range": {
+        "startLine": 32,
+        "startChar": 57,
+        "endLine": 52,
+        "endChar": 4
+      },
+      "revId": "236689ee56daf8482ae26315aae38586c7d1e554",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ae93b1b_a05df3e4",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 7
@@ -183,6 +351,30 @@
       "revId": "236689ee56daf8482ae26315aae38586c7d1e554",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c61267a_d193bb53",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-04-24T18:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ae93b1b_a05df3e4",
+      "range": {
+        "startLine": 173,
+        "startChar": 67,
+        "endLine": 176,
+        "endChar": 5
+      },
+      "revId": "236689ee56daf8482ae26315aae38586c7d1e554",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
