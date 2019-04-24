@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00dbcbe9_e4eace20",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-04-24T10:55:49Z",
+      "side": 1,
+      "message": "didn\u0027t put the check in originally as it\u0027s technically redundant due to this (no client -\u003e not sampling), but it\u0027s probably less brittle (against refactorings) to have the extra check.",
+      "range": {
+        "startLine": 554,
+        "startChar": 19,
+        "endLine": 554,
+        "endChar": 35
+      },
+      "revId": "0a514e0406bb5c3842734e29af9e46700d111a84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
