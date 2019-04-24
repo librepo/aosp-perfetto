@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1083a75_0f505563",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-04-24T09:56:30Z",
+      "side": 1,
+      "message": "nit: \"No need to\" sounds a little too soft since we\u0027re avoiding a real deadlock problem here.",
+      "range": {
+        "startLine": 202,
+        "startChar": 8,
+        "endLine": 202,
+        "endChar": 24
+      },
+      "revId": "6ffee55e6c325914e1d26e40a6e0c80fdc1fca6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
