@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "501f560c_0bfd5695",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-24T14:29:06Z",
+      "side": 1,
+      "message": "Sorry, that was the wrong line. I meant the line below, i.e. why we want to skip large changes, so just \"they would be rejected by GitHub\" as per the change description.",
+      "parentUuid": "78117c79_e5afb558",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 56
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b801756b_9ec89281",
         "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
         "patchSetId": 2
@@ -190,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "3ba441b5_36847d8f",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-24T14:29:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11f7bf16_1c3625e6",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 8
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d0c887c_4980da37",
         "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
         "patchSetId": 2
@@ -234,6 +282,30 @@
       "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be4af572_90caecdb",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-04-24T14:29:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3e3c3de_c87f37e8",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 18
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
