@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44f37505_270cb1fd",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-24T14:24:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee3eaec6_315ea6da",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46819fdf_ef53b3eb",
         "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-24T13:22:09Z",
       "side": 1,
       "message": "Add rationale for this in a comment?",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 56
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78117c79_e5afb558",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-24T14:24:40Z",
+      "side": 1,
+      "message": "doesn\u0027t the line immediately below make it obvious why we are computing the size?",
+      "parentUuid": "46819fdf_ef53b3eb",
       "range": {
         "startLine": 136,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a9ab334f_22693d3a",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-24T14:24:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b801756b_9ec89281",
+      "range": {
+        "startLine": 196,
+        "startChar": 30,
+        "endLine": 196,
+        "endChar": 32
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e090f627_757d7502",
         "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "11f7bf16_1c3625e6",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-24T14:24:40Z",
+      "side": 1,
+      "message": "main doesn\u0027t really return, unless killed. tbh the sys.exit() is the redundant one. Just sticking to the general pattern (so it\u0027s easier to plumb return X while debugging)",
+      "parentUuid": "e090f627_757d7502",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 8
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d0c887c_4980da37",
         "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2019-04-24T13:22:09Z",
       "side": 1,
       "message": "What is this for?",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 18
+      },
+      "revId": "200d74930ba995fa1ff72ca7e24bf473647ef958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3e3c3de_c87f37e8",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-24T14:24:40Z",
+      "side": 1,
+      "message": "This script runs in a never ending loop. \nThis is just to avoid hitting rate limit from gerrit. added a comment",
+      "parentUuid": "4d0c887c_4980da37",
       "range": {
         "startLine": 234,
         "startChar": 4,
