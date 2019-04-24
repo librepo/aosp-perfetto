@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25fc1144_5f8425f8",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "Add a comment on what this struct represents?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb1093d3_6ed88978",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "Haven\u0027t read the rest of the CL but just a note that Decoders are not moveable even though they have a move constructor (this is a bug I discovered a couple of days ago - forgot to file a bug for this).",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 67
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85042a9b_f05a84d3",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "set_track_event_timestamp_ns to be consistent with rest of codebase",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38cd0997_10e18228",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 63,
+        "startChar": 9,
+        "endLine": 63,
+        "endChar": 34
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e5ee6b2_bdf89293",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "SetPacketLossFlag?",
+      "range": {
+        "startLine": 72,
+        "startChar": 9,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87906595_22cdb2f6",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 91,
+        "startChar": 12,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d935ac98_337da6d2",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 92,
+        "startChar": 12,
+        "endLine": 92,
+        "endChar": 18
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e020b817_d0c9b11a",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "Pointer for mutable variables.",
+      "range": {
+        "startLine": 216,
+        "startChar": 40,
+        "endLine": 216,
+        "endChar": 41
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "242e097e_592eae5e",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 229,
+        "startChar": 40,
+        "endLine": 229,
+        "endChar": 41
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f2999be_d8982a13",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 270,
+        "startChar": 40,
+        "endLine": 270,
+        "endChar": 41
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee370ae0_a0520700",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 306,
+        "startChar": 40,
+        "endLine": 306,
+        "endChar": 41
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ef6cd6a_02fd1576",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "Add a comment about what this todo is for",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 20
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdc2f4d6_66ff72cc",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "Will future timestamps be relative to this value? If so should we add this timestamp to the incremental state?",
+      "range": {
+        "startLine": 345,
+        "startChar": 76,
+        "endLine": 346,
+        "endChar": 45
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b222be6_632a54f2",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-24T15:53:39Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 358,
+        "startChar": 77,
+        "endLine": 359,
+        "endChar": 52
+      },
+      "revId": "e7de813c856a7a783533dd6a2285c22410deb107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
