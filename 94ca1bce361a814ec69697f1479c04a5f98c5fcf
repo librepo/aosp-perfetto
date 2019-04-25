@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "366661eb_dceaefc9",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-04-25T13:05:46Z",
+      "side": 1,
+      "message": "by default? If you make this an arg, any embedder can override it (so it\u0027s not really a whitelist).",
+      "range": {
+        "startLine": 112,
+        "startChar": 20,
+        "endLine": 112,
+        "endChar": 21
+      },
+      "revId": "94ca1bce361a814ec69697f1479c04a5f98c5fcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d17b1038_e5c4b542",
+        "filename": "src/ipc/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-04-25T13:05:46Z",
+      "side": 1,
+      "message": "select?",
+      "range": {
+        "startLine": 27,
+        "startChar": 64,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "94ca1bce361a814ec69697f1479c04a5f98c5fcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
