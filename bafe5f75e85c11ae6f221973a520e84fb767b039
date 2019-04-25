@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "146476ee_311f240c",
+        "filename": "src/trace_processor/metrics/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:10:35Z",
+      "side": 1,
+      "message": "why this is in a separate gni file? Nothing else seems to include it.\nWhy not inlining the contents inside this file?",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57cc30f3_b47d12ea",
         "filename": "src/trace_processor/metrics/android/android_mem.sql",
         "patchSetId": 9
@@ -19,6 +42,184 @@
         "endLine": 27,
         "endChar": 15
       },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f870a27e_eefcf121",
+        "filename": "src/trace_processor/metrics/sql_files.gni",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:10:35Z",
+      "side": 1,
+      "message": "why this double aliasing?",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c8f122_bc06209e",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:10:35Z",
+      "side": 1,
+      "message": "can you use base::StringSplitter instead?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 1
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c59ff1e_f544a56c",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:10:35Z",
+      "side": 1,
+      "message": "why hardcoding this here? Can we not check that no known metrics did match?",
+      "range": {
+        "startLine": 335,
+        "startChar": 33,
+        "endLine": 335,
+        "endChar": 66
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9784946_6a49b532",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:10:35Z",
+      "side": 1,
+      "message": "why \\n\\n and not just \\n?\nAlso why do we tokenize these and not pass the whole batch to sqlite? sqlite knows how to deal with multiple queries no?",
+      "range": {
+        "startLine": 340,
+        "startChar": 17,
+        "endLine": 340,
+        "endChar": 60
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a7fc8e_42a8e685",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:10:35Z",
+      "side": 1,
+      "message": "add a comment if this is some sort of temporary metric.Not clear at all why there is this hardcoded thing here",
+      "range": {
+        "startLine": 359,
+        "startChar": 12,
+        "endLine": 359,
+        "endChar": 24
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efd6c9ed_e13105b0",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:10:35Z",
+      "side": 1,
+      "message": "not a huge fan of adding magic pass-through layers.At this point I am lost trying to understand what this does. Can have explicit args? Otherwise this becomes just an obscure plumbing layer",
+      "range": {
+        "startLine": 240,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 53
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ee7fdc_3b61002e",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:10:35Z",
+      "side": 1,
+      "message": "why in the generator and not an .extra file?",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 17
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7979f30d_a9ccfe7c",
+        "filename": "tools/gen_merged_sql_metrics",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:10:35Z",
+      "side": 1,
+      "message": "add a comment saying what this does",
       "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
