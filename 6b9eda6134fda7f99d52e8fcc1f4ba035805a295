@@ -46,6 +46,30 @@
       "revId": "6b9eda6134fda7f99d52e8fcc1f4ba035805a295",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09228123_0adcd44c",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T11:09:29Z",
+      "side": 1,
+      "message": "\u003e Primarily we need to disable it because we want to sort events cross-packet-sequence.\n\nIsn\u0027t it what the sorter does unless you teach it to do otherwise (i.e. just looks at timestamps?)\n\n\u003e And our trace contains [lots of mostly ordered events for packet sequence A ... lots of mostly ordered events for packet sequence B ... same for sequence C etc.].\n\u003e Plus we have some events with timestamps provided by users that can be truly out-of-order (TRACE_EVENT_WITH_TIMESTAMP..). \n\nYeah but for TRACE_EVENT_WITH_TIMESTAMP we still want to see the event in TS order, as if it happened at that time right?\n\n\u003e Do things truly break if we disable windowing? \n\nYes, badly. IIRC the slice tracker essentially can\u0027t work if the input is not sorted.\n\n\u003e It\u0027s what we do for JSON traces already. And I imagine a trace with both android + chrome will just use up more memory during import?\n\nIt\u0027s not about memory, it\u0027s about functional correctness. We are expected to  push things in order in some tables, removing sorting breaks that and makes the trace processor unusable.\n\n\n\u003e We could do something even more fancy here (e.g. only apply windowing to ftrace queues in the sorter), but maybe this \"hack\" would be enough for now?\n\nHmm I\u0027d really avoid this. This will bite us very soon.",
+      "parentUuid": "d90f1405_df447b69",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 39
+      },
+      "revId": "6b9eda6134fda7f99d52e8fcc1f4ba035805a295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
