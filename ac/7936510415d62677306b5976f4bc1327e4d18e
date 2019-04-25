@@ -1,0 +1,8 @@
+Presubmit-Ready+1: Isabelle Taylor <taylori@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Submitted-by: Hector Dearman <hjd@google.com>
+Submitted-at: Thu, 25 Apr 2019 17:07:10 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/951481
+Project: platform/external/perfetto
+Branch: refs/heads/master
