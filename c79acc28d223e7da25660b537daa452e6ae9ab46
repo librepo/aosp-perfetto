@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4fe60bef_6e0d7858",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2019-04-25T17:24:10Z",
+      "side": 1,
+      "message": "The uname -m returns \"i686\". Not sure we want to assume all i686 arch are 8 byte but maybe?",
+      "parentUuid": "51c69a1b_efc0a8b1",
+      "range": {
+        "startLine": 11,
+        "startChar": 46,
+        "endLine": 11,
+        "endChar": 22
+      },
+      "revId": "c79acc28d223e7da25660b537daa452e6ae9ab46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6326c7e_85524f93",
         "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-25T16:09:51Z",
       "side": 1,
       "message": "#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) \u0026\u0026 defined(__i386__)  if we have to go there. \nDidn\u0027t get that this is emulator specific. Is the emulator x86 or x86_64? Any idea what happens on other real x86 devices?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 45
+      },
+      "revId": "c79acc28d223e7da25660b537daa452e6ae9ab46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad3f0ca0_4b673dcc",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2019-04-25T17:24:10Z",
+      "side": 1,
+      "message": "I can make the change if we need to update, the emulator os should be x86, the emulator is probably x86_64 running on an x86_64 linux box since I don\u0027t have a 32bit box to test on.",
+      "parentUuid": "a6326c7e_85524f93",
       "range": {
         "startLine": 64,
         "startChar": 0,
