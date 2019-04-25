@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57cc30f3_b47d12ea",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-25T14:29:04Z",
+      "side": 1,
+      "message": "Can switch to the latest version of this:\nrow_number() OVER (PARTITION BY counter_id ORDER BY ts DESC) AS rank\nFROM counter_definitions JOIN counter_values USING(counter_id)",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
