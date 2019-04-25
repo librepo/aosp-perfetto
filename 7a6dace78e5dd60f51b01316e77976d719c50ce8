@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b383b8ee_43c39fcf",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T11:28:45Z",
+      "side": 1,
+      "message": "FYI this will be \u003c 10s (~9.3 if I computed the progression rightly) because of the logic below. Might be easier to read and more future-proof if you do something like:\nstall_start_ms \u003d base::GetWallTimeMs()\n...\nif (stall_start_ms \u0026\u0026 base::GetWallTimeMs() - stall_start_ms \u003e kAssertAfterMs) {\n  FATAL\n}",
+      "range": {
+        "startLine": 131,
+        "startChar": 15,
+        "endLine": 131,
+        "endChar": 46
+      },
+      "revId": "7a6dace78e5dd60f51b01316e77976d719c50ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
