@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5a9e57c_ea61bca5",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-04-25T17:28:19Z",
+      "side": 1,
+      "message": "nit: s/Get/Create/? (Is this used?)",
+      "range": {
+        "startLine": 42,
+        "startChar": 34,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "6e80eed57470678e79ef870a96282f7d18bc0ffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2de2d5c5_19b29293",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-04-25T17:28:19Z",
+      "side": 1,
+      "message": "Should we DCHECK(IsTrackEventStateValid()) here and below?",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "6e80eed57470678e79ef870a96282f7d18bc0ffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a566b5f9_077e126a",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-04-25T17:28:19Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 83,
+        "startChar": 36,
+        "endLine": 83,
+        "endChar": 37
+      },
+      "revId": "6e80eed57470678e79ef870a96282f7d18bc0ffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d869522_940682ac",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-04-25T17:28:19Z",
+      "side": 1,
+      "message": "Make sure it\u0027s a sequence we know about?",
+      "range": {
+        "startLine": 123,
+        "startChar": 23,
+        "endLine": 123,
+        "endChar": 48
+      },
+      "revId": "6e80eed57470678e79ef870a96282f7d18bc0ffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
