@@ -70,6 +70,30 @@
       "revId": "6b9eda6134fda7f99d52e8fcc1f4ba035805a295",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dcbc8d7_2d09d47f",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-04-25T11:22:07Z",
+      "side": 1,
+      "message": "Wait, we\u0027re talking about different things here.\n\nI\u0027m talking about disabling the sorting window, not sorting itself. We still want to sort. But over the whole trace, not just within a 3 min window. Stuff still goes through the sorter, the sorter just waits until the whole trace was read before storing.",
+      "parentUuid": "09228123_0adcd44c",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 39
+      },
+      "revId": "6b9eda6134fda7f99d52e8fcc1f4ba035805a295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
