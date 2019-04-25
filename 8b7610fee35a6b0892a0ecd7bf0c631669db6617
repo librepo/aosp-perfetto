@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "125d873c_37615f95",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:21:12Z",
+      "side": 1,
+      "message": "shouldn\u0027t CHECK/DCHECK ?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "8b7610fee35a6b0892a0ecd7bf0c631669db6617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d168aef1_08cfc67a",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:21:12Z",
+      "side": 1,
+      "message": "this is super hard to follow. Why don\u0027t you just build a list of regex (\\{\\{\\s*word\\s*\\}\\}) and apply them? It\u0027s imho way cleaner than all this.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "8b7610fee35a6b0892a0ecd7bf0c631669db6617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cd88f7c_c3d4e90e",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:21:12Z",
+      "side": 1,
+      "message": "same here RUN_METRIC: Invalid call",
+      "range": {
+        "startLine": 101,
+        "startChar": 47,
+        "endLine": 101,
+        "endChar": 57
+      },
+      "revId": "8b7610fee35a6b0892a0ecd7bf0c631669db6617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4781bb84_e83853f4",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:21:12Z",
+      "side": 1,
+      "message": "can you\nstd::string key \u003d ExtractSqliteValue(argv[i]) ?",
+      "range": {
+        "startLine": 120,
+        "startChar": 20,
+        "endLine": 120,
+        "endChar": 78
+      },
+      "revId": "8b7610fee35a6b0892a0ecd7bf0c631669db6617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11315ed9_1b7012f0",
+        "filename": "tools/gen_merged_sql_metrics",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T15:21:12Z",
+      "side": 1,
+      "message": "why are you stripping comments?\nIMHO is quite nice and more intuitive if one can see that the sql file and the .cc constant are 1:1 identical.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 59
+      },
+      "revId": "8b7610fee35a6b0892a0ecd7bf0c631669db6617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
