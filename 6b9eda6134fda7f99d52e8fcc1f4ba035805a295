@@ -94,6 +94,30 @@
       "revId": "6b9eda6134fda7f99d52e8fcc1f4ba035805a295",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5deaa438_61713a06",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T11:58:52Z",
+      "side": 1,
+      "message": "Aaaah sorry completely missed this, though you wanted to disable sorting.\nYup, we need some proper solution to this now. Still, Disabling the windowing when we see a track event still has its own surprise factors. I really don\u0027t want the trace processor to suddenly behave in a different way because we see some track events.\n\nFor now could it be some general option we pass to the trace processor (so chrome can set it when instantiating the trace processor in the service)? Also is it really a problem now, Do we have traces \u003e 3 min?\n\nWould be nice to have an idea on what is going to be the proper long-term solution to this.",
+      "parentUuid": "8dcbc8d7_2d09d47f",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 39
+      },
+      "revId": "6b9eda6134fda7f99d52e8fcc1f4ba035805a295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
