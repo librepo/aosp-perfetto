@@ -142,6 +142,30 @@
       "revId": "6b9eda6134fda7f99d52e8fcc1f4ba035805a295",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8466e2f7_dfc12314",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-04-25T17:09:26Z",
+      "side": 1,
+      "message": "Do we have any other alternatives to windowing? For instance could we do a scan through the trace to figure out of order things are (yeah, not great for streaming) or split the out-of-order events into a separate table that gets merged in with everything else (not great for indirect effects like stack depth). Better ideas?",
+      "parentUuid": "ff8962c0_707df687",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 39
+      },
+      "revId": "6b9eda6134fda7f99d52e8fcc1f4ba035805a295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
