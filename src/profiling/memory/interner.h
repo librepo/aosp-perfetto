@@ -19,6 +19,8 @@
 
 #include <stddef.h>
 #include <stdint.h>
+
+#include <array>
 #include <functional>
 #include <unordered_set>
 
@@ -98,6 +100,12 @@ class Interner {
   template <typename... U>
   Interned Intern(U... args) {
     Entry item(this, next_id, std::forward<U...>(args...));
+    Entry* found = FindInLRU(item);
+    if (found) {
+      found->ref_count++;
+      return Interned(found);
+    }
+
     auto it = entries_.find(item);
     if (it == entries_.cend()) {
       // This does not invalidate pointers to entries we hold in Interned. See
@@ -109,6 +117,7 @@ class Interner {
     }
     Entry& entry = const_cast<Entry&>(*it);
     entry.ref_count++;
+    AddToLRU(&entry);
     return Interned(&entry);
   }
 
@@ -118,11 +127,57 @@ class Interner {
 
  private:
   void Return(Entry* entry) {
-    if (--entry->ref_count == 0)
+    if (--entry->ref_count == 0) {
+      RemoveFromLRU(entry);
       entries_.erase(*entry);
+    }
+  }
+
+  Entry* FindInLRU(const Entry& item) {
+    auto it =
+        std::find_if(lru_.begin(), lru_.end(), [item](const LRUEntry& other) {
+          return other.entry != nullptr && *other.entry == item;
+        });
+
+    if (it != lru_.end()) {
+      LRUEntry& lru_entry = *it;
+      lru_entry.ts = ++lru_cur_ts_;
+      return lru_entry.entry;
+    }
+    return nullptr;
+  }
+
+  void AddToLRU(Entry* item) {
+    auto it = std::min_element(
+        lru_.begin(), lru_.end(),
+        [](const LRUEntry& a, const LRUEntry& b) { return a.ts < b.ts; });
+    PERFETTO_CHECK(it != lru_.end());
+    LRUEntry& lru_entry = *it;
+    lru_entry.entry = item;
+    lru_entry.ts = ++lru_cur_ts_;
+  }
+
+  void RemoveFromLRU(Entry* item) {
+    auto it = std::find_if(
+        lru_.begin(), lru_.end(),
+        [item](const LRUEntry& lru_entry) { return lru_entry.entry == item; });
+    if (it != lru_.end()) {
+      LRUEntry& lru_entry = *it;
+      lru_entry.entry = nullptr;
+      lru_entry.ts = 0;
+    }
   }
   uint64_t next_id = 1;
   std::unordered_set<Entry, typename Entry::Hash> entries_;
+
+  static constexpr size_t kLRUSize = 5;
+  struct LRUEntry {
+    Entry* entry = nullptr;
+    uint64_t ts = 0;
+  };
+  uint64_t lru_cur_ts_ = 0;
+  std::array<LRUEntry, kLRUSize> lru_;
+
   static_assert(sizeof(Interned) == sizeof(void*),
                 "interned things should be small");
 };
