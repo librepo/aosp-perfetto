@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17e7fdd7_8fc81c0e",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-25T10:35:01Z",
+      "side": 1,
+      "message": "hmm wait why do we disable windowing? You still want to see packets from the same sequence in timestamp order no? Which problems windowing cause?\nThe thing that I don\u0027t like  here is that if you have a trace with android + track events everything will stop working because of this",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 39
+      },
+      "revId": "6b9eda6134fda7f99d52e8fcc1f4ba035805a295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
