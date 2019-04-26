@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c52b1ec_a2d0453a",
+        "filename": "include/perfetto/base/string_utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-26T11:36:26Z",
+      "side": 1,
+      "message": "Can you reuse startswith?",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "90be6a3f4d29427b8f6835a1b8e78e685c6f7ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e610c3_ac649195",
+        "filename": "include/perfetto/base/string_utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-26T11:36:26Z",
+      "side": 1,
+      "message": "Honestly this seems something quite unique to trace processor. I\u0027d keep it there until we need it in 3+ places.",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "90be6a3f4d29427b8f6835a1b8e78e685c6f7ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1549086_8e1a7a99",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-26T11:36:26Z",
+      "side": 1,
+      "message": "this can be written in some more concise form without repetitions and final edge cases\n\nfor (;;) {\n next \u003d std::min(find(delim, start), size)\n push_back(start, next)\n if (next \u003e\u003d end)\n   break;\n start \u003d next;\n} \n\nor something similar",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 59
+      },
+      "revId": "90be6a3f4d29427b8f6835a1b8e78e685c6f7ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17ee7673_f781b4b5",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-26T11:36:26Z",
+      "side": 1,
+      "message": "gen_binary / gen_tool ?",
+      "range": {
+        "startLine": 216,
+        "startChar": 13,
+        "endLine": 216,
+        "endChar": 23
+      },
+      "revId": "90be6a3f4d29427b8f6835a1b8e78e685c6f7ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
