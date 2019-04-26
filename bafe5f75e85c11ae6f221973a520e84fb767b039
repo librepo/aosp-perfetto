@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c11f41dd_97fe1005",
+        "filename": "src/trace_processor/metrics/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "146476ee_311f240c",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57cc30f3_b47d12ea",
         "filename": "src/trace_processor/metrics/android/android_mem.sql",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01b0781d_92bbb9a1",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57cc30f3_b47d12ea",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9d768f94_1d738c9d",
+        "filename": "src/trace_processor/metrics/sql_files.gni",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f870a27e_eefcf121",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14c8f122_bc06209e",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0d9d27b_bdf3f48d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:47:51Z",
+      "side": 1,
+      "message": "Changed as discussed and moved to string_utils.",
+      "parentUuid": "14c8f122_bc06209e",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 1
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a13ebff3_077c01a3",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:47:51Z",
+      "side": 1,
+      "message": "To do that we need to be able to read the proto file using descriptors which we can\u0027t do yet - this will be fixed along the line in these dependent CLs.\n\nAdded a TODO.",
+      "parentUuid": "8c59ff1e_f544a56c",
+      "range": {
+        "startLine": 335,
+        "startChar": 33,
+        "endLine": 335,
+        "endChar": 66
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9784946_6a49b532",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 9
@@ -128,6 +248,30 @@
       "writtenOn": "2019-04-25T15:10:35Z",
       "side": 1,
       "message": "why \\n\\n and not just \\n?\nAlso why do we tokenize these and not pass the whole batch to sqlite? sqlite knows how to deal with multiple queries no?",
+      "range": {
+        "startLine": 340,
+        "startChar": 17,
+        "endLine": 340,
+        "endChar": 60
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cd13546_5e0822a7",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:47:51Z",
+      "side": 1,
+      "message": "It\u0027s because the license header (or comments in general) have a line which ends with ;",
+      "parentUuid": "b9784946_6a49b532",
       "range": {
         "startLine": 340,
         "startChar": 17,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e3533669_27e0a500",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a7fc8e_42a8e685",
+      "range": {
+        "startLine": 359,
+        "startChar": 12,
+        "endLine": 359,
+        "endChar": 24
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efd6c9ed_e13105b0",
         "filename": "tools/gen_android_bp",
         "patchSetId": 9
@@ -183,6 +351,30 @@
       "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e2c58d4_9ee68432",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd6c9ed_e13105b0",
+      "range": {
+        "startLine": 240,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 53
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "4adf8bc1_f6cc9f36",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:47:51Z",
+      "side": 1,
+      "message": "As discussed",
+      "parentUuid": "b7ee7fdc_3b61002e",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 17
+      },
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7979f30d_a9ccfe7c",
         "filename": "tools/gen_merged_sql_metrics",
         "patchSetId": 9
@@ -223,6 +439,24 @@
       "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd8524a7_1079e0e6",
+        "filename": "tools/gen_merged_sql_metrics",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7979f30d_a9ccfe7c",
+      "revId": "bafe5f75e85c11ae6f221973a520e84fb767b039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
