@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfd47b0f_011e8ec6",
+        "filename": "src/trace_processor/string_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-26T09:07:08Z",
+      "side": 1,
+      "message": "out of curiosity why these classes are becoming all public?",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "c9004c9d6a55e7037575be79a8f08f93be9efb09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b0103da_c6c8dbd3",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-26T09:07:08Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be a \"using TCursor \u003d typename TTAble::Cursor\" in the body?",
+      "range": {
+        "startLine": 160,
+        "startChar": 29,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "c9004c9d6a55e7037575be79a8f08f93be9efb09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bca5145b_2aeb8d82",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-26T09:07:08Z",
+      "side": 1,
+      "message": "plz add a comment (copy the one from the commit message) about why this is inlined (devirtualization...). We\u0027ll forget very soon.",
+      "range": {
+        "startLine": 161,
+        "startChar": 14,
+        "endLine": 161,
+        "endChar": 22
+      },
+      "revId": "c9004c9d6a55e7037575be79a8f08f93be9efb09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb5f2dc_1aa8bf9c",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-26T09:07:08Z",
+      "side": 1,
+      "message": "nit, for consistency I\u0027d either keep adding \\n between each xFoo\u003dassignment or remove all of them",
+      "revId": "c9004c9d6a55e7037575be79a8f08f93be9efb09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
