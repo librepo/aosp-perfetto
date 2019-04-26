@@ -45,5 +45,30 @@ std::string Join(const std::vector<std::string>& parts,
   return acc;
 }
 
+bool IsPrefix(const std::string& a, const std::string& b) {
+  return a.size() <= b.size() && b.substr(0, a.size()) == a;
+}
+
+std::string RemoveWhitespace(const std::string& input) {
+  std::string str(input);
+  str.erase(std::remove_if(str.begin(), str.end(), ::isspace), str.end());
+  return str;
+}
+
+std::vector<std::string> SplitString(const std::string& text,
+                                     const std::string& delimiter) {
+  std::vector<std::string> output;
+  size_t start = 0;
+  size_t end = text.find(delimiter, start);
+  while (end < text.length()) {
+    output.emplace_back(&text[start], end - start);
+    start = end + delimiter.size();
+    end = text.find(delimiter, start);
+  }
+  if (start < text.size())
+    output.emplace_back(&text[start], text.size() - start);
+  return output;
+}
+
 }  // namespace base
 }  // namespace perfetto
