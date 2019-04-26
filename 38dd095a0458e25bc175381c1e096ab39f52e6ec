@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "088e44da_d6a2b4d8",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-26T12:01:44Z",
+      "side": 1,
+      "message": "I think that\u0027s the correct thing to do (ditto for the others). Perhaps the SQL layer should map 0 to null (as this is the semantic)",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 43
+      },
+      "revId": "38dd095a0458e25bc175381c1e096ab39f52e6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60ed62a2_b2877806",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-26T12:01:44Z",
+      "side": 1,
+      "message": "Should we assert that old_counter_id is 0 in this case? We shouldn\u0027t be changing them more than once.",
+      "revId": "38dd095a0458e25bc175381c1e096ab39f52e6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfbe5166_7e5fe774",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-26T12:01:44Z",
+      "side": 1,
+      "message": "What\u0027s the cost of these? This will be considerable moving if ran once at the end of the trace, right?\n\n- Is the expectation that rows_for_counter contents will be sorted?\n- Should we consider swapping the vector for a set\n- If we avoid indexing counter ID 0 can we maintain the invariant anyway?",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 78
+      },
+      "revId": "38dd095a0458e25bc175381c1e096ab39f52e6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
