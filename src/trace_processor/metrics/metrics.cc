@@ -26,6 +26,43 @@ namespace perfetto {
 namespace trace_processor {
 namespace metrics {
 
+namespace {
+
+struct FunctionContext {
+  TraceProcessorImpl* tp;
+};
+
+void RunMetric(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
+  auto* fn_ctx = static_cast<FunctionContext*>(sqlite3_user_data(ctx));
+  if (argc == 0 || sqlite3_value_type(argv[0]) != SQLITE_TEXT) {
+    sqlite3_result_error(ctx, "Invalid call to RUN_METRIC", -1);
+    return;
+  }
+
+  const char* filename =
+      reinterpret_cast<const char*>(sqlite3_value_text(argv[0]));
+  const char* sql = sql_metrics::FindSqlFromFilename(filename);
+  if (!sql) {
+    sqlite3_result_error(ctx, "Unknown filename provided to RUN_METRIC", -1);
+    return;
+  }
+
+  for (const auto& query : base::SplitString(sql, ";\n\n")) {
+    PERFETTO_DLOG("Executing query in RUN_METRIC: %s", query.c_str());
+
+    auto it = fn_ctx->tp->ExecuteQuery(query);
+    if (auto opt_error = it.GetLastError()) {
+      sqlite3_result_error(ctx, "Error when running RUN_METRIC file", -1);
+      return;
+    } else if (it.Next()) {
+      sqlite3_result_error(ctx, "RUN_METRIC function produced output", -1);
+      return;
+    }
+  }
+}
+
+}  // namespace
+
 int ComputeMetrics(TraceProcessorImpl* tp,
                    const std::vector<std::string>& metric_names,
                    std::vector<uint8_t>* metrics_proto) {
@@ -34,6 +71,15 @@ int ComputeMetrics(TraceProcessorImpl* tp,
   if (metric_names.size() != 1 || metric_names[0] != "android.mem") {
     PERFETTO_ELOG("Only android.mem metric is currently supported");
     return 1;
+  }
+
+  std::unique_ptr<FunctionContext> ctx(new FunctionContext());
+  ctx->tp = tp;
+  auto ret =
+      tp->RegisterScalarFunction("RUN_METRIC", -1, std::move(ctx), &RunMetric);
+  if (ret) {
+    PERFETTO_ELOG("SQLite error: %d", ret);
+    return ret;
   }
 
   auto queries = base::SplitString(sql_metrics::kAndroidMem, ";\n\n");
