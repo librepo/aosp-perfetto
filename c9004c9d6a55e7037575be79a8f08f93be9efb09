@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "530821c2_bd3e280f",
+        "filename": "src/trace_processor/string_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:06:00Z",
+      "side": 1,
+      "message": "They have to be public so the Table::Register method can reference them (through the TCursor template). Otherwise you get errors about private class being referenced from there.",
+      "parentUuid": "bfd47b0f_011e8ec6",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "c9004c9d6a55e7037575be79a8f08f93be9efb09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b0103da_c6c8dbd3",
         "filename": "src/trace_processor/table.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "c9004c9d6a55e7037575be79a8f08f93be9efb09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46c41c83_255cb9d6",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b0103da_c6c8dbd3",
+      "range": {
+        "startLine": 160,
+        "startChar": 29,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "c9004c9d6a55e7037575be79a8f08f93be9efb09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0a954842_3f6ed52d",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bca5145b_2aeb8d82",
+      "range": {
+        "startLine": 161,
+        "startChar": 14,
+        "endLine": 161,
+        "endChar": 22
+      },
+      "revId": "c9004c9d6a55e7037575be79a8f08f93be9efb09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cb5f2dc_1aa8bf9c",
         "filename": "src/trace_processor/table.h",
         "patchSetId": 2
@@ -85,6 +157,24 @@
       "revId": "c9004c9d6a55e7037575be79a8f08f93be9efb09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b2435b6_14b6d8ac",
+        "filename": "src/trace_processor/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-26T10:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb5f2dc_1aa8bf9c",
+      "revId": "c9004c9d6a55e7037575be79a8f08f93be9efb09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
