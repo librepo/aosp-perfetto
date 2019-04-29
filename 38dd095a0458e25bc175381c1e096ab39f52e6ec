@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a93cee65_31a26f88",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-29T12:48:06Z",
+      "side": 1,
+      "message": "Hmmmm it could do this but it\u0027s a bit tricky to implement. There are legitimate cases where null \u003d\u003d 0 but also cases where null !\u003d 0.",
+      "parentUuid": "088e44da_d6a2b4d8",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 43
+      },
+      "revId": "38dd095a0458e25bc175381c1e096ab39f52e6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60ed62a2_b2877806",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 4
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "d9275c99_147a705e",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-29T12:48:06Z",
+      "side": 1,
+      "message": "I\u0027ve added an explicit invalid id and added a DCHECK.",
+      "parentUuid": "60ed62a2_b2877806",
+      "revId": "38dd095a0458e25bc175381c1e096ab39f52e6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfbe5166_7e5fe774",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 4
@@ -53,6 +95,30 @@
       "writtenOn": "2019-04-26T12:01:44Z",
       "side": 1,
       "message": "What\u0027s the cost of these? This will be considerable moving if ran once at the end of the trace, right?\n\n- Is the expectation that rows_for_counter contents will be sorted?\n- Should we consider swapping the vector for a set\n- If we avoid indexing counter ID 0 can we maintain the invariant anyway?",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 78
+      },
+      "revId": "38dd095a0458e25bc175381c1e096ab39f52e6ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3d06fe9_d424bab1",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-29T12:48:06Z",
+      "side": 1,
+      "message": "1. Yes they need to be sorted to preserve timestamp ordering.\n2. Counter for a set will spread the cost out of inserts. Paying the cost a few times at the end of the trace is far better than doing oetherwise.\n3. I\u0027ve removed the remove operation with invalid id but the sorted insert is still necessary.",
+      "parentUuid": "dfbe5166_7e5fe774",
       "range": {
         "startLine": 403,
         "startChar": 0,
