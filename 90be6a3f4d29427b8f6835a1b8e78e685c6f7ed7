@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "946ee523_35e5fbc1",
+        "filename": "include/perfetto/base/string_utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-29T11:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c52b1ec_a2d0453a",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "90be6a3f4d29427b8f6835a1b8e78e685c6f7ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8e610c3_ac649195",
         "filename": "include/perfetto/base/string_utils.h",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "90be6a3f4d29427b8f6835a1b8e78e685c6f7ed7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0736de5f_38fb58fa",
+        "filename": "include/perfetto/base/string_utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-29T11:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e610c3_ac649195",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "90be6a3f4d29427b8f6835a1b8e78e685c6f7ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "dd613897_03cdaed8",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-29T11:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1549086_8e1a7a99",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 59
+      },
+      "revId": "90be6a3f4d29427b8f6835a1b8e78e685c6f7ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17ee7673_f781b4b5",
         "filename": "tools/gen_android_bp",
         "patchSetId": 13
@@ -91,6 +163,30 @@
       "revId": "90be6a3f4d29427b8f6835a1b8e78e685c6f7ed7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e7e4951_2b1c4e70",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-29T11:32:15Z",
+      "side": 1,
+      "message": "The name of this variable has to correspond to the value in the BUILD file so it has to be tool_files.",
+      "parentUuid": "17ee7673_f781b4b5",
+      "range": {
+        "startLine": 216,
+        "startChar": 13,
+        "endLine": 216,
+        "endChar": 23
+      },
+      "revId": "90be6a3f4d29427b8f6835a1b8e78e685c6f7ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
