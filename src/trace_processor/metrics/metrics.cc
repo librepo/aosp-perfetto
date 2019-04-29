@@ -16,11 +16,16 @@
 
 #include "src/trace_processor/metrics/metrics.h"
 
+#include <regex>
+#include <unordered_map>
+#include <vector>
+
 #include "perfetto/base/string_utils.h"
 #include "perfetto/metrics/android/mem_metric.pbzero.h"
 #include "perfetto/metrics/metrics.pbzero.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "src/trace_processor/metrics/sql_metrics.h"
+#include "src/trace_processor/sqlite_utils.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -28,14 +33,35 @@ namespace metrics {
 
 namespace {
 
+int TemplateReplace(
+    const std::string& raw_text,
+    const std::unordered_map<std::string, std::string>& substituitions,
+    std::vector<char>* out) {
+  std::regex re("\\{\\{(\\w*)\\}\\}", std::regex_constants::ECMAScript);
+
+  auto it = std::sregex_iterator(raw_text.begin(), raw_text.end(), re);
+  auto regex_end = std::sregex_iterator();
+  auto start = raw_text.begin();
+  for (; it != regex_end; ++it) {
+    out->insert(out->end(), start, raw_text.begin() + it->position(0));
+
+    const auto& value = substituitions.find(it->str(1))->second;
+    std::copy(value.begin(), value.end(), std::back_inserter(*out));
+    start = raw_text.begin() + it->position(0) + it->length(0);
+  }
+  out->insert(out->end(), start, raw_text.end());
+  out->push_back('\0');
+  return 0;
+}
+
 struct FunctionContext {
   TraceProcessorImpl* tp;
 };
 
 void RunMetric(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
   auto* fn_ctx = static_cast<FunctionContext*>(sqlite3_user_data(ctx));
-  if (argc == 0 || sqlite3_value_type(argv[0]) != SQLITE_TEXT) {
-    sqlite3_result_error(ctx, "Invalid call to RUN_METRIC", -1);
+  if (argc % 2 != 1 || sqlite3_value_type(argv[0]) != SQLITE_TEXT) {
+    sqlite3_result_error(ctx, "RUN_METRIC: Invalid call", -1);
     return;
   }
 
@@ -43,19 +69,39 @@ void RunMetric(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
       reinterpret_cast<const char*>(sqlite3_value_text(argv[0]));
   const char* sql = sql_metrics::FindSqlFromFilename(filename);
   if (!sql) {
-    sqlite3_result_error(ctx, "Unknown filename provided to RUN_METRIC", -1);
+    sqlite3_result_error(ctx, "RUN_METRIC: Unknown filename provided", -1);
     return;
   }
 
-  for (const auto& query : base::SplitString(sql, ";\n\n")) {
-    PERFETTO_DLOG("Executing query in RUN_METRIC: %s", query.c_str());
+  std::unordered_map<std::string, std::string> substitutions;
+  for (int i = 1; i < argc; i += 2) {
+    if (sqlite3_value_type(argv[i]) != SQLITE_TEXT) {
+      sqlite3_result_error(ctx, "RUN_METRIC: Invalid args", -1);
+      return;
+    }
 
-    auto it = fn_ctx->tp->ExecuteQuery(query);
+    auto* key_str = sqlite_utils::ExtractSqliteValue<const char*>(argv[i]);
+    auto* value_str =
+        sqlite_utils::ExtractSqliteValue<const char*>(argv[i + 1]);
+    substitutions[key_str] = value_str;
+  }
+
+  for (const auto& query : base::SplitString(sql, ";\n")) {
+    std::vector<char> buffer;
+    int ret = TemplateReplace(query, substitutions, &buffer);
+    if (ret) {
+      sqlite3_result_error(
+          ctx, "RUN_METRIC: Error when performing substitution", -1);
+      return;
+    }
+
+    PERFETTO_DLOG("RUN_METRIC: Executing query: %s", buffer.data());
+    auto it = fn_ctx->tp->ExecuteQuery(buffer.data());
     if (auto opt_error = it.GetLastError()) {
-      sqlite3_result_error(ctx, "Error when running RUN_METRIC file", -1);
+      sqlite3_result_error(ctx, "RUN_METRIC: Error when running file", -1);
       return;
     } else if (it.Next()) {
-      sqlite3_result_error(ctx, "RUN_METRIC function produced output", -1);
+      sqlite3_result_error(ctx, "RUN_METRIC: function produced output", -1);
       return;
     }
   }
@@ -82,7 +128,7 @@ int ComputeMetrics(TraceProcessorImpl* tp,
     return ret;
   }
 
-  auto queries = base::SplitString(sql_metrics::kAndroidMem, ";\n\n");
+  auto queries = base::SplitString(sql_metrics::kAndroidMem, ";\n");
   for (const auto& query : queries) {
     PERFETTO_DLOG("Executing query: %s", query.c_str());
     auto prep_it = tp->ExecuteQuery(query);
@@ -112,15 +158,32 @@ int ComputeMetrics(TraceProcessorImpl* tp,
   PERFETTO_CHECK(has_next);
   PERFETTO_CHECK(it.Get(0).type == SqlValue::Type::kLong);
 
+  has_next = it.Next();
+  PERFETTO_DCHECK(!has_next);
+
   auto* memory = metrics.set_android_mem();
   memory->set_system_metrics()->set_lmks()->set_total_count(
       static_cast<int32_t>(it.Get(0).long_value));
+
+  it = tp->ExecuteQuery("SELECT * from anon_rss;");
+  while (it.Next()) {
+    const char* name = it.Get(0).string_value;
+
+    auto* process = memory->add_process_metrics();
+    process->set_process_name(name);
+
+    auto* anon = process->set_overall_counters()->set_anon_rss();
+    anon->set_min(it.Get(1).AsDouble());
+    anon->set_max(it.Get(2).AsDouble());
+    anon->set_avg(it.Get(3).AsDouble());
+  }
+  if (auto opt_error = it.GetLastError()) {
+    PERFETTO_ELOG("SQLite error: %s", opt_error->c_str());
+    return 1;
+  }
+
   metrics.Finalize();
-
   *metrics_proto = delegate.StitchSlices();
-
-  has_next = it.Next();
-  PERFETTO_DCHECK(!has_next);
   return 0;
 }
 
