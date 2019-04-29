@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98f440ff_a9f90c71",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-29T13:16:43Z",
+      "side": 1,
+      "message": "const auto\u0026",
+      "range": {
+        "startLine": 1323,
+        "startChar": 2,
+        "endLine": 1323,
+        "endChar": 6
+      },
+      "revId": "276341c4f06a9bc89c3ba0f4a23e5cb85d233fda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
