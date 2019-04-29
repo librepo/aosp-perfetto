@@ -41,6 +41,13 @@ static_library("trace_processor") {
   ]
 }
 
+# Allows for the metrics code to depend on trace processor code.
+source_set("trace_processor_impl") {
+  sources = [
+    "trace_processor_impl.h",
+  ]
+}
+
 source_set("lib") {
   sources = [
     "android_logs_table.cc",
@@ -132,7 +139,6 @@ source_set("lib") {
     "trace_processor_context.cc",
     "trace_processor_context.h",
     "trace_processor_impl.cc",
-    "trace_processor_impl.h",
     "trace_sorter.cc",
     "trace_sorter.h",
     "trace_storage.cc",
@@ -160,9 +166,10 @@ source_set("lib") {
     "../../protos/perfetto/trace/track_event:zero",
     "../base",
     "../protozero",
-    "metrics:gen_merged_sql_metrics",
+    "metrics:lib",
   ]
   public_deps = [
+    ":trace_processor_impl",
     "../../include/perfetto/trace_processor",
   ]
   if (perfetto_build_standalone) {
