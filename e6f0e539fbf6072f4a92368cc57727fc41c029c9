@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "83009686_f897654f",
+        "filename": "src/trace_processor/metrics/android/android_mem_proc_counters.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-30T09:25:35Z",
+      "side": 1,
+      "message": "counter_id will be more performance since b/131297700 is fixed",
+      "range": {
+        "startLine": 20,
+        "startChar": 36,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "e6f0e539fbf6072f4a92368cc57727fc41c029c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f89228b4_ba73010a",
         "filename": "src/trace_processor/metrics/metrics.cc",
         "patchSetId": 8
@@ -41,6 +64,29 @@
         "startChar": 4,
         "endLine": 36,
         "endChar": 19
+      },
+      "revId": "e6f0e539fbf6072f4a92368cc57727fc41c029c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c10eb5e_2bee3bdc",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-04-30T09:25:35Z",
+      "side": 1,
+      "message": "nit typo",
+      "range": {
+        "startLine": 38,
+        "startChar": 56,
+        "endLine": 38,
+        "endChar": 70
       },
       "revId": "e6f0e539fbf6072f4a92368cc57727fc41c029c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
