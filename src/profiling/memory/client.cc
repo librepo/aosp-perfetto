@@ -48,6 +48,7 @@ namespace {
 
 const char kSingleByte[1] = {'x'};
 constexpr std::chrono::seconds kLockTimeout{1};
+constexpr auto kResendBackoffUs = 100;
 
 inline bool IsMainThread() {
   return getpid() == base::GetThreadId();
@@ -202,6 +203,7 @@ std::shared_ptr<Client> Client::CreateAndHandshake(
   PERFETTO_DCHECK(client_config.interval >= 1);
   Sampler sampler{client_config.interval};
   // note: the shared_ptr will retain a copy of the unhooked_allocator
+  sock.SetBlocking(false);
   return std::allocate_shared<Client>(unhooked_allocator, std::move(sock),
                                       client_config, std::move(shmem.value()),
                                       std::move(sampler), getpid(),
@@ -278,11 +280,26 @@ bool Client::RecordMalloc(uint64_t alloc_size,
   msg.payload = const_cast<char*>(stacktop);
   msg.payload_size = static_cast<size_t>(stack_size);
 
-  if (!SendWireMessage(&shmem_, msg)) {
-    PERFETTO_PLOG("Failed to write to shared ring buffer (RecordMalloc).");
+  if (!ResendWireMessageIfBlocking(msg))
     return false;
-  }
+
   return SendControlSocketByte();
+}
+
+bool Client::ResendWireMessageIfBlocking(const WireMessage& msg) {
+  bool sent_message = false;
+  for (;;) {
+    sent_message = SendWireMessage(&shmem_, msg);
+    if (!sent_message && errno == EAGAIN && client_config_.block_client &&
+        IsConnected()) {
+      usleep(kResendBackoffUs);
+    } else {
+      if (!sent_message)
+        PERFETTO_PLOG("Failed to write to shared ring buffer. Disconnecting.");
+      break;
+    }
+  }
+  return sent_message;
 }
 
 bool Client::RecordFree(const uint64_t alloc_address) {
@@ -314,15 +331,25 @@ bool Client::FlushFreesLocked() {
   WireMessage msg = {};
   msg.record_type = RecordType::Free;
   msg.free_header = &free_batch_;
-  if (!SendWireMessage(&shmem_, msg)) {
-    PERFETTO_PLOG("Failed to write to shared ring buffer (FlushFreesLocked).");
+  if (!ResendWireMessageIfBlocking(msg))
     return false;
-  }
   return SendControlSocketByte();
 }
 
+bool Client::IsConnected() {
+  PERFETTO_DCHECK(!sock_.IsBlocking());
+  char buf[1];
+  ssize_t recv_bytes = sock_.Receive(buf, sizeof(buf), nullptr, 0);
+  if (recv_bytes == 0)
+    return false;
+  else if (recv_bytes > 0)
+    return true;
+  return errno == EAGAIN || errno == EWOULDBLOCK;
+}
+
 bool Client::SendControlSocketByte() {
-  if (sock_.Send(kSingleByte, sizeof(kSingleByte)) == -1) {
+  if (sock_.Send(kSingleByte, sizeof(kSingleByte)) == -1 && errno != EAGAIN &&
+      errno != EWOULDBLOCK) {
     PERFETTO_PLOG("Failed to send control socket byte.");
     return false;
   }
