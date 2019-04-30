@@ -301,6 +301,7 @@ void UnwindingWorker::HandleUnwindBatch(pid_t peer_pid) {
 
   size_t i;
   for (i = 0; i < kUnwindBatchSize; ++i) {
+    uint64_t reparses_before = client_data.metadata.reparses;
     // TODO(fmayer): Allow spinlock acquisition to fail and repost Task if it
     // did.
     buf = shmem.BeginRead();
@@ -310,6 +311,10 @@ void UnwindingWorker::HandleUnwindBatch(pid_t peer_pid) {
                  client_data.data_source_instance_id,
                  client_data.sock->peer_pid(), delegate_);
     shmem.EndRead(std::move(buf));
+    // Reparsing takes time, so process the rest in a new batch to avoid timing
+    // out.
+    if (reparses_before < client_data.metadata.reparses)
+      i = kUnwindBatchSize - 1;
   }
 
   if (i == kUnwindBatchSize) {
