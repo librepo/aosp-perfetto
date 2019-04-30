@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03015b99_52238419",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-30T08:40:13Z",
+      "side": 1,
+      "message": "not really sure what\u0027s the intended use of this, but you can\u0027t generally safely convert long to double without losing information, if the number is \u003e 2**53.\nI\u0027d change the check to\n\nPERFETTO_CHECK(type \u003d\u003d kDouble || (type \u003d\u003d kLong \u0026\u0026 long_value \u003c (int64_t(1) \u003c\u003c 53));",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 32
+      },
+      "revId": "e6f0e539fbf6072f4a92368cc57727fc41c029c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f89228b4_ba73010a",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-30T08:40:13Z",
+      "side": 1,
+      "message": "add a comment, this is non trivial. template replacement can be done in a wide variety of ways.\nAlso, this function really need its own unittests.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "e6f0e539fbf6072f4a92368cc57727fc41c029c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f45bef_143efde9",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-30T08:40:13Z",
+      "side": 1,
+      "message": "use R\"(\\{\\{...)\" literal instead of double escaping, regex-es are already complicated enough :D",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "e6f0e539fbf6072f4a92368cc57727fc41c029c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f75c53da_b23e45bf",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-30T08:40:13Z",
+      "side": 1,
+      "message": "what if not found? This will just crash if the key has a typo. Instead should return a meaningful error",
+      "range": {
+        "startLine": 48,
+        "startChar": 39,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "e6f0e539fbf6072f4a92368cc57727fc41c029c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
