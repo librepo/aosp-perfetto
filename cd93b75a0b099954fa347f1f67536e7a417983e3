@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fff23da_0f5ea8f5",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-30T07:59:16Z",
+      "side": 1,
+      "message": "// This function implements the RUN_METRIC sql function",
+      "revId": "cd93b75a0b099954fa347f1f67536e7a417983e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff59194e_ee0d6808",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-30T07:59:16Z",
+      "side": 1,
+      "message": "\"$filename is a metric and as such is not expected to produce any output\"\n\nDo we really want to enforce this? What\u0027s the downside (note: I am *not* proposing we do anything with their output, but also should we really tell them this?)",
+      "range": {
+        "startLine": 58,
+        "startChar": 33,
+        "endLine": 58,
+        "endChar": 68
+      },
+      "revId": "cd93b75a0b099954fa347f1f67536e7a417983e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da1a4aad_9b176887",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-30T07:59:16Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be registered when we initialize TP? \nI would have expected this to happen near the tables initialization.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "cd93b75a0b099954fa347f1f67536e7a417983e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3302efc_0c148826",
+        "filename": "tools/gen_merged_sql_metrics",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-30T07:59:16Z",
+      "side": 1,
+      "message": "tbh Find to me suggests that this scans the filesystem, which is not true.\nMaybe GetBundledMetric ?",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "cd93b75a0b099954fa347f1f67536e7a417983e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
