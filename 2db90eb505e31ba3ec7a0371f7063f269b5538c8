@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f34ea124_c7ca7469",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-30T07:50:18Z",
+      "side": 1,
+      "message": "shouldn\u0027t that depend only on the public trace_processor.h (non-impl) ?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 64
+      },
+      "revId": "2db90eb505e31ba3ec7a0371f7063f269b5538c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
