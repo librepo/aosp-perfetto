@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "25da3cd2_5925ed0e",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-30T14:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fff23da_0f5ea8f5",
+      "revId": "cd93b75a0b099954fa347f1f67536e7a417983e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff59194e_ee0d6808",
         "filename": "src/trace_processor/metrics/metrics.cc",
         "patchSetId": 12
@@ -39,6 +57,30 @@
       "revId": "cd93b75a0b099954fa347f1f67536e7a417983e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f6b3116_5e28a9c0",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-30T14:33:18Z",
+      "side": 1,
+      "message": "I think it\u0027s an error to print stuff during a metrics run yes. There is no downside to not enforcing this but I\u0027d rather define the behaviour than leave it open tbh.",
+      "parentUuid": "ff59194e_ee0d6808",
+      "range": {
+        "startLine": 58,
+        "startChar": 33,
+        "endLine": 58,
+        "endChar": 68
+      },
+      "revId": "cd93b75a0b099954fa347f1f67536e7a417983e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "4a210c8f_ebf7717d",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-30T14:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da1a4aad_9b176887",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "cd93b75a0b099954fa347f1f67536e7a417983e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3302efc_0c148826",
         "filename": "tools/gen_merged_sql_metrics",
         "patchSetId": 12
@@ -85,6 +151,30 @@
       "revId": "cd93b75a0b099954fa347f1f67536e7a417983e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36ccf534_74e4caac",
+        "filename": "tools/gen_merged_sql_metrics",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-30T14:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3302efc_0c148826",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "cd93b75a0b099954fa347f1f67536e7a417983e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
