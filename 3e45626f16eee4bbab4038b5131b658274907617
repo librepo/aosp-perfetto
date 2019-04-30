@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "684e45cd_aed9a189",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-30T08:46:26Z",
+      "side": 0,
+      "message": "who is using this today (before your cls)? Didn\u0027t even realize it was here.",
+      "range": {
+        "startLine": 1342,
+        "startChar": 33,
+        "endLine": 1342,
+        "endChar": 59
+      },
+      "revId": "3e45626f16eee4bbab4038b5131b658274907617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

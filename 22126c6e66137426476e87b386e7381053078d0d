@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95f195f9_4d7bcc51",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-30T08:46:26Z",
+      "side": 1,
+      "message": "+s (sourceS)",
+      "range": {
+        "startLine": 554,
+        "startChar": 29,
+        "endLine": 554,
+        "endChar": 48
+      },
+      "revId": "22126c6e66137426476e87b386e7381053078d0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d5c517_d9577dad",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-04-30T08:46:26Z",
+      "side": 1,
+      "message": "here and everywhere else: s/default/builtin/",
+      "range": {
+        "startLine": 554,
+        "startChar": 11,
+        "endLine": 554,
+        "endChar": 28
+      },
+      "revId": "22126c6e66137426476e87b386e7381053078d0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
