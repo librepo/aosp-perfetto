@@ -56,6 +56,8 @@ namespace perfetto {
 namespace profiling {
 namespace {
 
+constexpr size_t kSendWindow = 4096;
+
 constexpr size_t kMaxFrames = 1000;
 
 // We assume average ~300us per unwind. If we handle up to 1000 unwinds, this
@@ -301,15 +303,23 @@ void UnwindingWorker::HandleUnwindBatch(pid_t peer_pid) {
 
   size_t i;
   for (i = 0; i < kUnwindBatchSize; ++i) {
+    // Transmit window to bookkeeping thread is full. Do not handle or repost
+    // task.
+    if (client_data.transmit_window_sender.full())
+      break;
+
     // TODO(fmayer): Allow spinlock acquisition to fail and repost Task if it
     // did.
     buf = shmem.BeginRead();
     if (!buf)
       break;
-    HandleBuffer(buf, &client_data.metadata,
-                 client_data.data_source_instance_id,
-                 client_data.sock->peer_pid(), delegate_);
+    bool sent = HandleBuffer(buf, &client_data.metadata,
+                             client_data.data_source_instance_id,
+                             client_data.sock->peer_pid(), delegate_);
     shmem.EndRead(std::move(buf));
+    if (sent) {
+      client_data.transmit_window_sender.Send();
+    }
   }
 
   if (i == kUnwindBatchSize) {
@@ -319,7 +329,7 @@ void UnwindingWorker::HandleUnwindBatch(pid_t peer_pid) {
 }
 
 // static
-void UnwindingWorker::HandleBuffer(const SharedRingBuffer::Buffer& buf,
+bool UnwindingWorker::HandleBuffer(const SharedRingBuffer::Buffer& buf,
                                    UnwindingMetadata* unwinding_metadata,
                                    DataSourceInstanceID data_source_instance_id,
                                    pid_t peer_pid,
@@ -330,7 +340,7 @@ void UnwindingWorker::HandleBuffer(const SharedRingBuffer::Buffer& buf,
   // see https://timsong-cpp.github.io/cppwp/n3337/basic.lval#10.8
   if (!ReceiveWireMessage(reinterpret_cast<char*>(buf.data), buf.size, &msg)) {
     PERFETTO_DFATAL("Failed to receive wire message.");
-    return;
+    return false;
   }
 
   if (msg.record_type == RecordType::Malloc) {
@@ -343,6 +353,7 @@ void UnwindingWorker::HandleBuffer(const SharedRingBuffer::Buffer& buf,
     rec.unwinding_time_us = static_cast<uint64_t>(
         ((base::GetWallTimeNs() / 1000) - start_time_us).count());
     delegate->PostAllocRecord(std::move(rec));
+    return true;
   } else if (msg.record_type == RecordType::Free) {
     FreeRecord rec;
     rec.pid = peer_pid;
@@ -350,9 +361,11 @@ void UnwindingWorker::HandleBuffer(const SharedRingBuffer::Buffer& buf,
     // We need to copy this, so we can return the memory to the shmem buffer.
     memcpy(&rec.free_batch, msg.free_header, sizeof(*msg.free_header));
     delegate->PostFreeRecord(std::move(rec));
+    return true;
   } else {
     PERFETTO_DFATAL("Invalid record type.");
   }
+  return false;
 }
 
 void UnwindingWorker::PostHandoffSocket(HandoffData handoff_data) {
@@ -377,10 +390,12 @@ void UnwindingWorker::HandleHandoffSocket(HandoffData handoff_data) {
   UnwindingMetadata metadata(peer_pid,
                              std::move(handoff_data.fds[kHandshakeMaps]),
                              std::move(handoff_data.fds[kHandshakeMem]));
-  ClientData client_data{
-      handoff_data.data_source_instance_id, std::move(sock),
-      std::move(metadata), std::move(handoff_data.shmem),
-  };
+
+  TransmitWindowSender sender(kSendWindow);
+
+  ClientData client_data{handoff_data.data_source_instance_id, std::move(sock),
+                         std::move(metadata), std::move(handoff_data.shmem),
+                         std::move(sender)};
   client_data_.emplace(peer_pid, std::move(client_data));
 }
 
@@ -393,6 +408,27 @@ void UnwindingWorker::PostDisconnectSocket(pid_t pid) {
 
 void UnwindingWorker::HandleDisconnectSocket(pid_t pid) {
   client_data_.erase(pid);
+}
+
+void UnwindingWorker::PostAcknowledgeTransmitWindow(pid_t pid, size_t size) {
+  // We do not need to use a WeakPtr here because the task runner will not
+  // outlive its UnwindingWorker.
+  thread_task_runner_.get()->PostTask(
+      [this, pid, size] { HandleAcknowledgeTransmitWindow(pid, size); });
+}
+
+void UnwindingWorker::HandleAcknowledgeTransmitWindow(pid_t pid, size_t size) {
+  auto it = client_data_.find(pid);
+  if (it == client_data_.end())
+    return;
+
+  ClientData& client_data = it->second;
+  bool was_full = client_data.transmit_window_sender.full();
+  client_data.transmit_window_sender.Acknowledge(size);
+  if (was_full) {
+    thread_task_runner_.get()->PostTask(
+        [this, pid] { HandleUnwindBatch(pid); });
+  }
 }
 
 UnwindingWorker::Delegate::~Delegate() = default;
