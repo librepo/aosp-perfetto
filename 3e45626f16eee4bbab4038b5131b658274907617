@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "126c8255_f2e3ae86",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-04-30T13:07:21Z",
+      "side": 0,
+      "message": "I think it\u0027s a good ideal to mark this as reserved and add a comment about what this field was so we don\u0027t get confused down the line.",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 48
+      },
+      "revId": "3e45626f16eee4bbab4038b5131b658274907617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "684e45cd_aed9a189",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
