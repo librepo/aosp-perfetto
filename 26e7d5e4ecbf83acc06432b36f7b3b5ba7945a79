@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b85b654e_636d8afb",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-01T16:38:18Z",
+      "side": 1,
+      "message": "Isn\u0027t it simpler to just do this as an if statement before the switch rather than introducing PERFETTO_FALLTHROUGH (I really dislike fallthroughs in general :P)",
+      "range": {
+        "startLine": 280,
+        "startChar": 14,
+        "endLine": 285,
+        "endChar": 29
+      },
+      "revId": "26e7d5e4ecbf83acc06432b36f7b3b5ba7945a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
