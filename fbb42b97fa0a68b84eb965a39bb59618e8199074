@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7062803b_b247d9c3",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-01T15:17:20Z",
+      "side": 1,
+      "message": "Sending another patch to add the stats: https://android-review.googlesource.com/c/platform/external/perfetto/+/954545",
+      "parentUuid": "e97d7888_f8396b82",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 4
+      },
+      "revId": "fbb42b97fa0a68b84eb965a39bb59618e8199074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29f9d8c8_74668fc3",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 8
