@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "300d9b7b_253f45a6",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-01T15:48:34Z",
+      "side": 1,
+      "message": "Would prefer if you add a counter to stats.h and then increment it here (see event_tracker.cc for what the increment code should look like).",
+      "range": {
+        "startLine": 38,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "7d0e831e7ee9330fe5d411612e2f66ed75b4b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2274501_2501ec3b",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-01T15:48:34Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 45,
+        "startChar": 41,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "7d0e831e7ee9330fe5d411612e2f66ed75b4b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0026723e_5247518e",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-01T15:48:34Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 64,
+        "startChar": 32,
+        "endLine": 66,
+        "endChar": 11
+      },
+      "revId": "7d0e831e7ee9330fe5d411612e2f66ed75b4b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "792ad4e5_66b6d084",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-01T15:48:34Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 73,
+        "endChar": 11
+      },
+      "revId": "7d0e831e7ee9330fe5d411612e2f66ed75b4b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6062cf7f_15a06b8e",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-01T15:48:34Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 98,
+        "startChar": 30,
+        "endLine": 100,
+        "endChar": 13
+      },
+      "revId": "7d0e831e7ee9330fe5d411612e2f66ed75b4b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90120612_3726515e",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-01T15:48:34Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 114,
+        "startChar": 32,
+        "endLine": 116,
+        "endChar": 11
+      },
+      "revId": "7d0e831e7ee9330fe5d411612e2f66ed75b4b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872ef5c0_598f7d93",
+        "filename": "src/trace_processor/heap_profile_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-01T15:48:34Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 33,
+        "startChar": 46,
+        "endLine": 33,
+        "endChar": 56
+      },
+      "revId": "7d0e831e7ee9330fe5d411612e2f66ed75b4b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "272d623b_367130d8",
+        "filename": "src/trace_processor/heap_profile_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-01T15:48:34Z",
+      "side": 1,
+      "message": "I wonder if we should have a using to make these nicer. Something like:\ntemplate \u003cT\u003e\nusing ProfileIndexed\u003cT\u003e \u003d std::pair\u003cProfileIndex, T\u003e",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 50
+      },
+      "revId": "7d0e831e7ee9330fe5d411612e2f66ed75b4b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81c8bff8_3a2f1cd2",
+        "filename": "src/trace_processor/heap_profile_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-01T15:48:34Z",
+      "side": 1,
+      "message": "Here and below: unless there\u0027s a reason to do otherwise, we always use unordered maps in trace processor.",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "7d0e831e7ee9330fe5d411612e2f66ed75b4b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cb98e58_de329e7b",
+        "filename": "src/trace_processor/heap_profile_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-01T15:48:34Z",
+      "side": 1,
+      "message": "SourceCallstack",
+      "range": {
+        "startLine": 86,
+        "startChar": 35,
+        "endLine": 86,
+        "endChar": 61
+      },
+      "revId": "7d0e831e7ee9330fe5d411612e2f66ed75b4b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
