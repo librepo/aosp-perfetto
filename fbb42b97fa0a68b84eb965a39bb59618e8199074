@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6383edd7_302ece58",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-01T14:33:51Z",
+      "side": 1,
+      "message": "As long as we support that in the trace processor, I guess so :)",
+      "parentUuid": "7d788ef8_20e1f2cb",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 4
+      },
+      "revId": "fbb42b97fa0a68b84eb965a39bb59618e8199074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29f9d8c8_74668fc3",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 8
