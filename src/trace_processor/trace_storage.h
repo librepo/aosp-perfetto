@@ -585,6 +585,104 @@ class TraceStorage {
   };
   using StatsMap = std::array<Stats, stats::kNumKeys>;
 
+  class HeapProfileFrame {
+   public:
+    int64_t FindOrInsert(StringId name_id,
+                         int64_t mapping_row,
+                         int64_t rel_pc) {
+      for (size_t i = 0; i < name_.size(); ++i) {
+        if (name_id == name_[i] && mapping_row == mapping_[i] &&
+            rel_pc == rel_pc_[i]) {
+          return static_cast<int64_t>(i);
+        }
+      }
+
+      name_.emplace_back(name_id);
+      mapping_.emplace_back(mapping_row);
+      rel_pc_.emplace_back(rel_pc);
+      return static_cast<int64_t>(name_.size()) - 1;
+    }
+
+   private:
+    std::deque<StringId> name_;
+    std::deque<int64_t> mapping_;
+    std::deque<int64_t> rel_pc_;
+  };
+
+  class HeapProfileCallsite {
+   public:
+    int64_t FindOrInsert(int64_t depth, int64_t parent_id, int64_t frame_row) {
+      for (size_t i = 0; i < frame_depth_.size(); ++i) {
+        if (depth == frame_depth_[i] && parent_id == parent_callsite_id_[i] &&
+            frame_row == frame_id_[i]) {
+          return static_cast<int64_t>(i);
+        }
+      }
+      frame_depth_.emplace_back(depth);
+      parent_callsite_id_.emplace_back(parent_id);
+      frame_id_.emplace_back(frame_row);
+      return static_cast<int64_t>(frame_depth_.size()) - 1;
+    }
+
+   private:
+    std::deque<int64_t> frame_depth_;
+    std::deque<int64_t> parent_callsite_id_;
+    std::deque<int64_t> frame_id_;
+  };
+
+  class HeapProfileMapping {
+   public:
+    int64_t FindOrInsert(StringId build_id,
+                         int64_t offset,
+                         int64_t start,
+                         int64_t end,
+                         StringId name_id) {
+      for (size_t i = 0; i < build_id_.size(); ++i) {
+        if (build_id == build_id_[i] && offset == offset_[i] &&
+            start == start_[i] && end == end_[i] && name_id == name_[i]) {
+          return static_cast<int64_t>(i);
+        }
+      }
+
+      build_id_.emplace_back(build_id);
+      offset_.emplace_back(offset);
+      start_.emplace_back(start);
+      end_.emplace_back(end);
+      name_.emplace_back(name_id);
+      return static_cast<int64_t>(build_id_.size()) - 1;
+    }
+
+   private:
+    std::deque<StringId> build_id_;
+    std::deque<int64_t> offset_;
+    std::deque<int64_t> start_;
+    std::deque<int64_t> end_;
+    std::deque<int64_t> load_bias_;
+    std::deque<StringId> name_;
+  };
+
+  class HeapProfileAllocation {
+   public:
+    void Insert(int64_t timestamp,
+                int64_t pid,
+                int64_t callsite_id,
+                int64_t count,
+                int64_t size) {
+      ts_.emplace_back(timestamp);
+      pid_.emplace_back(pid);
+      callsite_id_.emplace_back(callsite_id);
+      count_.emplace_back(count);
+      size_.emplace_back(size);
+    }
+
+   private:
+    std::deque<int64_t> ts_;
+    std::deque<int64_t> pid_;
+    std::deque<int64_t> callsite_id_;
+    std::deque<int64_t> count_;
+    std::deque<int64_t> size_;
+  };
+
   void ResetStorage();
 
   UniqueTid AddEmptyThread(uint32_t tid) {
@@ -695,6 +793,34 @@ class TraceStorage {
   const RawEvents& raw_events() const { return raw_events_; }
   RawEvents* mutable_raw_events() { return &raw_events_; }
 
+  const HeapProfileMapping& heap_profile_mapping() const {
+    return heap_profile_mapping_;
+  }
+  HeapProfileMapping* mutable_heap_profile_mapping() {
+    return &heap_profile_mapping_;
+  }
+
+  const HeapProfileFrame& heap_profile_frame() const {
+    return heap_profile_frame_;
+  }
+  HeapProfileFrame* mutable_heap_profile_frame() {
+    return &heap_profile_frame_;
+  }
+
+  const HeapProfileCallsite& heap_profile_callsite() const {
+    return heap_profile_callsite_;
+  }
+  HeapProfileCallsite* mutable_heap_profile_callsite() {
+    return &heap_profile_callsite_;
+  }
+
+  const HeapProfileAllocation& heap_profile_allocation() const {
+    return heap_profile_allocation_;
+  }
+  HeapProfileAllocation* mutable_heap_profile_allocation() {
+    return &heap_profile_allocation_;
+  }
+
   const StringPool& string_pool() const { return string_pool_; }
 
   // |unique_processes_| always contains at least 1 element becuase the 0th ID
@@ -766,6 +892,11 @@ class TraceStorage {
   // trace.
   RawEvents raw_events_;
   AndroidLogs android_log_;
+
+  HeapProfileMapping heap_profile_mapping_;
+  HeapProfileFrame heap_profile_frame_;
+  HeapProfileCallsite heap_profile_callsite_;
+  HeapProfileAllocation heap_profile_allocation_;
 };
 
 }  // namespace trace_processor
