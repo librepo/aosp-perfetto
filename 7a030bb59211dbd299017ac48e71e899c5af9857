@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5f36b09_8bde3849",
+        "filename": "tools/gen_build",
+        "patchSetId": 4
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-01T13:08:22Z",
+      "side": 1,
+      "message": "optional: Any reason this is no longer passed to the __init__ (with an explicit outs\u003d instead of **kwargs)?",
+      "range": {
+        "startLine": 503,
+        "startChar": 4,
+        "endLine": 506,
+        "endChar": 5
+      },
+      "revId": "7a030bb59211dbd299017ac48e71e899c5af9857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aab0ede5_3360d7e9",
+        "filename": "tools/gen_merged_sql_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-01T13:08:22Z",
+      "side": 1,
+      "message": "Why cstring rather than string.h? AFAICT we standardized on the latter.",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "7a030bb59211dbd299017ac48e71e899c5af9857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
