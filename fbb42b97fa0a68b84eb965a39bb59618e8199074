@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e97d7888_f8396b82",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-01T14:36:27Z",
+      "side": 1,
+      "message": "Maybe we should instead record some metrics for the duration of import and make them available via SQL?.. I added a TODO for now.",
+      "parentUuid": "6383edd7_302ece58",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 4
+      },
+      "revId": "fbb42b97fa0a68b84eb965a39bb59618e8199074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29f9d8c8_74668fc3",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 8
