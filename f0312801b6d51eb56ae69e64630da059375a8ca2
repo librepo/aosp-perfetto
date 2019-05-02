@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66cac468_f861f33f",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-02T15:54:26Z",
+      "side": 1,
+      "message": "Is this different to this.shouldSummarize on purpose? If not can reuse that and if not maybe we can extract the common bits.",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "f0312801b6d51eb56ae69e64630da059375a8ca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365f512e_ed67c7fb",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-02T15:54:26Z",
+      "side": 1,
+      "message": "nit: this one can also be await now.",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 21
+      },
+      "revId": "f0312801b6d51eb56ae69e64630da059375a8ca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
