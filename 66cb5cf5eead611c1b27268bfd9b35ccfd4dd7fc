@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "23a30d66_2f7f388f",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-02T15:57:40Z",
+      "side": 1,
+      "message": "Setting it to 2 now. I don\u0027t think we should wait very long before attempting this on the service thread, and it\u0027s a relatively cheap no-op if there are no commits.",
+      "parentUuid": "af16625a_1552e31a",
+      "range": {
+        "startLine": 70,
+        "startChar": 52,
+        "endLine": 70,
+        "endChar": 53
+      },
+      "revId": "66cb5cf5eead611c1b27268bfd9b35ccfd4dd7fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29acdad0_aa72ce0b",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "66cb5cf5eead611c1b27268bfd9b35ccfd4dd7fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2161d970_2c11a0e2",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-02T15:57:40Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "29acdad0_aa72ce0b",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 52
+      },
+      "revId": "66cb5cf5eead611c1b27268bfd9b35ccfd4dd7fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
