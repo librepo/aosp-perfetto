@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4bb8030_5d9ac994",
+        "filename": "BUILD.extras",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-02T11:54:06Z",
+      "side": 1,
+      "message": "Let\u0027s add trailing commas for nicer diffs later.",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "revId": "808d847ec479ba3fd701e75d383af70fcb3da697",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46aaa366_09fa4804",
+        "filename": "BUILD.extras",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-02T11:54:06Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 44
+      },
+      "revId": "808d847ec479ba3fd701e75d383af70fcb3da697",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
