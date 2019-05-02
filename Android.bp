@@ -280,6 +280,7 @@ cc_library_shared {
     "src/traced/service/lazy_producer.cc",
     "src/traced/service/service.cc",
     "src/tracing/api_impl/consumer_api.cc",
+    "src/tracing/api_impl/producer_api.cc",
     "src/tracing/core/android_log_config.cc",
     "src/tracing/core/android_power_config.cc",
     "src/tracing/core/chrome_config.cc",
