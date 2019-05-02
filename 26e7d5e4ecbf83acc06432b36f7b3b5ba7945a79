@@ -46,6 +46,30 @@
       "revId": "26e7d5e4ecbf83acc06432b36f7b3b5ba7945a79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b6a45fd_86ba8af8",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-02T10:18:29Z",
+      "side": 1,
+      "message": "Yup the if inside the switch is also fine - I just really want to avoid the fallthrough :D",
+      "parentUuid": "78fb5670_a84b9ca7",
+      "range": {
+        "startLine": 280,
+        "startChar": 14,
+        "endLine": 285,
+        "endChar": 29
+      },
+      "revId": "26e7d5e4ecbf83acc06432b36f7b3b5ba7945a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
