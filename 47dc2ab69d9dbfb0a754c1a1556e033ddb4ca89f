@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "859c9249_9955fd5a",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-02T12:31:33Z",
+      "side": 1,
+      "message": "this looks like a typo, clearer if you do 1024*10 (since it seems like this is intentional).",
+      "range": {
+        "startLine": 43,
+        "startChar": 31,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "47dc2ab69d9dbfb0a754c1a1556e033ddb4ca89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c0fa78_59b15103",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-02T12:31:33Z",
+      "side": 1,
+      "message": "not specifying the type of inheritance on purpose?",
+      "range": {
+        "startLine": 89,
+        "startChar": 26,
+        "endLine": 89,
+        "endChar": 48
+      },
+      "revId": "47dc2ab69d9dbfb0a754c1a1556e033ddb4ca89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e7e4e09_aa4eb91d",
+        "filename": "src/profiling/memory/transmit_window.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-02T12:31:33Z",
+      "side": 1,
+      "message": "nit: methods could use some reordering/linebreaks in between. the delegate destructor being interleaved looks weird",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 4
+      },
+      "revId": "47dc2ab69d9dbfb0a754c1a1556e033ddb4ca89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abfc60ca_044e1d41",
+        "filename": "src/profiling/memory/transmit_window.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-02T12:31:33Z",
+      "side": 1,
+      "message": "Similarly to other cls - comments (on what this does, and how it\u0027s used) would be good to have. While the logic is readable when looking at the diff alone, it\u0027s quite spread and non self-explanatory when reading the implementation files by themselves.",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "47dc2ab69d9dbfb0a754c1a1556e033ddb4ca89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0840b749_4f75fda8",
+        "filename": "src/profiling/memory/transmit_window.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-02T12:31:33Z",
+      "side": 1,
+      "message": "optional: I\u0027d consider using \"\u003e\u003d\", even if it should never exceed the threshold barring bugs.",
+      "range": {
+        "startLine": 31,
+        "startChar": 44,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "47dc2ab69d9dbfb0a754c1a1556e033ddb4ca89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "468b1368_73f343f2",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-02T12:31:33Z",
+      "side": 1,
+      "message": "20k unack\u0027d messages per process? I don\u0027t have a good mental estimate for whether this is reasonable, but my impression is that this is too big of a window.",
+      "range": {
+        "startLine": 59,
+        "startChar": 31,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "47dc2ab69d9dbfb0a754c1a1556e033ddb4ca89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "514dc462_f4db6ace",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-02T12:31:33Z",
+      "side": 1,
+      "message": "would it be more descriptive (wrt its purpose) to call it something like \"posted_bookkeeping_task\"?",
+      "range": {
+        "startLine": 320,
+        "startChar": 9,
+        "endLine": 320,
+        "endChar": 13
+      },
+      "revId": "47dc2ab69d9dbfb0a754c1a1556e033ddb4ca89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
