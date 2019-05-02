@@ -235,4 +235,6 @@ bool TraceWriter::SetFirstChunkId(ChunkID) {
   return false;
 }
 
+TraceWriterBase::~TraceWriterBase() = default;
+
 }  // namespace perfetto
