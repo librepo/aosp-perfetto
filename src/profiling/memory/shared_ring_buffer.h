@@ -100,8 +100,16 @@ class SharedRingBuffer {
   Buffer BeginWrite(const ScopedSpinlock& spinlock, size_t size);
   void EndWrite(Buffer buf);
 
-  Buffer BeginRead();
-  void EndRead(Buffer);
+  Buffer BeginRead() {
+    ScopedSpinlock spinlock(&meta_->spinlock, ScopedSpinlock::Mode::Blocking);
+    return BeginRead(spinlock);
+  }
+  Buffer BeginRead(const ScopedSpinlock& spinlock);
+  void EndRead(Buffer buf) {
+    ScopedSpinlock spinlock(&meta_->spinlock, ScopedSpinlock::Mode::Blocking);
+    return EndRead(std::move(buf), spinlock);
+  }
+  void EndRead(Buffer, const ScopedSpinlock&);
 
   Stats GetStats(ScopedSpinlock& spinlock) {
     PERFETTO_DCHECK(spinlock.locked());
