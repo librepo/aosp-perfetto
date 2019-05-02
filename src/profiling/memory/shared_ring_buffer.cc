@@ -220,8 +220,9 @@ void SharedRingBuffer::EndWrite(Buffer buf) {
       static_cast<uint32_t>(buf.size), std::memory_order_release);
 }
 
-SharedRingBuffer::Buffer SharedRingBuffer::BeginRead() {
-  ScopedSpinlock spinlock(&meta_->spinlock, ScopedSpinlock::Mode::Blocking);
+SharedRingBuffer::Buffer SharedRingBuffer::BeginRead(
+    const ScopedSpinlock& spinlock) {
+  PERFETTO_DCHECK(spinlock.locked());
 
   base::Optional<PointerPositions> opt_pos = GetPointerPositions(spinlock);
   if (!opt_pos) {
@@ -265,10 +266,10 @@ SharedRingBuffer::Buffer SharedRingBuffer::BeginRead() {
   return Buffer(rd_ptr, size);
 }
 
-void SharedRingBuffer::EndRead(Buffer buf) {
+void SharedRingBuffer::EndRead(Buffer buf, const ScopedSpinlock& spinlock) {
   if (!buf)
     return;
-  ScopedSpinlock spinlock(&meta_->spinlock, ScopedSpinlock::Mode::Blocking);
+  PERFETTO_DCHECK(spinlock.locked());
   size_t size_with_header = base::AlignUp<kAlignment>(buf.size + kHeaderSize);
   meta_->read_pos += size_with_header;
   meta_->stats.num_reads_succeeded++;
