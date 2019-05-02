@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "569e29fc_6de45975",
+        "filename": "ui/src/tracks/thread_state/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-05-02T14:02:09Z",
+      "side": 1,
+      "message": "Yes, whoops.",
+      "parentUuid": "17d0628c_bf2c0723",
+      "range": {
+        "startLine": 45,
+        "startChar": 22,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "01f1b7b19094041260d5e59f3b08ed3ff789b958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae82f604_6010816a",
         "filename": "ui/src/tracks/thread_state/frontend.ts",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "01f1b7b19094041260d5e59f3b08ed3ff789b958",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3376d6f0_889f6313",
+        "filename": "ui/src/tracks/thread_state/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-05-02T14:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae82f604_6010816a",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 28
+      },
+      "revId": "01f1b7b19094041260d5e59f3b08ed3ff789b958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
