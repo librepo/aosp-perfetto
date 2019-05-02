@@ -16,3 +16,15 @@
 
 -- Create all the views used to generate the Android Memory metrics proto.
 SELECT RUN_METRIC('android_mem_lmk.sql');
+
+-- Generate the process counter metrics.
+SELECT RUN_METRIC('android_mem_proc_counters.sql',
+                  'table_name',
+                  'file_rss',
+                  'counter_names',
+                  '("mem.rss.anon")');
+SELECT RUN_METRIC('android_mem_proc_counters.sql',
+                  'table_name',
+                  'anon_rss',
+                  'counter_names',
+                  '("mem.rss.anon")');
