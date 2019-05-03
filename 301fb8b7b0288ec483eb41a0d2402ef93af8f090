@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ec9dbe9_b0d1e82b",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-03T12:58:41Z",
+      "side": 1,
+      "message": "It\u0027d be nice to keep the build with DCHECKs operational.",
+      "range": {
+        "startLine": 231,
+        "startChar": 18,
+        "endLine": 231,
+        "endChar": 30
+      },
+      "revId": "301fb8b7b0288ec483eb41a0d2402ef93af8f090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9eee09_693aaf4f",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-03T12:58:41Z",
+      "side": 1,
+      "message": "optional: could consider making this part of the config, and overloading it to also serve as the \"should client block\" (with a special value, e.g. 0, to mean that the client shouldn\u0027t block). OTOH no big deal, it\u0027s unlikely to be a parameter that\u0027s tweaked much.",
+      "range": {
+        "startLine": 52,
+        "startChar": 15,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "301fb8b7b0288ec483eb41a0d2402ef93af8f090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9813804_08f29460",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-03T12:58:41Z",
+      "side": 1,
+      "message": "nitty nit: I think this comment should stay right above the std::allocate_shared (as that\u0027s what it refers to).",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 9
+      },
+      "revId": "301fb8b7b0288ec483eb41a0d2402ef93af8f090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a11e4750_b9795b6e",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-03T12:58:41Z",
+      "side": 1,
+      "message": "Couple of points:\n\n(1) The new method name suggests that it\u0027s retrying a send that\u0027s already been attempted. Would something like \"SendWireMessageWithRetriesIfBlocking\" be better? Yes, very verbose, but it\u0027s not a commonly referenced method name.\n\n(2) The branching logic is laid out in a confusing way atm, how about something like:\n\nbool Client::ResendWireMessageIfBlocking(const WireMessage\u0026 msg) {\n  for (;;) {\n    if(SendWireMessage(\u0026shmem_, msg))\n      return true;\n\n    // retry if in blocking mode and still connected\n    if (client_config_.block_client \u0026\u0026 base::IsAgain(errno) \u0026\u0026 IsConnected()) {\n      usleep(kResendBackoffUs);\n      continue;\n    }\n    PERFETTO_PLOG(\"Failed to write to shared ring buffer. Disconnecting.\");\n    return false;\n  }\n}",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 1
+      },
+      "revId": "301fb8b7b0288ec483eb41a0d2402ef93af8f090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6ec8e96_432e93d2",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-03T12:58:41Z",
+      "side": 1,
+      "message": "add a short comment as a reminder that this codepath shouldn\u0027t be taken under the current client\u003c-\u003eheapprofd protocol?\n\northogonal nit: could drop the \"else\"",
+      "range": {
+        "startLine": 365,
+        "startChar": 2,
+        "endLine": 365,
+        "endChar": 6
+      },
+      "revId": "301fb8b7b0288ec483eb41a0d2402ef93af8f090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5acca6af_4d124ca7",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-03T12:58:41Z",
+      "side": 1,
+      "message": "Worth commenting that this is only valid for non-blocking socket mode (not obvious without looking through the impl).",
+      "range": {
+        "startLine": 102,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 18
+      },
+      "revId": "301fb8b7b0288ec483eb41a0d2402ef93af8f090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5417d8c9_5493cb08",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-03T12:58:41Z",
+      "side": 1,
+      "message": "tbh: yuuuuck. Possible counter-proposal on how to structure this:\n\n  bool should_repost_task \u003d false;\n  for (size_t i \u003d 0; i \u003c kUnwindBatchSize; ++i) {\n    uint64_t reparses_before \u003d client_data.metadata.reparses;\n    // TODO(fmayer): Allow spinlock acquisition to fail and repost Task if it\n    // did.\n    buf \u003d shmem.BeginRead();\n    if (!buf)\n      break;\n    HandleBuffer(buf, \u0026client_data.metadata,\n                 client_data.data_source_instance_id,\n                 client_data.sock-\u003epeer_pid(), delegate_);\n    shmem.EndRead(std::move(buf));\n    // Reparsing takes time, so process the rest in a new batch to avoid timing\n    // out.\n    if (client_data.metadata.reparses \u003e reparses_before) {\n      should_repost_task \u003d true;\n      break;\n    }\n    if (i \u003d\u003d kUnwindBatchSize - 1)\n      should_repost_task \u003d true;\n  }\n\n  if (should_repost_task) {\n    thread_task_runner_.get()-\u003ePostTask(\n        [this, peer_pid] { HandleUnwindBatch(peer_pid); });\n  }",
+      "range": {
+        "startLine": 302,
+        "startChar": 3,
+        "endLine": 323,
+        "endChar": 3
+      },
+      "revId": "301fb8b7b0288ec483eb41a0d2402ef93af8f090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9151947_1d8b2ddd",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-03T12:58:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t matter much in practice, but I\u0027d suggest putting this data member before the #ifdef (perhaps after |maps|). There are no strong layout/ordering requirements for this field. And if we do have the horrible pattern of the data layout of the class being dependent on #ifdef\u0027s, at least it\u0027s less suspicious if they\u0027re all at the end of the class.",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 19
+      },
+      "revId": "301fb8b7b0288ec483eb41a0d2402ef93af8f090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
