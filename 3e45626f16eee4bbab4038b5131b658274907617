@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ced8218a_e0639091",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-05-03T23:21:26Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "126c8255_f2e3ae86",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 48
+      },
+      "revId": "3e45626f16eee4bbab4038b5131b658274907617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "684e45cd_aed9a189",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-30T08:46:26Z",
       "side": 0,
       "message": "who is using this today (before your cls)? Didn\u0027t even realize it was here.",
+      "range": {
+        "startLine": 1342,
+        "startChar": 33,
+        "endLine": 1342,
+        "endChar": 59
+      },
+      "revId": "3e45626f16eee4bbab4038b5131b658274907617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16e3ca82_581195e9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-05-03T23:21:26Z",
+      "side": 0,
+      "message": "Any chromium client that uses perfetto:\nhttps://cs.chromium.org/search/?q\u003ddisable_clock_snapshotting+-f:third+-f:debug\u0026type\u003dcs",
+      "parentUuid": "684e45cd_aed9a189",
       "range": {
         "startLine": 1342,
         "startChar": 33,
