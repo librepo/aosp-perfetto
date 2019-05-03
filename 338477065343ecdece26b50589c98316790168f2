@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ce3786c_399c0d6d",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-03T14:12:45Z",
+      "side": 1,
+      "message": "file ?",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "338477065343ecdece26b50589c98316790168f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d474a03_1fa63597",
+        "filename": "src/trace_processor/metrics/android/android_mem_proc_counters.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-03T14:12:45Z",
+      "side": 1,
+      "message": "Should we simplify and just do \u003d {{counter_name}}? No need for the IN construct",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "338477065343ecdece26b50589c98316790168f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
