@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "059f19fc_3a0ac68f",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 20
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-03T17:14:12Z",
+      "side": 1,
+      "message": "don\u0027t you need ;\\n\\n ?",
+      "range": {
+        "startLine": 25,
+        "startChar": 33,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "89d03742c4a72988744d9f364df6c783553b2859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7bb44f8_4e5b7f19",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-03T17:14:12Z",
+      "side": 1,
+      "message": "shouldn\u0027t there be optional spaces between {{ and \\w? like\n\\{\\s*(...)\\s*\\}",
+      "range": {
+        "startLine": 38,
+        "startChar": 21,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "89d03742c4a72988744d9f364df6c783553b2859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e46ed6a_f26e52c9",
+        "filename": "src/trace_processor/metrics/metrics.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-03T17:14:12Z",
+      "side": 1,
+      "message": "out of curiosity why this is not a std::string instead of a vector\u003cchar\u003e?",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "89d03742c4a72988744d9f364df6c783553b2859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
