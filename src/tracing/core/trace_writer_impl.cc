@@ -235,4 +235,8 @@ bool TraceWriter::SetFirstChunkId(ChunkID) {
   return false;
 }
 
+TraceWriterBase::~TraceWriterBase() {
+  PERFETTO_DLOG("~TraceWriterBase dtor");  // TODO remove.  DNS
+}
+
 }  // namespace perfetto
