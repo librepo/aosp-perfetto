@@ -109,6 +109,7 @@ struct UnwindingMetadata {
     PERFETTO_CHECK(maps.Parse());
   }
   void ReparseMaps() {
+    reparses++;
     maps.Reset();
     maps.Parse();
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
@@ -126,6 +127,7 @@ struct UnwindingMetadata {
   std::unique_ptr<unwindstack::JitDebug> jit_debug;
   std::unique_ptr<unwindstack::DexFiles> dex_files;
 #endif
+  uint64_t reparses = 0;
 };
 
 bool DoUnwind(WireMessage*, UnwindingMetadata* metadata, AllocRecord* out);
