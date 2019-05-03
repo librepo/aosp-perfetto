@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "f0d6ca03_054a0aa1",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-03T16:12:28Z",
+      "side": 1,
+      "message": "The problem was partial sends. But not all callers care about partial sends anymore, so I removed this.",
+      "parentUuid": "c8747589_bd2a38d5",
+      "range": {
+        "startLine": 231,
+        "startChar": 18,
+        "endLine": 231,
+        "endChar": 30
+      },
+      "revId": "301fb8b7b0288ec483eb41a0d2402ef93af8f090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e9eee09_693aaf4f",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 16
