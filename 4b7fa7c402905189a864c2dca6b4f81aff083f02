@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a559460b_8a945355",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-03T17:10:49Z",
+      "side": 1,
+      "message": "isn\u0027t this going to use system clang (instead of the hermetic one) in the other cases?\nI haven\u0027t though too deep but I was thinking something along the lines of\n(current_toolchain \u003d\u003d host_toolchain \u0026\u0026 is_linux_host) || \n(current_toolchain \u003d\u003d target_toolchain \u0026\u0026 is_linux)",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "4b7fa7c402905189a864c2dca6b4f81aff083f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
