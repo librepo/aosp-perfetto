@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "295aa6d0_6624218d",
+        "filename": "include/perfetto/public/producer_api.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-03T17:50:44Z",
+      "side": 1,
+      "message": "I think we need to an acquire load of something (probably |sessions|) before we can deference the actual session data. Otherwise it might not have finished constructing.",
+      "range": {
+        "startLine": 97,
+        "startChar": 46,
+        "endLine": 97,
+        "endChar": 59
+      },
+      "revId": "0e5e0d822875d170ecc1a25c626f737048865009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
