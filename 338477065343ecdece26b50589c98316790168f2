@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11436ca3_17a50f2b",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-03T14:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce3786c_399c0d6d",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "338477065343ecdece26b50589c98316790168f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d474a03_1fa63597",
         "filename": "src/trace_processor/metrics/android/android_mem_proc_counters.sql",
         "patchSetId": 19
@@ -45,6 +69,30 @@
       "revId": "338477065343ecdece26b50589c98316790168f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83814e21_3ef5f333",
+        "filename": "src/trace_processor/metrics/android/android_mem_proc_counters.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-03T14:31:17Z",
+      "side": 1,
+      "message": "Whichever you think is more maintainable tbh. Changing to \u003d.",
+      "parentUuid": "7d474a03_1fa63597",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "338477065343ecdece26b50589c98316790168f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
