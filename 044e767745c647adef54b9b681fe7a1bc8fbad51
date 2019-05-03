@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbdb29fd_ae2d4f8e",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-03T09:48:39Z",
+      "side": 1,
+      "message": "maybe (in another CL) we should switch to getopt also here.",
+      "range": {
+        "startLine": 513,
+        "startChar": 8,
+        "endLine": 513,
+        "endChar": 22
+      },
+      "revId": "044e767745c647adef54b9b681fe7a1bc8fbad51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97d641d2_f0e1abc7",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-03T09:48:39Z",
+      "side": 1,
+      "message": "I think Wall time was fine for host tools. The only difference is suspend (which is very rare on non-android). And even if it happens, you don\u0027t want to count that time as query time :D",
+      "range": {
+        "startLine": 624,
+        "startChar": 22,
+        "endLine": 624,
+        "endChar": 35
+      },
+      "revId": "044e767745c647adef54b9b681fe7a1bc8fbad51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
