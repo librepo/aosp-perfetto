@@ -1,0 +1,135 @@
+/*
+ * Copyright (C) 2019 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef INCLUDE_PERFETTO_PUBLIC_PRODUCER_API_H_
+#define INCLUDE_PERFETTO_PUBLIC_PRODUCER_API_H_
+
+#include <assert.h>
+#include <stddef.h>
+#include <stdint.h>
+
+#include <array>
+#include <atomic>
+#include <functional>
+#include <memory>
+#include <mutex>
+
+// No perfetto headers outside of /public/ and protozero should be leaked here.
+
+#include "perfetto/protozero/message.h"
+#include "perfetto/protozero/message_handle.h"
+#include "perfetto/public/context.h"
+#include "perfetto/public/internal_types.h"
+#include "perfetto/public/trace_writer_base.h"
+#include "perfetto/trace/trace_packet.pbzero.h"
+
+namespace perfetto {
+
+class DataSourceConfig;
+
+class DataSourceBase {
+ public:
+  virtual ~DataSourceBase();
+
+  // TODO: introduce SetupArgs, StartArgs, StopArgs, even if they are empty
+  // structs. It's more future proof in terms of API compat.
+  virtual void OnSetup(const DataSourceConfig&) = 0;
+  virtual void OnStart() = 0;
+  virtual void OnStop() = 0;
+};
+
+template <typename T>
+class DataSource : public DataSourceBase {
+ public:
+  // Argument passed to the lambda argument of Trace() (below).
+  template <typename PacketType>
+  struct TraceArgs {
+    PacketType* packet;
+
+    // TODO: add a getter for the DataSource instance, handling the scoped lock.
+    // Something like:
+    // LockedHandle<T> data_source();
+    // which under the hoods holds session.lock;
+  };
+
+  template <typename PacketType, typename LambdaType>
+  static void Trace(LambdaType tracing_fn) {
+    constexpr auto kMaxSessions = internal::kMaxSessions;
+    auto sessions =
+        static_state_.enabled_sessions.load(std::memory_order_relaxed);
+    if (!PERFETTO_INTERNAL_UNLIKELY(sessions))
+      return;
+
+    // See internal_types.h for the structure of the TLS.
+
+    // TODO: binary size: all the stuff below should be outlined. Or at least
+    // we should have some compile-time traits like kOptimizeBinarySize /
+    // kOptimizeTracingLatency.
+    auto* ctx = Context::Get();
+    if (PERFETTO_INTERNAL_UNLIKELY(!tls_state_)) {
+      tls_state_ = ctx->GetDataSourceTLS(static_state_.id);
+      assert(tls_state_);  // TODO do we assume this never fails?
+      // if (!tls_state_) {
+      //   assert(false);
+      //   return;  // TODO: fail with out-of-slots error here?
+      // }
+    } else if (PERFETTO_INTERNAL_UNLIKELY(tls_state_->destroyed)) {
+      return;
+    }
+
+    for (uint32_t session_id = 0; session_id < kMaxSessions; session_id++) {
+      if (!(sessions & (1 << session_id)))
+        continue;
+      perfetto::internal::Session& session = *static_state_.session(session_id);
+
+      auto& tls_writers = tls_state_->trace_writers;
+      TraceWriterBase* trace_writer = tls_writers[session_id].get();
+
+      if (PERFETTO_INTERNAL_UNLIKELY(!trace_writer)) {
+        tls_writers[session_id] = ctx->CreateTraceWriter(session.buffer_id);
+        trace_writer = tls_writers[session_id].get();
+        assert(trace_writer);
+        // if (!trace_writer) {
+        //   assert(false);
+        //   return;  // TODO: fail with out-of-slots error here?
+        // }
+      }
+
+      auto packet = trace_writer->NewTracePacket();
+      tracing_fn(TraceArgs<PacketType>{&*packet});
+    }
+  }
+
+  // Static state. Accessed by the static Trace() method fastpaths.
+  static internal::DataSourceStaticState static_state_;
+
+  // TODO: do some perf tests. I am not 100% sure that caching a pointer in a
+  // per-data-source TLS is particularly faster than accessing the one global
+  // Context's TLS, by doing Context::Get()->GetTLS()->data_sources[id].
+  // It's definitely not-slower but then I don't know if we can hit some TLS
+  // slot limits if we use one slot per data source, instead than one slot in
+  // total (the context one).
+
+  // This TLS object is a cached raw pointer and has no destructor delibrately.
+  // The Context is supposed to create and manage the lifetime of the actual
+  // per-thread DataSourceThreadLocalState obtained via
+  // CreateTraceWriter().
+  static thread_local internal::DataSourceThreadLocalState* tls_state_;
+};
+
+}  // namespace perfetto
+
+#endif  // INCLUDE_PERFETTO_PUBLIC_PRODUCER_API_H_
