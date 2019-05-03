@@ -234,7 +234,7 @@ ssize_t UnixSocketRaw::SendMsgAll(struct msghdr* msg) {
   while (msg->msg_iov) {
     ssize_t sent = PERFETTO_EINTR(sendmsg(*fd_, msg, kNoSigPipe));
     if (sent <= 0) {
-      if (sent == -1 && (errno == EAGAIN || errno == EWOULDBLOCK))
+      if (sent == -1 && IsAgain(errno))
         return total_sent;
       return sent;
     }
