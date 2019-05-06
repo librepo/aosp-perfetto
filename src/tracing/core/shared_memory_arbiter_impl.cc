@@ -68,6 +68,7 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
   static const unsigned kMaxStallIntervalUs = 100000;
   static const int kLogAfterNStalls = 3;
   static const int kFlushCommitsAfterEveryNStalls = 2;
+  static const int kAssertAtNStalls = 100;
 
   for (;;) {
     // TODO(primiano): Probably this lock is not really required and this code
@@ -140,6 +141,9 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
       // deadlocks, doing this on the wrong thread causes out-of-order data
       // commits (crbug.com/919187#c28).
       FlushPendingCommitDataRequests();
+    } else if (stall_count == kAssertAtNStalls) {
+      PERFETTO_FATAL(
+          "Shared memory buffer max stall count exceeded; possibly deadlock");
     } else {
       base::SleepMicroseconds(stall_interval_us);
       stall_interval_us =
