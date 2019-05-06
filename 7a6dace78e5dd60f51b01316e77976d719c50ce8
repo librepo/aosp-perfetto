@@ -22,6 +22,30 @@
       "revId": "7a6dace78e5dd60f51b01316e77976d719c50ce8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a32bbb_d6311856",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-05-06T20:17:55Z",
+      "side": 1,
+      "message": "Updated description; it\u0027s not really important that it\u0027s exactly 10 seconds, and everything else here deal with iteration counts.",
+      "parentUuid": "b383b8ee_43c39fcf",
+      "range": {
+        "startLine": 131,
+        "startChar": 15,
+        "endLine": 131,
+        "endChar": 46
+      },
+      "revId": "7a6dace78e5dd60f51b01316e77976d719c50ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
