@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15ad9cdb_8f106720",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-07T11:55:23Z",
+      "side": 1,
+      "message": "We strongly avoid using iostream in any Perfetto file because of the large amount of symbols it drags in. Would it be possible to replace this with StringWriter + a single write call?",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "fd59f3ec92d5ca4ad45cfa039aa55a868947995f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be4a2aa3_26ec8b07",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-07T11:55:23Z",
+      "side": 1,
+      "message": "Mutable refs are disallowed in Perfetto so this should be a pointer (but see above about not using ostream).",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "fd59f3ec92d5ca4ad45cfa039aa55a868947995f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f19396_efdbac50",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-07T11:55:23Z",
+      "side": 1,
+      "message": "I think this should just be a check that the ref is always a utid. I don\u0027t thing we expect Chrome slices to be anything else.",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 74
+      },
+      "revId": "fd59f3ec92d5ca4ad45cfa039aa55a868947995f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
