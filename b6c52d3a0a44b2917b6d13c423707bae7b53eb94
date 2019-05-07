@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0756afdb_5a0543d2",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-07T21:47:00Z",
+      "side": 1,
+      "message": "nit: two lines between functions",
+      "revId": "b6c52d3a0a44b2917b6d13c423707bae7b53eb94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
