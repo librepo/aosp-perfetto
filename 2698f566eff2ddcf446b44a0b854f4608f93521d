@@ -22,6 +22,30 @@
       "revId": "2698f566eff2ddcf446b44a0b854f4608f93521d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "202ce4c4_a765326d",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-07T12:01:00Z",
+      "side": 1,
+      "message": "Yeah I think an empty name should be kFailure, the original code should probably not have allowed that.\n\nA quick search found no examples of events like \"C|123||123\":\nhttps://cs.corp.google.com/search/?q\u003dC%5C%7C%5Cd%2B%5C%7C%5B%5E%7C%5D%2B%5C%7C%5Cd\u0026p\u003d2\u0026type\u003dcs\nhttps://cs.corp.google.com/search/?q\u003dC%5C%7C%5Cd%2B%5C%7C%5C%7C%5Cd\u0026type\u003dcs",
+      "parentUuid": "eaffe1af_543193f9",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "2698f566eff2ddcf446b44a0b854f4608f93521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
