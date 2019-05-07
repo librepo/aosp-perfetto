@@ -108,6 +108,12 @@ class SharedRingBuffer {
     Stats stats = meta_->stats;
     stats.failed_spinlocks =
         meta_->failed_spinlocks.load(std::memory_order_relaxed);
+    stats.num_reads_succeeded =
+        meta_->num_reads_succeeded.load(std::memory_order_relaxed);
+    stats.num_reads_corrupt =
+        meta_->num_reads_corrupt.load(std::memory_order_relaxed);
+    stats.num_reads_nodata =
+        meta_->num_reads_nodata.load(std::memory_order_relaxed);
     return stats;
   }
 
@@ -124,10 +130,14 @@ class SharedRingBuffer {
   // Exposed for fuzzers.
   struct MetadataPage {
     alignas(uint64_t) std::atomic<bool> spinlock;
-    uint64_t read_pos;
-    uint64_t write_pos;
+    std::atomic<uint64_t> read_pos;
+    std::atomic<uint64_t> write_pos;
 
     std::atomic<uint64_t> failed_spinlocks;
+
+    std::atomic<uint64_t> num_reads_succeeded;
+    std::atomic<uint64_t> num_reads_corrupt;
+    std::atomic<uint64_t> num_reads_nodata;
     Stats stats;
   };
 
@@ -149,13 +159,13 @@ class SharedRingBuffer {
   void Initialize(base::ScopedFile mem_fd);
   bool IsCorrupt(const PointerPositions& pos);
 
-  inline base::Optional<PointerPositions> GetPointerPositions(
-      const ScopedSpinlock& lock) {
-    PERFETTO_DCHECK(lock.locked());
-
+  inline base::Optional<PointerPositions> GetPointerPositions() {
     PointerPositions pos;
-    pos.read_pos = meta_->read_pos;
-    pos.write_pos = meta_->write_pos;
+    // We need to acquire load the write_pos to make sure we observe the write
+    // that sets the size of the record to 0.
+    // This is matched by a release at the end of BeginWrite.
+    pos.write_pos = meta_->write_pos.load(std::memory_order_acquire);
+    pos.read_pos = meta_->read_pos.load(std::memory_order_relaxed);
 
     base::Optional<PointerPositions> result;
     if (IsCorrupt(pos))
