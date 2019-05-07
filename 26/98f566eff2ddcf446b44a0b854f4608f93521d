@@ -1,0 +1,9 @@
+Verified+1: Ioannis Ilkos <ilkos@google.com>
+Code-Review+2: Lalit Maganti <lalitm@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Ioannis Ilkos <ilkos@google.com>
+Submitted-at: Tue, 07 May 2019 12:42:00 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/957078
+Project: platform/external/perfetto
+Branch: refs/heads/master
