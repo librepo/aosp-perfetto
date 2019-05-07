@@ -154,7 +154,7 @@ if (perfetto_build_standalone || perfetto_build_with_android) {
       "../base",
     ]
     sources = [
-      "api_impl/consumer_api_test.cc",
+      "public/consumer_api_test.cc",
     ]
   }
 
@@ -169,6 +169,8 @@ if (perfetto_build_standalone || perfetto_build_with_android) {
     ]
   }
 
+  # TODO remove this.
+
   # Imlementation of the public-facing consumer API in libperfetto.so (only for
   # Android builds).
   source_set("api") {
@@ -180,7 +182,7 @@ if (perfetto_build_standalone || perfetto_build_with_android) {
       "../base",
     ]
     sources = [
-      "api_impl/consumer_api.cc",
+      "public/consumer_api.cc",
     ]
   }
 }
