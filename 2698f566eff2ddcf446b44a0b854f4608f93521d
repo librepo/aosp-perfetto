@@ -46,6 +46,30 @@
       "revId": "2698f566eff2ddcf446b44a0b854f4608f93521d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d06138_22352f98",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-07T12:01:36Z",
+      "side": 1,
+      "message": "I don\u0027t think not having a counter value is possible (either from the API or the impl: https://android.googlesource.com/platform/system/core/+/master/libcutils/trace-dev.cpp)",
+      "parentUuid": "eaffe1af_543193f9",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "2698f566eff2ddcf446b44a0b854f4608f93521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
