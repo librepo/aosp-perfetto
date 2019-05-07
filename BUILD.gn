@@ -66,6 +66,7 @@ group("all") {
         ":trace_processor",
         "src/profiling/memory:ring_buffer",
         "src/tracing:consumer_api_test",
+        "src/public:producer_api_test",  # TODO should be into tracing/
         "test/configs",
         "tools/ftrace_proto_gen:ftrace_proto_gen",
         "tools/proto_to_cpp",
