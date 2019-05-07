@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "716bea8b_566246ab",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-07T10:37:16Z",
+      "side": 1,
+      "message": "I think this is never going to be hit (at least on the ipc thread), because the previous %2 will always win over \u003d\u003d 100.\nMake this not-an-else?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 49
+      },
+      "revId": "ea5de4ab051b5ce67c1390a92a8eb0e673c9f511",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
