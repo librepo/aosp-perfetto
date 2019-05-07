@@ -188,6 +188,30 @@
       "revId": "fd59f3ec92d5ca4ad45cfa039aa55a868947995f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a867217_1b3d372b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-07T16:01:42Z",
+      "side": 1,
+      "message": "I think it will be more appropriate to return an error.",
+      "parentUuid": "8d49c48a_6100df50",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 74
+      },
+      "revId": "fd59f3ec92d5ca4ad45cfa039aa55a868947995f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
