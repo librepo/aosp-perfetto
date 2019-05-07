@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b62aa31_2a17b4fc",
+        "filename": "src/trace_processor/heap_profile_mapping_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-07T13:26:30Z",
+      "side": 1,
+      "message": "Let\u0027s not expose this for now and add a TODO to convert to hex.",
+      "range": {
+        "startLine": 34,
+        "startChar": 51,
+        "endLine": 36,
+        "endChar": 48
+      },
+      "revId": "d4d3562f2ec4659d698f1970fe454c244c91615a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
