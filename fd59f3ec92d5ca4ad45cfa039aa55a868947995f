@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ac041569_5f356cb5",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-07T12:30:34Z",
+      "side": 1,
+      "message": "Hmmm I forgot about that. In which case, can we do fopen in trace_processor_impl and fwrite here instead?",
+      "parentUuid": "b195a7bc_30777ee3",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "fd59f3ec92d5ca4ad45cfa039aa55a868947995f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be4a2aa3_26ec8b07",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 2
