@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b195a7bc_30777ee3",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-07T12:25:01Z",
+      "side": 1,
+      "message": "The resulting JSON can be pretty large, is it ok to build it in memory?",
+      "parentUuid": "15ad9cdb_8f106720",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "fd59f3ec92d5ca4ad45cfa039aa55a868947995f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be4a2aa3_26ec8b07",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2019-05-07T11:55:23Z",
       "side": 1,
       "message": "I think this should just be a check that the ref is always a utid. I don\u0027t thing we expect Chrome slices to be anything else.",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 74
+      },
+      "revId": "fd59f3ec92d5ca4ad45cfa039aa55a868947995f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d49c48a_6100df50",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-07T12:25:01Z",
+      "side": 1,
+      "message": "Should we return a SQL error or just silently skip the slice in case of a different ref type?",
+      "parentUuid": "d9f19396_efdbac50",
       "range": {
         "startLine": 136,
         "startChar": 6,
