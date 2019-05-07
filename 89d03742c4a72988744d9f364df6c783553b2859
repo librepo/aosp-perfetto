@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "59ec8f25_6fd9b135",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 20
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-07T14:49:32Z",
+      "side": 1,
+      "message": "No that\u0027s been changed in the code below.",
+      "parentUuid": "059f19fc_3a0ac68f",
+      "range": {
+        "startLine": 25,
+        "startChar": 33,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "89d03742c4a72988744d9f364df6c783553b2859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7bb44f8_4e5b7f19",
         "filename": "src/trace_processor/metrics/metrics.cc",
         "patchSetId": 20
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "04b27ccd_0f079976",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-07T14:49:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7bb44f8_4e5b7f19",
+      "range": {
+        "startLine": 38,
+        "startChar": 21,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "89d03742c4a72988744d9f364df6c783553b2859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e46ed6a_f26e52c9",
         "filename": "src/trace_processor/metrics/metrics.h",
         "patchSetId": 20
@@ -68,6 +116,30 @@
       "revId": "89d03742c4a72988744d9f364df6c783553b2859",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "008fbac1_3e3ccf94",
+        "filename": "src/trace_processor/metrics/metrics.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-07T14:49:32Z",
+      "side": 1,
+      "message": "Because I keep forgetting that strings in C++ are mutable - blame Java for imprinting that in me :D",
+      "parentUuid": "4e46ed6a_f26e52c9",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "89d03742c4a72988744d9f364df6c783553b2859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
