@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32bd04fe_f4eca121",
+        "filename": "src/profiling/memory/scoped_spinlock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-08T12:28:05Z",
+      "side": 1,
+      "message": "why unlikely?",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "cdc6a042042efd0a65c24e073e9731baf565d4e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
