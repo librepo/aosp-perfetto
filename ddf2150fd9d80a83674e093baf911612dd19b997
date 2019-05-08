@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fa7e88d7_0a464db2",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-08T12:39:50Z",
+      "side": 1,
+      "message": "What do you mean?\n\nI meant that the writes to |read_pos| are now never observed by the writer (outside of rel-acq matching on the spinlock from other writes). So technically it does change the possible sequencing, as a given write can \"miss\" N reads? While before, it would always see the freshest read_pos.",
+      "parentUuid": "8412f92f_89b587ae",
+      "range": {
+        "startLine": 177,
+        "startChar": 45,
+        "endLine": 177,
+        "endChar": 64
+      },
+      "revId": "ddf2150fd9d80a83674e093baf911612dd19b997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "132be11d_afcaf6c6",
         "filename": "src/profiling/memory/shared_ring_buffer.h",
         "patchSetId": 9

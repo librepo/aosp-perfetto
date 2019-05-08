@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6674c88d_2f90cc4f",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-08T12:39:50Z",
+      "side": 1,
+      "message": "Clarify that this comment applies only to the read path? Since the function is used in the write path as well.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 61
+      },
+      "revId": "ffc9ae6dc779e8cbd4e074e8b539129102eeb185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
