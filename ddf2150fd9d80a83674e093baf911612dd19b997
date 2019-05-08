@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "9c4cceb6_4528bc49",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-08T13:19:51Z",
+      "side": 1,
+      "message": "Oh, yes, I meant. From the view of the writer, it just potentially looks like it gets sequenced before one (or a few) reads. Even with an acquire read, it can get sequenced immediately before or after the corresponding release store, so it can still get sequenced before or after the read.\n\nSee also https://timsong-cpp.github.io/cppwp/n3337/atomics.order#13",
+      "parentUuid": "fa7e88d7_0a464db2",
+      "range": {
+        "startLine": 177,
+        "startChar": 45,
+        "endLine": 177,
+        "endChar": 64
+      },
+      "revId": "ddf2150fd9d80a83674e093baf911612dd19b997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "132be11d_afcaf6c6",
         "filename": "src/profiling/memory/shared_ring_buffer.h",
         "patchSetId": 9
