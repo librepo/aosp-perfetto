@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb8ce81e_70c23dc0",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-08T10:20:54Z",
+      "side": 1,
+      "message": "Is this not racy on the rd_ptr now? \nIt\u0027s possibly \"\"\"fine\"\"\" to observe an older value, as it\u0027d just make the bounds check fire when it shouldn\u0027t have. But I need to think about it a bit more.",
+      "range": {
+        "startLine": 177,
+        "startChar": 45,
+        "endLine": 177,
+        "endChar": 64
+      },
+      "revId": "ddf2150fd9d80a83674e093baf911612dd19b997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "132be11d_afcaf6c6",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-08T10:20:54Z",
+      "side": 1,
+      "message": "general Q at first glance: if we\u0027re going towards assuming a single [thread] doing all the reads, is there a reason for reader-side state to be atomic? This is sending mixed signals, am I overlooking something?",
+      "range": {
+        "startLine": 138,
+        "startChar": 26,
+        "endLine": 138,
+        "endChar": 45
+      },
+      "revId": "ddf2150fd9d80a83674e093baf911612dd19b997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46322f2b_9bd90e19",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-08T10:20:54Z",
+      "side": 1,
+      "message": "Am still of the opinion that it should be clarified what this struct is doing here (and whether it\u0027s even needed), please.",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 15
+      },
+      "revId": "ddf2150fd9d80a83674e093baf911612dd19b997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bfeda67_32686ba8",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-08T10:20:54Z",
+      "side": 1,
+      "message": "Would it be more correct to say that the acquire read is needed to observe a consistent ring buffer in general? It\u0027s not only about the record\u003d0 write, so the comment feels like it is too narrow.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 61
+      },
+      "revId": "ddf2150fd9d80a83674e093baf911612dd19b997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
