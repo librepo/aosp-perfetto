@@ -31,7 +31,7 @@ action("gen_merged_sql_metrics") {
            "--cpp_out",
            rebase_path(generated_header, root_build_dir),
          ]
-  inputs = sql_files
+  sources = sql_files
   outputs = [
     generated_header,
   ]

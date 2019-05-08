@@ -514,6 +514,7 @@ cc_binary {
     "perfetto_protos_perfetto_trace_trusted_lite_gen_headers",
     "perfetto_protos_perfetto_trace_zero_gen_headers",
     "perfetto_src_ipc_wire_protocol_gen_headers",
+    "perfetto_src_perfetto_cmd_config_descriptor",
     "perfetto_src_perfetto_cmd_protos_gen_headers",
   ],
   defaults: [
@@ -2409,6 +2410,23 @@ genrule {
   ],
 }
 
+genrule {
+  name: "perfetto_src_perfetto_cmd_config_descriptor",
+  srcs: [
+    "protos/perfetto/config/perfetto_config.proto",
+  ],
+  tools: [
+    "aprotoc",
+  ],
+  cmd: "$(location tools/gen_binary_descriptors) --protoc=$(location aprotoc) --proto_path=external/perfetto/protos",
+  out: [
+    "src/perfetto_cmd/perfetto_config.descriptor.h",
+  ],
+  tool_files: [
+    "tools/gen_binary_descriptors",
+  ],
+}
+
 // GN target: //src/perfetto_cmd:protos_gen
 genrule {
   name: "perfetto_src_perfetto_cmd_protos_gen",
@@ -3126,6 +3144,7 @@ cc_test {
     "perfetto_protos_perfetto_trace_zero_gen_headers",
     "perfetto_src_ipc_test_messages_gen_headers",
     "perfetto_src_ipc_wire_protocol_gen_headers",
+    "perfetto_src_perfetto_cmd_config_descriptor",
     "perfetto_src_perfetto_cmd_protos_gen_headers",
     "perfetto_src_protozero_testing_messages_lite_gen_headers",
     "perfetto_src_protozero_testing_messages_zero_gen_headers",
