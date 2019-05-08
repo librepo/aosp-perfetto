@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8412f92f_89b587ae",
+        "filename": "src/profiling/memory/shared_ring_buffer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-08T10:55:40Z",
+      "side": 1,
+      "message": "It\u0027s the same as it was before, just that we do not block: the write either gets sequenced after the read, or before.",
+      "parentUuid": "bb8ce81e_70c23dc0",
+      "range": {
+        "startLine": 177,
+        "startChar": 45,
+        "endLine": 177,
+        "endChar": 64
+      },
+      "revId": "ddf2150fd9d80a83674e093baf911612dd19b997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "132be11d_afcaf6c6",
         "filename": "src/profiling/memory/shared_ring_buffer.h",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "ddf2150fd9d80a83674e093baf911612dd19b997",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f8cb672_feee843b",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-08T10:55:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "132be11d_afcaf6c6",
+      "range": {
+        "startLine": 138,
+        "startChar": 26,
+        "endLine": 138,
+        "endChar": 45
+      },
+      "revId": "ddf2150fd9d80a83674e093baf911612dd19b997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,30 @@
       "revId": "ddf2150fd9d80a83674e093baf911612dd19b997",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c994c3b_ae2ed42b",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-08T10:55:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bfeda67_32686ba8",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 61
+      },
+      "revId": "ddf2150fd9d80a83674e093baf911612dd19b997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
