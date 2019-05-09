@@ -22,6 +22,30 @@
       "revId": "0a1249235ed594a5d65de4308f681655584bd139",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6761ca22_40039bb6",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-09T11:54:45Z",
+      "side": 1,
+      "message": "Yes definitely. Changed.",
+      "parentUuid": "81dadf60_771e5d7b",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 59
+      },
+      "revId": "0a1249235ed594a5d65de4308f681655584bd139",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
