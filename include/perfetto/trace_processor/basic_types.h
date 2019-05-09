@@ -84,10 +84,6 @@ class Status {
   // false or operator bool() returned true).
   const std::string& message() const { return message_.value(); }
 
-  // Only valid to call when this message has an Err status (i.e. ok() returned
-  // false or operator bool() returned true).
-  const char* c_message() const { return message_.value().c_str(); }
-
  private:
   base::Optional<std::string> message_;
 };
