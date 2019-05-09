@@ -148,7 +148,8 @@ class QueryWriter {
 
     // Check if we have an error in the iterator and print if so.
     if (auto status = iterator.Status()) {
-      PERFETTO_ELOG("Error while writing systrace %s", status.c_message());
+      PERFETTO_ELOG("Error while writing systrace %s",
+                    status.message().c_str());
       return false;
     }
 
