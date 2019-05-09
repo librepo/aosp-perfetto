@@ -1,0 +1,9 @@
+Verified+1: Ioannis Ilkos <ilkos@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Ioannis Ilkos <ilkos@google.com>
+Submitted-at: Thu, 09 May 2019 09:11:39 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/957302
+Project: platform/external/perfetto
+Branch: refs/heads/master
