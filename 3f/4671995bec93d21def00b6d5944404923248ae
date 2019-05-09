@@ -1,0 +1,7 @@
+Presubmit-Ready+1: Lalit Maganti <lalitm@google.com>
+Code-Review+2: Florian Mayer <fmayer@google.com>
+Submitted-by: Lalit Maganti <lalitm@google.com>
+Submitted-at: Thu, 09 May 2019 16:42:08 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/958692
+Project: platform/external/perfetto
+Branch: refs/heads/master
