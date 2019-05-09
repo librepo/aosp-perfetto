@@ -23,6 +23,7 @@ source_set("tracing") {
     "../../protos/perfetto/trace:minimal_lite",
     "../../protos/perfetto/trace:trusted_lite",
     "../../protos/perfetto/trace:zero",
+    "../public:common",
   ]
   deps = [
     "../../gn:default_deps",
@@ -30,6 +31,7 @@ source_set("tracing") {
     "../../protos/perfetto/config:lite",
     "../base",
     "../protozero",
+    "../../../include/perfetto/public",
   ]
   sources = [
     "core/android_log_config.cc",
