@@ -3148,7 +3148,7 @@ message TrackEvent {
   // without replacement where transition is unsuitable.
   //
   // Next reserved id: 15 (up to 16).
-  // Next id: 20.
+  // Next id: 21.
   message LegacyEvent {
     optional uint32 name_iid = 1;  // interned LegacyEventName.
     optional int32 phase = 2;
@@ -3196,6 +3196,9 @@ message TrackEvent {
     // pid+tid from ThreadDescriptor is used.
     optional int32 pid_override = 18;
     optional int32 tid_override = 19;
+
+    // Elapsed retired instruction count during the event.
+    optional int64 thread_instruction_delta = 20;
   }
 
   optional LegacyEvent legacy_event = 6;
