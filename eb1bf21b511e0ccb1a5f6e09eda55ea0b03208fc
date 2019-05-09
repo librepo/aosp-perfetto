@@ -16,6 +16,24 @@
       "revId": "eb1bf21b511e0ccb1a5f6e09eda55ea0b03208fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0069a453_4a6c8320",
+        "filename": "protos/perfetto/common/descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-09T12:13:01Z",
+      "side": 1,
+      "message": "Hmmm it depends on whether we want to be consistent with upstream libprotobuf. They call this descriptor.proto.",
+      "parentUuid": "be2b1940_637fd1aa",
+      "revId": "eb1bf21b511e0ccb1a5f6e09eda55ea0b03208fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
