@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad1f9c65_9f0d4331",
+        "filename": "test/metrics/android_mem_counters.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-09T09:28:24Z",
+      "side": 1,
+      "message": "It would be nice to be able to test each metric in isolation - otherwise any metric addition would require changing all the tests in the category (e.g. mem tests)?",
+      "range": {
+        "startLine": 1242,
+        "startChar": 0,
+        "endLine": 1242,
+        "endChar": 18
+      },
+      "revId": "770167af2b17a673267dd1526a004043f2483b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015da16b_b39afed0",
+        "filename": "test/metrics/index",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-09T09:28:24Z",
+      "side": 1,
+      "message": "I\u0027m wondering whether using this sort of blackbox test input will be quite hard to reason about in case of failures and a synthetic one would be simpler (perhaps it\u0027s ok though - I do not expect this metric to change).\nDoes the pb contain both ftrace-based and proc-based memory counter updates?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "770167af2b17a673267dd1526a004043f2483b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
