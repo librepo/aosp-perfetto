@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6aa6569_7270e2d3",
+        "filename": "tools/heap_profile",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-09T20:42:08Z",
+      "side": 1,
+      "message": "super-ultra-extra-nit: about half the help sentences end with full stops and the other half don\u0027t 😭",
+      "range": {
+        "startLine": 130,
+        "startChar": 39,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "57e265a368957c4026290200178a768f1b716f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
