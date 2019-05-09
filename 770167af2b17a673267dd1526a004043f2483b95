@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2aa09c42_1316de00",
+        "filename": "test/metrics/android_mem_counters.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-09T09:57:14Z",
+      "side": 1,
+      "message": "As discussed.",
+      "parentUuid": "ad1f9c65_9f0d4331",
+      "range": {
+        "startLine": 1242,
+        "startChar": 0,
+        "endLine": 1242,
+        "endChar": 18
+      },
+      "revId": "770167af2b17a673267dd1526a004043f2483b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "015da16b_b39afed0",
         "filename": "test/metrics/index",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "770167af2b17a673267dd1526a004043f2483b95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f25cd7cb_ff36d0bc",
+        "filename": "test/metrics/index",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-09T09:57:14Z",
+      "side": 1,
+      "message": "As discussed.",
+      "parentUuid": "015da16b_b39afed0",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "770167af2b17a673267dd1526a004043f2483b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
