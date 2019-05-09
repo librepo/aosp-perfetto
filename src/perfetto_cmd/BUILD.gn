@@ -12,8 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("../../gn/perfetto.gni")
 import("../../gn/proto_library.gni")
+import("../../tools/gen_binary_descriptors.gni")
 
 source_set("perfetto_cmd") {
   public_deps = [
@@ -21,6 +21,7 @@ source_set("perfetto_cmd") {
     "../../include/perfetto/traced",
   ]
   deps = [
+    ":config_descriptor",
     ":trigger_producer",
     "../../buildtools:protobuf_lite",
     "../../gn:default_deps",
@@ -37,7 +38,6 @@ source_set("perfetto_cmd") {
     "pbtxt_to_pb.h",
     "perfetto_cmd.cc",
     "perfetto_cmd.h",
-    "perfetto_config.descriptor.h",
     "rate_limiter.cc",
     "rate_limiter.h",
   ]
@@ -106,4 +106,9 @@ source_set("unittests") {
     "pbtxt_to_pb_unittest.cc",
     "rate_limiter_unittest.cc",
   ]
+}
+
+# Generates the binary descriptor for the Perfetto config.
+gen_binary_descriptors("config_descriptor") {
+  source = "../../protos/perfetto/config/perfetto_config.proto"
 }

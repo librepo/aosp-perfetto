@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import("../../../gn/perfetto.gni")
+import("../../../tools/gen_binary_descriptors.gni")
 
 sql_files = [
   "android/android_mem.sql",
@@ -31,7 +32,7 @@ action("gen_merged_sql_metrics") {
            "--cpp_out",
            rebase_path(generated_header, root_build_dir),
          ]
-  inputs = sql_files
+  sources = sql_files
   outputs = [
     generated_header,
   ]
@@ -41,10 +42,10 @@ action("gen_merged_sql_metrics") {
 source_set("lib") {
   sources = [
     "metrics.cc",
-    "metrics.descriptor.h",
     "metrics.h",
   ]
   deps = [
+    ":config_descriptor",
     ":gen_merged_sql_metrics",
     "../../../buildtools:sqlite",
     "../../../gn:default_deps",
@@ -66,4 +67,9 @@ source_set("unittests") {
     "../../../gn:default_deps",
     "../../../gn:gtest_deps",
   ]
+}
+
+# Generates the binary descriptor for the Perfetto config.
+gen_binary_descriptors("config_descriptor") {
+  source = "../../../protos/perfetto/metrics/metrics.proto"
 }

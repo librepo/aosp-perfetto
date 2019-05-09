@@ -126,6 +126,22 @@ cc_binary(
     ],
 )
 
+# GN target: //src/trace_processor/metrics:config_descriptor
+genrule(
+    name = "src_trace_processor_metrics_config_descriptor",
+    srcs = [
+        "protos/perfetto/metrics/metrics.proto",
+    ],
+    outs = [
+        "src/trace_processor/metrics/metrics.descriptor.h",
+    ],
+    cmd = "$(location gen_binary_descriptor_py) --protoc=$(location PROTOC_PATH) --proto-path=protos $< $@",
+    tools = [
+        "PROTOC_PATH",
+        "gen_binary_descriptor_py",
+    ],
+)
+
 # GN target: //src/trace_processor:trace_processor
 cc_library(
     name = "trace_processor",
@@ -321,6 +337,7 @@ cc_library(
     ],
     deps = [
         "//third_party/perfetto:gen_merged_sql_metrics",
+        "//third_party/perfetto:src_trace_processor_metrics_config_descriptor",
         "//third_party/perfetto/google:gtest_prod",
         "//third_party/perfetto/google:jsoncpp",
         "//third_party/perfetto/protos:common_zero_cc_proto",
@@ -537,6 +554,7 @@ cc_binary(
     ],
     deps = [
         "//third_party/perfetto:gen_merged_sql_metrics",
+        "//third_party/perfetto:src_trace_processor_metrics_config_descriptor",
         "//third_party/perfetto/google:gtest_prod",
         "//third_party/perfetto/google:jsoncpp",
         "//third_party/perfetto/google:linenoise",
@@ -765,6 +783,7 @@ cc_binary(
     ],
     deps = [
         "//third_party/perfetto:gen_merged_sql_metrics",
+        "//third_party/perfetto:src_trace_processor_metrics_config_descriptor",
         "//third_party/perfetto/google:gtest_prod",
         "//third_party/perfetto/google:jsoncpp",
         "//third_party/perfetto/google:perfetto_version",

@@ -514,6 +514,7 @@ cc_binary {
     "perfetto_protos_perfetto_trace_trusted_lite_gen_headers",
     "perfetto_protos_perfetto_trace_zero_gen_headers",
     "perfetto_src_ipc_wire_protocol_gen_headers",
+    "perfetto_src_perfetto_cmd_config_descriptor",
     "perfetto_src_perfetto_cmd_protos_gen_headers",
   ],
   defaults: [
@@ -2417,6 +2418,23 @@ genrule {
   ],
 }
 
+genrule {
+  name: "perfetto_src_perfetto_cmd_config_descriptor",
+  srcs: [
+    "protos/perfetto/config/perfetto_config.proto",
+  ],
+  tools: [
+    "aprotoc",
+  ],
+  cmd: "$(location tools/gen_binary_descriptors) --protoc=$(location aprotoc) --proto-path=external/perfetto/protos",
+  out: [
+    "src/perfetto_cmd/perfetto_config.descriptor.h",
+  ],
+  tool_files: [
+    "tools/gen_binary_descriptors",
+  ],
+}
+
 // GN target: //src/perfetto_cmd:protos_gen
 genrule {
   name: "perfetto_src_perfetto_cmd_protos_gen",
@@ -2559,6 +2577,23 @@ genrule {
   ],
   export_include_dirs: [
     ".",
+  ],
+}
+
+genrule {
+  name: "perfetto_src_trace_processor_metrics_config_descriptor",
+  srcs: [
+    "protos/perfetto/metrics/metrics.proto",
+  ],
+  tools: [
+    "aprotoc",
+  ],
+  cmd: "$(location tools/gen_binary_descriptors) --protoc=$(location aprotoc) --proto-path=external/perfetto/protos",
+  out: [
+    "src/trace_processor/metrics/metrics.descriptor.h",
+  ],
+  tool_files: [
+    "tools/gen_binary_descriptors",
   ],
 }
 
@@ -3130,6 +3165,7 @@ cc_test {
     "perfetto_protos_perfetto_trace_zero_gen_headers",
     "perfetto_src_ipc_test_messages_gen_headers",
     "perfetto_src_ipc_wire_protocol_gen_headers",
+    "perfetto_src_perfetto_cmd_config_descriptor",
     "perfetto_src_perfetto_cmd_protos_gen_headers",
     "perfetto_src_protozero_testing_messages_lite_gen_headers",
     "perfetto_src_protozero_testing_messages_zero_gen_headers",
@@ -3304,6 +3340,7 @@ cc_binary_host {
     "perfetto_protos_perfetto_trace_track_event_zero_gen_headers",
     "perfetto_protos_perfetto_trace_zero_gen_headers",
     "perfetto_protos_third_party_pprof_lite_gen_headers",
+    "perfetto_src_trace_processor_metrics_config_descriptor",
   ],
   defaults: [
     "perfetto_defaults",
