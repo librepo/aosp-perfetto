@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5944eb63_472c2893",
+        "filename": "src/traced/probes/probes_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T17:15:09Z",
+      "side": 1,
+      "message": "hmm this is just going to generate spam.\n\nA) If you think every data source should override this, make it \u003d0.\nB) If you think it\u0027s fine if they don\u0027t, leave an empty implementation without any log (in a .cc file though, not inline. I thought we get a -Wweak-vtable error if you inline virtual functions)\n\nI\u0027d probably  go for A",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "13e3d180d8d92ff71eface4297cf049064a56fb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82382427_b24bc19e",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T17:15:09Z",
+      "side": 1,
+      "message": "this seem too overkill. Making 5 virtual function calls instead of 1 every ~seconds it\u0027s negligible. I see more risk of us forgetting this on other data sources.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 51
+      },
+      "revId": "13e3d180d8d92ff71eface4297cf049064a56fb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4650d7d_fca09cee",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T17:15:09Z",
+      "side": 1,
+      "message": "micro-nit: we typically omit arg names in the  header files if their semantic can be inferred from the type (i.e. we only leave them for int/long/char fields)",
+      "range": {
+        "startLine": 57,
+        "startChar": 57,
+        "endLine": 57,
+        "endChar": 72
+      },
+      "revId": "13e3d180d8d92ff71eface4297cf049064a56fb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
