@@ -92,6 +92,52 @@
       "revId": "13e3d180d8d92ff71eface4297cf049064a56fb3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54ed8afa_d662047d",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T19:16:34Z",
+      "side": 1,
+      "message": "I\u0027d also:\nprocess_stats_cache_.clear()\n\nand even\nskip_stats_for_pids_.clear()\n\nOtherwise for very long traces we can end up in a state that as pids are recycled we keep ignoring something that previously was a kernel thread.",
+      "range": {
+        "startLine": 492,
+        "startChar": 2,
+        "endLine": 492,
+        "endChar": 12
+      },
+      "revId": "13e3d180d8d92ff71eface4297cf049064a56fb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "323756dc_0d64ce6d",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T19:16:34Z",
+      "side": 1,
+      "message": "I think at this point we should also:\n1. set a bool did_clear_incremental_state_ flag\n2. In StartNewPacketIfNeeded we should check that flag and if set we should:\n  a. clear it\n  b. cur_packet_-\u003eset_incremental_state_cleared(true)",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 1
+      },
+      "revId": "13e3d180d8d92ff71eface4297cf049064a56fb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
