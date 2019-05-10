@@ -16,6 +16,24 @@
       "revId": "b0b965d23d39bba46ef7e02f3ba8c8bcdf49572f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b92f79b1_85d1fede",
+        "filename": "src/trace_processor/metrics/metrics.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-10T13:13:37Z",
+      "side": 1,
+      "message": "It is used just in the cc files. This context is actually hidden inside the sqlite_context below and is retrieved using sqlite3_user_data.",
+      "parentUuid": "422e9052_aa63f2fe",
+      "revId": "b0b965d23d39bba46ef7e02f3ba8c8bcdf49572f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
