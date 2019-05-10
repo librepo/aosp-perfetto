@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ed241b2_4db6f178",
+        "filename": "src/trace_processor/metrics/descriptors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-10T14:24:10Z",
+      "side": 1,
+      "message": "nit: can this be f_decoder.has_type_name()?",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "fbc8b07a0a4132b7b4abf23a813a60b9efb99995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07b8ac0f_ee0b24dd",
+        "filename": "src/trace_processor/metrics/descriptors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-10T14:24:10Z",
+      "side": 1,
+      "message": "...I can see how we ended up in this situation but I don\u0027t like it XD\nMaybe one day we should put a ToStdString() method directly on ConstChars or something but not today",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 67
+      },
+      "revId": "fbc8b07a0a4132b7b4abf23a813a60b9efb99995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
