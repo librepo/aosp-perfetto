@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8679f0d4_ccb0c383",
+        "filename": "src/profiling/memory/scoped_spinlock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T12:53:58Z",
+      "side": 1,
+      "message": "why monotonic_coarse? that\u0027s a very weird clock.\nCan you use getWallClock or GetBootBlock like we use everywhere else?",
+      "range": {
+        "startLine": 44,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 60
+      },
+      "revId": "cdc6a042042efd0a65c24e073e9731baf565d4e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32bd04fe_f4eca121",
         "filename": "src/profiling/memory/scoped_spinlock.h",
         "patchSetId": 2
