@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20433ee4_08c0518d",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-10T14:29:32Z",
+      "side": 1,
+      "message": "is there a reason we only check/care about the return value here, and not in e.g. ReparseMaps?",
+      "range": {
+        "startLine": 109,
+        "startChar": 20,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "7ee83eb56a9ac1c5cecd078a07c88f4791f0cf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
