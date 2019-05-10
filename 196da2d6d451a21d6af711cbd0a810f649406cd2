@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e79fad0_1c883f92",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T19:01:01Z",
+      "side": 1,
+      "message": "nit: never been a fan of variables that change name along the way. Pick one.",
+      "range": {
+        "startLine": 300,
+        "startChar": 10,
+        "endLine": 300,
+        "endChar": 41
+      },
+      "revId": "196da2d6d451a21d6af711cbd0a810f649406cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c21069_0d9e2fea",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T19:01:01Z",
+      "side": 1,
+      "message": "nice !",
+      "range": {
+        "startLine": 1618,
+        "startChar": 31,
+        "endLine": 1618,
+        "endChar": 60
+      },
+      "revId": "196da2d6d451a21d6af711cbd0a810f649406cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
