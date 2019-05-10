@@ -298,42 +298,56 @@ void RunMetric(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
 util::Status ComputeMetrics(TraceProcessor* tp,
                             const std::vector<std::string>& metric_names,
                             std::vector<uint8_t>* metrics_proto) {
-  // TODO(lalitm): stop hardcoding android.mem metric and read the proto
-  // descriptor for this logic instead.
-  if (metric_names.size() != 1 || metric_names[0] != "android.mem")
-    return util::ErrStatus("Only android.mem metric is currently supported");
+  for (const auto& name : metric_names) {
+    auto sql_filename = name;
+    std::replace(sql_filename.begin(), sql_filename.end(), '.', '_');
+    sql_filename.append(".sql");
 
-  auto queries = base::SplitString(sql_metrics::kAndroidMem, ";\n");
-  for (const auto& query : queries) {
-    PERFETTO_DLOG("Executing query: %s", query.c_str());
-    auto prep_it = tp->ExecuteQuery(query);
-    prep_it.Next();
+    const char* sql = sql_metrics::GetBundledMetric(sql_filename.c_str());
+    if (!sql)
+      return util::ErrStatus("ComputeMetric: Metric with name %s not found",
+                             name.c_str());
 
-    util::Status status = prep_it.Status();
-    if (!status.ok())
+    auto queries = base::SplitString(sql, ";\n");
+    for (const auto& query : queries) {
+      PERFETTO_DLOG("Executing query: %s", query.c_str());
+      auto prep_it = tp->ExecuteQuery(query);
+      prep_it.Next();
+
+      util::Status status = prep_it.Status();
+      if (!status.ok())
+        return status;
+    }
+
+    auto output_query = "SELECT * FROM " + name;
+    std::replace(output_query.begin(), output_query.end(), '.', '_');
+    output_query.append("_output;");
+
+    auto it = tp->ExecuteQuery(output_query.c_str());
+    auto has_next = it.Next();
+    util::Status status = it.Status();
+    if (!status.ok()) {
       return status;
+    } else if (!has_next) {
+      return util::ErrStatus("Output table should have at least one row");
+    } else if (it.ColumnCount() != 1) {
+      return util::ErrStatus("Output table should have exactly one column");
+    } else if (it.Get(0).type != SqlValue::kBytes) {
+      return util::ErrStatus("Output table column should have type bytes");
+    }
+
+    const uint8_t* ptr = static_cast<const uint8_t*>(it.Get(0).bytes_value);
+    *metrics_proto = std::vector<uint8_t>(ptr, ptr + it.Get(0).bytes_count);
+
+    has_next = it.Next();
+    if (has_next)
+      return util::ErrStatus("Output table should only have one row");
+    status = it.Status();
+    if (!status.ok()) {
+      return status;
+    }
   }
-
-  auto it = tp->ExecuteQuery("SELECT * from AndroidMemOutput;");
-  auto has_next = it.Next();
-  util::Status status = it.Status();
-  if (!status.ok()) {
-    return status;
-  } else if (!has_next) {
-    return util::ErrStatus("Output table should have at least one row");
-  } else if (it.ColumnCount() != 1) {
-    return util::ErrStatus("Output table should have exactly one column");
-  } else if (it.Get(0).type != SqlValue::kBytes) {
-    return util::ErrStatus("Output table column should have type bytes");
-  }
-
-  const uint8_t* ptr = static_cast<const uint8_t*>(it.Get(0).bytes_value);
-  *metrics_proto = std::vector<uint8_t>(ptr, ptr + it.Get(0).bytes_count);
-
-  has_next = it.Next();
-  if (has_next)
-    return util::ErrStatus("Output table should only have one row");
-  return it.Status();
+  return util::OkStatus();
 }
 
 }  // namespace metrics
