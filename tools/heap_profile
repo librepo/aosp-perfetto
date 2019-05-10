@@ -27,6 +27,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import threading
 import urllib
 
 TRACE_TO_TEXT_SHAS = {
@@ -114,6 +115,27 @@ IS_INTERRUPTED = False
 def sigint_handler(sig, frame):
   global IS_INTERRUPTED
   IS_INTERRUPTED = True
+
+
+STOP_LOGCAT = False
+LOGCAT_POPEN = None
+
+def logcat_thread():
+  last_timestamp = None
+
+  while not STOP_LOGCAT:
+    args = ['adb', 'logcat', '-b', 'main']
+    if last_timestamp:
+      args += ['-T', last_timestamp]
+    args += ['heapprofd_out:I *:S']
+
+    LOGCAT_POPEN = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=NULL,
+                                    bufsize=1)
+    for line in iter(LOGCAT_POPEN.stdout.readline, b''):
+      parts = line.split(' ', 6)
+      last_timestamp = ' '.join(parts[:2])
+      print(parts[6].strip())
+      sys.stdout.flush()
 
 
 def main(argv):
@@ -236,6 +258,10 @@ def main(argv):
          '(nohup simpleperf record -g -p $(pgrep heapprofd) 2>&1 &) '
          '> /dev/null'])
 
+  t = threading.Thread(target=logcat_thread)
+  t.daemon = True
+  t.start()
+
   perfetto_pid = subprocess.check_output(
       ['adb', 'exec-out', PERFETTO_CMD.format(cfg=cfg, user=user)]).strip()
   try:
@@ -276,6 +302,10 @@ def main(argv):
     exists = subprocess.call(
         ['adb', 'shell', '[ -d /proc/{} ]'.format(perfetto_pid)]) == 0
     time.sleep(1)
+
+  STOP_LOGCAT = True
+  if LOGCAT_POPEN:
+    LOGCAT_POPEN.kill()
 
   subprocess.check_call(['adb', 'pull',
                          '/data/misc/perfetto-traces/profile-{}'.format(user),
