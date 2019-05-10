@@ -398,7 +398,12 @@ void UnwindingWorker::HandleHandoffSocket(HandoffData handoff_data) {
       std::move(handoff_data.shmem),
       std::move(handoff_data.client_config),
   };
-  client_data_.emplace(peer_pid, std::move(client_data));
+
+  bool inserted;
+  std::tie(std::ignore, inserted) =
+      client_data_.emplace(peer_pid, std::move(client_data));
+  if (!inserted)
+    PERFETTO_DFATAL_OR_ELOG("Got duplicate handoff socket.");
 }
 
 void UnwindingWorker::PostDisconnectSocket(pid_t pid) {
