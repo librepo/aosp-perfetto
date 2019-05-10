@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7babb05b_ca0e9aed",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T12:47:45Z",
+      "side": 1,
+      "message": "Isn\u0027t this name going to clash with other metrics output? \nSHoudln\u0027t this me AndroidMemOutput or similar?",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "292e708f_35502da8",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T12:47:45Z",
+      "side": 1,
+      "message": "nice \\o/",
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb540af_a838ebe0",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T12:47:45Z",
+      "side": 1,
+      "message": "can you add a comment telling what this does? \"BuildProto\" can mean so many things at this point.\nSomething that explains where the call to this originates (from SQL I suppose?) and what this builds would be great",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 15
+      },
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9d8c4f1_e2cb20f2",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T12:47:45Z",
+      "side": 1,
+      "message": "What happens if the number is a negative int32 and you read with int64? Does it get sign extended (Good) or you get a truncated unsigned veersion of that (bad)?",
+      "range": {
+        "startLine": 108,
+        "startChar": 45,
+        "endLine": 108,
+        "endChar": 64
+      },
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02932d14_2a9b815f",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T12:47:45Z",
+      "side": 1,
+      "message": "for TYPE_FLOAT I think you need to wrap the sqlite3_double_value into a static_cast\u003cfloat\u003e()\nOtherwise you end up writing a 8 bytes double in a proto that expects a 4 bytes float",
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f1b5f7_b84b7ae8",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T12:47:45Z",
+      "side": 1,
+      "message": "why? Isn\u0027t this just static_cast\u003cuint64_T\u003e(sqlite_int64) ?\nOTOH banning int64 is quite nice because they area not a thing in Java",
+      "range": {
+        "startLine": 157,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 74
+      },
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b76aab8b_1be5de97",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T12:47:45Z",
+      "side": 1,
+      "message": "I\u0027d remove this todo. in whole set of things that we do, some memcpy here at the end are the very least problem. It\u0027s fine trust me, unless you start writing 1GB of proto.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 64
+      },
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff9d173_d9201afb",
+        "filename": "src/trace_processor/wasm_bridge.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T12:47:45Z",
+      "side": 1,
+      "message": "should we have some graceful fallback (like a string that says \u0027\u003craw bytes\u003e\u0027).\nAt some point the UI will try to run metrics, although we wouln\u0027t care about the bytes part.\nWould be bad if the UI crashes if somebody tries to run the wrong metric",
+      "range": {
+        "startLine": 141,
+        "startChar": 12,
+        "endLine": 141,
+        "endChar": 69
+      },
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
