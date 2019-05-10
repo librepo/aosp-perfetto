@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "9002a4ec_8538efa1",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-10T13:10:23Z",
+      "side": 1,
+      "message": "Hmmmm good question. I guess if we want one metric to be able to call another directly then yes.\n\nDone.",
+      "parentUuid": "7babb05b_ca0e9aed",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe33e6b8_820241b4",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-10T13:10:23Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "292e708f_35502da8",
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bb540af_a838ebe0",
         "filename": "src/trace_processor/metrics/metrics.cc",
         "patchSetId": 13
@@ -62,6 +104,30 @@
       "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5fc4ce1_42afb7ab",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-10T13:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bb540af_a838ebe0",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 15
+      },
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "3c571d60_ee7f3296",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-10T13:10:23Z",
+      "side": 1,
+      "message": "It gets sign extended - this is the same as everywhere else with SQLite.",
+      "parentUuid": "c9d8c4f1_e2cb20f2",
+      "range": {
+        "startLine": 108,
+        "startChar": 45,
+        "endLine": 108,
+        "endChar": 64
+      },
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02932d14_2a9b815f",
         "filename": "src/trace_processor/metrics/metrics.cc",
         "patchSetId": 13
@@ -102,6 +192,24 @@
       "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef0fd07f_a7f196a7",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-10T13:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02932d14_2a9b815f",
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "4af09423_7bd5d5dc",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-10T13:10:23Z",
+      "side": 1,
+      "message": "Well technically it\u0027s possible but given how much we\u0027ve been burned by uint64 interaction with SQLite I\u0027d rather have it unsupported and support it down the line if we need to.",
+      "parentUuid": "f1f1b5f7_b84b7ae8",
+      "range": {
+        "startLine": 157,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 74
+      },
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b76aab8b_1be5de97",
         "filename": "src/trace_processor/metrics/metrics.cc",
         "patchSetId": 13
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "bd5db80f_ec433caa",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-10T13:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b76aab8b_1be5de97",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 64
+      },
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bff9d173_d9201afb",
         "filename": "src/trace_processor/wasm_bridge.cc",
         "patchSetId": 13
@@ -171,6 +327,30 @@
       "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e46a3929_769fb5bf",
+        "filename": "src/trace_processor/wasm_bridge.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-10T13:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff9d173_d9201afb",
+      "range": {
+        "startLine": 141,
+        "startChar": 12,
+        "endLine": 141,
+        "endChar": 69
+      },
+      "revId": "7c2030ebe016d5b4fc15ac031c03ec206c66693d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
