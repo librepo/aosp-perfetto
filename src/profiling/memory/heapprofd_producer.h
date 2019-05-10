@@ -199,6 +199,8 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   void IncreaseConnectionBackoff();
 
   void FinishDataSourceFlush(FlushRequestID flush_id);
+  void DumpProcess(pid_t, ProcessState*, DumpState*, const DataSource&);
+  void WriteDumpState(DumpState*);
   bool Dump(DataSourceInstanceID id,
             FlushRequestID flush_id,
             bool has_flush_id);

@@ -519,6 +519,53 @@ void HeapprofdProducer::DoContinuousDump(DataSourceInstanceID id,
       dump_interval);
 }
 
+void HeapprofdProducer::DumpProcess(pid_t pid,
+                                    ProcessState* process_state,
+                                    DumpState* dump_state,
+                                    const DataSource& data_source) {
+  HeapTracker& heap_tracker = process_state->heap_tracker;
+  bool from_startup =
+      data_source.signaled_pids.find(pid) == data_source.signaled_pids.cend();
+  auto new_heapsamples = [pid, from_startup, process_state](
+                             ProfilePacket::ProcessHeapSamples* proto) {
+    proto->set_pid(static_cast<uint64_t>(pid));
+    proto->set_from_startup(from_startup);
+    proto->set_disconnected(process_state->disconnected);
+    proto->set_buffer_overran(process_state->buffer_overran);
+    proto->set_buffer_corrupted(process_state->buffer_corrupted);
+    auto* stats = proto->set_stats();
+    stats->set_unwinding_errors(process_state->unwinding_errors);
+    stats->set_heap_samples(process_state->heap_samples);
+    stats->set_map_reparses(process_state->map_reparses);
+    stats->set_total_unwinding_time_us(process_state->total_unwinding_time_us);
+    auto* unwinding_hist = stats->set_unwinding_time_us();
+    for (const auto& p : process_state->unwinding_time_us.GetData()) {
+      auto* bucket = unwinding_hist->add_buckets();
+      if (p.first == LogHistogram::kMaxBucket)
+        bucket->set_max_bucket(true);
+      else
+        bucket->set_upper_limit(p.first);
+      bucket->set_count(p.second);
+    }
+  };
+  heap_tracker.Dump(std::move(new_heapsamples), dump_state);
+}
+
+void HeapprofdProducer::WriteDumpState(DumpState* dump_state) {
+  for (GlobalCallstackTrie::Node* node : dump_state->callstacks_to_dump) {
+    // There need to be two separate loops over built_callstack because
+    // protozero cannot interleave different messages.
+    auto built_callstack = callsites_.BuildCallstack(node);
+    for (const Interned<Frame>& frame : built_callstack)
+      dump_state->WriteFrame(frame);
+    ProfilePacket::Callstack* callstack =
+        dump_state->current_profile_packet->add_callstacks();
+    callstack->set_id(node->id());
+    for (const Interned<Frame>& frame : built_callstack)
+      callstack->add_frame_ids(frame.id());
+  }
+}
+
 bool HeapprofdProducer::Dump(DataSourceInstanceID id,
                              FlushRequestID flush_id,
                              bool has_flush_id) {
@@ -544,46 +591,10 @@ bool HeapprofdProducer::Dump(DataSourceInstanceID id,
        data_source.process_states) {
     pid_t pid = pid_and_process_state.first;
     ProcessState& process_state = pid_and_process_state.second;
-    HeapTracker& heap_tracker = process_state.heap_tracker;
-    bool from_startup =
-        data_source.signaled_pids.find(pid) == data_source.signaled_pids.cend();
-    auto new_heapsamples = [pid, from_startup, &process_state](
-                               ProfilePacket::ProcessHeapSamples* proto) {
-      proto->set_pid(static_cast<uint64_t>(pid));
-      proto->set_from_startup(from_startup);
-      proto->set_disconnected(process_state.disconnected);
-      proto->set_buffer_overran(process_state.buffer_overran);
-      proto->set_buffer_corrupted(process_state.buffer_corrupted);
-      auto* stats = proto->set_stats();
-      stats->set_unwinding_errors(process_state.unwinding_errors);
-      stats->set_heap_samples(process_state.heap_samples);
-      stats->set_map_reparses(process_state.map_reparses);
-      stats->set_total_unwinding_time_us(process_state.total_unwinding_time_us);
-      auto* unwinding_hist = stats->set_unwinding_time_us();
-      for (const auto& p : process_state.unwinding_time_us.GetData()) {
-        auto* bucket = unwinding_hist->add_buckets();
-        if (p.first == LogHistogram::kMaxBucket)
-          bucket->set_max_bucket(true);
-        else
-          bucket->set_upper_limit(p.first);
-        bucket->set_count(p.second);
-      }
-    };
-    heap_tracker.Dump(std::move(new_heapsamples), &dump_state);
+    DumpProcess(pid, &process_state, &dump_state, data_source);
   }
 
-  for (GlobalCallstackTrie::Node* node : dump_state.callstacks_to_dump) {
-    // There need to be two separate loops over built_callstack because
-    // protozero cannot interleave different messages.
-    auto built_callstack = callsites_.BuildCallstack(node);
-    for (const Interned<Frame>& frame : built_callstack)
-      dump_state.WriteFrame(frame);
-    ProfilePacket::Callstack* callstack =
-        dump_state.current_profile_packet->add_callstacks();
-    callstack->set_id(node->id());
-    for (const Interned<Frame>& frame : built_callstack)
-      callstack->add_frame_ids(frame.id());
-  }
+  WriteDumpState(&dump_state);
 
   dump_state.current_trace_packet->Finalize();
   if (has_flush_id) {
@@ -891,9 +902,11 @@ void HeapprofdProducer::HandleSocketDisconnected(
   process_state.buffer_corrupted =
       stats.num_writes_corrupt > 0 || stats.num_reads_corrupt > 0;
 
-  // TODO(fmayer): Dump on process disconnect rather than data source
-  // destruction. This prevents us needing to hold onto the bookkeeping data
-  // after the process disconnected.
+  DumpState dump_state(ds.trace_writer.get(), &ds.next_index_);
+  DumpProcess(pid, &process_state, &dump_state, ds);
+  WriteDumpState(&dump_state);
+
+  ds.process_states.erase(process_state_it);
 }
 
 }  // namespace profiling
