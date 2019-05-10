@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0a4bbe2_5c65894b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-10T16:09:12Z",
+      "side": 1,
+      "message": "nit: missing newline",
+      "range": {
+        "startLine": 1294,
+        "startChar": 0,
+        "endLine": 1295,
+        "endChar": 1
+      },
+      "revId": "726995a77a0934aeff33e7c0901c8b77f80c8997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4724d3d_13999376",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-10T16:09:12Z",
+      "side": 1,
+      "message": "Where you trying to avoid using the data_source_instances multimap so it can be replaced?\n\nOtherwise it seems like you could do this is a single pass of the multimap without the intermediate map. Although maybe it is not worth the complexity.",
+      "range": {
+        "startLine": 1322,
+        "startChar": 58,
+        "endLine": 1322,
+        "endChar": 67
+      },
+      "revId": "726995a77a0934aeff33e7c0901c8b77f80c8997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f7a4e2_6b66834c",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-10T16:09:12Z",
+      "side": 1,
+      "message": "nit: was this debugging or did you actually want it in the test?",
+      "range": {
+        "startLine": 1691,
+        "startChar": 0,
+        "endLine": 1692,
+        "endChar": 33
+      },
+      "revId": "726995a77a0934aeff33e7c0901c8b77f80c8997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
