@@ -38,6 +38,7 @@
 #include "src/profiling/memory/proc_utils.h"
 #include "src/profiling/memory/scoped_spinlock.h"
 #include "src/profiling/memory/unhooked_allocator.h"
+#include "src/profiling/memory/util.h"
 #include "src/profiling/memory/wire_protocol.h"
 
 using perfetto::profiling::ScopedSpinlock;
@@ -378,7 +379,8 @@ bool HEAPPROFD_ADD_PREFIX(_initialize)(const MallocDispatch* malloc_dispatch,
       AbortOnSpinlockTimeout();
 
     if (g_client.ref()) {
-      PERFETTO_LOG("Rejecting concurrent profiling initialization.");
+      HEAPPROFD_PRINT("Rejecting concurrent session for %" PRIdMAX " (client)",
+                      static_cast<int64_t>(getpid()));
       return true;  // success as we're in a valid state
     }
     old_client = g_client.ref();
@@ -403,6 +405,7 @@ bool HEAPPROFD_ADD_PREFIX(_initialize)(const MallocDispatch* malloc_dispatch,
     PERFETTO_LOG("heapprofd_client not initialized, not installing hooks.");
     return false;
   }
+
   PERFETTO_LOG("heapprofd_client initialized.");
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);

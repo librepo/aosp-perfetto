@@ -30,6 +30,8 @@
 #include "perfetto/tracing/core/trace_writer.h"
 #include "perfetto/tracing/ipc/producer_ipc_client.h"
 
+#include "src/profiling/memory/util.h"
+
 namespace perfetto {
 namespace profiling {
 namespace {
@@ -423,8 +425,8 @@ void HeapprofdProducer::SignalRunningProcesses(DataSource* data_source) {
   for (auto pid_it = pids.cbegin(); pid_it != pids.cend();) {
     pid_t pid = *pid_it;
     if (IsPidProfiled(pid)) {
-      PERFETTO_LOG("Rejecting concurrent session for %" PRIdMAX,
-                   static_cast<intmax_t>(pid));
+      HEAPPROFD_PRINT("Rejecting concurrent session for %" PRIdMAX " (service)",
+                      static_cast<intmax_t>(pid));
       data_source->rejected_pids.emplace(pid);
       pid_it = pids.erase(pid_it);
       continue;
@@ -761,6 +763,9 @@ void HeapprofdProducer::HandleClientConnection(
   pending_process.data_source_instance_id = data_source->id;
   pending_process.shmem = std::move(*shmem);
   pending_processes_.emplace(peer_pid, std::move(pending_process));
+
+  HEAPPROFD_PRINT("Starting profile of %s (PID %" PRIdMAX ").",
+                  process.cmdline.c_str(), static_cast<intmax_t>(process.pid));
 }
 
 void HeapprofdProducer::PostAllocRecord(AllocRecord alloc_rec) {
@@ -885,9 +890,20 @@ void HeapprofdProducer::HandleSocketDisconnected(
     return;
   ProcessState& process_state = process_state_it->second;
   process_state.disconnected = true;
-  process_state.buffer_overran = stats.num_writes_overflow > 0;
+  process_state.buffer_overran =
+      stats.num_writes_overflow > 0 && !ds.config.block_client();
   process_state.buffer_corrupted =
       stats.num_writes_corrupt > 0 || stats.num_reads_corrupt > 0;
+
+  if (process_state.buffer_corrupted) {
+    HEAPPROFD_PRINT("%" PRIdMAX " disconnected due to a buffer corruption.",
+                    static_cast<intptr_t>(pid));
+  } else if (process_state.buffer_overran) {
+    HEAPPROFD_PRINT("%" PRIdMAX " disconnected due to a buffer overrun.",
+                    static_cast<intptr_t>(pid));
+  } else {
+    HEAPPROFD_PRINT("%" PRIdMAX " disconnected.", static_cast<intptr_t>(pid));
+  }
 
   // TODO(fmayer): Dump on process disconnect rather than data source
   // destruction. This prevents us needing to hold onto the bookkeeping data
