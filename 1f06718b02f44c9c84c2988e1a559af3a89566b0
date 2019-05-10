@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "217b37d9_7560f177",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T13:02:40Z",
+      "side": 1,
+      "message": "honestly this should have been error() given that is valid only when !ok",
+      "range": {
+        "startLine": 84,
+        "startChar": 21,
+        "endLine": 84,
+        "endChar": 28
+      },
+      "revId": "1f06718b02f44c9c84c2988e1a559af3a89566b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
