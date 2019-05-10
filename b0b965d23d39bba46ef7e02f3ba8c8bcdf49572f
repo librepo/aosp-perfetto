@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "422e9052_aa63f2fe",
+        "filename": "src/trace_processor/metrics/metrics.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T13:07:50Z",
+      "side": 1,
+      "message": "does\u0027t seem used?",
+      "revId": "b0b965d23d39bba46ef7e02f3ba8c8bcdf49572f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
