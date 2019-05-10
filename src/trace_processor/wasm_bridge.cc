@@ -137,6 +137,8 @@ void trace_processor_rawQuery(RequestID id,
             break;
           case SqlValue::Type::kNull:
             break;
+          case SqlValue::Type::kBytes:
+            PERFETTO_FATAL("Bytes not supported to give to the UI.");
         }
       }
 
