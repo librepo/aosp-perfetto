@@ -96,28 +96,22 @@ constexpr const char* kLogFmt[] = {"\x1b[2m", "\x1b[39m", "\x1b[32m\x1b[1m",
           ##__VA_ARGS__)
 #endif
 
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) && \
-    defined(PERFETTO_ANDROID_ASYNC_SAFE_LOG)
-#define PERFETTO_XLOG(level, fmt, ...)                                         \
-  do {                                                                         \
-    async_safe_format_log(                                                     \
-        (ANDROID_LOG_DEBUG + ::perfetto::base::LogLev::level), "perfetto",     \
-        "%s " fmt, ::perfetto::base::Basename(__FILE__ ":" PERFETTO_LOG_LINE), \
-        ##__VA_ARGS__);                                                        \
-  } while (0)
-#elif PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-// Standard logging marco on Android - log to both stderr and logcat. When part
-// of the Android tree, stderr points to /dev/null so logcat is the only way to
-// get some logging.
-#define PERFETTO_XLOG(level, fmt, ...)                                         \
-  do {                                                                         \
-    __android_log_print(                                                       \
-        (ANDROID_LOG_DEBUG + ::perfetto::base::LogLev::level), "perfetto",     \
-        "%s " fmt, ::perfetto::base::Basename(__FILE__ ":" PERFETTO_LOG_LINE), \
-        ##__VA_ARGS__);                                                        \
-    PERFETTO_XLOG_STDERR(level, fmt, ##__VA_ARGS__);                           \
-  } while (0)
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+
+#if defined(PERFETTO_ANDROID_ASYNC_SAFE_LOG)
+#define PERFETTO_ANDROID_LOG_FUN async_safe_format_log
 #else
+#define PERFETTO_ANDROID_LOG_FUN __android_log_print
+#endif
+
+#define PERFETTO_XLOG(level, fmt, ...)                                         \
+  do {                                                                         \
+    PERFETTO_ANDROID_LOG_FUN(                                                  \
+        (ANDROID_LOG_DEBUG + ::perfetto::base::LogLev::level), "perfetto",     \
+        "%s " fmt, ::perfetto::base::Basename(__FILE__ ":" PERFETTO_LOG_LINE), \
+        ##__VA_ARGS__);                                                        \
+  } while (0)
+#else  // if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #define PERFETTO_XLOG PERFETTO_XLOG_STDERR
 #endif
 
