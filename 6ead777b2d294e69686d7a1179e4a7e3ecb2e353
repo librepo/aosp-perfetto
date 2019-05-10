@@ -22,6 +22,76 @@
       "revId": "6ead777b2d294e69686d7a1179e4a7e3ecb2e353",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ba801ab_aec40c1b",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T18:35:06Z",
+      "side": 1,
+      "message": "You don\u0027t need to pause it. It will just break at presubmit and the autoroller will just send emails until you fix it. It shouldn\u0027t break chrome itself.",
+      "parentUuid": "58b7a81c_36c05386",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 36
+      },
+      "revId": "6ead777b2d294e69686d7a1179e4a7e3ecb2e353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e21f7db_87d04524",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T18:35:06Z",
+      "side": 1,
+      "message": "you can either write them fully or omit them.\nThe general guideline we adopted is that we omit the name in the headers if they are obvious and add them if they are generic int/char*",
+      "range": {
+        "startLine": 118,
+        "startChar": 56,
+        "endLine": 118,
+        "endChar": 77
+      },
+      "revId": "6ead777b2d294e69686d7a1179e4a7e3ecb2e353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb579b3_da574904",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-10T18:35:06Z",
+      "side": 1,
+      "message": "^__^ well spotted.",
+      "range": {
+        "startLine": 167,
+        "startChar": 55,
+        "endLine": 167,
+        "endChar": 75
+      },
+      "revId": "6ead777b2d294e69686d7a1179e4a7e3ecb2e353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
