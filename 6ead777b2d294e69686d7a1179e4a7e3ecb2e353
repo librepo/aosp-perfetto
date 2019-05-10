@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58b7a81c_36c05386",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-10T15:39:09Z",
+      "side": 1,
+      "message": "fyi: This will break the Chrome roll (e.g. https://cs.chromium.org/chromium/src/v8/src/libplatform/tracing/perfetto-producer.h?type\u003dcs\u0026q\u003dperfetto::Producer\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d20) Let me know when you land this and we can pause the Chrome roll ahead of time.",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 36
+      },
+      "revId": "6ead777b2d294e69686d7a1179e4a7e3ecb2e353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
