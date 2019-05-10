@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0aaa33b7_54759331",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-10T16:33:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a4bbe2_5c65894b",
+      "range": {
+        "startLine": 1294,
+        "startChar": 0,
+        "endLine": 1295,
+        "endChar": 1
+      },
+      "revId": "726995a77a0934aeff33e7c0901c8b77f80c8997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4724d3d_13999376",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "24e9790e_386e8fe6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-10T16:33:02Z",
+      "side": 1,
+      "message": "I also thought that building a map out of a multimap (as Flush() does) is silly, but then couldn\u0027t figure out a way of iterating the multimap in a way that wasn\u0027t horrible wrt readability.\n\nThis structure is also easier to skim: first pass is filtering, second is enqueueing the IPCs. The counts are small enough for none of this to have a performance impact.",
+      "parentUuid": "f4724d3d_13999376",
+      "range": {
+        "startLine": 1322,
+        "startChar": 58,
+        "endLine": 1322,
+        "endChar": 67
+      },
+      "revId": "726995a77a0934aeff33e7c0901c8b77f80c8997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7f7a4e2_6b66834c",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "726995a77a0934aeff33e7c0901c8b77f80c8997",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0da2aef_239e8e62",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-10T16:33:02Z",
+      "side": 1,
+      "message": "that\u0027s totally a debugging printf, removed.",
+      "parentUuid": "e7f7a4e2_6b66834c",
+      "range": {
+        "startLine": 1691,
+        "startChar": 0,
+        "endLine": 1692,
+        "endChar": 33
+      },
+      "revId": "726995a77a0934aeff33e7c0901c8b77f80c8997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
