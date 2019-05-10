@@ -22,6 +22,30 @@
       "revId": "57e265a368957c4026290200178a768f1b716f0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bdabbe0_24b49805",
+        "filename": "tools/heap_profile",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-10T09:36:55Z",
+      "side": 1,
+      "message": "Done. Also reordered trace-to-text-binary to come last, and deleted the -t short form of it (it\u0027s not a very common option, so it should not have it).",
+      "parentUuid": "a6aa6569_7270e2d3",
+      "range": {
+        "startLine": 130,
+        "startChar": 39,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "57e265a368957c4026290200178a768f1b716f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
