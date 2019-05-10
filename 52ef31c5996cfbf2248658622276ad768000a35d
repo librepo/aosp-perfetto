@@ -105,6 +105,30 @@
       "revId": "52ef31c5996cfbf2248658622276ad768000a35d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b7e1b79_fb8af242",
+        "filename": "perfetto.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-10T17:16:30Z",
+      "side": 1,
+      "message": "iirc we chatted offline a while back: you can\u0027t unset persist.traced.enable, once you\u0027ve overridden it with property:persist.device_config.global_settings.sys_traced your stuck choosing a value for it forever",
+      "parentUuid": "e4bd3c35_4da27c1f",
+      "range": {
+        "startLine": 41,
+        "startChar": 61,
+        "endLine": 41,
+        "endChar": 62
+      },
+      "revId": "52ef31c5996cfbf2248658622276ad768000a35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
