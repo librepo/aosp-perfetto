@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13f17b95_c00c74c4",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-10T09:31:19Z",
+      "side": 1,
+      "message": "Should we just add these to TrackEvent itself directly (next to the other timestamps) since these weren\u0027t really part of the JSON format? Looks like that shouldn\u0027t change the Chrome-side patch too much.",
+      "range": {
+        "startLine": 140,
+        "startChar": 19,
+        "endLine": 140,
+        "endChar": 43
+      },
+      "revId": "2d68bf3ecdd473d91bb63588db152bf265cd0be8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
