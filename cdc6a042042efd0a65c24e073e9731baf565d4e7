@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6822dece_536b789c",
+        "filename": "src/profiling/memory/scoped_spinlock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-10T12:56:13Z",
+      "side": 1,
+      "message": "Because this gets run very often, and we do not need high resolution, and COARSE is much cheaper because it does not do a syscall.",
+      "parentUuid": "8679f0d4_ccb0c383",
+      "range": {
+        "startLine": 44,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 60
+      },
+      "revId": "cdc6a042042efd0a65c24e073e9731baf565d4e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32bd04fe_f4eca121",
         "filename": "src/profiling/memory/scoped_spinlock.h",
         "patchSetId": 2
