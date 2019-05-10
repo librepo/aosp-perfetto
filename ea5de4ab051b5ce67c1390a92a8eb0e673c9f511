@@ -22,6 +22,30 @@
       "revId": "ea5de4ab051b5ce67c1390a92a8eb0e673c9f511",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b7e1ee1_307c3106",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-05-10T17:31:59Z",
+      "side": 1,
+      "message": "That\u0027ll teach me to blindly rebase without testing.",
+      "parentUuid": "716bea8b_566246ab",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 49
+      },
+      "revId": "ea5de4ab051b5ce67c1390a92a8eb0e673c9f511",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
