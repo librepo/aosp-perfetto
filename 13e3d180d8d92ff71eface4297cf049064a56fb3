@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "59c3d3c3_e276f54a",
+        "filename": "src/traced/probes/probes_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-13T09:59:21Z",
+      "side": 1,
+      "message": "Firstly, highlighting that this is the \"ProbesDataSource\" interface, and is thus only applicable to traced_probes.\n\nMy reasoning is as follows:\nFor the data source to receive this call, it had to be registered with a specific flag set in its data source descriptor. So if someone sets the flag, but doesn\u0027t override this implementation, it\u0027s an oversight that\u0027s worth flagging.\n\n(afaiu, weak-vtables is when *all* virtual functions are inline)",
+      "parentUuid": "5944eb63_472c2893",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "13e3d180d8d92ff71eface4297cf049064a56fb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82382427_b24bc19e",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 1
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "4d97a858_e7260fc2",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-13T09:59:21Z",
+      "side": 1,
+      "message": "resolving",
+      "parentUuid": "510a0c4a_b2148242",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 51
+      },
+      "revId": "13e3d180d8d92ff71eface4297cf049064a56fb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4650d7d_fca09cee",
         "filename": "src/traced/probes/probes_producer.h",
         "patchSetId": 1
@@ -92,6 +140,30 @@
       "revId": "13e3d180d8d92ff71eface4297cf049064a56fb3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb93ac9_fbf72b93",
+        "filename": "src/traced/probes/probes_producer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-13T09:59:21Z",
+      "side": 1,
+      "message": "As stated on the other cl, I believe these types do need clarifying (and indeed the Flush above does that).",
+      "parentUuid": "a4650d7d_fca09cee",
+      "range": {
+        "startLine": 57,
+        "startChar": 57,
+        "endLine": 57,
+        "endChar": 72
+      },
+      "revId": "13e3d180d8d92ff71eface4297cf049064a56fb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "cf1de145_7347985c",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-13T09:59:21Z",
+      "side": 1,
+      "message": "skip_stats_for_pids_: didn\u0027t notice this field, agreed that it\u0027s worth clearing.\n\nprocess_stats_cache_: wasn\u0027t sure about this one, I\u0027m on the fence regarding whether internal caches should be flushed in response to this ipc. But having looked at it again, probably worth clearing (since it doesn\u0027t emit \"cached\" values altogether).\n\nWill send in a separate CL.",
+      "parentUuid": "54ed8afa_d662047d",
+      "range": {
+        "startLine": 492,
+        "startChar": 2,
+        "endLine": 492,
+        "endChar": 12
+      },
+      "revId": "13e3d180d8d92ff71eface4297cf049064a56fb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "323756dc_0d64ce6d",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 1
@@ -129,6 +225,30 @@
       "writtenOn": "2019-05-10T19:16:34Z",
       "side": 1,
       "message": "I think at this point we should also:\n1. set a bool did_clear_incremental_state_ flag\n2. In StartNewPacketIfNeeded we should check that flag and if set we should:\n  a. clear it\n  b. cur_packet_-\u003eset_incremental_state_cleared(true)",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 1
+      },
+      "revId": "13e3d180d8d92ff71eface4297cf049064a56fb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98bdebf4_f4a3cb4d",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-13T09:59:21Z",
+      "side": 1,
+      "message": "Considered it, and I guess it makes sense, even if we don\u0027t currently have a use for it when parsing this particular data source.\n\nWill send in a separate CL.",
+      "parentUuid": "323756dc_0d64ce6d",
       "range": {
         "startLine": 493,
         "startChar": 0,
