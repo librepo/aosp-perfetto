@@ -701,7 +701,7 @@ class TraceStorage {
    public:
     struct Row {
       int64_t timestamp;
-      int64_t pid;
+      UniquePid pid;
       int64_t callsite_id;
       int64_t count;
       int64_t size;
@@ -718,14 +718,14 @@ class TraceStorage {
     }
 
     const std::deque<int64_t>& timestamps() const { return timestamps_; }
-    const std::deque<int64_t>& pids() const { return pids_; }
+    const std::deque<UniquePid>& pids() const { return pids_; }
     const std::deque<int64_t>& callsite_ids() const { return callsite_ids_; }
     const std::deque<int64_t>& counts() const { return counts_; }
     const std::deque<int64_t>& sizes() const { return sizes_; }
 
    private:
     std::deque<int64_t> timestamps_;
-    std::deque<int64_t> pids_;
+    std::deque<UniquePid> pids_;
     std::deque<int64_t> callsite_ids_;
     std::deque<int64_t> counts_;
     std::deque<int64_t> sizes_;
