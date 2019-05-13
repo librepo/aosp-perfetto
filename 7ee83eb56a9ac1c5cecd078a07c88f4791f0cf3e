@@ -22,6 +22,30 @@
       "revId": "7ee83eb56a9ac1c5cecd078a07c88f4791f0cf3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84008fe3_a6c142e0",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-13T13:37:29Z",
+      "side": 1,
+      "message": "The second one can be due to a disconnect client. Technically, this one could also be, but it\u0027s much more likely to be due to a problem with the FD / parser code / etc.",
+      "parentUuid": "20433ee4_08c0518d",
+      "range": {
+        "startLine": 109,
+        "startChar": 20,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "7ee83eb56a9ac1c5cecd078a07c88f4791f0cf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
