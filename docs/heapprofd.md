@@ -144,6 +144,11 @@ methods share the same code. ART only stores the name of a single one in its
 metadata, which is displayed here. This is not neccessarily the one that was
 called.
 
+## Manual dumping
+You can trigger a manual dump of all currently profiled processes by running
+`adb killall -USR1 heapprofd`. This can be useful for seeing the current memory
+usage of the target in a specific state.
+
 ## Troubleshooting
 
 ### Buffer overrun
