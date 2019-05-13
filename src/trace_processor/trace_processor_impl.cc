@@ -254,7 +254,7 @@ TraceType GuessTraceType(const uint8_t* data, size_t size) {
     if (first_word == kFuchsiaMagicNumber)
       return kFuchsiaTraceType;
   }
-  return ProtoTraceTokenizer::GuessProtoTraceType(data, size);
+  return kProtoTraceType;
 }
 
 TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) : cfg_(cfg) {
@@ -336,13 +336,8 @@ util::Status TraceProcessorImpl::Parse(std::unique_ptr<uint8_t[]> data,
         PERFETTO_FATAL("JSON traces only supported in standalone mode.");
 #endif
         break;
-      case kProtoWithTrackEventsTraceType:
       case kProtoTraceType:
-        if (trace_type == kProtoWithTrackEventsTraceType) {
-          // TrackEvents can be ordered arbitrarily due to out-of-order absolute
-          // timestamps and cross-packet-sequence events (e.g. async events).
-          window_size_ns = std::numeric_limits<int64_t>::max();
-        }
+        window_size_ns = std::numeric_limits<int64_t>::max();
         context_.chunk_reader.reset(new ProtoTraceTokenizer(&context_));
         context_.sorter.reset(new TraceSorter(&context_, window_size_ns));
         context_.parser.reset(new ProtoTraceParser(&context_));
