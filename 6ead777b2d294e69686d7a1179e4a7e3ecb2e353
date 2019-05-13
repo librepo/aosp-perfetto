@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f2508c7b_df6218ba",
+        "filename": "include/perfetto/tracing/core/producer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-13T09:56:02Z",
+      "side": 1,
+      "message": "Thanks for pointing this out, will fix once it reaches the roller.",
+      "parentUuid": "2ba801ab_aec40c1b",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 36
+      },
+      "revId": "6ead777b2d294e69686d7a1179e4a7e3ecb2e353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e21f7db_87d04524",
         "filename": "src/profiling/memory/heapprofd_producer.h",
         "patchSetId": 1
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1d39dc53_d99885ba",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-13T09:56:02Z",
+      "side": 1,
+      "message": "So to me a (ptr, size_t) is in the latter category, i.e. ambiguous. And since this is a header defining an \"interface\" that someone has to implement, it makes sense to have the params named (but since this is an actual (nop) implementation, I cannot name the params as some linters are unhappy with unused vars).",
+      "parentUuid": "7e21f7db_87d04524",
+      "range": {
+        "startLine": 118,
+        "startChar": 56,
+        "endLine": 118,
+        "endChar": 77
+      },
+      "revId": "6ead777b2d294e69686d7a1179e4a7e3ecb2e353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bb579b3_da574904",
         "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "patchSetId": 1
@@ -92,6 +140,30 @@
       "revId": "6ead777b2d294e69686d7a1179e4a7e3ecb2e353",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9f2964e_06ac9499",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-13T09:56:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7bb579b3_da574904",
+      "range": {
+        "startLine": 167,
+        "startChar": 55,
+        "endLine": 167,
+        "endChar": 75
+      },
+      "revId": "6ead777b2d294e69686d7a1179e4a7e3ecb2e353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
