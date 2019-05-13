@@ -65,8 +65,10 @@ class TraceProcessor {
     // even before calling |Next()|.
     uint32_t ColumnCount();
 
-    // Returns the status of the iterator.
-    util::Status Status();
+    // Returns the error (if any) from the last call to next. If no error
+    // occurred, the returned value will be base::nullopt and implies that
+    // EOF was reached.
+    base::Optional<std::string> GetLastError();
 
    private:
     std::unique_ptr<IteratorImpl> iterator_;
@@ -80,11 +82,10 @@ class TraceProcessor {
   // The entry point to push trace data into the processor. The trace format
   // will be automatically discovered on the first push call. It is possible
   // to make queries between two pushes.
-  // Returns the Ok status if parsing has been succeeding so far, and Error
-  // status if some unrecoverable error happened. If this happens, the
-  // TraceProcessor will ignore the following Parse() requests, drop data on the
-  // floor and return errors forever.
-  virtual util::Status Parse(std::unique_ptr<uint8_t[]>, size_t) = 0;
+  // Returns true if parsing has been succeeding so far, false if some
+  // unrecoverable error happened. If this happens, the TraceProcessor will
+  // ignore the following Parse() requests and drop data on the floor.
+  virtual bool Parse(std::unique_ptr<uint8_t[]>, size_t) = 0;
 
   // When parsing a bounded file (as opposite to streaming from a device) this
   // function should be called when the last chunk of the file has been passed
@@ -100,10 +101,10 @@ class TraceProcessor {
   // Computes the given metrics on the loded portion of the trace. If
   // successful, the output argument |metrics_proto| will be filled with the
   // proto-encoded bytes for the message TraceMetrics in
-  // perfetto/metrics/metrics.proto.
-  virtual util::Status ComputeMetric(
-      const std::vector<std::string>& metric_names,
-      std::vector<uint8_t>* metrics_proto) = 0;
+  // perfetto/metrics/metrics.proto. The return value will be 0 if no error
+  // occured or non-zero otherwise.
+  virtual int ComputeMetric(const std::vector<std::string>& metric_names,
+                            std::vector<uint8_t>* metrics_proto) = 0;
 
   // Interrupts the current query. Typically used by Ctrl-C handler.
   virtual void InterruptQuery() = 0;

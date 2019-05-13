@@ -98,8 +98,7 @@ JsonTraceTokenizer::JsonTraceTokenizer(TraceProcessorContext* ctx)
     : context_(ctx) {}
 JsonTraceTokenizer::~JsonTraceTokenizer() = default;
 
-util::Status JsonTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
-                                       size_t size) {
+bool JsonTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data, size_t size) {
   buffer_.insert(buffer_.end(), data.get(), data.get() + size);
   const char* buf = buffer_.data();
   const char* next = buf;
@@ -114,8 +113,10 @@ util::Status JsonTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
     while (next != end && *next != '[') {
       next++;
     }
-    if (next == end)
-      return util::ErrStatus("Failed to parse: first chunk missing opening [");
+    if (next == end) {
+      PERFETTO_ELOG("Failed to parse: first chunk missing opening [");
+      return false;
+    }
     next++;
   }
 
@@ -125,7 +126,7 @@ util::Status JsonTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
     std::unique_ptr<Json::Value> value(new Json::Value());
     const auto res = ReadOneJsonDict(next, end, value.get(), &next);
     if (res == kFatalError)
-      return util::ErrStatus("Encountered fatal error while parsing JSON");
+      return false;
     if (res == kEndOfTrace || res == kNeedsMoreData)
       break;
 
@@ -142,7 +143,7 @@ util::Status JsonTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
 
   offset_ += static_cast<uint64_t>(next - buf);
   buffer_.erase(buffer_.begin(), buffer_.begin() + (next - buf));
-  return util::OkStatus();
+  return true;
 }
 
 }  // namespace trace_processor

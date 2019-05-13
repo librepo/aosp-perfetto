@@ -22,10 +22,9 @@ namespace trace_processor {
 StorageTable::StorageTable() = default;
 StorageTable::~StorageTable() = default;
 
-util::Status StorageTable::Init(int, const char* const*, Schema* schema) {
+base::Optional<Table::Schema> StorageTable::Init(int, const char* const*) {
   schema_ = CreateStorageSchema();
-  *schema = schema_.ToTableSchema();
-  return util::OkStatus();
+  return schema_.ToTableSchema();
 }
 
 std::unique_ptr<Table::Cursor> StorageTable::CreateCursor() {

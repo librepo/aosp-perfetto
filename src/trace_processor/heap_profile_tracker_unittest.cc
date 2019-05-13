@@ -47,8 +47,6 @@ constexpr auto kMappingEnd = 345;
 constexpr auto kMappingLoadBias = 456;
 
 static constexpr auto kFrameRelPc = 567;
-static constexpr char kBuildIDName[] = "[build id]";
-static constexpr char kBuildIDHexName[] = "5b6275696c642069645d";
 
 using ::testing::ElementsAre;
 
@@ -59,7 +57,7 @@ class HeapProfileTrackerDupTest : public ::testing::Test {
     context.heap_profile_tracker.reset(new HeapProfileTracker(&context));
 
     mapping_name = context.storage->InternString("[mapping]");
-    build = context.storage->InternString(kBuildIDName);
+    build = context.storage->InternString("[build id]");
     frame_name = context.storage->InternString("[frame]");
   }
 
@@ -145,7 +143,7 @@ TEST_F(HeapProfileTrackerDupTest, Mapping) {
   InsertMapping();
 
   EXPECT_THAT(context.storage->heap_profile_mappings().build_ids(),
-              ElementsAre(context.storage->InternString({kBuildIDHexName})));
+              ElementsAre(build));
   EXPECT_THAT(context.storage->heap_profile_mappings().offsets(),
               ElementsAre(kMappingOffset));
   EXPECT_THAT(context.storage->heap_profile_mappings().starts(),
@@ -179,7 +177,7 @@ TEST_F(HeapProfileTrackerDupTest, Callstack) {
   EXPECT_THAT(context.storage->heap_profile_callsites().frame_depths(),
               ElementsAre(0, 1));
   EXPECT_THAT(context.storage->heap_profile_callsites().parent_callsite_ids(),
-              ElementsAre(-1, 0));
+              ElementsAre(0, 0));
   EXPECT_THAT(context.storage->heap_profile_callsites().frame_ids(),
               ElementsAre(0, 0));
 }
@@ -294,7 +292,7 @@ TEST(HeapProfileTrackerTest, Functional) {
     hpt->AddCallstack(kPacket, i, callstacks[i]);
 
   for (size_t i = 0; i < base::ArraySize(callstacks); ++i) {
-    int64_t parent = -1;
+    int64_t parent = 0;
     const HeapProfileTracker::SourceCallstack& callstack = callstacks[i];
     for (size_t depth = 0; depth < callstack.size(); ++depth) {
       auto frame_id =

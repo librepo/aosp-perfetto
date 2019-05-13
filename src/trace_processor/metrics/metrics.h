@@ -18,7 +18,6 @@
 #define SRC_TRACE_PROCESSOR_METRICS_METRICS_H_
 
 #include <sqlite3.h>
-#include <unordered_map>
 #include <vector>
 
 #include "perfetto/trace_processor/trace_processor.h"
@@ -27,22 +26,12 @@ namespace perfetto {
 namespace trace_processor {
 namespace metrics {
 
-// Replaces templated variables inside |raw_text| using the substitution given
-// by |substitutions| writing the result to |out|.
-// The syntax followed is a cut-down variant of Jinja. This means variables that
-// are to be replaced use {{variable-name}} in the raw text with subsitutions
-// containing a mapping from (variable-name -> replacement).
-int TemplateReplace(
-    const std::string& raw_text,
-    const std::unordered_map<std::string, std::string>& substitutions,
-    std::string* out);
-
 // This function implements the RUN_METRIC SQL function.
 void RunMetric(sqlite3_context* ctx, int argc, sqlite3_value** argv);
 
-util::Status ComputeMetrics(TraceProcessor* impl,
-                            const std::vector<std::string>& metric_names,
-                            std::vector<uint8_t>* metrics_proto);
+int ComputeMetrics(TraceProcessor* impl,
+                   const std::vector<std::string>& metric_names,
+                   std::vector<uint8_t>* metrics_proto);
 
 }  // namespace metrics
 }  // namespace trace_processor

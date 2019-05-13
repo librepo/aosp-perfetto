@@ -52,7 +52,7 @@ class StorageTable : public Table {
   virtual ~StorageTable() override;
 
   // Table implementation.
-  util::Status Init(int, const char* const*, Table::Schema*) override final;
+  base::Optional<Table::Schema> Init(int, const char* const*) override final;
   std::unique_ptr<Table::Cursor> CreateCursor() override;
 
   // Required methods for subclasses to implement.

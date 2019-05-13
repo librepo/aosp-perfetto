@@ -32,11 +32,10 @@ void WindowOperatorTable::RegisterTable(sqlite3* db,
   Table::Register<WindowOperatorTable>(db, storage, "window", true);
 }
 
-util::Status WindowOperatorTable::Init(int,
-                                       const char* const*,
-                                       Schema* schema) {
+base::Optional<Table::Schema> WindowOperatorTable::Init(int,
+                                                        const char* const*) {
   const bool kHidden = true;
-  *schema = Schema(
+  return Schema(
       {
           // These are the operator columns:
           Table::Column(Column::kRowId, "rowid", ColumnType::kLong, kHidden),
@@ -52,7 +51,6 @@ util::Status WindowOperatorTable::Init(int,
           Table::Column(Column::kQuantumTs, "quantum_ts", ColumnType::kLong),
       },
       {Column::kRowId});
-  return util::OkStatus();
 }
 
 std::unique_ptr<Table::Cursor> WindowOperatorTable::CreateCursor() {

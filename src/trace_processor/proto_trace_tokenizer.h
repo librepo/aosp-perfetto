@@ -55,13 +55,13 @@ class ProtoTraceTokenizer : public ChunkedTraceReader {
   ~ProtoTraceTokenizer() override;
 
   // ChunkedTraceReader implementation.
-  util::Status Parse(std::unique_ptr<uint8_t[]>, size_t size) override;
+  bool Parse(std::unique_ptr<uint8_t[]>, size_t size) override;
 
  private:
-  util::Status ParseInternal(std::unique_ptr<uint8_t[]> owned_buf,
-                             uint8_t* data,
-                             size_t size);
-  util::Status ParsePacket(TraceBlobView);
+  void ParseInternal(std::unique_ptr<uint8_t[]> owned_buf,
+                     uint8_t* data,
+                     size_t size);
+  void ParsePacket(TraceBlobView);
   void HandleIncrementalStateCleared(
       const protos::pbzero::TracePacket::Decoder& packet_decoder);
   void HandlePreviousPacketDropped(

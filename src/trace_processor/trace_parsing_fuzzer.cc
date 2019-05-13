@@ -29,8 +29,7 @@ void FuzzTraceProcessor(const uint8_t* data, size_t size) {
       TraceProcessor::CreateInstance(Config());
   std::unique_ptr<uint8_t[]> buf(new uint8_t[size]);
   memcpy(buf.get(), data, size);
-  util::Status status = processor->Parse(std::move(buf), size);
-  if (!status.ok())
+  if (!processor->Parse(std::move(buf), size))
     return;
   processor->NotifyEndOfFile();
 }

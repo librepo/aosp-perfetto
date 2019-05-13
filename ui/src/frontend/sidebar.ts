@@ -241,10 +241,7 @@ function navigateViewer(e: Event) {
 
 function dispatchCreatePermalink(e: Event) {
   e.preventDefault();
-  const result = confirm(
-      `Upload the trace and generate a permalink. ` +
-      `The trace will be accessible by anybody with the permalink.`);
-  if (result) globals.dispatch(Actions.createPermalink({}));
+  globals.dispatch(Actions.createPermalink({}));
 }
 
 function downloadTrace(e: Event) {

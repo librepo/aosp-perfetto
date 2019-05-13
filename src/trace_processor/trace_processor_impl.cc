@@ -18,7 +18,6 @@
 
 #include <inttypes.h>
 #include <algorithm>
-#include <fstream>
 #include <functional>
 
 #include "perfetto/base/logging.h"
@@ -34,10 +33,6 @@
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/fuchsia_trace_parser.h"
 #include "src/trace_processor/fuchsia_trace_tokenizer.h"
-#include "src/trace_processor/heap_profile_allocation_table.h"
-#include "src/trace_processor/heap_profile_callsite_table.h"
-#include "src/trace_processor/heap_profile_frame_table.h"
-#include "src/trace_processor/heap_profile_mapping_table.h"
 #include "src/trace_processor/heap_profile_tracker.h"
 #include "src/trace_processor/instants_table.h"
 #include "src/trace_processor/metrics/metrics.h"
@@ -64,9 +59,8 @@
 #include "perfetto/metrics/android/mem_metric.pbzero.h"
 #include "perfetto/metrics/metrics.pbzero.h"
 
-// JSON parsing and exporting is only supported in the standalone build.
+// JSON parsing is only supported in the standalone build.
 #if PERFETTO_BUILDFLAG(PERFETTO_STANDALONE_BUILD)
-#include "src/trace_processor/export_json.h"
 #include "src/trace_processor/json_trace_parser.h"
 #include "src/trace_processor/json_trace_tokenizer.h"
 #endif
@@ -197,40 +191,6 @@ void CreateMetricsFunctions(TraceProcessorImpl* tp, sqlite3* db) {
   }
 }
 
-// Exporting traces in legacy JSON format is only supported
-// in the standalone build so far.
-#if PERFETTO_BUILDFLAG(PERFETTO_STANDALONE_BUILD)
-void ExportJson(sqlite3_context* ctx, int /*argc*/, sqlite3_value** argv) {
-  TraceStorage* storage = static_cast<TraceStorage*>(sqlite3_user_data(ctx));
-  const char* filename =
-      reinterpret_cast<const char*>(sqlite3_value_text(argv[0]));
-  FILE* output = fopen(filename, "w");
-  if (!output) {
-    sqlite3_result_error(ctx, "Couldn't open output file", -1);
-    return;
-  }
-
-  json::ResultCode result = json::ExportJson(storage, output);
-  switch (result) {
-    case json::kResultOk:
-      return;
-    case json::kResultWrongRefType:
-      sqlite3_result_error(ctx, "Encountered a slice with unsupported ref type",
-                           -1);
-      return;
-  }
-}
-
-void CreateJsonExportFunction(TraceStorage* ts, sqlite3* db) {
-  auto ret = sqlite3_create_function_v2(db, "EXPORT_JSON", 1, SQLITE_UTF8, ts,
-                                        ExportJson, nullptr, nullptr,
-                                        sqlite_utils::kSqliteStatic);
-  if (ret) {
-    PERFETTO_ELOG("Error initializing EXPORT_JSON");
-  }
-}
-#endif
-
 // Fuchsia traces have a magic number as documented here:
 // https://fuchsia.googlesource.com/fuchsia/+/HEAD/docs/development/tracing/trace-format/README.md#magic-number-record-trace-info-type-0
 constexpr uint64_t kFuchsiaMagicNumber = 0x0016547846040010;
@@ -273,10 +233,6 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) : cfg_(cfg) {
   context_.clock_tracker.reset(new ClockTracker(&context_));
   context_.heap_profile_tracker.reset(new HeapProfileTracker(&context_));
 
-#if PERFETTO_BUILDFLAG(PERFETTO_STANDALONE_BUILD)
-  CreateJsonExportFunction(this->context_.storage.get(), db);
-#endif
-
   ArgsTable::RegisterTable(*db_, context_.storage.get());
   ProcessTable::RegisterTable(*db_, context_.storage.get());
   SchedSliceTable::RegisterTable(*db_, context_.storage.get());
@@ -292,10 +248,6 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) : cfg_(cfg) {
   StatsTable::RegisterTable(*db_, context_.storage.get());
   AndroidLogsTable::RegisterTable(*db_, context_.storage.get());
   RawTable::RegisterTable(*db_, context_.storage.get());
-  HeapProfileAllocationTable::RegisterTable(*db_, context_.storage.get());
-  HeapProfileCallsiteTable::RegisterTable(*db_, context_.storage.get());
-  HeapProfileFrameTable::RegisterTable(*db_, context_.storage.get());
-  HeapProfileMappingTable::RegisterTable(*db_, context_.storage.get());
 }
 
 TraceProcessorImpl::~TraceProcessorImpl() {
@@ -303,13 +255,11 @@ TraceProcessorImpl::~TraceProcessorImpl() {
     it->Reset();
 }
 
-util::Status TraceProcessorImpl::Parse(std::unique_ptr<uint8_t[]> data,
-                                       size_t size) {
+bool TraceProcessorImpl::Parse(std::unique_ptr<uint8_t[]> data, size_t size) {
   if (size == 0)
-    return util::OkStatus();
+    return true;
   if (unrecoverable_parse_error_)
-    return util::ErrStatus(
-        "Failed unrecoverably while parsing in a previous Parse call");
+    return false;
 
   // If this is the first Parse() call, guess the trace type and create the
   // appropriate parser.
@@ -351,15 +301,15 @@ util::Status TraceProcessorImpl::Parse(std::unique_ptr<uint8_t[]> data,
         context_.parser.reset(new FuchsiaTraceParser(&context_));
         break;
       case kUnknownTraceType:
-        return util::ErrStatus("Unknown trace type provided");
+        return false;
     }
   }
 
   auto scoped_trace = context_.storage->TraceExecutionTimeIntoStats(
       stats::parse_trace_duration_ns);
-  util::Status status = context_.chunk_reader->Parse(std::move(data), size);
-  unrecoverable_parse_error_ |= !status.ok();
-  return status;
+  bool res = context_.chunk_reader->Parse(std::move(data), size);
+  unrecoverable_parse_error_ |= !res;
+  return res;
 }
 
 void TraceProcessorImpl::NotifyEndOfFile() {
@@ -377,10 +327,10 @@ TraceProcessor::Iterator TraceProcessorImpl::ExecuteQuery(
   sqlite3_stmt* raw_stmt;
   int err = sqlite3_prepare_v2(*db_, sql.c_str(), static_cast<int>(sql.size()),
                                &raw_stmt, nullptr);
-  util::Status status;
+  base::Optional<std::string> error;
   uint32_t col_count = 0;
   if (err != SQLITE_OK) {
-    status = util::ErrStatus("%s", sqlite3_errmsg(*db_));
+    error = sqlite3_errmsg(*db_);
   } else {
     col_count = static_cast<uint32_t>(sqlite3_column_count(raw_stmt));
   }
@@ -391,7 +341,7 @@ TraceProcessor::Iterator TraceProcessorImpl::ExecuteQuery(
                                                               t_start.count());
 
   std::unique_ptr<IteratorImpl> impl(new IteratorImpl(
-      this, *db_, ScopedStmt(raw_stmt), col_count, status, sql_stats_row));
+      this, *db_, ScopedStmt(raw_stmt), col_count, error, sql_stats_row));
   iterators_.emplace_back(impl.get());
   return TraceProcessor::Iterator(std::move(impl));
 }
@@ -403,7 +353,7 @@ void TraceProcessorImpl::InterruptQuery() {
   sqlite3_interrupt(db_.get());
 }
 
-util::Status TraceProcessorImpl::ComputeMetric(
+int TraceProcessorImpl::ComputeMetric(
     const std::vector<std::string>& metric_names,
     std::vector<uint8_t>* metrics_proto) {
   return metrics::ComputeMetrics(this, metric_names, metrics_proto);
@@ -413,13 +363,13 @@ TraceProcessor::IteratorImpl::IteratorImpl(TraceProcessorImpl* trace_processor,
                                            sqlite3* db,
                                            ScopedStmt stmt,
                                            uint32_t column_count,
-                                           util::Status status,
+                                           base::Optional<std::string> error,
                                            uint32_t sql_stats_row)
     : trace_processor_(trace_processor),
       db_(db),
       stmt_(std::move(stmt)),
       column_count_(column_count),
-      status_(status),
+      error_(error),
       sql_stats_row_(sql_stats_row) {}
 
 TraceProcessor::IteratorImpl::~IteratorImpl() {
@@ -436,8 +386,7 @@ TraceProcessor::IteratorImpl::~IteratorImpl() {
 }
 
 void TraceProcessor::IteratorImpl::Reset() {
-  *this = IteratorImpl(nullptr, nullptr, ScopedStmt(), 0,
-                       util::ErrStatus("Trace processor was deleted"), 0);
+  *this = IteratorImpl(nullptr, nullptr, ScopedStmt(), 0, base::nullopt, 0);
 }
 
 void TraceProcessor::IteratorImpl::RecordFirstNextInSqlStats() {

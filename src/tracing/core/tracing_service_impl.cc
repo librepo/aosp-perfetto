@@ -1326,7 +1326,7 @@ void TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
     // If the consumer enabled tracing and asked to save the contents into the
     // passed file makes little sense to also try to read the buffers over IPC,
     // as that would just steal data from the periodic draining task.
-    PERFETTO_DFATAL("Consumer trying to read from write_into_file session.");
+    PERFETTO_DFATAL("Consumer trying to read from write_to_file session.");
     return;
   }
 
@@ -1339,17 +1339,12 @@ void TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
     SnapshotSyncMarker(&packets);
     SnapshotStats(tracing_session, &packets);
 
-    if (!tracing_session->config.builtin_data_sources()
-             .disable_clock_snapshotting()) {
+    if (!tracing_session->config.disable_clock_snapshotting())
       SnapshotClocks(&packets);
-    }
   }
-  if (!tracing_session->config.builtin_data_sources().disable_trace_config()) {
-    MaybeEmitTraceConfig(tracing_session, &packets);
-    MaybeEmitReceivedTriggers(tracing_session, &packets);
-  }
-  if (!tracing_session->config.builtin_data_sources().disable_system_info())
-    MaybeEmitSystemInfo(tracing_session, &packets);
+  MaybeEmitTraceConfig(tracing_session, &packets);
+  MaybeEmitSystemInfo(tracing_session, &packets);
+  MaybeEmitReceivedTriggers(tracing_session, &packets);
 
   size_t packets_bytes = 0;  // SUM(slice.size() for each slice in |packets|).
   size_t total_slices = 0;   // SUM(#slices in |packets|).

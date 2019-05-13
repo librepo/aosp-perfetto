@@ -26,7 +26,6 @@
 #include <vector>
 
 #include "perfetto/base/build_config.h"
-#include "perfetto/base/file_utils.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/scoped_file.h"
 #include "perfetto/base/string_splitter.h"
@@ -182,9 +181,8 @@ bool PrintStats() {
     fprintf(stderr, "\n");
   }
 
-  util::Status status = it.Status();
-  if (!status.ok()) {
-    PERFETTO_ELOG("Error while iterating stats %s", status.c_message());
+  if (base::Optional<std::string> opt_error = it.GetLastError()) {
+    PERFETTO_ELOG("Error while iterating stats %s", opt_error->c_str());
     return false;
   }
   return true;
@@ -207,10 +205,8 @@ int ExportTraceToDatabase(const std::string& output_name) {
   auto attach_it = g_tp->ExecuteQuery(attach_sql);
   bool attach_has_more = attach_it.Next();
   PERFETTO_DCHECK(!attach_has_more);
-
-  util::Status status = attach_it.Status();
-  if (!status.ok()) {
-    PERFETTO_ELOG("SQLite error: %s", status.c_message());
+  if (base::Optional<std::string> opt_error = attach_it.GetLastError()) {
+    PERFETTO_ELOG("SQLite error: %s", opt_error->c_str());
     return 1;
   }
 
@@ -226,25 +222,21 @@ int ExportTraceToDatabase(const std::string& output_name) {
     auto export_it = g_tp->ExecuteQuery(export_sql);
     bool export_has_more = export_it.Next();
     PERFETTO_DCHECK(!export_has_more);
-
-    status = export_it.Status();
-    if (!status.ok()) {
-      PERFETTO_ELOG("SQLite error: %s", status.c_message());
+    if (base::Optional<std::string> opt_error = export_it.GetLastError()) {
+      PERFETTO_ELOG("SQLite error: %s", opt_error->c_str());
       return 1;
     }
   }
-  status = tables_it.Status();
-  if (!status.ok()) {
-    PERFETTO_ELOG("SQLite error: %s", status.c_message());
+  if (base::Optional<std::string> opt_error = tables_it.GetLastError()) {
+    PERFETTO_ELOG("SQLite error: %s", opt_error->c_str());
     return 1;
   }
 
   auto detach_it = g_tp->ExecuteQuery("DETACH DATABASE perfetto_export");
   bool detach_has_more = attach_it.Next();
   PERFETTO_DCHECK(!detach_has_more);
-  status = detach_it.Status();
-  if (!status.ok()) {
-    PERFETTO_ELOG("SQLite error: %s", status.c_message());
+  if (base::Optional<std::string> opt_error = detach_it.GetLastError()) {
+    PERFETTO_ELOG("SQLite error: %s", opt_error->c_str());
     return 1;
   }
   return 0;
@@ -252,9 +244,9 @@ int ExportTraceToDatabase(const std::string& output_name) {
 
 int RunMetrics(const std::vector<std::string>& metric_names) {
   std::vector<uint8_t> metric_result;
-  util::Status status = g_tp->ComputeMetric(metric_names, &metric_result);
-  if (!status.ok()) {
-    PERFETTO_ELOG("Error when computing metrics: %s", status.c_message());
+  int res = g_tp->ComputeMetric(metric_names, &metric_result);
+  if (res) {
+    PERFETTO_ELOG("Error when computing metrics");
     return 1;
   }
   fwrite(metric_result.data(), sizeof(uint8_t), metric_result.size(), stdout);
@@ -307,9 +299,8 @@ void PrintQueryResultInteractively(TraceProcessor::Iterator* it,
     printf("\n");
   }
 
-  util::Status status = it->Status();
-  if (!status.ok()) {
-    PERFETTO_ELOG("SQLite error: %s", status.c_message());
+  if (base::Optional<std::string> opt_error = it->GetLastError()) {
+    PERFETTO_ELOG("SQLite error: %s", opt_error->c_str());
   }
   printf("\nQuery executed in %.3f ms\n\n", (t_end - t_start).count() / 1E6);
 }
@@ -431,9 +422,8 @@ bool RunQueryAndPrintResult(const std::vector<std::string> queries,
     PERFETTO_ILOG("Executing query: %s", sql_query.c_str());
 
     auto it = g_tp->ExecuteQuery(sql_query);
-    util::Status status = it.Status();
-    if (!status.ok()) {
-      PERFETTO_ELOG("SQLite error: %s", status.c_message());
+    if (base::Optional<std::string> opt_error = it.GetLastError()) {
+      PERFETTO_ELOG("SQLite error: %s", opt_error->c_str());
       is_query_error = true;
       break;
     }
@@ -456,40 +446,12 @@ bool RunQueryAndPrintResult(const std::vector<std::string> queries,
   return !is_query_error;
 }
 
-int MaybePrintPerfFile(const char* perf_file_path,
-                       base::TimeNanos t_load,
-                       base::TimeNanos t_run) {
-  if (!perf_file_path)
-    return 0;
-
-  char buf[128];
-  int count = snprintf(buf, sizeof(buf), "%" PRId64 ",%" PRId64,
-                       static_cast<int64_t>(t_load.count()),
-                       static_cast<int64_t>(t_run.count()));
-  if (count < 0) {
-    PERFETTO_ELOG("Failed to write perf data");
-    return 1;
-  }
-
-  auto fd(base::OpenFile(perf_file_path, O_WRONLY | O_CREAT | O_TRUNC, 066));
-  if (!fd) {
-    PERFETTO_ELOG("Failed to open perf file");
-    return 1;
-  }
-  base::WriteAll(fd.get(), buf, static_cast<size_t>(count));
-  return 0;
-}
-
 void PrintUsage(char** argv) {
   PERFETTO_ELOG(
       "Interactive trace processor shell.\n"
       "Usage: %s [OPTIONS] trace_file.pb\n\n"
       "Options:\n"
       " -d                   Enable virtual table debugging.\n"
-      " -p FILE              Writes the time taken to ingest the trace and"
-      "execute the queries to the given file. Only valid with -q or "
-      "--run-metrics and the file will only be written if the execution is "
-      "successful\n"
       " -s FILE              Read and execute contents of file before "
       "launching an interactive shell.\n"
       " -q FILE              Read and execute an SQL query from a file.\n"
@@ -504,7 +466,6 @@ int TraceProcessorMain(int argc, char** argv) {
     PrintUsage(argv);
     return 1;
   }
-  const char* perf_file_path = nullptr;
   const char* trace_file_path = nullptr;
   const char* query_file_path = nullptr;
   const char* sqlite_file_path = nullptr;
@@ -518,14 +479,8 @@ int TraceProcessorMain(int argc, char** argv) {
     if (strcmp(argv[i], "-d") == 0) {
       EnableSQLiteVtableDebugging();
       continue;
-    } else if (strcmp(argv[i], "-p") == 0) {
-      if (++i == argc) {
-        PrintUsage(argv);
-        return 1;
-      }
-      perf_file_path = argv[i];
-      continue;
-    } else if (strcmp(argv[i], "-q") == 0 || strcmp(argv[i], "-s") == 0) {
+    }
+    if (strcmp(argv[i], "-q") == 0 || strcmp(argv[i], "-s") == 0) {
       launch_shell = strcmp(argv[i], "-s") == 0;
       if (++i == argc) {
         PrintUsage(argv);
@@ -545,7 +500,6 @@ int TraceProcessorMain(int argc, char** argv) {
         PrintUsage(argv);
         return 1;
       }
-      launch_shell = false;
       metric_names = argv[i];
       continue;
     } else if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
@@ -559,12 +513,6 @@ int TraceProcessorMain(int argc, char** argv) {
   }
 
   if (trace_file_path == nullptr) {
-    PrintUsage(argv);
-    return 1;
-  }
-
-  // Only allow non-interactive queries to emit perf data.
-  if (perf_file_path && launch_shell) {
     PrintUsage(argv);
     return 1;
   }
@@ -600,7 +548,7 @@ int TraceProcessorMain(int argc, char** argv) {
   struct aiocb* aio_list[1] = {&cb};
 
   uint64_t file_size = 0;
-  auto t_load_start = base::GetWallTimeNs();
+  auto t_load_start = base::GetWallTimeMs();
   for (int i = 0;; i++) {
     if (i % 128 == 0)
       fprintf(stderr, "\rLoading trace: %.2f MB\r", file_size / 1E6);
@@ -626,19 +574,12 @@ int TraceProcessorMain(int argc, char** argv) {
     PERFETTO_CHECK(aio_read(&cb) == 0);
 
     // Parse the completed buffer while the async read is in-flight.
-    util::Status status = tp->Parse(std::move(buf), static_cast<size_t>(rsize));
-    if (PERFETTO_UNLIKELY(!status.ok())) {
-      PERFETTO_ELOG("Fatal error while parsing trace: %s", status.c_message());
-      return 1;
-    }
+    tp->Parse(std::move(buf), static_cast<size_t>(rsize));
   }
   tp->NotifyEndOfFile();
-
-  auto t_load = base::GetWallTimeNs() - t_load_start;
-  double t_load_s = t_load.count() / 1E9;
+  double t_load = (base::GetWallTimeMs() - t_load_start).count() / 1E3;
   double size_mb = file_size / 1E6;
-  PERFETTO_ILOG("Trace loaded: %.2f MB (%.1f MB/s)", size_mb,
-                size_mb / t_load_s);
+  PERFETTO_ILOG("Trace loaded: %.2f MB (%.1f MB/s)", size_mb, size_mb / t_load);
   g_tp = tp.get();
 
 #if PERFETTO_HAS_SIGNAL_H()
@@ -650,8 +591,6 @@ int TraceProcessorMain(int argc, char** argv) {
     return 1;
   }
 
-  auto t_run_start = base::GetWallTimeNs();
-
   // First, see if we have some metrics to run. If we do, just run them and
   // return.
   if (metric_names) {
@@ -659,12 +598,7 @@ int TraceProcessorMain(int argc, char** argv) {
     for (base::StringSplitter ss(metric_names, ','); ss.Next();) {
       metrics.emplace_back(ss.cur_token());
     }
-    int ret = RunMetrics(std::move(metrics));
-    if (!ret) {
-      auto t_query = base::GetWallTimeNs() - t_run_start;
-      ret = MaybePrintPerfFile(perf_file_path, t_load, t_query);
-    }
-    return ret;
+    return RunMetrics(std::move(metrics));
   }
 
   // If we were given a query file, load contents
@@ -684,15 +618,17 @@ int TraceProcessorMain(int argc, char** argv) {
     return 1;
   }
 
+  // After this we can dump the database and exit if needed.
   if (sqlite_file_path) {
     return ExportTraceToDatabase(sqlite_file_path);
   }
 
+  // If we ran an automated query, exit.
   if (!launch_shell) {
-    auto t_query = base::GetWallTimeNs() - t_run_start;
-    return MaybePrintPerfFile(perf_file_path, t_load, t_query);
+    return 0;
   }
 
+  // Otherwise start an interactive shell.
   return StartInteractiveShell();
 }
 

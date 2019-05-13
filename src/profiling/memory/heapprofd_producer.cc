@@ -50,7 +50,6 @@ constexpr uint64_t kMaxShmemSize = 500 * 1048576;    // ~500 MB
 ClientConfiguration MakeClientConfiguration(const DataSourceConfig& cfg) {
   ClientConfiguration client_config;
   client_config.interval = cfg.heapprofd_config().sampling_interval_bytes();
-  client_config.block_client = cfg.heapprofd_config().block_client();
   return client_config;
 }
 
@@ -362,8 +361,6 @@ void HeapprofdProducer::SetupDataSource(DataSourceInstanceID id,
       auto buffer_id = static_cast<BufferID>(cfg.target_buffer());
       auto trace_writer = endpoint_->CreateTraceWriter(buffer_id);
       auto trace_packet = trace_writer->NewTracePacket();
-      trace_packet->set_timestamp(
-          static_cast<uint64_t>(base::GetBootTimeNs().count()));
       auto profile_packet = trace_packet->set_profile_packet();
       auto process_dump = profile_packet->add_process_dumps();
       process_dump->set_pid(static_cast<uint64_t>(target_process_.pid));
@@ -398,47 +395,6 @@ bool HeapprofdProducer::IsPidProfiled(pid_t pid) {
   return false;
 }
 
-void HeapprofdProducer::SetStartupProperties(DataSource* data_source) {
-  const HeapprofdConfig& heapprofd_config = data_source->config;
-  if (heapprofd_config.all())
-    data_source->properties.emplace_back(properties_.SetAll());
-
-  for (std::string cmdline : data_source->normalized_cmdlines)
-    data_source->properties.emplace_back(
-        properties_.SetProperty(std::move(cmdline)));
-}
-
-void HeapprofdProducer::SignalRunningProcesses(DataSource* data_source) {
-  const HeapprofdConfig& heapprofd_config = data_source->config;
-
-  std::set<pid_t> pids;
-  if (heapprofd_config.all())
-    FindAllProfilablePids(&pids);
-  for (uint64_t pid : heapprofd_config.pid())
-    pids.emplace(static_cast<pid_t>(pid));
-
-  if (!data_source->normalized_cmdlines.empty())
-    FindPidsForCmdlines(data_source->normalized_cmdlines, &pids);
-
-  for (auto pid_it = pids.cbegin(); pid_it != pids.cend();) {
-    pid_t pid = *pid_it;
-    if (IsPidProfiled(pid)) {
-      PERFETTO_LOG("Rejecting concurrent session for %" PRIdMAX,
-                   static_cast<intmax_t>(pid));
-      data_source->rejected_pids.emplace(pid);
-      pid_it = pids.erase(pid_it);
-      continue;
-    }
-
-    PERFETTO_DLOG("Sending %d to %d", kHeapprofdSignal, pid);
-    if (kill(pid, kHeapprofdSignal) != 0) {
-      PERFETTO_DPLOG("kill");
-    }
-    ++pid_it;
-  }
-  data_source->signaled_pids = std::move(pids);
-}
-
 void HeapprofdProducer::StartDataSource(DataSourceInstanceID id,
                                         const DataSourceConfig& cfg) {
   PERFETTO_DLOG("Start DataSource");
@@ -459,10 +415,39 @@ void HeapprofdProducer::StartDataSource(DataSourceInstanceID id,
   // Central daemon - set system properties for any targets that start later,
   // and signal already-running targets to start the profiling client.
   if (mode_ == HeapprofdMode::kCentral) {
-    if (!heapprofd_config.no_startup())
-      SetStartupProperties(&data_source);
-    if (!heapprofd_config.no_running())
-      SignalRunningProcesses(&data_source);
+    if (heapprofd_config.all())
+      data_source.properties.emplace_back(properties_.SetAll());
+
+    for (std::string cmdline : data_source.normalized_cmdlines)
+      data_source.properties.emplace_back(
+          properties_.SetProperty(std::move(cmdline)));
+
+    std::set<pid_t> pids;
+    if (heapprofd_config.all())
+      FindAllProfilablePids(&pids);
+    for (uint64_t pid : heapprofd_config.pid())
+      pids.emplace(static_cast<pid_t>(pid));
+
+    if (!data_source.normalized_cmdlines.empty())
+      FindPidsForCmdlines(data_source.normalized_cmdlines, &pids);
+
+    for (auto pid_it = pids.cbegin(); pid_it != pids.cend();) {
+      pid_t pid = *pid_it;
+      if (IsPidProfiled(pid)) {
+        PERFETTO_LOG("Rejecting concurrent session for %" PRIdMAX,
+                     static_cast<intmax_t>(pid));
+        data_source.rejected_pids.emplace(pid);
+        pid_it = pids.erase(pid_it);
+        continue;
+      }
+
+      PERFETTO_DLOG("Sending %d to %d", kHeapprofdSignal, pid);
+      if (kill(pid, kHeapprofdSignal) != 0) {
+        PERFETTO_DPLOG("kill");
+      }
+      ++pid_it;
+    }
+    data_source.signaled_pids = std::move(pids);
   }
 
   const auto continuous_dump_config = heapprofd_config.continuous_dump_config();
@@ -649,7 +634,7 @@ void HeapprofdProducer::SocketDelegate::OnNewIncomingConnection(
   Process peer_process;
   peer_process.pid = new_connection->peer_pid();
   if (!GetCmdlineForPID(peer_process.pid, &peer_process.cmdline))
-    PERFETTO_PLOG("Failed to get cmdline for %d", peer_process.pid);
+    PERFETTO_ELOG("Failed to get cmdline for %d", peer_process.pid);
 
   producer_->HandleClientConnection(std::move(new_connection), peer_process);
 }
@@ -695,7 +680,6 @@ void HeapprofdProducer::SocketDelegate::OnDataAvailable(
     for (size_t i = 0; i < kHandshakeSize; ++i)
       handoff_data.fds[i] = std::move(fds[i]);
     handoff_data.shmem = std::move(pending_process.shmem);
-    handoff_data.client_config = data_source.client_configuration;
 
     producer_->UnwinderForPID(self->peer_pid())
         .PostHandoffSocket(std::move(handoff_data));

@@ -51,15 +51,15 @@ class TraceProcessorImpl : public TraceProcessor {
 
   ~TraceProcessorImpl() override;
 
-  util::Status Parse(std::unique_ptr<uint8_t[]>, size_t) override;
+  bool Parse(std::unique_ptr<uint8_t[]>, size_t) override;
 
   void NotifyEndOfFile() override;
 
   Iterator ExecuteQuery(const std::string& sql,
                         int64_t time_queued = 0) override;
 
-  util::Status ComputeMetric(const std::vector<std::string>& metric_names,
-                             std::vector<uint8_t>* metrics) override;
+  int ComputeMetric(const std::vector<std::string>& metric_names,
+                    std::vector<uint8_t>* metrics) override;
 
   void InterruptQuery() override;
 
@@ -87,7 +87,7 @@ class TraceProcessor::IteratorImpl {
                sqlite3* db,
                ScopedStmt,
                uint32_t column_count,
-               util::Status,
+               base::Optional<std::string> error,
                uint32_t sql_stats_row);
   ~IteratorImpl();
 
@@ -106,12 +106,12 @@ class TraceProcessor::IteratorImpl {
       called_next_ = true;
     }
 
-    if (!status_.ok())
+    if (PERFETTO_UNLIKELY(error_.has_value()))
       return false;
 
     int ret = sqlite3_step(*stmt_);
     if (PERFETTO_UNLIKELY(ret != SQLITE_ROW && ret != SQLITE_DONE)) {
-      status_ = util::ErrStatus("%s", sqlite3_errmsg(db_));
+      error_ = base::Optional<std::string>(sqlite3_errmsg(db_));
       return false;
     }
     return ret == SQLITE_ROW;
@@ -148,7 +148,7 @@ class TraceProcessor::IteratorImpl {
 
   uint32_t ColumnCount() { return column_count_; }
 
-  util::Status Status() { return status_; }
+  base::Optional<std::string> GetLastError() { return error_; }
 
   // Methods called by TraceProcessorImpl.
   void Reset();
@@ -160,7 +160,7 @@ class TraceProcessor::IteratorImpl {
   sqlite3* db_ = nullptr;
   ScopedStmt stmt_;
   uint32_t column_count_ = 0;
-  util::Status status_;
+  base::Optional<std::string> error_;
 
   uint32_t sql_stats_row_ = 0;
   bool called_next_ = false;
