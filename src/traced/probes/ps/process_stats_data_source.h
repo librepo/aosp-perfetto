@@ -131,6 +131,10 @@ class ProcessStatsDataSource : public ProbesDataSource {
   uint32_t process_stats_cache_ttl_ticks_ = 0;
   std::unordered_map<int32_t, CachedProcessStats> process_stats_cache_;
 
+  // Set when handling a ClearIncrementalState call, causing the next trace
+  // packet to have the |incremental_state_cleared| flag set.
+  bool did_clear_incremental_state_ = false;
+
   base::WeakPtrFactory<ProcessStatsDataSource> weak_factory_;  // Keep last.
 };
 
