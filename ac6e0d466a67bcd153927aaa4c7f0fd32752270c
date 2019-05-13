@@ -22,6 +22,30 @@
       "revId": "ac6e0d466a67bcd153927aaa4c7f0fd32752270c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4689e849_dcbbcd89",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-13T12:27:55Z",
+      "side": 1,
+      "message": "Good point, thanks. Will address in a follow-up CL due to practical presubmit/merge/rebase considerations.",
+      "parentUuid": "5bb6143d_5c29c71c",
+      "range": {
+        "startLine": 725,
+        "startChar": 48,
+        "endLine": 725,
+        "endChar": 51
+      },
+      "revId": "ac6e0d466a67bcd153927aaa4c7f0fd32752270c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
