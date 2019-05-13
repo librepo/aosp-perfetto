@@ -16,15 +16,18 @@ import * as m from 'mithril';
 
 import {Actions, DeferredAction} from '../common/actions';
 import {TrackState} from '../common/state';
+import {TrackDefaults} from '../controller/track_controller';
 
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
-import {drawVerticalSelection,
-        drawVerticalLineAtTime} from './vertical_line_helper';
 import {Panel, PanelSize} from './panel';
 import {Track} from './track';
 import {TRACK_SHELL_WIDTH} from './track_constants';
 import {trackRegistry} from './track_registry';
+import {
+  drawVerticalLineAtTime,
+  drawVerticalSelection
+} from './vertical_line_helper';
 
 function isPinned(id: string) {
   return globals.state.pinnedTracks.indexOf(id) !== -1;
@@ -126,7 +129,7 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
   }
 }
 
-export interface TrackContentAttrs { track: Track; }
+export interface TrackContentAttrs { track: Track<TrackDefaults>; }
 export class TrackContent implements m.ClassComponent<TrackContentAttrs> {
   view({attrs}: m.CVnode<TrackContentAttrs>) {
     return m('.track-content', {
@@ -154,7 +157,7 @@ export class TrackContent implements m.ClassComponent<TrackContentAttrs> {
 
 interface TrackComponentAttrs {
   trackState: TrackState;
-  track: Track;
+  track: Track<TrackDefaults>;
 }
 class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
   view({attrs}: m.CVnode<TrackComponentAttrs>) {
@@ -185,7 +188,7 @@ interface TrackPanelAttrs {
 }
 
 export class TrackPanel extends Panel<TrackPanelAttrs> {
-  private track: Track;
+  private track: Track<TrackDefaults>;
   private trackState: TrackState;
   constructor(vnode: m.CVnode<TrackPanelAttrs>) {
     super();

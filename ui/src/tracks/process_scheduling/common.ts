@@ -1,3 +1,4 @@
+
 // Copyright (C) 2019 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -12,10 +13,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {TrackDefaults} from '../../controller/track_controller';
+
+
 export const PROCESS_SCHEDULING_TRACK_KIND = 'ProcessSchedulingTrack';
 
 
-export interface SummaryData {
+export interface SummaryData extends TrackDefaults {
   kind: 'summary';
 
   start: number;
@@ -26,7 +30,7 @@ export interface SummaryData {
   utilizations: Float64Array;
 }
 
-export interface SliceData {
+export interface SliceData extends TrackDefaults {
   kind: 'slice';
 
   start: number;

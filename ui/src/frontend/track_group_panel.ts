@@ -17,6 +17,7 @@ import * as m from 'mithril';
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {TrackGroupState, TrackState} from '../common/state';
+import {TrackDefaults} from '../controller/track_controller';
 
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
@@ -24,8 +25,10 @@ import {Panel, PanelSize} from './panel';
 import {Track} from './track';
 import {TrackContent} from './track_panel';
 import {trackRegistry} from './track_registry';
-import {drawVerticalSelection,
-        drawVerticalLineAtTime} from './vertical_line_helper';
+import {
+  drawVerticalLineAtTime,
+  drawVerticalSelection
+} from './vertical_line_helper';
 
 
 interface Attrs {
@@ -36,7 +39,7 @@ export class TrackGroupPanel extends Panel<Attrs> {
   private readonly trackGroupId: string;
   private shellWidth = 0;
   private backgroundColor = '#ffffff';  // Updated from CSS later.
-  private summaryTrack: Track;
+  private summaryTrack: Track<TrackDefaults>;
 
   constructor({attrs}: m.CVnode<Attrs>) {
     super();

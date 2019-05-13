@@ -1,3 +1,4 @@
+
 // Copyright (C) 2018 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -12,13 +13,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {TrackDefaults} from '../../controller/track_controller';
+
 export const ANDROID_LOGS_TRACK_KIND = 'AndroidLogTrack';
 
-export interface Data {
-  start: number;
-  end: number;
-  resolution: number;
-
+export interface Data extends TrackDefaults {
   // Total number of log events within [start, end], before any quantization.
   numEvents: number;
 

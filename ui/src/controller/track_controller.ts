@@ -22,10 +22,16 @@ import {Controller} from './controller';
 import {ControllerFactory} from './controller';
 import {globals} from './globals';
 
+
 // TrackController is a base class overridden by track implementations (e.g.,
 // sched slices, nestable slices, counters).
-export abstract class TrackController<Config = {}, Data = {}> extends
-    Controller<'main'> {
+export abstract class TrackController<Config = {},
+                                      Data extends TrackDefaults = {
+  start: 0,
+  end: 0,
+  resolution: 0,
+  length: 0
+}> extends Controller<'main'> {
   readonly trackId: string;
   readonly engine: Engine;
 
@@ -75,6 +81,15 @@ export abstract class TrackController<Config = {}, Data = {}> extends
     globals.dispatch(Actions.clearTrackDataReq({trackId: this.trackId}));
     this.onBoundsChange(dataReq.start, dataReq.end, dataReq.resolution);
   }
+}
+
+export const LIMIT = 10000;
+
+export interface TrackDefaults {
+  start: number;
+  end: number;
+  resolution: number;
+  length: number;
 }
 
 export interface TrackControllerArgs {

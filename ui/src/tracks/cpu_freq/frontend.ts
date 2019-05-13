@@ -31,7 +31,7 @@ import {
 const MARGIN_TOP = 4.5;
 const RECT_HEIGHT = 30;
 
-class CpuFreqTrack extends Track<Config, Data> {
+class CpuFreqTrack extends Track<Data, Config> {
   static readonly kind = CPU_FREQ_TRACK_KIND;
   static create(trackState: TrackState): CpuFreqTrack {
     return new CpuFreqTrack(trackState);
@@ -52,13 +52,8 @@ class CpuFreqTrack extends Track<Config, Data> {
     const {timeScale, visibleWindowTime} = globals.frontendLocalState;
     const data = this.data();
 
-    // If there aren't enough cached slices data in |data| request more to
-    // the controller.
-    const inRange = data !== undefined &&
-        (visibleWindowTime.start >= data.start &&
-         visibleWindowTime.end <= data.end);
-    if (!inRange || data === undefined ||
-        data.resolution !== globals.getCurResolution()) {
+    if (this.shouldRequestData(
+            data, visibleWindowTime.start, visibleWindowTime.end)) {
       globals.requestTrackData(this.trackState.id);
     }
     if (data === undefined) return;  // Can't possibly draw anything.

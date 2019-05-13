@@ -13,6 +13,8 @@
 // limitations under the License.
 
 import {TrackState} from '../common/state';
+import {LIMIT, TrackDefaults} from '../controller/track_controller';
+
 import {globals} from './globals';
 
 /**
@@ -27,13 +29,13 @@ export interface TrackCreator {
 
   // We need the |create| method because the stored value in the registry is an
   // abstract class, and we cannot call 'new' on an abstract class.
-  create(TrackState: TrackState): Track;
+  create(TrackState: TrackState): Track<TrackDefaults>;
 }
 
 /**
  * The abstract class that needs to be implemented by all tracks.
  */
-export abstract class Track<Config = {}, Data = {}> {
+export abstract class Track<Data extends TrackDefaults, Config = {}> {
   constructor(protected trackState: TrackState) {}
   abstract renderCanvas(ctx: CanvasRenderingContext2D): void;
 
@@ -60,4 +62,29 @@ export abstract class Track<Config = {}, Data = {}> {
   }
 
   onMouseOut() {}
+
+  shouldRequestData(
+      data: Data|undefined, windowStart: number, windowEnd: number): boolean {
+    if (data === undefined) return true;
+
+    // If at the limit only request more data if the view has moved.
+    const atLimit = data.length === LIMIT;
+    if (atLimit) {
+      console.log(
+          this.trackState.name + ' has hit the limit of ' + LIMIT.toString() +
+          ' data rows.');
+      // We request more data than the window, so add window duration to find
+      // the previous window.
+      const prevWindowStart = data.start + (windowEnd - windowStart);
+      return windowStart !== prevWindowStart;
+    }
+
+    // Otherwise request more data only when out of range of current data or
+    // resolution has changed.
+    const inRange = windowStart >= data.start && windowEnd <= data.end;
+    if (!inRange || data.resolution !== globals.getCurResolution()) {
+      return true;
+    }
+    return false;
+  }
 }

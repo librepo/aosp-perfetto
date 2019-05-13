@@ -1,3 +1,5 @@
+import {TrackDefaults} from '../../controller/track_controller';
+
 // Copyright (C) 2018 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,11 +16,8 @@
 
 export const COUNTER_TRACK_KIND = 'CounterTrack';
 
-export interface Data {
-  start: number;
-  end: number;
+export interface Data extends TrackDefaults {
   isQuantized: boolean;
-  resolution: number;
   maximumValue: number;
   minimumValue: number;
 
