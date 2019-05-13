@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e63de56c_4ac8a81e",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-13T16:22:31Z",
+      "side": 1,
+      "message": "I\u0027d remove this for future-proofness. For now it\u0027s fine because the only use of ticks_ is to clear the stats cache ttl, and clearing is the right thing to do.\n\nHowever, I can see us in future using ticks_ for taking some other time-driven decisions, and I can see us forgetting about this, so I can see something going a  wrong every time we hit the ClearIncrementalState.\nI\u0027d prefer that we do something a little bit wrong right now (i.e. being more aggressive in clearing the next cache_ttl math) than risking that we\u0027ll be wrong in a way that we  can\u0027t predict in future.",
+      "range": {
+        "startLine": 500,
+        "startChar": 1,
+        "endLine": 500,
+        "endChar": 13
+      },
+      "revId": "07ed86c6e447142c49b74e44ae5aa63f47733e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
