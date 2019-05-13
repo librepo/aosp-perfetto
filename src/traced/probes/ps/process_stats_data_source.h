@@ -131,6 +131,15 @@ class ProcessStatsDataSource : public ProbesDataSource {
   uint32_t process_stats_cache_ttl_ticks_ = 0;
   std::unordered_map<int32_t, CachedProcessStats> process_stats_cache_;
 
+  // If true, the next trace packet will have the |incremental_state_cleared|
+  // flag set. Set when handling a ClearIncrementalState call.
+  //
+  // TODO(rsavitski): initialized to true since the first packet also doesn't
+  // have any prior state to refer to. It might make more sense to let the
+  // tracing service set this for every first packet (as it does for
+  // |previous_packet_dropped|).
+  bool did_clear_incremental_state_ = true;
+
   base::WeakPtrFactory<ProcessStatsDataSource> weak_factory_;  // Keep last.
 };
 

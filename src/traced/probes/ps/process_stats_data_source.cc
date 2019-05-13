@@ -269,6 +269,11 @@ void ProcessStatsDataSource::StartNewPacketIfNeeded() {
   cur_packet_ = writer_->NewTracePacket();
   uint64_t now = static_cast<uint64_t>(base::GetBootTimeNs().count());
   cur_packet_->set_timestamp(now);
+
+  if (did_clear_incremental_state_) {
+    cur_packet_->set_incremental_state_cleared(true);
+    did_clear_incremental_state_ = false;
+  }
 }
 
 protos::pbzero::ProcessTree* ProcessStatsDataSource::GetOrCreatePsTree() {
@@ -490,6 +495,13 @@ bool ProcessStatsDataSource::WriteMemCounters(int32_t pid,
 void ProcessStatsDataSource::ClearIncrementalState() {
   PERFETTO_DLOG("ProcessStatsDataSource clearing incremental state.");
   seen_pids_.clear();
+  skip_stats_for_pids_.clear();
+
+  ticks_ = 0;
+  process_stats_cache_.clear();
+
+  // Set the relevant flag in the next packet.
+  did_clear_incremental_state_ = true;
 }
 
 }  // namespace perfetto
