@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "907c5509_e3766137",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-13T09:56:35Z",
+      "side": 1,
+      "message": "Intentional since otherwise it\u0027d clash with the struct\u0027s field names (and trigger compiler warnings).",
+      "parentUuid": "5e79fad0_1c883f92",
+      "range": {
+        "startLine": 300,
+        "startChar": 10,
+        "endLine": 300,
+        "endChar": 41
+      },
+      "revId": "196da2d6d451a21d6af711cbd0a810f649406cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4c21069_0d9e2fea",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "196da2d6d451a21d6af711cbd0a810f649406cd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4baf35eb_445c7e3d",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-13T09:56:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b4c21069_0d9e2fea",
+      "range": {
+        "startLine": 1618,
+        "startChar": 31,
+        "endLine": 1618,
+        "endChar": 60
+      },
+      "revId": "196da2d6d451a21d6af711cbd0a810f649406cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
