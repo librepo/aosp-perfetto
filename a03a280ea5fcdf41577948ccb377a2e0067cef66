@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfbd25d5_939f4d9f",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-13T15:37:49Z",
+      "side": 1,
+      "message": "Change this to upids here and in the table as well. We want to be consistent with everywhere else in TP.",
+      "range": {
+        "startLine": 721,
+        "startChar": 33,
+        "endLine": 721,
+        "endChar": 37
+      },
+      "revId": "a03a280ea5fcdf41577948ccb377a2e0067cef66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
