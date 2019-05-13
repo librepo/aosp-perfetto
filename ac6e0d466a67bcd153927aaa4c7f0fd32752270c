@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bb6143d_5c29c71c",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-13T10:54:37Z",
+      "side": 1,
+      "message": "nit: Mentioning \"IPC\" here seems strange since it\u0027s an implementation detail, and the service can run completely in process too. Maybe we should just say \"message\" instead of \"IPC\", or be even more vague and avoid mentioning the specific message here?",
+      "range": {
+        "startLine": 725,
+        "startChar": 48,
+        "endLine": 725,
+        "endChar": 51
+      },
+      "revId": "ac6e0d466a67bcd153927aaa4c7f0fd32752270c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
