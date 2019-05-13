@@ -22,6 +22,30 @@
       "revId": "07ed86c6e447142c49b74e44ae5aa63f47733e91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a615145_67fdf1c1",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-13T16:59:03Z",
+      "side": 1,
+      "message": "discussed offline, renamed var.",
+      "parentUuid": "e63de56c_4ac8a81e",
+      "range": {
+        "startLine": 500,
+        "startChar": 1,
+        "endLine": 500,
+        "endChar": 13
+      },
+      "revId": "07ed86c6e447142c49b74e44ae5aa63f47733e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
