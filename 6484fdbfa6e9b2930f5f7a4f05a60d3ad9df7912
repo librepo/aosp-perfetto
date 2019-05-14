@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "7b071cc0_cde4569a",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-05-14T13:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e906e66_aa5a21f7",
+      "range": {
+        "startLine": 29,
+        "startChar": 51,
+        "endLine": 29,
+        "endChar": 64
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41184b07_828e3155",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-05-14T13:47:36Z",
+      "side": 1,
+      "message": "Yeah this was me not understanding Typescript.",
+      "parentUuid": "29f01bfb_0bce5463",
+      "range": {
+        "startLine": 29,
+        "startChar": 67,
+        "endLine": 29,
+        "endChar": 68
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf8acb7e_4d0f0666",
         "filename": "ui/src/controller/track_controller.ts",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a5be7cf_3cc13cbe",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-05-14T13:47:36Z",
+      "side": 1,
+      "message": "Removed instead.",
+      "parentUuid": "cf8acb7e_4d0f0666",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "59077922_9ea80091",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-05-14T13:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca77aa59_5104f4b8",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b7213db_a6f16bf5",
         "filename": "ui/src/frontend/track.ts",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2068009a_931af096",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-05-14T13:47:36Z",
+      "side": 1,
+      "message": "Yeah this was me being lazy and I forgot to make it better, thanks!",
+      "parentUuid": "8b7213db_a6f16bf5",
+      "range": {
+        "startLine": 16,
+        "startChar": 36,
+        "endLine": 16,
+        "endChar": 66
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "2cf6f86f_a68bf574",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-05-14T13:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39a090ad_9ad18ae0",
+      "range": {
+        "startLine": 38,
+        "startChar": 28,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89e5c1cb_9d506e73",
         "filename": "ui/src/frontend/track_group_panel.ts",
         "patchSetId": 1
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "166a643b_f3ab6263",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-05-14T13:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89e5c1cb_9d506e73",
+      "range": {
+        "startLine": 42,
+        "startChar": 29,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1ad3ba4_95e06e34",
         "filename": "ui/src/tracks/android_log/common.ts",
         "patchSetId": 1
@@ -177,6 +345,24 @@
       "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a379eda_ac73b310",
+        "filename": "ui/src/tracks/android_log/common.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-05-14T13:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1ad3ba4_95e06e34",
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

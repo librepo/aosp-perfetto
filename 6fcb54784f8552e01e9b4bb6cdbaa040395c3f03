@@ -16,6 +16,24 @@
       "revId": "6fcb54784f8552e01e9b4bb6cdbaa040395c3f03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cfab8e4_727ec5d5",
+        "filename": "ui/src/tracks/vsync/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-05-14T13:47:36Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "98adf312_9fc254ec",
+      "revId": "6fcb54784f8552e01e9b4bb6cdbaa040395c3f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
