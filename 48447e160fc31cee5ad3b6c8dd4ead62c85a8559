@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e4da4cc_b83d3d1a",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-05-14T16:54:41Z",
+      "side": 1,
+      "message": "One would expect muxer_-\u003eStartDataSource(backend_id_, id); The implementation for SetUp seems to take the backend_id_ and then just sets the data_source_instance_id, but the different backends could be sending the same id right?\n\nJust jumped out at me.",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb7dac35_e65cf0ea",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-05-14T16:54:41Z",
+      "side": 1,
+      "message": "No case that we can think of where we\u0027d only ever register a data source to one service and noth another?",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9b17ece_4ab97c36",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-05-14T16:54:41Z",
+      "side": 1,
+      "message": "This check could succeed but we could be requesting it from a different backend right? So returning after we find the first one seems incorrect or am I missing something?",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac0991e8_4a1de216",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-05-14T16:54:41Z",
+      "side": 1,
+      "message": "Ditto for stop multiple data sources instances could have the same ID no?",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "419af457_6349ee95",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-05-14T16:54:41Z",
+      "side": 1,
+      "message": "System triggers?",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e316baae_981acb35",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-05-14T16:54:41Z",
+      "side": 1,
+      "message": "This conditional confuses me.\n\nbackend_type is a bitmask so could be \n\n000 (unspecified), 001 (in process), 010 (system), 100 (custom), or some bitwise OR combination..\n\nbackend_type \u0026\u0026 backend.type is true when both are non-zero (but could be different). Then we say is the result (which can only be either 0 OR 1) not equal to the original backend_type requested.\n\nUser requests backend_type \u003d\u003d Unspecified -\u003e all RegisteredBackends pass this test, so the first one starts the tracing session.\n\nUser requests backend_type \u003d\u003d InProcess -\u003e Every backend (except for ones with backend.type \u003d\u003d unspecified) is started.\n\nUser requests backend_type \u003d\u003d System -\u003e all backends are skipped, 1 or 0 only results of backend_type \u0026\u0026 backend,type can never equal 010.\n\nUser request custom same as System.\n\nI don\u0027t think this is what you want right?\n\nYou want something like\n\nif (!(backend_type \u0026 backend.type) \u0026\u0026 backend_type !\u003d 0) {\n  continue;\n}\n\nso that if the bitwise AND of the current backend has a shared bit you create the tracing system.",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f40955a_8c0dfc45",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-05-14T16:54:41Z",
+      "side": 1,
+      "message": "Why can\u0027t I say\n\nCreateTracingSession(kInProcess | kSystem); \n\nThis should be called out in the API contract in the header and should probably have a DCHECK to ensure only one backend type is set.",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
