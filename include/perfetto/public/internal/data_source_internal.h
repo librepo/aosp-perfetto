@@ -17,6 +17,19 @@
 #ifndef INCLUDE_PERFETTO_PUBLIC_INTERNAL_DATA_SOURCE_INTERNAL_H_
 #define INCLUDE_PERFETTO_PUBLIC_INTERNAL_DATA_SOURCE_INTERNAL_H_
 
+#include <stddef.h>
+#include <stdint.h>
+
+#include <array>
+#include <atomic>
+#include <functional>
+#include <memory>
+#include <mutex>
+
+// No perfetto headers (other than /public/ and protozero) should be here.
+#include "perfetto/public/internal/basic_types.h"
+#include "perfetto/public/trace_writer_base.h"
+
 namespace perfetto {
 
 class DataSourceBase;
@@ -24,22 +37,84 @@ class TraceWriterBase;
 
 namespace internal {
 
+class TracingTLS;
+
 // This object maintains the internal state of a data source that is used only
 // to implement the tracing mechanics and is not exposed to the API client.
 // There is one of these object per DataSource instance (up to
 // kMaxDataSourceInstances).
 struct DataSourceState {
-  // TODO(primiano): fill in next CLs.
+  // The central buffer id that all TraceWriter(s) created by this data source
+  // must target.
+  BufferId buffer_id = 0;
+
+  // The index within TracingMuxerImpl.backends_. Practically it allows to
+  // lookup the Producer object, and hence the IPC channel, for this data
+  // source.
+  TracingBackendId backend_id = 0;
+
+  // The instance id as assigned by the tracing service. Note that because a
+  // process can be connected to >1 services, this ID is not globally unique but
+  // is only unique within the scoped of its backend.
+  // Only the tuple (backend_id, data_source_instance_id) is globally unique.
+  uint64_t data_source_instance_id = 0;
+
+  // This lock is not held to implement Trace() and its used only if the trace
+  // code wants to access its own data source state.
+  // This is to prevent that accessing the data source on an arbitrary embedder
+  // thread races with the internal IPC thread destroying the data source
+  // because of a end-of-tracing notification form the service.
+  std::mutex lock;
+  std::unique_ptr<DataSourceBase> data_source;
+};
+
+// This is to allow placement new on demand and avoid static initializers and
+// exit destructors.
+struct DataSourceStateStorage {
+  alignas(DataSourceState) char storage[sizeof(DataSourceState)];
 };
 
 // Per-DataSource-type global state.
 struct DataSourceStaticState {
-  // TODO(primiano): fill in next CLs.
+  uint32_t index = 0;  // Unique ID, assigned at registration time.
+  std::atomic<uint32_t> valid_instances{};
+  std::array<DataSourceStateStorage, kMaxDataSourceInstances> instances{};
+
+  // Can be used with a cached |valid_instances| bitmap.
+  DataSourceState* TryGetCached(uint32_t cached_bitmap, size_t n) {
+    return cached_bitmap & (1 << n)
+               ? reinterpret_cast<DataSourceState*>(&instances[n])
+               : nullptr;
+  }
+
+  DataSourceState* TryGet(size_t n) {
+    return TryGetCached(valid_instances.load(std::memory_order_acquire), n);
+  }
+
+  inline void CompilerAsserts() {
+    static_assert(sizeof(valid_instances) * 8 >= kMaxDataSourceInstances,
+                  "kMaxDataSourceInstances too high");
+  }
+};
+
+// Per-DataSource-instance thread-local state.
+struct DataSourceInstanceThreadLocalState {
+  std::unique_ptr<TraceWriterBase> trace_writer;
+  TracingBackendId backend_id;
+  BufferId buffer_id;
 };
 
 // Per-DataSource-type thread-local state.
 struct DataSourceThreadLocalState {
-  // TODO(primiano): fill in next CLs.
+  DataSourceStaticState* static_state = nullptr;
+
+  // Pointer to the parent tls object that holds us. Used to retrieve the
+  // generation, which is per-global-TLS and not per data-source.
+  TracingTLS* root_tls = nullptr;
+
+  // One entry per each data source instance.
+  std::array<DataSourceInstanceThreadLocalState, kMaxDataSourceInstances>
+      per_instance{};
 };
 
 }  // namespace internal

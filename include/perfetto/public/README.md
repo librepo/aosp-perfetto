@@ -102,7 +102,7 @@ Usage example
 
 4. Emit trace events
 ```cpp
-  MyDataSource::Trace([](TraceArgs* trace_args) {
+  MyDataSource::Trace([](TraceContext* trace_args) {
       auto trace_packet = trace_args->NewTracePacket();
       trace_packet->set_timestamp(...);
       trace_packet->set_my_custom_proto(...);
