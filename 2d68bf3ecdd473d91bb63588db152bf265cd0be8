@@ -22,6 +22,30 @@
       "revId": "2d68bf3ecdd473d91bb63588db152bf265cd0be8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3383503a_f73b25e3",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1494964
+      },
+      "writtenOn": "2019-05-14T23:57:59Z",
+      "side": 1,
+      "message": "sgtm, updated!",
+      "parentUuid": "13f17b95_c00c74c4",
+      "range": {
+        "startLine": 140,
+        "startChar": 19,
+        "endLine": 140,
+        "endChar": 43
+      },
+      "revId": "2d68bf3ecdd473d91bb63588db152bf265cd0be8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
