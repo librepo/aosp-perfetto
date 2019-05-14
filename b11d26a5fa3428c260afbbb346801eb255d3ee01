@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2cfff0f6_d6e6dc2d",
+        "filename": "include/perfetto/public/internal/tracing_tls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T22:19:29Z",
+      "side": 1,
+      "message": "Yeah Sami and I discussed offline a while ago, in the long run I think we should add some traits to the DataSource to say that should be  locked (use a mutex in stead of tls).\nBut the thing is that we need to support TLS for sure, for track events, that chrome v8 and node surely want.",
+      "parentUuid": "7242f24d_dc820381",
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe2423ba_38b7560f",
         "filename": "include/perfetto/public/internal/tracing_tls.h",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "59825984_d830dc9f",
+        "filename": "include/perfetto/public/internal/tracing_tls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T22:19:29Z",
+      "side": 1,
+      "message": "Yeah I think the proper wording is \"one tls *slot*, so one TLS object per thraad, T instances in total\"",
+      "parentUuid": "fe2423ba_38b7560f",
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad18426a_b1934825",
         "filename": "include/perfetto/public/internal/tracing_tls.h",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2019-05-14T21:47:53Z",
       "side": 1,
       "message": "What if we want to shut down instance 2 of data source foo, prior to thread 1 shutting down, and prior to instance 1/3 shutting down?",
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "548012fd_f4a10fb8",
+        "filename": "include/perfetto/public/internal/tracing_tls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T22:19:29Z",
+      "side": 1,
+      "message": "This is only about shutting down the TraceWriter, because the thread-local state of a data source contains only that. The rest of the data-soruce state is global in the static state.\nWhen a thread exits, trace writer\u0027s destruction will be arbitrary.\nI\u0027d hope its fine, because normally TraceWriters can commit in arbitrary orders, depending on how they fill their chunks.\nOr am I missing something?",
+      "parentUuid": "ad18426a_b1934825",
       "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
