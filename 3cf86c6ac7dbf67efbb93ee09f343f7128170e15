@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1581f338_8fe4f3a5",
+        "filename": "protos/perfetto/trace/telemetry/benchmark_metadata.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T14:33:09Z",
+      "side": 1,
+      "message": "can we put this under trace/chrome instead of trace/telemetry ?\nMy rationale:\n1) the \"Telemetry\" you mean here is really a chrome thingy, so chrome is suitable for it.\n2) telemetry on its own is quite an overloaded term and could be confused for Android telemetry (the team I belong to).\n\nI\u0027d go for trace/chrome/chrome_benchmark_metadata.proto.",
+      "revId": "3cf86c6ac7dbf67efbb93ee09f343f7128170e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315a4982_d488eaa4",
+        "filename": "protos/perfetto/trace/telemetry/benchmark_metadata.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T14:33:09Z",
+      "side": 1,
+      "message": "can you add a comment saying that this packet is not emitted by the device but is emitted by the Chrome Telemetry benchmark infrastructure off-device and merged with the rest of the trace before running the metric?",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "3cf86c6ac7dbf67efbb93ee09f343f7128170e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11fad927_586aa72e",
+        "filename": "protos/perfetto/trace/telemetry/benchmark_metadata.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T14:33:09Z",
+      "side": 1,
+      "message": "1. We used ns everywhere for timestamps, can we stay consistent?\n2. Can we clarify which clock domain this belongs to (I guess time on the host)?",
+      "range": {
+        "startLine": 22,
+        "startChar": 48,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "3cf86c6ac7dbf67efbb93ee09f343f7128170e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
