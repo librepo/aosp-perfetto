@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52ccd82d_22651cde",
+        "filename": "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-14T17:27:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the merging here means -- that we concatenate the Chrome and Telemetry traces? Maybe we don\u0027t need to mention that here since it\u0027s more of a telemetry issue.",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "12c59064aad05ebd384734b711d7b2748e11ccdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "649a3b51_60537504",
+        "filename": "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-14T17:27:32Z",
+      "side": 1,
+      "message": "Do we repeat the same metadata for each run? I wonder if it would make more sense to have a repeated ChromeBenchmarkRun field here that captures the state that\u0027s unique for each run?",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "12c59064aad05ebd384734b711d7b2748e11ccdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
