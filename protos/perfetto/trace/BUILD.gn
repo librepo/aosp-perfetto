@@ -45,6 +45,7 @@ protozero_library("zero") {
     "profiling:zero",
     "ps:zero",
     "sys_stats:zero",
+    "telemetry:zero",
     "track_event:zero",
   ]
   sources = proto_sources_minimal + proto_sources
@@ -68,6 +69,7 @@ proto_library("lite") {
     "profiling:lite",
     "ps:lite",
     "sys_stats:lite",
+    "telemetry:lite",
     "track_event:lite",
   ]
   if (perfetto_build_standalone) {
