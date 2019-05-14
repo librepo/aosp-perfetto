@@ -87,6 +87,29 @@
     },
     {
       "key": {
+        "uuid": "8d8bdca9_dc397d59",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-14T17:37:54Z",
+      "side": 1,
+      "message": "Currently called Tracing::NewTrace btw.",
+      "range": {
+        "startLine": 540,
+        "startChar": 51,
+        "endLine": 540,
+        "endChar": 71
+      },
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e316baae_981acb35",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -115,6 +138,29 @@
       "writtenOn": "2019-05-14T16:54:41Z",
       "side": 1,
       "message": "Why can\u0027t I say\n\nCreateTracingSession(kInProcess | kSystem); \n\nThis should be called out in the API contract in the header and should probably have a DCHECK to ensure only one backend type is set.",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "183a66dd_1950bde2",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-14T17:37:54Z",
+      "side": 1,
+      "message": "typo: data",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 34
+      },
       "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
