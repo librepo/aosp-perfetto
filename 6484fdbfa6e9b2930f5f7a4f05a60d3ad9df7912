@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29f01bfb_0bce5463",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-14T10:57:27Z",
+      "side": 1,
+      "message": "nit: can this be:\nData extends TrackDefaults \u003d TrackDefaults",
+      "range": {
+        "startLine": 29,
+        "startChar": 67,
+        "endLine": 29,
+        "endChar": 68
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e906e66_aa5a21f7",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-14T10:57:27Z",
+      "side": 1,
+      "message": "TrackData might we a better name there is also a Config and TrackDefaults could refer to the Config or the Data.",
+      "range": {
+        "startLine": 29,
+        "startChar": 51,
+        "endLine": 29,
+        "endChar": 64
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf8acb7e_4d0f0666",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-14T10:57:27Z",
+      "side": 1,
+      "message": "I think these should be \u0027number\u0027 since we can have any number type here.\n(I hope that works otherwise I don\u0027t understand typescript)",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca77aa59_5104f4b8",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-14T10:57:27Z",
+      "side": 1,
+      "message": "nit: this could do with a more explicit name and or being a method/getter on Track\n\nget rowLimit() {\n  return 10000;\n}\n\nor something but I see that would involve a diff of in every single TrackController. Could you leave a TODO for me?\n\nTODO(hjd): Refactor into method on TrackController\n\nor something. Thanks!",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b7213db_a6f16bf5",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-14T10:57:27Z",
+      "side": 1,
+      "message": "frontend shouldn\u0027t depend directly on controller, (there are some APIs which only work in a Worker and vice versa) stuff needed by both controller and frontend should go in common.",
+      "range": {
+        "startLine": 16,
+        "startChar": 36,
+        "endLine": 16,
+        "endChar": 66
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a090ad_9ad18ae0",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-14T10:57:27Z",
+      "side": 1,
+      "message": "These have switched order, they should probably match TrackController",
+      "range": {
+        "startLine": 38,
+        "startChar": 28,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e5c1cb_9d506e73",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-14T10:57:27Z",
+      "side": 1,
+      "message": "I think if you make Track:\n\nexport abstract class Track\u003cConfig \u003d {}, Data extends TrackDefaults \u003d TrackDefaults\u003e {\n\nyou wont need this.",
+      "range": {
+        "startLine": 42,
+        "startChar": 29,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ad3ba4_95e06e34",
+        "filename": "ui/src/tracks/android_log/common.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-14T10:57:27Z",
+      "side": 1,
+      "message": "nit:",
+      "revId": "6484fdbfa6e9b2930f5f7a4f05a60d3ad9df7912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

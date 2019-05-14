@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98adf312_9fc254ec",
+        "filename": "ui/src/tracks/vsync/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-14T10:57:27Z",
+      "side": 0,
+      "message": "Thanks!",
+      "revId": "6fcb54784f8552e01e9b4bb6cdbaa040395c3f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
