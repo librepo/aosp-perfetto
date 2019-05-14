@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6273a714_04ef48d7",
+        "filename": "include/perfetto/public/internal/tracing_tls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-05-14T23:00:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2cfff0f6_d6e6dc2d",
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe2423ba_38b7560f",
         "filename": "include/perfetto/public/internal/tracing_tls.h",
         "patchSetId": 3
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "This is only about shutting down the TraceWriter, because the thread-local state of a data source contains only that. The rest of the data-soruce state is global in the static state.\nWhen a thread exits, trace writer\u0027s destruction will be arbitrary.\nI\u0027d hope its fine, because normally TraceWriters can commit in arbitrary orders, depending on how they fill their chunks.\nOr am I missing something?",
       "parentUuid": "ad18426a_b1934825",
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ddf4db_ea359a49",
+        "filename": "include/perfetto/public/internal/tracing_tls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-05-14T23:00:14Z",
+      "side": 1,
+      "message": "Yep makes sense, the object vs. slot (DSTLS) distinction just wasn\u0027t super clear to me here.",
+      "parentUuid": "548012fd_f4a10fb8",
       "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
