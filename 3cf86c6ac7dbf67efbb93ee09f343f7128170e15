@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6b3137da_ceb56900",
+        "filename": "protos/perfetto/trace/telemetry/benchmark_metadata.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-14T15:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1581f338_8fe4f3a5",
+      "revId": "3cf86c6ac7dbf67efbb93ee09f343f7128170e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "315a4982_d488eaa4",
         "filename": "protos/perfetto/trace/telemetry/benchmark_metadata.proto",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8cfa40ac_6ed73bec",
+        "filename": "protos/perfetto/trace/telemetry/benchmark_metadata.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-14T15:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315a4982_d488eaa4",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "3cf86c6ac7dbf67efbb93ee09f343f7128170e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11fad927_586aa72e",
         "filename": "protos/perfetto/trace/telemetry/benchmark_metadata.proto",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2019-05-14T14:33:09Z",
       "side": 1,
       "message": "1. We used ns everywhere for timestamps, can we stay consistent?\n2. Can we clarify which clock domain this belongs to (I guess time on the host)?",
+      "range": {
+        "startLine": 22,
+        "startChar": 48,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "3cf86c6ac7dbf67efbb93ee09f343f7128170e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "179ae3b4_ad3791cb",
+        "filename": "protos/perfetto/trace/telemetry/benchmark_metadata.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-14T15:34:05Z",
+      "side": 1,
+      "message": "1. I was looking mainly at TrackEvent timestamps which are in microseconds:\nhttps://android.googlesource.com/platform/external/perfetto/+/refs/heads/master/protos/perfetto/trace/track_event/track_event.proto#56\n\n2. Done.",
+      "parentUuid": "11fad927_586aa72e",
       "range": {
         "startLine": 22,
         "startChar": 48,
