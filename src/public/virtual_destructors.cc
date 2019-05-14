@@ -15,6 +15,7 @@
  */
 
 #include "perfetto/public/internal/tracing_tls.h"
+#include "perfetto/public/tracing.h"
 #include "perfetto/public/tracing_backend.h"
 
 // This translation unit contains the definitions for the destructor of pure
@@ -30,5 +31,6 @@ TracingTLS::~TracingTLS() = default;
 }  // namespace internal
 
 TracingBackend::~TracingBackend() = default;
+TracingSession::~TracingSession() = default;
 
 }  // namespace perfetto
