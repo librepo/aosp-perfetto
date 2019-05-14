@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ab0227a_5140b421",
+        "filename": "src/public/internal/in_process_tracing_backend.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-05-14T16:19:14Z",
+      "side": 1,
+      "message": "Are we okay that users could call this with different task runners? Only the first time GetOrCreateService is called is args.task_runner users. All other times even if its different it will silently ignore it.\n\nalmost want a PERFETTO_DCHECK(args.task_runner \u003d\u003d service_-\u003etask_runner()); type thing.",
+      "revId": "ee6ba55c2e832a1dad12d4f890757a228c7fc915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
