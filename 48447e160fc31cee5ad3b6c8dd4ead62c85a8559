@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "74dc5d82_096e5d9f",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T20:09:26Z",
+      "side": 1,
+      "message": "Yes very well spotted. I realized while I was re-looking at it this afternoon and fixed few hours ago. Very glad you spotted though :D",
+      "parentUuid": "0e4da4cc_b83d3d1a",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb7dac35_e65cf0ea",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-05-14T16:54:41Z",
       "side": 1,
       "message": "No case that we can think of where we\u0027d only ever register a data source to one service and noth another?",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "929e62e7_cf9f9a15",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T20:09:26Z",
+      "side": 1,
+      "message": "Not for now, if we ever go there we\u0027ll need to pass a BackendType to ::Register and plumb it through. In any case I\u0027d still waste a global slot for it and don\u0027t try to do anything clever.",
+      "parentUuid": "cb7dac35_e65cf0ea",
       "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c85d013e_f4643d5a",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T20:09:26Z",
+      "side": 1,
+      "message": "you are definitely right, fixed.",
+      "parentUuid": "b9b17ece_4ab97c36",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac0991e8_4a1de216",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "1b35a03a_a07d5a7c",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T20:09:26Z",
+      "side": 1,
+      "message": "fixed the check above. I think this bitmap here is fine, as this is just the index within the fixed-size array",
+      "parentUuid": "ac0991e8_4a1de216",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "419af457_6349ee95",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2019-05-14T16:54:41Z",
       "side": 1,
       "message": "System triggers?",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b100f2d_a791ed5e",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T20:09:26Z",
+      "side": 1,
+      "message": "ah no. damn trigger is too overloaded. Remove the \"trigger\" thing because it was too confusing",
+      "parentUuid": "419af457_6349ee95",
       "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -110,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "523eeb6c_7ae4bbd9",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T20:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d8bdca9_dc397d59",
+      "range": {
+        "startLine": 540,
+        "startChar": 51,
+        "endLine": 540,
+        "endChar": 71
+      },
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e316baae_981acb35",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "a1010147_2c2a4dde",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T20:09:26Z",
+      "side": 1,
+      "message": "Hmm wait both the input argument |backend_type| and the backend.type_ are mutually exclusive values (not or-ed). the logic should be:\n\n- A backend has definitely only one type.\n- Here you pass either 0 (\"I don\u0027t care which backend\" or a specific  type)\n\nThe only case where we have OR masks is when calling Tracing::Initialize() when one could want to initialize \u003e 1 backend.",
+      "parentUuid": "e316baae_981acb35",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f40955a_8c0dfc45",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -138,6 +270,24 @@
       "writtenOn": "2019-05-14T16:54:41Z",
       "side": 1,
       "message": "Why can\u0027t I say\n\nCreateTracingSession(kInProcess | kSystem); \n\nThis should be called out in the API contract in the header and should probably have a DCHECK to ensure only one backend type is set.",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cbaaefd_f8fcf1ed",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T20:09:26Z",
+      "side": 1,
+      "message": "Ohh I see you want to be able to provide a preference.\nHonestly if we ever go there we should pass a list and an order.\nThe OR-ed flags here would be a poor choice because you can\u0027t specify ordering. And if you specify \u003e 1 option I can\u0027t believe that you don\u0027t have a preference  on the ordering of the attempts.\nAdded a CHECK to make that exlpicit",
+      "parentUuid": "6f40955a_8c0dfc45",
       "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -164,6 +314,30 @@
       "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c6153fc_2704746a",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-14T20:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183a66dd_1950bde2",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
