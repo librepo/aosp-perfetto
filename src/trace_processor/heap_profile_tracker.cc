@@ -171,12 +171,12 @@ void HeapProfileTracker::AddAllocation(ProfileIndex pidx,
   }
 
   TraceStorage::HeapProfileAllocations::Row alloc_row{
-      static_cast<int64_t>(alloc.timestamp), static_cast<int64_t>(alloc.pid),
+      alloc.timestamp, static_cast<int64_t>(alloc.pid),
       static_cast<int64_t>(it->second), static_cast<int64_t>(alloc.alloc_count),
       static_cast<int64_t>(alloc.self_allocated)};
 
   TraceStorage::HeapProfileAllocations::Row free_row{
-      static_cast<int64_t>(alloc.timestamp), static_cast<int64_t>(alloc.pid),
+      alloc.timestamp, static_cast<int64_t>(alloc.pid),
       static_cast<int64_t>(it->second), -static_cast<int64_t>(alloc.free_count),
       -static_cast<int64_t>(alloc.self_freed)};
 
