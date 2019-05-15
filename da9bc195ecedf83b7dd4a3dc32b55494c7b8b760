@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1439332b_ec82a58d",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-15T10:02:49Z",
+      "side": 1,
+      "message": "this is very likely to happen. In this case perfetto would use the default period (2.5s IIRC).\nI\u0027d remove this, this seems a legit case. \nIn any case you shouldn\u0027t care about the file_write_period_ms at all.\n\nWhat you really want to look for here is the flush_period, that\u0027s the problematic one.\nWrite_into_file doesn\u0027t give any special guarantees.\n\nThe logic, form a high level, to me should be:\n\nWrite into file?\n  NO: use +inf window\n  YES: has flush_period_ms?\n    YES: use flush_period * 2\n    NO: use 3 minutes (or whatever it\u0027s today\u0027s value)",
+      "range": {
+        "startLine": 227,
+        "startChar": 29,
+        "endLine": 227,
+        "endChar": 75
+      },
+      "revId": "da9bc195ecedf83b7dd4a3dc32b55494c7b8b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64292578_8493eb5a",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-15T10:02:49Z",
+      "side": 1,
+      "message": "I would still be conservative and apply at least a O(min) window unless flush_period is there (again, that\u0027s !\u003d write_into_file_period).\nWe know that long traces today break if you lower the current window, so I wouldn\u0027t lower it unless you see that",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 236,
+        "endChar": 14
+      },
+      "revId": "da9bc195ecedf83b7dd4a3dc32b55494c7b8b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee1cc31_ab32f4d1",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-15T10:02:49Z",
+      "side": 1,
+      "message": "add a comment saying that this can be reduces if the config yada yada",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 61
+      },
+      "revId": "da9bc195ecedf83b7dd4a3dc32b55494c7b8b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4ba411_154e3c7d",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-15T10:02:49Z",
+      "side": 1,
+      "message": "isn\u0027t this going to cause the max_ts to be never updated though?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 55
+      },
+      "revId": "da9bc195ecedf83b7dd4a3dc32b55494c7b8b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
