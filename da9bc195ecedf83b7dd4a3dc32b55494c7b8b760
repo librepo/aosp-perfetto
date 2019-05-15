@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7f29d92_f4e3002f",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-15T16:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1439332b_ec82a58d",
+      "range": {
+        "startLine": 227,
+        "startChar": 29,
+        "endLine": 227,
+        "endChar": 75
+      },
+      "revId": "da9bc195ecedf83b7dd4a3dc32b55494c7b8b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64292578_8493eb5a",
         "filename": "src/trace_processor/proto_trace_tokenizer.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "da9bc195ecedf83b7dd4a3dc32b55494c7b8b760",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f77be35a_a4320e7c",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-15T16:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64292578_8493eb5a",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 236,
+        "endChar": 14
+      },
+      "revId": "da9bc195ecedf83b7dd4a3dc32b55494c7b8b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b0a2eee2_053da53d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-15T16:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ee1cc31_ab32f4d1",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 61
+      },
+      "revId": "da9bc195ecedf83b7dd4a3dc32b55494c7b8b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b4ba411_154e3c7d",
         "filename": "src/trace_processor/trace_sorter.cc",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-05-15T10:02:49Z",
       "side": 1,
       "message": "isn\u0027t this going to cause the max_ts to be never updated though?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 55
+      },
+      "revId": "da9bc195ecedf83b7dd4a3dc32b55494c7b8b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12a3268b_acc79af2",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-15T16:04:13Z",
+      "side": 1,
+      "message": "No because by this point global_max_ts_ and global_min_ts_ should have already been set correctly (see trace_sorter.h).",
+      "parentUuid": "3b4ba411_154e3c7d",
       "range": {
         "startLine": 81,
         "startChar": 0,
