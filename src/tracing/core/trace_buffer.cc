@@ -217,7 +217,7 @@ void TraceBuffer::CopyChunkUntrusted(ProducerID producer_id_trusted,
     // Override the ChunkRecord contents at the original |wptr|.
     TRACE_BUFFER_DLOG("  copying @ [%lu - %lu] %zu", wptr - begin(),
                       uintptr_t(wptr - begin()) + record_size, record_size);
-    WriteChunkRecord(wptr, record, src, size);
+    WriteChunkRecord(wptr, record, src, size, chunk_complete);
     TRACE_BUFFER_DLOG("Chunk raw: %s", HexDump(wptr, record_size).c_str());
     stats_.set_chunks_rewritten(stats_.chunks_rewritten() + 1);
     return;
@@ -274,7 +274,7 @@ void TraceBuffer::CopyChunkUntrusted(ProducerID producer_id_trusted,
   PERFETTO_DCHECK(it_and_inserted.second);
   TRACE_BUFFER_DLOG("  copying @ [%lu - %lu] %zu", wptr_ - begin(),
                     uintptr_t(wptr_ - begin()) + record_size, record_size);
-  WriteChunkRecord(wptr_, record, src, size);
+  WriteChunkRecord(wptr_, record, src, size, chunk_complete);
   TRACE_BUFFER_DLOG("Chunk raw: %s", HexDump(wptr_, record_size).c_str());
   wptr_ += record_size;
   if (wptr_ >= end()) {
@@ -398,7 +398,8 @@ void TraceBuffer::AddPaddingRecord(size_t size) {
   record.is_padding = 1;
   TRACE_BUFFER_DLOG("AddPaddingRecord @ [%lu - %lu] %zu", wptr_ - begin(),
                     uintptr_t(wptr_ - begin()) + size, size);
-  WriteChunkRecord(wptr_, record, nullptr, size - sizeof(ChunkRecord));
+  WriteChunkRecord(wptr_, record, nullptr, size - sizeof(ChunkRecord),
+                   /*chunk_complete=*/true);
   stats_.set_padding_bytes_written(stats_.padding_bytes_written() + size);
   // |wptr_| is deliberately not advanced when writing a padding record.
 }
