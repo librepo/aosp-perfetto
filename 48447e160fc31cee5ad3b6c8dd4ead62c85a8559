@@ -195,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "83308cb4_9b0cf2d9",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-15T14:27:42Z",
+      "side": 1,
+      "message": "Ahh you are thinking to those triggers. \nIMHO I think that\u0027s too niche for this use-case, I\u0027d probably not support triggers at all in this mode (at very least that should be a dedicated API)",
+      "parentUuid": "cd66ee4e_6f2c4f19",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d8bdca9_dc397d59",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -289,6 +307,24 @@
       "side": 1,
       "message": "For the conditional I figured it after playing around with the compiler for a bit. I forgot that \u0026\u0026 had higher precedence then !\u003d. So I thought it was ((backend_type \u0026\u0026 backend.type) !\u003d backend_type) but its actually (backend_type \u0026\u0026 (backend.type !\u003d backend_type))\n\nAs for the mutually exclusive part the compiler does do better then I thought it did (I thought it would do the cast without me even asking, if I called NewTrace with a number). So you can\u0027t do the NewTrace( kSystem | kInProcess) like I thought you could. However it is still possible to compile and mess this up. For example you could initialize with a bitmask and then do a static_cast to call NewTrace so good to add the DCHECK.",
       "parentUuid": "a1010147_2c2a4dde",
+      "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f8d30b_17cbec70",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-15T14:27:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f22f138_6989ff86",
       "revId": "48447e160fc31cee5ad3b6c8dd4ead62c85a8559",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
