@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b4e36686_35cf7652",
+        "filename": "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-15T09:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52ccd82d_22651cde",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "12c59064aad05ebd384734b711d7b2748e11ccdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "649a3b51_60537504",
         "filename": "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "12c59064aad05ebd384734b711d7b2748e11ccdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b75af07e_8b516128",
+        "filename": "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-15T09:10:11Z",
+      "side": 1,
+      "message": "Each run produces a separate trace, so there\u0027s no way to reuse metadata between them.\n\nAs for this specific field, it looks redundant because we can distinguish traces from different story runs by story_run_time_us. But it\u0027s there in the json trace and may be used somewhere, so I decided to leave it.",
+      "parentUuid": "649a3b51_60537504",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "12c59064aad05ebd384734b711d7b2748e11ccdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
