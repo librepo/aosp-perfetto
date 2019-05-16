@@ -29,6 +29,22 @@ namespace perfetto {
 namespace trace_processor {
 namespace metrics {
 
+// A description of a SQL metric in C++.
+struct SqlMetric {
+  // The canonical name to refer to this metric.
+  std::string name;
+
+  // The argument referring to this proto which will be passed to RUN_METRIC.
+  std::string run_metric_name;
+
+  // The table name which will be created by the SQL below to read the proto
+  // bytes from.
+  std::string output_table_name;
+
+  // The SQL run by this metric.
+  std::string sql;
+};
+
 // Replaces templated variables inside |raw_text| using the substitution given
 // by |substitutions| writing the result to |out|.
 // The syntax followed is a cut-down variant of Jinja. This means variables that
@@ -42,7 +58,7 @@ int TemplateReplace(
 // Context struct for the below function.
 struct RunMetricContext {
   TraceProcessor* tp;
-  std::vector<SqlMetric> metrics;
+  std::vector<SqlMetric>* metrics;
 };
 
 // This function implements the RUN_METRIC SQL function.
@@ -60,6 +76,8 @@ void BuildProto(sqlite3_context* ctx, int argc, sqlite3_value** argv);
 
 util::Status ComputeMetrics(TraceProcessor* impl,
                             const std::vector<SqlMetric>& metrics,
+                            const std::unordered_map<std::string, std::string>&
+                                metric_name_to_metric_proto_field,
                             const ProtoDescriptor& root_descriptor,
                             std::vector<uint8_t>* metrics_proto);
 

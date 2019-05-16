@@ -98,10 +98,19 @@ class DescriptorPool {
   }
 
  private:
+  void AddNestedExtensions(const std::string& package_name,
+                           base::Optional<uint32_t> parent_idx,
+                           const uint8_t* descriptor_proto,
+                           size_t size);
+
   void AddNestedProtoDescriptors(const std::string& package_name,
                                  base::Optional<uint32_t> parent_idx,
                                  const uint8_t* descriptor_proto,
                                  size_t size);
+
+  void AddExtensionField(const std::string& package_name,
+                         const uint8_t* field_desc_proto,
+                         size_t size);
 
   std::vector<ProtoDescriptor> descriptors_;
 };
