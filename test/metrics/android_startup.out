@@ -1,0 +1,17 @@
+android_startup {
+  startup {
+    startup_id: 2
+    package_name: "com.google.android.calendar"
+    process_name: "com.google.android.calendar"
+    started_new_process: false
+    to_first_frame {
+      dur_us: 108
+      main_thread_by_task_state {
+        running_dur_us: 51
+        runnable_dur_us: 49
+        uninterruptible_sleep_dur_us: 0
+        interruptible_sleep_dur_us: 0
+      }
+    }
+  }
+}
