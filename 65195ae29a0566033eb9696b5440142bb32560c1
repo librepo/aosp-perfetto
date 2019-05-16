@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79f34d04_40c7b3af",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-16T15:39:39Z",
+      "side": 1,
+      "message": "should this be true?",
+      "range": {
+        "startLine": 550,
+        "startChar": 29,
+        "endLine": 550,
+        "endChar": 34
+      },
+      "revId": "65195ae29a0566033eb9696b5440142bb32560c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e25f7ae3_d4779ea5",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-16T15:39:39Z",
+      "side": 1,
+      "message": "bit confused about this, does it ensure there is exactly one positional argument at the end of the arglist?",
+      "range": {
+        "startLine": 585,
+        "startChar": 0,
+        "endLine": 588,
+        "endChar": 3
+      },
+      "revId": "65195ae29a0566033eb9696b5440142bb32560c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d59ee59_990d0feb",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-16T15:39:39Z",
+      "side": 1,
+      "message": "explicit_interactive || (metric_names.empty() \u0026\u0026 query_file_path.empty())\n\nmight be less prone to ordering bugs but up to you",
+      "range": {
+        "startLine": 596,
+        "startChar": 22,
+        "endLine": 596,
+        "endChar": 58
+      },
+      "revId": "65195ae29a0566033eb9696b5440142bb32560c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
