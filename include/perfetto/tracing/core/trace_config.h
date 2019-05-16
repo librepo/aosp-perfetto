@@ -553,6 +553,9 @@ class PERFETTO_EXPORT TraceConfig {
     allow_user_build_tracing_ = value;
   }
 
+  const std::string& highlander_key() const { return highlander_key_; }
+  void set_highlander_key(const std::string& value) { highlander_key_ = value; }
+
  private:
   std::vector<BufferConfig> buffers_;
   std::vector<DataSource> data_sources_;
@@ -574,6 +577,7 @@ class PERFETTO_EXPORT TraceConfig {
   std::vector<std::string> activate_triggers_;
   IncrementalStateConfig incremental_state_config_ = {};
   bool allow_user_build_tracing_ = {};
+  std::string highlander_key_ = {};
 
   // Allows to preserve unknown protobuf fields for compatibility
   // with future versions of .proto files.
