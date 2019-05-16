@@ -25,7 +25,7 @@
  * ./tools/gen_tracing_cpp_headers_from_protos
  */
 
-#include "perfetto/tracing/core/heapprofd_config.h"
+#include "src/profiling/memory/heapprofd_config.h"
 
 #include "perfetto/config/profiling/heapprofd_config.pb.h"
 
@@ -52,6 +52,12 @@ bool HeapprofdConfig::operator==(const HeapprofdConfig& other) const {
          (no_running_ == other.no_running_);
 }
 #pragma GCC diagnostic pop
+
+void HeapprofdConfig::FromRaw(const std::string& raw) {
+  perfetto::protos::HeapprofdConfig proto;
+  proto.ParseFromString(raw);
+  FromProto(proto);
+}
 
 void HeapprofdConfig::FromProto(
     const perfetto::protos::HeapprofdConfig& proto) {
@@ -187,6 +193,12 @@ bool HeapprofdConfig::ContinuousDumpConfig::operator==(
          (dump_interval_ms_ == other.dump_interval_ms_);
 }
 #pragma GCC diagnostic pop
+
+void HeapprofdConfig::ContinuousDumpConfig::FromRaw(const std::string& raw) {
+  perfetto::protos::HeapprofdConfig_ContinuousDumpConfig proto;
+  proto.ParseFromString(raw);
+  FromProto(proto);
+}
 
 void HeapprofdConfig::ContinuousDumpConfig::FromProto(
     const perfetto::protos::HeapprofdConfig_ContinuousDumpConfig& proto) {

@@ -58,6 +58,7 @@ class PERFETTO_EXPORT DataSourceDescriptor {
   }
 
   // Conversion methods from/to the corresponding protobuf types.
+  void FromRaw(const std::string&);
   void FromProto(const perfetto::protos::DataSourceDescriptor&);
   void ToProto(perfetto::protos::DataSourceDescriptor*) const;
 

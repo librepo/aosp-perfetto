@@ -100,12 +100,15 @@ source_set("daemon") {
     "../../tracing:ipc",
   ]
   public_deps = [
+    "../../../protos/perfetto/config:lite",
     "../../../protos/perfetto/trace:zero",
     "../../../protos/perfetto/trace/profiling:zero",
   ]
   sources = [
     "bookkeeping.cc",
     "bookkeeping.h",
+    "heapprofd_config.cc",
+    "heapprofd_config.h",
     "heapprofd_producer.cc",
     "heapprofd_producer.h",
     "interner.h",
