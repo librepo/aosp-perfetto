@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "320cbf16_57ef9ff3",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-16T11:14:56Z",
+      "side": 1,
+      "message": "nit: we should probably not log here, we hit this a lot. Ideally we should show something in the UI but maybe lets save that for another cl.",
+      "revId": "3d7688092cd25f67a11e9a81bdb1354ee0ee20bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12301288_a89585af",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-16T11:14:56Z",
+      "side": 1,
+      "message": "nit: this can be:\n\nreturn !inRange || data.resolution !\u003d\u003d globals.getCurResolution();",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "3d7688092cd25f67a11e9a81bdb1354ee0ee20bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23c6791c_ffe59eb5",
+        "filename": "ui/src/tracks/process_scheduling/common.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-16T11:14:56Z",
+      "side": 1,
+      "message": "nit:",
+      "revId": "3d7688092cd25f67a11e9a81bdb1354ee0ee20bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
