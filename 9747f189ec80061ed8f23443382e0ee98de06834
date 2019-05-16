@@ -70,6 +70,30 @@
       "revId": "9747f189ec80061ed8f23443382e0ee98de06834",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51741279_3b7fd814",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-16T09:47:13Z",
+      "side": 1,
+      "message": "Fair point. The test I added seems to trigger it pretty reliably at least :) Let\u0027s keep this simple for now and always annotate.",
+      "parentUuid": "b3be16a3_c9deaaeb",
+      "range": {
+        "startLine": 603,
+        "startChar": 11,
+        "endLine": 603,
+        "endChar": 25
+      },
+      "revId": "9747f189ec80061ed8f23443382e0ee98de06834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
