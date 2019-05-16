@@ -22,21 +22,32 @@ namespace perfetto {
 namespace trace_processor {
 namespace metrics {
 
+namespace {
+
+FieldDescriptor CreateFieldFromDecoder(
+    const protos::pbzero::FieldDescriptorProto::Decoder& f_decoder) {
+  using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
+  std::string type_name =
+      f_decoder.has_type_name()
+          ? base::StringView(f_decoder.type_name()).ToStdString()
+          : "";
+  // TODO(lalitm): add support for enums here.
+  uint32_t type = f_decoder.has_type() ? static_cast<uint32_t>(f_decoder.type())
+                                       : FieldDescriptorProto::TYPE_MESSAGE;
+  return FieldDescriptor(
+      base::StringView(f_decoder.name()).ToStdString(),
+      static_cast<uint32_t>(f_decoder.number()), type, std::move(type_name),
+      f_decoder.label() == FieldDescriptorProto::LABEL_REPEATED);
+}
+
+}  // namespace
+
 void DescriptorPool::AddExtensionField(const std::string& package_name,
                                        const uint8_t* field_desc_proto,
                                        size_t size) {
   using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
   FieldDescriptorProto::Decoder f_decoder(field_desc_proto, size);
-  std::string type_name =
-      f_decoder.has_type_name()
-          ? base::StringView(f_decoder.type_name()).ToStdString()
-          : "";
-  FieldDescriptor field(
-      base::StringView(f_decoder.name()).ToStdString(),
-      static_cast<uint32_t>(f_decoder.number()),
-      static_cast<uint32_t>(f_decoder.type()), std::move(type_name),
-      f_decoder.label() == FieldDescriptorProto::LABEL_REPEATED);
-
+  auto field = CreateFieldFromDecoder(f_decoder);
   auto extendee_name =
       package_name + "." + base::StringView(f_decoder.extendee()).ToStdString();
   auto extendee = FindDescriptorIdx(extendee_name);
@@ -64,16 +75,7 @@ void DescriptorPool::AddNestedProtoDescriptors(
   ProtoDescriptor proto_descriptor(package_name, full_name, parent_idx);
   for (auto it = decoder.field(); it; ++it) {
     FieldDescriptorProto::Decoder f_decoder(it->data(), it->size());
-    std::string type_name =
-        f_decoder.has_type_name()
-            ? base::StringView(f_decoder.type_name()).ToStdString()
-            : "";
-    FieldDescriptor field(
-        base::StringView(f_decoder.name()).ToStdString(),
-        static_cast<uint32_t>(f_decoder.number()),
-        static_cast<uint32_t>(f_decoder.type()), std::move(type_name),
-        f_decoder.label() == FieldDescriptorProto::LABEL_REPEATED);
-    proto_descriptor.AddField(std::move(field));
+    proto_descriptor.AddField(CreateFieldFromDecoder(f_decoder));
   }
   descriptors_.emplace_back(std::move(proto_descriptor));
 
@@ -121,8 +123,19 @@ void DescriptorPool::AddFromFileDescriptorSet(
     for (auto& field : *descriptor.mutable_fields()) {
       if (field.type() == FieldDescriptorProto::TYPE_MESSAGE ||
           field.type() == FieldDescriptorProto::TYPE_ENUM) {
-        field.set_message_type_idx(
-            FindDescriptorIdx(field.raw_type_name()).value());
+        // TODO(lalitm): this is a hacky way to do this but we should implement
+        // proper type resolution here.
+        auto idx = field.raw_type_name().rfind('.');
+        std::string type;
+        if (idx == std::string::npos) {
+          type = descriptor.package_name() + "." + field.raw_type_name();
+        } else {
+          type = field.raw_type_name();
+        }
+        auto opt_desc = FindDescriptorIdx(type);
+        if (!opt_desc.has_value())
+          PERFETTO_FATAL("Nested type resolution not yet implemented");
+        field.set_message_type_idx(opt_desc.value());
       }
     }
   }
