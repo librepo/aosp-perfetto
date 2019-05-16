@@ -1,0 +1,7 @@
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Submitted-by: Hector Dearman <hjd@google.com>
+Submitted-at: Thu, 16 May 2019 17:05:11 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/891853
+Project: platform/external/perfetto
+Branch: refs/heads/master
