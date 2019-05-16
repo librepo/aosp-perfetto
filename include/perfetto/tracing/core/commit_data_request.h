@@ -63,6 +63,7 @@ class PERFETTO_EXPORT CommitDataRequest {
     }
 
     // Conversion methods from/to the corresponding protobuf types.
+    void FromRawProto(const std::string&);
     void FromProto(const perfetto::protos::CommitDataRequest_ChunksToMove&);
     void ToProto(perfetto::protos::CommitDataRequest_ChunksToMove*) const;
 
@@ -99,6 +100,7 @@ class PERFETTO_EXPORT CommitDataRequest {
       bool operator!=(const Patch& other) const { return !(*this == other); }
 
       // Conversion methods from/to the corresponding protobuf types.
+      void FromRawProto(const std::string&);
       void FromProto(
           const perfetto::protos::CommitDataRequest_ChunkToPatch_Patch&);
       void ToProto(
@@ -134,6 +136,7 @@ class PERFETTO_EXPORT CommitDataRequest {
     }
 
     // Conversion methods from/to the corresponding protobuf types.
+    void FromRawProto(const std::string&);
     void FromProto(const perfetto::protos::CommitDataRequest_ChunkToPatch&);
     void ToProto(perfetto::protos::CommitDataRequest_ChunkToPatch*) const;
 
@@ -182,6 +185,7 @@ class PERFETTO_EXPORT CommitDataRequest {
   }
 
   // Conversion methods from/to the corresponding protobuf types.
+  void FromRawProto(const std::string&);
   void FromProto(const perfetto::protos::CommitDataRequest&);
   void ToProto(perfetto::protos::CommitDataRequest*) const;
 

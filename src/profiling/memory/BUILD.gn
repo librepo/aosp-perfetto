@@ -94,6 +94,7 @@ source_set("daemon") {
     ":wire_protocol",
     "../../../buildtools:libunwindstack",
     "../../../gn:default_deps",
+    "../../../protos/perfetto/config:lite",
     "../../base",
     "../../base:unix_socket",
     "../../tracing",
@@ -106,6 +107,8 @@ source_set("daemon") {
   sources = [
     "bookkeeping.cc",
     "bookkeeping.h",
+    "heapprofd_config.cc",
+    "heapprofd_config.h",
     "heapprofd_producer.cc",
     "heapprofd_producer.h",
     "interner.h",

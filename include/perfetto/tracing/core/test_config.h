@@ -61,6 +61,7 @@ class PERFETTO_EXPORT TestConfig {
     }
 
     // Conversion methods from/to the corresponding protobuf types.
+    void FromRawProto(const std::string&);
     void FromProto(const perfetto::protos::TestConfig_DummyFields&);
     void ToProto(perfetto::protos::TestConfig_DummyFields*) const;
 
@@ -140,6 +141,7 @@ class PERFETTO_EXPORT TestConfig {
   bool operator!=(const TestConfig& other) const { return !(*this == other); }
 
   // Conversion methods from/to the corresponding protobuf types.
+  void FromRawProto(const std::string&);
   void FromProto(const perfetto::protos::TestConfig&);
   void ToProto(perfetto::protos::TestConfig*) const;
 
