@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f551740a_d6a5b2db",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-16T09:29:18Z",
+      "side": 1,
+      "message": "nit: rename this or the actual arg \u0026 make them consistent with the other method",
+      "range": {
+        "startLine": 110,
+        "startChar": 39,
+        "endLine": 110,
+        "endChar": 52
+      },
+      "revId": "5ccd0a2921b1cc87f0f83e998eaee7e34d844a25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
