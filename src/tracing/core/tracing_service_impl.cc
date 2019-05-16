@@ -362,6 +362,24 @@ bool TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
     return false;
   }
 
+  if (!cfg.unique_session_name().empty()) {
+    for (auto& kv : tracing_sessions_) {
+      TracingSessionID tsid = kv.first;
+      TracingSession& other_session = kv.second;
+      if (other_session.config.unique_session_name() ==
+          cfg.unique_session_name()) {
+        auto weak_this = weak_ptr_factory_.GetWeakPtr();
+        task_runner_->PostTask([weak_this, tsid] {
+          // Skip entirely the flush if the trace session doesn't exist
+          // anymore. This is to prevent misleading error messages to be
+          // logged.
+          if (weak_this && weak_this->GetTracingSession(tsid))
+            weak_this->FlushAndDisableTracing(tsid);
+        });
+      }
+    }
+  }
+
   // TODO(primiano): This is a workaround to prevent that a producer gets stuck
   // in a state where it stalls by design by having more TraceWriterImpl
   // instances than free pages in the buffer. This is really a bug in
