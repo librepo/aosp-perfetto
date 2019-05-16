@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe4b70d6_94700f27",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-16T16:47:56Z",
+      "side": 1,
+      "message": "nit: line wrapping is weird",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 50
+      },
+      "revId": "c8d548c99427b908c7b3d6acaade92a0fa0295d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a49fdde3_f2014ce1",
+        "filename": "src/profiling/memory/bookkeeping_dump.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-16T16:47:56Z",
+      "side": 1,
+      "message": "nit: left over?\n\nActually it\u0027s in the original code also",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "c8d548c99427b908c7b3d6acaade92a0fa0295d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
