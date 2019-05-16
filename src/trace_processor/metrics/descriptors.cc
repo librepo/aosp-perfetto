@@ -22,6 +22,32 @@ namespace perfetto {
 namespace trace_processor {
 namespace metrics {
 
+void DescriptorPool::AddExtensionField(const std::string& package_name,
+                                       const uint8_t* field_desc_proto,
+                                       size_t size) {
+  using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
+  FieldDescriptorProto::Decoder f_decoder(field_desc_proto, size);
+  std::string type_name =
+      f_decoder.has_type_name()
+          ? base::StringView(f_decoder.type_name()).ToStdString()
+          : "";
+  FieldDescriptor field(
+      base::StringView(f_decoder.name()).ToStdString(),
+      static_cast<uint32_t>(f_decoder.number()),
+      static_cast<uint32_t>(f_decoder.type()), std::move(type_name),
+      f_decoder.label() == FieldDescriptorProto::LABEL_REPEATED);
+
+  auto extendee_name =
+      package_name + "." + base::StringView(f_decoder.extendee()).ToStdString();
+  auto extendee = FindDescriptorIdx(extendee_name);
+  if (!extendee.has_value()) {
+    // TODO(lalitm): plumb this error with util::Status.
+    PERFETTO_ELOG("Extendee does not exist %s", extendee_name.c_str());
+    return;
+  }
+  descriptors_[extendee.value()].AddField(field);
+}
+
 void DescriptorPool::AddNestedProtoDescriptors(
     const std::string& package_name,
     base::Optional<uint32_t> parent_idx,
@@ -73,7 +99,23 @@ void DescriptorPool::AddFromFileDescriptorSet(
     }
   }
 
-  // Second pass: resolve the types of all the fields to the correct indiices.
+  // Second pass: extract all the extension protos and add them to the real
+  // protos.
+  for (auto it = proto.file(); it; ++it) {
+    protos::pbzero::FileDescriptorProto::Decoder file(it->data(), it->size());
+
+    std::string package = "." + base::StringView(file.package()).ToStdString();
+    for (auto ext_it = file.extension(); ext_it; ++ext_it) {
+      AddExtensionField(package, ext_it->data(), ext_it->size());
+    }
+
+    // TODO(lalitm): we don't currently support nested extensions as they are
+    // relatively niche and probably shouldn't be used in metrics because they
+    // are confusing. Add the code for it here if we find a use for them in
+    // the future.
+  }
+
+  // Third pass: resolve the types of all the fields to the correct indiices.
   using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
   for (auto& descriptor : descriptors_) {
     for (auto& field : *descriptor.mutable_fields()) {
