@@ -61,6 +61,7 @@ class PERFETTO_EXPORT TraceStats {
     }
 
     // Conversion methods from/to the corresponding protobuf types.
+    void FromRawProto(const std::string&);
     void FromProto(const perfetto::protos::TraceStats_BufferStats&);
     void ToProto(perfetto::protos::TraceStats_BufferStats*) const;
 
@@ -163,6 +164,7 @@ class PERFETTO_EXPORT TraceStats {
   bool operator!=(const TraceStats& other) const { return !(*this == other); }
 
   // Conversion methods from/to the corresponding protobuf types.
+  void FromRawProto(const std::string&);
   void FromProto(const perfetto::protos::TraceStats&);
   void ToProto(perfetto::protos::TraceStats*) const;
 

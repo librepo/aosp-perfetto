@@ -66,6 +66,7 @@ class PERFETTO_EXPORT ObservableEvents {
     }
 
     // Conversion methods from/to the corresponding protobuf types.
+    void FromRawProto(const std::string&);
     void FromProto(const perfetto::protos::
                        ObservableEvents_DataSourceInstanceStateChange&);
     void ToProto(
@@ -105,6 +106,7 @@ class PERFETTO_EXPORT ObservableEvents {
   }
 
   // Conversion methods from/to the corresponding protobuf types.
+  void FromRawProto(const std::string&);
   void FromProto(const perfetto::protos::ObservableEvents&);
   void ToProto(perfetto::protos::ObservableEvents*) const;
 

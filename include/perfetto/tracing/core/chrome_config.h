@@ -56,6 +56,7 @@ class PERFETTO_EXPORT ChromeConfig {
   bool operator!=(const ChromeConfig& other) const { return !(*this == other); }
 
   // Conversion methods from/to the corresponding protobuf types.
+  void FromRawProto(const std::string&);
   void FromProto(const perfetto::protos::ChromeConfig&);
   void ToProto(perfetto::protos::ChromeConfig*) const;
 
