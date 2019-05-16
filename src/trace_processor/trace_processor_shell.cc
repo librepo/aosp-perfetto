@@ -26,12 +26,16 @@
 #include <iostream>
 #include <vector>
 
+#include <google/protobuf/compiler/parser.h>
+#include <google/protobuf/io/zero_copy_stream_impl.h>
+
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/file_utils.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/scoped_file.h"
 #include "perfetto/base/string_splitter.h"
 #include "perfetto/base/time.h"
+#include "perfetto/common/descriptor.pbzero.h"
 #include "perfetto/trace_processor/trace_processor.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
@@ -254,9 +258,66 @@ int ExportTraceToDatabase(const std::string& output_name) {
   return 0;
 }
 
-int RunMetrics(const std::vector<std::string>& metric_names) {
+util::Status RegisterMetrics(const std::vector<std::string>& metric_files) {
+  for (const auto& file : metric_files) {
+    auto idx = file.rfind('/');
+    auto dirname = idx == std::string::npos ? file : file.substr(0, idx);
+    auto basename = idx == std::string::npos ? file : file.substr(idx + 1);
+
+    idx = basename.rfind('.');
+    auto no_ext_basename =
+        idx == std::string::npos ? basename : basename.substr(0, idx);
+
+    std::string sql;
+    base::ReadFile(file, &sql);
+    g_tp->RegisterMetric(no_ext_basename, basename, no_ext_basename + "_output",
+                         sql);
+  }
+  return util::OkStatus();
+}
+
+class ErrorPrinter : public google::protobuf::io::ErrorCollector {
+  void AddError(int line, int col, const std::string& msg) override {
+    PERFETTO_ELOG("%d:%d: %s", line, col, msg.c_str());
+  }
+
+  void AddWarning(int line, int col, const std::string& msg) override {
+    PERFETTO_ILOG("%d:%d: %s", line, col, msg.c_str());
+  }
+};
+
+int RunMetrics(const std::vector<std::string>& metric_names,
+               const std::vector<std::string>& metric_proto_files) {
   std::vector<uint8_t> metric_result;
-  util::Status status = g_tp->ComputeMetric(metric_names, &metric_result);
+  util::Status status;
+  if (!metric_proto_files.empty()) {
+    google::protobuf::FileDescriptorSet desc_set;
+    for (const auto& metric_file : metric_proto_files) {
+      base::ScopedFile file(base::OpenFile(metric_file, O_RDONLY));
+
+      google::protobuf::io::FileInputStream stream(file.get());
+      ErrorPrinter printer;
+      google::protobuf::io::Tokenizer tokenizer(&stream, &printer);
+
+      auto* proto = desc_set.add_file();
+      google::protobuf::compiler::Parser parser;
+      parser.Parse(&tokenizer, proto);
+    }
+
+    std::vector<uint8_t> metric_proto;
+    metric_proto.resize(static_cast<size_t>(desc_set.ByteSize()));
+    desc_set.SerializeToArray(metric_proto.data(),
+                              static_cast<int>(metric_proto.size()));
+    status = g_tp->ExtendMetricsProto(metric_proto.data(), metric_proto.size());
+    if (!status.ok()) {
+      PERFETTO_ELOG("Error when extending metrics proto: %s",
+                    status.c_message());
+      return 1;
+    }
+  }
+
+  status = g_tp->ComputeMetrics(metric_names, &metric_result);
+
   if (!status.ok()) {
     PERFETTO_ELOG("Error when computing metrics: %s", status.c_message());
     return 1;
@@ -495,25 +556,35 @@ void PrintUsage(char** argv) {
       "Interactive trace processor shell.\n"
       "Usage: %s [OPTIONS] trace_file.pb\n\n"
       "Options:\n"
-      " -h|--help            Prints this usage.\n"
-      " -v|--version         Prints the version of trace processor.\n"
-      " -d|--debug           Enable virtual table debugging.\n"
-      " -p|--perf-file FILE  Writes the time taken to ingest the trace and"
-      "execute the queries to the given file. Only valid with -q or "
-      "--run-metrics and the file will only be written if the execution is "
-      "successful\n"
-      " -q|--query-file FILE Read and execute an SQL query from a file.\n"
-      " -i|--interactive     Starts interactive mode even after a query file "
-      "is specified with -q.\n"
-      " -e|--export FILE     Export the trace into a SQLite database.\n"
-      " --run-metrics x,y,z  Runs a comma separated list of metrics and "
-      "prints the result as a TraceMetrics proto to stdout.\n",
+      " -h|--help                                  Prints this usage.\n"
+      " -v|--version                               Prints the version of trace "
+      "processor.\n"
+      " -d|--debug                                 Enable virtual table "
+      "debugging.\n"
+      " -p|--perf-file FILE                        Writes the time taken to "
+      "ingest the trace and execute the queries to the given file. Only valid "
+      "with -q or --run-metrics and the file will only be written if the "
+      "execution is successful\n"
+      " -q|--query-file FILE                       Read and execute an SQL "
+      "query from a file.\n"
+      " -i|--interactive                           Starts interactive mode "
+      "even after a query file is specified with -q.\n"
+      " -e|--export FILE                           Export the trace into a "
+      "SQLite database.\n"
+      " --run-metrics x,y,z                        Runs a comma separated list "
+      "of metrics and prints the result as a TraceMetrics proto to stdout.\n"
+      " --metric-files FILE,[FILE]                 Registers the given files "
+      "as metrics with the filename becoming the metric name.\n"
+      " --metric-proto-files FILE,[FILE]           Reads the given files to "
+      "generate the metrics proto descriptor.\n",
       argv[0]);
 }
 
 int TraceProcessorMain(int argc, char** argv) {
   enum LongOption {
     OPT_RUN_METRICS = 1000,
+    OPT_METRIC_FILES,
+    OPT_METRIC_PROTO_FILES,
   };
 
   static const struct option long_options[] = {
@@ -525,12 +596,17 @@ int TraceProcessorMain(int argc, char** argv) {
       {"query-file", required_argument, nullptr, 'q'},
       {"export", required_argument, nullptr, 'e'},
       {"run-metrics", required_argument, nullptr, OPT_RUN_METRICS},
+      {"metric-files", required_argument, nullptr, OPT_METRIC_FILES},
+      {"metric-proto-files", required_argument, nullptr,
+       OPT_METRIC_PROTO_FILES},
       {nullptr, 0, nullptr, 0}};
 
   std::string perf_file_path;
   std::string query_file_path;
   std::string sqlite_file_path;
   std::string metric_names;
+  std::string metric_files;
+  std::string metric_proto_files;
   bool interactive = true;
   bool explicit_interactive = false;
   int option_index = 0;
@@ -575,6 +651,16 @@ int TraceProcessorMain(int argc, char** argv) {
     if (option == OPT_RUN_METRICS) {
       interactive = false;
       metric_names = optarg;
+      continue;
+    }
+
+    if (option == OPT_METRIC_FILES) {
+      metric_files = optarg;
+      continue;
+    }
+
+    if (option == OPT_METRIC_PROTO_FILES) {
+      metric_proto_files = optarg;
       continue;
     }
 
@@ -684,6 +770,18 @@ int TraceProcessorMain(int argc, char** argv) {
 
   auto t_run_start = base::GetWallTimeNs();
 
+  // Register any metrics which are specified with the trace processor.
+  std::vector<std::string> metric_files_vector;
+  for (base::StringSplitter ss(metric_files, ','); ss.Next();) {
+    metric_files_vector.emplace_back(ss.cur_token());
+  }
+  auto status = RegisterMetrics(metric_files_vector);
+  if (!status.ok()) {
+    PERFETTO_ELOG("Error while registering metrics: %s",
+                  status.message().c_str());
+    return 1;
+  }
+
   // First, see if we have some metrics to run. If we do, just run them and
   // return.
   if (!metric_names.empty()) {
@@ -691,7 +789,13 @@ int TraceProcessorMain(int argc, char** argv) {
     for (base::StringSplitter ss(metric_names, ','); ss.Next();) {
       metrics.emplace_back(ss.cur_token());
     }
-    int ret = RunMetrics(std::move(metrics));
+
+    std::vector<std::string> metric_proto_file_vector;
+    for (base::StringSplitter ss(metric_proto_files, ','); ss.Next();) {
+      metric_proto_file_vector.emplace_back(ss.cur_token());
+    }
+
+    int ret = RunMetrics(std::move(metrics), metric_proto_file_vector);
     if (!ret) {
       auto t_query = base::GetWallTimeNs() - t_run_start;
       ret = MaybePrintPerfFile(perf_file_path, t_load, t_query);
