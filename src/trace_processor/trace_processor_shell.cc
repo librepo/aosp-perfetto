@@ -27,7 +27,9 @@
 #include <vector>
 
 #include <google/protobuf/compiler/parser.h>
+#include <google/protobuf/dynamic_message.h>
 #include <google/protobuf/io/zero_copy_stream_impl.h>
+#include <google/protobuf/text_format.h>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/file_utils.h"
@@ -37,6 +39,8 @@
 #include "perfetto/base/time.h"
 #include "perfetto/common/descriptor.pbzero.h"
 #include "perfetto/trace_processor/trace_processor.h"
+
+#include "src/trace_processor/metrics/metrics.descriptor.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
@@ -287,7 +291,17 @@ class ErrorPrinter : public google::protobuf::io::ErrorCollector {
 };
 
 int RunMetrics(const std::vector<std::string>& metric_names,
-               const std::vector<std::string>& metric_proto_files) {
+               const std::vector<std::string>& metric_proto_files,
+               bool metrics_text_proto) {
+  // Descriptor pool used for printing output as textproto.
+  google::protobuf::DescriptorPool pool;
+  google::protobuf::FileDescriptorSet root_desc_set;
+  root_desc_set.ParseFromArray(kMetricsDescriptor.data(),
+                               kMetricsDescriptor.size());
+  for (const auto& desc : root_desc_set.file()) {
+    pool.BuildFile(desc);
+  }
+
   std::vector<uint8_t> metric_result;
   util::Status status;
   if (!metric_proto_files.empty()) {
@@ -302,6 +316,17 @@ int RunMetrics(const std::vector<std::string>& metric_names,
       auto* proto = desc_set.add_file();
       google::protobuf::compiler::Parser parser;
       parser.Parse(&tokenizer, proto);
+
+      // This hack allows us to pretend like this file is under
+      // protos/perfetto/metrics/shell even though it is coming from somewhere
+      // else.
+      auto basename_idx = metric_file.rfind('/');
+      auto basename = basename_idx == std::string::npos
+                          ? metric_file
+                          : metric_file.substr(basename_idx + 1);
+      proto->set_name("perfetto/metrics/shell/" + basename);
+
+      pool.BuildFile(*proto);
     }
 
     std::vector<uint8_t> metric_proto;
@@ -322,7 +347,19 @@ int RunMetrics(const std::vector<std::string>& metric_names,
     PERFETTO_ELOG("Error when computing metrics: %s", status.c_message());
     return 1;
   }
-  fwrite(metric_result.data(), sizeof(uint8_t), metric_result.size(), stdout);
+  if (metrics_text_proto) {
+    google::protobuf::DynamicMessageFactory factory(&pool);
+    auto* descriptor =
+        pool.FindMessageTypeByName("perfetto.protos.TraceMetrics");
+    auto* metrics = factory.GetPrototype(descriptor)->New();
+    metrics->ParseFromArray(metric_result.data(),
+                            static_cast<int>(metric_result.size()));
+    std::string out;
+    google::protobuf::TextFormat::PrintToString(*metrics, &out);
+    fwrite(out.c_str(), sizeof(char), out.size(), stdout);
+  } else {
+    fwrite(metric_result.data(), sizeof(uint8_t), metric_result.size(), stdout);
+  }
   return 0;
 }
 
@@ -568,7 +605,7 @@ void PrintUsage(char** argv) {
       " -q|--query-file FILE                       Read and execute an SQL "
       "query from a file.\n"
       " -i|--interactive                           Starts interactive mode "
-      "even after a query file is specified with -q.\n"
+      "even after a query file is specified with -q or --run-metrics.\n"
       " -e|--export FILE                           Export the trace into a "
       "SQLite database.\n"
       " --run-metrics x,y,z                        Runs a comma separated list "
@@ -576,7 +613,9 @@ void PrintUsage(char** argv) {
       " --metric-files FILE,[FILE]                 Registers the given files "
       "as metrics with the filename becoming the metric name.\n"
       " --metric-proto-files FILE,[FILE]           Reads the given files to "
-      "generate the metrics proto descriptor.\n",
+      "generate the metrics proto descriptor.\n"
+      " --metric-textproto                         Ouputs the result of"
+      "--run-metrics as a textual proto rather than as serialized bytes.",
       argv[0]);
 }
 
@@ -585,6 +624,7 @@ int TraceProcessorMain(int argc, char** argv) {
     OPT_RUN_METRICS = 1000,
     OPT_METRIC_FILES,
     OPT_METRIC_PROTO_FILES,
+    OPT_METRICS_TEXTPROTO,
   };
 
   static const struct option long_options[] = {
@@ -599,6 +639,7 @@ int TraceProcessorMain(int argc, char** argv) {
       {"metric-files", required_argument, nullptr, OPT_METRIC_FILES},
       {"metric-proto-files", required_argument, nullptr,
        OPT_METRIC_PROTO_FILES},
+      {"metric-textproto", no_argument, nullptr, OPT_METRICS_TEXTPROTO},
       {nullptr, 0, nullptr, 0}};
 
   std::string perf_file_path;
@@ -608,6 +649,7 @@ int TraceProcessorMain(int argc, char** argv) {
   std::string metric_files;
   std::string metric_proto_files;
   bool explicit_interactive = false;
+  bool metrics_textproto = false;
   int option_index = 0;
   for (;;) {
     int option =
@@ -658,6 +700,11 @@ int TraceProcessorMain(int argc, char** argv) {
 
     if (option == OPT_METRIC_PROTO_FILES) {
       metric_proto_files = optarg;
+      continue;
+    }
+
+    if (option == OPT_METRICS_TEXTPROTO) {
+      metrics_textproto = true;
       continue;
     }
 
@@ -781,8 +828,6 @@ int TraceProcessorMain(int argc, char** argv) {
     return 1;
   }
 
-  // First, see if we have some metrics to run. If we do, just run them and
-  // return.
   if (!metric_names.empty()) {
     std::vector<std::string> metrics;
     for (base::StringSplitter ss(metric_names, ','); ss.Next();) {
@@ -794,34 +839,32 @@ int TraceProcessorMain(int argc, char** argv) {
       metric_proto_file_vector.emplace_back(ss.cur_token());
     }
 
-    int ret = RunMetrics(std::move(metrics), metric_proto_file_vector);
-    if (!ret) {
-      auto t_query = base::GetWallTimeNs() - t_run_start;
-      ret = MaybePrintPerfFile(perf_file_path, t_load, t_query);
+    int ret = RunMetrics(std::move(metrics), metric_proto_file_vector,
+                         metrics_textproto);
+    if (ret)
+      return ret;
+  } else {
+    // If we were given a query file, load contents
+    std::vector<std::string> queries;
+    if (!query_file_path.empty()) {
+      base::ScopedFstream file(fopen(query_file_path.c_str(), "r"));
+      if (!file) {
+        PERFETTO_ELOG("Could not open query file (path: %s)",
+                      query_file_path.c_str());
+        return 1;
+      }
+      if (!LoadQueries(file.get(), &queries)) {
+        return 1;
+      }
     }
-    return ret;
-  }
 
-  // If we were given a query file, load contents
-  std::vector<std::string> queries;
-  if (!query_file_path.empty()) {
-    base::ScopedFstream file(fopen(query_file_path.c_str(), "r"));
-    if (!file) {
-      PERFETTO_ELOG("Could not open query file (path: %s)",
-                    query_file_path.c_str());
+    if (!RunQueryAndPrintResult(queries, stdout)) {
       return 1;
     }
-    if (!LoadQueries(file.get(), &queries)) {
-      return 1;
+
+    if (!sqlite_file_path.empty()) {
+      return ExportTraceToDatabase(sqlite_file_path);
     }
-  }
-
-  if (!RunQueryAndPrintResult(queries, stdout)) {
-    return 1;
-  }
-
-  if (!sqlite_file_path.empty()) {
-    return ExportTraceToDatabase(sqlite_file_path);
   }
 
   if (!launch_shell) {
