@@ -196,6 +196,7 @@ if (current_toolchain == host_toolchain) {
     deps = [
       ":lib",
       "../../gn:default_deps",
+      "../../gn:protobuf_full_deps",
       "../base",
     ]
     if (perfetto_build_standalone) {
@@ -207,6 +208,7 @@ if (current_toolchain == host_toolchain) {
     sources = [
       "trace_processor_shell.cc",
     ]
+    testonly = true  # We need this for proto full.
   }
 }
 
@@ -222,6 +224,7 @@ copy("trace_processor_shell") {
   outputs = [
     "${root_out_dir}/trace_processor_shell",
   ]
+  testonly = true  # We need this for proto full.
 }
 
 source_set("unittests") {
