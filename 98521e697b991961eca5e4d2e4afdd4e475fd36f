@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9502014_4956c3ea",
+        "filename": "src/trace_processor/metrics/descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-17T09:05:57Z",
+      "side": 1,
+      "message": "Is this defined anywhere?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "98521e697b991961eca5e4d2e4afdd4e475fd36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aec93e7_e5da0ba4",
+        "filename": "src/trace_processor/metrics/metrics.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-17T09:05:57Z",
+      "side": 1,
+      "message": "from reading this it\u0027s not obvious what the difference between these two is or why they are both needed (isn\u0027t name always a transformation on run_metric_name)?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "98521e697b991961eca5e4d2e4afdd4e475fd36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6418e2fb_19c96c4b",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-17T09:05:57Z",
+      "side": 1,
+      "message": "Do we need this mapping or are we planning to rely on convention?",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 456,
+        "endChar": 37
+      },
+      "revId": "98521e697b991961eca5e4d2e4afdd4e475fd36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f46db460_4dc481d9",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-17T09:05:57Z",
+      "side": 1,
+      "message": "rename to something like metric_definition_files?",
+      "range": {
+        "startLine": 261,
+        "startChar": 61,
+        "endLine": 261,
+        "endChar": 73
+      },
+      "revId": "98521e697b991961eca5e4d2e4afdd4e475fd36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cca6f4ee_391aea62",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-17T09:05:57Z",
+      "side": 1,
+      "message": "The builtin mandates .sql, here everything is optional. Is this intended?",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 30
+      },
+      "revId": "98521e697b991961eca5e4d2e4afdd4e475fd36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
