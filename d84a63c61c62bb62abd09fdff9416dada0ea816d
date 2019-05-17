@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "d713404b_0b1ae8da",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-17T10:23:01Z",
+      "side": 1,
+      "message": "Mm, yeah, true :D",
+      "parentUuid": "509212ce_077301ba",
+      "range": {
+        "startLine": 75,
+        "startChar": 38,
+        "endLine": 75,
+        "endChar": 72
+      },
+      "revId": "d84a63c61c62bb62abd09fdff9416dada0ea816d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9c5d3e9_b1e776e1",
         "filename": "include/perfetto/public/README.md",
         "patchSetId": 2
@@ -281,6 +305,30 @@
       "revId": "d84a63c61c62bb62abd09fdff9416dada0ea816d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94b47b56_76050c25",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-17T10:23:01Z",
+      "side": 1,
+      "message": "Yeah, being in the internal namespace solves the main problem at least. I think let\u0027s keep it as is and rename later if we find things confusing -- no-one outside Perfetto will depend on this so renaming should be easy.",
+      "parentUuid": "74fdae5c_5bf8d54b",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "d84a63c61c62bb62abd09fdff9416dada0ea816d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -727,6 +775,30 @@
       "revId": "d84a63c61c62bb62abd09fdff9416dada0ea816d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50980137_4bf2019d",
+        "filename": "include/perfetto/public/tracing_backend.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-17T10:23:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b52aec42_9d30c1ff",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "d84a63c61c62bb62abd09fdff9416dada0ea816d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
