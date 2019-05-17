@@ -424,9 +424,6 @@ message ChromeBenchmarkMetadata {
 
   // Index of the story run (>0 if the same story was run several times).
   optional int32 story_run_index = 8;
-
-  // Whether this run failed.
-  optional bool had_failures = 9;
 }
 
 // End of protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto
