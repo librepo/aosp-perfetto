@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3dc1126_5ca5f25b",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-17T11:44:03Z",
+      "side": 1,
+      "message": "The comments look out of place in latest revision.\n\nAlso, this now seems timing-dependent. Would this work instead:\n1) Start infinite session A\n2) Start infinite session B\n3) DisableTracing on A\n4) Wait forTracingDisabled on B\n\n+ a comment to clarify that the point of the test is that the session B got terminated immediately (otherwise it\u0027s not clear what the test is doing).",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 36
+      },
+      "revId": "df80d84e5ff09bcec63606b8e693a1795931ea24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
