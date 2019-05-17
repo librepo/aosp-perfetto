@@ -115,6 +115,14 @@ cc_proto_library(
     ],
 )
 
+# GN target: //protos/perfetto/config:lite_gen
+transitive_descriptor_set(
+    name = "config_descriptor",
+    deps = [
+        ":config",
+    ],
+)
+
 # GN target: //protos/perfetto/config:merged_config_gen
 proto_library(
     name = "config_merged_config_gen",
@@ -177,6 +185,7 @@ proto_library(
     name = "metrics",
     srcs = [
         "perfetto/metrics/metrics.proto",
+        "perfetto/metrics/metrics_registry.proto",
     ],
     has_services = 1,
     cc_api_version = 2,
@@ -245,11 +254,20 @@ cc_proto_library(
     ],
 )
 
+# GN target: //protos/perfetto/metrics:lite_gen
+transitive_descriptor_set(
+    name = "metrics_descriptor",
+    deps = [
+        ":metrics",
+    ],
+)
+
 # GN target: //protos/perfetto/metrics:zero_gen
 proto_library(
     name = "metrics_zero",
     srcs = [
         "perfetto/metrics/metrics.proto",
+        "perfetto/metrics/metrics_registry.proto",
     ],
     deps = [
         "//third_party/perfetto/protos:metrics_android_zero",
@@ -433,6 +451,14 @@ pbzero_cc_proto_library(
     ],
 )
 
+# GN target: //protos/perfetto/trace:lite_gen
+transitive_descriptor_set(
+    name = "trace_descriptor",
+    deps = [
+        ":trace",
+    ],
+)
+
 # GN target: //protos/perfetto/trace/filesystem:lite_gen
 proto_library(
     name = "trace_filesystem",
@@ -529,6 +555,14 @@ cc_proto_library(
     ],
     deps = [
         "//third_party/perfetto/protos:trace_ftrace",
+    ],
+)
+
+# GN target: //protos/perfetto/trace/ftrace:lite_gen
+transitive_descriptor_set(
+    name = "trace_ftrace_descriptor",
+    deps = [
+        ":trace_ftrace",
     ],
 )
 

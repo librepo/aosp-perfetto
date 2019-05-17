@@ -290,7 +290,8 @@ class Target(object):
   def __init__(self, type, name, gn_name=None):
     assert type in ('cc_binary', 'cc_library', 'cc_proto_library',
                     'proto_library', 'filegroup', 'alias',
-                    'pbzero_cc_proto_library', 'genrule', )
+                    'pbzero_cc_proto_library', 'genrule',
+                    'transitive_descriptor_set', )
     self.type = type
     self.name = name
     self.srcs = set()
@@ -496,6 +497,8 @@ class BuildGenerator(object):
                   (dep_name, dep_desc['type']))
 
   def create_merged_sql_metrics_target(self, gn_target_name):
+    metrics_desc_target = '//third_party/perfetto/protos:metrics_descriptor'
+
     target_desc = self.desc[gn_target_name]
     gn_target_name_no_toolchain = label_without_toolchain(gn_target_name)
     target = Target(
@@ -507,7 +510,12 @@ class BuildGenerator(object):
       Label(src[src.index('gen/') + len('gen/'):])
       for src in target_desc.get('outputs', [])
     )
-    target.cmd = '$(location gen_merged_sql_metrics_py) --cpp_out=$@ $(SRCS)'
+    target.cmd = ' '.join([
+    '$(location gen_merged_sql_metrics_py)',
+      '--metrics-descriptor=$(location {})'.format(metrics_desc_target),
+      '--cpp_out=$@',
+      '$(SRCS)',
+    ])
     target.tools.update([
       'gen_merged_sql_metrics_py',
     ])
@@ -516,6 +524,14 @@ class BuildGenerator(object):
       for src in target_desc.get('inputs', [])
       if src not in self.action_generated_files
     )
+
+    # Ensure that the any dependencies are built.
+    for dep_name in self.resolve_dependencies(gn_target_name):
+      self.apply_module_dependency(target, dep_name)
+
+    # Then replace the deps with a single dep on the metrics descriptor.
+    target.deps = set([metrics_desc_target])
+
     self.build.add_target(target)
     return target
 
@@ -579,6 +595,15 @@ class BuildGenerator(object):
       cc_target.deps.add(
           Label("//third_party/perfetto/protos:" + proto_target.name))
       self.proto_build.add_target(cc_target)
+
+    if any(['descriptor_set_out' in x for x in args]):
+      descriptor_target = Target(
+        'transitive_descriptor_set',
+        proto_target.name + '_descriptor',
+        gn_name=gn_target_name_no_toolchain
+      )
+      descriptor_target.deps.update([':' + proto_target.name])
+      self.proto_build.add_target(descriptor_target)
 
     return (proto_target, cc_target)
 

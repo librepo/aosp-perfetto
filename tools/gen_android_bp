@@ -496,6 +496,15 @@ def make_genrules_for_action(blueprint, desc, target_name):
         plugin_args = args.plugin_out.split(':')[0]
         cmd += ['--plugin_out=%s:%s' % (plugin_args, cpp_out_dir)]
 
+    if args.descriptor_set_out:
+        out_path = args.descriptor_set_out.replace("gen/", "")
+        out = "$(genDir)/" + args.descriptor_set_out.replace("gen/", "")
+        cmd += ['--descriptor_set_out={}'.format(out)]
+        source_module.out.extend(['{}/{}'.format(tree_path, out_path)])
+
+    if args.include_imports:
+        cmd += ['--include_imports']
+
     cmd += ['$(in)']
     source_module.cmd = ' '.join(cmd)
     header_module.cmd = source_module.cmd
@@ -513,6 +522,7 @@ def make_genrules_for_action(blueprint, desc, target_name):
     return source_module, header_module
 
 def create_merged_sql_metrics_target(blueprint, desc, gn_target_name):
+    metrics_desc_file = '$(genDir)/protos/perfetto/metrics/metrics.descriptor'
     target_desc = desc[gn_target_name]
     module = Module(
         'genrule',
@@ -524,9 +534,10 @@ def create_merged_sql_metrics_target(blueprint, desc, gn_target_name):
     module.cmd = ' '.join([
         '$(location tools/gen_merged_sql_metrics.py)',
         '--cpp_out=$(out)',
+        '--metrics-descriptor={}'.format(metrics_desc_file),
         '$(in)',
     ])
-    module.out = set(
+    module.out.extend(
         src[src.index('gen/') + len('gen/'):]
         for src in target_desc.get('outputs', [])
     )
@@ -534,6 +545,17 @@ def create_merged_sql_metrics_target(blueprint, desc, gn_target_name):
       label_to_path(src)
       for src in target_desc.get('inputs', [])
     )
+
+    for dep in resolve_dependencies(desc, gn_target_name):
+      # We use a fake module so that we don't pollute the metrics module with
+      # dependencies on protos.
+      fake_module = Module('genrule', 'fake_module')
+      apply_module_dependency(blueprint, desc, fake_module, dep)
+
+    module.required.extend([
+      'perfetto_protos_perfetto_metrics_lite_gen'
+    ])
+
     blueprint.add_module(module)
     return module
 

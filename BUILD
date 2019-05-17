@@ -24,19 +24,17 @@ exports_files(["LICENSE"])
 genrule(
     name = "gen_merged_sql_metrics",
     srcs = [
-        "src/trace_processor/metrics/android/android_mem.sql",
-        "src/trace_processor/metrics/android/android_mem_lmk.sql",
-        "src/trace_processor/metrics/android/android_mem_proc_counters.sql",
-        "src/trace_processor/metrics/android/android_startup.sql",
-        "src/trace_processor/metrics/android/android_startup_launches.sql",
-        "src/trace_processor/metrics/android/android_task_state.sql",
+        "src/trace_processor/metrics/metric_registry.textproto",
     ],
     outs = [
         "src/trace_processor/metrics/sql_metrics.h",
     ],
-    cmd = "$(location gen_merged_sql_metrics_py) --cpp_out=$@ $(SRCS)",
+    cmd = "$(location gen_merged_sql_metrics_py) --metrics-descriptor=$(location //third_party/perfetto/protos:metrics_descriptor) --cpp_out=$@ $(SRCS)",
     tools = [
         "gen_merged_sql_metrics_py",
+    ],
+    deps = [
+        "//third_party/perfetto/protos:metrics_descriptor",
     ],
 )
 
