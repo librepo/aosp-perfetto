@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebab2a59_a19ac46e",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-17T10:27:39Z",
+      "side": 1,
+      "message": "nit: SerializeAsArray\notherwise I think you end up doing three copies",
+      "range": {
+        "startLine": 229,
+        "startChar": 28,
+        "endLine": 229,
+        "endChar": 45
+      },
+      "revId": "a225adb85cc1db18572a4c9340f22ecc1826a90a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
