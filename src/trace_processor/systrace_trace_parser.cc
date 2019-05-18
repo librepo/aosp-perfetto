@@ -18,7 +18,6 @@
 
 #include "perfetto/base/string_splitter.h"
 #include "perfetto/base/string_utils.h"
-#include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/slice_tracker.h"
