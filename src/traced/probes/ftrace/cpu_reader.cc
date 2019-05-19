@@ -454,14 +454,15 @@ size_t CpuReader::ParsePage(const uint8_t* ptr,
   if (end > end_of_page)
     return 0;
 
-  uint64_t timestamp = page_header->timestamp;
+  bundle->set_timestamp(page_header->timestamp);
+  uint64_t delta = 0;
 
   while (ptr < end) {
     EventHeader event_header;
     if (!ReadAndAdvance(&ptr, end, &event_header))
       return 0;
 
-    timestamp += event_header.time_delta;
+    delta += event_header.time_delta;
 
     switch (event_header.type_or_length) {
       case kTypePadding: {
@@ -483,7 +484,7 @@ size_t CpuReader::ParsePage(const uint8_t* ptr,
         if (!ReadAndAdvance<uint32_t>(&ptr, end, &time_delta_ext))
           return 0;
         // See https://goo.gl/CFBu5x
-        timestamp += (static_cast<uint64_t>(time_delta_ext)) << 27;
+        delta += (static_cast<uint64_t>(time_delta_ext)) << 27;
         break;
       }
       case kTypeTimeStamp: {
@@ -524,13 +525,14 @@ size_t CpuReader::ParsePage(const uint8_t* ptr,
           return 0;
         if (filter->IsEventEnabled(ftrace_event_id)) {
           protos::pbzero::FtraceEvent* event = bundle->add_event();
-          event->set_timestamp(timestamp);
+          event->set_timestamp(delta);
           if (!ParseEvent(ftrace_event_id, start, next, table, event, metadata))
             return 0;
         }
 
         // Jump to next event.
         ptr = next;
+        delta = 0;
       }
     }
   }

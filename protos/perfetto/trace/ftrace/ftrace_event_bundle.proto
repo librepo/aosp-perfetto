@@ -29,4 +29,5 @@ message FtraceEventBundle {
   // no overwriting occurred, a number larger than zero if some overwriting
   // occurred.
   optional uint32 overwrite_count = 3;
+  optional uint64 timestamp = 4;
 }
