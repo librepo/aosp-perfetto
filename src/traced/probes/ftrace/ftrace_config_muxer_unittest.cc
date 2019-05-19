@@ -35,6 +35,7 @@ using testing::NiceMock;
 using testing::Not;
 using testing::Return;
 using testing::UnorderedElementsAre;
+using protozero::proto_utils::ProtoSchemaType;
 
 namespace perfetto {
 namespace {
@@ -107,6 +108,70 @@ class FtraceConfigMuxerTest : public ::testing::Test {
       event.name = "sched_switch";
       event.group = "sched";
       event.ftrace_event_id = 1;
+      event.proto_field_id = 4;
+      {
+        Field f(8 /*offset*/, 16 /*size*/);
+        f.ftrace_name = "prev_comm";
+        f.ftrace_type = kFtraceFixedCString;
+        f.proto_field_id = 1;
+        f.proto_field_type = ProtoSchemaType::kString;
+        f.strategy = kFixedCStringToString;
+        event.fields.push_back(f);
+      }
+      {
+        Field f(24 /*offset*/, 4 /*size*/);
+        f.ftrace_name = "prev_pid";
+        f.ftrace_type = kFtracePid32;
+        f.proto_field_id = 2;
+        f.proto_field_type = ProtoSchemaType::kInt32;
+        f.strategy = kInt32ToInt32;
+        event.fields.push_back(f);
+      }
+      {
+        Field f(28 /*offset*/, 4 /*size*/);
+        f.ftrace_name = "prev_prio";
+        f.ftrace_type = kFtraceInt32;
+        f.proto_field_id = 3;
+        f.proto_field_type = ProtoSchemaType::kInt32;
+        f.strategy = kInt32ToInt32;
+        event.fields.push_back(f);
+      }
+      {
+        Field f(32 /*offset*/, 8 /*size*/);
+        f.ftrace_name = "prev_state";
+        f.ftrace_type = kFtraceInt64;
+        f.proto_field_id = 4;
+        f.proto_field_type = ProtoSchemaType::kInt64;
+        f.strategy = kInt64ToInt64;
+        event.fields.push_back(f);
+      }
+      {
+        Field f(40 /*offset*/, 16 /*size*/);
+        f.ftrace_name = "next_comm";
+        f.ftrace_type = kFtraceFixedCString;
+        f.proto_field_id = 5;
+        f.proto_field_type = ProtoSchemaType::kString;
+        f.strategy = kFixedCStringToString;
+        event.fields.push_back(f);
+      }
+      {
+        Field f(54 /*offset*/, 4 /*size*/);
+        f.ftrace_name = "next_pid";
+        f.ftrace_type = kFtracePid32;
+        f.proto_field_id = 6;
+        f.proto_field_type = ProtoSchemaType::kInt32;
+        f.strategy = kInt32ToInt32;
+        event.fields.push_back(f);
+      }
+      {
+        Field f(60 /*offset*/, 4 /*size*/);
+        f.ftrace_name = "next_prio";
+        f.ftrace_type = kFtraceInt32;
+        f.proto_field_id = 7;
+        f.proto_field_type = ProtoSchemaType::kInt32;
+        f.strategy = kInt32ToInt32;
+        event.fields.push_back(f);
+      }
       events.push_back(event);
     }
 
@@ -508,6 +573,31 @@ TEST_F(FtraceConfigMuxerTest, GetFtraceEvents) {
 
   EXPECT_THAT(events, Contains(GroupAndName("sched", "sched_switch")));
   EXPECT_THAT(events, Not(Contains(GroupAndName("ftrace", "print"))));
+}
+
+TEST_F(FtraceConfigMuxerTest, FieldFilter) {
+  NiceMock<MockFtraceProcfs> ftrace;
+  FtraceConfigMuxer model(&ftrace, table_.get());
+
+  FtraceConfig config = CreateFtraceConfig({"sched/sched_switch"});
+  auto options = config.add_ftrace_event_options();
+  options->set_event_id(4);            // SchedSwitchFtraceEvent
+  *options->add_enabled_fields() = 4;  // prev_state
+  *options->add_enabled_fields() = 5;  // next_comm
+  *options->add_enabled_fields() = 6;  // next_pid
+
+  FtraceConfigId id = model.SetupConfig(config);
+
+  const EventFilter* filter = model.GetEventFilter(id);
+  const size_t sched_switch_ftrace_id = 1;
+  ASSERT_TRUE(filter);
+  EXPECT_TRUE(filter->IsEventEnabled(sched_switch_ftrace_id));
+  EXPECT_FALSE(filter->IsFieldEnabled(sched_switch_ftrace_id, 0));
+  EXPECT_FALSE(filter->IsFieldEnabled(sched_switch_ftrace_id, 1));
+  EXPECT_FALSE(filter->IsFieldEnabled(sched_switch_ftrace_id, 2));
+  EXPECT_TRUE(filter->IsFieldEnabled(sched_switch_ftrace_id, 3));
+  EXPECT_TRUE(filter->IsFieldEnabled(sched_switch_ftrace_id, 4));
+  EXPECT_TRUE(filter->IsFieldEnabled(sched_switch_ftrace_id, 5));
 }
 
 TEST_F(FtraceConfigMuxerTest, GetFtraceEventsAtrace) {

@@ -313,8 +313,11 @@ static void BM_ParsePageFullOfSchedSwitch(benchmark::State& state) {
   auto page = PageFromXxd(test_case->data);
 
   EventFilter filter;
-  filter.AddEnabledEvent(
-      table->EventToFtraceId(GroupAndName("sched", "sched_switch")));
+  const auto id = table->EventToFtraceId(GroupAndName("sched", "sched_switch"));
+  filter.AddEnabledEvent(id);
+  filter.DisableAllFields(id);
+  filter.EnableField(id, /*prev_state*/ 4);
+  filter.EnableField(id, /*next_pid*/ 6);
 
   FtraceMetadata metadata{};
   while (state.KeepRunning()) {
