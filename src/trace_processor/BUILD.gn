@@ -49,6 +49,9 @@ source_set("lib") {
     "args_table.h",
     "args_tracker.cc",
     "args_tracker.h",
+    "chrome_metadata.h",
+    "chrome_metadata_table.cc",
+    "chrome_metadata_table.h",
     "chunked_trace_reader.h",
     "clock_tracker.cc",
     "clock_tracker.h",
@@ -229,6 +232,7 @@ source_set("unittests") {
   testonly = true
   sources = [
     "args_table_unittest.cc",
+    "chrome_metadata_table_unittest.cc",
     "clock_tracker_unittest.cc",
     "event_tracker_unittest.cc",
     "filtered_row_index_unittest.cc",

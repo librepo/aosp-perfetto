@@ -3227,6 +3227,7 @@ cc_binary_host {
     "src/trace_processor/android_logs_table.cc",
     "src/trace_processor/args_table.cc",
     "src/trace_processor/args_tracker.cc",
+    "src/trace_processor/chrome_metadata_table.cc",
     "src/trace_processor/clock_tracker.cc",
     "src/trace_processor/counter_definitions_table.cc",
     "src/trace_processor/counter_values_table.cc",
