@@ -66,6 +66,7 @@ default_targets = [
   '//protos/perfetto/config:merged_config_gen',
   '//protos/perfetto/trace:merged_trace_gen',
   '//protos/perfetto/trace_processor:lite_gen',
+  '//protos/perfetto/metrics:lite_gen',
   '//protos/perfetto/metrics:lite_gen'
 ]
 
@@ -467,11 +468,9 @@ class BuildGenerator(object):
     elif dep_desc['type'] == 'action':
       args = dep_desc['args']
       if "gen_merged_sql_metrics" in dep_name:
-        dep_target = self.create_merged_sql_metrics_target(dep_name)
-        target.deps.add(Label("//third_party/perfetto:" + dep_target.name))
-
+        target.deps.add(Label("//third_party/perfetto:gen_merged_sql_metrics"))
         if target.type == 'cc_library' or target.type == 'cc_binary':
-          target.srcs.update(dep_target.outs)
+          target.srcs.add(Label("src/trace_processor/metrics/sql_metrics.h"))
       elif args[0].endswith('/protoc'):
         (proto_target, cc_target) = self.create_proto_target(dep_name)
         if target.type == 'proto_library':
@@ -496,30 +495,6 @@ class BuildGenerator(object):
     else:
       raise Error('Unknown target name %s with type: %s' %
                   (dep_name, dep_desc['type']))
-
-  def create_merged_sql_metrics_target(self, gn_target_name):
-    target_desc = self.desc[gn_target_name]
-    gn_target_name_no_toolchain = label_without_toolchain(gn_target_name)
-    target = Target(
-      'genrule',
-      'gen_merged_sql_metrics',
-      gn_name=gn_target_name_no_toolchain,
-    )
-    target.outs.update(
-      Label(src[src.index('gen/') + len('gen/'):])
-      for src in target_desc.get('outputs', [])
-    )
-    target.cmd = '$(location gen_merged_sql_metrics_py) --cpp_out=$@ $(SRCS)'
-    target.tools.update([
-      'gen_merged_sql_metrics_py',
-    ])
-    target.srcs.update(
-      Label(label_to_path(src))
-      for src in target_desc.get('inputs', [])
-      if src not in self.action_generated_files
-    )
-    self.build.add_target(target)
-    return target
 
   def create_proto_target(self, gn_target_name):
     target_desc = self.desc[gn_target_name]
