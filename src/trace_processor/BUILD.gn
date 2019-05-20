@@ -223,6 +223,14 @@ copy("trace_processor_shell") {
   outputs = [
     "${root_out_dir}/trace_processor_shell",
   ]
+
+  # Build the descriptors as the diff testing framework depends on this.
+  if (perfetto_build_standalone) {
+    deps += [
+      "../../protos/perfetto/metrics:descriptor",
+      "../../protos/perfetto/trace:descriptor",
+    ]
+  }
 }
 
 source_set("unittests") {
