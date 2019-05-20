@@ -219,7 +219,7 @@ void FtraceController::OnCpuReaderFlush(size_t cpu,
 
 void FtraceController::DrainCPUs(int generation) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  PERFETTO_METATRACE("DrainCPUs()", base::MetaTrace::kMainThreadCpu);
+  PERFETTO_METATRACE("DrainCPUs()", base::kMetatraceMainThreadCpu);
 
   if (generation != generation_)
     return;
@@ -278,7 +278,7 @@ void FtraceController::DrainCPUs(int generation) {
 }
 
 void FtraceController::UnblockReaders() {
-  PERFETTO_METATRACE("UnblockReaders()", base::MetaTrace::kMainThreadCpu);
+  PERFETTO_METATRACE("UnblockReaders()", base::kMetatraceMainThreadCpu);
 
   // If a flush or a quit is pending, do nothing.
   std::unique_lock<std::mutex> lock(thread_sync_.mutex);

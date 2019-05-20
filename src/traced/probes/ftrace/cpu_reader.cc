@@ -400,7 +400,7 @@ void CpuReader::RunWorkerThread(size_t cpu,
 void CpuReader::Drain(const std::set<FtraceDataSource*>& data_sources) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_METATRACE("Drain(" + std::to_string(cpu_) + ")",
-                     base::MetaTrace::kMainThreadCpu);
+                     base::kMetatraceMainThreadCpu);
 
   auto page_blocks = pool_.BeginRead();
   for (const auto& page_block : page_blocks) {
