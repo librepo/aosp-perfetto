@@ -177,6 +177,7 @@ proto_library(
     name = "metrics",
     srcs = [
         "perfetto/metrics/metrics.proto",
+        "perfetto/metrics/metrics_registry.proto",
     ],
     has_services = 1,
     cc_api_version = 2,
@@ -258,6 +259,7 @@ proto_library(
     name = "metrics_descriptor_proto",
     srcs = [
         "perfetto/metrics/metrics.proto",
+        "perfetto/metrics/metrics_registry.proto",
     ],
 )
 
@@ -266,6 +268,7 @@ proto_library(
     name = "metrics_zero",
     srcs = [
         "perfetto/metrics/metrics.proto",
+        "perfetto/metrics/metrics_registry.proto",
     ],
     deps = [
         "//third_party/perfetto/protos:metrics_android_zero",
