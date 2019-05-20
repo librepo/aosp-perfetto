@@ -17,7 +17,10 @@ import("../../../gn/proto_library.gni")
 import("../../../gn/protozero_library.gni")
 import("../../../gn/proto_descriptor.gni")
 
-common_sources = [ "metrics.proto" ]
+common_sources = [
+  "metrics.proto",
+  "metrics_registry.proto",
+]
 
 proto_library("lite") {
   deps = [
@@ -39,7 +42,7 @@ protozero_library("zero") {
   generator_plugin_options = "wrapper_namespace=pbzero"
 }
 
-if (perfetto_build_standalone) {
+if (perfetto_build_standalone || perfetto_build_with_android) {
   proto_descriptor("descriptor") {
     proto_in_dir = "$perfetto_root_path/protos"
     proto_out_dir = "$perfetto_root_path/protos"
