@@ -1,0 +1,10 @@
+Verified+1: kokoro <noreply+kokoro@google.com>
+Verified+1: Evgenii Stepanov <eugenis@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Code-Review+2: Florian Mayer <fmayer@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Evgenii Stepanov <eugenis@google.com>
+Submitted-at: Mon, 20 May 2019 16:33:33 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/964700
+Project: platform/external/perfetto
+Branch: refs/heads/master
