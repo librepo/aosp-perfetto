@@ -69,6 +69,9 @@ template("proto_library") {
   cc_out_dir = "$root_gen_dir/" + proto_out_dir
   rel_cc_out_dir = rebase_path(cc_out_dir, root_build_dir)
 
+  # Prevent unused errors.
+  assert(rel_cc_out_dir != "")
+
   protos = rebase_path(proto_sources, proto_in_dir)
   protogens = []
 
