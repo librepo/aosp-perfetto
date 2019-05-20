@@ -191,6 +191,22 @@ void CreateBuiltinViews(sqlite3* db) {
   }
 }
 
+void RegisterRunMetricFn(
+    TraceProcessorImpl* tp,
+    sqlite3* db,
+    std::vector<metrics::SqlMetric>* registered_sql_metrics) {
+  std::unique_ptr<metrics::RunMetricContext> ctx(
+      new metrics::RunMetricContext());
+  ctx->tp = tp;
+  ctx->metrics = registered_sql_metrics;
+  auto ret = sqlite3_create_function_v2(
+      db, "RUN_METRIC", -1, SQLITE_UTF8, ctx.release(), metrics::RunMetric,
+      nullptr, nullptr,
+      [](void* ptr) { delete static_cast<metrics::RunMetricContext*>(ptr); });
+  if (ret)
+    PERFETTO_ELOG("Error initializing RUN_METRIC");
+}
+
 // Exporting traces in legacy JSON format is only supported
 // in the standalone build so far.
 #if PERFETTO_BUILDFLAG(PERFETTO_STANDALONE_BUILD)
@@ -255,6 +271,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) : cfg_(cfg) {
   InitializeSqlite(db);
   CreateBuiltinTables(db);
   CreateBuiltinViews(db);
+  RegisterRunMetricFn(this, db, &registered_sql_metrics_);
   db_.reset(std::move(db));
 
   context_.storage.reset(new TraceStorage());
@@ -269,6 +286,9 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) : cfg_(cfg) {
 #if PERFETTO_BUILDFLAG(PERFETTO_STANDALONE_BUILD)
   CreateJsonExportFunction(this->context_.storage.get(), db);
 #endif
+
+  RegisterBuiltinMetrics();
+  ExtendMetricsProto(kMetricsDescriptor.data(), kMetricsDescriptor.size());
 
   ArgsTable::RegisterTable(*db_, context_.storage.get());
   ProcessTable::RegisterTable(*db_, context_.storage.get());
@@ -396,57 +416,47 @@ void TraceProcessorImpl::InterruptQuery() {
   sqlite3_interrupt(db_.get());
 }
 
-util::Status TraceProcessorImpl::ComputeMetric(
-    const std::vector<std::string>& metric_names,
-    std::vector<uint8_t>* metrics_proto) {
-  std::vector<SqlMetric> metrics;
-  for (const auto& file_to_sql : metrics::sql_metrics::kFileToSql) {
-    std::string filename(file_to_sql.filename);
-    auto sql_idx = filename.rfind(".sql");
-    if (sql_idx == std::string::npos)
-      return util::ErrStatus("Missing .sql extension for metric file %s",
-                             filename.c_str());
-    auto no_ext_name = filename.substr(0, sql_idx);
-
-    SqlMetric metric;
-    metric.run_metric_name = filename;
-    metric.output_table_name = no_ext_name + "_output";
-    metric.sql = file_to_sql.sql;
-
-    auto it = std::find(metric_names.begin(), metric_names.end(), no_ext_name);
-    if (it != metric_names.end())
-      metric.proto_field_name = no_ext_name;
-
-    metrics.emplace_back(metric);
+util::Status TraceProcessorImpl::RegisterMetric(
+    const std::string& name,
+    const std::string& run_metric_name,
+    const std::string& output_table_name,
+    const std::string& sql) {
+  // If a metric with the given name already exists, override its values with
+  // the ones provided.
+  auto fn = [&name](const metrics::SqlMetric& metric) {
+    return name == metric.name;
+  };
+  auto it = std::find_if(registered_sql_metrics_.begin(),
+                         registered_sql_metrics_.end(), fn);
+  metrics::SqlMetric* metric = nullptr;
+  if (it == registered_sql_metrics_.end()) {
+    registered_sql_metrics_.emplace_back();
+    metric = &registered_sql_metrics_.back();
+  } else {
+    metric = &(*it);
   }
-  return ComputeMetric(metrics, kMetricsDescriptor.data(),
-                       kMetricsDescriptor.size(),
-                       ".perfetto.protos.TraceMetrics", metrics_proto);
+  metric->name = name;
+  metric->run_metric_name = run_metric_name;
+  metric->output_table_name = output_table_name;
+  metric->sql = sql;
+  return util::OkStatus();
 }
 
-util::Status TraceProcessorImpl::ComputeMetric(
-    const std::vector<SqlMetric>& metrics,
-    const uint8_t* file_descriptor_set_proto,
-    size_t file_descriptor_set_proto_size,
-    const std::string& metrics_proto_name,
+util::Status TraceProcessorImpl::ExtendMetricsProto(const uint8_t* proto_bytes,
+                                                    size_t proto_bytes_size) {
+  metrics_pool_.AddFromFileDescriptorSet(proto_bytes, proto_bytes_size);
+  return util::OkStatus();
+}
+
+util::Status TraceProcessorImpl::ComputeMetrics(
+    const std::vector<std::string>& metric_names,
     std::vector<uint8_t>* metrics_proto) {
-  {
-    std::unique_ptr<metrics::RunMetricContext> ctx(
-        new metrics::RunMetricContext());
-    ctx->tp = this;
-    ctx->metrics = metrics;
-    auto ret = sqlite3_create_function_v2(
-        *db_, "RUN_METRIC", -1, SQLITE_UTF8, ctx.release(), metrics::RunMetric,
-        nullptr, nullptr,
-        [](void* ptr) { delete static_cast<metrics::RunMetricContext*>(ptr); });
-    if (ret)
-      return util::ErrStatus("Error initializing RUN_METRIC");
+  std::unordered_map<std::string, std::string> name_to_proto_field;
+  for (const auto& name : metric_names) {
+    name_to_proto_field[name] = name;
   }
 
-  metrics::DescriptorPool pool;
-  pool.AddFromFileDescriptorSet(file_descriptor_set_proto,
-                                file_descriptor_set_proto_size);
-  for (const auto& desc : pool.descriptors()) {
+  for (const auto& desc : metrics_pool_.descriptors()) {
     // Convert the full name (e.g. .perfetto.protos.TraceMetrics.SubMetric)
     // into a function name of the form (TraceMetrics_SubMetric).
     auto fn_name = desc.full_name().substr(desc.package_name().size() + 1);
@@ -455,7 +465,7 @@ util::Status TraceProcessorImpl::ComputeMetric(
     std::unique_ptr<metrics::BuildProtoContext> ctx(
         new metrics::BuildProtoContext());
     ctx->tp = this;
-    ctx->pool = &pool;
+    ctx->pool = &metrics_pool_;
     ctx->desc = &desc;
 
     auto ret = sqlite3_create_function_v2(
@@ -467,12 +477,30 @@ util::Status TraceProcessorImpl::ComputeMetric(
       return util::ErrStatus("%s", sqlite3_errmsg(*db_));
   }
 
-  auto opt_idx = pool.FindDescriptorIdx(metrics_proto_name);
+  auto opt_idx =
+      metrics_pool_.FindDescriptorIdx(".perfetto.protos.TraceMetrics");
   if (!opt_idx.has_value())
     return util::Status("Root metrics proto descriptor not found");
 
-  const auto& root_descriptor = pool.descriptors()[opt_idx.value()];
-  return metrics::ComputeMetrics(this, metrics, root_descriptor, metrics_proto);
+  const auto& root_descriptor = metrics_pool_.descriptors()[opt_idx.value()];
+  return metrics::ComputeMetrics(this, registered_sql_metrics_,
+                                 name_to_proto_field, root_descriptor,
+                                 metrics_proto);
+}
+
+void TraceProcessorImpl::RegisterBuiltinMetrics() {
+  for (const auto& file_to_sql : metrics::sql_metrics::kFileToSql) {
+    std::string filename(file_to_sql.filename);
+    auto sql_idx = filename.rfind(".sql");
+    if (sql_idx == std::string::npos) {
+      PERFETTO_ELOG("Missing .sql extension for metric file %s",
+                    filename.c_str());
+      continue;
+    }
+    auto no_ext_name = filename.substr(0, sql_idx);
+    RegisterMetric(no_ext_name, filename, no_ext_name + "_output",
+                   file_to_sql.sql);
+  }
 }
 
 TraceProcessor::IteratorImpl::IteratorImpl(TraceProcessorImpl* trace_processor,

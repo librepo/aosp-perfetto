@@ -98,25 +98,29 @@ class TraceProcessor {
   virtual Iterator ExecuteQuery(const std::string& sql,
                                 int64_t time_queued = 0) = 0;
 
+  // Registers the given metric with the trace processor. This allows this
+  // metric to be called using ComputeMetric.
+  virtual util::Status RegisterMetric(const std::string& name,
+                                      const std::string& run_metric_name,
+                                      const std::string& output_table_name,
+                                      const std::string& sql);
+
+  // Adds any extensions and associated messages from the serialized protobuf
+  // descriptors given by |proto_bytes|
+  // Note: this function is for advanced usecases only. It is inadvisable to
+  // call this function without understanding the intricacies of the metrics
+  // platform.
+  virtual util::Status ExtendMetricsProto(
+      const uint8_t* file_descriptor_set_bytes,
+      size_t file_descriptor_set_size);
+
   // Computes the given metrics on the loded portion of the trace. If
   // successful, the output argument |metrics_proto| will be filled with the
   // proto-encoded bytes for the message TraceMetrics in
   // perfetto/metrics/metrics.proto.
-  virtual util::Status ComputeMetric(
+  virtual util::Status ComputeMetrics(
       const std::vector<std::string>& metric_names,
       std::vector<uint8_t>* metrics_proto) = 0;
-
-  // Computes the given metrics on the loaded porition of the trace. If
-  // successfull, the output argument |metrics_proto| will be filled with the
-  // proto encoded bytes for the metrics proto specified.
-  // Note: This is an advanced function and should generally not be called
-  // without understanding the metrics platform code.
-  virtual util::Status ComputeMetric(
-      const std::vector<SqlMetric>& metrics,
-      const uint8_t* file_descriptor_set_proto,
-      size_t file_descriptor_set_proto_size,
-      const std::string& output_proto_name,
-      std::vector<uint8_t>* output_proto_bytes) = 0;
 
   // Interrupts the current query. Typically used by Ctrl-C handler.
   virtual void InterruptQuery() = 0;
