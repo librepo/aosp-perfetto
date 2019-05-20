@@ -31,6 +31,7 @@
 #include "perfetto/base/string_view.h"
 #include "perfetto/base/time.h"
 #include "perfetto/base/utils.h"
+#include "src/trace_processor/chrome_metadata.h"
 #include "src/trace_processor/ftrace_utils.h"
 #include "src/trace_processor/stats.h"
 #include "src/trace_processor/string_pool.h"
@@ -554,6 +555,9 @@ class TraceStorage {
   };
   using StatsMap = std::array<Stats, stats::kNumKeys>;
 
+  using ChromeMetadataMap =
+      std::array<std::vector<Variadic>, chrome_metadata::kNumKeys>;
+
   class HeapProfileFrames {
    public:
     struct Row {
@@ -756,6 +760,27 @@ class TraceStorage {
     stats_[key].indexed_values[index] = value;
   }
 
+  // Example usage:
+  // SetMetadata(chrome_metadata::benchmark_name,
+  //             Variadic::String(storage->InternString("foo"));
+  void SetMetadata(size_t key, Variadic value) {
+    PERFETTO_DCHECK(key < chrome_metadata::kNumKeys);
+    PERFETTO_DCHECK(chrome_metadata::kKeyTypes[key] ==
+                    chrome_metadata::kSingle);
+    PERFETTO_DCHECK(value.type == chrome_metadata::kValueTypes[key]);
+    metadata_[key] = {value};
+  }
+
+  // Example usage:
+  // AppendMetadata(chrome_metadata::story_tags,
+  //                Variadic::String(storage->InternString("bar"));
+  void AppendMetadata(size_t key, Variadic value) {
+    PERFETTO_DCHECK(key < chrome_metadata::kNumKeys);
+    PERFETTO_DCHECK(chrome_metadata::kKeyTypes[key] == chrome_metadata::kMulti);
+    PERFETTO_DCHECK(value.type == chrome_metadata::kValueTypes[key]);
+    metadata_[key].push_back(value);
+  }
+
   class ScopedStatsTracer {
    public:
     ScopedStatsTracer(TraceStorage* storage, size_t key)
@@ -849,6 +874,8 @@ class TraceStorage {
 
   const StatsMap& stats() const { return stats_; }
 
+  const ChromeMetadataMap& chrome_metadata() const { return metadata_; }
+
   const Args& args() const { return args_; }
   Args* mutable_args() { return &args_; }
 
@@ -913,6 +940,9 @@ class TraceStorage {
 
   // Stats about parsing the trace.
   StatsMap stats_{};
+
+  // Trace metadata from chrome and benchmarking infrastructure.
+  ChromeMetadataMap metadata_{};
 
   // One entry for each CPU in the trace.
   Slices slices_;
