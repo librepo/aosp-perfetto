@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58ec7964_f696e5f7",
+        "filename": "src/trace_processor/metrics/descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-20T21:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9502014_4956c3ea",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "98521e697b991961eca5e4d2e4afdd4e475fd36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aec93e7_e5da0ba4",
         "filename": "src/trace_processor/metrics/metrics.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "98521e697b991961eca5e4d2e4afdd4e475fd36f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "164b8b14_bba5335d",
+        "filename": "src/trace_processor/metrics/metrics.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-20T21:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aec93e7_e5da0ba4",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "98521e697b991961eca5e4d2e4afdd4e475fd36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ecfbb560_dc327377",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-20T21:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6418e2fb_19c96c4b",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 456,
+        "endChar": 37
+      },
+      "revId": "98521e697b991961eca5e4d2e4afdd4e475fd36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f46db460_4dc481d9",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "dcb1513a_08f672dd",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-20T21:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f46db460_4dc481d9",
+      "range": {
+        "startLine": 261,
+        "startChar": 61,
+        "endLine": 261,
+        "endChar": 73
+      },
+      "revId": "98521e697b991961eca5e4d2e4afdd4e475fd36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cca6f4ee_391aea62",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "98521e697b991961eca5e4d2e4afdd4e475fd36f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2fe5943_376b9294",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-20T21:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cca6f4ee_391aea62",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 30
+      },
+      "revId": "98521e697b991961eca5e4d2e4afdd4e475fd36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
