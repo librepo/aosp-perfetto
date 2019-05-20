@@ -14,15 +14,6 @@
 
 import("../../../gn/perfetto.gni")
 
-sql_files = [
-  "android/android_mem.sql",
-  "android/android_mem_lmk.sql",
-  "android/android_mem_proc_counters.sql",
-  "android/android_startup_launches.sql",
-  "android/android_task_state.sql",
-  "android/android_startup.sql",
-]
-
 config("gen_config") {
   include_dirs = [ "${root_gen_dir}/${perfetto_root_path}" ]
 }
@@ -30,13 +21,22 @@ config("gen_config") {
 action("gen_merged_sql_metrics") {
   script = "../../../tools/gen_merged_sql_metrics.py"
   generated_header = "${target_gen_dir}/sql_metrics.h"
-  args = rebase_path(sql_files, root_build_dir) + [
-           "--cpp_out",
-           rebase_path(generated_header, root_build_dir),
-         ]
-  inputs = sql_files
+  args = [
+    "--metrics-descriptor",
+    rebase_path("${root_gen_dir}/protos/perfetto/metrics/metrics.descriptor",
+                root_build_dir),
+    "--cpp_out",
+    rebase_path(generated_header, root_build_dir),
+    rebase_path("metric_registry.textproto", root_build_dir),
+  ]
+  inputs = [
+    "metric_registry.textproto",
+  ]
   outputs = [
     generated_header,
+  ]
+  deps = [
+    "../../../protos/perfetto/metrics:descriptor",
   ]
   public_configs = [ ":gen_config" ]
 }
