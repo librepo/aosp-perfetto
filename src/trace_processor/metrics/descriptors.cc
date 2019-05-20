@@ -48,7 +48,6 @@ void DescriptorPool::AddExtensionField(const std::string& package_name,
   using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
   FieldDescriptorProto::Decoder f_decoder(field_desc_proto, size);
   auto field = CreateFieldFromDecoder(f_decoder);
-
   auto extendee_name =
       package_name + "." + base::StringView(f_decoder.extendee()).ToStdString();
   auto extendee = FindDescriptorIdx(extendee_name);
