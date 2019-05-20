@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d89a369f_6d858483",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-20T08:24:24Z",
+      "side": 1,
+      "message": "nit: maybe add a comment why we choose 2x flush period (e.g. as opposed to 1x or 3x)?",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 78
+      },
+      "revId": "1ee7d74eca22c8465d67c26882df3816eff46aa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3aee33b_e4f4f03e",
         "filename": "src/trace_processor/proto_trace_tokenizer.cc",
         "patchSetId": 5
