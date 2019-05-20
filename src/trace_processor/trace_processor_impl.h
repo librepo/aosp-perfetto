@@ -27,6 +27,7 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_processor.h"
 #include "src/trace_processor/metrics/descriptors.h"
+#include "src/trace_processor/metrics/metrics.h"
 #include "src/trace_processor/scoped_db.h"
 #include "src/trace_processor/trace_processor_context.h"
 
@@ -59,8 +60,18 @@ class TraceProcessorImpl : public TraceProcessor {
   Iterator ExecuteQuery(const std::string& sql,
                         int64_t time_queued = 0) override;
 
-  util::Status ComputeMetric(const std::vector<std::string>& metric_names,
-                             std::vector<uint8_t>* metrics) override;
+  util::Status RegisterMetric(
+      const std::string& parent,
+      const std::string& filename,
+      const base::Optional<std::string>& proto_field_name,
+      const base::Optional<std::string>& output_table_name,
+      const std::string& sql) override;
+
+  util::Status ExtendMetricsProto(const uint8_t* proto_bytes,
+                                  size_t proto_bytes_size) override;
+
+  util::Status ComputeMetrics(const std::vector<std::string>& metric_names,
+                              std::vector<uint8_t>* metrics) override;
 
   void InterruptQuery() override;
 
@@ -68,9 +79,17 @@ class TraceProcessorImpl : public TraceProcessor {
   // Needed for iterators to be able to delete themselves from the vector.
   friend class IteratorImpl;
 
+  void RegisterBuiltinMetrics();
+
   ScopedDb db_;  // Keep first.
   TraceProcessorContext context_;
   bool unrecoverable_parse_error_ = false;
+
+  // The registered metrics to store.
+  std::vector<metrics::SqlMetricFile> registered_sql_metrics_;
+
+  // Descriptor pool for metrics protos.
+  metrics::DescriptorPool metrics_pool_;
 
   std::vector<IteratorImpl*> iterators_;
 

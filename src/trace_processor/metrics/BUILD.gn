@@ -48,6 +48,7 @@ source_set("lib") {
     "metrics.cc",
     "metrics.descriptor.h",
     "metrics.h",
+    "metrics_registry.descriptor.h",
   ]
   deps = [
     "../../../buildtools:sqlite",

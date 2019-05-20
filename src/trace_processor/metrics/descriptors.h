@@ -103,6 +103,10 @@ class DescriptorPool {
                                  const uint8_t* descriptor_proto,
                                  size_t size);
 
+  void AddExtensionField(const std::string& package_name,
+                         const uint8_t* field_desc_proto,
+                         size_t size);
+
   std::vector<ProtoDescriptor> descriptors_;
 };
 
