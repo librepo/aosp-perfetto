@@ -25,6 +25,7 @@ source_set("protozero") {
     "proto_decoder.h",
     "proto_utils.h",
     "scattered_heap_buffer.h",
+    "scattered_small_buffer.h",
     "scattered_stream_null_delegate.h",
     "scattered_stream_writer.h",
   ]

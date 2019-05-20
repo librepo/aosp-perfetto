@@ -29,6 +29,8 @@
 #include "perfetto/base/metatrace.h"
 #include "perfetto/base/optional.h"
 #include "perfetto/base/utils.h"
+#include "perfetto/protozero/scattered_small_buffer.h"
+#include "perfetto/protozero/scattered_stream_writer.h"
 #include "src/traced/probes/ftrace/ftrace_controller.h"
 #include "src/traced/probes/ftrace/ftrace_data_source.h"
 #include "src/traced/probes/ftrace/ftrace_thread_sync.h"
@@ -523,10 +525,22 @@ size_t CpuReader::ParsePage(const uint8_t* ptr,
         if (!ReadAndAdvance<uint16_t>(&ptr, end, &ftrace_event_id))
           return 0;
         if (filter->IsEventEnabled(ftrace_event_id)) {
-          protos::pbzero::FtraceEvent* event = bundle->add_event();
-          event->set_timestamp(timestamp);
-          if (!ParseEvent(ftrace_event_id, start, next, table, event, metadata))
+          protozero::ScatteredSmallBuffer stack_buffer;
+          protozero::ScatteredStreamWriter stack_writer(&stack_buffer);
+          stack_buffer.set_writer(&stack_writer);
+          protos::pbzero::FtraceEvent stack_message;
+          stack_message.Reset(&stack_writer);
+
+          stack_message.set_timestamp(timestamp);
+
+          if (!ParseEvent(ftrace_event_id, start, next, table, &stack_message,
+                          metadata))
             return 0;
+
+          protozero::ContiguousMemoryRange range = stack_buffer.GetWritten();
+          bundle->AppendBytes(
+              protos::pbzero::FtraceEventBundle::kEventFieldNumber, range.begin,
+              range.size());
         }
 
         // Jump to next event.
@@ -562,8 +576,13 @@ bool CpuReader::ParseEvent(uint16_t ftrace_event_id,
   for (const Field& field : table->common_fields())
     success &= ParseField(field, start, end, message, metadata);
 
-  protozero::Message* nested =
-      message->BeginNestedMessage<protozero::Message>(info.proto_field_id);
+  protozero::ScatteredSmallBuffer stack_buffer;
+  protozero::ScatteredStreamWriter stack_writer(&stack_buffer);
+  stack_buffer.set_writer(&stack_writer);
+  protos::pbzero::FtraceEvent stack_message;
+  stack_message.Reset(&stack_writer);
+
+  protozero::Message* nested = &stack_message;
 
   // Parse generic event.
   if (info.proto_field_id == protos::pbzero::FtraceEvent::kGenericFieldNumber) {
@@ -583,8 +602,15 @@ bool CpuReader::ParseEvent(uint16_t ftrace_event_id,
   }
 
   // This finalizes |nested| and |proto_field| automatically.
+
+  protozero::ContiguousMemoryRange range = stack_buffer.GetWritten();
+  // message->BeginNestedMessage<protozero::Message>(info.proto_field_id);
+  nested->Finalize();
+  message->AppendBytes(info.proto_field_id, range.begin, range.size());
   message->Finalize();
+
   metadata->FinishEvent();
+
   return success;
 }
 

@@ -32,6 +32,7 @@ source_set("protozero") {
     "message_handle.cc",
     "proto_decoder.cc",
     "scattered_heap_buffer.cc",
+    "scattered_small_buffer.cc",
     "scattered_stream_null_delegate.cc",
     "scattered_stream_writer.cc",
   ]
@@ -61,6 +62,7 @@ source_set("unittests") {
     "message_unittest.cc",
     "proto_decoder_unittest.cc",
     "proto_utils_unittest.cc",
+    "scattered_small_buffer_unittest.cc",
     "scattered_stream_writer_unittest.cc",
     "test/fake_scattered_buffer.cc",
     "test/fake_scattered_buffer.h",
