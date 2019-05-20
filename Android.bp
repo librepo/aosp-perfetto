@@ -3268,6 +3268,7 @@ cc_binary_host {
     "src/trace_processor/syscall_tracker.cc",
     "src/trace_processor/table.cc",
     "src/trace_processor/thread_table.cc",
+    "src/trace_processor/trace_metadata_table.cc",
     "src/trace_processor/trace_processor.cc",
     "src/trace_processor/trace_processor_context.cc",
     "src/trace_processor/trace_processor_impl.cc",
