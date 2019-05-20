@@ -64,3 +64,20 @@ java_library_host {
     "protos/perfetto/config/perfetto_config.proto",
   ],
 }
+
+genrule {
+  name: "gen_merged_sql_metrics",
+  srcs: [
+    "src/trace_processor/metrics/metric_registry.textproto",
+  ],
+  cmd: "$(location tools/gen_merged_sql_metrics.py) --cpp_out=$(out) --metrics-descriptor=$(genDir)/protos/perfetto/metrics/metrics.descriptor $(in)",
+  out: [
+    "src/trace_processor/metrics/sql_metrics.h",
+  ],
+  required: [
+    "perfetto_protos_perfetto_metrics_lite_gen",
+  ],
+  tool_files: [
+    "tools/gen_merged_sql_metrics.py",
+  ],
+}
