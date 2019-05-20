@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99c3b592_27b8e5d7",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-20T12:54:39Z",
+      "side": 1,
+      "message": "6. PROFIT",
+      "range": {
+        "startLine": 835,
+        "startChar": 2,
+        "endLine": 835,
+        "endChar": 4
+      },
+      "revId": "981794946c47d163c8d9b1b28ef831c7e4397812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed293a63_ff0b994a",
+        "filename": "src/profiling/memory/bookkeeping_dump.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-20T12:54:39Z",
+      "side": 1,
+      "message": "nit: do you need this? If it\u0027s empty we won\u0027t find the node right?",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 46
+      },
+      "revId": "981794946c47d163c8d9b1b28ef831c7e4397812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e0594ac_a117290f",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-20T12:54:39Z",
+      "side": 1,
+      "message": "nit:\nif (kpageflags) {\n  process_state.page_idle_checker \u003d PageIdleChecker(\n            std::move(fds[kHandshakePageMap]), std::move(kpageflags));\n} else {\n  PERFETTO_DFATAL_OR_ELOG(\"Failed to open kPageflags\");\n}\n\nIf you flip the conditions it\u0027s a little simpler to read",
+      "range": {
+        "startLine": 700,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 7
+      },
+      "revId": "981794946c47d163c8d9b1b28ef831c7e4397812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b31f88c_5d36d08b",
+        "filename": "src/profiling/memory/page_idle_checker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-20T12:54:39Z",
+      "side": 1,
+      "message": "nit: s/RAM/Ram/\nhttps://google.github.io/styleguide/cppguide.html#General_Naming_Rules",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "981794946c47d163c8d9b1b28ef831c7e4397812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d9e2420_0e74cd16",
+        "filename": "src/profiling/memory/page_idle_checker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-20T12:54:39Z",
+      "side": 1,
+      "message": "nit: s/RAM/Ram\nhttps://google.github.io/styleguide/cppguide.html#General_Naming_Rules",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "981794946c47d163c8d9b1b28ef831c7e4397812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b1aacf_bca88e1c",
+        "filename": "src/profiling/memory/page_idle_checker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-20T12:54:39Z",
+      "side": 1,
+      "message": "I must be missing something, isn\u0027t this:\n\n4096 - (addr % 4096)",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 26
+      },
+      "revId": "981794946c47d163c8d9b1b28ef831c7e4397812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f338a216_95accc18",
+        "filename": "src/profiling/memory/page_idle_checker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-20T12:54:39Z",
+      "side": 1,
+      "message": "nit: if (page_aligned_addr \u003d\u003d addr) is one less condition to flip in ones head",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 34
+      },
+      "revId": "981794946c47d163c8d9b1b28ef831c7e4397812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "778166cc_e2d9da44",
+        "filename": "src/profiling/memory/page_idle_checker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-20T12:54:39Z",
+      "side": 1,
+      "message": "dito but:\n((addr + size) % 4096)",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "981794946c47d163c8d9b1b28ef831c7e4397812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a6e9315_e004ad42",
+        "filename": "src/profiling/memory/page_idle_checker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-20T12:54:39Z",
+      "side": 1,
+      "message": "What does this return?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 49
+      },
+      "revId": "981794946c47d163c8d9b1b28ef831c7e4397812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
