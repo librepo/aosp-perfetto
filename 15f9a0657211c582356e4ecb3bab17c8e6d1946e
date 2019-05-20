@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "807020c2_4562cf50",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "s/trace_args/ctx/",
+      "range": {
+        "startLine": 105,
+        "startChar": 39,
+        "endLine": 105,
+        "endChar": 49
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44db10f3_7bf2f3ed",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -87,6 +110,29 @@
     },
     {
       "key": {
+        "uuid": "d0011943_a2ece6a2",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "typo: passing",
+      "range": {
+        "startLine": 106,
+        "startChar": 60,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36ba6cb4_97a77618",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -104,6 +150,29 @@
     },
     {
       "key": {
+        "uuid": "5acc54b9_31074983",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "acquire",
+      "range": {
+        "startLine": 122,
+        "startChar": 35,
+        "endLine": 122,
+        "endChar": 42
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0064ee39_47366a38",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -115,6 +184,29 @@
       "writtenOn": "2019-05-17T17:42:24Z",
       "side": 1,
       "message": "s/thee/the/",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cd7694b_86789ee9",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "typo: the",
+      "range": {
+        "startLine": 153,
+        "startChar": 46,
+        "endLine": 153,
+        "endChar": 50
+      },
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -155,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "6046ce2f_f7e516d6",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "We need to establish a memory barrier between us and data sources getting constructed.",
+      "parentUuid": "10725274_c18d2845",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbcfcef1_f01d02a9",
         "filename": "include/perfetto/public/internal/data_source_internal.h",
         "patchSetId": 3
@@ -189,6 +299,29 @@
     },
     {
       "key": {
+        "uuid": "48bc073d_ffabbef4",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "Should this be valid_instances.load() or similar since the std::atomic might hold a lock?",
+      "range": {
+        "startLine": 95,
+        "startChar": 25,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12ca642e_120fded4",
         "filename": "include/perfetto/public/internal/tracing_muxer.h",
         "patchSetId": 3
@@ -206,6 +339,29 @@
     },
     {
       "key": {
+        "uuid": "dc184016_9c344c43",
+        "filename": "include/perfetto/public/internal/tracing_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 76,
+        "startChar": 13,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90743474_ac63d258",
         "filename": "include/perfetto/public/internal/tracing_muxer.h",
         "patchSetId": 3
@@ -217,6 +373,52 @@
       "writtenOn": "2019-05-17T17:42:24Z",
       "side": 1,
       "message": "Would this ever be called without std::memory_order_relaxed?",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fa6219c_4864daf3",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "If we added weak default getter for the platform then we could initialize this automatically if at least one platform is linked in:\n\nvoid Platform::GetDefaultPlatform() __attribute__((weak)) {\n  return nullptr;\n}\n\nIn Tracing::Initialize we could just call Platform::GetDefaultPlatform() if this is set to null. Or does this have problems with the component build?\n\nIn any case, all of this can come later so feel free to ignore.",
+      "range": {
+        "startLine": 64,
+        "startChar": 37,
+        "endLine": 64,
+        "endChar": 45
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec075c1d_b7222e93",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "s/void/bool/ to indicate failure?",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 13
+      },
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true

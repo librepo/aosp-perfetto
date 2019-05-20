@@ -472,6 +472,30 @@
     },
     {
       "key": {
+        "uuid": "9b65c831_91a872db",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "Yes, although the corresponding writes in the muxer should then be changed to release-store.",
+      "parentUuid": "ba7ed262_89517609",
+      "range": {
+        "startLine": 152,
+        "startChar": 43,
+        "endLine": 152,
+        "endChar": 49
+      },
+      "revId": "ee6ba55c2e832a1dad12d4f890757a228c7fc915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b940df09_8142fb4e",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 1
@@ -519,6 +543,30 @@
     },
     {
       "key": {
+        "uuid": "62fdef72_1b81bac3",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "Nice, thanks for checking!",
+      "parentUuid": "b45dafdc_89808579",
+      "range": {
+        "startLine": 153,
+        "startChar": 11,
+        "endLine": 153,
+        "endChar": 25
+      },
+      "revId": "ee6ba55c2e832a1dad12d4f890757a228c7fc915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48f3f72b_1b6319ac",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 1
@@ -563,6 +611,30 @@
       "revId": "ee6ba55c2e832a1dad12d4f890757a228c7fc915",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e84f4d2_ecefa6d5",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t know that!",
+      "parentUuid": "8814b74f_40e47830",
+      "range": {
+        "startLine": 164,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 14
+      },
+      "revId": "ee6ba55c2e832a1dad12d4f890757a228c7fc915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -754,6 +826,30 @@
     },
     {
       "key": {
+        "uuid": "11e3341a_e17896f7",
+        "filename": "include/perfetto/public/internal/tracing_muxer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "No problem!",
+      "parentUuid": "d1f817d5_7b22e8f9",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "ee6ba55c2e832a1dad12d4f890757a228c7fc915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b969450_2d32d3ca",
         "filename": "include/perfetto/public/internal/tracing_muxer.h",
         "patchSetId": 1
@@ -895,6 +991,30 @@
     },
     {
       "key": {
+        "uuid": "40ee72e9_6e2934b3",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "Fair point -- I\u0027m happy with either so let\u0027s keep this. I was just trying to imagine if we\u0027d ever add anything else there besides tracing.h. If the answer is not, then I\u0027d go with perfetto.h (which would match the amalgamated library too).",
+      "parentUuid": "08b98831_1f7483cc",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "ee6ba55c2e832a1dad12d4f890757a228c7fc915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f24d084f_1f998163",
         "filename": "include/perfetto/public/tracing.h",
         "patchSetId": 1
@@ -1033,6 +1153,30 @@
       "revId": "ee6ba55c2e832a1dad12d4f890757a228c7fc915",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd45dad7_ca5a52f2",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "Kk, this seems fine!",
+      "parentUuid": "3caa597d_84683b36",
+      "range": {
+        "startLine": 76,
+        "startChar": 50,
+        "endLine": 76,
+        "endChar": 61
+      },
+      "revId": "ee6ba55c2e832a1dad12d4f890757a228c7fc915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -1271,6 +1415,30 @@
     },
     {
       "key": {
+        "uuid": "478cfc0a_066495c0",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "Ah, but that still says has_more\u003dtrue? Is that right? Seems a little confusing.",
+      "parentUuid": "2bf446b3_a4dd7cfb",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 12
+      },
+      "revId": "ee6ba55c2e832a1dad12d4f890757a228c7fc915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38c74e99_bd2131bd",
         "filename": "include/perfetto/public/tracing.h",
         "patchSetId": 1
@@ -1444,6 +1612,30 @@
       "revId": "ee6ba55c2e832a1dad12d4f890757a228c7fc915",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e5ab6af_0267f740",
+        "filename": "src/public/internal/system_tracing_backend.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-20T19:19:22Z",
+      "side": 1,
+      "message": "Okay, we can always adjust later.",
+      "parentUuid": "97d06934_61f6efbc",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "ee6ba55c2e832a1dad12d4f890757a228c7fc915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
