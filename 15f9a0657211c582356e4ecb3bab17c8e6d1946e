@@ -542,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "e84d99fd_862b11be",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:48:27Z",
+      "side": 1,
+      "message": "\u003e Is the instance at index N the instance for tracing session N?\n\nNo, indexes are arbitrary (FCFS). If you start a first session you get index 0, then you start another session where the same data source is enabled 3 times, and you get 1,2,3 and so on.\n\nAh I see your point, yes the comment is misleading, doesn\u0027t tell anything about the session. reworded",
+      "parentUuid": "58b3ffe7_a036bc4d",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 80
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5acc54b9_31074983",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
