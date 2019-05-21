@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1349f319_5b089cde",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eafb5037_cfed83d9",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 3
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "807020c2_4562cf50",
         "filename": "include/perfetto/public/README.md",
         "patchSetId": 3
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "80a52b72_76218f10",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "407e169c_d7512736",
+      "range": {
+        "startLine": 105,
+        "startChar": 39,
+        "endLine": 105,
+        "endChar": 49
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44db10f3_7bf2f3ed",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -83,6 +131,24 @@
       "writtenOn": "2019-05-17T17:42:24Z",
       "side": 1,
       "message": "should DataSourceBase be in the perfetto::internal namespace?",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2934fe1f_a6fd8f0c",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Hmm not really given that embedders will override this and will see its members.\nStuff that is exposed to the embedder shoudln\u0027t be in internal. I made it so that if we need internal fields in a public interface we warp into an internal::ContainerName and put that into the non-internal class.",
+      "parentUuid": "44db10f3_7bf2f3ed",
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -106,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "ecab1a9b_15d03c90",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a96f30_0aed6bb0",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c91758d_3b650d36",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -120,6 +204,24 @@
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "335590c7_6d1ffd82",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c91758d_3b650d36",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "e4f0088c_4abb4213",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff34d5b4_b5677a62",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b576d11f_b7a61c44",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -151,6 +271,24 @@
       "writtenOn": "2019-05-17T17:42:24Z",
       "side": 1,
       "message": "Isn\u0027t \"inline\" redundant here?",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4eecf5d_662dfdb0",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "True. I wish there was a compiler warning saying \"dude, of course it\u0027s inline, it\u0027s a header\"",
+      "parentUuid": "b576d11f_b7a61c44",
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -180,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "3843d277_0e86a319",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Yes, can be null. added a comment.",
+      "parentUuid": "17ce58a7_b19a281f",
+      "range": {
+        "startLine": 87,
+        "startChar": 20,
+        "endLine": 87,
+        "endChar": 39
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0011943_a2ece6a2",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -203,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "4dcf8b3d_117cf6de",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0011943_a2ece6a2",
+      "range": {
+        "startLine": 106,
+        "startChar": 60,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36ba6cb4_97a77618",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -214,6 +400,24 @@
       "writtenOn": "2019-05-17T17:42:24Z",
       "side": 1,
       "message": "Random thought: Is it possible to static_assert on lambda captures always being by reference? I assume capture by value would involve an additional copy for each invocation of the lambda and is (maybe?) never necessary.",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc7a48ca_1bfdd61f",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Good thought but couldn\u0027t figure out a way to check that. :/",
+      "parentUuid": "36ba6cb4_97a77618",
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -243,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "2fc96505_a7551f84",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a799f8_68f56d4a",
+      "range": {
+        "startLine": 112,
+        "startChar": 45,
+        "endLine": 112,
+        "endChar": 49
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01496800_7ae3a07a",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -254,6 +482,30 @@
       "writtenOn": "2019-05-21T10:26:41Z",
       "side": 1,
       "message": "Does the bitmap itself indicate this? Seems like the instance state does this instead.",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 80
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15aa04a4_53a0a5cd",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "reworded as \"the index of\"",
+      "parentUuid": "01496800_7ae3a07a",
       "range": {
         "startLine": 120,
         "startChar": 7,
@@ -312,6 +564,54 @@
     },
     {
       "key": {
+        "uuid": "41b1c20e_c5d7cd96",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "updated comment",
+      "parentUuid": "de15ad85_bca11938",
+      "range": {
+        "startLine": 122,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 15
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c62b69c3_e77c1bba",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5acc54b9_31074983",
+      "range": {
+        "startLine": 122,
+        "startChar": 35,
+        "endLine": 122,
+        "endChar": 42
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d711108f_053b445e",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -332,6 +632,30 @@
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e2b5e2_30e2c211",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d711108f_053b445e",
+      "range": {
+        "startLine": 145,
+        "startChar": 75,
+        "endLine": 145,
+        "endChar": 78
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -375,6 +699,30 @@
     },
     {
       "key": {
+        "uuid": "7e07ab43_6a94eb71",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cd7694b_86789ee9",
+      "range": {
+        "startLine": 153,
+        "startChar": 46,
+        "endLine": 153,
+        "endChar": 50
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "debb42de_6efa8856",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -386,6 +734,24 @@
       "writtenOn": "2019-05-17T17:42:24Z",
       "side": 1,
       "message": "sidenote: this currently causes perfetto to spit out some stderr prints right now, if we consider this part of the normal scope of things maybe we should have some trace_stats fields for this instead.",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be3b4206_ce7bdd9c",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "yeah I think we should just remove that error, it\u0027s confusing everybody and keeps happening on most trace stops",
+      "parentUuid": "debb42de_6efa8856",
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -427,6 +793,24 @@
     },
     {
       "key": {
+        "uuid": "2f4415bc_e03054fa",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "To be honest, thinking more we could move that acquire within the if (PERFETTO_UNLIKELY(!trace_writer)), here\u0027s my rationale:\n\n- The only things that depend on that acquire are:\n  1. backend_id and buffer_id.\n  2. Whether static_state_[instance_i] is still valid\n- buffer_id and backend_id are only used while constructing the TraceWriter.\n  There we definitely need a barrier because we need to see backend_id,buffer_id consistently.\n- static_state_[instance_i] can either be nullptr (if we se a nullptr for longer it\u0027s fine, we\u0027ll skip the trace method for a bit more than necessary) or refer to a stopped data source. but in that case, see the comment about keeping committing after stop\n\nMoved the acquire into the if (PERFETTO_UNLIKELY(!trace_writer)) and added more comments.",
+      "parentUuid": "6046ce2f_f7e516d6",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f22e58c_cf3c09b6",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -438,6 +822,30 @@
       "writtenOn": "2019-05-21T09:08:51Z",
       "side": 1,
       "message": "what if instance_state is modified concurrently? Do we rely on the implementation throwing out chunks to \"bad\" buffer_id/backend_id combinations?",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 55
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35c0292_c8ac9cc3",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "The only case of concurrent modifications are:\n1) The data source is concurrently stopped. In this case buffer_id and backend_id are deliberately not cleared (I added a comment in TracingMuxer) so we keep using the right ones.\n\n2) The data source is recycled. But this happens only if we manage to stop/start tracing kMaxDataSourceInstances times (to recycle the index) after we pass the generation check. It\u0027s possible but very very unlikely. I think we can live with this risk.\n\nI expanded the comments for future ourselves.",
+      "parentUuid": "0f22e58c_cf3c09b6",
       "range": {
         "startLine": 176,
         "startChar": 8,
@@ -473,6 +881,30 @@
     },
     {
       "key": {
+        "uuid": "125bd02f_9619e9ca",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1371e6fe_e27d797b",
+      "range": {
+        "startLine": 42,
+        "startChar": 49,
+        "endLine": 42,
+        "endChar": 60
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eedd736_8f37f794",
         "filename": "include/perfetto/public/internal/data_source_internal.h",
         "patchSetId": 3
@@ -493,6 +925,30 @@
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f80f0b4c_4f48a521",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eedd736_8f37f794",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -519,6 +975,30 @@
     },
     {
       "key": {
+        "uuid": "8cf08b17_9f2867c8",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74c2f203_7eb385f8",
+      "range": {
+        "startLine": 62,
+        "startChar": 52,
+        "endLine": 62,
+        "endChar": 55
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbcfcef1_f01d02a9",
         "filename": "include/perfetto/public/internal/data_source_internal.h",
         "patchSetId": 3
@@ -533,6 +1013,24 @@
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd17247_9533ec80",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbcfcef1_f01d02a9",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -559,6 +1057,30 @@
     },
     {
       "key": {
+        "uuid": "3e8813f8_595baee9",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7d6e74d_c8ed1691",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de29e7e7_fb88d25a",
         "filename": "include/perfetto/public/internal/data_source_internal.h",
         "patchSetId": 3
@@ -573,6 +1095,24 @@
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78892a8a_671a54e2",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Yeah you are definitely right. removed.",
+      "parentUuid": "de29e7e7_fb88d25a",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -599,6 +1139,30 @@
     },
     {
       "key": {
+        "uuid": "b8b4ac3b_c9926f71",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48bc073d_ffabbef4",
+      "range": {
+        "startLine": 95,
+        "startChar": 25,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12ca642e_120fded4",
         "filename": "include/perfetto/public/internal/tracing_muxer.h",
         "patchSetId": 3
@@ -616,6 +1180,24 @@
     },
     {
       "key": {
+        "uuid": "4e60a364_f8006d85",
+        "filename": "include/perfetto/public/internal/tracing_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12ca642e_120fded4",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9976b4f0_39c7e98b",
         "filename": "include/perfetto/public/internal/tracing_muxer.h",
         "patchSetId": 3
@@ -627,6 +1209,30 @@
       "writtenOn": "2019-05-21T09:08:51Z",
       "side": 1,
       "message": "why bool? (add a comment?) return value is also ignored at call site right now.",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3821ad8_9aa06019",
+        "filename": "include/perfetto/public/internal/tracing_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "added a comment.",
+      "parentUuid": "9976b4f0_39c7e98b",
       "range": {
         "startLine": 70,
         "startChar": 10,
@@ -662,6 +1268,30 @@
     },
     {
       "key": {
+        "uuid": "ab9bb618_5f40f479",
+        "filename": "include/perfetto/public/internal/tracing_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc184016_9c344c43",
+      "range": {
+        "startLine": 76,
+        "startChar": 13,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90743474_ac63d258",
         "filename": "include/perfetto/public/internal/tracing_muxer.h",
         "patchSetId": 3
@@ -679,6 +1309,24 @@
     },
     {
       "key": {
+        "uuid": "2a7abd8e_846eaee8",
+        "filename": "include/perfetto/public/internal/tracing_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "it won\u0027t but I wanted the relaxed to be explicit at the call site instead of hiding it in the impl here. The alternative was to tall it generation_relaxed(), but I felt the current version was more readable.",
+      "parentUuid": "90743474_ac63d258",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12f642be_23892b24",
         "filename": "include/perfetto/public/tracing.h",
         "patchSetId": 3
@@ -690,6 +1338,30 @@
       "writtenOn": "2019-05-21T09:08:51Z",
       "side": 1,
       "message": "do we need this one here?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "809fa7b8_8a7ad8ce",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "no, leftover. removed.",
+      "parentUuid": "12f642be_23892b24",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -725,6 +1397,30 @@
     },
     {
       "key": {
+        "uuid": "73f7ecf6_44b6ddfa",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79804732_3d856806",
+      "range": {
+        "startLine": 49,
+        "startChar": 41,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bff11896_4e3f529b",
         "filename": "include/perfetto/public/tracing.h",
         "patchSetId": 3
@@ -748,6 +1444,30 @@
     },
     {
       "key": {
+        "uuid": "8b72bc08_815b9181",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff11896_4e3f529b",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1906b29f_4ceabafb",
         "filename": "include/perfetto/public/tracing.h",
         "patchSetId": 3
@@ -759,6 +1479,30 @@
       "writtenOn": "2019-05-21T09:08:51Z",
       "side": 1,
       "message": "This assumes that we only ever have a single custom backend. Is that OK?",
+      "range": {
+        "startLine": 63,
+        "startChar": 36,
+        "endLine": 63,
+        "endChar": 47
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e81e3e_86d32cae",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "correct. should be enough for now. If we ever need more we can turn the custom_backend into a vector",
+      "parentUuid": "1906b29f_4ceabafb",
       "range": {
         "startLine": 63,
         "startChar": 36,
@@ -794,6 +1538,30 @@
     },
     {
       "key": {
+        "uuid": "48ac2e06_b8311d92",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "I\u0027d like to try avoid using weak symbols as they are full of subtleties (IIRC they are even trickier on mac).\nAt the same time, I think we can make this optional without requiring weak symbols, just adding a if check in the initialize method.",
+      "parentUuid": "8fa6219c_4864daf3",
+      "range": {
+        "startLine": 64,
+        "startChar": 37,
+        "endLine": 64,
+        "endChar": 45
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec075c1d_b7222e93",
         "filename": "include/perfetto/public/tracing.h",
         "patchSetId": 3
@@ -805,6 +1573,30 @@
       "writtenOn": "2019-05-20T19:19:22Z",
       "side": 1,
       "message": "s/void/bool/ to indicate failure?",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c51e8b4b_c7033b8e",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "It can\u0027t really fail, and if it does it will likely do that asynchronously (can\u0027t connect etc).\nWhen we get there we should have an async method, a return value might is too hard to maintain long-term and will end up being a lie.",
+      "parentUuid": "ec075c1d_b7222e93",
       "range": {
         "startLine": 73,
         "startChar": 9,
@@ -834,6 +1626,24 @@
     },
     {
       "key": {
+        "uuid": "cf67b502_d8c70f0b",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Oh well spotted, went for explicit \u003d false etc, {} is too tiny",
+      "parentUuid": "efa639ef_b99855d0",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38766098_ee015eab",
         "filename": "src/public/internal/in_process_tracing_backend.cc",
         "patchSetId": 3
@@ -851,6 +1661,24 @@
     },
     {
       "key": {
+        "uuid": "b3ee068c_ce3dd635",
+        "filename": "src/public/internal/in_process_tracing_backend.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38766098_ee015eab",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be7f492f_c3dd7890",
         "filename": "src/public/internal/in_process_tracing_backend.cc",
         "patchSetId": 3
@@ -862,6 +1690,24 @@
       "writtenOn": "2019-05-17T17:42:24Z",
       "side": 1,
       "message": "We do this a decent amount on the Chrome side to block re-entrancy: https://cs.chromium.org/chromium/src/services/tracing/public/cpp/perfetto/trace_event_data_source.cc?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d470",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00dedeb0_9206d193",
+        "filename": "src/public/internal/in_process_tracing_backend.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:04:39Z",
+      "side": 1,
+      "message": "Yeah was thinking to those. I wonder if/how we can detect it in the perfetto side and crash/CHECK.",
+      "parentUuid": "be7f492f_c3dd7890",
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
