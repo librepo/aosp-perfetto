@@ -234,18 +234,19 @@ void BuildProto(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
 
 void RunMetric(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
   auto* fn_ctx = static_cast<RunMetricContext*>(sqlite3_user_data(ctx));
-  if (argc == 0 || sqlite3_value_type(argv[0]) != SQLITE_TEXT) {
+  if (argc % 2 == 0 || sqlite3_value_type(argv[0]) != SQLITE_TEXT) {
     sqlite3_result_error(ctx, "RUN_METRIC: Invalid arguments", -1);
     return;
   }
 
   const char* filename =
       reinterpret_cast<const char*>(sqlite3_value_text(argv[0]));
-  auto metric_it = std::find_if(fn_ctx->metrics.begin(), fn_ctx->metrics.end(),
-                                [filename](const SqlMetric& metric) {
-                                  return metric.run_metric_name == filename;
-                                });
-  if (metric_it == fn_ctx->metrics.end()) {
+  auto metric_it =
+      std::find_if(fn_ctx->metrics->begin(), fn_ctx->metrics->end(),
+                   [filename](const SqlMetricFile& metric) {
+                     return metric.filename == filename;
+                   });
+  if (metric_it == fn_ctx->metrics->end()) {
     sqlite3_result_error(ctx, "RUN_METRIC: Unknown filename provided", -1);
     return;
   }
@@ -291,17 +292,24 @@ void RunMetric(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
 }
 
 util::Status ComputeMetrics(TraceProcessor* tp,
-                            const std::vector<SqlMetric>& sql_metrics,
+                            const std::vector<std::string>& metrics,
+                            const std::vector<SqlMetricFile>& sql_files,
                             const ProtoDescriptor& root_descriptor,
                             std::vector<uint8_t>* metrics_proto) {
   protozero::HeapBuffered<protozero::Message> metrics_message;
 
-  for (const auto& sql_metric : sql_metrics) {
-    // If there's no proto to fill in, then we don't need to do a query.
-    if (!sql_metric.proto_field_name.has_value())
-      continue;
+  for (const auto& metric : metrics) {
+    auto file_it = std::find_if(sql_files.begin(), sql_files.end(),
+                                [metric](const SqlMetricFile& sql_file) {
+                                  return sql_file.proto_field_name == metric;
+                                });
+    if (file_it == sql_files.end())
+      return util::ErrStatus("SQL for metric %s not found", metric.c_str());
+    if (!file_it->output_table_name.has_value())
+      return util::ErrStatus("Output table for metric %s not found",
+                             metric.c_str());
 
-    auto queries = base::SplitString(sql_metric.sql, ";\n");
+    auto queries = base::SplitString(file_it->sql, ";\n");
     for (const auto& query : queries) {
       PERFETTO_DLOG("Executing query: %s", query.c_str());
       auto prep_it = tp->ExecuteQuery(query);
@@ -312,7 +320,8 @@ util::Status ComputeMetrics(TraceProcessor* tp,
         return status;
     }
 
-    auto output_query = "SELECT * FROM " + sql_metric.output_table_name + ";";
+    auto output_query =
+        "SELECT * FROM " + file_it->output_table_name.value() + ";";
     PERFETTO_DLOG("Executing output query: %s", output_query.c_str());
 
     auto it = tp->ExecuteQuery(output_query.c_str());
@@ -330,7 +339,7 @@ util::Status ComputeMetrics(TraceProcessor* tp,
 
     const auto& col = it.Get(0);
 
-    const auto& field_name = sql_metric.proto_field_name.value();
+    const auto& field_name = file_it->proto_field_name.value();
     auto opt_idx = root_descriptor.FindFieldIdx(field_name);
     if (!opt_idx.has_value())
       return util::ErrStatus("%s field not found in metrics proto",
