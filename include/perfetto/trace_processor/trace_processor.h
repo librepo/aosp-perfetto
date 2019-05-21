@@ -98,11 +98,29 @@ class TraceProcessor {
   virtual Iterator ExecuteQuery(const std::string& sql,
                                 int64_t time_queued = 0) = 0;
 
+  // Registers the given metric with the trace processor. This allows this
+  // metric to be called using ComputeMetric.
+  virtual util::Status RegisterMetric(
+      const std::string& parent,
+      const std::string& filename,
+      const base::Optional<std::string>& proto_field_name,
+      const base::Optional<std::string>& output_table_name,
+      const std::string& sql) = 0;
+
+  // Adds any extensions and associated messages from the serialized protobuf
+  // descriptors given by |proto_bytes|
+  // Note: this function is for advanced usecases only. It is inadvisable to
+  // call this function without understanding the intricacies of the metrics
+  // platform.
+  virtual util::Status ExtendMetricsProto(
+      const uint8_t* file_descriptor_set_bytes,
+      size_t file_descriptor_set_size) = 0;
+
   // Computes the given metrics on the loded portion of the trace. If
   // successful, the output argument |metrics_proto| will be filled with the
   // proto-encoded bytes for the message TraceMetrics in
   // perfetto/metrics/metrics.proto.
-  virtual util::Status ComputeMetric(
+  virtual util::Status ComputeMetrics(
       const std::vector<std::string>& metric_names,
       std::vector<uint8_t>* metrics_proto) = 0;
 
