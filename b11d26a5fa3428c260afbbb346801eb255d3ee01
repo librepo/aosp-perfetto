@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "faf5db2a_a9294070",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T10:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06be26e3_22457602",
+      "range": {
+        "startLine": 3,
+        "startChar": 58,
+        "endLine": 3,
+        "endChar": 59
+      },
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d43603e5_36bb5221",
         "filename": "include/perfetto/public/README.md",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7acaf9a4_27762a3e",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T10:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d43603e5_36bb5221",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab7577a7_9fc6f38f",
         "filename": "include/perfetto/public/README.md",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-05-21T08:03:13Z",
       "side": 1,
       "message": "when adding new stuff here, we still need to be careful about naming clashes in the perfetto namespace with entities from the non-public headers/sources, right?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 42
+      },
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3da386d_d27db711",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T10:57:43Z",
+      "side": 1,
+      "message": "Yeah correct.\nWondering whether we should wrap all this into its own namespace (perfetto::api?), feels a bit weird though. The risk of naming collisions should be quite low and, regardless of this, I am generally opposed to have two classes with the same name in a codebase in different namespaces, because that still confuses humans and makes codesearch more complicated.",
+      "parentUuid": "ab7577a7_9fc6f38f",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -91,6 +163,30 @@
       "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67dd1a11_169f75c7",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T10:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b9fdf8_4728d4e1",
+      "range": {
+        "startLine": 21,
+        "startChar": 74,
+        "endLine": 21,
+        "endChar": 75
+      },
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "bfda7124_9454694e",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T10:57:43Z",
+      "side": 1,
+      "message": "All posix platforms really, added a note.",
+      "parentUuid": "a0513f1b_63f77c2c",
+      "range": {
+        "startLine": 76,
+        "startChar": 48,
+        "endLine": 76,
+        "endChar": 49
+      },
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c977f54_39d4abce",
         "filename": "include/perfetto/public/README.md",
         "patchSetId": 3
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "893ab2e2_d3cfd307",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T10:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c977f54_39d4abce",
+      "range": {
+        "startLine": 105,
+        "startChar": 25,
+        "endLine": 105,
+        "endChar": 34
+      },
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45c777f9_030a2e40",
         "filename": "include/perfetto/public/README.md",
         "patchSetId": 3
@@ -183,6 +327,30 @@
       "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70a91c8d_754a71e0",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T10:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45c777f9_030a2e40",
+      "range": {
+        "startLine": 112,
+        "startChar": 31,
+        "endLine": 112,
+        "endChar": 32
+      },
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +515,30 @@
       "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc674d0_391cf0d3",
+        "filename": "include/perfetto/public/internal/tracing_tls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T10:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "187f7fa1_a66f64b8",
+      "range": {
+        "startLine": 62,
+        "startChar": 57,
+        "endLine": 62,
+        "endChar": 63
+      },
+      "revId": "b11d26a5fa3428c260afbbb346801eb255d3ee01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
