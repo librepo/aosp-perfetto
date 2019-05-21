@@ -30,6 +30,8 @@ SOURCE_TARGET = {
             'src/perfetto_cmd/perfetto_config.descriptor.h',
     'protos/perfetto/metrics/metrics.proto':
             'src/trace_processor/metrics/metrics.descriptor.h',
+    'protos/perfetto/metrics/metrics_registry.proto':
+            'src/trace_processor/metrics/metrics_registry.descriptor.h',
 }
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
