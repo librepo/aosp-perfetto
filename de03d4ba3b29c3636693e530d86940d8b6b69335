@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e53d8aab_33e6033d",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "should we add thread checks to these other Producer interface methods (Setup/Start/StopDS/Flush/ClearIncrState) too?",
+      "range": {
+        "startLine": 68,
+        "startChar": 37,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5717f0bd_20d420cc",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "tell the backend about it now?",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 15
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78834d58_a95cd2e1",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "add thread checks also for OnTracingDisabled/OnTraceData?",
+      "range": {
+        "startLine": 135,
+        "startChar": 37,
+        "endLine": 135,
+        "endChar": 54
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67b3a445_69aabdcf",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "Add comment: (?)\n\n// Can be destroyed on any thread.",
+      "range": {
+        "startLine": 194,
+        "startChar": 39,
+        "endLine": 194,
+        "endChar": 57
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3174e743_c3e045f0",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "nit: add comma after \"muxer\".. or just \"the muxer, producers and service ..\"",
+      "range": {
+        "startLine": 259,
+        "startChar": 33,
+        "endLine": 259,
+        "endChar": 38
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1bd1f38_f2c6b929",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "Do we need multiple bits per instance in this bitmap then to distinguish whether it is uninitialized / initialized / started?",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 75
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a28b2a47_03914d18",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "Hm, this also means that we can theoretically get into a Trace() call on another thread before OnSetup / OnStart have been called / completed running. Maybe it\u0027s worth fixing this sooner rather than later.",
+      "range": {
+        "startLine": 361,
+        "startChar": 33,
+        "endLine": 361,
+        "endChar": 45
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71407a6f_29e2807e",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "DataSource",
+      "range": {
+        "startLine": 450,
+        "startChar": 20,
+        "endLine": 450,
+        "endChar": 31
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4827d4c4_901a2489",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "strike?",
+      "range": {
+        "startLine": 587,
+        "startChar": 18,
+        "endLine": 587,
+        "endChar": 22
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d09569_26d9a8a6",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "nit: When any (service behind a) backend",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 49
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c9011e_f7cf8c4c",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "capitalization: ReadTracingSessionData",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a70a39_41da041d",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "TracingMuxerImpl?",
+      "range": {
+        "startLine": 131,
+        "startChar": 15,
+        "endLine": 131,
+        "endChar": 26
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ebfa68_3fede8fd",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "Consumer",
+      "range": {
+        "startLine": 181,
+        "startChar": 17,
+        "endLine": 181,
+        "endChar": 25
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d0c3e5_61006019",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:33:32Z",
+      "side": 1,
+      "message": "nit: add period",
+      "range": {
+        "startLine": 214,
+        "startChar": 60,
+        "endLine": 214,
+        "endChar": 61
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
