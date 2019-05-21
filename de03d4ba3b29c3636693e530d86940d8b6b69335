@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "690611c5_eab5f9a1",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "oh yeah, somehow I forgot. done",
+      "parentUuid": "e53d8aab_33e6033d",
+      "range": {
+        "startLine": 68,
+        "startChar": 37,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5717f0bd_20d420cc",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0653a657_08dae812",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5717f0bd_20d420cc",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 15
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "92e957ce_305308e5",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78834d58_a95cd2e1",
+      "range": {
+        "startLine": 135,
+        "startChar": 37,
+        "endLine": 135,
+        "endChar": 54
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b27806ca_b8cf4782",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2019-05-21T15:02:37Z",
       "side": 1,
       "message": "I suppose there\u0027s no easy way to std::move() the data into the callback to avoid the copy here?",
+      "range": {
+        "startLine": 153,
+        "startChar": 37,
+        "endLine": 153,
+        "endChar": 40
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ee37a0_dd9b758d",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "no, apparently no unique lambdas, at least until c++17",
+      "parentUuid": "b27806ca_b8cf4782",
       "range": {
         "startLine": 153,
         "startChar": 37,
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "37d65f97_b900b053",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "ah good point, done.",
+      "parentUuid": "ddb25b2d_05399436",
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67b3a445_69aabdcf",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 4
@@ -131,6 +245,30 @@
       "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2710a3d_8fa5876a",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67b3a445_69aabdcf",
+      "range": {
+        "startLine": 194,
+        "startChar": 39,
+        "endLine": 194,
+        "endChar": 57
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "559950fe_9e82b9ff",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3174e743_c3e045f0",
+      "range": {
+        "startLine": 259,
+        "startChar": 33,
+        "endLine": 259,
+        "endChar": 38
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1bd1f38_f2c6b929",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 4
@@ -168,6 +330,30 @@
       "writtenOn": "2019-05-21T10:33:32Z",
       "side": 1,
       "message": "Do we need multiple bits per instance in this bitmap then to distinguish whether it is uninitialized / initialized / started?",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 75
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d1ac46d_0172270c",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "I think once we have one bit it\u0027s fine (so we know it\u0027s not uninitialized memory).\nAny other state can be stored in the array entry once we know it\u0027s initialized.",
+      "parentUuid": "b1bd1f38_f2c6b929",
       "range": {
         "startLine": 359,
         "startChar": 0,
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "b46c1462_1f6bf324",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Alright, fixed. After all was easier than expected",
+      "parentUuid": "a28b2a47_03914d18",
+      "range": {
+        "startLine": 361,
+        "startChar": 33,
+        "endLine": 361,
+        "endChar": 45
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71407a6f_29e2807e",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 4
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "93093747_5a05e174",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71407a6f_29e2807e",
+      "range": {
+        "startLine": 450,
+        "startChar": 20,
+        "endLine": 450,
+        "endChar": 31
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6d3ad54_687f3bd0",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 4
@@ -237,6 +471,30 @@
       "writtenOn": "2019-05-21T15:02:37Z",
       "side": 1,
       "message": "Seems like the logic in here + StartTracingSession + StopTracingSession could move into ConsumerImpl since it doesn\u0027t depend on the muxer at all. That would also simplify the case where we need to call back here in OnConnected for no particular reason.",
+      "range": {
+        "startLine": 494,
+        "startChar": 2,
+        "endLine": 494,
+        "endChar": 10
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99500c9d_0e029259",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Hmm not really. these methods are called via the TracingSessionImpl methods (the RAII object that is returned to the API client). They can be called form any thread, and we can\u0027t try to get the consumer becausw we are on the wrong thread. The only thing we can do there is posting to the TraceMuxer, hence why the hop.",
+      "parentUuid": "c6d3ad54_687f3bd0",
       "range": {
         "startLine": 494,
         "startChar": 2,
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "26b59e58_4ecb4a51",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "231ff156_8019201e",
+      "range": {
+        "startLine": 564,
+        "startChar": 12,
+        "endLine": 564,
+        "endChar": 32
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4827d4c4_901a2489",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 4
@@ -292,6 +574,30 @@
       "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2893dcd_f0019b56",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4827d4c4_901a2489",
+      "range": {
+        "startLine": 587,
+        "startChar": 18,
+        "endLine": 587,
+        "endChar": 22
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "1420cc89_083ab03b",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfa202d5_74ee5d9f",
+      "range": {
+        "startLine": 593,
+        "startChar": 20,
+        "endLine": 593,
+        "endChar": 45
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eed495c3_7b5c8335",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 4
@@ -338,6 +668,30 @@
       "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46397a80_8f293f2a",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed495c3_7b5c8335",
+      "range": {
+        "startLine": 596,
+        "startChar": 26,
+        "endLine": 596,
+        "endChar": 30
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -364,6 +718,30 @@
     },
     {
       "key": {
+        "uuid": "31aa0cfa_29f6d62c",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f10042_88b30f66",
+      "range": {
+        "startLine": 610,
+        "startChar": 69,
+        "endLine": 610,
+        "endChar": 74
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27d09569_26d9a8a6",
         "filename": "src/public/internal/tracing_muxer_impl.h",
         "patchSetId": 4
@@ -384,6 +762,30 @@
       "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f717008f_509f1d70",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27d09569_26d9a8a6",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 49
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -410,6 +812,30 @@
     },
     {
       "key": {
+        "uuid": "fa284b64_da891a4a",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4f0f6e7_0068a5a8",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 27
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9c9011e_f7cf8c4c",
         "filename": "src/public/internal/tracing_muxer_impl.h",
         "patchSetId": 4
@@ -430,6 +856,30 @@
       "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a512634a_f10e4eb1",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9c9011e_f7cf8c4c",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -456,6 +906,30 @@
     },
     {
       "key": {
+        "uuid": "b25c2915_e6d690e4",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87a70a39_41da041d",
+      "range": {
+        "startLine": 131,
+        "startChar": 15,
+        "endLine": 131,
+        "endChar": 26
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9ebfa68_3fede8fd",
         "filename": "src/public/internal/tracing_muxer_impl.h",
         "patchSetId": 4
@@ -476,6 +950,30 @@
       "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c64ce50d_7d38dad9",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ebfa68_3fede8fd",
+      "range": {
+        "startLine": 181,
+        "startChar": 17,
+        "endLine": 181,
+        "endChar": 25
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -502,6 +1000,30 @@
     },
     {
       "key": {
+        "uuid": "d148c264_581f4875",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72d0c3e5_61006019",
+      "range": {
+        "startLine": 214,
+        "startChar": 60,
+        "endLine": 214,
+        "endChar": 61
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00ebf043_580f4417",
         "filename": "src/public/internal/tracing_muxer_impl.h",
         "patchSetId": 4
@@ -522,6 +1044,30 @@
       "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e62d86b_fc3b5806",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T15:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ebf043_580f4417",
+      "range": {
+        "startLine": 235,
+        "startChar": 25,
+        "endLine": 235,
+        "endChar": 35
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
