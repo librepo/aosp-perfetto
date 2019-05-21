@@ -16,11 +16,65 @@
 import argparse
 import os
 import sys
+import textwrap
+
+from google.protobuf import descriptor, descriptor_pb2, message_factory
+from google.protobuf import reflection, text_format
+from google.protobuf.pyext import _message
 
 # Converts the SQL metrics for trace processor into a C++ header with the SQL
 # as a string constant to allow trace processor to exectue the metrics.
 
-REPLACEMENT_HEADER = '''/*
+def read_registry(metrics_descriptor, registry_file):
+  file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
+  with open(metrics_descriptor, "rb") as t:
+    descriptor_content = t.read()
+    file_desc_set_pb2.MergeFromString(descriptor_content)
+
+  desc_by_path = {}
+  for f_desc_pb2 in file_desc_set_pb2.file:
+    f_desc_pb2_encode = f_desc_pb2.SerializeToString()
+    f_desc = descriptor.FileDescriptor(
+        name=f_desc_pb2.name,
+        package=f_desc_pb2.package,
+        serialized_pb=f_desc_pb2_encode)
+
+    for desc in f_desc.message_types_by_name.values():
+      desc_by_path[desc.full_name] = desc
+
+  registry = message_factory.MessageFactory().GetPrototype(
+      desc_by_path['perfetto.protos.MetricsRegistry'])()
+
+  with open(registry_file, 'r') as r:
+    text_format.Merge(r.read(), registry)
+  return registry
+
+def main():
+  parser = argparse.ArgumentParser()
+  parser.add_argument('--cpp_out', required=True)
+  parser.add_argument('--metrics-descriptor', required=True)
+  parser.add_argument('registry_file')
+  args = parser.parse_args()
+
+  registry = read_registry(args.metrics_descriptor, args.registry_file)
+  registry_dir = os.path.dirname(args.registry_file)
+  for file in registry.file:
+    absolute_path = os.path.join(registry_dir, file.path)
+    with open(absolute_path, 'r') as sql_file:
+      file.sql = "".join(
+          x for x in sql_file.readlines() if not x.startswith('--')).strip()
+
+  include_guard = args.cpp_out.replace('/', '_').replace('.', '_').upper() + '_'
+  with open(args.cpp_out, 'w+') as output:
+    s = registry.SerializeToString()
+
+    binary = '{' + ', '.join('{0:#04x}'.format(ord(c)) for c in s) + '}'
+    binary = textwrap.fill(binary,
+        width=80,
+        initial_indent='    ',
+        subsequent_indent='     ')
+
+    output.write("""/*
  * Copyright (C) 2019 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,67 +96,30 @@ REPLACEMENT_HEADER = '''/*
  *******************************************************************************
  */
 
- #include <string.h>
-'''
+#ifndef {include_guard}
+#define {include_guard}
 
-NAMESPACE_BEGIN = '''
-namespace perfetto {
-namespace trace_processor {
-namespace metrics {
-namespace sql_metrics {
-'''
+#include <array>
+#include <string.h>
 
-FILE_TO_SQL_STRUCT = '''
-struct FileToSql {
-  const char* filename;
-  const char* sql;
-};
-'''
+namespace perfetto {{
+namespace trace_processor {{
+namespace metrics {{
 
-NAMESPACE_END = '''
-}  // namespace sql_metrics
-}  // namespace metrics
-}  // namespace trace_processor
-}  // namsepace perfetto
-'''
+constexpr std::array<uint8_t, {size}> {constant_name}{{
+{binary}}};
 
-def filename_to_variable(filename):
-  return "k" + "".join([x.capitalize() for x in filename.split("_")])
+}}  // namespace metrics
+}}  // namespace trace_processor
+}}  // namsepace perfetto
 
-def main():
-  parser = argparse.ArgumentParser()
-  parser.add_argument('--cpp_out', required=True)
-  parser.add_argument('sql_files', nargs='*')
-  args = parser.parse_args()
-
-  # Extract the SQL output from each file.
-  sql_outputs = {}
-  for file_name in args.sql_files:
-    with open(file_name, 'r') as f:
-      basename = os.path.basename(file_name)
-      sql_outputs[basename] = "".join(
-        x for x in f.readlines() if not x.startswith('--'))
-
-  with open(args.cpp_out, 'w+') as output:
-    output.write(REPLACEMENT_HEADER)
-    output.write(NAMESPACE_BEGIN)
-
-    # Create the C++ variable for each SQL file.
-    for name, sql in sql_outputs.items():
-      variable = filename_to_variable(os.path.splitext(name)[0])
-      output.write('\nconst char {}[] = R"gendelimiter(\n{})gendelimiter";\n'
-        .format(variable, sql))
-
-    output.write(FILE_TO_SQL_STRUCT)
-
-    # Create mapping of filename to variable name for each variable.
-    output.write("\nconst FileToSql kFileToSql[] = {")
-    for name in sql_outputs.keys():
-      variable = filename_to_variable(os.path.splitext(name)[0])
-      output.write('\n  {{"{}", {}}},\n'.format(name, variable))
-    output.write("};\n")
-
-    output.write(NAMESPACE_END)
+#endif  // {include_guard}
+""".format(**{
+      'include_guard': include_guard,
+      'size': len(s),
+      'constant_name': 'kBuiltinMetricRegistry',
+      'binary': binary
+    }))
 
   return 0
 
