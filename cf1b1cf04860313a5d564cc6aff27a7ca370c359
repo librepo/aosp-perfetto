@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a07dbc9_49f6c996",
+        "filename": "src/trace_processor/trace_metadata.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T11:04:01Z",
+      "side": 1,
+      "message": "nit: just \"metadata\"? (same for the filename?)",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "cf1b1cf04860313a5d564cc6aff27a7ca370c359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10ffeab1_00a5ffa4",
+        "filename": "src/trace_processor/trace_metadata.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T11:04:01Z",
+      "side": 1,
+      "message": "maybe prefix these fields with \"benchmark_\". (Also, what kind of \"label\" is it?)",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "cf1b1cf04860313a5d564cc6aff27a7ca370c359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e911d697_4a7a97a2",
+        "filename": "src/trace_processor/trace_metadata_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T11:04:01Z",
+      "side": 1,
+      "message": "also here, maybe just MetadataTable (same for filename)?",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "cf1b1cf04860313a5d564cc6aff27a7ca370c359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
