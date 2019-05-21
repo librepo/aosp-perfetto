@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "eafb5037_cfed83d9",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "maybe also mention DEFINE_DATA_SOURCE_STATIC_MEMBERS?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 3
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "807020c2_4562cf50",
         "filename": "include/perfetto/public/README.md",
         "patchSetId": 3
@@ -13,6 +36,30 @@
       "writtenOn": "2019-05-20T19:19:22Z",
       "side": 1,
       "message": "s/trace_args/ctx/",
+      "range": {
+        "startLine": 105,
+        "startChar": 39,
+        "endLine": 105,
+        "endChar": 49
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "407e169c_d7512736",
+        "filename": "include/perfetto/public/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "ah, also just commented on your base patch. I think this also isn\u0027t a pointer anymore?",
+      "parentUuid": "807020c2_4562cf50",
       "range": {
         "startLine": 105,
         "startChar": 39,
@@ -110,6 +157,29 @@
     },
     {
       "key": {
+        "uuid": "17ce58a7_b19a281f",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "might need a comment that and why this involves locking. I assume that this can in theory also return a nullptr, if the DS is stopped concurrently to the Trace() call?",
+      "range": {
+        "startLine": 87,
+        "startChar": 20,
+        "endLine": 87,
+        "endChar": 39
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0011943_a2ece6a2",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -150,6 +220,29 @@
     },
     {
       "key": {
+        "uuid": "f9a799f8_68f56d4a",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "the data source is",
+      "range": {
+        "startLine": 112,
+        "startChar": 45,
+        "endLine": 112,
+        "endChar": 49
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5acc54b9_31074983",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -166,6 +259,52 @@
         "startChar": 35,
         "endLine": 122,
         "endChar": 42
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de15ad85_bca11938",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "This method doesn\u0027t call TryGet anymore, just TryGetCached.",
+      "range": {
+        "startLine": 122,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 15
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d711108f_053b445e",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "have?",
+      "range": {
+        "startLine": 145,
+        "startChar": 75,
+        "endLine": 145,
+        "endChar": 78
       },
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -265,6 +404,98 @@
     },
     {
       "key": {
+        "uuid": "0f22e58c_cf3c09b6",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "what if instance_state is modified concurrently? Do we rely on the implementation throwing out chunks to \"bad\" buffer_id/backend_id combinations?",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 55
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1371e6fe_e27d797b",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "data source instance?",
+      "range": {
+        "startLine": 42,
+        "startChar": 49,
+        "endLine": 42,
+        "endChar": 60
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eedd736_8f37f794",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "scope",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c2f203_7eb385f8",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "it\u0027s",
+      "range": {
+        "startLine": 62,
+        "startChar": 52,
+        "endLine": 62,
+        "endChar": 55
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbcfcef1_f01d02a9",
         "filename": "include/perfetto/public/internal/data_source_internal.h",
         "patchSetId": 3
@@ -276,6 +507,29 @@
       "writtenOn": "2019-05-17T17:42:24Z",
       "side": 1,
       "message": "spelling nit: from",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d6e74d_c8ed1691",
+        "filename": "include/perfetto/public/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "maybe add a comment what each bit in here signifies?",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 39
+      },
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -339,6 +593,29 @@
     },
     {
       "key": {
+        "uuid": "9976b4f0_39c7e98b",
+        "filename": "include/perfetto/public/internal/tracing_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "why bool? (add a comment?) return value is also ignored at call site right now.",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc184016_9c344c43",
         "filename": "include/perfetto/public/internal/tracing_muxer.h",
         "patchSetId": 3
@@ -373,6 +650,98 @@
       "writtenOn": "2019-05-17T17:42:24Z",
       "side": 1,
       "message": "Would this ever be called without std::memory_order_relaxed?",
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12f642be_23892b24",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "do we need this one here?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79804732_3d856806",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "on a new thread?",
+      "range": {
+        "startLine": 49,
+        "startChar": 41,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff11896_4e3f529b",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "TracingInitArgs::custom_backend",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1906b29f_4ceabafb",
+        "filename": "include/perfetto/public/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T09:08:51Z",
+      "side": 1,
+      "message": "This assumes that we only ever have a single custom backend. Is that OK?",
+      "range": {
+        "startLine": 63,
+        "startChar": 36,
+        "endLine": 63,
+        "endChar": 47
+      },
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
