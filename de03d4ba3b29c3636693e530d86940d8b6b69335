@@ -71,6 +71,46 @@
     },
     {
       "key": {
+        "uuid": "b27806ca_b8cf4782",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-21T15:02:37Z",
+      "side": 1,
+      "message": "I suppose there\u0027s no easy way to std::move() the data into the callback to avoid the copy here?",
+      "range": {
+        "startLine": 153,
+        "startChar": 37,
+        "endLine": 153,
+        "endChar": 40
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddb25b2d_05399436",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-21T15:02:37Z",
+      "side": 1,
+      "message": "If !has_more, let\u0027s clear read_trace_callback_ in case it\u0027s keeping some expensive object alive on the user\u0027s side.",
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67b3a445_69aabdcf",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 4
@@ -186,6 +226,52 @@
     },
     {
       "key": {
+        "uuid": "c6d3ad54_687f3bd0",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-21T15:02:37Z",
+      "side": 1,
+      "message": "Seems like the logic in here + StartTracingSession + StopTracingSession could move into ConsumerImpl since it doesn\u0027t depend on the muxer at all. That would also simplify the case where we need to call back here in OnConnected for no particular reason.",
+      "range": {
+        "startLine": 494,
+        "startChar": 2,
+        "endLine": 494,
+        "endChar": 10
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "231ff156_8019201e",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-21T15:02:37Z",
+      "side": 1,
+      "message": "DCHECK that there wasn\u0027t another callback already set?",
+      "range": {
+        "startLine": 564,
+        "startChar": 12,
+        "endLine": 564,
+        "endChar": 32
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4827d4c4_901a2489",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 4
@@ -209,6 +295,75 @@
     },
     {
       "key": {
+        "uuid": "cfa202d5_74ee5d9f",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-21T15:02:37Z",
+      "side": 1,
+      "message": "\"can only specify one backend\" to make this clearer?",
+      "range": {
+        "startLine": 593,
+        "startChar": 20,
+        "endLine": 593,
+        "endChar": 45
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eed495c3_7b5c8335",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-21T15:02:37Z",
+      "side": 1,
+      "message": "Maybe add a comment saying capturing |this| is fine since we are a singleton that never gets deleted?",
+      "range": {
+        "startLine": 596,
+        "startChar": 26,
+        "endLine": 596,
+        "endChar": 30
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f10042_88b30f66",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-21T15:02:37Z",
+      "side": 1,
+      "message": "Let\u0027s log backend_type too.",
+      "range": {
+        "startLine": 610,
+        "startChar": 69,
+        "endLine": 610,
+        "endChar": 74
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "27d09569_26d9a8a6",
         "filename": "src/public/internal/tracing_muxer_impl.h",
         "patchSetId": 4
@@ -225,6 +380,29 @@
         "startChar": 6,
         "endLine": 72,
         "endChar": 49
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f0f6e7_0068a5a8",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-21T15:02:37Z",
+      "side": 1,
+      "message": "nit: Make this private since we have the singleton above?",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 27
       },
       "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -317,6 +495,29 @@
         "startChar": 60,
         "endLine": 214,
         "endChar": 61
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ebf043_580f4417",
+        "filename": "src/public/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-21T15:02:37Z",
+      "side": 1,
+      "message": "Should we have initializers for these fields too like below?",
+      "range": {
+        "startLine": 235,
+        "startChar": 25,
+        "endLine": 235,
+        "endChar": 35
       },
       "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
