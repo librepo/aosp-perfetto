@@ -518,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "58b3ffe7_a036bc4d",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T15:40:30Z",
+      "side": 1,
+      "message": "Is the instance at index N the instance for tracing session N? What if a DS is twice in the same tracing session, then we\u0027d have two instances N and N + 1 for tracing session M.\n\nGuess my point is, the bitmap itself doesn\u0027t indicate the tracing session index. It\u0027s just which instances are active. The state of the instance has the \"session index\" (i.e. backend + buffer ID).",
+      "parentUuid": "15aa04a4_53a0a5cd",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 80
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5acc54b9_31074983",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
@@ -855,6 +879,30 @@
       "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6bbb05d_991d5b2f",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T15:40:30Z",
+      "side": 1,
+      "message": "sgtm, thanks :)",
+      "parentUuid": "a35c0292_c8ac9cc3",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 55
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
