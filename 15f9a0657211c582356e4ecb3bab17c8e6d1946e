@@ -243,6 +243,29 @@
     },
     {
       "key": {
+        "uuid": "01496800_7ae3a07a",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-21T10:26:41Z",
+      "side": 1,
+      "message": "Does the bitmap itself indicate this? Seems like the instance state does this instead.",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 80
+      },
+      "revId": "15f9a0657211c582356e4ecb3bab17c8e6d1946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5acc54b9_31074983",
         "filename": "include/perfetto/public/data_source.h",
         "patchSetId": 3
