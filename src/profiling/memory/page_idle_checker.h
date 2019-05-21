@@ -30,9 +30,12 @@ uint64_t GetLastPageShare(uint64_t addr, size_t size);
 
 class PageIdleChecker {
  public:
-  PageIdleChecker(base::ScopedFile pagemap_fd, base::ScopedFile kpageflags_fd)
+  PageIdleChecker(base::ScopedFile pagemap_fd,
+                  base::ScopedFile kpageflags_fd,
+                  base::ScopedFile bitmap_fd)
       : pagemap_fd_(std::move(pagemap_fd)),
-        kpageflags_fd_(std::move(kpageflags_fd)) {}
+        kpageflags_fd_(std::move(kpageflags_fd)),
+        bitmap_fd_(std::move(bitmap_fd)) {}
 
   // Return number of bytes of allocation of size bytes starting at alloc that
   // are on unreferenced pages.
@@ -40,8 +43,11 @@ class PageIdleChecker {
   int64_t OnIdlePage(uint64_t addr, size_t size);
 
  private:
+  void MarkPageIdle(uint64_t phys_page_nr);
+
   base::ScopedFile pagemap_fd_;
   base::ScopedFile kpageflags_fd_;
+  base::ScopedFile bitmap_fd_;
 };
 
 }  // namespace profiling

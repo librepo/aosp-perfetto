@@ -26,7 +26,7 @@ namespace {
 constexpr uint64_t kIsInRam = 1ULL << 63;
 constexpr uint64_t kRamPhysicalPageMask = ~(~0ULL << 55);
 
-constexpr uint64_t kPhysPageReferenced = 1ULL << 2;
+constexpr uint64_t kPhysPageIdle = 1ULL << 25;
 
 }  // namespace
 
@@ -65,16 +65,32 @@ int64_t PageIdleChecker::OnIdlePage(uint64_t addr, size_t size) {
                                    phys_off) != sizeof(phys_page_info)) {
       return -1;
     }
-    if (!(phys_page_info & kPhysPageReferenced)) {
+    if (!(phys_page_info & kPhysPageIdle)) {
       if (i == 0)
         idle_mem += GetFirstPageShare(addr, size);
       else if (i == pages - 1)
         idle_mem += GetLastPageShare(addr, size);
       else
         idle_mem += base::kPageSize;
+      MarkPageIdle(phys_page_nr);
     }
   }
   return idle_mem;
+}
+
+void PageIdleChecker::MarkPageIdle(uint64_t phys_page_nr) {
+  // The file implements a bitmap where each bit corresponds to a memory page.
+  // The bitmap is represented by an array of 8-byte integers, and the page at
+  // PFN #i is mapped to bit #i%64 of array element #i/64, byte order i
+  // native. When a bit is set, the corresponding page is idle.
+  // See https://www.kernel.org/doc/Documentation/vm/idle_page_tracking.txt
+  off64_t offset = 8 * (phys_page_nr / 64);
+  size_t bit_offset = phys_page_nr % 64;
+  uint64_t bit_pattern = 1 << bit_offset;
+  if (pwrite64(*bitmap_fd_, &bit_pattern, sizeof(bit_pattern), offset) !=
+      static_cast<ssize_t>(sizeof(bit_pattern))) {
+    PERFETTO_DFATAL_OR_ELOG("Failed to write bit pattern.");
+  }
 }
 
 uint64_t GetFirstPageShare(uint64_t addr, size_t size) {

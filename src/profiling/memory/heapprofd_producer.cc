@@ -94,6 +94,20 @@ size_t Log2LessThan(uint64_t value) {
   return i;
 }
 
+base::Optional<PageIdleChecker> MakePageIdleChecker(base::ScopedFile pagemap) {
+  base::ScopedFile kpageflags(base::OpenFile("/proc/kpageflags", O_RDONLY));
+  base::ScopedFile bitmap(
+      base::OpenFile("/sys/kernel/mm/page_idle/bitmap", O_RDONLY));
+  if (!kpageflags) {
+    PERFETTO_DFATAL_OR_ELOG("Failed to open /proc/kpageflags");
+  }
+  if (!bitmap) {
+    PERFETTO_DFATAL_OR_ELOG("Failed to open /sys/kernel/mm/page_idle/bitmap");
+  }
+  return PageIdleChecker(std::move(pagemap), std::move(kpageflags),
+                         std::move(bitmap));
+}
+
 }  // namespace
 
 const uint64_t LogHistogram::kMaxBucket = 0;
@@ -696,13 +710,8 @@ void HeapprofdProducer::SocketDelegate::OnDataAvailable(
 
     ProcessState& process_state = it_and_inserted.first->second;
     if (data_source.config.idle_allocations()) {
-      base::ScopedFile kpageflags(base::OpenFile("/proc/kpageflags", O_RDONLY));
-      if (kpageflags) {
-        process_state.page_idle_checker = PageIdleChecker(
-            std::move(fds[kHandshakePageMap]), std::move(kpageflags));
-      } else {
-        PERFETTO_DFATAL_OR_ELOG("Failed to open /proc/kpageflags");
-      }
+      process_state.page_idle_checker =
+          MakePageIdleChecker(std::move(fds[kHandshakePageMap]));
     }
 
     PERFETTO_DLOG("%d: Received FDs.", self->peer_pid());
