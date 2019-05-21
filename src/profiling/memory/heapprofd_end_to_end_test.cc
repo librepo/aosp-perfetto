@@ -24,7 +24,9 @@
 #include "src/profiling/memory/heapprofd_producer.h"
 #include "src/tracing/ipc/default_socket.h"
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #include <sys/system_properties.h>
+#endif
 
 #include <fcntl.h>
 #include <sys/types.h>
@@ -32,8 +34,13 @@
 
 // This test only works when run on Android using an Android Q version of
 // Bionic.
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-#error "This test can only be used on Android."
+// TODO(b/118428762): look into unwinding issues on x86.
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) ||                        \
+    PERFETTO_BUILDFLAG(PERFETTO_START_DAEMONS) || defined(__i386__) || \
+    defined(__x86_64__)
+#define MAYBE_SKIP(x) DISABLED_##x
+#else
+#define MAYBE_SKIP(x) x
 #endif
 
 namespace perfetto {
@@ -43,7 +50,7 @@ namespace {
 // If we're building on Android and starting the daemons ourselves,
 // create the sockets in a world-writable location.
 #if PERFETTO_BUILDFLAG(PERFETTO_START_DAEMONS)
-constexpr const char* kTestProducerSockName "/data/local/tmp/traced_producer";
+constexpr const char* kTestProducerSockName = "/data/local/tmp/traced_producer";
 #endif
 
 constexpr useconds_t kMsToUs = 1000;
@@ -68,8 +75,9 @@ class HeapprofdDelegate : public ThreadDelegate {
   std::unique_ptr<HeapprofdProducer> producer_;
 };
 
-constexpr const char* kEnableHeapprofdProperty = "persist.heapprofd.enable";
 constexpr const char* kHeapprofdModeProperty = "heapprofd.userdebug.mode";
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 
 std::string ReadProperty(const std::string& name, std::string def) {
   const prop_info* pi = __system_property_find(name.c_str());
@@ -84,7 +92,7 @@ std::string ReadProperty(const std::string& name, std::string def) {
   return def;
 }
 
-int __attribute__((unused)) SetModeProperty(std::string* value) {
+int SetModeProperty(std::string* value) {
   if (value) {
     __system_property_set(kHeapprofdModeProperty, value->c_str());
     delete value;
@@ -106,13 +114,24 @@ base::ScopedResource<std::string*, SetModeProperty, nullptr> DisableFork() {
       new std::string(prev_property_value));
 }
 
-int __attribute__((unused)) SetEnableProperty(std::string* value) {
-  if (value) {
-    __system_property_set(kEnableHeapprofdProperty, value->c_str());
-    delete value;
-  }
+#else
+std::string ReadProperty(const std::string&, std::string) {
+  return "";
+}
+
+int SetModeProperty(std::string*) {
   return 0;
 }
+
+base::ScopedResource<std::string*, SetModeProperty, nullptr> EnableFork() {
+  return base::ScopedResource<std::string*, SetModeProperty, nullptr>(nullptr);
+}
+
+base::ScopedResource<std::string*, SetModeProperty, nullptr> DisableFork() {
+  return base::ScopedResource<std::string*, SetModeProperty, nullptr>(nullptr);
+}
+
+#endif
 
 constexpr size_t kStartupAllocSize = 10;
 
@@ -193,10 +212,16 @@ class HeapprofdEndToEnd : public ::testing::Test {
     // and then set to 1 again too quickly, init decides that the service is
     // "restarting" and waits before restarting it.
     usleep(50000);
+#if PERFETTO_BUILDFLAG(PERFETTO_START_DAEMONS)
+    producer_thread_.reset(new TaskRunnerThread("perfetto.prd"));
+    producer_thread_->Start(std::unique_ptr<HeapprofdDelegate>(
+        new HeapprofdDelegate(kTestProducerSockName)));
+#endif
   }
 
  protected:
   base::TestTaskRunner task_runner;
+  std::unique_ptr<TaskRunnerThread> producer_thread_;
 
   std::unique_ptr<TestHelper> Trace(const TraceConfig& trace_config) {
     auto helper = GetHelper(&task_runner);
@@ -300,12 +325,6 @@ class HeapprofdEndToEnd : public ::testing::Test {
     }
     EXPECT_GT(dumps, 0);
   }
-
-#if PERFETTO_BUILDFLAG(PERFETTO_START_DAEMONS)
-  TaskRunnerThread producer_thread("perfetto.prd");
-  producer_thread.Start(std::unique_ptr<HeapprofdDelegate>(
-      new HeapprofdDelegate(kTestProducerSockName)));
-#endif
 
   void Smoke() {
     constexpr size_t kAllocSize = 1024;
@@ -934,13 +953,6 @@ class HeapprofdEndToEnd : public ::testing::Test {
     EXPECT_GT(total_allocated, 0);
   }
 };
-
-// TODO(b/118428762): look into unwinding issues on x86.
-#if defined(__i386__) || defined(__x86_64__)
-#define MAYBE_SKIP(x) DISABLED_##x
-#else
-#define MAYBE_SKIP(x) x
-#endif
 
 TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(Smoke_Central)) {
   auto prop = DisableFork();
