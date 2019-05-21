@@ -211,6 +211,30 @@
       "revId": "da9bc195ecedf83b7dd4a3dc32b55494c7b8b760",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90820756_d5ebd17e",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-21T13:00:52Z",
+      "side": 1,
+      "message": "\u003e Oh wait I just realized that this precise check is already in place in MaybeExtractEvents.\n\u003e I remember that, I moved it to that so that the check is inline and we avoid the \"call\" at all (instead of calling and returning).\n\u003e Is that check in MaybeExtractEvents not enough?\n\nIt is enough - it\u0027s also that another function is calling into this now.\n\nI\u0027ve moved the check back to the header file.",
+      "parentUuid": "b5df8446_8d6cfb48",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 55
+      },
+      "revId": "da9bc195ecedf83b7dd4a3dc32b55494c7b8b760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
