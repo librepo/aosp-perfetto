@@ -763,7 +763,8 @@ class TraceStorage {
   // Example usage:
   // SetMetadata(trace_metadata::benchmark_name,
   //             Variadic::String(storage->InternString("foo"));
-  void SetMetadata(size_t key, Variadic value) {
+  // Virtual for testing.
+  virtual void SetMetadata(size_t key, Variadic value) {
     PERFETTO_DCHECK(key < trace_metadata::kNumKeys);
     PERFETTO_DCHECK(trace_metadata::kKeyTypes[key] == trace_metadata::kSingle);
     PERFETTO_DCHECK(value.type == trace_metadata::kValueTypes[key]);
@@ -773,7 +774,8 @@ class TraceStorage {
   // Example usage:
   // AppendMetadata(trace_metadata::story_tags,
   //                Variadic::String(storage->InternString("bar"));
-  void AppendMetadata(size_t key, Variadic value) {
+  // Virtual for testing.
+  virtual void AppendMetadata(size_t key, Variadic value) {
     PERFETTO_DCHECK(key < trace_metadata::kNumKeys);
     PERFETTO_DCHECK(trace_metadata::kKeyTypes[key] == trace_metadata::kMulti);
     PERFETTO_DCHECK(value.type == trace_metadata::kValueTypes[key]);

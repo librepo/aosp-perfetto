@@ -47,6 +47,17 @@ struct Variadic {
     return variadic;
   }
 
+  // Used in tests.
+  bool operator==(const Variadic& other) const {
+    if (type != other.type) {
+      return false;
+    }
+    if (type == kString) {
+      return string_value == other.string_value;
+    }
+    return int_value == other.int_value;
+  }
+
   Type type;
   union {
     int64_t int_value;

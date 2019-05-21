@@ -114,6 +114,7 @@ class ProtoTraceParser : public TraceParser {
                        int64_t tts,
                        ProtoIncrementalState::PacketSequenceState*,
                        ConstBytes);
+  void ParseChromeBenchmarkMetadata(ConstBytes);
 
  private:
   TraceProcessorContext* context_;
@@ -176,6 +177,7 @@ class ProtoTraceParser : public TraceParser {
   static constexpr size_t kMmEventCounterSize = 7;
   std::array<MmEventCounterNames, kMmEventCounterSize> mm_event_counter_names_;
 
+  bool chrome_benchmark_metadata_seen_;
 };
 
 }  // namespace trace_processor
