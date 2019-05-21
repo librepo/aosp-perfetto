@@ -161,7 +161,8 @@ void TracingMuxerImpl::ConsumerImpl::OnTraceData(
   }
 
   // The shared_ptr is to avoid making a copy of the buffer when PostTask-ing.
-  std::shared_ptr<std::vector<char>> buf(new std::vector<char>(capacity));
+  std::shared_ptr<std::vector<char>> buf(new std::vector<char>());
+  buf->reserve(capacity);
   for (auto& packet : packets) {
     char* start;
     size_t size;
@@ -272,7 +273,7 @@ TracingMuxerImpl::TracingMuxerImpl(const TracingInitArgs& args)
   PERFETTO_DETACH_FROM_THREAD(thread_checker_);
 
   // Create the thread where muxer, producers and service will live.
-  task_runner_ = args.platform->CreateTaskRunner({});
+  task_runner_ = platform_->CreateTaskRunner({});
 
   // Run the initializer on that thread.
   task_runner_->PostTask([this, args] { Initialize(args); });
@@ -349,7 +350,7 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
                                        DataSourceInstanceID instance_id,
                                        const DataSourceConfig& cfg) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  PERFETTO_DLOG("Starting data source %" PRIu64 " %s", instance_id,
+  PERFETTO_DLOG("Setting up data source %" PRIu64 " %s", instance_id,
                 cfg.name().c_str());
 
   for (const auto& rds : data_sources_) {
