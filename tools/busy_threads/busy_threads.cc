@@ -18,6 +18,7 @@
 #include <stdint.h>
 #include <unistd.h>
 
+#include <algorithm>
 #include <thread>
 
 #include "perfetto/base/logging.h"
@@ -29,7 +30,7 @@
 namespace perfetto {
 namespace {
 
-__attribute__((noreturn)) void BusyWait(long busy_us, long sleep_us) {
+__attribute__((noreturn)) void BusyWait(long period_us, long busy_us) {
   while (1) {
     base::TimeNanos start = base::GetWallTimeNs();
     while ((base::GetWallTimeNs() - start).count() < busy_us * 1000) {
@@ -37,6 +38,8 @@ __attribute__((noreturn)) void BusyWait(long busy_us, long sleep_us) {
         asm volatile("" ::: "memory");
       }
     }
+    int64_t actual_busy = (base::GetWallTimeNs() - start).count() / 1000l;
+    int64_t sleep_us = std::max(period_us - actual_busy, 0l);
     if (sleep_us > 0)
       base::SleepMicroseconds(static_cast<unsigned>(sleep_us));
     else
@@ -77,14 +80,13 @@ int BusyThreadsMain(int argc, char** argv) {
     return 1;
   }
 
-  long busy_us = period_us * duty_cycle / 100;
-  long sleep_us = period_us - busy_us;
+  long busy_us = static_cast<long>(period_us * (duty_cycle / 100.0));
 
   PERFETTO_LOG(
-      "Spawning %ld threads; wait duration: %ldus; sleep duration: %ldus.",
-      num_threads, busy_us, sleep_us);
+      "Spawning %ld threads; period duration: %ldus; busy duration: %ldus.",
+      num_threads, period_us, busy_us);
   for (int i = 0; i < num_threads; i++) {
-    std::thread th(BusyWait, busy_us, sleep_us);
+    std::thread th(BusyWait, period_us, busy_us);
     th.detach();
   }
   PERFETTO_LOG("Threads spawned, Ctrl-C to stop.");
