@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61e3020d_4fa454b8",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T10:46:52Z",
+      "side": 1,
+      "message": "this is redundant given that this can\u0027t work in unbundled mode, see other comment below",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 6
+      },
+      "revId": "571c368bdc0a8bb5edca1bda1c01602188db2a5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b701d035_dcdf43e9",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T10:46:52Z",
+      "side": 1,
+      "message": "FATAL? (Same below)",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 12
+      },
+      "revId": "571c368bdc0a8bb5edca1bda1c01602188db2a5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16980ed9_435af54b",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T10:46:52Z",
+      "side": 1,
+      "message": "I think this can\u0027t really work, so I\u0027d rather make this a FATAL than adding code that pretend it works but it doesn\u0027t?",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 6
+      },
+      "revId": "571c368bdc0a8bb5edca1bda1c01602188db2a5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
