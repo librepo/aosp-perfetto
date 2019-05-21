@@ -1,0 +1,46 @@
+/*
+ * Copyright (C) 2019 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+option optimize_for = LITE_RUNTIME;
+
+package perfetto.protos;
+
+// Registry for SQL based metrics in Perfetto.
+message MetricsRegistry {
+  repeated MetricFile file = 1;
+}
+
+// Represents a .sql metric file.
+// Next ID: 5
+message MetricFile {
+  // The metric-root relative path of the sql file.
+  // Must be set.
+  optional string path = 1;
+
+  // For "root" metrics (i.e. metrics which produce child protos for
+  // TraceMetrics), the field name inside the TraceMetrics proto which this
+  // metric maps to.
+  // Must be set for "root" metrics.
+  optional string trace_metrics_field_name = 2;
+
+  // Below fields are implementation details of trace processor.
+
+  // The SQL associated with this with this metric file.
+  // Here be dragons: this should NOT be set by users. Instead this will be
+  // set as an implementation detail of trace processor.
+  optional string sql = 3;
+}
