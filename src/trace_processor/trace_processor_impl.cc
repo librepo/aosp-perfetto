@@ -61,6 +61,7 @@
 #include "src/trace_processor/table.h"
 #include "src/trace_processor/thread_table.h"
 #include "src/trace_processor/trace_blob_view.h"
+#include "src/trace_processor/trace_metadata_table.h"
 #include "src/trace_processor/trace_sorter.h"
 #include "src/trace_processor/window_operator_table.h"
 
@@ -289,6 +290,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) : cfg_(cfg) {
   HeapProfileCallsiteTable::RegisterTable(*db_, context_.storage.get());
   HeapProfileFrameTable::RegisterTable(*db_, context_.storage.get());
   HeapProfileMappingTable::RegisterTable(*db_, context_.storage.get());
+  TraceMetadataTable::RegisterTable(*db_, context_.storage.get());
 }
 
 TraceProcessorImpl::~TraceProcessorImpl() {

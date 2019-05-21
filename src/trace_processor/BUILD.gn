@@ -138,6 +138,9 @@ source_set("lib") {
     "thread_table.cc",
     "thread_table.h",
     "trace_blob_view.h",
+    "trace_metadata.h",
+    "trace_metadata_table.cc",
+    "trace_metadata_table.h",
     "trace_parser.h",
     "trace_processor.cc",
     "trace_processor_context.cc",
@@ -246,6 +249,7 @@ source_set("unittests") {
     "string_pool_unittest.cc",
     "syscall_tracker_unittest.cc",
     "thread_table_unittest.cc",
+    "trace_metadata_table_unittest.cc",
     "trace_processor_impl_unittest.cc",
     "trace_sorter_unittest.cc",
   ]
