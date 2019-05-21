@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3814fda_16d55c2c",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-21T13:24:51Z",
+      "side": 1,
+      "message": "Just realised we don\u0027t assert this is odd (later we access parameters in pairs)",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 15
+      },
+      "revId": "4918a108ca312a42fd7b64167aa08001c9246822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7b70f2_4a212e58",
+        "filename": "src/trace_processor/metrics/metrics.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-21T13:24:51Z",
+      "side": 1,
+      "message": "This is not used anywhere?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "4918a108ca312a42fd7b64167aa08001c9246822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e69b8160_3f55e49a",
+        "filename": "src/trace_processor/metrics/metrics.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-21T13:24:51Z",
+      "side": 1,
+      "message": "nit: something missing",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "4918a108ca312a42fd7b64167aa08001c9246822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c016a0f1_bfd61847",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-21T13:24:51Z",
+      "side": 1,
+      "message": "We should check return value",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 39
+      },
+      "revId": "4918a108ca312a42fd7b64167aa08001c9246822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
