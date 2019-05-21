@@ -27,6 +27,8 @@ OUT_PATH="out/dist"
 
 tools/install-build-deps --no-android --ui
 
+pip install --quiet --user protobuf
+
 tools/gn gen ${OUT_PATH} --args="${PERFETTO_TEST_GN_ARGS}" --check
 tools/ninja -C ${OUT_PATH} ui 2>&1 | grep -v "no version information available"
 

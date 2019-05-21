@@ -66,6 +66,7 @@
 
 #include "perfetto/metrics/android/mem_metric.pbzero.h"
 #include "perfetto/metrics/metrics.pbzero.h"
+#include "perfetto/metrics/metrics_registry.pbzero.h"
 
 // JSON parsing and exporting is only supported in the standalone build.
 #if PERFETTO_BUILDFLAG(PERFETTO_STANDALONE_BUILD)
@@ -399,42 +400,36 @@ void TraceProcessorImpl::InterruptQuery() {
 util::Status TraceProcessorImpl::ComputeMetric(
     const std::vector<std::string>& metric_names,
     std::vector<uint8_t>* metrics_proto) {
-  std::vector<SqlMetric> metrics;
-  for (const auto& file_to_sql : metrics::sql_metrics::kFileToSql) {
-    std::string filename(file_to_sql.filename);
-    auto sql_idx = filename.rfind(".sql");
-    if (sql_idx == std::string::npos)
-      return util::ErrStatus("Missing .sql extension for metric file %s",
-                             filename.c_str());
-    auto no_ext_name = filename.substr(0, sql_idx);
+  std::vector<metrics::SqlMetricFile> metric_files;
+  protos::pbzero::MetricsRegistry::Decoder registry(
+      metrics::kBuiltinMetricRegistry.data(),
+      metrics::kBuiltinMetricRegistry.size());
+  for (auto it = registry.file(); it; ++it) {
+    protos::pbzero::MetricFile::Decoder file(it->data(), it->size());
 
-    SqlMetric metric;
-    metric.run_metric_name = filename;
-    metric.output_table_name = no_ext_name + "_output";
-    metric.sql = file_to_sql.sql;
+    auto path = base::StringView(file.path()).ToStdString();
+    size_t slash_idx = path.rfind('/');
+    auto parent = "/" + path.substr(0, slash_idx);
+    auto filename = path.substr(slash_idx + 1);
 
-    auto it = std::find(metric_names.begin(), metric_names.end(), no_ext_name);
-    if (it != metric_names.end())
-      metric.proto_field_name = no_ext_name;
-
-    metrics.emplace_back(metric);
+    metrics::SqlMetricFile metric_file;
+    metric_file.parent_path = parent;
+    metric_file.filename = filename;
+    if (file.has_trace_metrics_field_name()) {
+      metric_file.proto_field_name =
+          base::StringView(file.trace_metrics_field_name()).ToStdString();
+      metric_file.output_table_name =
+          metric_file.proto_field_name.value() + "_output";
+    }
+    metric_file.sql = base::StringView(file.sql()).ToStdString();
+    metric_files.emplace_back(metric_file);
   }
-  return ComputeMetric(metrics, kMetricsDescriptor.data(),
-                       kMetricsDescriptor.size(),
-                       ".perfetto.protos.TraceMetrics", metrics_proto);
-}
 
-util::Status TraceProcessorImpl::ComputeMetric(
-    const std::vector<SqlMetric>& metrics,
-    const uint8_t* file_descriptor_set_proto,
-    size_t file_descriptor_set_proto_size,
-    const std::string& metrics_proto_name,
-    std::vector<uint8_t>* metrics_proto) {
   {
     std::unique_ptr<metrics::RunMetricContext> ctx(
         new metrics::RunMetricContext());
     ctx->tp = this;
-    ctx->metrics = metrics;
+    ctx->metrics = &metric_files;
     auto ret = sqlite3_create_function_v2(
         *db_, "RUN_METRIC", -1, SQLITE_UTF8, ctx.release(), metrics::RunMetric,
         nullptr, nullptr,
@@ -444,8 +439,8 @@ util::Status TraceProcessorImpl::ComputeMetric(
   }
 
   metrics::DescriptorPool pool;
-  pool.AddFromFileDescriptorSet(file_descriptor_set_proto,
-                                file_descriptor_set_proto_size);
+  pool.AddFromFileDescriptorSet(kMetricsDescriptor.data(),
+                                kMetricsDescriptor.size());
   for (const auto& desc : pool.descriptors()) {
     // Convert the full name (e.g. .perfetto.protos.TraceMetrics.SubMetric)
     // into a function name of the form (TraceMetrics_SubMetric).
@@ -467,12 +462,13 @@ util::Status TraceProcessorImpl::ComputeMetric(
       return util::ErrStatus("%s", sqlite3_errmsg(*db_));
   }
 
-  auto opt_idx = pool.FindDescriptorIdx(metrics_proto_name);
+  auto opt_idx = pool.FindDescriptorIdx(".perfetto.protos.TraceMetrics");
   if (!opt_idx.has_value())
     return util::Status("Root metrics proto descriptor not found");
 
   const auto& root_descriptor = pool.descriptors()[opt_idx.value()];
-  return metrics::ComputeMetrics(this, metrics, root_descriptor, metrics_proto);
+  return metrics::ComputeMetrics(this, metric_names, metric_files,
+                                 root_descriptor, metrics_proto);
 }
 
 TraceProcessor::IteratorImpl::IteratorImpl(TraceProcessorImpl* trace_processor,

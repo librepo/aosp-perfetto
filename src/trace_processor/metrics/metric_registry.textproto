@@ -1,0 +1,23 @@
+# Memory metrics
+file {
+  path: "android/android_mem.sql"
+  trace_metrics_field_name: "android_mem"
+}
+file {
+  path: "android/android_mem_lmk.sql"
+}
+file {
+  path: "android/android_mem_proc_counters.sql"
+}
+
+# Startup metrics
+file {
+  path: "android/android_startup.sql"
+  trace_metrics_field_name: "android_startup"
+}
+file {
+  path: "android/android_startup_launches.sql"
+}
+file {
+  path: "android/android_task_state.sql"
+}
