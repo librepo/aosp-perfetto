@@ -45,6 +45,30 @@
       "revId": "a5345572559e7c38a1fd4c53e86a48054c433b48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9712d279_78d65efc",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-21T12:29:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d1b03ab_94c83a39",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 57
+      },
+      "revId": "a5345572559e7c38a1fd4c53e86a48054c433b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
