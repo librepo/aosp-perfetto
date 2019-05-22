@@ -18,8 +18,10 @@
 
 #include <inttypes.h>
 #include <string.h>
+#include <limits>
 
 #include <string>
+#include <sstream>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/optional.h"
@@ -58,6 +60,7 @@
 #include "perfetto/trace/ftrace/signal.pbzero.h"
 #include "perfetto/trace/ftrace/task.pbzero.h"
 #include "perfetto/trace/interned_data/interned_data.pbzero.h"
+#include "perfetto/trace/gpu/gpu_stats.pbzero.h"
 #include "perfetto/trace/power/battery_counters.pbzero.h"
 #include "perfetto/trace/power/power_rails.pbzero.h"
 #include "perfetto/trace/profiling/profile_packet.pbzero.h"
@@ -332,6 +335,10 @@ void ProtoTraceParser::ParseTracePacket(
 
   if (packet.has_chrome_benchmark_metadata()) {
     ParseChromeBenchmarkMetadata(packet.chrome_benchmark_metadata());
+  }
+
+  if (packet.has_gpu_stats()) {
+    ParseGpuStats(ts, packet.gpu_stats());
   }
 
   // TODO(lalitm): maybe move this to the flush method in the trace processor
@@ -1605,6 +1612,44 @@ void ProtoTraceParser::ParseChromeBenchmarkMetadata(ConstBytes blob) {
   if (packet.has_had_failures()) {
     storage->SetMetadata(metadata::benchmark_had_failures,
                          Variadic::Integer(packet.had_failures()));
+  }
+}
+
+void ProtoTraceParser::ParseGpuStats(int64_t ts, ConstBytes blob) {
+  protos::pbzero::GpuStats::Decoder gpu_stats(blob.data, blob.size);
+  for (auto it = gpu_stats.counter_specs(); it; ++it) {
+    protos::pbzero::GpuStats::GpuCounterSpec::Decoder spec(it->data(), it->size());
+    auto counter_id = spec.counter_id();
+    auto name = spec.name();
+    if (gpu_counter_data_.find(counter_id) == gpu_counter_data_.end()) {
+        // TODO: handle missing fields
+        std::ostringstream oss;
+        oss << "gpu.counter(" << counter_id << ":" << std::string(name.data, name.size) << ")";
+        gpu_counter_data_.emplace(
+            counter_id,
+            context_->storage->InternString(oss.str().c_str()));
+    } else {
+        // Either counter spec was repeated or it came after counter data.
+        // Handle this somhow.
+    }
+  }
+
+
+  for (auto it = gpu_stats.counters(); it; ++it) {
+    protos::pbzero::GpuStats::GpuCounter::Decoder counter(it->data(), it->size());
+    if (counter.has_counter_id() && counter.has_value()) {
+      auto counter_id = counter.counter_id();
+      auto value = counter.value();
+      if (gpu_counter_data_.find(counter_id) == gpu_counter_data_.end()) {
+        std::ostringstream oss;
+        oss << "gpu.counter(" << counter_id << ")";
+        gpu_counter_data_.emplace(
+            counter_id,
+            context_->storage->InternString(oss.str().c_str()));
+      }
+      context_->event_tracker->PushCounter(
+          ts, value, gpu_counter_data_[counter_id], 0, RefType::kRefGpu);
+    }
   }
 }
 
