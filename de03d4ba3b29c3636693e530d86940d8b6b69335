@@ -507,6 +507,30 @@
     },
     {
       "key": {
+        "uuid": "38e9eef1_1b6da07e",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-22T12:06:45Z",
+      "side": 1,
+      "message": "Right, I wasn\u0027t thinking of removing the TracingSessionImpl methods -- we still need those of course, but instead adding equivalent methods on ConsumerImpl and just call those here. Their implementations don\u0027t depend on TracingMuxerImpl at all.",
+      "parentUuid": "99500c9d_0e029259",
+      "range": {
+        "startLine": 494,
+        "startChar": 2,
+        "endLine": 494,
+        "endChar": 10
+      },
+      "revId": "de03d4ba3b29c3636693e530d86940d8b6b69335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "231ff156_8019201e",
         "filename": "src/public/internal/tracing_muxer_impl.cc",
         "patchSetId": 4
