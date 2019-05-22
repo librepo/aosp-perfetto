@@ -1,0 +1,8 @@
+Presubmit-Ready+1: Lalit Maganti <lalitm@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Submitted-by: Lalit Maganti <lalitm@google.com>
+Submitted-at: Wed, 22 May 2019 18:55:52 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/968345
+Project: platform/external/perfetto
+Branch: refs/heads/master
