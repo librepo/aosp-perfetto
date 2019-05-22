@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1e41cc3_d1e2725f",
+        "filename": "tools/busy_threads/busy_threads.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-22T15:11:18Z",
+      "side": 1,
+      "message": "I\u0027d probably compute this from the main thread and pass it, so you don\u0027t have jitter depending on when each thread starts",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 49
+      },
+      "revId": "e11701980efcbd5edc8d69c21df0f5b72ccd3d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c133685_5b44508a",
+        "filename": "tools/busy_threads/busy_threads.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-22T15:11:18Z",
+      "side": 1,
+      "message": "+1? Otherwise you might end up always sleeping twice due to truncation",
+      "range": {
+        "startLine": 51,
+        "startChar": 74,
+        "endLine": 51,
+        "endChar": 75
+      },
+      "revId": "e11701980efcbd5edc8d69c21df0f5b72ccd3d6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
