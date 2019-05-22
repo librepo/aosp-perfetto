@@ -39,14 +39,12 @@ int TemplateReplace(
     const std::unordered_map<std::string, std::string>& substitutions,
     std::string* out);
 
-// Context struct for the below function.
-struct RunMetricContext {
-  TraceProcessor* tp;
-  std::vector<SqlMetric> metrics;
-};
+// Visible for testing.
+class RepeatedFieldBuilder {};
 
-// This function implements the RUN_METRIC SQL function.
-void RunMetric(sqlite3_context* ctx, int argc, sqlite3_value** argv);
+// These functions implement the RepeatedField SQL aggregate functions.
+void RepeatedFieldStep(sqlite3_context* ctx, int argc, sqlite3_value** argv);
+void RepeatedFieldFinal(sqlite3_context* ctx);
 
 // Context struct for the below function.
 struct BuildProtoContext {
@@ -55,8 +53,17 @@ struct BuildProtoContext {
   const ProtoDescriptor* desc;
 };
 
-// This funciton implements all the proto creation functions.
+// This function implements all the proto creation functions.
 void BuildProto(sqlite3_context* ctx, int argc, sqlite3_value** argv);
+
+// Context struct for the below function.
+struct RunMetricContext {
+  TraceProcessor* tp;
+  std::vector<SqlMetric> metrics;
+};
+
+// This function implements the RUN_METRIC SQL function.
+void RunMetric(sqlite3_context* ctx, int argc, sqlite3_value** argv);
 
 util::Status ComputeMetrics(TraceProcessor* impl,
                             const std::vector<SqlMetric>& metrics,

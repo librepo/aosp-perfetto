@@ -100,8 +100,13 @@ SELECT
             ), 0)
       )
     )
-  )
+  ) as startup
 FROM launches;
 
 CREATE VIEW android_startup_output AS
-SELECT AndroidStartupMetric('startup', 'startup_view');
+SELECT
+  AndroidStartupMetric(
+    'startup', (
+      SELECT RepeatedField(startup) FROM startup_view
+    )
+  );
