@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "953b56fb_0664d210",
+        "filename": "src/public/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-22T11:54:39Z",
+      "side": 1,
+      "message": "minor nit: Since this is just forwarding everything by notifying the handle, gmock isn\u0027t really adding any value here it feels. But since you already wrote this let\u0027s leave it as it is :)",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "1548e39a9f4226ed80fe9c7851857d5608dbbaf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d92514c1_7fb33a9d",
+        "filename": "src/public/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-22T11:54:39Z",
+      "side": 1,
+      "message": "\"was not started\"",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 71
+      },
+      "revId": "1548e39a9f4226ed80fe9c7851857d5608dbbaf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ed2077_a11ece3a",
+        "filename": "src/public/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-22T11:54:39Z",
+      "side": 1,
+      "message": "I realize now that this might be a little surprising to anyone using the library. I wonder if we should (later) add something that knows how to flush, say, the trace writer for the current thread?",
+      "range": {
+        "startLine": 204,
+        "startChar": 35,
+        "endLine": 204,
+        "endChar": 55
+      },
+      "revId": "1548e39a9f4226ed80fe9c7851857d5608dbbaf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86bc8062_34414a35",
+        "filename": "src/public/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-22T11:54:39Z",
+      "side": 1,
+      "message": "typo: finalized",
+      "range": {
+        "startLine": 205,
+        "startChar": 22,
+        "endLine": 205,
+        "endChar": 30
+      },
+      "revId": "1548e39a9f4226ed80fe9c7851857d5608dbbaf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "428a6338_ff789f8b",
+        "filename": "src/public/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-05-22T11:54:39Z",
+      "side": 1,
+      "message": "s/the//",
+      "range": {
+        "startLine": 206,
+        "startChar": 32,
+        "endLine": 206,
+        "endChar": 35
+      },
+      "revId": "1548e39a9f4226ed80fe9c7851857d5608dbbaf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
