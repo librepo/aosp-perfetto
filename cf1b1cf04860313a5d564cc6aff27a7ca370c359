@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "183669a3_9ece179c",
+        "filename": "src/trace_processor/trace_metadata.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-22T12:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a07dbc9_49f6c996",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "cf1b1cf04860313a5d564cc6aff27a7ca370c359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10ffeab1_00a5ffa4",
         "filename": "src/trace_processor/trace_metadata.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "58578dbb_80025cd0",
+        "filename": "src/trace_processor/trace_metadata.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-22T12:52:27Z",
+      "side": 1,
+      "message": "Ack.\n\nLabel is an arbitrary string set by the user of telemetry. I can be used for example, to mark traces from a custom-built browser.",
+      "parentUuid": "10ffeab1_00a5ffa4",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "cf1b1cf04860313a5d564cc6aff27a7ca370c359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e911d697_4a7a97a2",
         "filename": "src/trace_processor/trace_metadata_table.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "cf1b1cf04860313a5d564cc6aff27a7ca370c359",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "325edc6b_0b26d9c5",
+        "filename": "src/trace_processor/trace_metadata_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-22T12:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e911d697_4a7a97a2",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "cf1b1cf04860313a5d564cc6aff27a7ca370c359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
