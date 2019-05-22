@@ -22,6 +22,30 @@
       "revId": "104badebf86074ad0742b2e35948ec76d4fd48cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec05f121_668a09fd",
+        "filename": "src/trace_processor/proto_trace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-22T13:19:02Z",
+      "side": 1,
+      "message": "Ok, perhaps we don\u0027t need this check at all, just assume that the trace is correct and doesn\u0027t have extra metadata packets.",
+      "parentUuid": "8013937f_6a81502f",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 39
+      },
+      "revId": "104badebf86074ad0742b2e35948ec76d4fd48cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
