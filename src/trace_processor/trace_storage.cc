@@ -48,6 +48,7 @@ std::vector<const char*> CreateRefTypeStringMap() {
   map[RefType::kRefIrq] = "irq";
   map[RefType::kRefSoftIrq] = "softirq";
   map[RefType::kRefUpid] = "upid";
+  map[RefType::kRefGpu] = "gpu";
   return map;
 }
 
