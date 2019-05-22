@@ -66,6 +66,7 @@ group("all") {
         ":perfetto_benchmarks",
         ":trace_processor",
         "src/profiling/memory:ring_buffer",
+        "src/sample:api_usage_example",
         "src/tracing:consumer_api_test",
         "test/configs",
         "tools/ftrace_proto_gen:ftrace_proto_gen",
