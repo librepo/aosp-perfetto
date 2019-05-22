@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e854ad8f_802aacb4",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-22T11:49:00Z",
+      "side": 1,
+      "message": "It would be nice to scope this more narrowly.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "1ff2923b3a7de53d114af2daa34e4239968fb4d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77fe531b_191d9af0",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-22T11:49:00Z",
+      "side": 1,
+      "message": "there is a gn function for that:\nhttps://gn.googlesource.com/gn/+/master/docs/reference.md#func_not_needed",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "1ff2923b3a7de53d114af2daa34e4239968fb4d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5add4445_1604da94",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-22T11:49:00Z",
+      "side": 1,
+      "message": "It would be nice to scope this more narrowly, either by putting the whole block in and if or by doing\n\nif (generate_descriptor) {\n  not_needed(...);\n}",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "1ff2923b3a7de53d114af2daa34e4239968fb4d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
