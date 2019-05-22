@@ -265,18 +265,18 @@ UI_DEPS = [
    'linux2'
   ),
   ('buildtools/emsdk/emscripten.tgz',
-   'https://storage.googleapis.com/perfetto/emscripten-1.37.40.tar.gz',
-   '588c28221321ebbdfc8e3a6f47ea6106f589669b',
+   'https://storage.googleapis.com/perfetto/emscripten-1.38.31.tar.gz',
+   '0f78001aaec6a6f323d7fe4904b78ebb1f0750b5',
    'all'
   ),
   ('buildtools/emsdk/llvm.tgz',
-   'https://storage.googleapis.com/perfetto/emscripten-llvm-e1.37.40-darwin.tar.gz',
-   '7a894ef0a52821c62f6abaac552dc4ce5d424607',
+   'https://storage.googleapis.com/perfetto/emscripten-llvm-e1.38.31-darwin.tar.gz',
+   'b0be6bd99eb1c7228cf22dbc749b55f6993241b1',
    'darwin'
   ),
   ('buildtools/emsdk/llvm.tgz',
-   'https://storage.googleapis.com/perfetto/emscripten-llvm-e1.37.40-static-linux.tar.gz',
-   '478501b9b7a14884e546c84efe209a90052cbb07',
+   'https://storage.googleapis.com/perfetto/emscripten-llvm-e1.38.31-static-linux.tar.gz',
+   'c67cf7125c9c1b88a3b7d4e518f42ace0e7efaf6',
    'linux2'
   ),
   ('buildtools/d8.tgz',
