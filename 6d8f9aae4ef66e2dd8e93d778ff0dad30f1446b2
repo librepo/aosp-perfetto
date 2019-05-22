@@ -70,6 +70,30 @@
       "revId": "6d8f9aae4ef66e2dd8e93d778ff0dad30f1446b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfd9b648_168b614e",
+        "filename": "src/trace_processor/variadic.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-22T14:33:16Z",
+      "side": 1,
+      "message": "Thanks! That did the trick.",
+      "parentUuid": "707966f3_a9883fff",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "revId": "6d8f9aae4ef66e2dd8e93d778ff0dad30f1446b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
