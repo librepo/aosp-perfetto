@@ -22,6 +22,7 @@ package perfetto.protos;
 import "perfetto/config/android/android_log_config.proto";
 import "perfetto/config/chrome/chrome_config.proto";
 import "perfetto/config/ftrace/ftrace_config.proto";
+import "perfetto/config/gpu/gpu_config.proto";
 import "perfetto/config/inode_file/inode_file_config.proto";
 import "perfetto/config/power/android_power_config.proto";
 import "perfetto/config/process_stats/process_stats_config.proto";
@@ -78,6 +79,7 @@ message DataSourceConfig {
   optional HeapprofdConfig heapprofd_config = 105 [lazy = true];
   optional AndroidPowerConfig android_power_config = 106 [lazy = true];
   optional AndroidLogConfig android_log_config = 107 [lazy = true];
+  optional GpuConfig gpu_config = 108 [lazy = true];
 
   // TODO(primiano): Figure out how to deal with this, needs a multi-side patch.
   optional ChromeConfig chrome_config = 101;
