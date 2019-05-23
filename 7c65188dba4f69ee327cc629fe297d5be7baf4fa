@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b16fe80c_f8e90e3e",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-23T08:59:26Z",
+      "side": 1,
+      "message": "uber-nit: benchmark_story_tags",
+      "range": {
+        "startLine": 773,
+        "startChar": 30,
+        "endLine": 773,
+        "endChar": 40
+      },
+      "revId": "7c65188dba4f69ee327cc629fe297d5be7baf4fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
