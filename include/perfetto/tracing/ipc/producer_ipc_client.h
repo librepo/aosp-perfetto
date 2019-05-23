@@ -45,7 +45,9 @@ class ProducerIPCClient {
       const char* service_sock_name,
       Producer*,
       const std::string& producer_name,
-      base::TaskRunner*);
+      base::TaskRunner*,
+      TracingService::SMBScrapingMode smb_scraping_mode =
+          TracingService::SMBScrapingMode::DEFAULT);
 
  protected:
   ProducerIPCClient() = delete;
