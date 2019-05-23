@@ -105,8 +105,13 @@ template("proto_library") {
   }
 
   config_name = "${target_name}_config"
-  action_name = "${target_name}_gen"
-  source_set_name = target_name
+  if (generate_descriptor != "") {
+    action_name = target_name
+    source_set_name = "${target_name}_unused"
+  } else {
+    action_name = "${target_name}_gen"
+    source_set_name = target_name
+  }
 
   config(config_name) {
     include_dirs = [ cc_out_dir ]
@@ -114,7 +119,9 @@ template("proto_library") {
 
   # The XXX_gen action that generates the .pb.{cc,h} files.
   action(action_name) {
-    visibility = [ ":$source_set_name" ]
+    if (generate_descriptor == "") {
+      visibility = [ ":$source_set_name" ]
+    }
     script = "//gn/standalone/build_tool_wrapper.py"
     sources = proto_sources
     outputs = get_path_info(protogens, "abspath")
@@ -184,10 +191,10 @@ template("proto_library") {
     if (defined(invoker.deps)) {
       deps += invoker.deps
     }
-  }  # action "${target_name}_gen"
+  }  # action(action_name)
 
   # The source_set that builds the generated .pb.cc files.
-  source_set(target_name) {
+  source_set(source_set_name) {
     forward_variables_from(invoker,
                            [
                              "defines",
@@ -229,5 +236,5 @@ template("proto_library") {
     if (defined(invoker.deps)) {
       deps += invoker.deps
     }
-  }  # source_set(target_name)
+  }  # source_set(source_set_name)
 }  # template
