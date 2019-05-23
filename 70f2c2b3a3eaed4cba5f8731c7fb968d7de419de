@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89a3aec9_a1888c45",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-23T14:57:26Z",
+      "side": 1,
+      "message": "nit:\n\nif (generate_descriptor \u003d\u003d \"\") {\n  ...\n} else {\n  ...\n}\n\nis one less mental flag flip",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 31
+      },
+      "revId": "70f2c2b3a3eaed4cba5f8731c7fb968d7de419de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b7cb5db_7b70fad8",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-23T14:57:26Z",
+      "side": 1,
+      "message": "Can we avoid creating the source_set at all in this case?",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 45
+      },
+      "revId": "70f2c2b3a3eaed4cba5f8731c7fb968d7de419de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
