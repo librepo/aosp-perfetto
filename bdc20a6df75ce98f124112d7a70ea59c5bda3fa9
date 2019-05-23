@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "434ebc51_5340e71d",
+        "filename": "project.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-23T20:04:24Z",
+      "side": 1,
+      "message": "Yes. It\u0027s for allowing the kokoro CI bot to vote and give a pass/fail signal on the CL.",
+      "parentUuid": "af378a0f_2afae075",
+      "revId": "bdc20a6df75ce98f124112d7a70ea59c5bda3fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47132365_d56eb148",
         "filename": "project.config",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2019-05-23T17:02:24Z",
       "side": 1,
       "message": "For AOSP the default ACL is everyone have read access.",
+      "revId": "bdc20a6df75ce98f124112d7a70ea59c5bda3fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b54b83f_b7bac6d4",
+        "filename": "project.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-23T20:04:24Z",
+      "side": 1,
+      "message": "I think we had this discussion in the past when setting up copybara. I think the issue is that the copybara user is special (it\u0027s an mdb account) and isn\u0027t capture in the general \"Registered Users\" group.\nAnyhow I\u0027m just trying to be consistent with the existing labels on master.",
+      "parentUuid": "47132365_d56eb148",
       "revId": "bdc20a6df75ce98f124112d7a70ea59c5bda3fa9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "bdc20a6df75ce98f124112d7a70ea59c5bda3fa9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7281211c_57268612",
+        "filename": "project.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-23T20:04:24Z",
+      "side": 1,
+      "message": "Ah ok, removed. Done",
+      "parentUuid": "56233b28_2e8c478f",
+      "revId": "bdc20a6df75ce98f124112d7a70ea59c5bda3fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
