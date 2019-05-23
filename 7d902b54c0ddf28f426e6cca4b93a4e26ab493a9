@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5218b460_ab83d747",
+        "filename": "protos/perfetto/trace_processor/metrics_impl.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-23T14:12:10Z",
+      "side": 1,
+      "message": "Is this needed? (doesn\u0027t the proto API expose the oneof choice)",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "7d902b54c0ddf28f426e6cca4b93a4e26ab493a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77e2e4ec_3dbb4d04",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-23T14:12:10Z",
+      "side": 1,
+      "message": "You probably meant field.type()",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 39
+      },
+      "revId": "7d902b54c0ddf28f426e6cca4b93a4e26ab493a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b52840e_89ac0665",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-23T14:12:10Z",
+      "side": 1,
+      "message": "proto bytes?",
+      "range": {
+        "startLine": 249,
+        "startChar": 44,
+        "endLine": 249,
+        "endChar": 58
+      },
+      "revId": "7d902b54c0ddf28f426e6cca4b93a4e26ab493a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
