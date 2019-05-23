@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1641c1f0_e52e835f",
+        "filename": "project.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2019-05-23T21:33:16Z",
+      "side": 1,
+      "message": "refs/heads/chromium/*?",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "e67502a93d2cb755db1587c52247f8b6b64aafb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
