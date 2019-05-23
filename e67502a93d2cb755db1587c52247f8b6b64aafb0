@@ -46,6 +46,30 @@
       "revId": "e67502a93d2cb755db1587c52247f8b6b64aafb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db20f579_145780e0",
+        "filename": "project.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-23T23:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b923565f_d80eb006",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "e67502a93d2cb755db1587c52247f8b6b64aafb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
