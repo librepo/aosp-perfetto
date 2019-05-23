@@ -22,6 +22,30 @@
       "revId": "3e28582ccbfb4b1f639bb82a85a9bc1343c4a6de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6bc84ed_a3fac4e2",
+        "filename": "src/trace_processor/metrics/metrics.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-23T13:36:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fecf274d_c3ac5c32",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "3e28582ccbfb4b1f639bb82a85a9bc1343c4a6de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
