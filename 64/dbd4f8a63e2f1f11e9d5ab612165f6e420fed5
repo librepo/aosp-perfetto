@@ -1,0 +1,9 @@
+Autosubmit+1: Greg Kaiser <gkaiser@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 23 May 2019 18:28:41 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/969178
+Project: platform/external/perfetto
+Branch: refs/heads/master
