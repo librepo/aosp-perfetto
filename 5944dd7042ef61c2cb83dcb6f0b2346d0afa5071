@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47cde877_5c303e99",
+        "filename": "src/public/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2019-05-23T14:22:35Z",
+      "side": 1,
+      "message": "This is likely not doing what we intended.  std::remove_if() moves items around (using std::move(), no less, and thus potentially leaving objects in a bad state), but it doesn\u0027t delete anything by itself.  For example, this code:\n\n  std::list\u003cint\u003e a({ 1, 2, 3, 4, 5 });\n  std::remove_if(a.begin(), a.end(), [](int x){return (x%2);});\n  for (int x : a) {\n    printf(\"%d \", x);\n  }\n  printf(\"\\n\");\n\noutputs:\n\n  2 4 3 4 5 \n\nNot \"2 4\" like one might expect.\n\nSee https://en.cppreference.com/w/cpp/algorithm/remove for more details.\n\n\nI\u0027ve put up https://android-review.googlesource.com/c/platform/external/perfetto/+/969178 as a follow-up, doing what I think we intended here.",
+      "revId": "5944dd7042ef61c2cb83dcb6f0b2346d0afa5071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
