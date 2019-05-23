@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af378a0f_2afae075",
+        "filename": "project.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2019-05-23T17:02:24Z",
+      "side": 1,
+      "message": "AOSP is no longer using Verified bit to block submission, is this needed?",
+      "revId": "bdc20a6df75ce98f124112d7a70ea59c5bda3fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47132365_d56eb148",
+        "filename": "project.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2019-05-23T17:02:24Z",
+      "side": 1,
+      "message": "For AOSP the default ACL is everyone have read access.",
+      "revId": "bdc20a6df75ce98f124112d7a70ea59c5bda3fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56233b28_2e8c478f",
+        "filename": "project.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2019-05-23T17:02:24Z",
+      "side": 1,
+      "message": "This (refs/for/refs/chromium/*) is unnecessary on AOSP.",
+      "revId": "bdc20a6df75ce98f124112d7a70ea59c5bda3fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
