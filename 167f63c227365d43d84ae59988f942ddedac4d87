@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8be46e5e_e4424b7d",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-23T15:37:24Z",
+      "side": 1,
+      "message": "Can we rename this AppendSingleMessage or AppendSingleProto ?",
+      "range": {
+        "startLine": 215,
+        "startChar": 27,
+        "endLine": 215,
+        "endChar": 46
+      },
+      "revId": "167f63c227365d43d84ae59988f942ddedac4d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3783c1e_3c4b4890",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-23T15:37:24Z",
+      "side": 1,
+      "message": "Can we add the field name here? \"Unexpected value for field.name(): not repeated\"",
+      "revId": "167f63c227365d43d84ae59988f942ddedac4d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0748f72b_02d31c00",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-23T15:37:24Z",
+      "side": 1,
+      "message": "perhaps should be named has_data_",
+      "range": {
+        "startLine": 361,
+        "startChar": 7,
+        "endLine": 361,
+        "endChar": 18
+      },
+      "revId": "167f63c227365d43d84ae59988f942ddedac4d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd5b0d8d_f6ad7069",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-23T15:37:24Z",
+      "side": 1,
+      "message": "I am not sure this is defined behaviour (calling delete on a malloc\u0027d ptr).\nThere is no exception that can be thrown here, so you can avoid unique_ptr altogether. Otherwise, you\u0027d have to pass a custom destructor (which is free)",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 77
+      },
+      "revId": "167f63c227365d43d84ae59988f942ddedac4d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
