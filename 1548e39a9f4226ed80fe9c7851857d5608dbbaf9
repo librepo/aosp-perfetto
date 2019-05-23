@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7fa8cc64_d257bd58",
+        "filename": "src/public/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-23T09:21:32Z",
+      "side": 1,
+      "message": "good point, removed. You are right that was just adding extra layers with no benefit.",
+      "parentUuid": "953b56fb_0664d210",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "1548e39a9f4226ed80fe9c7851857d5608dbbaf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d92514c1_7fb33a9d",
         "filename": "src/public/api_integrationtest.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e245a62c_93e8a113",
+        "filename": "src/public/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-23T09:21:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d92514c1_7fb33a9d",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 71
+      },
+      "revId": "1548e39a9f4226ed80fe9c7851857d5608dbbaf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6ed2077_a11ece3a",
         "filename": "src/public/api_integrationtest.cc",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-05-22T11:54:39Z",
       "side": 1,
       "message": "I realize now that this might be a little surprising to anyone using the library. I wonder if we should (later) add something that knows how to flush, say, the trace writer for the current thread?",
+      "range": {
+        "startLine": 204,
+        "startChar": 35,
+        "endLine": 204,
+        "endChar": 55
+      },
+      "revId": "1548e39a9f4226ed80fe9c7851857d5608dbbaf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7ac0d14_a567d2a8",
+        "filename": "src/public/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-23T09:21:32Z",
+      "side": 1,
+      "message": "Yeah let\u0027s discuss this with Eric. Might not be too easy though because the problem is again the fact that TraceWriters can live on random threads and we cannot posttask onto them and can\u0027t easily tweak their state without introducing locks.\nThe problem is that generally we don\u0027t know if we are scraping while writing or scarping after writing is done.",
+      "parentUuid": "f6ed2077_a11ece3a",
       "range": {
         "startLine": 204,
         "startChar": 35,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b7160778_32d81be5",
+        "filename": "src/public/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-23T09:21:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86bc8062_34414a35",
+      "range": {
+        "startLine": 205,
+        "startChar": 22,
+        "endLine": 205,
+        "endChar": 30
+      },
+      "revId": "1548e39a9f4226ed80fe9c7851857d5608dbbaf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "428a6338_ff789f8b",
         "filename": "src/public/api_integrationtest.cc",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "1548e39a9f4226ed80fe9c7851857d5608dbbaf9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d2f093_746157c3",
+        "filename": "src/public/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-23T09:21:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "428a6338_ff789f8b",
+      "range": {
+        "startLine": 206,
+        "startChar": 32,
+        "endLine": 206,
+        "endChar": 35
+      },
+      "revId": "1548e39a9f4226ed80fe9c7851857d5608dbbaf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
