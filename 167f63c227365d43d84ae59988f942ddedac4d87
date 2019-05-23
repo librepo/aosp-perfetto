@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a1dd19c_38d95229",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-23T15:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8be46e5e_e4424b7d",
+      "range": {
+        "startLine": 215,
+        "startChar": 27,
+        "endLine": 215,
+        "endChar": 46
+      },
+      "revId": "167f63c227365d43d84ae59988f942ddedac4d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3783c1e_3c4b4890",
         "filename": "src/trace_processor/metrics/metrics.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "167f63c227365d43d84ae59988f942ddedac4d87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f0c53fe_dcfd47dd",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-23T15:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3783c1e_3c4b4890",
+      "revId": "167f63c227365d43d84ae59988f942ddedac4d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7a995b29_358ce393",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-23T15:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0748f72b_02d31c00",
+      "range": {
+        "startLine": 361,
+        "startChar": 7,
+        "endLine": 361,
+        "endChar": 18
+      },
+      "revId": "167f63c227365d43d84ae59988f942ddedac4d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd5b0d8d_f6ad7069",
         "filename": "src/trace_processor/metrics/metrics.cc",
         "patchSetId": 2
@@ -85,6 +151,30 @@
       "revId": "167f63c227365d43d84ae59988f942ddedac4d87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efffb935_587b7776",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-23T15:58:37Z",
+      "side": 1,
+      "message": "I\u0027m always nervous of having raw pointers. Even if rn they\u0027re not used, I\u0027m more comfortable passing a custom deleter.\n\nDone.",
+      "parentUuid": "bd5b0d8d_f6ad7069",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 77
+      },
+      "revId": "167f63c227365d43d84ae59988f942ddedac4d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
