@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3f7ed64_8b3854d9",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-24T12:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20e0960c_3b2cbaa3",
+      "range": {
+        "startLine": 505,
+        "startChar": 43,
+        "endLine": 505,
+        "endChar": 51
+      },
+      "revId": "d52bbb9e483890007615aa8ec5b3be503e53827d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be92b1e8_ddb6b920",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "d52bbb9e483890007615aa8ec5b3be503e53827d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f7bf87d_3bf4318b",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-24T12:26:12Z",
+      "side": 1,
+      "message": "Yes but any other way of doing this code makes it more complicated so even if this is not most efficient, it\u0027s not worth the loss of readability.",
+      "parentUuid": "be92b1e8_ddb6b920",
+      "range": {
+        "startLine": 236,
+        "startChar": 19,
+        "endLine": 236,
+        "endChar": 42
+      },
+      "revId": "d52bbb9e483890007615aa8ec5b3be503e53827d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
