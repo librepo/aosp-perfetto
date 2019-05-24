@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a27599e7_2192f2af",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-24T09:48:46Z",
+      "side": 1,
+      "message": "should this literally be the last 4 characters? (substr \u003d\u003d \u0027.sql\u0027)",
+      "range": {
+        "startLine": 240,
+        "startChar": 19,
+        "endLine": 240,
+        "endChar": 42
+      },
+      "revId": "8c4807a4ccdac6ebc4fd5210ac00922dca7f77fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58044e9b_cb5bed06",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-24T09:48:46Z",
+      "side": 1,
+      "message": "(Not related to this CL) This should probably fail altogether (it\u0027s surprising to just skip)",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 15
+      },
+      "revId": "8c4807a4ccdac6ebc4fd5210ac00922dca7f77fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
