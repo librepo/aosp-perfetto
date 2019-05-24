@@ -39,18 +39,20 @@ class FieldDescriptor {
   uint32_t number() const { return number_; }
   uint32_t type() const { return type_; }
   const std::string& raw_type_name() const { return raw_type_name_; }
+  const std::string& resolved_type_name() const { return resolved_type_name_; }
   bool is_repeated() const { return is_repeated_; }
 
-  void set_message_type_idx(uint32_t idx) { message_type_idx_ = idx; }
+  void set_resolved_type_name(const std::string& resolved_type_name) {
+    resolved_type_name_ = resolved_type_name;
+  }
 
  private:
   std::string name_;
   uint32_t number_;
   uint32_t type_;
   std::string raw_type_name_;
+  std::string resolved_type_name_;
   bool is_repeated_;
-
-  base::Optional<uint32_t> message_type_idx_;
 };
 
 class ProtoDescriptor {
@@ -102,6 +104,14 @@ class DescriptorPool {
                                  base::Optional<uint32_t> parent_idx,
                                  const uint8_t* descriptor_proto,
                                  size_t size);
+
+  void AddExtensionField(const std::string& package_name,
+                         const uint8_t* field_desc_proto,
+                         size_t size);
+
+  base::Optional<uint32_t> FindNonResolvedDescriptorIdx(
+      const std::string& parent_path,
+      const std::string& short_path);
 
   std::vector<ProtoDescriptor> descriptors_;
 };
