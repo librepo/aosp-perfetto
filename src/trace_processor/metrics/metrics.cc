@@ -103,7 +103,7 @@ util::Status ProtoBuilder::AppendLong(const std::string& field_name,
 
   using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
   const auto& field = descriptor_->fields()[field_idx.value()];
-  if (field.is_repeated()) {
+  if (field.is_repeated() && !is_repeated_field_) {
     return util::ErrStatus(
         "Unexpected long value for repeated field %s in proto type %s",
         field_name.c_str(), descriptor_->full_name().c_str());
@@ -147,7 +147,7 @@ util::Status ProtoBuilder::AppendDouble(const std::string& field_name,
 
   using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
   const auto& field = descriptor_->fields()[field_idx.value()];
-  if (field.is_repeated()) {
+  if (field.is_repeated() && !is_repeated_field_) {
     return util::ErrStatus(
         "Unexpected double value for repeated field %s in proto type %s",
         field_name.c_str(), descriptor_->full_name().c_str());
@@ -186,7 +186,7 @@ util::Status ProtoBuilder::AppendBytesInternal(const std::string& field_name,
 
   using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
   const auto& field = descriptor_->fields()[field_idx.value()];
-  if (field.is_repeated()) {
+  if (field.is_repeated() && !is_repeated_field_) {
     if (is_string) {
       return util::ErrStatus(
           "Unexpected string value for repeated field %s in proto type %s",
@@ -268,20 +268,26 @@ util::Status ProtoBuilder::AppendRepeated(const FieldDescriptor& field,
     protos::pbzero::RepeatedBuilderResult::Value::Decoder value(it->data(),
                                                                 it->size());
     util::Status status;
-    if (value.has_int_value()) {
-      status = AppendLong(field.name(), value.int_value());
-    } else if (value.has_double_value()) {
-      status = AppendDouble(field.name(), value.double_value());
-    } else if (value.has_string_value()) {
-      status =
-          AppendString(field.name(), base::StringView(value.string_value()));
-    } else if (value.has_bytes_value()) {
-      // TODO(lalitm): think about whether to add support for bytes fields.
-      const auto& bytes = value.bytes_value();
-      status = AppendSingleMessage(field, bytes.data, bytes.size);
-    } else {
-      status = util::ErrStatus("Unknown type in repeated field");
+
+    // Everything inside this block needs to be guarded by this bool to prevent
+    // errors in the inner code.
+    is_repeated_field_ = true;
+    {
+      if (value.has_int_value()) {
+        status = AppendLong(field.name(), value.int_value());
+      } else if (value.has_double_value()) {
+        status = AppendDouble(field.name(), value.double_value());
+      } else if (value.has_string_value()) {
+        status =
+            AppendString(field.name(), base::StringView(value.string_value()));
+      } else if (value.has_bytes_value()) {
+        const auto& bytes = value.bytes_value();
+        status = AppendBytes(field.name(), bytes.data, bytes.size);
+      } else {
+        status = util::ErrStatus("Unknown type in repeated field");
+      }
     }
+    is_repeated_field_ = false;
 
     if (!status.ok())
       return status;
