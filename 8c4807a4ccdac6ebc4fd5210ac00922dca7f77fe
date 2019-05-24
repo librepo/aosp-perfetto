@@ -69,6 +69,30 @@
       "revId": "8c4807a4ccdac6ebc4fd5210ac00922dca7f77fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bdc34bc_fe385f81",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-24T12:27:17Z",
+      "side": 1,
+      "message": "Will handle in the following changes.",
+      "parentUuid": "58044e9b_cb5bed06",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 15
+      },
+      "revId": "8c4807a4ccdac6ebc4fd5210ac00922dca7f77fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
