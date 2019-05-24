@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bda52181_0e65986c",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-24T15:47:04Z",
+      "side": 1,
+      "message": "Can we pass a boolean flag (default false) instead of adding state?",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 30
+      },
+      "revId": "dd50589db0d745c5a891c17357fe0d4584950abd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
