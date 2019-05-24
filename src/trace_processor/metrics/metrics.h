@@ -120,6 +120,9 @@ class ProtoBuilder {
                               const uint8_t* ptr,
                               size_t size);
 
+  // Set when a repeated field is being parsed to prevent errors from being
+  // thrown in the other builder functions.
+  bool is_repeated_field_ = false;
   const ProtoDescriptor* descriptor_ = nullptr;
   protozero::HeapBuffered<protozero::Message> message_;
 };
