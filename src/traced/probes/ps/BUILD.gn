@@ -23,6 +23,7 @@ source_set("ps") {
     "../../../../protos/perfetto/config:zero",
     "../../../../protos/perfetto/trace/ps:zero",
     "../../../base",
+    "../../../tracing:metatrace",
   ]
   sources = [
     "process_stats_data_source.cc",

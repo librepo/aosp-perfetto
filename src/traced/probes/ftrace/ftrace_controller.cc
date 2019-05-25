@@ -31,7 +31,6 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/file_utils.h"
 #include "perfetto/base/logging.h"
-#include "perfetto/base/metatrace.h"
 #include "perfetto/base/time.h"
 #include "perfetto/tracing/core/trace_writer.h"
 #include "src/traced/probes/ftrace/cpu_reader.h"
@@ -43,6 +42,7 @@
 #include "src/traced/probes/ftrace/ftrace_procfs.h"
 #include "src/traced/probes/ftrace/ftrace_stats.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
+#include "src/tracing/core/metatrace.h"
 
 namespace perfetto {
 namespace {
@@ -164,7 +164,8 @@ uint64_t FtraceController::NowMs() const {
 void FtraceController::OnCpuReaderRead(size_t cpu,
                                        int generation,
                                        FtraceThreadSync* thread_sync) {
-  PERFETTO_METATRACE("OnCpuReaderRead()", cpu);
+  PERFETTO_METATRACE_SCOPED(PMT::FTRACE_CPU_READER_READ,
+                            static_cast<uint8_t>(cpu));
 
   {
     std::lock_guard<std::mutex> lock(thread_sync->mutex);
@@ -219,7 +220,7 @@ void FtraceController::OnCpuReaderFlush(size_t cpu,
 
 void FtraceController::DrainCPUs(int generation) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  PERFETTO_METATRACE("DrainCPUs()", base::MetaTrace::kMainThreadCpu);
+  PERFETTO_METATRACE_SCOPED(PMT::FTRACE_DRAIN_CPUS);
 
   if (generation != generation_)
     return;
@@ -278,7 +279,7 @@ void FtraceController::DrainCPUs(int generation) {
 }
 
 void FtraceController::UnblockReaders() {
-  PERFETTO_METATRACE("UnblockReaders()", base::MetaTrace::kMainThreadCpu);
+  PERFETTO_METATRACE_SCOPED(PMT::FTRACE_UNBLOCK_READERS);
 
   // If a flush or a quit is pending, do nothing.
   std::unique_lock<std::mutex> lock(thread_sync_.mutex);

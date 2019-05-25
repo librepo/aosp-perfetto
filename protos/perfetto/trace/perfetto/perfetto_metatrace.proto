@@ -1,0 +1,65 @@
+/*
+ * Copyright (C) 2019 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+option optimize_for = LITE_RUNTIME;
+
+package perfetto.protos;
+
+message PerfettoMetatrace {
+  optional bool has_overruns = 1;
+
+  // When updating this remember to update the corresponding strings in
+  // the trace processor.
+  enum MetatraceEvent {
+    EVENT_UNSPECIFIED = 0;
+    FTRACE_CPU_READER_READ = 1;
+    FTRACE_DRAIN_CPUS = 2;
+    FTRACE_UNBLOCK_READERS = 3;
+    FTRACE_CPU_READ_NONBLOCK = 4;
+    FTRACE_CPU_READ_BLOCK = 5;
+    FTRACE_CPU_SPLICE_NONBLOCK = 6;
+    FTRACE_CPU_SPLICE_BLOCK = 7;
+    FTRACE_CPU_WAIT_CMD = 8;
+    FTRACE_CPU_RUN_CYCLE = 9;
+    FTRACE_CPU_FLUSH = 10;
+    FTRACE_CPU_DRAIN = 11;
+    READ_SYS_STATS = 20;
+    PS_WRITE_ALL_PROCESSES = 21;
+    PS_ON_PIDS = 22;
+    PS_ON_RENAME_PIDS = 23;
+    PS_WRITE_ALL_PROCESS_STATS = 24;
+  }
+
+  enum MetatraceCounter {
+    COUNTER_UNSPECIFIED = 0;
+    FTRACE_PAGES_DRAINED = 1;
+    PS_PIDS_SCANNED = 2;
+  }
+
+  oneof record_type {
+    MetatraceEvent event_type = 2;
+    MetatraceCounter counter_type = 3;
+  }
+
+  // Only when using MetatraceEvent.
+  optional uint32 event_duration_ns = 4;
+
+  // Only when using MetatraceCounter.
+  optional int32 counter_value = 5;
+
+  optional uint32 thread_id = 6;
+}

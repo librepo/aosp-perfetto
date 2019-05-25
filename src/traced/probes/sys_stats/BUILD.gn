@@ -25,6 +25,7 @@ source_set("sys_stats") {
     "../../../../protos/perfetto/config:zero",
     "../../../../protos/perfetto/trace/sys_stats:zero",
     "../../../base",
+    "../../../tracing:metatrace",
   ]
   sources = [
     "sys_stats_data_source.cc",

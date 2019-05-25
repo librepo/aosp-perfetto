@@ -16,48 +16,87 @@
 
 #include "perfetto/base/metatrace.h"
 
-#include <fcntl.h>
-#include <stdlib.h>
-
-#include "perfetto/base/build_config.h"
-#include "perfetto/base/file_utils.h"
-#include "perfetto/base/time.h"
-
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-#include <corecrt_io.h>
-#endif
+#include "perfetto/base/task_runner.h"
 
 namespace perfetto {
-namespace base {
+namespace metatrace {
+
+std::atomic<bool> g_enabled{0};
+
+// static members
+constexpr size_t RingBuffer::kCapacity;
+std::array<Record, RingBuffer::kCapacity> RingBuffer::records_;
+std::atomic<bool> RingBuffer::read_task_queued_;
+std::atomic<uint64_t> RingBuffer::wr_index_;
+std::atomic<uint64_t> RingBuffer::rd_index_;
+std::atomic<bool> RingBuffer::has_overruns_;
 
 namespace {
-int MaybeOpenTraceFile() {
-  static const char* tracing_path = getenv("PERFETTO_METATRACE_FILE");
-  if (tracing_path == nullptr)
-    return -1;
-  static int fd = open(tracing_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-  return fd;
-}
+
+// std::function<> is not trivially de/constructible. Wrapping it in a
+// heap-allocated struct to avoid static initializers.
+struct Delegate {
+  static Delegate* GetInstance() {
+    static Delegate* instance = new Delegate();
+    return instance;
+  }
+
+  base::TaskRunner* task_runner = nullptr;
+  std::function<void()> read_task;
+};
+
 }  // namespace
 
-constexpr uint32_t MetaTrace::kMainThreadCpu;
+void Enable(std::function<void()> read_task, base::TaskRunner* task_runner) {
+  PERFETTO_DCHECK(read_task);
+  PERFETTO_DCHECK(task_runner->RunsTasksOnCurrentThread());
+  Delegate* dg = Delegate::GetInstance();
 
-void MetaTrace::WriteEvent(char type, const char* evt_name, size_t cpu) {
-  int fd = MaybeOpenTraceFile();
-  if (fd == -1)
-    return;
-
-  // The JSON event format expects both "pid" and "tid" fields to create
-  // per-process tracks. Here what we really want to achieve is having one track
-  // per cpu. So we just pretend that each CPU is its own process with
-  // pid == tid == cpu.
-  char json[256];
-  int len = sprintf(json,
-                    "{\"ts\": %f, \"cat\": \"PERF\", \"ph\": \"%c\", \"name\": "
-                    "\"%s\", \"pid\": %zu, \"tid\": %zu},\n",
-                    GetWallTimeNs().count() / 1000.0, type, evt_name, cpu, cpu);
-  ignore_result(WriteAll(fd, json, static_cast<size_t>(len)));
+  // Re-initialization is fine, but it must happen on the same task runner.
+  PERFETTO_CHECK(!dg->task_runner || task_runner == dg->task_runner);
+  dg->task_runner = task_runner;
+  dg->read_task = std::move(read_task);
+  RingBuffer::Reset();
+  g_enabled.store(true, std::memory_order_release);
 }
 
-}  // namespace base
+void Disable() {
+  g_enabled.store(false, std::memory_order_release);
+  Delegate* dg = Delegate::GetInstance();
+  PERFETTO_DCHECK(!dg->task_runner ||
+                  dg->task_runner->RunsTasksOnCurrentThread());
+  dg->task_runner = nullptr;
+  dg->read_task = nullptr;
+}
+
+// static
+void RingBuffer::Reset() {
+  memset(&records_[0], 0, sizeof(records_));
+  wr_index_ = 0;
+  rd_index_ = 0;
+  has_overruns_ = 0;
+  read_task_queued_ = false;
+}
+
+// static
+void RingBuffer::EnqueueReadTask() {
+  RingBuffer::read_task_queued_ = true;
+  Delegate* dg = Delegate::GetInstance();
+  if (!dg->task_runner)
+    return;
+  dg->task_runner->PostTask([] {
+    // Might have been disabled in the meantime.
+    if (Delegate::GetInstance()->read_task)
+      Delegate::GetInstance()->read_task();
+    RingBuffer::read_task_queued_ = false;
+  });
+}
+
+// static
+bool RingBuffer::IsOnValidTaskRunner() {
+  auto* task_runner = Delegate::GetInstance()->task_runner;
+  return !task_runner || task_runner->RunsTasksOnCurrentThread();
+}
+
+}  // namespace metatrace
 }  // namespace perfetto

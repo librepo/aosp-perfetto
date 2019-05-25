@@ -56,6 +56,7 @@
 #include "perfetto/trace/ftrace/signal.pbzero.h"
 #include "perfetto/trace/ftrace/task.pbzero.h"
 #include "perfetto/trace/interned_data/interned_data.pbzero.h"
+#include "perfetto/trace/perfetto/perfetto_metatrace.pbzero.h"
 #include "perfetto/trace/power/battery_counters.pbzero.h"
 #include "perfetto/trace/power/power_rails.pbzero.h"
 #include "perfetto/trace/profiling/profile_packet.pbzero.h"
@@ -326,6 +327,10 @@ void ProtoTraceParser::ParseTracePacket(
   if (packet.has_track_event()) {
     ParseTrackEvent(ts, ttp.thread_timestamp, ttp.packet_sequence_state,
                     packet.track_event());
+  }
+
+  if (packet.has_perfetto_metatrace()) {
+    ParseMetatraceEvent(ts, packet.perfetto_metatrace());
   }
 
   // TODO(lalitm): maybe move this to the flush method in the trace processor
@@ -1554,6 +1559,101 @@ void ProtoTraceParser::ParseTrackEvent(
       break;
     }
   }
+}
+
+void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
+  protos::pbzero::PerfettoMetatrace::Decoder event(blob.data, blob.size);
+  auto utid = context_->process_tracker->GetOrCreateThread(event.thread_id());
+
+  auto intern = [this](const char* str) {
+    return context_->storage->InternString(str);
+  };
+
+  StringId cat_id = 0;
+  StringId name_id = 0;
+  char fallback[32];
+
+  if (event.has_event_type()) {
+    using PMT = protos::pbzero::PerfettoMetatrace;
+    switch (event.event_type()) {
+      case PMT::FTRACE_CPU_READER_READ:
+        name_id = intern("OnCpuReaderRead()");
+        break;
+      case PMT::FTRACE_DRAIN_CPUS:
+        name_id = intern("DrainCPUs()");
+        break;
+      case PMT::FTRACE_UNBLOCK_READERS:
+        name_id = intern("UnblockReaders()");
+        break;
+      case PMT::FTRACE_CPU_READ_NONBLOCK:
+        name_id = intern("read() nonblock");
+        break;
+      case PMT::FTRACE_CPU_READ_BLOCK:
+        name_id = intern("read() block");
+        break;
+      case PMT::FTRACE_CPU_SPLICE_NONBLOCK:
+        name_id = intern("splice() nonblock");
+        break;
+      case PMT::FTRACE_CPU_SPLICE_BLOCK:
+        name_id = intern("splice() block");
+        break;
+      case PMT::FTRACE_CPU_WAIT_CMD:
+        name_id = intern("wait cmd");
+        break;
+      case PMT::FTRACE_CPU_RUN_CYCLE:
+        name_id = intern("run cycle");
+        break;
+      case PMT::FTRACE_CPU_FLUSH:
+        name_id = intern("flush");
+        break;
+      case PMT::FTRACE_CPU_DRAIN:
+        name_id = intern("drain");
+        break;
+      case PMT::READ_SYS_STATS:
+        name_id = intern("ReadSysStats");
+        break;
+      case PMT::PS_WRITE_ALL_PROCESSES:
+        name_id = intern("WriteAllProcesses()");
+        break;
+      case PMT::PS_ON_PIDS:
+        name_id = intern("OnPids()");
+        break;
+      case PMT::PS_ON_RENAME_PIDS:
+        name_id = intern("OnRenamePids()");
+        break;
+      case PMT::PS_WRITE_ALL_PROCESS_STATS:
+        name_id = intern("WriteAllProcessStats()");
+        break;
+      default:
+        PERFETTO_DFATAL_OR_ELOG("Unknown metatrace event %d",
+                                event.event_type());
+        sprintf(fallback, "%d", event.event_type());
+        name_id = intern(fallback);
+    }
+    context_->slice_tracker->Scoped(ts, utid, cat_id, name_id,
+                                    event.event_duration_ns());
+  } else if (event.has_counter_type()) {
+    using PMT = protos::pbzero::PerfettoMetatrace;
+    switch (event.counter_type()) {
+      case PMT::FTRACE_PAGES_DRAINED:
+        name_id = intern("Ftrace pages drained");
+        break;
+      case PMT::PS_PIDS_SCANNED:
+        name_id = intern("Pids scanned");
+        break;
+      default:
+        PERFETTO_DFATAL_OR_ELOG("Unknown metatrace counter %d",
+                                event.counter_type());
+        sprintf(fallback, "%d", event.counter_type());
+        name_id = intern(fallback);
+    }
+
+    context_->event_tracker->PushCounter(ts, event.counter_value(), name_id,
+                                         utid, RefType::kRefUtid);
+  }
+
+  if (event.has_overruns())
+    context_->storage->IncrementStats(stats::metatrace_overruns);
 }
 
 }  // namespace trace_processor

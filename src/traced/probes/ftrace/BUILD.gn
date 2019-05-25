@@ -118,6 +118,7 @@ source_set("ftrace") {
     "../../../android_internal:headers",
     "../../../base",
     "../../../protozero",
+    "../../../tracing:metatrace",
   ]
   sources = [
     "atrace_hal_wrapper.cc",

@@ -30,6 +30,7 @@ source_set("tracing") {
     "../../gn:gtest_prod_config",
     "../../include/perfetto/public",
     "../../protos/perfetto/config:lite",
+    "../../protos/perfetto/trace/perfetto:zero",  # For MetatraceSerializer.
     "../base",
     "../protozero",
   ]
@@ -40,6 +41,8 @@ source_set("tracing") {
     "core/data_source_descriptor.cc",
     "core/id_allocator.cc",
     "core/id_allocator.h",
+    "core/metatrace_serializer.cc",
+    "core/metatrace_serializer.h",
     "core/null_trace_writer.cc",
     "core/null_trace_writer.h",
     "core/observable_events.cc",
@@ -64,6 +67,17 @@ source_set("tracing") {
     "core/tracing_service_impl.cc",
     "core/tracing_service_impl.h",
     "core/virtual_destructors.cc",
+  ]
+}
+
+source_set("metatrace") {
+  deps = [
+    "../../gn:default_deps",
+    "../../protos/perfetto/trace/perfetto:zero",
+    "../base",
+  ]
+  sources = [
+    "core/metatrace.h",
   ]
 }
 
