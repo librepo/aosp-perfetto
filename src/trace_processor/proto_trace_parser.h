@@ -114,6 +114,7 @@ class ProtoTraceParser : public TraceParser {
                        int64_t tts,
                        ProtoIncrementalState::PacketSequenceState*,
                        ConstBytes);
+  void ParseMetatraceEvent(int64_t ts, ConstBytes);
 
  private:
   TraceProcessorContext* context_;

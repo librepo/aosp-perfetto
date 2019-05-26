@@ -22,6 +22,7 @@
 #include <string>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/base/metatrace_events.h"
 #include "perfetto/base/optional.h"
 #include "perfetto/base/string_view.h"
 #include "perfetto/base/utils.h"
@@ -56,6 +57,7 @@
 #include "perfetto/trace/ftrace/signal.pbzero.h"
 #include "perfetto/trace/ftrace/task.pbzero.h"
 #include "perfetto/trace/interned_data/interned_data.pbzero.h"
+#include "perfetto/trace/perfetto/perfetto_metatrace.pbzero.h"
 #include "perfetto/trace/power/battery_counters.pbzero.h"
 #include "perfetto/trace/power/power_rails.pbzero.h"
 #include "perfetto/trace/profiling/profile_packet.pbzero.h"
@@ -326,6 +328,10 @@ void ProtoTraceParser::ParseTracePacket(
   if (packet.has_track_event()) {
     ParseTrackEvent(ts, ttp.thread_timestamp, ttp.packet_sequence_state,
                     packet.track_event());
+  }
+
+  if (packet.has_perfetto_metatrace()) {
+    ParseMetatraceEvent(ts, packet.perfetto_metatrace());
   }
 
   // TODO(lalitm): maybe move this to the flush method in the trace processor
@@ -1554,6 +1560,44 @@ void ProtoTraceParser::ParseTrackEvent(
       break;
     }
   }
+}
+
+void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
+  protos::pbzero::PerfettoMetatrace::Decoder event(blob.data, blob.size);
+  auto utid = context_->process_tracker->GetOrCreateThread(event.thread_id());
+
+  StringId cat_id = 0;
+  StringId name_id = 0;
+  char fallback[32];
+
+  if (event.has_event_id()) {
+    auto event_id = event.event_id();
+    if (event_id < metatrace::EVENTS_MAX) {
+      name_id =
+          context_->storage->InternString(metatrace::kEventNames[event_id]);
+    } else {
+      PERFETTO_DFATAL_OR_ELOG("Unknown metatrace event %d", event_id);
+      sprintf(fallback, "Event %d", event_id);
+      name_id = context_->storage->InternString(fallback);
+    }
+    context_->slice_tracker->Scoped(ts, utid, cat_id, name_id,
+                                    event.event_duration_ns());
+  } else if (event.has_counter_id()) {
+    auto counter_id = event.counter_id();
+    if (counter_id < metatrace::COUNTERS_MAX) {
+      counter_id =
+          context_->storage->InternString(metatrace::kCounterNames[counter_id]);
+    } else {
+      PERFETTO_DFATAL_OR_ELOG("Unknown metatrace counter %d", counter_id);
+      sprintf(fallback, "Counter %d", counter_id);
+      name_id = context_->storage->InternString(fallback);
+    }
+    context_->event_tracker->PushCounter(ts, event.counter_value(), name_id,
+                                         utid, RefType::kRefUtid);
+  }
+
+  if (event.has_overruns())
+    context_->storage->IncrementStats(stats::metatrace_overruns);
 }
 
 }  // namespace trace_processor
