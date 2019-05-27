@@ -224,11 +224,7 @@ class TestFtraceController : public FtraceController,
   uint32_t drain_period_ms() { return GetDrainPeriodMs(); }
 
   std::function<void()> GetDataAvailableCallback(size_t cpu) {
-    int generation = generation_;
-    auto* thread_sync = &thread_sync_;
-    return [cpu, generation, thread_sync] {
-      FtraceController::OnCpuReaderRead(cpu, generation, thread_sync);
-    };
+    return [] {};
   }
 
   void WaitForData(size_t cpu) {

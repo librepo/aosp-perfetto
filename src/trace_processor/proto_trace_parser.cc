@@ -1585,7 +1585,7 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
   } else if (event.has_counter_id()) {
     auto counter_id = event.counter_id();
     if (counter_id < metatrace::COUNTERS_MAX) {
-      counter_id =
+      name_id =
           context_->storage->InternString(metatrace::kCounterNames[counter_id]);
     } else {
       PERFETTO_DFATAL_OR_ELOG("Unknown metatrace counter %d", counter_id);

@@ -28,12 +28,12 @@
 #include <string>
 
 #include "perfetto/base/gtest_prod_util.h"
+#include "perfetto/base/paged_memory.h"
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/utils.h"
 #include "perfetto/base/weak_ptr.h"
 #include "perfetto/tracing/core/basic_types.h"
 #include "src/traced/probes/ftrace/ftrace_config_utils.h"
-#include "src/traced/probes/ftrace/ftrace_thread_sync.h"
 
 namespace perfetto {
 
@@ -61,10 +61,6 @@ class FtraceController {
   // The passed Observer must outlive the returned FtraceController instance.
   static std::unique_ptr<FtraceController> Create(base::TaskRunner*, Observer*);
   virtual ~FtraceController();
-
-  // These two methods are called by CpuReader(s) from their worker threads.
-  static void OnCpuReaderRead(size_t cpu, int generation, FtraceThreadSync*);
-  static void OnCpuReaderFlush(size_t cpu, int generation, FtraceThreadSync*);
 
   void DisableAllEvents();
   void WriteTraceMarker(const std::string& s);
@@ -105,26 +101,18 @@ class FtraceController {
   FtraceController(const FtraceController&) = delete;
   FtraceController& operator=(const FtraceController&) = delete;
 
-  void OnFlushTimeout(FlushRequestID);
-  void DrainCPUs(int generation);
-  void UnblockReaders();
-  void NotifyFlushCompleteToStartedDataSources(FlushRequestID);
-  void IssueThreadSyncCmd(FtraceThreadSync::Cmd,
-                          std::unique_lock<std::mutex> = {});
-
   uint32_t GetDrainPeriodMs();
-
+  void Tick(bool only_post_next_task = false);
+  void ReadAllCPUs();
   void StartIfNeeded();
   void StopIfNeeded();
 
   base::TaskRunner* const task_runner_;
   Observer* const observer_;
-  FtraceThreadSync thread_sync_;
+  base::PagedMemory mem_;
   std::unique_ptr<FtraceProcfs> ftrace_procfs_;
   std::unique_ptr<ProtoTranslationTable> table_;
   std::unique_ptr<FtraceConfigMuxer> ftrace_config_muxer_;
-  int generation_ = 0;
-  FlushRequestID cur_flush_request_id_ = 0;
   bool atrace_running_ = false;
   std::vector<std::unique_ptr<CpuReader>> cpu_readers_;
   std::set<FtraceDataSource*> data_sources_;

@@ -85,8 +85,8 @@ PagedMemory::PagedMemory(PagedMemory&& other) noexcept {
 }
 
 PagedMemory& PagedMemory::operator=(PagedMemory&& other) {
-  *this = other;
-  other.p_ = nullptr;
+  this->~PagedMemory();
+  new (this) PagedMemory(std::move(other));
   return *this;
 }
 

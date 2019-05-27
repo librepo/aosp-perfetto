@@ -64,7 +64,6 @@ source_set("unittests") {
     "ftrace_config_unittest.cc",
     "ftrace_controller_unittest.cc",
     "ftrace_procfs_unittest.cc",
-    "page_pool_unittest.cc",
     "proto_translation_table_unittest.cc",
   ]
 }
@@ -104,6 +103,8 @@ source_set("integrationtests") {
 }
 
 source_set("ftrace") {
+  configs -= [ "//gn/standalone:optimize_default" ]
+  configs += [ "//gn/standalone:optimize_for_speed" ]
   public_deps = [
     "../../../../protos/perfetto/trace/ftrace:zero",
     "../../../tracing",
@@ -148,8 +149,6 @@ source_set("ftrace") {
     "ftrace_procfs.h",
     "ftrace_stats.cc",
     "ftrace_stats.h",
-    "page_pool.cc",
-    "page_pool.h",
     "proto_translation_table.cc",
     "proto_translation_table.h",
   ]

@@ -27,7 +27,6 @@
 #include <thread>
 
 #include "perfetto/base/gtest_prod_util.h"
-#include "perfetto/base/paged_memory.h"
 #include "perfetto/base/pipe.h"
 #include "perfetto/base/scoped_file.h"
 #include "perfetto/base/thread_checker.h"
@@ -35,13 +34,11 @@
 #include "perfetto/protozero/message_handle.h"
 #include "perfetto/traced/data_source_types.h"
 #include "src/traced/probes/ftrace/ftrace_metadata.h"
-#include "src/traced/probes/ftrace/page_pool.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
 
 namespace perfetto {
 
 class FtraceDataSource;
-struct FtraceThreadSync;
 class ProtoTranslationTable;
 
 namespace protos {
@@ -50,24 +47,18 @@ class FtraceEventBundle;
 }  // namespace pbzero
 }  // namespace protos
 
-
 // Reads raw ftrace data for a cpu and writes that into the perfetto userspace
 // buffer.
 class CpuReader {
  public:
   using FtraceEventBundle = protos::pbzero::FtraceEventBundle;
 
-  CpuReader(const ProtoTranslationTable*,
-            FtraceThreadSync*,
-            size_t cpu,
-            int generation,
-            base::ScopedFile fd);
+  CpuReader(const ProtoTranslationTable*, size_t cpu, base::ScopedFile fd);
   ~CpuReader();
 
-  // Drains all available data into the buffer of the passed data sources.
-  void Drain(const std::set<FtraceDataSource*>&);
-
-  void InterruptWorkerThreadWithSignal();
+  void ReadCycle(uint8_t* page_buf,
+                 size_t num_pages,
+                 const std::set<FtraceDataSource*>&);
 
   template <typename T>
   static bool ReadAndAdvance(const uint8_t** ptr, const uint8_t* end, T* out) {
@@ -179,25 +170,14 @@ class CpuReader {
                          FtraceMetadata* metadata);
 
  private:
-  static void RunWorkerThread(size_t cpu,
-                              int generation,
-                              int trace_fd,
-                              PagePool*,
-                              FtraceThreadSync*,
-                              uint16_t header_size_len);
-
   CpuReader(const CpuReader&) = delete;
   CpuReader& operator=(const CpuReader&) = delete;
 
   const ProtoTranslationTable* const table_;
-  FtraceThreadSync* const thread_sync_;
   const size_t cpu_;
-  PagePool pool_;
   base::ScopedFile trace_fd_;
-  std::thread worker_thread_;
   PERFETTO_THREAD_CHECKER(thread_checker_)
 };
-
 
 }  // namespace perfetto
 
