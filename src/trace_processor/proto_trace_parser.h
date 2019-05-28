@@ -115,6 +115,7 @@ class ProtoTraceParser : public TraceParser {
                        ProtoIncrementalState::PacketSequenceState*,
                        ConstBytes);
   void ParseChromeBenchmarkMetadata(ConstBytes);
+  void ParseMetatraceEvent(int64_t ts, ConstBytes);
 
  private:
   TraceProcessorContext* context_;
@@ -145,6 +146,7 @@ class ProtoTraceParser : public TraceParser {
   const StringId oom_score_adj_id_;
   const StringId ion_total_unknown_id_;
   const StringId ion_change_unknown_id_;
+  const StringId metatrace_id_;
   std::vector<StringId> meminfo_strs_id_;
   std::vector<StringId> vmstat_strs_id_;
   std::vector<StringId> rss_members_;
