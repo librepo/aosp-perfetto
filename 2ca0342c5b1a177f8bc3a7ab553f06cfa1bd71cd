@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c47e7077_baca84e4",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-28T12:11:10Z",
+      "side": 1,
+      "message": "should this be pushed into the trace processor RegisterMetric to be consistent across?",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 3
+      },
+      "revId": "2ca0342c5b1a177f8bc3a7ab553f06cfa1bd71cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
