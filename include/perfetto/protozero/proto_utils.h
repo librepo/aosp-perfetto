@@ -208,11 +208,10 @@ inline const uint8_t* ParseVarInt(const uint8_t* start,
   uint64_t shift = 0;
   *value = 0;
   do {
-    if (PERFETTO_UNLIKELY(pos >= end)) {
+    if (PERFETTO_UNLIKELY(pos >= end || shift >= 64ull)) {
       *value = 0;
       return start;
     }
-    PERFETTO_DCHECK(shift < 64ull);
     *value |= static_cast<uint64_t>(*pos & 0x7f) << shift;
     shift += 7;
   } while (*pos++ & 0x80);
