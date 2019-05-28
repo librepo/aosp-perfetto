@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f5776c3_43238b09",
+        "filename": "src/trace_processor/metrics/metrics_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-28T10:33:16Z",
+      "side": 1,
+      "message": "can we extract this block of code into a shared method? will make these much more readable",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 79
+      },
+      "revId": "5f2754a5e47e77c91f9a11897a52b19975ef7c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
