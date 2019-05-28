@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "62b26a2d_095a2d52",
+        "filename": "src/trace_processor/metrics/descriptors.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-28T10:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "459fbd11_a5841c05",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 70
+      },
+      "revId": "2cf92d0394f14a910e6d42e7fb0ac64a6d47363c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69649668_f06261db",
         "filename": "src/trace_processor/metrics/descriptors.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f3e35b19_67237f3e",
+        "filename": "src/trace_processor/metrics/descriptors.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-28T10:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69649668_f06261db",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "2cf92d0394f14a910e6d42e7fb0ac64a6d47363c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cf2e510_35585591",
         "filename": "src/trace_processor/metrics/descriptors.cc",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "2cf92d0394f14a910e6d42e7fb0ac64a6d47363c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eefba7fb_69731d01",
+        "filename": "src/trace_processor/metrics/descriptors.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-28T10:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cf2e510_35585591",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 54
+      },
+      "revId": "2cf92d0394f14a910e6d42e7fb0ac64a6d47363c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
