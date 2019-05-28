@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "459fbd11_a5841c05",
+        "filename": "src/trace_processor/metrics/descriptors.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-28T10:16:12Z",
+      "side": 1,
+      "message": "So this attempts to resolve short path as a child of the parent path iiuc? Could we give it a more descriptive name and / or write a comment as to what it does?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 70
+      },
+      "revId": "2cf92d0394f14a910e6d42e7fb0ac64a6d47363c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69649668_f06261db",
+        "filename": "src/trace_processor/metrics/descriptors.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-28T10:16:12Z",
+      "side": 1,
+      "message": "should we error out if short_path is empty here?",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "2cf92d0394f14a910e6d42e7fb0ac64a6d47363c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf2e510_35585591",
+        "filename": "src/trace_processor/metrics/descriptors.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-28T10:16:12Z",
+      "side": 1,
+      "message": "Can we say which field? (also, perhaps it\u0027s worth doing the error handling now, unless you plan to revisit soon)",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 54
+      },
+      "revId": "2cf92d0394f14a910e6d42e7fb0ac64a6d47363c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
