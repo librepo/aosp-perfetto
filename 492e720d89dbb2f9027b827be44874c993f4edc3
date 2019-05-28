@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d203c1f_6520f6d5",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-28T16:23:23Z",
+      "side": 1,
+      "message": "nit: could this be AddTrackArg file and live here.",
+      "range": {
+        "startLine": 78,
+        "startChar": 49,
+        "endLine": 78,
+        "endChar": 69
+      },
+      "revId": "492e720d89dbb2f9027b827be44874c993f4edc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "093bf0cf_14e54a71",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-28T16:23:23Z",
+      "side": 1,
+      "message": "nit: addTracks/addManyTracks",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "492e720d89dbb2f9027b827be44874c993f4edc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7cd676d_70aed5c9",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-28T16:23:23Z",
+      "side": 1,
+      "message": "nit: track",
+      "range": {
+        "startLine": 79,
+        "startChar": 24,
+        "endLine": 79,
+        "endChar": 31
+      },
+      "revId": "492e720d89dbb2f9027b827be44874c993f4edc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f0c54a_7c44337c",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-28T16:23:23Z",
+      "side": 1,
+      "message": "nit: element.id \u003d\u003d\u003d undefined ? `${state.nextId++}` : element.id;\nmeans one less condition to flip.\n\n(There is also the option of:\n\nconst id \u003d element.id || `${state.nextId++}`;\n\n)",
+      "range": {
+        "startLine": 80,
+        "startChar": 17,
+        "endLine": 80,
+        "endChar": 75
+      },
+      "revId": "492e720d89dbb2f9027b827be44874c993f4edc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f424778e_bb97d9e0",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-28T16:23:23Z",
+      "side": 1,
+      "message": "nit: think we can omit this",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "492e720d89dbb2f9027b827be44874c993f4edc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
