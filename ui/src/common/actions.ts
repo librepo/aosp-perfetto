@@ -15,6 +15,7 @@
 import {Draft} from 'immer';
 
 import {assertExists} from '../base/logging';
+import {TrackStateOptionalId} from '../controller/trace_controller';
 import {ConvertTrace} from '../controller/trace_converter';
 
 import {
@@ -25,6 +26,7 @@ import {
   State,
   Status,
   TraceTime,
+  TrackState,
 } from './state';
 
 type StateDraft = Draft<State>;
@@ -73,7 +75,20 @@ export const StateActions = {
     state.route = `/viewer`;
   },
 
-  addTrack(state: StateDraft, args: {
+  addAllTracks(state: StateDraft, args: {tracks: TrackStateOptionalId[]}) {
+    args.tracks.forEach(element => {
+      const id = element.id !== undefined ? element.id : `${state.nextId++}`;
+      element.id = id;
+      state.tracks[id] = element as TrackState;
+      if (element.trackGroup === SCROLLING_TRACK_GROUP) {
+        state.scrollingTracks.push(id);
+      } else if (element.trackGroup !== undefined) {
+        assertExists(state.trackGroups[element.trackGroup]).tracks.push(id);
+      }
+    });
+  },
+
+  addTrack(state: State, args: {
     id?: string; engineId: string; kind: string; name: string;
     trackGroup?: string;
     config: {};

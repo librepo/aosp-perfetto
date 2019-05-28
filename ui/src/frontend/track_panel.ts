@@ -14,6 +14,7 @@
 
 import * as m from 'mithril';
 
+import {assertExists} from '../base/logging';
 import {Actions, DeferredAction} from '../common/actions';
 import {TrackState} from '../common/state';
 
@@ -66,8 +67,10 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
           attrs.trackState.name,
           m.trust('&#x200E;')),
         m(TrackButton, {
-          action: Actions.toggleTrackPinned({trackId: attrs.trackState.id}),
-          i: isPinned(attrs.trackState.id) ? 'star' : 'star_border',
+          action: Actions.toggleTrackPinned(
+              {trackId: assertExists(attrs.trackState.id)}),
+          i: isPinned(assertExists(attrs.trackState.id)) ? 'star' :
+                                                           'star_border',
         }));
   }
 
@@ -123,7 +126,9 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
     globals.rafScheduler.scheduleFullRedraw();
     const srcId = dataTransfer.getData('perfetto/track');
     const dstId = this.attrs!.trackState.id;
-    globals.dispatch(Actions.moveTrack({srcId, op: this.dropping, dstId}));
+    if (dstId !== undefined) {
+      globals.dispatch(Actions.moveTrack({srcId, op: this.dropping, dstId}));
+    }
     this.dropping = undefined;
   }
 }
