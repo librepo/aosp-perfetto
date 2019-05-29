@@ -29,7 +29,7 @@ package perfetto.protos;
 // It contains the general config for the logging buffer(s) and the configs for
 // all the data source being enabled.
 //
-// Next id: 23.
+// Next id: 24.
 message TraceConfig {
   message BufferConfig {
     optional uint32 size_kb = 1;
@@ -278,4 +278,10 @@ message TraceConfig {
   // If set the tracing service will ensure there is at most one tracing session
   // with this key.
   optional string unique_session_name = 22;
+
+  enum CompressionType {
+    NONE = 0;
+    GZIP_PACKET = 1;
+  };
+  optional CompressionType compression_type = 23;
 }
