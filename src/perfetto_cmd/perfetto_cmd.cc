@@ -21,6 +21,7 @@
 #include <signal.h>
 #include <stdio.h>
 #include <sys/stat.h>
+#include <sys/types.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -118,6 +119,14 @@ bool ParseTraceConfigPbtxt(const std::string& file_name,
   if (!config->ParseFromArray(buf.data(), static_cast<int>(buf.size())))
     return false;
   return true;
+}
+
+void ClearUmask() {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_MACOSX)
+  umask(0000);
+#endif
 }
 
 }  // namespace
@@ -377,6 +386,9 @@ int PerfettoCmd::Main(int argc, char** argv) {
     PERFETTO_ELOG("--stop is supported only in combination with --attach");
     return 1;
   }
+
+  // Make sure that file creation is not affected by umask.
+  ClearUmask();
 
   // Parse the trace config. It can be either:
   // 1) A proto-encoded file/stdin (-c ...).
