@@ -42,6 +42,7 @@
 #include "perfetto/tracing/core/trace_config.h"
 #include "perfetto/tracing/core/trace_packet.h"
 #include "src/perfetto_cmd/config.h"
+#include "src/perfetto_cmd/packet_writer.h"
 #include "src/perfetto_cmd/pbtxt_to_pb.h"
 #include "src/perfetto_cmd/trigger_producer.h"
 
@@ -465,8 +466,18 @@ int PerfettoCmd::Main(int argc, char** argv) {
         "TraceConfig's write_into_file must be true when using --detach");
     return 1;
   }
-  if (open_out_file && !OpenOutputFile())
-    return 1;
+  if (open_out_file) {
+    base::ScopedFile fd = OpenOutputFile();
+
+    if (!fd)
+      return 1;
+
+    trace_out_stream_.reset(fdopen(dup(fd.get()), "wb"));
+    PERFETTO_CHECK(trace_out_stream_);
+
+    if (!trace_config_->write_into_file())
+      packet_writer_.reset(new FilePacketWriter(std::move(fd)));
+  }
 
   if (background) {
     pid_t pid;
@@ -505,6 +516,15 @@ int PerfettoCmd::Main(int argc, char** argv) {
                              &triggers_to_activate);
     task_runner_.Run();
     return finished_with_success ? 0 : 1;
+  }
+
+  if (trace_config_->compression_type() == perfetto::TraceConfig::GZIP_PACKET) {
+    if (!packet_writer_) {
+      PERFETTO_ELOG("Asked for compression");
+    }
+    packet_writer_ = std::unique_ptr<PacketWriter>(
+        new ZipPacketWriter(std::move(packet_writer_)));
+    PERFETTO_ELOG("Compression!");
   }
 
   RateLimiter::Args args{};
@@ -579,22 +599,7 @@ void PerfettoCmd::OnTimeout() {
 }
 
 void PerfettoCmd::OnTraceData(std::vector<TracePacket> packets, bool has_more) {
-  for (TracePacket& packet : packets) {
-    uint8_t preamble[16];
-    uint8_t* pos = preamble;
-    // ID of the |packet| field in trace.proto. Hardcoded as this we not depend
-    // on protos/trace:lite for binary size saving reasons.
-    static constexpr uint32_t kPacketFieldNumber = 1;
-    pos = WriteVarInt(MakeTagLengthDelimited(kPacketFieldNumber), pos);
-    pos = WriteVarInt(static_cast<uint32_t>(packet.size()), pos);
-    bytes_written_ +=
-        fwrite(reinterpret_cast<const char*>(preamble), 1,
-               static_cast<size_t>(pos - preamble), trace_out_stream_.get());
-    for (const Slice& slice : packet.slices()) {
-      bytes_written_ += fwrite(reinterpret_cast<const char*>(slice.start), 1,
-                               slice.size, trace_out_stream_.get());
-    }
-  }
+  packet_writer_->WritePackets(packets);
 
   if (!has_more)
     FinalizeTraceAndExit();  // Reached end of trace.
@@ -612,7 +617,14 @@ void PerfettoCmd::OnTracingDisabled() {
 }
 
 void PerfettoCmd::FinalizeTraceAndExit() {
-  fflush(*trace_out_stream_);
+  packet_writer_.reset();
+
+  if (trace_out_stream_) {
+    off_t sz;
+    if ((sz = fseek(*trace_out_stream_, 0, SEEK_END)) >= 0)
+      bytes_written_ = static_cast<size_t>(sz);
+  }
+
   if (dropbox_tag_.empty()) {
     trace_out_stream_.reset();
     did_process_full_trace_ = true;
@@ -659,7 +671,7 @@ void PerfettoCmd::FinalizeTraceAndExit() {
   task_runner_.Quit();
 }
 
-bool PerfettoCmd::OpenOutputFile() {
+base::ScopedFile PerfettoCmd::OpenOutputFile() {
   base::ScopedFile fd;
   if (!dropbox_tag_.empty()) {
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
@@ -670,7 +682,7 @@ bool PerfettoCmd::OpenOutputFile() {
     if (!fd) {
       PERFETTO_ELOG("Could not create a temporary trace file in %s",
                     kTempDropBoxTraceDir);
-      return false;
+      return fd;
     }
 #else
     PERFETTO_FATAL("Tracing to Dropbox requires the Android build.");
@@ -686,11 +698,9 @@ bool PerfettoCmd::OpenOutputFile() {
         "/data/misc/perfetto-traces, the file might have been "
         "created by another user, try deleting it first.",
         trace_out_path_.c_str());
-    return false;
+    return fd;
   }
-  trace_out_stream_.reset(fdopen(fd.release(), "wb"));
-  PERFETTO_CHECK(trace_out_stream_);
-  return true;
+  return fd;
 }
 
 void PerfettoCmd::SetupCtrlCSignalHandler() {
