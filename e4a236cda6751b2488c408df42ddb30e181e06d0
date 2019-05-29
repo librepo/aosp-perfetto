@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5a20b73_21aaae19",
+        "filename": "docs/metrics.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-29T11:21:16Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 28,
+        "startChar": 34,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "e4a236cda6751b2488c408df42ddb30e181e06d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce47ba5d_7c23ab95",
+        "filename": "docs/metrics.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-05-29T11:21:16Z",
+      "side": 1,
+      "message": "I think this will be true for non-upstreamed metrics as well",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "e4a236cda6751b2488c408df42ddb30e181e06d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
