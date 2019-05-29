@@ -189,3 +189,12 @@ group("jsoncpp_deps") {
     ]
   }
 }
+
+group("zlib_deps") {
+  if (perfetto_build_standalone) {
+    public_configs = [ "//buildtools:zlib_config" ]
+    public_deps = [
+      "//buildtools:zlib",
+    ]
+  }
+}
