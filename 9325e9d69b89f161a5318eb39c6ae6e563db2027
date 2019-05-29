@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d05d8a50_dccbc04c",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "0 of an enum should always be UNSPECIFIED.\n\nSee https://developers.google.com/protocol-buffers/docs/style\n\nMaybe also make names consistent with advise there?",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 13
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cfbe005_2e223f1d",
+        "filename": "protos/perfetto/trace/compressed_packets.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "Can this technically be zero?",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00726fe2_9039f0f3",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "PERFETTO_CHECK((ptr - preamble) \u003c\u003d sizeof(*preamble))?",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75eb0b29_501f9876",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "at least log if return !\u003d size",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7278c7b_ec398780",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 12
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f8f5bf_ca4f3b81",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "Would it be better to fold this case into ~ZipPacketWriter, as that is the only place where we expect to call this without is_compressing?",
+      "range": {
+        "startLine": 99,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "830937d2_c434e80f",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "optional: Maybe this instead?\n\nstd::vector\u003cperfetto::TracePacket\u003e out_packets(1);\nperfetto::TracePacket\u0026 out_packet \u003d out_packets[0];\n...\nwriter_-\u003eWritePackets(out_packets)",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 35
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "198e9183_9f2d6e9c",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "This comment is a bit confusing IMO.\n\nMaybe something like?\n\nIf we have already written one compressed packet, check whether we need to flush the buffer?",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 12
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c67e67a5_09f85ad7",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "Why do we return false here, but many other places CHECK / FATAL?",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 41
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ca80394_a4b0ef43",
+        "filename": "src/perfetto_cmd/packet_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "override is enough. In the large majority of cases we only use override, let\u0027s continue for consistency.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b04e0c7_45f6bc86",
+        "filename": "src/perfetto_cmd/packet_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac0e866_3aca2bcb",
+        "filename": "src/perfetto_cmd/packet_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 9
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "694ca33a_958ea2c5",
+        "filename": "src/perfetto_cmd/packet_writer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32c15e4b_263ccfdb",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "Why do we need to dup the fd? Why don\u0027t we release it like before?",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 0
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "104c178b_144570bc",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "I think the assignment as an expression here does not add anything, as we need to declare the variable above anyway.\n\noff_t sz \u003d sz \u003d fseek(*trace_out_stream_, 0, SEEK_END);\nif (sz \u003c 0)\n  PERFETTO_PLOG(...)\nif (sz \u003e 0)\n  bytes_written_ \u003d ...",
+      "range": {
+        "startLine": 623,
+        "startChar": 4,
+        "endLine": 624,
+        "endChar": 52
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec63d252_133f1d0b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T13:21:53Z",
+      "side": 1,
+      "message": "defaults to \u003d nullptr, would  remove for consistency with above.",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 57
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
