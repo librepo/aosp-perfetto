@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "899ef14f_444e4a8b",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2019-05-29T11:29:01Z",
+      "side": 1,
+      "message": "What is the reason to shorten this name?",
+      "range": {
+        "startLine": 33,
+        "startChar": 33,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "4b1b68201cb0882a6da3ee0ab81c6b3cf6c4f6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
