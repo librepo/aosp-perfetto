@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb47d7b_8b27b400",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-29T15:58:54Z",
+      "side": 1,
+      "message": "No curly braces for consistency with the codebase.",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 7
+      },
+      "revId": "c6cd7dd58f86b3b87344f7b8ac951032b0105475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
