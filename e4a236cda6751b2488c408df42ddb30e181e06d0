@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c17b2aef_afc61c70",
+        "filename": "docs/metrics.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-29T12:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a20b73_21aaae19",
+      "range": {
+        "startLine": 28,
+        "startChar": 34,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "e4a236cda6751b2488c408df42ddb30e181e06d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce47ba5d_7c23ab95",
         "filename": "docs/metrics.md",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e4a236cda6751b2488c408df42ddb30e181e06d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9affb313_5f7415ef",
+        "filename": "docs/metrics.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-29T12:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce47ba5d_7c23ab95",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "e4a236cda6751b2488c408df42ddb30e181e06d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
