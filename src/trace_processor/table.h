@@ -46,9 +46,11 @@ class Table : public sqlite3_vtab {
     kString = 1,
     kUint = 2,
     kLong = 3,
-    kInt = 4,
-    kDouble = 5,
-    kUnknown = 6,
+    kUlong = 4,
+    kInt = 5,
+    kDouble = 6,
+    kBool = 7,
+    kUnknown = 8,
   };
 
   // Describes a column of this table.

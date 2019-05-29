@@ -112,6 +112,13 @@ inline uint32_t ExtractSqliteValue(sqlite3_value* value) {
 }
 
 template <>
+inline uint64_t ExtractSqliteValue(sqlite3_value* value) {
+  auto type = sqlite3_value_type(value);
+  PERFETTO_DCHECK(type == SQLITE_INTEGER);
+  return static_cast<uint64_t>(sqlite3_value_int64(value));
+}
+
+template <>
 inline int32_t ExtractSqliteValue(sqlite3_value* value) {
   auto type = sqlite3_value_type(value);
   PERFETTO_DCHECK(type == SQLITE_INTEGER);
@@ -130,6 +137,13 @@ inline double ExtractSqliteValue(sqlite3_value* value) {
   auto type = sqlite3_value_type(value);
   PERFETTO_DCHECK(type == SQLITE_FLOAT || type == SQLITE_INTEGER);
   return sqlite3_value_double(value);
+}
+
+template <>
+inline bool ExtractSqliteValue(sqlite3_value* value) {
+  auto type = sqlite3_value_type(value);
+  PERFETTO_DCHECK(type == SQLITE_INTEGER);
+  return static_cast<bool>(sqlite3_value_int(value));
 }
 
 // Do not add a uint64_t version of ExtractSqliteValue. You should not be using
@@ -362,6 +376,16 @@ inline void ReportSqliteResult(sqlite3_context* ctx, uint32_t value) {
 }
 
 template <>
+inline void ReportSqliteResult(sqlite3_context* ctx, uint64_t value) {
+  sqlite3_result_int64(ctx, static_cast<int64_t>(value));
+}
+
+template <>
+inline void ReportSqliteResult(sqlite3_context* ctx, bool value) {
+  sqlite3_result_int(ctx, value);
+}
+
+template <>
 inline void ReportSqliteResult(sqlite3_context* ctx, double value) {
   sqlite3_result_double(ctx, value);
 }
@@ -422,6 +446,8 @@ inline std::vector<Table::Column> GetColumnsForTable(
     Table::ColumnType type;
     if (strcmp(raw_type, "UNSIGNED INT") == 0) {
       type = Table::ColumnType::kUint;
+    } else if (strcmp(raw_type, "UNSIGNED BIG INT") == 0) {
+      type = Table::ColumnType::kUlong;
     } else if (strcmp(raw_type, "BIG INT") == 0) {
       type = Table::ColumnType::kLong;
     } else if (strcmp(raw_type, "INT") == 0) {
@@ -430,6 +456,8 @@ inline std::vector<Table::Column> GetColumnsForTable(
       type = Table::ColumnType::kString;
     } else if (strcmp(raw_type, "DOUBLE") == 0) {
       type = Table::ColumnType::kDouble;
+    } else if (strcmp(raw_type, "BOOLEAN") == 0) {
+      type = Table::ColumnType::kBool;
     } else if (!*raw_type) {
       PERFETTO_DLOG("Unknown column type for %s %s", raw_table_name.c_str(),
                     name);
