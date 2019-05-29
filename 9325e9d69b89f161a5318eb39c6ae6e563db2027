@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee35909d_3e633d74",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-29T19:25:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d05d8a50_dccbc04c",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 13
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cfbe005_2e223f1d",
         "filename": "protos/perfetto/trace/compressed_packets.proto",
         "patchSetId": 4
@@ -609,6 +633,30 @@
       "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51377833_a9b3c942",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-29T19:25:40Z",
+      "side": 1,
+      "message": "discussed offline",
+      "parentUuid": "32c15e4b_263ccfdb",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 0
+      },
+      "revId": "9325e9d69b89f161a5318eb39c6ae6e563db2027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
