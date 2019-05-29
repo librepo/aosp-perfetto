@@ -138,6 +138,8 @@ source_set("lib") {
     "syscalls_aarch64.h",
     "syscalls_armeabi.h",
     "syscalls_x86_64.h",
+    "systrace_trace_parser.cc",
+    "systrace_trace_parser.h",
     "table.cc",
     "table.h",
     "thread_table.cc",
