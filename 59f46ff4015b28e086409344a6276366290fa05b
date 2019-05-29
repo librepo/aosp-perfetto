@@ -1,0 +1,504 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da38863c_64a28ffe",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "Perfetto-based",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "321102e1_d3b7fc6e",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "I\u0027d drop this. What I\u0027d focus on is \"reproducible metrics computed off the trace\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 42,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64686aa1_a8084b01",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "would would be geat here is to have a picture that shows the overall\n\n1 trace -\u003e TP -\u003e 1 metrics proto\nmany traces -\u003e many protos",
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8b1d036_10aa226c",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "shorten this, you already mentioend \"metrics plaatofrm\" above.\nI\u0027d just say\nThe [Trace Processor] allows metrics author to write r...",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 36
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d6cd803_00c64b76",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "or JSON / text ?",
+      "range": {
+        "startLine": 26,
+        "startChar": 56,
+        "endLine": 26,
+        "endChar": 64
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a7a45d_1c9b3b9f",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "e.g.",
+      "range": {
+        "startLine": 29,
+        "startChar": 47,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "312cbed3_bd9ed8d0",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "not a huge deal but I feel this shoudld be osmeting like --output-format\u003dtext",
+      "range": {
+        "startLine": 39,
+        "startChar": 64,
+        "endLine": 39,
+        "endChar": 82
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c269fb_eff18a5c",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "as discussed offline this should be : either prebuilt via get.perfetto.dev or link to instructions for sources",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bcec9b0_98c5b0d9",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "redundant, doesn\u0027t add any information",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 72
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07044d76_381ef2c7",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "would be nice to have links here to the real proto. I get a bit lost when I try to figure out \"which protos shojdl I edit in real life? Can you show me an example?\"",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80041a90_e23180ec",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "you say Five but this caan work for any N. Maybe just TopProcesses?",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 24
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7538649d_4dc6b0b2",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "link missing?",
+      "range": {
+        "startLine": 91,
+        "startChar": 15,
+        "endLine": 91,
+        "endChar": 27
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fff9036_c63b8aa7",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "explain the fact that there is always ONE root proto and that *has to* be TraceMetrics.\nThe problem here that you don\u0027t explain what is fictionary and related to the example vs what is a real thing.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "665bdf31_a6d5b653",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "I find this more confusing than explaining",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 42
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dabbb9e4_7262a672",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "redundant, doesn\u0027t add anything",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 34
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb44fb9_1469a122",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "Start with:\nLet\u0027s write ...",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 7
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9761daf_dc09455b",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "links to the trace processor doc. upid is very magical. Maybe introduce it",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "108757b2_8e57c4e5",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "you are introducing a problem that you solved. maybe you shouldn\u0027t introduce it, feels confusing",
+      "range": {
+        "startLine": 184,
+        "startChar": 8,
+        "endLine": 187,
+        "endChar": 19
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3c60fda_1984deab",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "I\u0027d just say: trace processort has builtin support for emitting protos using ad-hoc SQL functions\n\nYou need to introduce this before using it with some confined example",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 0
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e391e56_d9f625c1",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "too colloquiakl",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 18
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b84c97_6d712504",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "can we not avoid that? that feels a lot of unnecesary boilerplate",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 73
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c9c5974_e6f30ecf",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-29T14:02:21Z",
+      "side": 1,
+      "message": "redundant, remove",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 51
+      },
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
