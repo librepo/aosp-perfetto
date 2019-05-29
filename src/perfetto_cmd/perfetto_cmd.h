@@ -29,6 +29,7 @@
 #include "perfetto/base/unix_task_runner.h"
 #include "perfetto/tracing/core/consumer.h"
 #include "perfetto/tracing/ipc/consumer_ipc_client.h"
+#include "src/perfetto_cmd/packet_writer.h"
 #include "src/perfetto_cmd/rate_limiter.h"
 
 #include "src/perfetto_cmd/perfetto_cmd_state.pb.h"
@@ -66,7 +67,7 @@ class PerfettoCmd : public Consumer {
   void SignalCtrlC() { ctrl_c_evt_.Notify(); }
 
  private:
-  bool OpenOutputFile();
+  base::ScopedFile OpenOutputFile();
   void SetupCtrlCSignalHandler();
   void FinalizeTraceAndExit();
   int PrintUsage(const char* argv0);
@@ -78,7 +79,10 @@ class PerfettoCmd : public Consumer {
   std::unique_ptr<perfetto::TracingService::ConsumerEndpoint>
       consumer_endpoint_;
   std::unique_ptr<TraceConfig> trace_config_;
+
+  std::unique_ptr<PacketWriter> packet_writer_;
   base::ScopedFstream trace_out_stream_;
+
   std::string trace_out_path_;
   base::Event ctrl_c_evt_;
   std::string dropbox_tag_;
