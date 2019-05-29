@@ -703,7 +703,14 @@ source_set("zlib") {
 }
 
 config("zlib_config") {
-  include_dirs = [ "zlib/src" ]
+  defines = [ "ZLIB_CONST" ]
+  cflags = [
+    # Using -isystem instead of include_dirs (-I), so we don't need to suppress
+    # warnings coming from third-party headers. Doing so would mask warnings in
+    # our own code.
+    "-isystem",
+    rebase_path("zlib/src", root_build_dir),
+  ]
 }
 
 source_set("libunwindstack") {
