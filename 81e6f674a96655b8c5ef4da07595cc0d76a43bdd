@@ -22,6 +22,30 @@
       "revId": "81e6f674a96655b8c5ef4da07595cc0d76a43bdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7300d82b_20b88a63",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-05-29T12:53:01Z",
+      "side": 1,
+      "message": "Since it\u0027s a very simple function, I think it\u0027s better to just implement it using standard algorithms that compile on all platforms.",
+      "parentUuid": "9e2ee4d2_3ad63a21",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "81e6f674a96655b8c5ef4da07595cc0d76a43bdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
