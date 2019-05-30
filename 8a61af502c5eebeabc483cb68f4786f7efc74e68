@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "016977ee_883bc835",
+        "filename": "src/trace_processor/systrace_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-30T13:36:28Z",
+      "side": 1,
+      "message": "We use a lot of std::string functionality here so it\u0027s just nicer to use it.",
+      "parentUuid": "a40abb60_772510ea",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 98,
+        "endChar": 22
+      },
+      "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45957c91_04f6eee1",
         "filename": "src/trace_processor/systrace_trace_parser.cc",
         "patchSetId": 6
@@ -39,6 +63,24 @@
       "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b308574_a6df6b62",
+        "filename": "src/trace_processor/systrace_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-30T13:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45957c91_04f6eee1",
+      "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "06faf765_951689e1",
+        "filename": "src/trace_processor/systrace_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-30T13:36:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e35013b_41fc0151",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaa42303_46f88be7",
         "filename": "src/trace_processor/systrace_trace_parser.cc",
         "patchSetId": 6
@@ -85,6 +151,30 @@
       "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc8b0118_20bd4308",
+        "filename": "src/trace_processor/systrace_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-30T13:36:28Z",
+      "side": 1,
+      "message": "Ack but it makes the code much more difficult below. As our perf is acceptable for now, leaving this for future optimizations if needed.",
+      "parentUuid": "aaa42303_46f88be7",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 52
+      },
+      "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "6e251b10_bd7260f4",
+        "filename": "src/trace_processor/systrace_trace_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-30T13:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03eae02e_0fdf3ec8",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "802ef512_040e32f5",
         "filename": "src/trace_processor/systrace_trace_parser.h",
         "patchSetId": 6
@@ -131,6 +245,30 @@
       "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8210029_a5b9b675",
+        "filename": "src/trace_processor/systrace_trace_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-30T13:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "802ef512_040e32f5",
+      "range": {
+        "startLine": 48,
+        "startChar": 38,
+        "endLine": 48,
+        "endChar": 39
+      },
+      "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "fcbbdb89_5b56630b",
+        "filename": "src/trace_processor/systrace_trace_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-30T13:36:28Z",
+      "side": 1,
+      "message": "We erase front and that\u0027s a lot more efficient with a deque.",
+      "parentUuid": "a390e063_aa123a0c",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 12
+      },
+      "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38b093da_5963d5d4",
         "filename": "src/trace_processor/systrace_utils.h",
         "patchSetId": 6
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "382fda17_81a9626a",
+        "filename": "src/trace_processor/systrace_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-30T13:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38b093da_5963d5d4",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "915f1f05_b26f776d",
         "filename": "src/trace_processor/systrace_utils.h",
         "patchSetId": 6
@@ -194,6 +380,24 @@
       "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfdac02d_9c95932d",
+        "filename": "src/trace_processor/systrace_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-30T13:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "915f1f05_b26f776d",
+      "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "3d4fa1e3_51c77980",
+        "filename": "src/trace_processor/systrace_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-30T13:36:28Z",
+      "side": 1,
+      "message": "I just copied this from proto_trace_parser - didn\u0027t even realise this was here.\n\nRemoved.",
+      "parentUuid": "1fc78d7d_dc2efe81",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e998385_75925400",
         "filename": "src/trace_processor/systrace_utils.h",
         "patchSetId": 6
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "6fe60071_ea4e2082",
+        "filename": "src/trace_processor/systrace_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-30T13:36:28Z",
+      "side": 1,
+      "message": "This is used by the proto parsing code as well so I don\u0027t want to touch this without some more extensive tests. Will deal with this in a follow-up if it seems like a good cleanup.",
+      "parentUuid": "5e998385_75925400",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 121,
+        "endChar": 43
+      },
+      "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b10493df_b45c62fe",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 6
@@ -263,6 +515,30 @@
       "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c740631_4c72f0e1",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-30T13:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b10493df_b45c62fe",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 34
+      },
+      "revId": "8a61af502c5eebeabc483cb68f4786f7efc74e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
