@@ -1,0 +1,722 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a019a197_20bcb0df",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 2933,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "add to gen_proto",
+      "range": {
+        "startLine": 2933,
+        "startChar": 0,
+        "endLine": 2933,
+        "endChar": 31
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f2f6388_5af5a6c8",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "add some comments to explain what this is.\nAlso as discussed offline let\u0027s just do bytes here.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0f40036_fd9b3511",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "not a huge deal but you could get these from the pbzero.h files. After all perfetto_cmd depends already on those",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef40652a_527e6ae6",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "in the zlib stream",
+      "range": {
+        "startLine": 51,
+        "startChar": 52,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a186e7fd_2defa24b",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "Isn\u0027t this TracePacket::GetProtoPreamble ?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907b5040_079e5d53",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "redundant, fclose will flush",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "302dab61_e6faf141",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "I think this is packet.GetProtoPreamble()",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ff7b549_0670fb45",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "for readability I\u0027d move this to the end, so when reading the code the functions show up in the order they are invoked at runtime.\n\nAlso looks like this is not just Flush, this is something like FinalizeCOmpressedPacke / NewCompressedPacket",
+      "range": {
+        "startLine": 107,
+        "startChar": 22,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b055cc3b_54837179",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "add some comments plz :)\n\nAs discussed offline, maybe the zlib stuff should be at the root trace_packet.proto not nested",
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e30a4b2_c86483f1",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "IMHO this should be named CheckEq, Expect doesn\u0027t really communicate the fact that it will crash.",
+      "range": {
+        "startLine": 143,
+        "startChar": 22,
+        "endLine": 143,
+        "endChar": 34
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c31c99e_4ca8b8df",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "why do you need all these overloads?\nAlso move it after WritePacket so it\u0027s easier to read the code",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 64
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54d8eb76_cc199f32",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "Not sure you need this check if you move the if(!compresing){} block of line 200 here",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 24
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f2cf825_2fd524f3",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "Nit: s/kb/KB/ otherwise reads kilobit",
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2006381_b9abcdae",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "add a DCHECK(end_ \u003c next_out) ?",
+      "range": {
+        "startLine": 190,
+        "startChar": 43,
+        "endLine": 190,
+        "endChar": 66
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b5d84c2_afff6f35",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be the first thing, before the !is_compressing check?",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 25
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196e03e8_cb4cbbbd",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "just memset(stream_, 0, sizeof(stream_)) ?",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 203,
+        "endChar": 28
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d7076b6_6897adea",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "packet.GetProtoPreamble()",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 78
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3916e66f_20e4892c",
+        "filename": "src/perfetto_cmd/packet_writer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "can we avoid exposing this in headers and have only in the .cc file, so we don\u0027t leak zlib symbols outside?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1e4baf1_f053856e",
+        "filename": "src/perfetto_cmd/packet_writer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "fwd declare and move this to the .cc file?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 47
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb217109_ff342759",
+        "filename": "src/perfetto_cmd/packet_writer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "can these be moved to the anonymous namespace of the .cc file and have only sttaic factory methods here?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 45
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5263159a_cbfaddc5",
+        "filename": "src/perfetto_cmd/packet_writer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "I\u0027d expect two of them to be inline and just call the other one. a \"call\" op for a static_cast seems excessive :D",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b10c54b9_22c42b4e",
+        "filename": "src/perfetto_cmd/packet_writer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "{} to zero-initialize it?",
+      "range": {
+        "startLine": 62,
+        "startChar": 18,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff663d14_7357315a",
+        "filename": "src/perfetto_cmd/packet_writer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "can you use base::PagedMemory ? It has red-zones that make overflows explicit if we get anything wrong",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 51
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dfb2b33_80adc84d",
+        "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "use \u003c\u003e for gmock/gtest (and anything else that isn\u0027t \"perfetto/\" or \"src/\")",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561fc07b_b5c520d4",
+        "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "fill_function?",
+      "range": {
+        "startLine": 47,
+        "startChar": 32,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0fc08dd_380f31aa",
+        "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "TracePacketZero",
+      "range": {
+        "startLine": 48,
+        "startChar": 26,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e1c6648_8e1ff95c",
+        "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "Decompress plz, my brain still hurts from the all inflate/deflate contra-naming :)",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60fcda0b_5c890476",
+        "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "stream{}",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1bca16_a463e00d",
+        "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": ".append",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb5cb4c8_3f73b20b",
+        "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "writer(base::ScopedFile(dup(f.fd())))",
+      "range": {
+        "startLine": 96,
+        "startChar": 28,
+        "endLine": 96,
+        "endChar": 44
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d14aba67_af7010b5",
+        "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "base::FlushFile (from file_utils).\nApparently Fuchsia doesn\u0027t can have inconistencies with this pattern (duped file).\nSame everywhere else",
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "062d1c46_a79574cd",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T09:35:10Z",
+      "side": 1,
+      "message": "TBH seems that the right abstraction for PacketWriter is ftream not scopedfile.\n\nThis would make both testing easier (you don\u0027t have to dup the file), the interface cleaner and would minimize the changes here.",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 3
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
