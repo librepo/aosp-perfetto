@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32b6c3e8_8f414c59",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-30T12:48:14Z",
+      "side": 1,
+      "message": "As per comment above, shouldn\u0027t we roll to 67510fac36d27b2e22c7cd955fc167136b737b93?\n\nhttps://cs.chromium.org/chromium/src/tools/clang/scripts/update.py?q\u003dtools/clang/scripts/update.py.\u0026sq\u003dpackage:chromium\u0026dr\u003dC\u0026l\u003d39",
+      "revId": "12a50f8fce5fbb2f89a1d212963ab153c1f8b7a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
