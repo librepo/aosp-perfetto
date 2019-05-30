@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80c5b484_d4deefcf",
+        "filename": "protos/perfetto/config/gpu/gpu_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-05-30T17:17:04Z",
+      "side": 1,
+      "message": "Should we have multiple configs, since it\u0027s likely going to be multiple producers/data sources? I think it makes sense to have a GpuCountersConfig and GpuSlicesConfig.",
+      "revId": "cf29a5c89fe5156a2921bdb352987b20e6d6136b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "114e3c94_bf461e28",
+        "filename": "protos/perfetto/trace/gpu/gpu_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-05-30T17:17:04Z",
+      "side": 1,
+      "message": "I\u0027m not a big fan of the name \"Stats\". Maybe \"GpuEvent\" or \"GpuPacket\"?",
+      "revId": "cf29a5c89fe5156a2921bdb352987b20e6d6136b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "560dea87_49046c3a",
+        "filename": "protos/perfetto/trace/gpu/gpu_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-05-30T17:17:04Z",
+      "side": 1,
+      "message": "I think we should make these fields grouped into a oneof. Maybe even make them each a possible field in the TracePacket oneof? I suppose the Perfetto team should weigh in on that.\n\nAt the very least, we should document here that we only expect the device info and counter specs to be sent once and that it\u0027s OK to only set one of the fields.",
+      "revId": "cf29a5c89fe5156a2921bdb352987b20e6d6136b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
