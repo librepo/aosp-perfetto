@@ -22,6 +22,30 @@
       "revId": "63648457c875a6b575a3422a4c3f744667ea0d1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32594511_b4f48c14",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T13:11:05Z",
+      "side": 0,
+      "message": "made this a dep to :lib, static_library is broken in some way I can\u0027t tell in the standalone build.",
+      "parentUuid": "24063055_acbb806c",
+      "range": {
+        "startLine": 49,
+        "startChar": 51,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "63648457c875a6b575a3422a4c3f744667ea0d1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

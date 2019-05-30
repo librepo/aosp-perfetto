@@ -16,6 +16,24 @@
       "revId": "12a50f8fce5fbb2f89a1d212963ab153c1f8b7a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "862a00d6_ec10b2e4",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T13:11:05Z",
+      "side": 1,
+      "message": "Actually turns out it needs to be now clang-361212-67510fac-4.tgz, PACKAGE_VERSION.\nUpdated comment, well spotted",
+      "parentUuid": "32b6c3e8_8f414c59",
+      "revId": "12a50f8fce5fbb2f89a1d212963ab153c1f8b7a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
