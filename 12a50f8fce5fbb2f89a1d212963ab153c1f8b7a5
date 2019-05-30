@@ -34,6 +34,24 @@
       "revId": "12a50f8fce5fbb2f89a1d212963ab153c1f8b7a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdbe37c4_b3c85425",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-30T13:12:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "862a00d6_ec10b2e4",
+      "revId": "12a50f8fce5fbb2f89a1d212963ab153c1f8b7a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
