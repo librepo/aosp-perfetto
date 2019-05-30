@@ -25,6 +25,7 @@
 
 namespace perfetto {
 
+class TracingServiceState;
 class TraceConfig;
 class TracePacket;
 class TraceStats;
