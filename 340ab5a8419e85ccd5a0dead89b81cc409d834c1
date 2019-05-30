@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b92f355_07686749",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-05-30T17:19:50Z",
+      "side": 1,
+      "message": "Could you add \"Bug: 133201342\" right above the Change-Id: line? That lets the bug tracker automatically find this CL.",
+      "revId": "340ab5a8419e85ccd5a0dead89b81cc409d834c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9a8f065_abab7a63",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-05-30T17:19:50Z",
+      "side": 1,
+      "message": "nit: Can you delete the trailing spaces here?",
+      "revId": "340ab5a8419e85ccd5a0dead89b81cc409d834c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6691a43_ad60dec8",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-05-30T17:19:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure who makes the artwork, but it\u0027d be nice to include an image here too. I wouldn\u0027t worry about it for this CL though.",
+      "revId": "340ab5a8419e85ccd5a0dead89b81cc409d834c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
