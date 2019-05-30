@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4266398d_fafb2d97",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T11:05:17Z",
+      "side": 1,
+      "message": "I\u0027d probably do earlier, like soon after main.",
+      "range": {
+        "startLine": 391,
+        "startChar": 2,
+        "endLine": 391,
+        "endChar": 12
+      },
+      "revId": "e7869df8593d7f09a8ea5594129becc01f10c955",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
