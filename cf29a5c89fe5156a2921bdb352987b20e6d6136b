@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bc08b2d2_21799828",
+        "filename": "protos/perfetto/config/gpu/gpu_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T18:36:24Z",
+      "side": 1,
+      "message": "yeah if it\u0027s going to be multiple data sources might be clearer to have different configs.\n(it\u0027s not mandated though)",
+      "parentUuid": "80c5b484_d4deefcf",
+      "revId": "cf29a5c89fe5156a2921bdb352987b20e6d6136b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "114e3c94_bf461e28",
         "filename": "protos/perfetto/trace/gpu/gpu_stats.proto",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b5e5980e_1305af39",
+        "filename": "protos/perfetto/trace/gpu/gpu_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T18:36:24Z",
+      "side": 1,
+      "message": "yeah +1, \"Stats\" and \"Metadata\" are the names (that we used here and there even ourselves sadly) that I regret the most :)",
+      "parentUuid": "114e3c94_bf461e28",
+      "revId": "cf29a5c89fe5156a2921bdb352987b20e6d6136b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "560dea87_49046c3a",
         "filename": "protos/perfetto/trace/gpu/gpu_stats.proto",
         "patchSetId": 2
@@ -47,6 +83,47 @@
       "writtenOn": "2019-05-30T17:17:04Z",
       "side": 1,
       "message": "I think we should make these fields grouped into a oneof. Maybe even make them each a possible field in the TracePacket oneof? I suppose the Perfetto team should weigh in on that.\n\nAt the very least, we should document here that we only expect the device info and counter specs to be sent once and that it\u0027s OK to only set one of the fields.",
+      "revId": "cf29a5c89fe5156a2921bdb352987b20e6d6136b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da858c3_66b42e95",
+        "filename": "protos/perfetto/trace/gpu/gpu_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T18:36:24Z",
+      "side": 1,
+      "message": "it\u0027s not strictly mandated, but if you foresee that they will come from different data sources would be clearer if they were different packets. In my mind:\n\n- It\u0027s fine that some fields in a packet are *actually* optional, but that to be should be a function of the data source config (so having tweaked the knobs of *one* data source) not a function of \"did you also enable another data source?\"\n\n- If you foresee they come from different data sources, add another packet.\n\n(In the worst case if you get it wrong we can just deprecated the fields and merge/split)",
+      "parentUuid": "560dea87_49046c3a",
+      "revId": "cf29a5c89fe5156a2921bdb352987b20e6d6136b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8285accd_b43f75d7",
+        "filename": "protos/perfetto/trace/gpu/gpu_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T18:36:24Z",
+      "side": 1,
+      "message": "\"extension\" might  be more proper for this (in practice there is no difference at this level)",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 44
+      },
       "revId": "cf29a5c89fe5156a2921bdb352987b20e6d6136b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
