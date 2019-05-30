@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b65b02a1_13a0c9c3",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 2933,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-30T20:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a019a197_20bcb0df",
+      "range": {
+        "startLine": 2933,
+        "startChar": 0,
+        "endLine": 2933,
+        "endChar": 31
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f2f6388_5af5a6c8",
         "filename": "protos/perfetto/trace/trace_packet.proto",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02f1680f_69de0052",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-30T20:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f2f6388_5af5a6c8",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -165,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b83adde9_f97a5841",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-30T20:23:00Z",
+      "side": 1,
+      "message": "We also need basically the same code but with a different constant for the compressed packets field id.",
+      "parentUuid": "a186e7fd_2defa24b",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "907b5040_079e5d53",
         "filename": "src/perfetto_cmd/packet_writer.cc",
         "patchSetId": 11
@@ -188,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "8286824b_4b0738ea",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-30T20:23:00Z",
+      "side": 1,
+      "message": "Left this since after changing this to being a FILE* we don\u0027t close it.",
+      "parentUuid": "907b5040_079e5d53",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "302dab61_e6faf141",
         "filename": "src/perfetto_cmd/packet_writer.cc",
         "patchSetId": 11
@@ -199,6 +295,30 @@
       "writtenOn": "2019-05-30T09:35:10Z",
       "side": 1,
       "message": "I think this is packet.GetProtoPreamble()",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c4a3c1c_9f8fd792",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-30T20:23:00Z",
+      "side": 1,
+      "message": "The packet is const here, I could make it non-const.",
+      "parentUuid": "302dab61_e6faf141",
       "range": {
         "startLine": 82,
         "startChar": 5,
@@ -272,6 +392,24 @@
       "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cad6623_c59503af",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-30T20:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b055cc3b_54837179",
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -392,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "e1238ae1_35b8304e",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-30T20:23:00Z",
+      "side": 1,
+      "message": "I think they have to be this way round and two separate ifs but maybe I\u0027m missing something. We need to do the init case for the first packet, then whenever we flush (resetting is_compressing_) we need to init again.",
+      "parentUuid": "54d8eb76_cc199f32",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 24
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f2cf825_2fd524f3",
         "filename": "src/perfetto_cmd/packet_writer.cc",
         "patchSetId": 11
@@ -497,6 +659,30 @@
     },
     {
       "key": {
+        "uuid": "6aa487e2_824e8689",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-30T20:23:00Z",
+      "side": 1,
+      "message": "then we have to dupe this code into the flush method (since it also needs to be here for the first initialisation)",
+      "parentUuid": "7b5d84c2_afff6f35",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 25
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "196e03e8_cb4cbbbd",
         "filename": "src/perfetto_cmd/packet_writer.cc",
         "patchSetId": 11
@@ -555,6 +741,30 @@
       "writtenOn": "2019-05-30T09:35:10Z",
       "side": 1,
       "message": "packet.GetProtoPreamble()",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 78
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27835ae6_1d54ce02",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-30T20:23:00Z",
+      "side": 1,
+      "message": "The packet is const here, I could make it non-const.",
+      "parentUuid": "5d7076b6_6897adea",
       "range": {
         "startLine": 211,
         "startChar": 0,
@@ -1154,6 +1364,30 @@
     },
     {
       "key": {
+        "uuid": "e9105298_5c938990",
+        "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-30T20:23:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb5cb4c8_3f73b20b",
+      "range": {
+        "startLine": 96,
+        "startChar": 28,
+        "endLine": 96,
+        "endChar": 44
+      },
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d14aba67_af7010b5",
         "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
         "patchSetId": 11
@@ -1165,6 +1399,24 @@
       "writtenOn": "2019-05-30T09:35:10Z",
       "side": 1,
       "message": "base::FlushFile (from file_utils).\nApparently Fuchsia doesn\u0027t can have inconistencies with this pattern (duped file).\nSame everywhere else",
+      "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee324d36_8b74b660",
+        "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-30T20:23:00Z",
+      "side": 1,
+      "message": "is it still needed now I converted to FILE?",
+      "parentUuid": "d14aba67_af7010b5",
       "revId": "18d70cbaa97464e7a49c7910e1daeeafe24bfca3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
