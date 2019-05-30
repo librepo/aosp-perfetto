@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d246be95_700845f2",
+        "filename": "src/trace_processor/gzip_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T20:59:51Z",
+      "side": 1,
+      "message": "can we avoid re-allocating the buffer all the time and do that outside of the loop?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "revId": "7799d739e0c749afecb1114c3c082d4e3b478cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "986a9ea0_6240075a",
+        "filename": "src/trace_processor/gzip_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T20:59:51Z",
+      "side": 1,
+      "message": "make this a constant.\nalso why *64?",
+      "range": {
+        "startLine": 57,
+        "startChar": 45,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "7799d739e0c749afecb1114c3c082d4e3b478cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c37316_0abb2edb",
+        "filename": "src/trace_processor/gzip_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T20:59:51Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "7799d739e0c749afecb1114c3c082d4e3b478cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de4b9640_19f59eca",
+        "filename": "src/trace_processor/gzip_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T20:59:51Z",
+      "side": 1,
+      "message": "don\u0027t you have to handle the case where the output is full but the input isn\u0027t fully consumed?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "7799d739e0c749afecb1114c3c082d4e3b478cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
