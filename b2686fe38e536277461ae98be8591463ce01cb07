@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "533bc3e0_3b376083",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T20:43:43Z",
+      "side": 1,
+      "message": "I\u0027d probably do (pending+packet) + 1024, not max. If you have few pending bytes, 2x might be small but you might fail to add the remaining metadata at the end.",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 68
+      },
+      "revId": "b2686fe38e536277461ae98be8591463ce01cb07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e82018b_d4b2c428",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T20:43:43Z",
+      "side": 1,
+      "message": "you shoudln\u0027t need casts to void* (unless it\u0027s for removing const, in which case you want const_cast)\nsame below",
+      "range": {
+        "startLine": 213,
+        "startChar": 22,
+        "endLine": 213,
+        "endChar": 41
+      },
+      "revId": "b2686fe38e536277461ae98be8591463ce01cb07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f1d84f_0b041446",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T20:43:43Z",
+      "side": 1,
+      "message": "leftover?",
+      "range": {
+        "startLine": 520,
+        "startChar": 20,
+        "endLine": 520,
+        "endChar": 38
+      },
+      "revId": "b2686fe38e536277461ae98be8591463ce01cb07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67613dbb_25f74e40",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T20:43:43Z",
+      "side": 1,
+      "message": "I think this will happen in may workflows when we redirect stdout, I\u0027d just remove this line",
+      "range": {
+        "startLine": 622,
+        "startChar": 0,
+        "endLine": 623,
+        "endChar": 46
+      },
+      "revId": "b2686fe38e536277461ae98be8591463ce01cb07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "793e9646_31f6ed9f",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-30T20:43:43Z",
+      "side": 1,
+      "message": "fwd declare and move this to .cc",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "b2686fe38e536277461ae98be8591463ce01cb07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
