@@ -197,8 +197,12 @@ template("proto_library") {
                              "visibility",
                            ])
 
-    sources = get_target_outputs(":$action_name")
-
+    if (generate_cc || generate_with_plugin) {
+      sources = get_target_outputs(":$action_name")
+    } else {
+      sources = []
+      inputs = get_target_outputs(":$action_name")
+    }
     configs -= [ "//gn/standalone:extra_warnings" ]
     if (defined(invoker.extra_configs)) {
       configs += invoker.extra_configs
