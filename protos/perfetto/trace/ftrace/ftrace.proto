@@ -7,6 +7,6 @@ option optimize_for = LITE_RUNTIME;
 package perfetto.protos;
 
 message PrintFtraceEvent {
-  optional uint64 ip = 1;
+  reserved 1;  // Previously ip.
   optional string buf = 2;
 }

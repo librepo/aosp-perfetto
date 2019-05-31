@@ -246,7 +246,6 @@ TEST_F(ProtoTraceParserTest, LoadEventsIntoRaw) {
   event->set_timestamp(1001);
   event->set_pid(12);
   auto* print = event->set_print();
-  print->set_ip(20);
   static const char buf_value[] = "This is a print event";
   print->set_buf(buf_value);
 
@@ -259,13 +258,12 @@ TEST_F(ProtoTraceParserTest, LoadEventsIntoRaw) {
   const auto& raw = context_.storage->raw_events();
   ASSERT_EQ(raw.raw_event_count(), 2);
   const auto& args = context_.storage->args();
-  ASSERT_EQ(args.args_count(), 6);
+  ASSERT_EQ(args.args_count(), 5);
   ASSERT_EQ(args.arg_values()[0].int_value, 123);
   ASSERT_EQ(args.arg_values()[1].string_value, 0);
   ASSERT_EQ(args.arg_values()[2].int_value, 12);
   ASSERT_EQ(args.arg_values()[3].int_value, 15);
-  ASSERT_EQ(args.arg_values()[4].int_value, 20);
-  ASSERT_EQ(args.arg_values()[5].string_value, 0);
+  ASSERT_EQ(args.arg_values()[4].string_value, 0);
 
   // TODO(taylori): Add test ftrace event with all field types
   // and test here.

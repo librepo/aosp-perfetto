@@ -19,7 +19,7 @@ message SchedWakeupFtraceEvent {
   optional string comm = 1;
   optional int32 pid = 2;
   optional int32 prio = 3;
-  optional int32 success = 4;
+  reserved 4;  // Was success.
   optional int32 target_cpu = 5;
 }
 message SchedBlockedReasonFtraceEvent {

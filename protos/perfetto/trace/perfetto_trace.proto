@@ -1606,7 +1606,7 @@ message MmFilemapDeleteFromPageCacheFtraceEvent {
 // Begin of protos/perfetto/trace/ftrace/ftrace.proto
 
 message PrintFtraceEvent {
-  optional uint64 ip = 1;
+  reserved 1;  // Previously ip.
   optional string buf = 2;
 }
 
@@ -2380,7 +2380,7 @@ message SchedWakeupFtraceEvent {
   optional string comm = 1;
   optional int32 pid = 2;
   optional int32 prio = 3;
-  optional int32 success = 4;
+  reserved 4;  // Was success.
   optional int32 target_cpu = 5;
 }
 message SchedBlockedReasonFtraceEvent {
