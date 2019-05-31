@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2101e7ea_d474f068",
+        "filename": "src/trace_processor/gzip_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-31T13:15:12Z",
+      "side": 1,
+      "message": "Unfortunately not as we std::move this buffer to the next parsing stage.",
+      "parentUuid": "d246be95_700845f2",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "revId": "7799d739e0c749afecb1114c3c082d4e3b478cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "986a9ea0_6240075a",
         "filename": "src/trace_processor/gzip_trace_parser.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "7799d739e0c749afecb1114c3c082d4e3b478cff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8a6c6fc_7c50afb8",
+        "filename": "src/trace_processor/gzip_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-31T13:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "986a9ea0_6240075a",
+      "range": {
+        "startLine": 57,
+        "startChar": 45,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "7799d739e0c749afecb1114c3c082d4e3b478cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d815dc4f_6a060e8d",
+        "filename": "src/trace_processor/gzip_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-31T13:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3c37316_0abb2edb",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "7799d739e0c749afecb1114c3c082d4e3b478cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de4b9640_19f59eca",
         "filename": "src/trace_processor/gzip_trace_parser.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "7799d739e0c749afecb1114c3c082d4e3b478cff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "688a49e2_457f5a8a",
+        "filename": "src/trace_processor/gzip_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-31T13:15:12Z",
+      "side": 1,
+      "message": "zlib modifies the _in fields to deal with that itself so this is handled implcitly.",
+      "parentUuid": "de4b9640_19f59eca",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "7799d739e0c749afecb1114c3c082d4e3b478cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
