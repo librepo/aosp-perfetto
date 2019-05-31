@@ -17,7 +17,7 @@
 #include "src/trace_processor/sqlite3_str_split.h"
 
 #include <string>
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "src/trace_processor/scoped_db.h"
 #include "src/trace_processor/sqlite.h"
 

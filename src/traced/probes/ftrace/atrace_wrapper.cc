@@ -25,9 +25,9 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include "perfetto/base/logging.h"
-#include "perfetto/base/pipe.h"
-#include "perfetto/base/time.h"
+#include "perfetto/ext/base/logging.h"
+#include "perfetto/ext/base/pipe.h"
+#include "perfetto/ext/base/time.h"
 
 namespace perfetto {
 

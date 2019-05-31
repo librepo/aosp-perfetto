@@ -16,7 +16,7 @@
 
 #include "src/traced/probes/ftrace/ftrace_config_utils.h"
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 
 namespace perfetto {
 namespace {

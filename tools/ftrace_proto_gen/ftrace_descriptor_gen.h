@@ -20,7 +20,7 @@
 #include <google/protobuf/descriptor.h>
 #include <google/protobuf/descriptor.pb.h>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "tools/ftrace_proto_gen/ftrace_proto_gen.h"
 
 namespace perfetto {

@@ -19,7 +19,7 @@
 #include <array>
 #include <atomic>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "perfetto/public/consumer_api.h"
 
 #include "perfetto/config/trace_config.pb.h"

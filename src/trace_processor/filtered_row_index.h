@@ -23,7 +23,7 @@
 #include <string>
 #include <vector>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "src/trace_processor/row_iterators.h"
 
 namespace perfetto {

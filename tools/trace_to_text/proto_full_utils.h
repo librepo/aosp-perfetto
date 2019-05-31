@@ -23,7 +23,7 @@
 #include <google/protobuf/compiler/importer.h>
 #include <string>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 
 namespace perfetto {
 namespace trace_to_text {

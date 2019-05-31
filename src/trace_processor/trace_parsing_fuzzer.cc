@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "perfetto/trace_processor/trace_processor.h"
 
 namespace perfetto {

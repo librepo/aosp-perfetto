@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-#include "perfetto/tracing/core/trace_packet.h"
+#include "perfetto/ext/tracing/core/trace_packet.h"
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "src/tracing/core/sliced_protobuf_input_stream.h"
 

@@ -19,8 +19,8 @@
 
 #include <string>
 
-#include "gtest/gtest.h"
-#include "perfetto/base/logging.h"
+#include <gtest/gtest.h>
+#include "perfetto/ext/base/logging.h"
 
 #if defined(GTEST_HAS_DEATH_TEST)
 #if PERFETTO_DCHECK_IS_ON()

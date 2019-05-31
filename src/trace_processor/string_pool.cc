@@ -16,7 +16,7 @@
 
 #include "src/trace_processor/string_pool.h"
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 
 namespace perfetto {
 namespace trace_processor {

@@ -27,7 +27,7 @@
 #include <fstream>
 #include <iostream>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 
 using namespace google::protobuf;
 using namespace google::protobuf::compiler;

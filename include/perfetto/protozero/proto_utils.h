@@ -22,8 +22,8 @@
 
 #include <type_traits>
 
-#include "perfetto/base/logging.h"
-#include "perfetto/base/utils.h"
+#include "perfetto/ext/base/logging.h"
+#include "perfetto/ext/base/utils.h"
 
 namespace protozero {
 namespace proto_utils {
