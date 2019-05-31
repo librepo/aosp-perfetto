@@ -74,6 +74,8 @@ source_set("lib") {
     "fuchsia_trace_tokenizer.h",
     "fuchsia_trace_utils.cc",
     "fuchsia_trace_utils.h",
+    "gzip_trace_parser.cc",
+    "gzip_trace_parser.h",
     "heap_profile_allocation_table.cc",
     "heap_profile_allocation_table.h",
     "heap_profile_callsite_table.cc",
@@ -138,6 +140,9 @@ source_set("lib") {
     "syscalls_aarch64.h",
     "syscalls_armeabi.h",
     "syscalls_x86_64.h",
+    "systrace_trace_parser.cc",
+    "systrace_trace_parser.h",
+    "systrace_utils.h",
     "table.cc",
     "table.h",
     "thread_table.cc",
@@ -160,6 +165,7 @@ source_set("lib") {
   ]
 
   deps = [
+    "../../buildtools:zlib",
     "../../gn:default_deps",
     "../../gn:sqlite",
     "../../include/perfetto/traced:sys_stats_counters",
@@ -214,12 +220,6 @@ if (current_toolchain == host_toolchain) {
         "../../buildtools:linenoise",
         "../../gn/standalone:gen_git_revision",
       ]
-
-      # Build the descriptors as the diff testing framework depends on this.
-      deps += [
-        "../../protos/perfetto/metrics:descriptor",
-        "../../protos/perfetto/trace:descriptor",
-      ]
     }
 
     sources = [
@@ -264,6 +264,7 @@ source_set("unittests") {
     "sqlite3_str_split_unittest.cc",
     "string_pool_unittest.cc",
     "syscall_tracker_unittest.cc",
+    "systrace_utils_unittest.cc",
     "thread_table_unittest.cc",
     "trace_processor_impl_unittest.cc",
     "trace_sorter_unittest.cc",

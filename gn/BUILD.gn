@@ -196,5 +196,9 @@ group("zlib_deps") {
     public_deps = [
       "//buildtools:zlib",
     ]
+  } else if (build_with_chromium) {
+    public_deps = [
+      "//third_party/zlib:zlib",
+    ]
   }
 }

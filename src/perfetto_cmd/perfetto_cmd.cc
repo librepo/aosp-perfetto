@@ -21,6 +21,7 @@
 #include <signal.h>
 #include <stdio.h>
 #include <sys/stat.h>
+#include <sys/types.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -121,6 +122,14 @@ bool ParseTraceConfigPbtxt(const std::string& file_name,
   return true;
 }
 
+void ClearUmask() {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_MACOSX)
+  umask(0000);
+#endif
+}
+
 }  // namespace
 
 // Temporary directory for DropBox traces. Note that this is automatically
@@ -168,6 +177,8 @@ Detach mode. DISCOURAGED, read https://docs.perfetto.dev/#/detached-mode :
 }
 
 int PerfettoCmd::Main(int argc, char** argv) {
+  ClearUmask();  // make sure that file creation is not affected by umask
+
   enum LongOption {
     OPT_ALERT_ID = 1000,
     OPT_CONFIG_ID,
@@ -467,10 +478,17 @@ int PerfettoCmd::Main(int argc, char** argv) {
     return 1;
   }
   if (open_out_file) {
-    if (!OpenOutputFile())
+    base::ScopedFile fd = OpenOutputFile();
+
+    if (!fd)
       return 1;
+
+    // Keep a copy of the fd around to pass to Dropbox if needed.
+    trace_out_stream_.reset(fdopen(dup(fd.get()), "wb"));
+    PERFETTO_CHECK(trace_out_stream_);
+
     if (!trace_config_->write_into_file())
-      packet_writer_ = CreateFilePacketWriter(trace_out_stream_.get());
+      packet_writer_.reset(new FilePacketWriter(std::move(fd)));
   }
 
   if (background) {
@@ -515,9 +533,10 @@ int PerfettoCmd::Main(int argc, char** argv) {
   if (trace_config_->compression_type() ==
       perfetto::TraceConfig::COMPRESSION_TYPE_ZIP_PACKET) {
     if (packet_writer_) {
-      packet_writer_ = CreateZipPacketWriter(std::move(packet_writer_));
+      packet_writer_ = std::unique_ptr<PacketWriter>(
+          new ZipPacketWriter(std::move(packet_writer_)));
     } else {
-      PERFETTO_ELOG("Cannot compress when tracing directly to file.");
+      PERFETTO_ELOG("Cant compress in");
     }
   }
 
@@ -619,6 +638,8 @@ void PerfettoCmd::FinalizeTraceAndExit() {
 
   if (trace_out_stream_) {
     off_t sz = fseek(*trace_out_stream_, 0, SEEK_END);
+    if (sz < 0)
+      PERFETTO_PLOG("Failed to seek output.");
     if (sz > 0)
       bytes_written_ = static_cast<size_t>(sz);
   }
@@ -669,7 +690,7 @@ void PerfettoCmd::FinalizeTraceAndExit() {
   task_runner_.Quit();
 }
 
-bool PerfettoCmd::OpenOutputFile() {
+base::ScopedFile PerfettoCmd::OpenOutputFile() {
   base::ScopedFile fd;
   if (!dropbox_tag_.empty()) {
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
@@ -680,7 +701,7 @@ bool PerfettoCmd::OpenOutputFile() {
     if (!fd) {
       PERFETTO_ELOG("Could not create a temporary trace file in %s",
                     kTempDropBoxTraceDir);
-      return false;
+      return fd;
     }
 #else
     PERFETTO_FATAL("Tracing to Dropbox requires the Android build.");
@@ -696,11 +717,9 @@ bool PerfettoCmd::OpenOutputFile() {
         "/data/misc/perfetto-traces, the file might have been "
         "created by another user, try deleting it first.",
         trace_out_path_.c_str());
-    return false;
+    return fd;
   }
-  trace_out_stream_.reset(fdopen(fd.release(), "wb"));
-  PERFETTO_CHECK(trace_out_stream_);
-  return true;
+  return fd;
 }
 
 void PerfettoCmd::SetupCtrlCSignalHandler() {
