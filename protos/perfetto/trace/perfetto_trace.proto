@@ -1606,7 +1606,7 @@ message MmFilemapDeleteFromPageCacheFtraceEvent {
 // Begin of protos/perfetto/trace/ftrace/ftrace.proto
 
 message PrintFtraceEvent {
-  optional uint64 ip = 1;
+  reserved 1;  // Previously ip.
   optional string buf = 2;
 }
 
