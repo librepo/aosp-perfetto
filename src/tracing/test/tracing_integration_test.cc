@@ -66,8 +66,8 @@ class MockProducer : public Producer {
   MOCK_METHOD1(StopDataSource, void(DataSourceInstanceID));
   MOCK_METHOD0(uid, uid_t());
   MOCK_METHOD0(OnTracingSetup, void());
-  MOCK_METHOD3(Flush,
-               void(FlushRequestID, const DataSourceInstanceID*, size_t));
+  MOCK_METHOD4(Flush,
+               void(FlushRequestID, const DataSourceInstanceID*, size_t, bool));
   MOCK_METHOD2(ClearIncrementalState,
                void(const DataSourceInstanceID*, size_t));
 };
@@ -497,9 +497,9 @@ TEST_F(TracingIntegrationTestWithSMBScrapingProducer, ScrapeOnFlush) {
     EXPECT_TRUE(success);
     on_flush_complete();
   });
-  EXPECT_CALL(producer_, Flush(_, _, _))
+  EXPECT_CALL(producer_, Flush(_, _, _, _))
       .WillOnce(Invoke([this](FlushRequestID flush_req_id,
-                              const DataSourceInstanceID*, size_t) {
+                              const DataSourceInstanceID*, size_t, bool) {
         producer_endpoint_->NotifyFlushComplete(flush_req_id);
       }));
   task_runner_->RunUntilCheckpoint("on_flush_complete");

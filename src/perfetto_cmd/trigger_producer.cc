@@ -83,7 +83,8 @@ void TriggerProducer::StopDataSource(DataSourceInstanceID) {
 }
 void TriggerProducer::Flush(FlushRequestID,
                             const DataSourceInstanceID*,
-                            size_t) {
+                            size_t,
+                            bool) {
   PERFETTO_DFATAL("Attempted to Flush() on commandline producer");
 }
 

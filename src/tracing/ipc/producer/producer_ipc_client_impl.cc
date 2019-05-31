@@ -187,7 +187,8 @@ void ProducerIPCClientImpl::OnServiceRequest(
     producer_->Flush(
         cmd.flush().request_id(),
         reinterpret_cast<const DataSourceInstanceID*>(data_source_ids),
-        static_cast<size_t>(cmd.flush().data_source_ids().size()));
+        static_cast<size_t>(cmd.flush().data_source_ids().size()),
+        cmd.flush().is_final());
     return;
   }
 
