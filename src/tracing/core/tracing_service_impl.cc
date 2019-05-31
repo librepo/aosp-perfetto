@@ -831,6 +831,9 @@ void TracingServiceImpl::DisableTracing(TracingSessionID tsid,
   auto timeout_ms = override_data_source_test_timeout_ms_for_testing
                         ? override_data_source_test_timeout_ms_for_testing
                         : kDataSourceStopTimeoutMs;
+  if (tracing_session->data_source_stop_timeout_ms() > timeout_ms)
+    timeout_ms = tracing_session->data_source_stop_timeout_ms();
+
   task_runner_->PostDelayedTask(
       [weak_this, tsid] {
         if (weak_this)
