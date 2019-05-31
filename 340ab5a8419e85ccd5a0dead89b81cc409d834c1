@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "b101d3e0_6ec295d9",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-05-31T20:48:36Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "b9a8f065_abab7a63",
+      "revId": "340ab5a8419e85ccd5a0dead89b81cc409d834c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6691a43_ad60dec8",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 4
