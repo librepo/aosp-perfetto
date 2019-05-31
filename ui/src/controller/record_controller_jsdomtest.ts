@@ -38,6 +38,30 @@ test('encodeConfig', () => {
   expect(result.durationMs).toBe(10000);
 });
 
+test('SysConfig', () => {
+  const config = createEmptyRecordConfig();
+  config.cpuSyscall = true;
+  const result = TraceConfig.decode(genConfigProto(config));
+  let rawSys = false;
+  let sources = result.dataSources || [];
+  for (let source of sources) {
+    let sCon = source.config;
+    if (sCon == null ||
+      sCon.ftraceConfig == null ||
+      sCon.ftraceConfig.ftraceEvents == null) {
+      continue;
+    }
+    let events = sCon.ftraceConfig.ftraceEvents;
+    for (let event of events) {
+      if ((event == 'raw_syscalls/sys_enter') ||
+        (event == 'raw_syscalls/sys_exit')) {
+        rawSys = true;
+      }
+    }
+  }
+  expect(rawSys).toBe(true);
+});
+
 test('toPbtxt', () => {
   const config = {
     durationMs: 1000,
