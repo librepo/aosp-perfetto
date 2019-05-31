@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d9c7d872_88511c7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-05-31T20:53:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b92f355_07686749",
+      "revId": "340ab5a8419e85ccd5a0dead89b81cc409d834c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a8f065_abab7a63",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 4
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "0d4d0c29_744dd556",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-05-31T20:53:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b101d3e0_6ec295d9",
+      "revId": "340ab5a8419e85ccd5a0dead89b81cc409d834c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6691a43_ad60dec8",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 4
@@ -65,6 +101,24 @@
       "writtenOn": "2019-05-30T17:19:50Z",
       "side": 1,
       "message": "I\u0027m not sure who makes the artwork, but it\u0027d be nice to include an image here too. I wouldn\u0027t worry about it for this CL though.",
+      "revId": "340ab5a8419e85ccd5a0dead89b81cc409d834c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846ecc31_2d16848c",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-05-31T20:53:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6691a43_ad60dec8",
       "revId": "340ab5a8419e85ccd5a0dead89b81cc409d834c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
