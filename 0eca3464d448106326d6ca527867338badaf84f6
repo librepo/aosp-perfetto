@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35ef8272_dec187e7",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "optional: odd to see java terminology here",
+      "range": {
+        "startLine": 38,
+        "startChar": 67,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd21e10_868db54f",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "nit: s/called/enqueued/?",
+      "range": {
+        "startLine": 71,
+        "startChar": 41,
+        "endLine": 71,
+        "endChar": 47
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8130a977_bbb473db",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "nit: s/of/as/?",
+      "range": {
+        "startLine": 80,
+        "startChar": 44,
+        "endLine": 80,
+        "endChar": 46
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b425915_6e10d8dd",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "nit: s/teh/the/",
+      "range": {
+        "startLine": 107,
+        "startChar": 53,
+        "endLine": 107,
+        "endChar": 56
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d175e74_fdf68e14",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "nit: typo: s/GetReadIterataor/GetReadIterator/",
+      "range": {
+        "startLine": 138,
+        "startChar": 39,
+        "endLine": 138,
+        "endChar": 55
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01ee3046_194cbf33",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "Note that the same gotcha applies to the wr_index_ as snapshotted by GetReadIterator(). The worst case is re-emitting a few old events after wrapping around though, so probably fine.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 26
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "377c5cef_df496705",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "nit: \"the the\"",
+      "range": {
+        "startLine": 229,
+        "startChar": 38,
+        "endLine": 229,
+        "endChar": 45
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cbb670a_92dfb7f1",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "nit: spelling: bankruptcy_record_",
+      "range": {
+        "startLine": 238,
+        "startChar": 16,
+        "endLine": 238,
+        "endChar": 33
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b04c78d0_cb8243b3",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "I don\u0027t fully follow the choices of memory orderings on |g_enabled_tags| ops. There\u0027s:\n(1) a seq-cons read here\n(2) release writes in Enable/Disable\n(3) relaxed reads when checking whether metatracing is enabled for a particular tag\n\nShould (1) be an acquire, highlighting to the reader that it should be pairing with the writes in (2)?",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70099991_36d5b375",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "I guess there\u0027s an implicit assumption throughout the metatrace impl that there\u0027s never a super quick Disable-\u003eEnable sequence. But for the sake of completeness, noting that this Reset() has the potential to be racy against threads that are still writing events from a previous session. Not a disaster even if it happens though.",
+      "range": {
+        "startLine": 67,
+        "startChar": 14,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "867d15d2_0711fd6a",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "the reads are relaxed, so it there a reason for a release here?",
+      "range": {
+        "startLine": 68,
+        "startChar": 51,
+        "endLine": 68,
+        "endChar": 71
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d183c4d2_bc872e79",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "I strongly suggest using explicit std::atomic functions when manipulating atomics (so fetch_add here). While ++/--/implicit reads involve less typing, they no longer stand out as atomic ops to the reader.\n\nAnd on that note, could this be lowered to a release-acquire rmw operation? We don\u0027t need to go as far as seq-cons? (maybe also for the cmpxchg below)",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 29
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63a98eee_7cf718ed",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "to be pedantic, this technically means that the task_runner pointer should be atomic (even if it will already be on most arches anyway), right? In case we\u0027re racing against a Disable() call concurrently changing the singleton?",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 23
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b5fe0d4_6184895c",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "I expected this to be the other way around (nullptr task_runner means we\u0027re doing something wrong). When would it be valid for us to be running code that requires checking the associated task runner, and for that task runner to be a nullptr?",
+      "range": {
+        "startLine": 134,
+        "startChar": 10,
+        "endLine": 134,
+        "endChar": 21
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25736d1a_60732bd8",
+        "filename": "src/tracing/core/metatrace_writer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-05-31T15:40:08Z",
+      "side": 1,
+      "message": "nit: typo: whenever",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
