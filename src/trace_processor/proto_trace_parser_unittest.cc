@@ -257,9 +257,9 @@ TEST_F(ProtoTraceParserTest, LoadEventsIntoRaw) {
 
   Tokenize();
   const auto& raw = context_.storage->raw_events();
-  ASSERT_EQ(raw.raw_event_count(), 2);
+  ASSERT_EQ(raw.raw_event_count(), 2u);
   const auto& args = context_.storage->args();
-  ASSERT_EQ(args.args_count(), 6);
+  ASSERT_EQ(args.args_count(), 6u);
   ASSERT_EQ(args.arg_values()[0].int_value, 123);
   ASSERT_EQ(args.arg_values()[1].string_value, 0);
   ASSERT_EQ(args.arg_values()[2].int_value, 12);
