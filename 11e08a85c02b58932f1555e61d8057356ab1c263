@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58743c9c_a51676de",
+        "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-05-31T07:40:41Z",
+      "side": 1,
+      "message": "Hm, if we ever add a second enum here (e.g non-chrome thread types), naming these without prefixes will create naming collisions in ThreadDescriptor. Might even need to name these CHROME_THREAD_UNSPECIFIED etc.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "11e08a85c02b58932f1555e61d8057356ab1c263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
