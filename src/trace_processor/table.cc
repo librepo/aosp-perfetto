@@ -20,7 +20,7 @@
 #include <string.h>
 #include <algorithm>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 
 namespace perfetto {
 namespace trace_processor {

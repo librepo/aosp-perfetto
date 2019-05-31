@@ -17,7 +17,7 @@
 #include <fstream>
 #include <iostream>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "tools/trace_to_text/trace_to_profile.h"
 #include "tools/trace_to_text/trace_to_systrace.h"
 #include "tools/trace_to_text/trace_to_text.h"

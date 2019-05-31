@@ -18,7 +18,7 @@
 
 #include <stdlib.h>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 
 namespace perfetto {
 namespace {

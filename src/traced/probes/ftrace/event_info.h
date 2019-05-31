@@ -19,7 +19,7 @@
 
 #include <vector>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "src/traced/probes/ftrace/event_info_constants.h"
 
 namespace perfetto {

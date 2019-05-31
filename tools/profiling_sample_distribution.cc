@@ -42,7 +42,7 @@
 #include "src/profiling/memory/client.h"
 #include "src/profiling/memory/sampler.h"
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 
 namespace perfetto {
 namespace profiling {

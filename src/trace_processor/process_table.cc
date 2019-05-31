@@ -16,7 +16,7 @@
 
 #include "src/trace_processor/process_table.h"
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "src/trace_processor/query_constraints.h"
 #include "src/trace_processor/sqlite_utils.h"
 

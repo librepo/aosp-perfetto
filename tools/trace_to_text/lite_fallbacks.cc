@@ -18,7 +18,7 @@
 // fallback implementations for TraceToText which simply return an error
 // message.
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "tools/trace_to_text/trace_to_text.h"
 
 namespace perfetto {

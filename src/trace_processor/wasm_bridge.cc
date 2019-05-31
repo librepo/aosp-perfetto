@@ -18,7 +18,7 @@
 #include <map>
 #include <string>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "perfetto/trace_processor/trace_processor.h"
 
 #include "perfetto/trace_processor/raw_query.pb.h"
