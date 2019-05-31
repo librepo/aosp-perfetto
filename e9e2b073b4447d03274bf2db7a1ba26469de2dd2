@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3db06206_91b0cfe4",
+        "filename": "ui/src/controller/record_controller_jsdomtest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-05-31T22:36:47Z",
+      "side": 1,
+      "message": "What about naming sCon something like srcConfig, or even just config? I\u0027m not sure config will work since it would shadow config from line 42.",
+      "revId": "e9e2b073b4447d03274bf2db7a1ba26469de2dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
