@@ -44,7 +44,8 @@ class LazyProducer : public Producer {
   }
   void Flush(FlushRequestID flush_id,
              const DataSourceInstanceID*,
-             size_t) override {
+             size_t,
+             bool) override {
     endpoint_->NotifyFlushComplete(flush_id);
   }
   void ClearIncrementalState(const DataSourceInstanceID* /*data_source_ids*/,

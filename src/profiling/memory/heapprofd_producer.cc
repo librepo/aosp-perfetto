@@ -618,7 +618,10 @@ void HeapprofdProducer::DumpAll() {
 
 void HeapprofdProducer::Flush(FlushRequestID flush_id,
                               const DataSourceInstanceID* ids,
-                              size_t num_ids) {
+                              size_t num_ids,
+                              bool is_final) {
+  if (!is_final)
+    endpoint_->NotifyFlushComplete(flush_id);
   if (num_ids == 0)
     return;
 

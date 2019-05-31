@@ -160,15 +160,15 @@ void MockProducer::WaitForFlush(TraceWriter* writer_to_flush, bool reply) {
 
 void MockProducer::WaitForFlush(std::vector<TraceWriter*> writers_to_flush,
                                 bool reply) {
-  auto& expected_call = EXPECT_CALL(*this, Flush(_, _, _));
-  expected_call.WillOnce(Invoke(
-      [this, writers_to_flush, reply](FlushRequestID flush_req_id,
-                                      const DataSourceInstanceID*, size_t) {
-        for (auto* writer : writers_to_flush)
-          writer->Flush();
-        if (reply)
-          service_endpoint_->NotifyFlushComplete(flush_req_id);
-      }));
+  auto& expected_call = EXPECT_CALL(*this, Flush(_, _, _, _));
+  expected_call.WillOnce(Invoke([this, writers_to_flush, reply](
+                                    FlushRequestID flush_req_id,
+                                    const DataSourceInstanceID*, size_t, bool) {
+    for (auto* writer : writers_to_flush)
+      writer->Flush();
+    if (reply)
+      service_endpoint_->NotifyFlushComplete(flush_req_id);
+  }));
 }
 
 DataSourceInstanceID MockProducer::GetDataSourceInstanceId(

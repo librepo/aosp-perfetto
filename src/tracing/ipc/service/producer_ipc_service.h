@@ -90,7 +90,8 @@ class ProducerIPCService : public protos::ProducerPort {
     void OnTracingSetup() override;
     void Flush(FlushRequestID,
                const DataSourceInstanceID* data_source_ids,
-               size_t num_data_sources) override;
+               size_t num_data_sources,
+               bool is_final) override;
 
     void ClearIncrementalState(const DataSourceInstanceID* data_source_ids,
                                size_t num_data_sources) override;

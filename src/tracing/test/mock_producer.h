@@ -83,8 +83,8 @@ class MockProducer : public Producer {
                void(DataSourceInstanceID, const DataSourceConfig&));
   MOCK_METHOD1(StopDataSource, void(DataSourceInstanceID));
   MOCK_METHOD0(OnTracingSetup, void());
-  MOCK_METHOD3(Flush,
-               void(FlushRequestID, const DataSourceInstanceID*, size_t));
+  MOCK_METHOD4(Flush,
+               void(FlushRequestID, const DataSourceInstanceID*, size_t, bool));
   MOCK_METHOD2(ClearIncrementalState,
                void(const DataSourceInstanceID*, size_t));
 

@@ -89,7 +89,8 @@ void TracingMuxerImpl::ProducerImpl::StopDataSource(DataSourceInstanceID id) {
 
 void TracingMuxerImpl::ProducerImpl::Flush(FlushRequestID flush_id,
                                            const DataSourceInstanceID*,
-                                           size_t) {
+                                           size_t,
+                                           bool) {
   // Flush is not plumbed for now, we just ack straight away.
   PERFETTO_DCHECK_THREAD(thread_checker_);
   service_->NotifyFlushComplete(flush_id);
