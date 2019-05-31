@@ -28,8 +28,8 @@
 #include <utility>
 
 #include "perfetto/base/build_config.h"
-#include "perfetto/base/logging.h"
-#include "perfetto/base/temp_file.h"
+#include "perfetto/ext/base/logging.h"
+#include "perfetto/ext/base/temp_file.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #include <linux/memfd.h>

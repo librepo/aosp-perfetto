@@ -22,7 +22,7 @@
 #include <functional>
 #include <unordered_set>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 
 namespace perfetto {
 namespace profiling {

@@ -16,7 +16,7 @@
 
 #include "src/tracing/test/aligned_buffer_test.h"
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 
 namespace perfetto {
 

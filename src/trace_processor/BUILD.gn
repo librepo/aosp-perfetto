@@ -29,7 +29,7 @@ if (perfetto_build_standalone) {
       ":lib",
       "../../buildtools:sqlite",
       "../../gn:default_deps",
-      "../../include/perfetto/base",
+      "../../include/perfetto/ext/base",
       "../../protos/perfetto/trace_processor:lite",
     ]
   }
@@ -165,7 +165,7 @@ source_set("lib") {
   deps = [
     ":sqlite",
     "../../gn:default_deps",
-    "../../include/perfetto/traced:sys_stats_counters",
+    "../../include/perfetto/ext/traced:sys_stats_counters",
     "../../protos/perfetto/common:zero",
     "../../protos/perfetto/config:zero",
     "../../protos/perfetto/metrics:zero",
