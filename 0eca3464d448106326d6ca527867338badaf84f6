@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "75fd9cfd_4a1c6ed0",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "err meant POD. Fixed.",
+      "parentUuid": "35ef8272_dec187e7",
+      "range": {
+        "startLine": 38,
+        "startChar": 67,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbd21e10_868db54f",
         "filename": "include/perfetto/base/metatrace.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "0eca3464d448106326d6ca527867338badaf84f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e796cd7_5a04aa7f",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd21e10_868db54f",
+      "range": {
+        "startLine": 71,
+        "startChar": 41,
+        "endLine": 71,
+        "endChar": 47
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f548b54c_ed577a62",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8130a977_bbb473db",
+      "range": {
+        "startLine": 80,
+        "startChar": 44,
+        "endLine": 80,
+        "endChar": 46
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b425915_6e10d8dd",
         "filename": "include/perfetto/base/metatrace.h",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "0eca3464d448106326d6ca527867338badaf84f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71ddb278_73474eb1",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b425915_6e10d8dd",
+      "range": {
+        "startLine": 107,
+        "startChar": 53,
+        "endLine": 107,
+        "endChar": 56
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7e538c6e_ebc26559",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d175e74_fdf68e14",
+      "range": {
+        "startLine": 138,
+        "startChar": 39,
+        "endLine": 138,
+        "endChar": 55
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01ee3046_194cbf33",
         "filename": "include/perfetto/base/metatrace.h",
         "patchSetId": 5
@@ -128,6 +248,30 @@
       "writtenOn": "2019-05-31T15:40:08Z",
       "side": 1,
       "message": "Note that the same gotcha applies to the wr_index_ as snapshotted by GetReadIterator(). The worst case is re-emitting a few old events after wrapping around though, so probably fine.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 26
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7ffa225_d79844af",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "In that case we should protected by the type_and_id being invalid still.",
+      "parentUuid": "01ee3046_194cbf33",
       "range": {
         "startLine": 216,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "d9bb8024_d6706537",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "377c5cef_df496705",
+      "range": {
+        "startLine": 229,
+        "startChar": 38,
+        "endLine": 229,
+        "endChar": 45
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cbb670a_92dfb7f1",
         "filename": "include/perfetto/base/metatrace.h",
         "patchSetId": 5
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "036f3f73_52aac69a",
+        "filename": "include/perfetto/base/metatrace.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cbb670a_92dfb7f1",
+      "range": {
+        "startLine": 238,
+        "startChar": 16,
+        "endLine": 238,
+        "endChar": 33
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b04c78d0_cb8243b3",
         "filename": "src/base/metatrace.cc",
         "patchSetId": 5
@@ -197,6 +389,30 @@
       "writtenOn": "2019-05-31T15:40:08Z",
       "side": 1,
       "message": "I don\u0027t fully follow the choices of memory orderings on |g_enabled_tags| ops. There\u0027s:\n(1) a seq-cons read here\n(2) release writes in Enable/Disable\n(3) relaxed reads when checking whether metatracing is enabled for a particular tag\n\nShould (1) be an acquire, highlighting to the reader that it should be pairing with the writes in (2)?",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634a982e_6d01f633",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "\u003e (1) a seq-cons read here\n\nI didn\u0027t bother just because doesn\u0027t really matter as this is not a fastpath. TBH this could be relaxed both ways here as Enable/Disable happens on the same thread and we don\u0027t care abuot accurate synchronization with the other threads (there will be races anyways).\nMade an acquire just for clarity.",
+      "parentUuid": "b04c78d0_cb8243b3",
       "range": {
         "startLine": 61,
         "startChar": 6,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "1180c713_0f21f29c",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "70099991_36d5b375",
+      "range": {
+        "startLine": 67,
+        "startChar": 14,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "867d15d2_0711fd6a",
         "filename": "src/base/metatrace.cc",
         "patchSetId": 5
@@ -243,6 +483,30 @@
       "writtenOn": "2019-05-31T15:40:08Z",
       "side": 1,
       "message": "the reads are relaxed, so it there a reason for a release here?",
+      "range": {
+        "startLine": 68,
+        "startChar": 51,
+        "endLine": 68,
+        "endChar": 71
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c26b931_837c467f",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "true. made relaxed to avoid creating a false sense of ordering and the surprise of lack of pairing.",
+      "parentUuid": "867d15d2_0711fd6a",
       "range": {
         "startLine": 68,
         "startChar": 51,
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "1cbbf158_5b869a8d",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "I did because I couldn\u0027t find an overloaded wr_index_.operator++(std::memory_order). I didn\u0027t want to do fech_add because I thought would emit more code, but I checked and it looks like arm doesn\u0027t have a one-instruction increment, so the code is really the same: https://godbolt.org/z/0LKrqV\n\nSwitch to fetch_add(1, acq_rel) and -1 below",
+      "parentUuid": "d183c4d2_bc872e79",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 29
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63a98eee_7cf718ed",
         "filename": "src/base/metatrace.cc",
         "patchSetId": 5
@@ -289,6 +577,30 @@
       "writtenOn": "2019-05-31T15:40:08Z",
       "side": 1,
       "message": "to be pedantic, this technically means that the task_runner pointer should be atomic (even if it will already be on most arches anyway), right? In case we\u0027re racing against a Disable() call concurrently changing the singleton?",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 23
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "878b9209_a20a8b4c",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "I didn\u0027t make it atomic because it would give a sense false of lifetime security (Which we don\u0027t, and it\u0027s fine). Even makeing it atomic won\u0027t guarantee that the task runner isn\u0027t destroyed immediately after the acq-load. The raelity is that we assume everywhere that task runners are long lived.\n\nI know that your concern is about atomicity of the word itself, but practically speaking pointers are atomic in all the architectures we care about, so seems overkill.",
+      "parentUuid": "63a98eee_7cf718ed",
       "range": {
         "startLine": 112,
         "startChar": 8,
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "9ffe7aea_9b3bbcbc",
+        "filename": "src/base/metatrace.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "If we race on disabling. Although thinking more this is only called by GetReadIterator() and the thing that calls GetReadIter() should be the same one that calls Enable/Disable, so we shouldn\u0027t rae there. changed.",
+      "parentUuid": "2b5fe0d4_6184895c",
+      "range": {
+        "startLine": 134,
+        "startChar": 10,
+        "endLine": 134,
+        "endChar": 21
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25736d1a_60732bd8",
         "filename": "src/tracing/core/metatrace_writer.h",
         "patchSetId": 5
@@ -344,6 +680,30 @@
       "revId": "0eca3464d448106326d6ca527867338badaf84f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd66ce97_db2f1db8",
+        "filename": "src/tracing/core/metatrace_writer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-05-31T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25736d1a_60732bd8",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "0eca3464d448106326d6ca527867338badaf84f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
