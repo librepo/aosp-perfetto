@@ -1,0 +1,8 @@
+Presubmit-Ready+1: Oystein Eftevaag <oysteine@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Submitted-by: Oystein Eftevaag <oysteine@google.com>
+Submitted-at: Fri, 31 May 2019 23:35:52 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/974704
+Project: platform/external/perfetto
+Branch: refs/heads/master
