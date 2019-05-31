@@ -113,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "4686df96_99ee8dc4",
+        "filename": "docs/metrics.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-05-31T14:44:34Z",
+      "side": 1,
+      "message": "Going to address this in a follow up. Will take some time to get the image just right.",
+      "parentUuid": "64686aa1_a8084b01",
+      "revId": "59f46ff4015b28e086409344a6276366290fa05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8b1d036_10aa226c",
         "filename": "docs/metrics.md",
         "patchSetId": 2
