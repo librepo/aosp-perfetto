@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11592325_b0f5e90d",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-31T15:17:44Z",
+      "side": 1,
+      "message": "On purpose for RVO.\n\nSee https://godbolt.org/z/V1DwII. You can see that GetFoo1 uses x0, the return register, while GetFoo2 doesn\u0027t.",
+      "parentUuid": "19a4e244_06ae2861",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efcaba04_1f2c7acd",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c8316d_1ec15c9d",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-31T15:17:44Z",
+      "side": 1,
+      "message": "Same.",
+      "parentUuid": "efcaba04_1f2c7acd",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5b970ab0_207c558c",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-31T15:17:44Z",
+      "side": 1,
+      "message": "Same.",
+      "parentUuid": "6dd880b0_9f7cc065",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 7
+      },
+      "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88eee2ad_4fbb1ab1",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "671b4e9a_73acfb02",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-31T15:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88eee2ad_4fbb1ab1",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 611,
+        "endChar": 40
+      },
+      "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0aa64ad3_4dfed409",
+        "filename": "src/profiling/memory/page_idle_checker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-31T15:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f780de5_03e4b759",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 34
+      },
+      "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bbbe2c1_f1ee0ba4",
         "filename": "src/profiling/memory/page_idle_checker.cc",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c65cd2_00547f9d",
+        "filename": "src/profiling/memory/page_idle_checker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-05-31T15:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbbe2c1_f1ee0ba4",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 3
+      },
+      "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
