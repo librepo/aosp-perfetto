@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19a4e244_06ae2861",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-31T14:02:26Z",
+      "side": 1,
+      "message": "nit: return base::nullopt;",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efcaba04_1f2c7acd",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-31T14:02:26Z",
+      "side": 1,
+      "message": "nit: return base::nullopt;",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dd880b0_9f7cc065",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-31T14:02:26Z",
+      "side": 1,
+      "message": "nit: return PageIdleChecker(...);\n\nthen return res; above can be:\n\nreturn base::nullopt;",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 7
+      },
+      "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88eee2ad_4fbb1ab1",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-31T14:02:26Z",
+      "side": 1,
+      "message": "nit: I think:\nprocess_state.page_idle_checker-\u003eMarkPagesIdle();\nis the same but shorter",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 611,
+        "endChar": 40
+      },
+      "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f780de5_03e4b759",
+        "filename": "src/profiling/memory/page_idle_checker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-31T14:02:26Z",
+      "side": 1,
+      "message": "nit: comment discussed offline",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 34
+      },
+      "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bbbe2c1_f1ee0ba4",
+        "filename": "src/profiling/memory/page_idle_checker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-31T14:02:26Z",
+      "side": 1,
+      "message": "nit: name makes it sound like this should be bool, could return an enum or have a comment explaining the three return values",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 3
+      },
+      "revId": "8f2a7f3ab4d6c472878e20f1ef03191d70481263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
