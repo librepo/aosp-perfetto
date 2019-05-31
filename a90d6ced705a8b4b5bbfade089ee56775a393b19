@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e8c6593_7ab17717",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-31T18:56:13Z",
+      "side": 1,
+      "message": "If we get here didn\u0027t something fail? (Since if we succeed we exit on 588)",
+      "range": {
+        "startLine": 550,
+        "startChar": 11,
+        "endLine": 550,
+        "endChar": 12
+      },
+      "revId": "a90d6ced705a8b4b5bbfade089ee56775a393b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b3bd822_9e3991f5",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-05-31T18:56:13Z",
+      "side": 1,
+      "message": "nit: did you want this on both paths or only here",
+      "range": {
+        "startLine": 851,
+        "startChar": 0,
+        "endLine": 851,
+        "endChar": 17
+      },
+      "revId": "a90d6ced705a8b4b5bbfade089ee56775a393b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
