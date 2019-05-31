@@ -19,12 +19,13 @@
 
 #include <vector>
 
+#include <zlib.h>
+
 #include "perfetto/base/scoped_file.h"
 #include "perfetto/base/utils.h"
+#include "perfetto/tracing/core/trace_packet.h"
 
 namespace perfetto {
-
-class TracePacket;
 
 class PacketWriter {
  public:
@@ -33,9 +34,40 @@ class PacketWriter {
   virtual bool WritePackets(const std::vector<TracePacket>& packets) = 0;
 };
 
-std::unique_ptr<PacketWriter> CreateFilePacketWriter(FILE*);
-std::unique_ptr<PacketWriter> CreateZipPacketWriter(
-    std::unique_ptr<PacketWriter>);
+class FilePacketWriter : public PacketWriter {
+ public:
+  FilePacketWriter(base::ScopedFile fd);
+  ~FilePacketWriter() override;
+  bool WritePackets(const std::vector<TracePacket>& packets) override;
+
+ private:
+  base::ScopedFstream fd_;
+};
+
+class ZipPacketWriter : public PacketWriter {
+ public:
+  ZipPacketWriter(std::unique_ptr<PacketWriter>);
+  ~ZipPacketWriter() override;
+  bool WritePackets(const std::vector<TracePacket>& packets) override;
+
+ private:
+  bool WritePacket(const TracePacket& packet);
+  void ExpectResult(int actual_code, int expected_code);
+  bool Flush();
+  void Deflate(const char* ptr, size_t size);
+  void Deflate(const void* ptr, size_t size);
+  void Deflate(const uint8_t* ptr, size_t size);
+
+  std::unique_ptr<PacketWriter> writer_;
+  z_stream stream_;
+
+  std::unique_ptr<uint8_t, base::FreeDeleter> buf_;
+  uint8_t* const start_;
+  uint8_t* const end_;
+
+  bool is_compressing_ = false;
+  size_t pending_bytes_ = 0;
+};
 
 }  // namespace perfetto
 

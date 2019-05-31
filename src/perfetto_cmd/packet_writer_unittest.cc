@@ -21,9 +21,10 @@
 
 #include <random>
 
-#include <gmock/gmock.h>
-#include <gtest/gtest.h>
 #include <zlib.h>
+
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 #include "perfetto/base/file_utils.h"
 #include "perfetto/base/scoped_file.h"
@@ -43,9 +44,9 @@ namespace {
 using TracePacketZero = protos::pbzero::TracePacket;
 
 template <typename F>
-TracePacket CreateTracePacket(F fill_function) {
-  protozero::HeapBuffered<TracePacketZero> msg;
-  fill_function(msg.get());
+TracePacket CreateTracePacket(F f) {
+  protozero::HeapBuffered<protos::pbzero::TracePacket> msg;
+  f(msg.get());
   msg->Finalize();
   std::vector<uint8_t> buf = msg.SerializeAsArray();
   Slice slice = Slice::Allocate(buf.size());
@@ -55,12 +56,16 @@ TracePacket CreateTracePacket(F fill_function) {
   return packet;
 }
 
-std::string decompress(const std::string& data) {
+std::string doInflate(const std::string& data) {
   std::vector<uint8_t> buf;
 
   uint8_t out[1024];
 
-  z_stream stream{};
+  z_stream stream;
+  stream.zalloc = Z_NULL;
+  stream.zfree = Z_NULL;
+  stream.opaque = Z_NULL;
+
   stream.next_in = reinterpret_cast<uint8_t*>(const_cast<char*>(data.data()));
   stream.avail_in = static_cast<unsigned int>(data.size());
 
@@ -76,7 +81,8 @@ std::string decompress(const std::string& data) {
     EXPECT_NE(ret, Z_NEED_DICT);
     EXPECT_NE(ret, Z_DATA_ERROR);
     EXPECT_NE(ret, Z_MEM_ERROR);
-    s.append(reinterpret_cast<char*>(out), sizeof(out) - stream.avail_out);
+    s += std::string(reinterpret_cast<char*>(out),
+                     sizeof(out) - stream.avail_out);
   } while (ret != Z_STREAM_END);
 
   inflateEnd(&stream);
@@ -84,11 +90,10 @@ std::string decompress(const std::string& data) {
 }
 
 TEST(PacketWriter, FilePacketWriter) {
-  base::TempFile tmp = base::TempFile::Create();
-  FILE* f = fdopen(tmp.fd(), "wb");
-
+  base::TempFile f = base::TempFile::Create();
   {
-    std::unique_ptr<PacketWriter> writer = CreateFilePacketWriter(f);
+    base::ScopedFile fout(dup(f.fd()));
+    FilePacketWriter writer(std::move(fout));
 
     std::vector<perfetto::TracePacket> packets;
 
@@ -97,12 +102,12 @@ TEST(PacketWriter, FilePacketWriter) {
       for_testing->set_str("abc");
     }));
 
-    EXPECT_TRUE(writer->WritePackets(std::move(packets)));
+    EXPECT_TRUE(writer.WritePackets(std::move(packets)));
   }
 
-  fseek(f, 0, SEEK_SET);
+  lseek(f.fd(), 0, SEEK_SET);
   std::string s;
-  EXPECT_TRUE(base::ReadFileStream(f, &s));
+  EXPECT_TRUE(base::ReadFileDescriptor(f.fd(), &s));
   EXPECT_GT(s.size(), 0);
 
   protos::Trace trace;
@@ -111,12 +116,11 @@ TEST(PacketWriter, FilePacketWriter) {
 }
 
 TEST(PacketWriter, ZipPacketWriter) {
-  base::TempFile tmp = base::TempFile::Create();
-  FILE* f = fdopen(tmp.fd(), "wb");
-
+  base::TempFile f = base::TempFile::Create();
   {
-    std::unique_ptr<PacketWriter> writer =
-        CreateZipPacketWriter(CreateFilePacketWriter(f));
+    base::ScopedFile fout(dup(f.fd()));
+    ZipPacketWriter writer(std::unique_ptr<FilePacketWriter>(
+        new FilePacketWriter(std::move(fout))));
 
     std::vector<perfetto::TracePacket> packets;
 
@@ -125,60 +129,60 @@ TEST(PacketWriter, ZipPacketWriter) {
       for_testing->set_str("abc");
     }));
 
-    EXPECT_TRUE(writer->WritePackets(std::move(packets)));
+    EXPECT_TRUE(writer.WritePackets(std::move(packets)));
   }
 
   std::string s;
-  fseek(f, 0, SEEK_SET);
-  EXPECT_TRUE(base::ReadFileStream(f, &s));
+  lseek(f.fd(), 0, SEEK_SET);
+  EXPECT_TRUE(base::ReadFileDescriptor(f.fd(), &s));
   EXPECT_GT(s.size(), 0);
 
   protos::Trace trace;
   EXPECT_TRUE(trace.ParseFromString(s));
 
-  const std::string& data = trace.packet().Get(0).compressed_packets();
+  const std::string& data =
+      trace.packet().Get(0).compressed_packets().compressed_data();
   EXPECT_GT(data.size(), 0);
 
   protos::Trace subtrace;
-  EXPECT_TRUE(subtrace.ParseFromString(decompress(data)));
+  EXPECT_TRUE(subtrace.ParseFromString(doInflate(data)));
   EXPECT_EQ(subtrace.packet().Get(0).for_testing().str(), "abc");
 }
 
 TEST(PacketWriter, ZipPacketWriter_Empty) {
-  base::TempFile tmp = base::TempFile::Create();
-  FILE* f = fdopen(tmp.fd(), "wb");
-
+  base::TempFile f = base::TempFile::Create();
   {
-    std::unique_ptr<PacketWriter> writer =
-        CreateZipPacketWriter(CreateFilePacketWriter(f));
+    base::ScopedFile fout(dup(f.fd()));
+    ZipPacketWriter writer(std::unique_ptr<FilePacketWriter>(
+        new FilePacketWriter(std::move(fout))));
   }
 
-  EXPECT_EQ(fseek(f, 0, SEEK_END), 0);
+  EXPECT_EQ(lseek(f.fd(), 0, SEEK_END), 0);
 }
 
 TEST(PacketWriter, ZipPacketWriter_EmptyWithEmptyWrite) {
-  base::TempFile tmp = base::TempFile::Create();
-  FILE* f = fdopen(tmp.fd(), "wb");
-
+  base::TempFile f = base::TempFile::Create();
   {
-    std::unique_ptr<PacketWriter> writer =
-        CreateZipPacketWriter(CreateFilePacketWriter(f));
-    writer->WritePackets(std::vector<TracePacket>());
-    writer->WritePackets(std::vector<TracePacket>());
-    writer->WritePackets(std::vector<TracePacket>());
+    base::ScopedFile fout(dup(f.fd()));
+    ZipPacketWriter writer(std::unique_ptr<FilePacketWriter>(
+        new FilePacketWriter(std::move(fout))));
+    writer.WritePackets(std::vector<TracePacket>());
+    writer.WritePackets(std::vector<TracePacket>());
+    writer.WritePackets(std::vector<TracePacket>());
   }
 
-  EXPECT_EQ(fseek(f, 0, SEEK_END), 0);
+  EXPECT_EQ(lseek(f.fd(), 0, SEEK_END), 0);
 }
 
 TEST(PacketWriter, ZipPacketWriter_ShouldCompress) {
-  base::TempFile tmp = base::TempFile::Create();
-  FILE* f = fdopen(tmp.fd(), "wb");
+  base::TempFile f = base::TempFile::Create();
+
   size_t uncompressed_size = 0;
 
   {
-    std::unique_ptr<PacketWriter> writer =
-        CreateZipPacketWriter(CreateFilePacketWriter(f));
+    base::ScopedFile fout(dup(f.fd()));
+    ZipPacketWriter writer(std::unique_ptr<FilePacketWriter>(
+        new FilePacketWriter(std::move(fout))));
 
     for (size_t i = 0; i < 200; i++) {
       std::vector<perfetto::TracePacket> packets;
@@ -196,14 +200,14 @@ TEST(PacketWriter, ZipPacketWriter_ShouldCompress) {
       for (const TracePacket& packet : packets)
         uncompressed_size += packet.size();
 
-      EXPECT_TRUE(writer->WritePackets(std::move(packets)));
+      EXPECT_TRUE(writer.WritePackets(std::move(packets)));
     }
   }
 
   std::string s;
-  EXPECT_LT(fseek(f, 0, SEEK_END), uncompressed_size);
-  fseek(f, 0, SEEK_SET);
-  EXPECT_TRUE(base::ReadFileStream(f, &s));
+  EXPECT_LT(lseek(f.fd(), 0, SEEK_END), uncompressed_size);
+  lseek(f.fd(), 0, SEEK_SET);
+  EXPECT_TRUE(base::ReadFileDescriptor(f.fd(), &s));
   EXPECT_GT(s.size(), 0);
 
   protos::Trace trace;
@@ -211,11 +215,11 @@ TEST(PacketWriter, ZipPacketWriter_ShouldCompress) {
 
   size_t packet_count = 0;
   for (const auto& packet : trace.packet()) {
-    const std::string& data = packet.compressed_packets();
+    const std::string& data = packet.compressed_packets().compressed_data();
     EXPECT_GT(data.size(), 0);
     EXPECT_LT(data.size(), 500 * 1024);
     protos::Trace subtrace;
-    EXPECT_TRUE(subtrace.ParseFromString(decompress(data)));
+    EXPECT_TRUE(subtrace.ParseFromString(doInflate(data)));
     for (const auto& subpacket : subtrace.packet()) {
       packet_count++;
       EXPECT_EQ(subpacket.for_testing().str(), "abcdefghijklmn");
@@ -226,8 +230,7 @@ TEST(PacketWriter, ZipPacketWriter_ShouldCompress) {
 }
 
 TEST(PacketWriter, ZipPacketWriter_ShouldSplitPackets) {
-  base::TempFile tmp = base::TempFile::Create();
-  FILE* f = fdopen(tmp.fd(), "wb");
+  base::TempFile f = base::TempFile::Create();
 
   std::minstd_rand0 rnd(0);
   std::uniform_int_distribution<> dist(0, 255);
@@ -240,8 +243,9 @@ TEST(PacketWriter, ZipPacketWriter_ShouldSplitPackets) {
   };
 
   {
-    std::unique_ptr<PacketWriter> writer =
-        CreateZipPacketWriter(CreateFilePacketWriter(f));
+    base::ScopedFile fout(dup(f.fd()));
+    ZipPacketWriter writer(std::unique_ptr<FilePacketWriter>(
+        new FilePacketWriter(std::move(fout))));
 
     for (uint32_t i = 0; i < 1000; i++) {
       std::vector<perfetto::TracePacket> packets;
@@ -254,13 +258,13 @@ TEST(PacketWriter, ZipPacketWriter_ShouldSplitPackets) {
         for_testing->set_str(s.data(), s.size());
       }));
 
-      EXPECT_TRUE(writer->WritePackets(std::move(packets)));
+      EXPECT_TRUE(writer.WritePackets(std::move(packets)));
     }
   }
 
   std::string s;
-  fseek(f, 0, SEEK_SET);
-  EXPECT_TRUE(base::ReadFileStream(f, &s));
+  lseek(f.fd(), 0, SEEK_SET);
+  EXPECT_TRUE(base::ReadFileDescriptor(f.fd(), &s));
   EXPECT_GT(s.size(), 0);
 
   protos::Trace trace;
@@ -268,11 +272,11 @@ TEST(PacketWriter, ZipPacketWriter_ShouldSplitPackets) {
 
   size_t packet_count = 0;
   for (const auto& packet : trace.packet()) {
-    const std::string& data = packet.compressed_packets();
+    const std::string& data = packet.compressed_packets().compressed_data();
     EXPECT_GT(data.size(), 0);
     EXPECT_LT(data.size(), 500 * 1024);
     protos::Trace subtrace;
-    EXPECT_TRUE(subtrace.ParseFromString(decompress(data)));
+    EXPECT_TRUE(subtrace.ParseFromString(doInflate(data)));
     for (const auto& subpacket : subtrace.packet()) {
       EXPECT_EQ(subpacket.for_testing().seq_value(), packet_count++);
     }
