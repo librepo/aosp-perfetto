@@ -1040,7 +1040,8 @@ void TracingServiceImpl::DisableTracingNotifyConsumerAndFlushFile(
 
 void TracingServiceImpl::Flush(TracingSessionID tsid,
                                uint32_t timeout_ms,
-                               ConsumerEndpoint::FlushCallback callback) {
+                               ConsumerEndpoint::FlushCallback callback,
+                               bool is_final) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   TracingSession* tracing_session = GetTracingSession(tsid);
   if (!tracing_session) {
@@ -1079,7 +1080,7 @@ void TracingServiceImpl::Flush(TracingSessionID tsid,
     ProducerID producer_id = kv.first;
     ProducerEndpointImpl* producer = GetProducer(producer_id);
     const std::vector<DataSourceInstanceID>& data_sources = kv.second;
-    producer->Flush(flush_request_id, data_sources);
+    producer->Flush(flush_request_id, data_sources, is_final);
     pending_flush.producers.insert(producer_id);
   }
 
@@ -1279,24 +1280,27 @@ void TracingServiceImpl::FlushAndDisableTracing(TracingSessionID tsid) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DLOG("Triggering final flush for %" PRIu64, tsid);
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  Flush(tsid, 0, [weak_this, tsid](bool success) {
-    PERFETTO_DLOG("Flush done (success: %d), disabling trace session %" PRIu64,
-                  success, tsid);
-    if (!weak_this)
-      return;
-    TracingSession* session = weak_this->GetTracingSession(tsid);
-    if (session->consumer_maybe_null) {
-      // If the consumer is still attached, just disable the session but give it
-      // a chance to read the contents.
-      weak_this->DisableTracing(tsid);
-    } else {
-      // If the consumer detached, destroy the session. If the consumer did
-      // start the session in long-tracing mode, the service will have saved
-      // the contents to the passed file. If not, the contents will be
-      // destroyed.
-      weak_this->FreeBuffers(tsid);
-    }
-  });
+  Flush(tsid, 0,
+        [weak_this, tsid](bool success) {
+          PERFETTO_DLOG(
+              "Flush done (success: %d), disabling trace session %" PRIu64,
+              success, tsid);
+          if (!weak_this)
+            return;
+          TracingSession* session = weak_this->GetTracingSession(tsid);
+          if (session->consumer_maybe_null) {
+            // If the consumer is still attached, just disable the session but
+            // give it a chance to read the contents.
+            weak_this->DisableTracing(tsid);
+          } else {
+            // If the consumer detached, destroy the session. If the consumer
+            // did start the session in long-tracing mode, the service will have
+            // saved the contents to the passed file. If not, the contents will
+            // be destroyed.
+            weak_this->FreeBuffers(tsid);
+          }
+        },
+        /* is_final= */ true);
 }
 
 void TracingServiceImpl::PeriodicFlushTask(TracingSessionID tsid,
@@ -2356,13 +2360,14 @@ void TracingServiceImpl::ConsumerEndpointImpl::FreeBuffers() {
 }
 
 void TracingServiceImpl::ConsumerEndpointImpl::Flush(uint32_t timeout_ms,
-                                                     FlushCallback callback) {
+                                                     FlushCallback callback,
+                                                     bool is_final) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   if (!tracing_session_id_) {
     PERFETTO_LOG("Consumer called Flush() but tracing was not active");
     return;
   }
-  service_->Flush(tracing_session_id_, timeout_ms, callback);
+  service_->Flush(tracing_session_id_, timeout_ms, callback, is_final);
 }
 
 void TracingServiceImpl::ConsumerEndpointImpl::Detach(const std::string& key) {
@@ -2679,13 +2684,14 @@ void TracingServiceImpl::ProducerEndpointImpl::OnTracingSetup() {
 
 void TracingServiceImpl::ProducerEndpointImpl::Flush(
     FlushRequestID flush_request_id,
-    const std::vector<DataSourceInstanceID>& data_sources) {
+    const std::vector<DataSourceInstanceID>& data_sources,
+    bool is_final) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  task_runner_->PostTask([weak_this, flush_request_id, data_sources] {
+  task_runner_->PostTask([weak_this, flush_request_id, data_sources, is_final] {
     if (weak_this) {
       weak_this->producer_->Flush(flush_request_id, data_sources.data(),
-                                  data_sources.size());
+                                  data_sources.size(), is_final);
     }
   });
 }
