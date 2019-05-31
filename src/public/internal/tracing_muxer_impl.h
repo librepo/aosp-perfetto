@@ -147,7 +147,10 @@ class TracingMuxerImpl : public TracingMuxer {
     void StartDataSource(DataSourceInstanceID,
                          const DataSourceConfig&) override;
     void StopDataSource(DataSourceInstanceID) override;
-    void Flush(FlushRequestID, const DataSourceInstanceID*, size_t) override;
+    void Flush(FlushRequestID,
+               const DataSourceInstanceID*,
+               size_t,
+               bool) override;
     void ClearIncrementalState(const DataSourceInstanceID*, size_t) override;
 
     PERFETTO_THREAD_CHECKER(thread_checker_)
