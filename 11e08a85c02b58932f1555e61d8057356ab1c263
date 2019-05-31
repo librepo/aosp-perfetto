@@ -22,6 +22,30 @@
       "revId": "11e08a85c02b58932f1555e61d8057356ab1c263",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ffde6a_2945f626",
+        "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-05-31T21:09:02Z",
+      "side": 1,
+      "message": "hm, I thought proto guidelines specifies name the first one as just UNKNOWN or UNSPECIFIED. So, renamed it. Looks like we need to prefix too. Didn\u0027t add CHROME though, it gets too long..",
+      "parentUuid": "58743c9c_a51676de",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "11e08a85c02b58932f1555e61d8057356ab1c263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
