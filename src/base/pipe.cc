@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-#include "perfetto/base/pipe.h"
+#include "perfetto/ext/base/pipe.h"
 
 #include <sys/types.h>
 #include <unistd.h>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 
 namespace perfetto {
 namespace base {

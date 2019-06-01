@@ -15,7 +15,7 @@
  */
 
 #include "src/traced/probes/filesystem/range_tree.h"
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 
 namespace perfetto {
 

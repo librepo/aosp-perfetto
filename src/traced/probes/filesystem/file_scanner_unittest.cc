@@ -23,7 +23,7 @@
 #include <memory>
 #include <string>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "src/base/test/test_task_runner.h"
 
 namespace perfetto {

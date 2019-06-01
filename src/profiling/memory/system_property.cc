@@ -16,7 +16,7 @@
 
 #include "src/profiling/memory/system_property.h"
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #include <sys/system_properties.h>

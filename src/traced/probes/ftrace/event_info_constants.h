@@ -22,7 +22,7 @@
 #include <string>
 #include <vector>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/logging.h"
 #include "perfetto/protozero/proto_utils.h"
 
 namespace perfetto {
