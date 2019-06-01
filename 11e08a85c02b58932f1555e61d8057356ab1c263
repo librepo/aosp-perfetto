@@ -46,6 +46,30 @@
       "revId": "11e08a85c02b58932f1555e61d8057356ab1c263",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9df73ea_1ba17fbc",
+        "filename": "protos/perfetto/trace/track_event/thread_descriptor.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-01T06:22:24Z",
+      "side": 1,
+      "message": "It\u0027s usually a FOO_UNSPECIFIED, yeah: http://go/protodosdonts#do-include-an-unspecified-value-in-an-enum :)\n\nDon\u0027t want to be too nit-picky, so I\u0027ll leave this to you to decide, but how about CHROME_THREAD_* instead of THREAD_TYPE_*? It\u0027s just one char longer and would be compatible with a future NODE_THREAD_* (NodeJS) etc.",
+      "parentUuid": "c2ffde6a_2945f626",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "11e08a85c02b58932f1555e61d8057356ab1c263",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
