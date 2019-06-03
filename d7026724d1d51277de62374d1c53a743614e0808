@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02ce5684_e31ea76b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-03T11:04:07Z",
+      "side": 1,
+      "message": "nit: Wrap at 80 cols",
+      "range": {
+        "startLine": 154,
+        "startChar": 82,
+        "endLine": 154,
+        "endChar": 103
+      },
+      "revId": "d7026724d1d51277de62374d1c53a743614e0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2684070_493245c8",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-03T11:04:07Z",
+      "side": 1,
+      "message": "||",
+      "range": {
+        "startLine": 425,
+        "startChar": 19,
+        "endLine": 425,
+        "endChar": 20
+      },
+      "revId": "d7026724d1d51277de62374d1c53a743614e0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa4c5c5_fa3d8807",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-03T11:04:07Z",
+      "side": 1,
+      "message": "I wonder if we should combine these to a \"bool will_trace \u003d !is_attach() \u0026\u0026 !query_service_\" to make the logic a bit more readable?",
+      "range": {
+        "startLine": 457,
+        "startChar": 14,
+        "endLine": 457,
+        "endChar": 44
+      },
+      "revId": "d7026724d1d51277de62374d1c53a743614e0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3964268a_124622c6",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-03T11:04:07Z",
+      "side": 1,
+      "message": "Do we have a good way to do some basic sanitation/escaping here? Not a huge deal since this is meant to be human readable, but since it *looks* like proto someone might be tempted to start parsing it :)",
+      "range": {
+        "startLine": 836,
+        "startChar": 22,
+        "endLine": 836,
+        "endChar": 24
+      },
+      "revId": "d7026724d1d51277de62374d1c53a743614e0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c67411_e796defa",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2500,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-03T11:04:07Z",
+      "side": 1,
+      "message": "Fine to leave it for later but I\u0027d be tempted just to dump all the sessions here too as full objects.",
+      "range": {
+        "startLine": 2500,
+        "startChar": 12,
+        "endLine": 2500,
+        "endChar": 36
+      },
+      "revId": "d7026724d1d51277de62374d1c53a743614e0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61672743_d7444827",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-03T11:04:07Z",
+      "side": 1,
+      "message": "QueryServiceState",
+      "range": {
+        "startLine": 220,
+        "startChar": 60,
+        "endLine": 220,
+        "endChar": 65
+      },
+      "revId": "d7026724d1d51277de62374d1c53a743614e0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
