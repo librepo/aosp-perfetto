@@ -22,6 +22,30 @@
       "revId": "2a8abb91a5ed2a21acfc505a9810cc467dc6c643",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9489556c_8b2c1271",
+        "filename": "Android.bp.extras",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-03T14:26:48Z",
+      "side": 1,
+      "message": "unfortunately I can\u0027t have this as-is come form GN. That was my initial experiment, but GN then expands all the deps and make the example something monstrous and scary.\nI wanted somethin minimal that I can point out people to and say \"here, use this\".",
+      "parentUuid": "3b57afed_6c099a80",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 1
+      },
+      "revId": "2a8abb91a5ed2a21acfc505a9810cc467dc6c643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
