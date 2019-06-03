@@ -177,6 +177,7 @@ void HeapprofdProducer::OnConnect() {
 
   DataSourceDescriptor desc;
   desc.set_name(kHeapprofdDataSource);
+  desc.set_will_notify_on_stop(true);
   endpoint_->RegisterDataSource(desc);
 }
 
@@ -494,20 +495,16 @@ void HeapprofdProducer::StopDataSource(DataSourceInstanceID id) {
   }
 
   DataSource& data_source = it->second;
+  data_source.shutting_down = true;
   for (const auto& pid_and_process_state : data_source.process_states) {
     pid_t pid = pid_and_process_state.first;
     UnwinderForPID(pid).PostDisconnectSocket(pid);
   }
-
-  data_sources_.erase(it);
-
-  if (mode_ == HeapprofdMode::kChild)
-    TerminateProcess(/*exit_status=*/0);  // does not return
 }
 
 void HeapprofdProducer::DoContinuousDump(DataSourceInstanceID id,
                                          uint32_t dump_interval) {
-  if (!Dump(id, 0 /* flush_id */, false /* is_flush */))
+  if (!Dump(id))
     return;
   auto weak_producer = weak_factory_.GetWeakPtr();
   task_runner_->PostDelayedTask(
@@ -519,9 +516,7 @@ void HeapprofdProducer::DoContinuousDump(DataSourceInstanceID id,
       dump_interval);
 }
 
-bool HeapprofdProducer::Dump(DataSourceInstanceID id,
-                             FlushRequestID flush_id,
-                             bool has_flush_id) {
+bool HeapprofdProducer::Dump(DataSourceInstanceID id) {
   auto it = data_sources_.find(id);
   if (it == data_sources_.end()) {
     PERFETTO_LOG(
@@ -594,24 +589,12 @@ bool HeapprofdProducer::Dump(DataSourceInstanceID id,
 
   dump_state.DumpCallstacks(&callsites_);
   dump_state.Finalize();
-
-  if (has_flush_id) {
-    auto weak_producer = weak_factory_.GetWeakPtr();
-    auto callback = [weak_producer, flush_id] {
-      if (weak_producer)
-        return weak_producer->task_runner_->PostTask([weak_producer, flush_id] {
-          if (weak_producer)
-            return weak_producer->FinishDataSourceFlush(flush_id);
-        });
-    };
-    data_source.trace_writer->Flush(std::move(callback));
-  }
   return true;
 }
 
 void HeapprofdProducer::DumpAll() {
   for (const auto& id_and_data_source : data_sources_) {
-    if (!Dump(id_and_data_source.first, 0 /* flush_id */, false /* is_flush */))
+    if (!Dump(id_and_data_source.first))
       PERFETTO_DLOG("Failed to dump %" PRIu64, id_and_data_source.first);
   }
 }
@@ -625,8 +608,26 @@ void HeapprofdProducer::Flush(FlushRequestID flush_id,
   size_t& flush_in_progress = flushes_in_progress_[flush_id];
   PERFETTO_DCHECK(flush_in_progress == 0);
   flush_in_progress = num_ids;
-  for (size_t i = 0; i < num_ids; ++i)
-    Dump(ids[i], flush_id, true);
+  for (size_t i = 0; i < num_ids; ++i) {
+    auto it = data_sources_.find(ids[i]);
+    if (it == data_sources_.end()) {
+      PERFETTO_DFATAL_OR_ELOG("Trying to flush unknown data-source %" PRIu64,
+                              ids[i]);
+      continue;
+    }
+
+    DataSource& data_source = it->second;
+    auto weak_producer = weak_factory_.GetWeakPtr();
+
+    auto callback = [weak_producer, flush_id] {
+      if (weak_producer)
+        return weak_producer->task_runner_->PostTask([weak_producer, flush_id] {
+          if (weak_producer)
+            return weak_producer->FinishDataSourceFlush(flush_id);
+        });
+    };
+    data_source.trace_writer->Flush(std::move(callback));
+  }
 }
 
 void HeapprofdProducer::FinishDataSourceFlush(FlushRequestID flush_id) {
@@ -907,14 +908,31 @@ void HeapprofdProducer::HandleSocketDisconnected(
   if (process_state_it == ds.process_states.end())
     return;
   ProcessState& process_state = process_state_it->second;
-  process_state.disconnected = true;
+  process_state.disconnected = !ds.shutting_down;
   process_state.buffer_overran = stats.num_writes_overflow > 0;
   process_state.buffer_corrupted =
       stats.num_writes_corrupt > 0 || stats.num_reads_corrupt > 0;
 
-  // TODO(fmayer): Dump on process disconnect rather than data source
-  // destruction. This prevents us needing to hold onto the bookkeeping data
-  // after the process disconnected.
+  Dump(id);
+
+  auto weak_producer = weak_factory_.GetWeakPtr();
+  ds.trace_writer->Flush([id, pid, weak_producer] {
+    if (!weak_producer)
+      return;
+
+    auto it = weak_producer->data_sources_.find(id);
+    if (it != weak_producer->data_sources_.end()) {
+      DataSource& ds = it->second;
+      ds.process_states.erase(pid);
+      if (ds.process_states.empty()) {
+        weak_producer->data_sources_.erase(it);
+        weak_producer->endpoint_->NotifyDataSourceStopped(id);
+      }
+    }
+
+    if (weak_producer->mode_ == HeapprofdMode::kChild)
+      weak_producer->TerminateProcess(/*exit_status=*/0);  // does not return
+  });
 }
 
 }  // namespace profiling
