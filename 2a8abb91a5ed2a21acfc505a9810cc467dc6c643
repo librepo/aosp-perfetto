@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b57afed_6c099a80",
+        "filename": "Android.bp.extras",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-03T14:04:43Z",
+      "side": 1,
+      "message": "Is there any value in also building this on standalone so we can check layering violations from GN?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 1
+      },
+      "revId": "2a8abb91a5ed2a21acfc505a9810cc467dc6c643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
