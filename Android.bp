@@ -439,6 +439,7 @@ cc_binary {
     "src/ipc/virtual_destructors.cc",
     "src/perfetto_cmd/config.cc",
     "src/perfetto_cmd/main.cc",
+    "src/perfetto_cmd/packet_writer.cc",
     "src/perfetto_cmd/pbtxt_to_pb.cc",
     "src/perfetto_cmd/perfetto_cmd.cc",
     "src/perfetto_cmd/rate_limiter.cc",
@@ -479,7 +480,6 @@ cc_binary {
     "libprotobuf-cpp-lite",
     "libservices",
     "libutils",
-    "libz",
   ],
   static_libs: [
     "perfetto_src_tracing_ipc",
@@ -2975,6 +2975,8 @@ cc_test {
     "src/ipc/virtual_destructors.cc",
     "src/perfetto_cmd/config.cc",
     "src/perfetto_cmd/config_unittest.cc",
+    "src/perfetto_cmd/packet_writer.cc",
+    "src/perfetto_cmd/packet_writer_unittest.cc",
     "src/perfetto_cmd/pbtxt_to_pb.cc",
     "src/perfetto_cmd/pbtxt_to_pb_unittest.cc",
     "src/perfetto_cmd/perfetto_cmd.cc",
@@ -3131,7 +3133,6 @@ cc_test {
     "libservices",
     "libunwindstack",
     "libutils",
-    "libz",
   ],
   static_libs: [
     "libgmock",
@@ -3482,7 +3483,6 @@ cc_binary {
   shared_libs: [
     "liblog",
     "libprotobuf-cpp-lite",
-    "libz",
   ],
   static_libs: [
     "perfetto_src_tracing_ipc",
