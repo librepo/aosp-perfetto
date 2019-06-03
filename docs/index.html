@@ -19,12 +19,14 @@
 
 <body>
   <div id="app"></div>
+  <script src="/static/docsify-plugin-flexible-alerts.min.js"></script>
   <script>
     window.$docsify = {
       name: 'Perfetto',
       repo: 'https://android.googlesource.com/platform/external/perfetto/',
       coverpage: true,
       loadSidebar: 'toc.md',
+      flexible-alerts: {},
       markdown: {
         renderer: {
           link: function (href, title, text) {
