@@ -12,9 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("../../../gn/perfetto.gni")
-import("../../../gn/fuzzer.gni")
 import("//build_overrides/build.gni")
+import("../../../gn/fuzzer.gni")
+import("../../../gn/perfetto.gni")
 
 # For use_libfuzzer.
 if (!build_with_chromium) {
@@ -118,6 +118,8 @@ source_set("daemon") {
     "page_idle_checker.h",
     "system_property.cc",
     "system_property.h",
+    "transmit_window.cc",
+    "transmit_window.h",
     "unwinding.cc",
     "unwinding.h",
     "unwound_messages.h",
@@ -168,6 +170,7 @@ source_set("unittests") {
     "proc_utils_unittest.cc",
     "sampler_unittest.cc",
     "system_property_unittest.cc",
+    "transmit_window_unittest.cc",
     "unwinding_unittest.cc",
     "wire_protocol_unittest.cc",
   ]
