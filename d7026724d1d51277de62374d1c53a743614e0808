@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "334d9f3f_f98ebc22",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-03T13:52:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02ce5684_e31ea76b",
+      "range": {
+        "startLine": 154,
+        "startChar": 82,
+        "endLine": 154,
+        "endChar": 103
+      },
+      "revId": "d7026724d1d51277de62374d1c53a743614e0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2684070_493245c8",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5d928c36_bd0b29f2",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-03T13:52:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2684070_493245c8",
+      "range": {
+        "startLine": 425,
+        "startChar": 19,
+        "endLine": 425,
+        "endChar": 20
+      },
+      "revId": "d7026724d1d51277de62374d1c53a743614e0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aa4c5c5_fa3d8807",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2019-06-03T11:04:07Z",
       "side": 1,
       "message": "I wonder if we should combine these to a \"bool will_trace \u003d !is_attach() \u0026\u0026 !query_service_\" to make the logic a bit more readable?",
+      "range": {
+        "startLine": 457,
+        "startChar": 14,
+        "endLine": 457,
+        "endChar": 44
+      },
+      "revId": "d7026724d1d51277de62374d1c53a743614e0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b69535c_5d8cb0ff",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-03T13:52:46Z",
+      "side": 1,
+      "message": "good idea, done.",
+      "parentUuid": "5aa4c5c5_fa3d8807",
       "range": {
         "startLine": 457,
         "startChar": 14,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8be0951e_f416aedc",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-03T13:52:46Z",
+      "side": 1,
+      "message": "I added a print in the beginnin to make it clear it\u0027s just for humans and to fail the proto parsing. Hopefully that will be enough?",
+      "parentUuid": "3964268a_124622c6",
+      "range": {
+        "startLine": 836,
+        "startChar": 22,
+        "endLine": 836,
+        "endChar": 24
+      },
+      "revId": "d7026724d1d51277de62374d1c53a743614e0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61c67411_e796defa",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 5
@@ -105,6 +201,30 @@
       "writtenOn": "2019-06-03T11:04:07Z",
       "side": 1,
       "message": "Fine to leave it for later but I\u0027d be tempted just to dump all the sessions here too as full objects.",
+      "range": {
+        "startLine": 2500,
+        "startChar": 12,
+        "endLine": 2500,
+        "endChar": 36
+      },
+      "revId": "d7026724d1d51277de62374d1c53a743614e0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f38e3c42_e021d8a5",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2500,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-03T13:52:46Z",
+      "side": 1,
+      "message": "yeah that was my plan but want to avoid it until we really need it.\nFOr now I just want a way to know if my phone is tracing at all.\nI just fear that we might want to do something more sophisticated in fugture, like passing arguments to QUeryService to expand some sections. I fear if we dump all the trace config for each session this won\u0027t scale and start hitting IPC limits.",
+      "parentUuid": "61c67411_e796defa",
       "range": {
         "startLine": 2500,
         "startChar": 12,
@@ -137,6 +257,30 @@
       "revId": "d7026724d1d51277de62374d1c53a743614e0808",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127a3a96_c9dcffea",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-03T13:52:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61672743_d7444827",
+      "range": {
+        "startLine": 220,
+        "startChar": 60,
+        "endLine": 220,
+        "endChar": 65
+      },
+      "revId": "d7026724d1d51277de62374d1c53a743614e0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
