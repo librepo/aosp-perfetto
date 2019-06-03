@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4fd72c85_12dd7781",
+        "filename": "ui/src/controller/record_controller_jsdomtest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-03T13:33:38Z",
+      "side": 1,
+      "message": "It\u0027s best to use const wherever possible (also below)",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "e9e2b073b4447d03274bf2db7a1ba26469de2dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3db06206_91b0cfe4",
         "filename": "ui/src/controller/record_controller_jsdomtest.ts",
         "patchSetId": 1
@@ -13,6 +36,52 @@
       "writtenOn": "2019-05-31T22:36:47Z",
       "side": 1,
       "message": "What about naming sCon something like srcConfig, or even just config? I\u0027m not sure config will work since it would shadow config from line 42.",
+      "revId": "e9e2b073b4447d03274bf2db7a1ba26469de2dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c167b94_a330f99e",
+        "filename": "ui/src/controller/record_controller_jsdomtest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-03T13:33:38Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\nTriple equals is best except where you deliberately want coercion to string.",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "e9e2b073b4447d03274bf2db7a1ba26469de2dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e3d228a_12ac21c5",
+        "filename": "ui/src/controller/record_controller_jsdomtest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-03T13:33:38Z",
+      "side": 1,
+      "message": "nit: rawSys \u003d events.includes(\u0027raw_syscalls/sys_enter\u0027) \u0026\u0026 events.includes(\u0027raw_syscalls/sys_exit\u0027);\n\nmight be better, it avoids the loop and tests for both properties.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 5
+      },
       "revId": "e9e2b073b4447d03274bf2db7a1ba26469de2dd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
