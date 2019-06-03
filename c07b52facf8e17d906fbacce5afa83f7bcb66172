@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe2cd676_d4f1fe7b",
+        "filename": "BUILD.extras",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-03T06:54:15Z",
+      "side": 1,
+      "message": "Hmm I think this will do something weird because you will race with the build system if it think this is still a debug build, specifically:\n\n1. You\u0027ll likely endup with -UNDEBUG -DNDEBUG  and have to hope that they show up in the right order\n\n2. You will end up with both -DDEBUG -DNDEBUG which will have subtle side effect depending on whether code checks NDEBUG and DEBUG.\n\nIF the problem here is DCHECKS to me we should have an explicit PERFETTO_DCHECK_ALWAYS_OFF define in our codebase.\n\nAlso don\u0027t you need to propagate this to all the codebase? This is not an issue only in fuzzer.cc right? You likely hit this in perfetto code itself.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "c07b52facf8e17d906fbacce5afa83f7bcb66172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
