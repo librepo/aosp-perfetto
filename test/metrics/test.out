@@ -1,0 +1,16 @@
+android_cpu {
+        total_cpu {
+          id: 0
+          max_freq: 25
+          min_freq: 5
+          avg_freq: 10.8
+          duration: 10
+          }
+        total_cpu {
+          id: 1
+          max_freq: 80
+          min_freq: 20
+          avg_freq: 50
+          duration: 8
+          }
+	  }
