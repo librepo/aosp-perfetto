@@ -20,6 +20,7 @@ option optimize_for = LITE_RUNTIME;
 import "perfetto/trace/track_event/debug_annotation.proto";
 import "perfetto/trace/track_event/task_execution.proto";
 import "perfetto/trace/track_event/track_event.proto";
+import "perfetto/trace/profiling/interned_data.proto";
 
 package perfetto.protos;
 
@@ -62,5 +63,10 @@ message InternedData {
   repeated LegacyEventName legacy_event_names = 2;
   repeated DebugAnnotationName debug_annotation_names = 3;
   repeated SourceLocation source_locations = 4;
+
+  repeated CallstackFunctionName callstack_function_name = 50;
+  repeated ProcessFileMapping process_file_mappings = 51;
+  repeated CallstackFrame callstack_frames = 52;
+  repeated Callstack callstacks = 53;
   // Note: field IDs up to 15 should be used for frequent data only.
 }

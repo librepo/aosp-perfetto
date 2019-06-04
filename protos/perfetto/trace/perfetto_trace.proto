@@ -2537,6 +2537,11 @@ message InternedData {
   repeated LegacyEventName legacy_event_names = 2;
   repeated DebugAnnotationName debug_annotation_names = 3;
   repeated SourceLocation source_locations = 4;
+
+  // removed field with id 50
+  // removed field with id 51
+  // removed field with id 52
+  // removed field with id 53
   // Note: field IDs up to 15 should be used for frequent data only.
 }
 
@@ -2597,39 +2602,9 @@ message PowerRails {
 // Begin of protos/perfetto/trace/profiling/profile_packet.proto
 
 message ProfilePacket {
-  repeated InternedString strings = 1;
-  message InternedString {
-    optional uint64 id = 1;
-    optional bytes str = 2;
-  }
-
-  repeated Mapping mappings = 4;
-  message Mapping {
-    optional uint64 id = 1;        // Interning key.
-    optional uint64 build_id = 2;  // Interning key.
-    optional uint64 offset = 3;
-    optional uint64 start = 4;
-    optional uint64 end = 5;
-    optional uint64 load_bias = 6;
-    // E.g. ["system", "lib64", "libc.so"]
-    repeated uint64 path_string_ids = 7;  // id of string.
-  }
-
-  repeated Frame frames = 2;
-  message Frame {
-    optional uint64 id = 1;  // Interning key
-    // E.g. "fopen"
-    optional uint64 function_name_id = 2;  // id of string.
-    optional uint64 mapping_id = 3;
-    optional uint64 rel_pc = 4;
-  }
-
-  repeated Callstack callstacks = 3;
-  message Callstack {
-    optional uint64 id = 1;
-    // Frames of this callstack. Bottom frame first.
-    repeated uint64 frame_ids = 2;
-  }
+  reserved 2;
+  reserved 3;
+  reserved 4;
 
   message HeapSample {
     optional uint64 callstack_id = 1;
@@ -2718,6 +2693,19 @@ message ProfilePacket {
 
   optional bool continued = 6;
   optional uint64 index = 7;
+
+  message StackSample {
+    optional uint64 callstack_id = 1;
+    optional uint64 timestamp = 2;
+    optional uint64 thread_timestamp = 3;
+    optional int32 thread_iid;   // iid to thread_descriptor.
+    optional int32 process_iid;  // iid to process_descriptor.
+  }
+
+  // Unsure about this one, I think we should just do:
+  optional StackSample stack_sample = 10;
+  // OR
+  repeated StackSample stack_sample = 10;
 }
 
 // End of protos/perfetto/trace/profiling/profile_packet.proto
