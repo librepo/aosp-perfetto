@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e727dc33_17133887",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-04T10:52:06Z",
+      "side": 1,
+      "message": "we should do this only if these are shared by \u003e1 packet.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "f36a9846cd3d994f84d0fbcceb6db09fbaa40250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b05f398_fba0fe93",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2702,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-04T10:52:06Z",
+      "side": 1,
+      "message": "can these be just pid and tid, and we associate the descriptors by pid and tid instead of baking the iid here?\nSaying that you *must* emit a Process/thread descriptor is a bit overkill",
+      "range": {
+        "startLine": 2701,
+        "startChar": 3,
+        "endLine": 2702,
+        "endChar": 62
+      },
+      "revId": "f36a9846cd3d994f84d0fbcceb6db09fbaa40250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68601264_f0613a90",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2708,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-04T10:52:06Z",
+      "side": 1,
+      "message": "to me this, so we can support batching",
+      "range": {
+        "startLine": 2708,
+        "startChar": 2,
+        "endLine": 2708,
+        "endChar": 10
+      },
+      "revId": "f36a9846cd3d994f84d0fbcceb6db09fbaa40250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
