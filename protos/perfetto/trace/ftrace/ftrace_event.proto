@@ -392,5 +392,6 @@ message FtraceEvent {
     MmEventRecordFtraceEvent mm_event_record = 328;
     SysEnterFtraceEvent sys_enter = 329;
     SysExitFtraceEvent sys_exit = 330;
+    GpuFrequencyFtraceEvent gpu_frequency = 331;
   }
 }

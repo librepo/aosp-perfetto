@@ -22,27 +22,14 @@
 #include <string>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/common/android_log_constants.pbzero.h"
+#include "perfetto/common/trace_stats.pbzero.h"
 #include "perfetto/ext/base/metatrace_events.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/traced/sys_stats_counters.h"
 #include "perfetto/protozero/proto_decoder.h"
-#include "src/trace_processor/args_tracker.h"
-#include "src/trace_processor/clock_tracker.h"
-#include "src/trace_processor/event_tracker.h"
-#include "src/trace_processor/ftrace_descriptors.h"
-#include "src/trace_processor/heap_profile_tracker.h"
-#include "src/trace_processor/metadata.h"
-#include "src/trace_processor/process_tracker.h"
-#include "src/trace_processor/slice_tracker.h"
-#include "src/trace_processor/syscall_tracker.h"
-#include "src/trace_processor/systrace_utils.h"
-#include "src/trace_processor/trace_processor_context.h"
-#include "src/trace_processor/variadic.h"
-
-#include "perfetto/common/android_log_constants.pbzero.h"
-#include "perfetto/common/trace_stats.pbzero.h"
 #include "perfetto/trace/android/android_log.pbzero.h"
 #include "perfetto/trace/chrome/chrome_benchmark_metadata.pbzero.h"
 #include "perfetto/trace/clock_snapshot.pbzero.h"
@@ -73,6 +60,18 @@
 #include "perfetto/trace/track_event/debug_annotation.pbzero.h"
 #include "perfetto/trace/track_event/task_execution.pbzero.h"
 #include "perfetto/trace/track_event/track_event.pbzero.h"
+#include "src/trace_processor/args_tracker.h"
+#include "src/trace_processor/clock_tracker.h"
+#include "src/trace_processor/event_tracker.h"
+#include "src/trace_processor/ftrace_descriptors.h"
+#include "src/trace_processor/heap_profile_tracker.h"
+#include "src/trace_processor/metadata.h"
+#include "src/trace_processor/process_tracker.h"
+#include "src/trace_processor/slice_tracker.h"
+#include "src/trace_processor/syscall_tracker.h"
+#include "src/trace_processor/systrace_utils.h"
+#include "src/trace_processor/trace_processor_context.h"
+#include "src/trace_processor/variadic.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -89,6 +88,7 @@ ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
       sched_wakeup_name_id_(context->storage->InternString("sched_wakeup")),
       cpu_freq_name_id_(context->storage->InternString("cpufreq")),
       cpu_idle_name_id_(context->storage->InternString("cpuidle")),
+      gpu_freq_name_id_(context->storage->InternString("gpufreq")),
       comm_name_id_(context->storage->InternString("comm")),
       num_forks_name_id_(context->storage->InternString("num_forks")),
       num_irq_total_name_id_(context->storage->InternString("num_irq_total")),
@@ -480,6 +480,10 @@ void ProtoTraceParser::ParseFtracePacket(
         ParseCpuFreq(ts, data);
         break;
       }
+      case protos::pbzero::FtraceEvent::kGpuFrequencyFieldNumber: {
+        ParseGpuFreq(ts, data);
+        break;
+      }
       case protos::pbzero::FtraceEvent::kCpuIdleFieldNumber: {
         ParseCpuIdle(ts, data);
         break;
@@ -674,6 +678,14 @@ void ProtoTraceParser::ParseCpuIdle(int64_t ts, ConstBytes blob) {
   uint32_t new_state = idle.state();
   context_->event_tracker->PushCounter(ts, new_state, cpu_idle_name_id_, cpu,
                                        RefType::kRefCpuId);
+}
+
+void ProtoTraceParser::ParseGpuFreq(int64_t ts, ConstBytes blob) {
+  protos::pbzero::GpuFrequencyFtraceEvent::Decoder freq(blob.data, blob.size);
+  uint32_t gpu = freq.gpu_id();
+  uint32_t new_freq = freq.state();
+  context_->event_tracker->PushCounter(ts, new_freq, gpu_freq_name_id_, gpu,
+                                       RefType::kRefGpuId);
 }
 
 PERFETTO_ALWAYS_INLINE
