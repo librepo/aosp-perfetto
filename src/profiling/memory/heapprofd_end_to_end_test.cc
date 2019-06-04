@@ -49,6 +49,7 @@ namespace profiling {
 namespace {
 
 constexpr useconds_t kMsToUs = 1000;
+constexpr auto kTracingDisabledTimeoutMs = 30000;
 
 using ::testing::AnyOf;
 using ::testing::Eq;
@@ -216,7 +217,7 @@ class HeapprofdEndToEnd : public ::testing::Test {
     auto helper = GetHelper(&task_runner);
 
     helper->StartTracing(trace_config);
-    helper->WaitForTracingDisabled(20000);
+    helper->WaitForTracingDisabled(kTracingDisabledTimeoutMs);
 
     helper->ReadData();
     helper->WaitForReadData();
@@ -460,7 +461,7 @@ class HeapprofdEndToEnd : public ::testing::Test {
         break;
     }
 
-    helper->WaitForTracingDisabled(20000);
+    helper->WaitForTracingDisabled(kTracingDisabledTimeoutMs);
 
     helper->ReadData();
     helper->WaitForReadData();
@@ -541,7 +542,7 @@ class HeapprofdEndToEnd : public ::testing::Test {
         break;
     }
 
-    helper->WaitForTracingDisabled(20000);
+    helper->WaitForTracingDisabled(kTracingDisabledTimeoutMs);
 
     helper->ReadData();
     helper->WaitForReadData();
@@ -618,7 +619,7 @@ class HeapprofdEndToEnd : public ::testing::Test {
     sleep(1);
 
     helper->StartTracing(trace_config);
-    helper->WaitForTracingDisabled(20000);
+    helper->WaitForTracingDisabled(kTracingDisabledTimeoutMs);
 
     helper->ReadData();
     helper->WaitForReadData();
@@ -695,7 +696,7 @@ class HeapprofdEndToEnd : public ::testing::Test {
     sleep(1);
 
     helper->StartTracing(trace_config);
-    helper->WaitForTracingDisabled(20000);
+    helper->WaitForTracingDisabled(kTracingDisabledTimeoutMs);
 
     helper->ReadData();
     helper->WaitForReadData();
@@ -840,7 +841,7 @@ class HeapprofdEndToEnd : public ::testing::Test {
     auto helper_concurrent = GetHelper(&task_runner);
     helper_concurrent->StartTracing(trace_config);
 
-    helper->WaitForTracingDisabled(20000);
+    helper->WaitForTracingDisabled(kTracingDisabledTimeoutMs);
     helper->ReadData();
     helper->WaitForReadData();
     PrintStats(helper.get());
@@ -850,7 +851,7 @@ class HeapprofdEndToEnd : public ::testing::Test {
     ValidateRejectedConcurrent(helper_concurrent.get(),
                                static_cast<uint64_t>(pid), false);
 
-    helper_concurrent->WaitForTracingDisabled(20000);
+    helper_concurrent->WaitForTracingDisabled(kTracingDisabledTimeoutMs);
     helper_concurrent->ReadData();
     helper_concurrent->WaitForReadData();
     PrintStats(helper.get());
@@ -922,7 +923,7 @@ class HeapprofdEndToEnd : public ::testing::Test {
     // Assert that we did profile the process.
     helper->FlushAndWait(2000);
     helper->DisableTracing();
-    helper->WaitForTracingDisabled(10000);
+    helper->WaitForTracingDisabled(kTracingDisabledTimeoutMs);
     helper->ReadData();
     helper->WaitForReadData();
 
