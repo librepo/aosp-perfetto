@@ -3,6 +3,7 @@
 // Do not edit.
 
 #include "src/traced/probes/ftrace/event_info.h"
+
 #include "perfetto/protozero/proto_utils.h"
 
 namespace perfetto {
@@ -3219,6 +3220,16 @@ std::vector<Event> GetStaticEventInfo() {
     event->fields.push_back(
         MakeField("pagecache_limit", 4, ProtoSchemaType::kInt64));
     event->fields.push_back(MakeField("free", 5, ProtoSchemaType::kInt64));
+  }
+
+  {
+    events.emplace_back(Event{});
+    Event* event = &events.back();
+    event->name = "gpu_frequency";
+    event->group = "mali_systrace";
+    event->proto_field_id = 331;
+    event->fields.push_back(MakeField("gpu_id", 1, ProtoSchemaType::kUint32));
+    event->fields.push_back(MakeField("state", 2, ProtoSchemaType::kUint32));
   }
 
   {

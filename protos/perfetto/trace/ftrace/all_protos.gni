@@ -35,6 +35,7 @@ ftrace_proto_names = [
   "irq.proto",
   "kmem.proto",
   "lowmemorykiller.proto",
+  "mali_systrace.proto",
   "mdss.proto",
   "mm_event.proto",
   "oom.proto",
