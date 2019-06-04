@@ -190,6 +190,9 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
     std::map<pid_t, ProcessState> process_states;
     std::vector<std::string> normalized_cmdlines;
     uint64_t next_index_ = 0;
+    bool shutting_down = false;
+    uint32_t stop_timeout_ms;
+    uint64_t tracing_session_id;
   };
 
   struct PendingProcess {
@@ -207,9 +210,7 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   void IncreaseConnectionBackoff();
 
   void FinishDataSourceFlush(FlushRequestID flush_id);
-  bool Dump(DataSourceInstanceID id,
-            FlushRequestID flush_id,
-            bool has_flush_id);
+  bool Dump(DataSourceInstanceID id);
   void DoContinuousDump(DataSourceInstanceID id, uint32_t dump_interval);
 
   UnwindingWorker& UnwinderForPID(pid_t);
