@@ -68,6 +68,52 @@
       "revId": "f36a9846cd3d994f84d0fbcceb6db09fbaa40250",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e840c2e3_9b0a1ac0",
+        "filename": "protos/perfetto/trace/profiling/interned_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-04T10:53:24Z",
+      "side": 1,
+      "message": "We can profile multiple processes using heapprofd, that is why we intern. All of them will have the same build id.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "f36a9846cd3d994f84d0fbcceb6db09fbaa40250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de0b2a6c_b5b4a0b8",
+        "filename": "protos/perfetto/trace/profiling/interned_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-04T10:53:24Z",
+      "side": 1,
+      "message": "See the comment above. We split the path components.",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "f36a9846cd3d994f84d0fbcceb6db09fbaa40250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
