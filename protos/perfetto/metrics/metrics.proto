@@ -19,6 +19,7 @@ option optimize_for = LITE_RUNTIME;
 
 package perfetto.protos;
 
+import "perfetto/metrics/android/batt_metric.proto";
 import "perfetto/metrics/android/mem_metric.proto";
 import "perfetto/metrics/android/startup_metric.proto";
 import "perfetto/metrics/android/heap_profile.proto";
@@ -48,6 +49,8 @@ message TraceMetrics {
 
   // Heap profile stats.
   optional HeapProfile heap_profile = 4;
+
+  optional AndroidBatteryMetric android_batt = 5;
 
   // Demo extensions.
   extensions 450 to 499;
