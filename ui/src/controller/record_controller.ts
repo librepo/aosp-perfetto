@@ -86,8 +86,10 @@ export function genConfigProto(uiCfg: RecordConfig): Uint8Array {
 
   if (uiCfg.cpuFreq) {
     ftraceEvents.add('power/cpu_frequency');
+    ftraceEvents.add('mali_systrace/gpu_frequency');
     ftraceEvents.add('power/cpu_idle');
     ftraceEvents.add('power/suspend_resume');
+    ftraceEvents.add('mali_systrace/gpu_frequency'); // Adding under CPU for now
   }
 
   if (uiCfg.cpuSyscall) {

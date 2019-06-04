@@ -55,6 +55,7 @@
 #include "perfetto/trace/ftrace/mm_event.pbzero.h"
 #include "perfetto/trace/ftrace/oom.pbzero.h"
 #include "perfetto/trace/ftrace/power.pbzero.h"
+#include "perfetto/trace/ftrace/mali_systrace.pbzero.h"
 #include "perfetto/trace/ftrace/raw_syscalls.pbzero.h"
 #include "perfetto/trace/ftrace/sched.pbzero.h"
 #include "perfetto/trace/ftrace/signal.pbzero.h"
@@ -89,6 +90,7 @@ ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
       sched_wakeup_name_id_(context->storage->InternString("sched_wakeup")),
       cpu_freq_name_id_(context->storage->InternString("cpufreq")),
       cpu_idle_name_id_(context->storage->InternString("cpuidle")),
+      gpu_freq_name_id_(context->storage->InternString("gpufreq")),
       comm_name_id_(context->storage->InternString("comm")),
       num_forks_name_id_(context->storage->InternString("num_forks")),
       num_irq_total_name_id_(context->storage->InternString("num_irq_total")),
@@ -480,6 +482,10 @@ void ProtoTraceParser::ParseFtracePacket(
         ParseCpuFreq(ts, data);
         break;
       }
+      case protos::pbzero::FtraceEvent::kGpuFrequencyFieldNumber: {
+        ParseGpuFreq(ts, data);
+        break;
+      }
       case protos::pbzero::FtraceEvent::kCpuIdleFieldNumber: {
         ParseCpuIdle(ts, data);
         break;
@@ -674,6 +680,14 @@ void ProtoTraceParser::ParseCpuIdle(int64_t ts, ConstBytes blob) {
   uint32_t new_state = idle.state();
   context_->event_tracker->PushCounter(ts, new_state, cpu_idle_name_id_, cpu,
                                        RefType::kRefCpuId);
+}
+
+void ProtoTraceParser::ParseGpuFreq(int64_t ts, ConstBytes blob) {
+  protos::pbzero::GpuFrequencyFtraceEvent::Decoder freq(blob.data, blob.size);
+  uint32_t gpu = freq.gpu_id();
+  uint32_t new_freq = freq.state();
+  context_->event_tracker->PushCounter(ts, new_freq, gpu_freq_name_id_, gpu,
+                                       RefType::kRefGpuId);
 }
 
 PERFETTO_ALWAYS_INLINE
