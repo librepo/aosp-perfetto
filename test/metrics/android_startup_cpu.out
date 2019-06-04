@@ -1,0 +1,78 @@
+android_cpu {
+      process_info {
+        name:"Process1"
+        threads {
+          name : "Process1"
+          cpu {
+            id: 0
+            max_freq: 5
+            min_freq: 5
+            avg_freq: 5
+            duration_ns: 2
+          }
+        }
+        threads {
+          name: "p1-t2"
+          cpu {
+            id: 0
+            max_freq: 14
+            min_freq: 14
+            avg_freq: 14
+            duration_ns: 1
+          }
+        }
+      }
+      process_info {
+        name: "Process2"
+        threads {
+          name: "p2-t2"
+          cpu {
+            id: 1
+            max_freq: 20
+            min_freq: 20
+            avg_freq: 20
+            duration_ns: 2
+          }
+        }
+        threads {
+          name: "p2-t3"
+          cpu {
+            id: 1
+            max_freq: 80
+            min_freq: 20
+            avg_freq: 40
+            duration_ns: 3
+          }
+        }
+        threads {
+          name: "Process2"
+          cpu {
+            id: 0
+            max_freq: 25
+            min_freq: 25
+            avg_freq: 25
+            duration_ns: 2
+          }
+        }
+      }
+      process_info {
+        name: "Process3"
+        threads {
+          name: "Process3"
+          cpu {
+            id: 0
+            max_freq: 14
+            min_freq: 5
+            avg_freq: 7
+            duration_ns: 4
+          }
+          cpu {
+            id: 1
+            max_freq: 80
+            min_freq: 80
+            avg_freq: 80
+            duration_ns: 2
+          }
+        }
+      }
+}
