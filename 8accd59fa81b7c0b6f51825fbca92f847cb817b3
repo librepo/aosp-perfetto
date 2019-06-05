@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "746ccc04_0f624ab5",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-05T11:27:40Z",
+      "side": 1,
+      "message": "Just had a thought: can category be an arg in the args table or do we need it here?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 0
+      },
+      "revId": "8accd59fa81b7c0b6f51825fbca92f847cb817b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
