@@ -52,6 +52,24 @@
       "revId": "70c9e70a7ac5c1f22e35c2bbbee4a2576fb40c8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36a45d7b_d24771c3",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1509412
+      },
+      "writtenOn": "2019-06-05T13:03:18Z",
+      "side": 1,
+      "message": "Thanks for the info, I\u0027ve just made the change (see Patchset 3).",
+      "parentUuid": "faed2516_a4a82ce3",
+      "revId": "70c9e70a7ac5c1f22e35c2bbbee4a2576fb40c8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
