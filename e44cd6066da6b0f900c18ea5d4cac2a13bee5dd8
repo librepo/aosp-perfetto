@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93072ceb_89f3daf9",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-05T12:20:27Z",
+      "side": 1,
+      "message": "Is field id 1 missing intentionally; should it be the counter name?",
+      "range": {
+        "startLine": 22,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "e44cd6066da6b0f900c18ea5d4cac2a13bee5dd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e43ada66_3107d5a0",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-05T12:20:27Z",
+      "side": 1,
+      "message": "Why is this field repeated? What is the key that it is repeated on? Counter name?",
+      "range": {
+        "startLine": 31,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "e44cd6066da6b0f900c18ea5d4cac2a13bee5dd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2fd2186_18c4e53e",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-05T12:20:27Z",
+      "side": 1,
+      "message": "Can you add a couple of comments on these protos about what they represent?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "e44cd6066da6b0f900c18ea5d4cac2a13bee5dd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84cc9fe2_51aa14f2",
+        "filename": "src/trace_processor/metrics/android/android_batt.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-05T12:20:27Z",
+      "side": 1,
+      "message": "Tabs -\u003e spaces throughout this file.",
+      "revId": "e44cd6066da6b0f900c18ea5d4cac2a13bee5dd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
