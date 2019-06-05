@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45e1caee_ed558437",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-05T16:26:57Z",
+      "side": 1,
+      "message": "PERFETTO_UNLIKELY?",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 263,
+        "endChar": 34
+      },
+      "revId": "50d8fe3c722018536cc1b15639ff12a421efeb16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7de37dcb_2ed85f1c",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-05T16:26:57Z",
+      "side": 1,
+      "message": "We should check that the return value !\u003d ++ptr to ensure that this is a valid packet_size. Otherwise, we should return an error.",
+      "range": {
+        "startLine": 265,
+        "startChar": 31,
+        "endLine": 266,
+        "endChar": 50
+      },
+      "revId": "50d8fe3c722018536cc1b15639ff12a421efeb16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06721bf9_3cde08fb",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-05T16:26:57Z",
+      "side": 1,
+      "message": "This should probably be a if; return check instead of a DCHECK. DCHECK won\u0027t stop the memory violation below.",
+      "range": {
+        "startLine": 268,
+        "startChar": 25,
+        "endLine": 269,
+        "endChar": 34
+      },
+      "revId": "50d8fe3c722018536cc1b15639ff12a421efeb16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53167dd3_a8dfff63",
+        "filename": "test/configs/ftrace.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-05T16:26:57Z",
+      "side": 1,
+      "message": "Was this file intentionally changed?",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "50d8fe3c722018536cc1b15639ff12a421efeb16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
