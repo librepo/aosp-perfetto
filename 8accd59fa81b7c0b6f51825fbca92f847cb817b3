@@ -22,6 +22,30 @@
       "revId": "8accd59fa81b7c0b6f51825fbca92f847cb817b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c345261c_7dba04b7",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-05T11:31:11Z",
+      "side": 1,
+      "message": "Dunno, I figured since it\u0027s a column in slices, we should do the same for instants. Would be weird to look into args for it for instants but not for slices.",
+      "parentUuid": "746ccc04_0f624ab5",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 0
+      },
+      "revId": "8accd59fa81b7c0b6f51825fbca92f847cb817b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
