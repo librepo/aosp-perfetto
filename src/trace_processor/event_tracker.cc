@@ -173,6 +173,7 @@ RowId EventTracker::PushCounter(int64_t timestamp,
 }
 
 RowId EventTracker::PushInstant(int64_t timestamp,
+                                StringId category_id,
                                 StringId name_id,
                                 double value,
                                 int64_t ref,
@@ -181,14 +182,15 @@ RowId EventTracker::PushInstant(int64_t timestamp,
   auto* instants = context_->storage->mutable_instants();
   uint32_t idx;
   if (resolve_utid_to_upid) {
-    idx = instants->AddInstantEvent(timestamp, name_id, value, 0,
+    idx = instants->AddInstantEvent(timestamp, category_id, name_id, value, 0,
                                     RefType::kRefUpid);
     PendingUpidResolutionInstant pending;
     pending.row = idx;
     pending.utid = static_cast<UniqueTid>(ref);
     pending_upid_resolution_instant_.emplace_back(pending);
   } else {
-    idx = instants->AddInstantEvent(timestamp, name_id, value, ref, ref_type);
+    idx = instants->AddInstantEvent(timestamp, category_id, name_id, value, ref,
+                                    ref_type);
   }
   return TraceStorage::CreateRowId(TableId::kInstants,
                                    static_cast<uint32_t>(idx));

@@ -553,7 +553,8 @@ void ProtoTraceParser::ParseSignalDeliver(int64_t ts,
                                           ConstBytes blob) {
   protos::pbzero::SignalDeliverFtraceEvent::Decoder sig(blob.data, blob.size);
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  context_->event_tracker->PushInstant(ts, signal_deliver_id_, sig.sig(), utid,
+  context_->event_tracker->PushInstant(ts, /*category_id=*/0,
+                                       signal_deliver_id_, sig.sig(), utid,
                                        RefType::kRefUtid);
 }
 
@@ -564,7 +565,8 @@ void ProtoTraceParser::ParseSignalGenerate(int64_t ts, ConstBytes blob) {
 
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(
       static_cast<uint32_t>(sig.pid()));
-  context_->event_tracker->PushInstant(ts, signal_generate_id_, sig.sig(), utid,
+  context_->event_tracker->PushInstant(ts, /*category_id=*/0,
+                                       signal_generate_id_, sig.sig(), utid,
                                        RefType::kRefUtid);
 }
 
@@ -576,7 +578,8 @@ void ProtoTraceParser::ParseLowmemoryKill(int64_t ts, ConstBytes blob) {
   // Store the pid of the event that is lmk-ed.
   auto pid = static_cast<uint32_t>(lmk.pid());
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  auto row_id = context_->event_tracker->PushInstant(ts, lmk_id_, 0, utid,
+  auto row_id = context_->event_tracker->PushInstant(ts, /*category_id=*/0,
+                                                     lmk_id_, /*value=*/0, utid,
                                                      RefType::kRefUtid, true);
 
   // Store the comm as an arg.
@@ -693,8 +696,9 @@ void ProtoTraceParser::ParseSchedWakeup(int64_t ts, ConstBytes blob) {
   uint32_t wakee_pid = static_cast<uint32_t>(sw.pid());
   StringId name_id = context_->storage->InternString(sw.comm());
   auto utid = context_->process_tracker->UpdateThreadName(wakee_pid, name_id);
-  context_->event_tracker->PushInstant(ts, sched_wakeup_name_id_, 0 /* value */,
-                                       utid, RefType::kRefUtid);
+  context_->event_tracker->PushInstant(ts, /*category_id=*/0,
+                                       sched_wakeup_name_id_, /*value=*/0, utid,
+                                       RefType::kRefUtid);
 }
 
 void ProtoTraceParser::ParseTaskNewTask(int64_t ts,
@@ -767,7 +771,8 @@ void ProtoTraceParser::ParsePrint(uint32_t,
         if (killed_pid != 0) {
           UniquePid killed_upid =
               context_->process_tracker->GetOrCreateProcess(killed_pid);
-          context_->event_tracker->PushInstant(ts, lmk_id_, 0, killed_upid,
+          context_->event_tracker->PushInstant(ts, /*category_id=*/0, lmk_id_,
+                                               /*value=*/0, killed_upid,
                                                RefType::kRefUpid);
         }
         // TODO(lalitm): we should not add LMK events to the counters table
@@ -1444,8 +1449,8 @@ void ProtoTraceParser::ParseTrackEvent(
     }
   }
 
-  // TODO(eseckler): Handle thread timestamp/duration, debug annotations, task
-  // souce locations, legacy event attributes, ...
+  // TODO(eseckler): Handle thread timestamp/duration, legacy event attributes,
+  // async events, ...
 
   auto args_callback = [this, &event, &sequence_state](
                            ArgsTracker* args_tracker, RowId row) {
@@ -1476,6 +1481,13 @@ void ProtoTraceParser::ParseTrackEvent(
         return;
       slice_tracker->Scoped(ts, utid, category_id, name_id, duration_ns,
                             args_callback);
+      break;
+    }
+    case 'I': {  // TRACE_EVENT_PHASE_INSTANT.
+      RowId row_id = context_->event_tracker->PushInstant(
+          ts, category_id, name_id, /*value=*/0, utid, RefType::kRefUtid);
+      ArgsTracker args_tracker(context_);
+      args_callback(&args_tracker, row_id);
       break;
     }
     case 'M': {  // TRACE_EVENT_PHASE_METADATA (process and thread names).

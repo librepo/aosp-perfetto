@@ -35,6 +35,8 @@ StorageSchema InstantsTable::CreateStorageSchema() {
   return StorageSchema::Builder()
       .AddGenericNumericColumn("id", RowIdAccessor(TableId::kInstants))
       .AddOrderedNumericColumn("ts", &instants.timestamps())
+      .AddStringColumn("category", &instants.category_ids(),
+                       &storage_->string_pool())
       .AddStringColumn("name", &instants.name_ids(), &storage_->string_pool())
       .AddNumericColumn("value", &instants.values())
       .AddNumericColumn("ref", &instants.refs())
@@ -53,10 +55,12 @@ int InstantsTable::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
 
   // Only the string columns are handled by SQLite
   info->order_by_consumed = true;
+  size_t category_index = schema().ColumnIndexFromName("category");
   size_t name_index = schema().ColumnIndexFromName("name");
   size_t ref_type_index = schema().ColumnIndexFromName("ref_type");
   for (size_t i = 0; i < qc.constraints().size(); i++) {
     info->omit[i] =
+        qc.constraints()[i].iColumn != static_cast<int>(category_index) &&
         qc.constraints()[i].iColumn != static_cast<int>(name_index) &&
         qc.constraints()[i].iColumn != static_cast<int>(ref_type_index);
   }

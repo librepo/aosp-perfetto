@@ -463,11 +463,13 @@ class TraceStorage {
   class Instants {
    public:
     inline uint32_t AddInstantEvent(int64_t timestamp,
+                                    StringId category_id,
                                     StringId name_id,
                                     double value,
                                     int64_t ref,
                                     RefType type) {
       timestamps_.emplace_back(timestamp);
+      category_ids_.emplace_back(category_id);
       name_ids_.emplace_back(name_id);
       values_.emplace_back(value);
       refs_.emplace_back(ref);
@@ -484,6 +486,8 @@ class TraceStorage {
 
     const std::deque<int64_t>& timestamps() const { return timestamps_; }
 
+    const std::deque<StringId>& category_ids() const { return category_ids_; }
+
     const std::deque<StringId>& name_ids() const { return name_ids_; }
 
     const std::deque<double>& values() const { return values_; }
@@ -496,6 +500,7 @@ class TraceStorage {
 
    private:
     std::deque<int64_t> timestamps_;
+    std::deque<StringId> category_ids_;
     std::deque<StringId> name_ids_;
     std::deque<double> values_;
     std::deque<int64_t> refs_;

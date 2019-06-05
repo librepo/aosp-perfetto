@@ -195,9 +195,9 @@ util::Status SystraceTraceParser::ParseSingleSystraceEvent(
     StringId name_id = context_->storage->InternString(base::StringView(comm));
     auto wakee_utid =
         context_->process_tracker->UpdateThreadName(wakee_pid, name_id);
-    context_->event_tracker->PushInstant(ts, sched_wakeup_name_id_,
-                                         0 /* value */, wakee_utid,
-                                         RefType::kRefUtid);
+    context_->event_tracker->PushInstant(
+        ts, /*category_id=*/0, sched_wakeup_name_id_,
+        /*value=*/0, wakee_utid, RefType::kRefUtid);
   } else if (fn == "cpu_idle") {
     auto new_state = static_cast<double>(std::stol(args["state"]));
     uint32_t event_cpu = static_cast<uint32_t>(std::stoi(args["cpu_id"]));

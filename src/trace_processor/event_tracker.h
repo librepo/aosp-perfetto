@@ -59,6 +59,7 @@ class EventTracker {
 
   // This method is called when a instant event is seen in the trace.
   virtual RowId PushInstant(int64_t timestamp,
+                            StringId category_id,
                             StringId name_id,
                             double value,
                             int64_t ref,
