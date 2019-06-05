@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44e32edf_6b05b7c0",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1509131
+      },
+      "writtenOn": "2019-06-05T17:02:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c98a8b3d_112a3910",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "634fa5646df6347fb88a2937faa243500d09c85b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c8925c4_e6151379",
         "filename": "src/trace_processor/metrics/BUILD.gn",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "634fa5646df6347fb88a2937faa243500d09c85b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b37b9cd_1e8bbbbb",
+        "filename": "src/trace_processor/metrics/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1509131
+      },
+      "writtenOn": "2019-06-05T17:02:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c8925c4_e6151379",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "634fa5646df6347fb88a2937faa243500d09c85b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
