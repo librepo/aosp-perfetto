@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9523dc36_aac6c5da",
+        "filename": "protos/perfetto/config/gpu/gpu_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-05T23:17:07Z",
+      "side": 1,
+      "message": "Renamed to GpuCounterConfig.\n\n@primiano At the moment the GpuSlicesConfig is empty.  Should I still create an empty config? Or just leave it until we have something in the config?",
+      "parentUuid": "bc08b2d2_21799828",
+      "revId": "cf29a5c89fe5156a2921bdb352987b20e6d6136b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "114e3c94_bf461e28",
         "filename": "protos/perfetto/trace/gpu/gpu_stats.proto",
         "patchSetId": 2
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "ec3fed19_ca2850f2",
+        "filename": "protos/perfetto/trace/gpu/gpu_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-05T23:17:07Z",
+      "side": 1,
+      "message": "Renamed to GpuCounterEvent",
+      "parentUuid": "b5e5980e_1305af39",
+      "revId": "cf29a5c89fe5156a2921bdb352987b20e6d6136b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "560dea87_49046c3a",
         "filename": "protos/perfetto/trace/gpu/gpu_stats.proto",
         "patchSetId": 2
@@ -104,6 +140,24 @@
       "revId": "cf29a5c89fe5156a2921bdb352987b20e6d6136b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd2652cf_8f12cda4",
+        "filename": "protos/perfetto/trace/gpu/gpu_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-05T23:17:07Z",
+      "side": 1,
+      "message": "I have split counter and render stages event into different packet.  It seems like it will make more sense as different data sources.",
+      "parentUuid": "6da858c3_66b42e95",
+      "revId": "cf29a5c89fe5156a2921bdb352987b20e6d6136b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
