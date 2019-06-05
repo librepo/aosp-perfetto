@@ -34,6 +34,24 @@
       "revId": "70c9e70a7ac5c1f22e35c2bbbee4a2576fb40c8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "faed2516_a4a82ce3",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-05T12:23:21Z",
+      "side": 1,
+      "message": "To get this file here\u0027 you\u0027ll want to add the proto file to gen_merged_protos. Even if it doesn\u0027t prevent interpretation by ftrace, it\u0027s still correct to do this.",
+      "parentUuid": "a7f402ed_4728902c",
+      "revId": "70c9e70a7ac5c1f22e35c2bbbee4a2576fb40c8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
