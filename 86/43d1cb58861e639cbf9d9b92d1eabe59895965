@@ -1,0 +1,9 @@
+Code-Review+2: Lalit Maganti <lalitm@google.com>
+Verified+1: Mikhail Khokhlov <khokhlov@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Mikhail Khokhlov <khokhlov@google.com>
+Submitted-at: Wed, 05 Jun 2019 14:21:11 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/976309
+Project: platform/external/perfetto
+Branch: refs/heads/master
