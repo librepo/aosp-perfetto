@@ -168,13 +168,15 @@ config("public_config") {
   }
 }
 
-# For now JsonCpp is supported only in standalone builds outside of Android or
-# Chromium.
 group("jsoncpp_deps") {
-  if (perfetto_build_standalone) {
+  if (perfetto_build_standalone || perfetto_build_with_android) {
     public_configs = [ "//buildtools:jsoncpp_config" ]
     public_deps = [
       "//buildtools:jsoncpp",
+    ]
+  } else {
+    public_deps = [
+      "//third_party/jsoncpp:jsoncpp",
     ]
   }
 }
