@@ -61,6 +61,8 @@ source_set("lib") {
     "counter_values_table.h",
     "event_tracker.cc",
     "event_tracker.h",
+    "export_json.cc",
+    "export_json.h",
     "filtered_row_index.cc",
     "filtered_row_index.h",
     "ftrace_descriptors.cc",
@@ -87,6 +89,12 @@ source_set("lib") {
     "heap_profile_tracker.h",
     "instants_table.cc",
     "instants_table.h",
+    "json_trace_parser.cc",
+    "json_trace_parser.h",
+    "json_trace_tokenizer.cc",
+    "json_trace_tokenizer.h",
+    "json_trace_utils.cc",
+    "json_trace_utils.h",
     "metadata.h",
     "metadata_table.cc",
     "metadata_table.h",
@@ -166,6 +174,7 @@ source_set("lib") {
   deps = [
     ":sqlite",
     "../../gn:default_deps",
+    "../../gn:jsoncpp_deps",
     "../../include/perfetto/ext/traced:sys_stats_counters",
     "../../protos/perfetto/common:zero",
     "../../protos/perfetto/config:zero",
@@ -188,19 +197,6 @@ source_set("lib") {
   public_deps = [
     "../../include/perfetto/trace_processor",
   ]
-  if (perfetto_build_standalone) {
-    sources += [
-      "export_json.cc",
-      "export_json.h",
-      "json_trace_parser.cc",
-      "json_trace_parser.h",
-      "json_trace_tokenizer.cc",
-      "json_trace_tokenizer.h",
-      "json_trace_utils.cc",
-      "json_trace_utils.h",
-    ]
-    deps += [ "../../gn:jsoncpp_deps" ]
-  }
 }
 
 if (current_toolchain == host_toolchain) {
@@ -254,9 +250,12 @@ source_set("unittests") {
     "args_table_unittest.cc",
     "clock_tracker_unittest.cc",
     "event_tracker_unittest.cc",
+    "export_json_unittest.cc",
     "filtered_row_index_unittest.cc",
     "ftrace_utils_unittest.cc",
     "heap_profile_tracker_unittest.cc",
+    "json_trace_tokenizer_unittest.cc",
+    "json_trace_utils_unittest.cc",
     "metadata_table_unittest.cc",
     "null_term_string_view_unittest.cc",
     "process_table_unittest.cc",
@@ -279,6 +278,7 @@ source_set("unittests") {
     ":sqlite",
     "../../gn:default_deps",
     "../../gn:gtest_deps",
+    "../../gn:jsoncpp_deps",
     "../../protos/perfetto/common:zero",
     "../../protos/perfetto/trace:zero",
     "../../protos/perfetto/trace/chrome:zero",
@@ -290,14 +290,6 @@ source_set("unittests") {
     "../base",
     "../protozero",
   ]
-  if (perfetto_build_standalone) {
-    sources += [
-      "export_json_unittest.cc",
-      "json_trace_tokenizer_unittest.cc",
-      "json_trace_utils_unittest.cc",
-    ]
-    deps += [ "../../gn:jsoncpp_deps" ]
-  }
 }
 
 # Indirection target to allow modifying the path to the SQLite header.
@@ -320,14 +312,12 @@ source_set("integrationtests") {
     ":sqlite",
     "../../gn:default_deps",
     "../../gn:gtest_deps",
+    "../../gn:jsoncpp_deps",
     "../../protos/perfetto/trace:lite",
     "../../protos/perfetto/trace_processor:lite",
     "../base",
     "../base:test_support",
   ]
-  if (perfetto_build_standalone) {
-    deps += [ "../../gn:jsoncpp_deps" ]
-  }
 }
 
 perfetto_fuzzer_test("trace_processor_fuzzer") {
