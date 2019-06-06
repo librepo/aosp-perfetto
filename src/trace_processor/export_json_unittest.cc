@@ -51,7 +51,7 @@ TEST(ExportJsonTest, EmptyStorage) {
   Json::Value result;
 
   EXPECT_TRUE(reader.parse(ReadFile(output), result));
-  EXPECT_EQ(result["traceEvents"].size(), 0);
+  EXPECT_EQ(result["traceEvents"].size(), 0u);
 }
 
 TEST(ExportJsonTest, StorageWithOneSlice) {
@@ -77,7 +77,7 @@ TEST(ExportJsonTest, StorageWithOneSlice) {
   Json::Reader reader;
   Json::Value result;
   EXPECT_TRUE(reader.parse(ReadFile(output), result));
-  EXPECT_EQ(result["traceEvents"].size(), 1);
+  EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
   EXPECT_EQ(event["ph"].asString(), "X");
