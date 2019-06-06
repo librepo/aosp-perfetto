@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5be58d15_0a581cd3",
+        "filename": "src/trace_processor/systrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-06T13:43:43Z",
+      "side": 1,
+      "message": "nit: you could inline this into the switch",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 50
+      },
+      "revId": "e878847687e97432f34551a38f911486295211bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
