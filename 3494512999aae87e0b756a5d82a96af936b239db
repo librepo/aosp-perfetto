@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5077e18e_b82503a6",
+        "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-06T08:50:50Z",
+      "side": 1,
+      "message": "nit: TRIGGER_UNSPECIFIED, to be consistent with other enums in the TracePacket messages.",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "3494512999aae87e0b756a5d82a96af936b239db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa6cf65b_2d94d250",
+        "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-06T08:50:50Z",
+      "side": 1,
+      "message": "what other fields do you expect in this message? do we need EventType to be a nested enum/field, or could we just have an \"enum NamedRule { .. }\" in TriggerRule?\n\nFWIW, we could probably even replace the enum with a \"rule_name\" string here, since the name is guaranteed not to contain PII.",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "3494512999aae87e0b756a5d82a96af936b239db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e29deeb_d0c189f9",
+        "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-06T08:50:50Z",
+      "side": 1,
+      "message": "nit: UNSPECIFIED (add a prefix if you end up moving it up into TriggerRule).",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "3494512999aae87e0b756a5d82a96af936b239db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
