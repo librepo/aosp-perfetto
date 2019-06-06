@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e21ec5c8_54003278",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-06T10:03:02Z",
+      "side": 1,
+      "message": "just reordering these",
+      "revId": "410d95d7912cb7b9e811f9fc8b49b58180162eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
