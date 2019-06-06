@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa2544b3_c8b74296",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1489981
+      },
+      "writtenOn": "2019-06-06T21:00:15Z",
+      "side": 1,
+      "message": "What is the unit of the frequency/powerstate? Can this be called out/standardized?",
+      "revId": "20128dc960dc752fa8ec30fbb7dfff527a658997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
