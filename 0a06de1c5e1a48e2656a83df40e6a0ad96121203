@@ -16,6 +16,24 @@
       "revId": "0a06de1c5e1a48e2656a83df40e6a0ad96121203",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd824c5_c4387ee1",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-06T10:23:41Z",
+      "side": 1,
+      "message": "why specifically here? I mean all this file is an indirection file.",
+      "parentUuid": "1202c2b5_d932657e",
+      "revId": "0a06de1c5e1a48e2656a83df40e6a0ad96121203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
