@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "28964389_fe604cfb",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-06T19:03:41Z",
+      "side": 1,
+      "message": "My mistake, sorry. Only primitive types can be stored packed.\n\nI made function_names, frames and callstacks small IDs. I do not expect there to be too many mappings.",
+      "parentUuid": "00451b9f_d3644ec8",
+      "revId": "4011caabce02941cce853d50c8cf2f222b2137e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6b1c85a_fc5b5860",
         "filename": "protos/perfetto/trace/profiling/profile_common.proto",
         "patchSetId": 2
