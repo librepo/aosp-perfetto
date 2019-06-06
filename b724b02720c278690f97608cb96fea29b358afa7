@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e7894747_541aae42",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-06T14:40:36Z",
+      "side": 1,
+      "message": "I could geneerate a meminfo_counters_size() but that would mean wasting time decoding and counting them only to find out that they are zero.\nThe 0, \u003e0 test is way cheaper due to the way thee TypedProtoDecoder works.",
+      "parentUuid": "8dfc3550_cf513985",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "b724b02720c278690f97608cb96fea29b358afa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b459e37c_20a93f59",
         "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "b724b02720c278690f97608cb96fea29b358afa7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b599ae_e147629c",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-06T14:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b459e37c_20a93f59",
+      "range": {
+        "startLine": 131,
+        "startChar": 27,
+        "endLine": 131,
+        "endChar": 48
+      },
+      "revId": "b724b02720c278690f97608cb96fea29b358afa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
