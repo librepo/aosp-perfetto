@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9c60a4c_164657a5",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-06-06T13:51:50Z",
+      "side": 1,
+      "message": "IIUC the multimap is for the cases where we don\u0027t do process \u0026 thread tracking so we have no good view of the lifetimes of the threads?\n\nIf so is the order here wrong? If we find a thread without an associated upid we use it, but perhaps we should go through the ones with known upids first?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 5
+      },
+      "revId": "b5bd2330b37e579d20812d4a9186de87900f31a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
