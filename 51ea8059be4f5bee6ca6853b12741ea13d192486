@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e90c0ad9_03cbdc8a",
+        "filename": "protos/perfetto/config/gpu/gpu_counter_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-06T23:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db117f08_60b0a8c4",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f5c5903_76090041",
         "filename": "protos/perfetto/trace/gpu/BUILD.gn",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bec3576e_a918e288",
+        "filename": "protos/perfetto/trace/gpu/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-06T23:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f5c5903_76090041",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77704a89_0580c207",
         "filename": "protos/perfetto/trace/gpu/gpu_counter_event.proto",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2019-06-06T08:41:51Z",
       "side": 1,
       "message": "Does this need some kind of GPU-side timestamp, or do we just use the host time for these?",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa368c4_e888dfdf",
+        "filename": "protos/perfetto/trace/gpu/gpu_counter_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-06T23:30:58Z",
+      "side": 1,
+      "message": "Yes, this should use GPU side timestamp.\nIf I am not mistaken, perfetto plan to implement something like this:\n  packet-\u003eset_timestamp(gpu_ts);\n  packet-\u003eset_timestamp_clock_domain(GPU_CLOCK);\n\nSo we don\u0027t need another field for gpu-side timestamp, is that right?",
+      "parentUuid": "77704a89_0580c207",
       "range": {
         "startLine": 22,
         "startChar": 8,
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "37afb633_ccf3ed06",
+        "filename": "protos/perfetto/trace/gpu/gpu_counter_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-06T23:30:58Z",
+      "side": 1,
+      "message": "Yes, this should to be in the data_source_descriptor, but as Sami said, it also needs to be part of the trace.  Or did Perfetto plan some other way to automatically add the descriptor to the trace?",
+      "parentUuid": "3a6f4e32_5e101cfb",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3012dd44_ea7867e9",
         "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
         "patchSetId": 4
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "38503fb8_bea77fda",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-06T23:30:58Z",
+      "side": 1,
+      "message": "Fixed.  Did not mean to define this message.",
+      "parentUuid": "3012dd44_ea7867e9",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2413993_c6eadeeb",
         "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
         "patchSetId": 4
@@ -152,6 +272,30 @@
       "writtenOn": "2019-06-06T08:01:46Z",
       "side": 1,
       "message": "add a comment specifying the resolution (or add a _ns/_ms suffix, either work)",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c10b849_6e1801fb",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-06T23:30:58Z",
+      "side": 1,
+      "message": "This is meant to be GPU clock.\nActually, should I just remove this as perfetto plan to support clock domain at some point?",
+      "parentUuid": "f2413993_c6eadeeb",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -187,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "65a5ef05_1b28ca05",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-06T23:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a70ecb_185ee4dc",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d73e7cb_4a29844a",
         "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
         "patchSetId": 4
@@ -198,6 +366,30 @@
       "writtenOn": "2019-06-06T08:41:51Z",
       "side": 1,
       "message": "Could this be an enum too or are these just arbitrary numbers?",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9d04c76_3a490459",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-06T23:30:58Z",
+      "side": 1,
+      "message": "Was missing the specs.\nIt can\u0027t be an enum as we don\u0027t want to restrict what vendor can modify.",
+      "parentUuid": "8d73e7cb_4a29844a",
       "range": {
         "startLine": 36,
         "startChar": 20,
@@ -257,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "6cda6b06_7903b4ab",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-06T23:30:58Z",
+      "side": 1,
+      "message": "I changed it to an ID for now, but will have to confirm with vendors to see if this works or if they want to use a string.",
+      "parentUuid": "0335104f_cfed702d",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e82c616_135c1bc7",
         "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
         "patchSetId": 4
@@ -268,6 +484,30 @@
       "writtenOn": "2019-06-06T08:41:51Z",
       "side": 1,
       "message": "Do we need a process id field or something here? I\u0027m just wondering if we can always link this data up to the client application if this data is coming from a separate producer process.",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 27
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7129e7a_3db6deef",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-06T23:30:58Z",
+      "side": 1,
+      "message": "Context should be tied to a process.  Added a specification field to describe this relationship.",
+      "parentUuid": "0e82c616_135c1bc7",
       "range": {
         "startLine": 42,
         "startChar": 20,
