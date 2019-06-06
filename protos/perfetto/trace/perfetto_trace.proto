@@ -2550,6 +2550,9 @@ message InternedData {
   repeated DebugAnnotationName debug_annotation_names = 3;
   repeated SourceLocation source_locations = 4;
   // Note: field IDs up to 15 should be used for frequent data only.
+  repeated Mapping mappings = 16;
+  repeated Frame frames = 17;
+  repeated Callstack callstacks = 18;
 }
 
 // End of protos/perfetto/trace/interned_data/interned_data.proto

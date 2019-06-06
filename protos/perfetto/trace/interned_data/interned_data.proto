@@ -21,6 +21,8 @@ import "perfetto/trace/track_event/debug_annotation.proto";
 import "perfetto/trace/track_event/task_execution.proto";
 import "perfetto/trace/track_event/track_event.proto";
 
+import "perfetto/trace/profiling/profile_common.proto";
+
 package perfetto.protos;
 
 // ------------------------------ DATA INTERNING: ------------------------------
@@ -63,4 +65,7 @@ message InternedData {
   repeated DebugAnnotationName debug_annotation_names = 3;
   repeated SourceLocation source_locations = 4;
   // Note: field IDs up to 15 should be used for frequent data only.
+  repeated Mapping mappings = 16;
+  repeated Frame frames = 17;
+  repeated Callstack callstacks = 18;
 }
