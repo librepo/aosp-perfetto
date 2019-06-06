@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2e1567e_530cfa5a",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-06T13:18:29Z",
+      "side": 0,
+      "message": "Why remove this?",
+      "range": {
+        "startLine": 1475,
+        "startChar": 59,
+        "endLine": 1477,
+        "endChar": 15
+      },
+      "revId": "220d8a82addbff9088c84d76e27c5f7af2cd4e3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
