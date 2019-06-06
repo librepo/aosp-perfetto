@@ -1426,8 +1426,19 @@ void TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
   base::TimeMillis now = base::GetWallTimeMs();
   if (now >= tracing_session->last_snapshot_time + kSnapshotsInterval) {
     tracing_session->last_snapshot_time = now;
+    if (tracing_session->write_into_file) {
+      // We need to emit the stats as part of the preamble because we may not be
+      // able to emit them later if we reach the file's max size.
+      SnapshotStats(tracing_session, &packets);
+    } else {
+      // Don't emit the stats immediately, but instead wait until no more trace
+      // data is available to read. That way, any problems that occur while
+      // reading from the buffers are reflected in the emitted stats. This is
+      // particularly important for use cases where ReadBuffers is only ever
+      // called after the tracing session is stopped.
+      tracing_session->should_emit_stats = true;
+    }
     SnapshotSyncMarker(&packets);
-    SnapshotStats(tracing_session, &packets);
 
     if (!tracing_session->config.builtin_data_sources()
              .disable_clock_snapshotting()) {
@@ -1530,6 +1541,20 @@ void TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
     }  // for(packets...)
   }    // for(buffers...)
 
+  const bool has_more = did_hit_threshold;
+  if (!has_more && tracing_session->should_emit_stats) {
+    size_t num_packets = SnapshotStats(tracing_session, &packets);
+    tracing_session->should_emit_stats = false;
+
+    // Add sizes of packets emitted by SnapshotStats.
+    size_t total_num_packets = packets.size();
+    PERFETTO_DCHECK(num_packets <= total_num_packets);
+    for (size_t i = 1; i <= num_packets; ++i) {
+      packets_bytes += packets[total_num_packets - i].size();
+      total_slices += packets[total_num_packets - i].slices().size();
+    }
+  }
+
   // If the caller asked us to write into a file by setting
   // |write_into_file| == true in the trace config, drain the packets read
   // (if any) into the given file descriptor.
@@ -1614,7 +1639,6 @@ void TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
     return;
   }  // if (tracing_session->write_into_file)
 
-  const bool has_more = did_hit_threshold;
   if (has_more) {
     auto weak_consumer = consumer->GetWeakPtr();
     auto weak_this = weak_ptr_factory_.GetWeakPtr();
@@ -2164,8 +2188,8 @@ void TracingServiceImpl::SnapshotClocks(std::vector<TracePacket>* packets,
   packets->back().AddSlice(std::move(slice));
 }
 
-void TracingServiceImpl::SnapshotStats(TracingSession* tracing_session,
-                                       std::vector<TracePacket>* packets) {
+size_t TracingServiceImpl::SnapshotStats(TracingSession* tracing_session,
+                                         std::vector<TracePacket>* packets) {
   protos::TrustedPacket packet;
   packet.set_trusted_uid(static_cast<int32_t>(uid_));
   packet.set_trusted_packet_sequence_id(kServicePacketSequenceID);
@@ -2176,6 +2200,9 @@ void TracingServiceImpl::SnapshotStats(TracingSession* tracing_session,
   PERFETTO_CHECK(packet.SerializeWithCachedSizesToArray(slice.own_data()));
   packets->emplace_back();
   packets->back().AddSlice(std::move(slice));
+
+  // Returns number of packets emitted.
+  return 1;
 }
 
 TraceStats TracingServiceImpl::GetTraceStats(TracingSession* tracing_session) {
