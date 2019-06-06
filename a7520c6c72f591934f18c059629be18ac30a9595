@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31f09d42_4bf3900a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-06T11:31:24Z",
+      "side": 1,
+      "message": "i honestly woudln\u0027t bother with this and keep the code simpler. This function is already complicated enough. In a long trace we\u0027ll periodically dump the stats, so if we happen to lose data in the very last 10s because of the file limit isn\u0027t a huge deal.\n(I honestly think the right thing to do there is to make the file sise limit less strict and finish the current batch, but that\u0027s not too important right now)",
+      "range": {
+        "startLine": 1429,
+        "startChar": 4,
+        "endLine": 1433,
+        "endChar": 12
+      },
+      "revId": "a7520c6c72f591934f18c059629be18ac30a9595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c45eb970_fb770027",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-06T11:31:24Z",
+      "side": 1,
+      "message": "isn\u0027t this going to push them in the opposite order?\nimho this is more readable if:\n- SnapshotStats just returns void\n- You cache the prev_packets_size \u003dpackets.size() before calling SnapshotStats\n- Here you do: for i(i \u003d prev_packets_size; i \u003c packets.size()...",
+      "range": {
+        "startLine": 1552,
+        "startChar": 0,
+        "endLine": 1555,
+        "endChar": 5
+      },
+      "revId": "a7520c6c72f591934f18c059629be18ac30a9595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
