@@ -22,6 +22,30 @@
       "revId": "b5bd2330b37e579d20812d4a9186de87900f31a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a806ccc_b3969034",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-06T13:55:48Z",
+      "side": 1,
+      "message": "Yeah I agree this logic is quite wrong. It\u0027s actually quite tricky to fix IMO - we\u0027d need to sit down and work this out but I wouldn\u0027t let that affect this CL.",
+      "parentUuid": "f9c60a4c_164657a5",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 5
+      },
+      "revId": "b5bd2330b37e579d20812d4a9186de87900f31a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
