@@ -34,6 +34,24 @@
       "revId": "0a06de1c5e1a48e2656a83df40e6a0ad96121203",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34353fc2_d13a2224",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-06T10:26:26Z",
+      "side": 1,
+      "message": "Oh, because this is the start of the //buildtool target redirects. But anywhere is fine.",
+      "parentUuid": "4dd824c5_c4387ee1",
+      "revId": "0a06de1c5e1a48e2656a83df40e6a0ad96121203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
