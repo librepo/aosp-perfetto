@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d2174cc4_4c8101c7",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-06T18:49:42Z",
+      "side": 1,
+      "message": "Added comments to explain the fields.",
+      "parentUuid": "7ffc98fb_3f2e3872",
+      "revId": "4011caabce02941cce853d50c8cf2f222b2137e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d133995f_5e76dd73",
         "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "4011caabce02941cce853d50c8cf2f222b2137e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c404e4a8_fe3331ca",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-06T18:49:42Z",
+      "side": 1,
+      "message": "But won\u0027t we dump many of them in a single of these packets, potentially? At least that is what I will do for heapprofd.",
+      "parentUuid": "d133995f_5e76dd73",
+      "revId": "4011caabce02941cce853d50c8cf2f222b2137e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "eee4322e_6aba5134",
+        "filename": "protos/perfetto/trace/profiling/profile_common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-06T18:49:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6b1c85a_fc5b5860",
+      "revId": "4011caabce02941cce853d50c8cf2f222b2137e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63e2fb5b_7e8d02cd",
         "filename": "protos/perfetto/trace/profiling/profile_common.proto",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "4011caabce02941cce853d50c8cf2f222b2137e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f6bde50_a8290226",
+        "filename": "protos/perfetto/trace/profiling/profile_common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-06T18:49:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e2fb5b_7e8d02cd",
+      "revId": "4011caabce02941cce853d50c8cf2f222b2137e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
