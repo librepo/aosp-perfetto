@@ -2550,6 +2550,12 @@ message InternedData {
   repeated DebugAnnotationName debug_annotation_names = 3;
   repeated SourceLocation source_locations = 4;
   // Note: field IDs up to 15 should be used for frequent data only.
+  repeated InternedString build_ids = 16;
+  repeated InternedString mapping_paths = 17;
+  repeated InternedString function_names = 18;
+  repeated Mapping mappings = 19;
+  repeated Frame frames = 20;
+  repeated Callstack callstacks = 21;
 }
 
 // End of protos/perfetto/trace/interned_data/interned_data.proto
@@ -2634,6 +2640,11 @@ message PowerRails {
 
 // Begin of protos/perfetto/trace/profiling/profile_common.proto
 
+message InternedString {
+  optional uint64 id = 1;
+  optional bytes str = 2;
+}
+
 message Mapping {
   optional uint64 id = 1;        // Interning key.
   optional uint64 build_id = 2;  // Interning key.
@@ -2665,11 +2676,6 @@ message Callstack {
 
 message ProfilePacket {
   repeated InternedString strings = 1;
-  message InternedString {
-    optional uint64 id = 1;
-    optional bytes str = 2;
-  }
-
   repeated Mapping mappings = 4;
   repeated Frame frames = 2;
   repeated Callstack callstacks = 3;

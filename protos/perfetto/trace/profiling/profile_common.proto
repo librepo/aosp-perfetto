@@ -19,6 +19,11 @@ option optimize_for = LITE_RUNTIME;
 
 package perfetto.protos;
 
+message InternedString {
+  optional uint64 id = 1;
+  optional bytes str = 2;
+}
+
 message Mapping {
   optional uint64 id = 1;        // Interning key.
   optional uint64 build_id = 2;  // Interning key.

@@ -63,6 +63,7 @@ std::string GetTemp() {
 
 using ::perfetto::protos::Callstack;
 using ::perfetto::protos::Frame;
+using ::perfetto::protos::InternedString;
 using ::perfetto::protos::Mapping;
 using ::perfetto::protos::ProfilePacket;
 
@@ -100,8 +101,7 @@ void DumpProfilePacket(std::vector<ProfilePacket>& packet_fragments,
   // A profile packet can be split into multiple fragments. We need to iterate
   // over all of them to reconstruct the original packet.
   for (const ProfilePacket& packet : packet_fragments) {
-    for (const ProfilePacket::InternedString& interned_string :
-         packet.strings())
+    for (const InternedString& interned_string : packet.strings())
       string_lookup.emplace(interned_string.id(), interned_string.str());
   }
 
