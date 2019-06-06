@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1e8de595_1245e231",
+        "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-06-06T18:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5077e18e_b82503a6",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "3494512999aae87e0b756a5d82a96af936b239db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa6cf65b_2d94d250",
         "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ddce542e_7044cf1d",
+        "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-06-06T18:20:52Z",
+      "side": 1,
+      "message": "I guess we will have more fields here in future, like trigger chance, or maybe some kind of combination of triggers, which i still haven\u0027t thought about. But it is cleaner to have one field per type rather than just in one struct. Did not make it oneof again, since I would want to have combination of trigger in future.\n\nI can\u0027t replace it with string because I need to upload this field and enums are better (also already privacy approved).",
+      "parentUuid": "aa6cf65b_2d94d250",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "3494512999aae87e0b756a5d82a96af936b239db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e29deeb_d0c189f9",
         "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "3494512999aae87e0b756a5d82a96af936b239db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0486d10c_74a042fb",
+        "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-06-06T18:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e29deeb_d0c189f9",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "3494512999aae87e0b756a5d82a96af936b239db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
