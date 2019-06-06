@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "72351a8b_905ab0cb",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-06T14:43:47Z",
+      "side": 1,
+      "message": "I was thinking more of a different method name, \"has_foo\" makes it look too much like an optional field. Agreed that we don\u0027t want to decode for the size.",
+      "parentUuid": "e7894747_541aae42",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "b724b02720c278690f97608cb96fea29b358afa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b459e37c_20a93f59",
         "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
         "patchSetId": 4
