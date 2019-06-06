@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "054a9132_6a930e49",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-06T13:56:22Z",
+      "side": 1,
+      "message": "Done. Updated the test accordingly.",
+      "parentUuid": "31f09d42_4bf3900a",
+      "range": {
+        "startLine": 1429,
+        "startChar": 4,
+        "endLine": 1433,
+        "endChar": 12
+      },
+      "revId": "a7520c6c72f591934f18c059629be18ac30a9595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c45eb970_fb770027",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "a7520c6c72f591934f18c059629be18ac30a9595",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfe95809_25bbde35",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-06T13:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c45eb970_fb770027",
+      "range": {
+        "startLine": 1552,
+        "startChar": 0,
+        "endLine": 1555,
+        "endChar": 5
+      },
+      "revId": "a7520c6c72f591934f18c059629be18ac30a9595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
