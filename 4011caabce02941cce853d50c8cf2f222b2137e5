@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6b1c85a_fc5b5860",
+        "filename": "protos/perfetto/trace/profiling/profile_common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-06-06T17:07:22Z",
+      "side": 1,
+      "message": "Maybe this should just be in interned_data.proto instead? Seems like something that\u0027s generically useful.",
+      "revId": "4011caabce02941cce853d50c8cf2f222b2137e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63e2fb5b_7e8d02cd",
+        "filename": "protos/perfetto/trace/profiling/profile_common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-06-06T17:07:22Z",
+      "side": 1,
+      "message": "nit: Can we rename to \"iid\" while we\u0027re at it, to be consistent with the other interned messages?",
+      "revId": "4011caabce02941cce853d50c8cf2f222b2137e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
