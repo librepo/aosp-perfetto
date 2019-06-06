@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "7f5c5903_76090041",
+        "filename": "protos/perfetto/trace/gpu/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-06T08:41:51Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77704a89_0580c207",
+        "filename": "protos/perfetto/trace/gpu/gpu_counter_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-06T08:41:51Z",
+      "side": 1,
+      "message": "Does this need some kind of GPU-side timestamp, or do we just use the host time for these?",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db464884_cecc5793",
         "filename": "protos/perfetto/trace/gpu/gpu_counter_event.proto",
         "patchSetId": 4
@@ -41,6 +87,53 @@
         "startChar": 10,
         "endLine": 24,
         "endChar": 24
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a6f4e32_5e101cfb",
+        "filename": "protos/perfetto/trace/gpu/gpu_counter_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-06T08:41:51Z",
+      "side": 1,
+      "message": "I think this needs to be in the trace too -- otherwise you can\u0027t really interpret the counters just from the trace file (or do we emit the data source descriptors there too?). Ideally this would also be hooked up to the ClearIncrementalState callback so it gets re-emitted when necessary (which we need to expose in the client API too btw).",
+      "parentUuid": "db464884_cecc5793",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3012dd44_ea7867e9",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-06T08:41:51Z",
+      "side": 1,
+      "message": "This message doesn\u0027t seem to be used anywhere, so GpuRenderStageEvent itself is empty.",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 18
       },
       "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -94,6 +187,29 @@
     },
     {
       "key": {
+        "uuid": "8d73e7cb_4a29844a",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-06T08:41:51Z",
+      "side": 1,
+      "message": "Could this be an enum too or are these just arbitrary numbers?",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e2b4476_5f8e7ae6",
         "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
         "patchSetId": 4
@@ -110,6 +226,53 @@
         "startChar": 0,
         "endLine": 39,
         "endChar": 35
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0335104f_cfed702d",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-06T08:41:51Z",
+      "side": 1,
+      "message": "Alternatively we could encode this as an enum too if these are generally fixed.",
+      "parentUuid": "0e2b4476_5f8e7ae6",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e82c616_135c1bc7",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-06-06T08:41:51Z",
+      "side": 1,
+      "message": "Do we need a process id field or something here? I\u0027m just wondering if we can always link this data up to the client application if this data is coming from a separate producer process.",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 27
       },
       "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
