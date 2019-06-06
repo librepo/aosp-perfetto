@@ -16,6 +16,24 @@
       "revId": "20128dc960dc752fa8ec30fbb7dfff527a658997",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0995cdd0_1ebfbdd1",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1509412
+      },
+      "writtenOn": "2019-06-06T21:12:08Z",
+      "side": 1,
+      "message": "It should be possible to do this, although I don\u0027t know where that specification would be. Is there one for how CPU frequencies are reported?\n\nIn the absence of a specification, I would assume this to be reported in either Hz, MHz or GHz and from the context it should be obvious. If we could indicate what it should be though we should.",
+      "parentUuid": "fa2544b3_c8b74296",
+      "revId": "20128dc960dc752fa8ec30fbb7dfff527a658997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
