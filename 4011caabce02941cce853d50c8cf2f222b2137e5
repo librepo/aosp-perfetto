@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "7ffc98fb_3f2e3872",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-06-06T18:05:11Z",
+      "side": 1,
+      "message": "nit: It is hard to see what mapping means if we look without context of profiling. Maybe rename the field to file_mapping, module_mapping, or just add comment saying what the mapping is. Even the Mapping message does not have comment. Similarly frames to stack_frame and build_id to module_build id. But this might be easier to recognize.",
+      "revId": "4011caabce02941cce853d50c8cf2f222b2137e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d133995f_5e76dd73",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-06-06T18:05:11Z",
+      "side": 1,
+      "message": "Maybe it is worth making frames (and callstack too) lower index since we will have a lot of them.",
+      "revId": "4011caabce02941cce853d50c8cf2f222b2137e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6b1c85a_fc5b5860",
         "filename": "protos/perfetto/trace/profiling/profile_common.proto",
         "patchSetId": 2
