@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db117f08_60b0a8c4",
+        "filename": "protos/perfetto/config/gpu/gpu_counter_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-06T08:01:46Z",
+      "side": 1,
+      "message": "maybe add a comment saying where these IDs come from?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db464884_cecc5793",
+        "filename": "protos/perfetto/trace/gpu/gpu_counter_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-06T08:01:46Z",
+      "side": 1,
+      "message": "add a comment saying that this is not emitted all the time (I guess)?\n\nAlso shouldn\u0027t this be moved at some point into the data_source_descriptor.proto? Is this something that is only needed to be listed at the beginning?",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2413993_c6eadeeb",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-06T08:01:46Z",
+      "side": 1,
+      "message": "add a comment specifying the resolution (or add a _ns/_ms suffix, either work)",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a70ecb_185ee4dc",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-06T08:01:46Z",
+      "side": 1,
+      "message": "pro-tip: if you set duration instead of end_time, you\u0027ll save ~6 bytes per event, because a short duration typically encodes in less bytes.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2b4476_5f8e7ae6",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-06T08:01:46Z",
+      "side": 1,
+      "message": "are these known upfront? Could these refer to some list that you specify in the descriptor?\nNot a huge deal for me, but for you this might increase the size of the trace.\nOkay if there is no other option, we can figure out something better later.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
