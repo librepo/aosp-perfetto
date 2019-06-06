@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dfc3550_cf513985",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-06T13:32:36Z",
+      "side": 1,
+      "message": "tangent: as someone who hasn\u0027t seen much of the protozero decoder accessors (but is familiar with normal proto accessors), this didn\u0027t look like a \"\u003e0 instances of the repeated field\" at first glance. I wonder if we should generate a more descriptive method for repeated fields.",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "b724b02720c278690f97608cb96fea29b358afa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b459e37c_20a93f59",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-06T13:32:36Z",
+      "side": 1,
+      "message": "nit: would be clearer if it was \"~0\".",
+      "range": {
+        "startLine": 131,
+        "startChar": 27,
+        "endLine": 131,
+        "endChar": 48
+      },
+      "revId": "b724b02720c278690f97608cb96fea29b358afa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
