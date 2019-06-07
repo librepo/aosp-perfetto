@@ -66,7 +66,7 @@ TEST(LogHistogramTest, Overflow) {
   EXPECT_THAT(h.GetData(), Contains(Pair(LogHistogram::kMaxBucket, 1)));
 }
 
-TEST(HeapprofdProducerTest, ExposesDataSource) {
+TEST(HeapprofdProducerTest, DISABLED_ExposesDataSource) {
   base::TestTaskRunner task_runner;
   HeapprofdProducer producer(HeapprofdMode::kCentral, &task_runner);
 
