@@ -19,6 +19,8 @@
 
 #include <deque>
 
+#include "perfetto/ext/base/optional.h"
+
 #include "perfetto/trace/profiling/profile_common.pbzero.h"
 #include "perfetto/trace/profiling/profile_packet.pbzero.h"
 #include "src/trace_processor/trace_storage.h"
@@ -105,15 +107,25 @@ class HeapProfileTracker {
     uint64_t free_count = 0;
   };
 
+  class InternLookup {
+   public:
+    virtual ~InternLookup();
+
+    virtual base::Optional<StringId> GetString(SourceStringId) = 0;
+    virtual base::Optional<SourceMapping> GetMapping(SourceMappingId) = 0;
+    virtual base::Optional<SourceFrame> GetFrame(SourceFrameId) = 0;
+    virtual base::Optional<SourceCallstack> GetCallstack(SourceCallstackId) = 0;
+  };
+
   explicit HeapProfileTracker(TraceProcessorContext* context);
 
   void AddString(ProfileIndex, SourceStringId, StringId);
-  void AddMapping(ProfileIndex, SourceMappingId, const SourceMapping&);
-  void AddFrame(ProfileIndex, SourceFrameId, const SourceFrame&);
-  void AddCallstack(ProfileIndex, SourceCallstackId, const SourceCallstack&);
+  int64_t AddMapping(ProfileIndex, SourceMappingId, const SourceMapping&);
+  int64_t AddFrame(ProfileIndex, SourceFrameId, const SourceFrame&);
+  int64_t AddCallstack(ProfileIndex, SourceCallstackId, const SourceCallstack&);
 
   void StoreAllocation(ProfileIndex, SourceAllocation);
-  void ApplyAllAllocations();
+  void ApplyAllAllocations(InternLookup* lookup);
 
   int64_t GetDatabaseFrameIdForTesting(ProfileIndex, SourceFrameId);
 
@@ -123,6 +135,9 @@ class HeapProfileTracker {
   void AddAllocation(ProfileIndex, const SourceAllocation&);
 
   base::Optional<StringId> FindString(ProfileIndex, SourceStringId);
+  base::Optional<int64_t> FindMapping(ProfileIndex, SourceMappingId);
+  base::Optional<int64_t> FindFrame(ProfileIndex, SourceFrameId);
+  base::Optional<int64_t> FindCallstack(ProfileIndex, SourceCallstackId);
 
   std::unordered_map<std::pair<ProfileIndex, SourceStringId>, StringId>
       string_map_;
@@ -148,6 +163,8 @@ class HeapProfileTracker {
       prev_free_;
 
   std::vector<std::pair<ProfileIndex, SourceAllocation>> pending_allocs_;
+
+  InternLookup* intern_lookup_ = nullptr;
 
   TraceProcessorContext* const context_;
   const StringId empty_;
