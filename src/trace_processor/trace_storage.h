@@ -78,6 +78,8 @@ enum RefType {
   kRefIrq = 3,
   kRefSoftIrq = 4,
   kRefUpid = 5,
+  kRefGlobalAsyncTrack = 6,
+  kRefProcessAsyncTrack = 7,
   kRefMax
 };
 
