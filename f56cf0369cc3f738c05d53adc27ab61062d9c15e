@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0725c3ac_1f6b8131",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-07T14:36:39Z",
+      "side": 1,
+      "message": "I don\u0027t think we should just clear without setting the duration. I think we should set the duration to the \"end of the trace\".",
+      "range": {
+        "startLine": 198,
+        "startChar": 41,
+        "endLine": 202,
+        "endChar": 18
+      },
+      "revId": "f56cf0369cc3f738c05d53adc27ab61062d9c15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
