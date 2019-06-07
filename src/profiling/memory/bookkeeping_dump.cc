@@ -32,14 +32,11 @@ void DumpState::WriteMap(const Interned<Mapping> map) {
   auto map_it_and_inserted = dumped_mappings_.emplace(map.id());
   if (map_it_and_inserted.second) {
     for (const Interned<std::string>& str : map->path_components)
-      WriteString(str);
+      WriteMappingPathString(str);
 
-    WriteString(map->build_id);
+    WriteBuildIDString(map->build_id);
 
-    if (currently_written() > kPacketSizeThreshold)
-      NewProfilePacket();
-
-    auto mapping = current_profile_packet_->add_mappings();
+    auto mapping = GetCurrentInternedData()->add_mappings();
     mapping->set_iid(map.id());
     mapping->set_offset(map->offset);
     mapping->set_start(map->start);
@@ -53,14 +50,11 @@ void DumpState::WriteMap(const Interned<Mapping> map) {
 
 void DumpState::WriteFrame(Interned<Frame> frame) {
   WriteMap(frame->mapping);
-  WriteString(frame->function_name);
+  WriteFunctionNameString(frame->function_name);
   bool inserted;
   std::tie(std::ignore, inserted) = dumped_frames_.emplace(frame.id());
   if (inserted) {
-    if (currently_written() > kPacketSizeThreshold)
-      NewProfilePacket();
-
-    auto frame_proto = current_profile_packet_->add_frames();
+    auto frame_proto = GetCurrentInternedData()->add_frames();
     frame_proto->set_iid(frame.id());
     frame_proto->set_function_name_id(frame->function_name.id());
     frame_proto->set_mapping_id(frame->mapping.id());
@@ -68,14 +62,33 @@ void DumpState::WriteFrame(Interned<Frame> frame) {
   }
 }
 
-void DumpState::WriteString(const Interned<std::string>& str) {
+void DumpState::WriteBuildIDString(const Interned<std::string>& str) {
   bool inserted;
   std::tie(std::ignore, inserted) = dumped_strings_.emplace(str.id());
   if (inserted) {
-    if (currently_written() > kPacketSizeThreshold)
-      NewProfilePacket();
+    auto interned_string = GetCurrentInternedData()->add_build_ids();
+    interned_string->set_iid(str.id());
+    interned_string->set_str(reinterpret_cast<const uint8_t*>(str->c_str()),
+                             str->size());
+  }
+}
 
-    auto interned_string = current_profile_packet_->add_strings();
+void DumpState::WriteMappingPathString(const Interned<std::string>& str) {
+  bool inserted;
+  std::tie(std::ignore, inserted) = dumped_strings_.emplace(str.id());
+  if (inserted) {
+    auto interned_string = GetCurrentInternedData()->add_mapping_paths();
+    interned_string->set_iid(str.id());
+    interned_string->set_str(reinterpret_cast<const uint8_t*>(str->c_str()),
+                             str->size());
+  }
+}
+
+void DumpState::WriteFunctionNameString(const Interned<std::string>& str) {
+  bool inserted;
+  std::tie(std::ignore, inserted) = dumped_strings_.emplace(str.id());
+  if (inserted) {
+    auto interned_string = GetCurrentInternedData()->add_function_names();
     interned_string->set_iid(str.id());
     interned_string->set_str(reinterpret_cast<const uint8_t*>(str->c_str()),
                              str->size());
@@ -92,7 +105,9 @@ void DumpState::StartProcessDump(
 
 void DumpState::WriteAllocation(
     const HeapTracker::CallstackAllocations& alloc) {
-  callstacks_to_dump_.emplace(alloc.node);
+  if (dumped_callstacks_.find(alloc.node->id()) == dumped_callstacks_.end())
+    callstacks_to_dump_.emplace(alloc.node);
+
   auto* heap_samples = GetCurrentProcessHeapSamples();
   ProfilePacket::HeapSample* sample = heap_samples->add_samples();
   sample->set_callstack_id(alloc.node->id());
@@ -113,11 +128,14 @@ void DumpState::DumpCallstacks(GlobalCallstackTrie* callsites) {
     auto built_callstack = callsites->BuildCallstack(node);
     for (const Interned<Frame>& frame : built_callstack)
       WriteFrame(frame);
-    Callstack* callstack = current_profile_packet_->add_callstacks();
+    Callstack* callstack = GetCurrentInternedData()->add_callstacks();
     callstack->set_iid(node->id());
     for (const Interned<Frame>& frame : built_callstack)
       callstack->add_frame_ids(frame.id());
+
+    dumped_callstacks_.emplace(node->id());
   }
+  callstacks_to_dump_.clear();
 }
 
 void DumpState::AddIdleBytes(uintptr_t callstack_id, uint64_t bytes) {
@@ -134,6 +152,9 @@ void DumpState::RejectConcurrent(pid_t pid) {
 ProfilePacket::ProcessHeapSamples* DumpState::GetCurrentProcessHeapSamples() {
   if (currently_written() > kPacketSizeThreshold &&
       current_process_heap_samples_ != nullptr) {
+    // We want there to be an empty ProfilePacket for the interned data. This
+    // way, we know how far we need to consume the TracePackets by looking at
+    // the continued flag.
     NewProfilePacket();
     current_process_heap_samples_ = nullptr;
   }
@@ -145,6 +166,19 @@ ProfilePacket::ProcessHeapSamples* DumpState::GetCurrentProcessHeapSamples() {
   }
 
   return current_process_heap_samples_;
+}
+
+protos::pbzero::InternedData* DumpState::GetCurrentInternedData() {
+  if (currently_written() > kPacketSizeThreshold &&
+      current_interned_data_ != nullptr) {
+    NewProfilePacket();
+    current_interned_data_ = nullptr;
+  }
+
+  if (current_interned_data_ == nullptr)
+    current_interned_data_ = current_trace_packet_->set_interned_data();
+
+  return current_interned_data_;
 }
 
 }  // namespace profiling
