@@ -22,6 +22,30 @@
       "revId": "25f22466ddea077bc73d31b6c809c60bb22826e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a298549_1ab2ce20",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-07T13:58:55Z",
+      "side": 1,
+      "message": "Yes, this makes sure that if we do not set the callstack id in a proto, we do not refer to any frame.",
+      "parentUuid": "52ebb7d7_c2ce23d5",
+      "range": {
+        "startLine": 205,
+        "startChar": 30,
+        "endLine": 205,
+        "endChar": 50
+      },
+      "revId": "25f22466ddea077bc73d31b6c809c60bb22826e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
