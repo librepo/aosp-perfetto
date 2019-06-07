@@ -22,6 +22,30 @@
       "revId": "37d98fc8b0aa51f1b734f1a224a863e24955dafd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51ae8b66_48ffb50a",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-07T19:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "363c7b7c_f9b0b6ab",
+      "range": {
+        "startLine": 404,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 90
+      },
+      "revId": "37d98fc8b0aa51f1b734f1a224a863e24955dafd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
