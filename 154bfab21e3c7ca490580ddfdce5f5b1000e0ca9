@@ -46,6 +46,30 @@
       "revId": "154bfab21e3c7ca490580ddfdce5f5b1000e0ca9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb4a3d51_f64eb564",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-07T14:35:39Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "7845b289_349ee882",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 20
+      },
+      "revId": "154bfab21e3c7ca490580ddfdce5f5b1000e0ca9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
