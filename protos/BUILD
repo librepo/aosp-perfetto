@@ -1019,6 +1019,10 @@ proto_library(
     visibility = [
         "//visibility:public",
     ],
+    deps = [
+        "//third_party/perfetto/protos:trace_interned_data",
+        "//third_party/perfetto/protos:trace_track_event",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/profiling:lite_gen
@@ -1049,6 +1053,10 @@ proto_library(
     srcs = [
         "perfetto/trace/profiling/profile_common.proto",
         "perfetto/trace/profiling/profile_packet.proto",
+    ],
+    deps = [
+        "//third_party/perfetto/protos:trace_interned_data_zero",
+        "//third_party/perfetto/protos:trace_track_event_zero",
     ],
 )
 
