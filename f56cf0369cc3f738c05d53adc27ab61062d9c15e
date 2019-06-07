@@ -22,6 +22,30 @@
       "revId": "f56cf0369cc3f738c05d53adc27ab61062d9c15e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae15747_e0cc4820",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-07T14:53:08Z",
+      "side": 1,
+      "message": "I added a TODO for now - maybe we can flag those events in some way so that the UI can show the user a hint that the end of the event was missing.\n\nLeaving them as -1 duration doesn\u0027t change the status quo, so whatever we do, let\u0027s do it separately :)",
+      "parentUuid": "0725c3ac_1f6b8131",
+      "range": {
+        "startLine": 198,
+        "startChar": 41,
+        "endLine": 202,
+        "endChar": 18
+      },
+      "revId": "f56cf0369cc3f738c05d53adc27ab61062d9c15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
