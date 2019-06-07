@@ -22,6 +22,30 @@
       "revId": "154bfab21e3c7ca490580ddfdce5f5b1000e0ca9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7845b289_349ee882",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-07T14:23:32Z",
+      "side": 1,
+      "message": "The way it\u0027s currently structured, //buildtools:libfuzzer doesn\u0027t exist unless \"use_libfuzzer\" is true. I replicated that for the shim. Within the shim, we only reference the buildtools target in standalone builds.\n\nDoes that reasoning make sense?",
+      "parentUuid": "32e33a90_57e080f4",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 20
+      },
+      "revId": "154bfab21e3c7ca490580ddfdce5f5b1000e0ca9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
