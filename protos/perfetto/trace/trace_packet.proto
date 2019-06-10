@@ -81,6 +81,7 @@ message TracePacket {
     ChromeBenchmarkMetadata chrome_benchmark_metadata = 48;
     PerfettoMetatrace perfetto_metatrace = 49;
     ChromeMetadataPacket chrome_metadata = 51;
+    StreamingProfilePacket streaming_profile_packet = 52;
 
     // Only used by TrackEvent.
     ProcessDescriptor process_descriptor = 43;
