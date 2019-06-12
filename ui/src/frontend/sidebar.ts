@@ -102,6 +102,7 @@ const SECTIONS = [
     expanded: true,
     items: [
       {t: 'Open trace file', a: popupFileSelectionDialog, i: 'folder_open'},
+      {t: 'Open video file', a: popupFileSelectionDialog, i: 'folder_open'},
       {
         t: 'Open with legacy UI',
         a: popupFileSelectionDialogOldUI,
@@ -225,8 +226,11 @@ function onInputElementFileSelectionChanged(e: Event) {
     return;
   }
 
-  // Open with the current UI.
-  globals.dispatch(Actions.openTraceFromFile({file}));
+  if (file.name.includes('mp4')) {
+    globals.dispatch(Actions.openVideoFromFile({file}));
+  } else {
+    globals.dispatch(Actions.openTraceFromFile({file}));
+  }
 }
 
 function navigateRecord(e: Event) {
