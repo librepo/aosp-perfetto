@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "1b7d7483_5886d4f4",
+        "filename": "protos/perfetto/trace/gpu/gpu_counter_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-12T14:08:45Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "6fa368c4_e888dfdf",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db464884_cecc5793",
         "filename": "protos/perfetto/trace/gpu/gpu_counter_event.proto",
         "patchSetId": 4
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "Yes, this should to be in the data_source_descriptor, but as Sami said, it also needs to be part of the trace.  Or did Perfetto plan some other way to automatically add the descriptor to the trace?",
       "parentUuid": "3a6f4e32_5e101cfb",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "51ea8059be4f5bee6ca6853b12741ea13d192486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012c2c7c_f8b0680b",
+        "filename": "protos/perfetto/trace/gpu/gpu_counter_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-12T14:08:45Z",
+      "side": 1,
+      "message": "We don\u0027t do it now but we should definitely do that. Let\u0027s keep this as is for now but plz file a bug to snapshot descriptors in the trace so we can get rid of this long term",
+      "parentUuid": "37afb633_ccf3ed06",
       "range": {
         "startLine": 24,
         "startChar": 10,
