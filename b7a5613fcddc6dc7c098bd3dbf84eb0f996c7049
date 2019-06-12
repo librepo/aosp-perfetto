@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "732ede61_d66eba10",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3074,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-06-12T23:42:45Z",
+      "side": 1,
+      "message": "I can\u0027t find the reason, why?",
+      "range": {
+        "startLine": 3073,
+        "startChar": 0,
+        "endLine": 3074,
+        "endChar": 31
+      },
+      "revId": "b7a5613fcddc6dc7c098bd3dbf84eb0f996c7049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
