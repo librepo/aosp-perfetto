@@ -21,6 +21,9 @@ export function handleKey(key: string, down: boolean) {
   if (down && 'm' === key) {
     selectSliceSpan();
   }
+  if (down && 'v' === key) {
+    toggleVideo();
+  }
 }
 
 function selectSliceSpan() {
@@ -34,4 +37,6 @@ function selectSliceSpan() {
   }
 }
 
-
+function toggleVideo() {
+  globals.dispatch(Actions.toggleVideo({}));
+}

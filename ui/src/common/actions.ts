@@ -289,6 +289,10 @@ export const StateActions = {
     this.selectNote(state, {id});
   },
 
+  toggleVideo(state: StateDraft): void {
+    state.video = !state.video;
+  },
+
   changeNoteColor(state: StateDraft, args: {id: string, newColor: string}):
       void {
         const note = state.notes[args.id];
