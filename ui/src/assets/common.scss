@@ -133,6 +133,18 @@ button.close {
     flex-direction: column
 }
 
+.split-panel {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  height: 99%;
+}
+
+.video-panel {
+  grid-area: video;
+  position: relative;
+}
+
 .alerts {
   * {
     user-select: text;
