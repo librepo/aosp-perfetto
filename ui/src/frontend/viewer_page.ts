@@ -316,6 +316,7 @@ class TraceViewer implements m.ClassComponent {
 
     return m(
         '.page',
+        m('.split-panel',
         m('.pan-and-zoom-content',
           {
             onclick: () => {
@@ -342,7 +343,7 @@ class TraceViewer implements m.ClassComponent {
               doesScroll: true,
               panels: scrollingPanels,
             }))),
-            m('.video-panel', globals.state.video ? m(VideoPanel) : null)),
+          m('.video-panel', globals.state.video ? m(VideoPanel) : null)),
         m('.details-content',
           {
             style: {

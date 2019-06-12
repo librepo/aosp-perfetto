@@ -102,6 +102,7 @@ const SECTIONS = [
     expanded: true,
     items: [
       {t: 'Open trace file', a: popupFileSelectionDialog, i: 'folder_open'},
+      // {t: 'Open video file', a: popupFileSelectionDialog, i: 'folder_open'},
       {
         t: 'Open with legacy UI',
         a: popupFileSelectionDialogOldUI,
