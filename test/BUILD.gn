@@ -161,3 +161,19 @@ if (perfetto_build_standalone) {
     ]
   }
 }
+
+executable("android_client_api_example") {
+  deps = [
+    "../gn:default_deps",
+    "../src/tracing:client_api",
+    "../src/tracing:platform_posix",
+
+    "../protos/perfetto/trace:zero",
+  ]
+  sources = [
+    "android_client_api_example.cc",
+  ]
+  cflags = [
+    "-Wno-weak-vtables",
+  ]
+}
