@@ -83,6 +83,7 @@ export interface Note {
   timestamp: number;
   color: string;
   text: string;
+  isMovie: boolean;
 }
 
 export interface NoteSelection {
@@ -144,6 +145,8 @@ export interface State {
   currentSelection: Selection|null;
 
   logsPagination: LogsPagination;
+
+  videoPosition: number;
 
   /**
    * This state is updated on the frontend at 60Hz and eventually syncronised to
@@ -282,6 +285,8 @@ export function createEmptyState(): State {
       visibleTraceTime: {...defaultTraceTime},
       lastUpdate: 0,
     },
+
+    videoPosition: 0,
 
     logsPagination: {
       offset: 0,
