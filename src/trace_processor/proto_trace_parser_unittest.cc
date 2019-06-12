@@ -38,6 +38,7 @@
 #include "perfetto/trace/ftrace/power.pbzero.h"
 #include "perfetto/trace/ftrace/sched.pbzero.h"
 #include "perfetto/trace/ftrace/task.pbzero.h"
+#include "perfetto/trace/gpu/gpu_counter_event.pbzero.h"
 #include "perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "perfetto/trace/ps/process_tree.pbzero.h"
 #include "perfetto/trace/sys_stats/sys_stats.pbzero.h"
@@ -1479,6 +1480,39 @@ TEST_F(ProtoTraceParserTest, LoadChromeBenchmarkMetadata) {
   EXPECT_CALL(*storage_, AppendMetadata(metadata::benchmark_story_tags,
                                         Variadic::String(3)));
 
+  context_.sorter->ExtractEventsForced();
+}
+
+TEST_F(ProtoTraceParserTest, LoadGpuCounterEvent) {
+  static const char kName[] = "name";
+  uint64_t ts = 1000;
+
+  InitStorage();
+  context_.sorter.reset(new TraceSorter(
+      &context_, std::numeric_limits<int64_t>::max() /*window size*/));
+
+  auto packet = trace_.add_packet();
+  packet->set_timestamp(ts);
+  auto event = packet->set_gpu_counter_event();
+  auto spec = event->add_counter_specs();
+  spec->set_counter_id(0);
+  spec->set_name(kName);
+
+  auto counter = event->add_counters();
+  counter->set_counter_id(0);
+  counter->set_value(42);
+  counter = event->add_counters();
+  counter->set_counter_id(1);
+  counter->set_value(43);
+
+  Tokenize();
+
+  EXPECT_CALL(*storage_, InternString(base::StringView(kName)))
+      .WillOnce(Return(1));
+  EXPECT_CALL(*storage_, InternString(base::StringView("gpu_counter(1)")))
+      .WillOnce(Return(2));
+  EXPECT_CALL(*event_, PushCounter(static_cast<int64_t>(ts), 42, 1, 0, RefType::kRefGpuId, false));
+  EXPECT_CALL(*event_, PushCounter(static_cast<int64_t>(ts), 43, 2, 0, RefType::kRefGpuId, false));
   context_.sorter->ExtractEventsForced();
 }
 
