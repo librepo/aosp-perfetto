@@ -19,6 +19,7 @@
 #include <inttypes.h>
 #include <string.h>
 
+#include <sstream>
 #include <string>
 
 #include "perfetto/base/logging.h"
@@ -60,6 +61,7 @@
 #include "perfetto/trace/ftrace/signal.pbzero.h"
 #include "perfetto/trace/ftrace/systrace.pbzero.h"
 #include "perfetto/trace/ftrace/task.pbzero.h"
+#include "perfetto/trace/gpu/gpu_counter_event.pbzero.h"
 #include "perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "perfetto/trace/perfetto/perfetto_metatrace.pbzero.h"
 #include "perfetto/trace/power/battery_counters.pbzero.h"
@@ -270,6 +272,10 @@ void ProtoTraceParser::ParseTracePacket(
 
   if (packet.has_perfetto_metatrace()) {
     ParseMetatraceEvent(ts, packet.perfetto_metatrace());
+  }
+
+  if (packet.has_gpu_counter_event()) {
+    ParseGpuCounterEvent(ts, packet.gpu_counter_event());
   }
 
   // TODO(lalitm): maybe move this to the flush method in the trace processor
@@ -1820,6 +1826,54 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
 
   if (event.has_overruns())
     context_->storage->IncrementStats(stats::metatrace_overruns);
+}
+
+void ProtoTraceParser::ParseGpuCounterEvent(int64_t ts, ConstBytes blob) {
+  protos::pbzero::GpuCounterEvent::Decoder event(blob.data, blob.size);
+  //auto utid = context_->process_tracker->GetOrCreateThread(event.thread_id());
+
+  for (auto it = event.counter_specs(); it; ++it) {
+    protos::pbzero::GpuCounterEvent_GpuCounterSpec::Decoder spec(it->data(), it->size());
+    if (!spec.has_counter_id()) {
+      PERFETTO_ELOG("Counter spec missing counter id");
+      continue;
+    }
+    if (!spec.has_name()) {
+      PERFETTO_ELOG("Counter spec(%d) missing name", spec.counter_id());
+      continue;
+    }
+
+    auto counter_id = spec.counter_id();
+    auto name = spec.name();
+    if (gpu_counter_ids_.find(counter_id) == gpu_counter_ids_.end()) {
+      gpu_counter_ids_.emplace(
+          counter_id,
+          context_->storage->InternString(name));
+    } else {
+      // Either counter spec was repeated or it came after counter data.
+      PERFETTO_ELOG("Duplicated counter spec found. (counter_id=%d, name=%s)",
+          counter_id,
+          name.ToStdString().c_str());
+    }
+  }
+
+  for (auto it = event.counters(); it; ++it) {
+    protos::pbzero::GpuCounterEvent_GpuCounter::Decoder counter(it->data(), it->size());
+    if (counter.has_counter_id() && counter.has_value()) {
+      auto counter_id = counter.counter_id();
+      auto value = counter.value();
+      // Check missing counter_id
+      if (gpu_counter_ids_.find(counter_id) == gpu_counter_ids_.end()) {
+        std::ostringstream oss;
+        oss << "gpu_counter(" << counter_id << ")";
+        gpu_counter_ids_.emplace(
+            counter_id,
+            context_->storage->InternString(oss.str().c_str()));
+      }
+      context_->event_tracker->PushCounter(
+          ts, value, gpu_counter_ids_[counter_id], 0, RefType::kRefGpuId);
+    }
+  }
 }
 
 }  // namespace trace_processor
