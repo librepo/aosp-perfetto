@@ -32,6 +32,12 @@ function toSummary(s: string) {
   return s.slice(0, Math.min(newlineIndex, s.length, 16));
 }
 
+// 40 different random hues 9 degrees apart.
+export function chooseColor(): string {
+  const hue = Math.floor(Math.random() * 40) * 9;
+  return '#' + hsl.hex([hue, 90, 30]);
+}
+
 export class NotesPanel extends Panel {
   hoveredX: null|number = null;
 
@@ -161,9 +167,7 @@ export class NotesPanel extends Panel {
         return;
       }
     }
-    // 40 different random hues 9 degrees apart.
-    const hue = Math.floor(Math.random() * 40) * 9;
-    const color = '#' + hsl.hex([hue, 90, 30]);
+    const color = chooseColor();
     globals.dispatch(Actions.addNote({timestamp, color}));
   }
 }
