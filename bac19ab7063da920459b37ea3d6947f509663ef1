@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "21242298_59f721f7",
+        "filename": "protos/perfetto/metrics/android/cpu_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-06-13T17:29:37Z",
+      "side": 1,
+      "message": "I don\u0027t have access to the traces right now but should be easy to check depending on the magnitude of the values that you see. Actual frequencies should be around the hundreds of MHz.",
+      "parentUuid": "8301ecb7_5cb0c572",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "bac19ab7063da920459b37ea3d6947f509663ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59706334_54a06ee2",
         "filename": "protos/perfetto/metrics/android/cpu_metric.proto",
         "patchSetId": 14
