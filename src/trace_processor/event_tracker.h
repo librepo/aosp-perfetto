@@ -72,7 +72,7 @@ class EventTracker {
  private:
   // Represents a slice which is currently pending.
   struct PendingSchedSlice {
-    size_t storage_index = std::numeric_limits<size_t>::max();
+    uint32_t storage_index = std::numeric_limits<uint32_t>::max();
     uint32_t next_pid = 0;
   };
 

@@ -28,8 +28,8 @@ StringPoolAccessor::StringPoolAccessor(const std::deque<StringId>* deque,
     : deque_(deque), string_pool_(string_pool) {}
 StringPoolAccessor::~StringPoolAccessor() = default;
 
-TsEndAccessor::TsEndAccessor(const std::deque<int64_t>* ts,
-                             const std::deque<int64_t>* dur)
+TsEndAccessor::TsEndAccessor(const NumericColumn<int64_t>* ts,
+                             const NumericColumn<int64_t>* dur)
     : ts_(ts), dur_(dur) {}
 TsEndAccessor::~TsEndAccessor() = default;
 

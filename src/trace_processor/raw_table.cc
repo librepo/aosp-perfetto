@@ -79,10 +79,8 @@ void RawTable::FormatSystraceArgs(NullTermStringView event_name,
                                   ArgSetId arg_set_id,
                                   base::StringWriter* writer) {
   const auto& set_ids = storage_->args().set_ids();
-  auto lb = std::lower_bound(set_ids.begin(), set_ids.end(), arg_set_id);
-  auto ub = std::find(lb, set_ids.end(), arg_set_id + 1);
-
-  auto start_row = static_cast<uint32_t>(std::distance(set_ids.begin(), lb));
+  auto start_row = set_ids.LowerBound(arg_set_id);
+  auto end_row = set_ids.Find(arg_set_id + 1, start_row);
 
   using ValueWriter = std::function<void(const Variadic&)>;
   auto write_value = [this, writer](const Variadic& value) {
@@ -222,9 +220,8 @@ void RawTable::FormatSystraceArgs(NullTermStringView event_name,
     return;
   }
 
-  uint32_t arg = 0;
-  for (auto it = lb; it != ub; it++) {
-    write_arg(arg++, write_value);
+  for (uint32_t arg = 0; arg < end_row - start_row; ++arg) {
+    write_arg(arg, write_value);
   }
 }
 
@@ -242,7 +239,7 @@ void RawTable::ToSystrace(sqlite3_context* ctx,
 
   const auto& raw_evts = storage_->raw_events();
 
-  UniqueTid utid = raw_evts.utids()[row];
+  UniqueTid utid = raw_evts.utids().Get(row).value();
   const auto& thread = storage_->GetThread(utid);
   uint32_t tgid = 0;
   if (thread.upid.has_value()) {
@@ -253,9 +250,9 @@ void RawTable::ToSystrace(sqlite3_context* ctx,
   char line[4096];
   base::StringWriter writer(line, sizeof(line));
 
-  ftrace_utils::FormatSystracePrefix(raw_evts.timestamps()[row],
-                                     raw_evts.cpus()[row], thread.tid, tgid,
-                                     base::StringView(name), &writer);
+  ftrace_utils::FormatSystracePrefix(
+      raw_evts.timestamps().Get(row).value(), raw_evts.cpus().Get(row).value(),
+      thread.tid, tgid, base::StringView(name), &writer);
 
   const auto& event_name = storage_->GetString(raw_evts.name_ids()[row]);
   writer.AppendChar(' ');
@@ -266,7 +263,8 @@ void RawTable::ToSystrace(sqlite3_context* ctx,
   }
   writer.AppendChar(':');
 
-  FormatSystraceArgs(event_name, raw_evts.arg_set_ids()[row], &writer);
+  FormatSystraceArgs(event_name, raw_evts.arg_set_ids().Get(row).value(),
+                     &writer);
   sqlite3_result_text(ctx, writer.CreateStringCopy(), -1, free);
 }
 
