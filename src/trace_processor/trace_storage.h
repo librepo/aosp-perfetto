@@ -31,6 +31,7 @@
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/time.h"
 #include "perfetto/ext/base/utils.h"
+#include "src/trace_processor/bit_vector.h"
 #include "src/trace_processor/ftrace_utils.h"
 #include "src/trace_processor/metadata.h"
 #include "src/trace_processor/stats.h"
@@ -85,6 +86,52 @@ enum RefType {
 };
 
 const std::vector<const char*>& GetRefTypeStringMap();
+
+// Represents a column of numeric data in the storage.
+template <typename T>
+class NumericColumn {
+ public:
+  NumericColumn() = default;
+
+  // Returns the value at index |idx| or null if the value is unknown.
+  base::Optional<T> Get(uint32_t idx) {
+    PERFETTO_DCHECK(idx < Size());
+    return valid_.IsSet(idx) ? base::make_optional(data_[idx]) : base::nullopt;
+  }
+
+  // Adds the value given by |val| to the end of the column of data.
+  void Append(T val) {
+    data_.emplace_back(val);
+    valid_.Append(true);
+  }
+
+  // Adds the "null" value to the end of the column of data.
+  void AppendNull() {
+    data_.emplace_back(T{});
+    valid_.Append(false);
+  }
+
+  // Sets the value at |idx| to |val| clearing the null state of this index
+  // if the value was null.
+  void Set(uint32_t idx, T val) {
+    PERFETTO_DCHECK(idx < Size());
+    data_[idx] = val;
+    valid_.Set(idx, true);
+  }
+
+  // Returns the size of the column.
+  uint32_t Size() { return valid_.Size(); }
+
+ private:
+  NumericColumn(const NumericColumn&) = delete;
+  NumericColumn& operator=(const NumericColumn&) = delete;
+
+  NumericColumn(NumericColumn&&) noexcept = delete;
+  NumericColumn& operator=(NumericColumn&&) = delete;
+
+  NumericColumn<T> data_;
+  BitVector valid_;
+};
 
 // Stores a data inside a trace file in a columnar form. This makes it efficient
 // to read or search across a single field of the trace (e.g. all the thread
@@ -158,7 +205,7 @@ class TraceStorage {
       }
     };
 
-    const std::deque<ArgSetId>& set_ids() const { return set_ids_; }
+    const NumericColumn<ArgSetId>& set_ids() const { return set_ids_; }
     const std::deque<StringId>& flat_keys() const { return flat_keys_; }
     const std::deque<StringId>& keys() const { return keys_; }
     const std::deque<Variadic>& arg_values() const { return arg_values_; }
@@ -196,7 +243,7 @@ class TraceStorage {
    private:
     using ArgSetHash = uint64_t;
 
-    std::deque<ArgSetId> set_ids_;
+    NumericColumn<ArgSetId> set_ids_;
     std::deque<StringId> flat_keys_;
     std::deque<StringId> keys_;
     std::deque<Variadic> arg_values_;
@@ -235,36 +282,36 @@ class TraceStorage {
 
     size_t slice_count() const { return start_ns_.size(); }
 
-    const std::deque<uint32_t>& cpus() const { return cpus_; }
+    const NumericColumn<uint32_t>& cpus() const { return cpus_; }
 
-    const std::deque<int64_t>& start_ns() const { return start_ns_; }
+    const NumericColumn<int64_t>& start_ns() const { return start_ns_; }
 
-    const std::deque<int64_t>& durations() const { return durations_; }
+    const NumericColumn<int64_t>& durations() const { return durations_; }
 
-    const std::deque<UniqueTid>& utids() const { return utids_; }
+    const NumericColumn<UniqueTid>& utids() const { return utids_; }
 
     const std::deque<ftrace_utils::TaskState>& end_state() const {
       return end_states_;
     }
 
-    const std::deque<int32_t>& priorities() const { return priorities_; }
+    const NumericColumn<int32_t>& priorities() const { return priorities_; }
 
-    const std::deque<std::vector<uint32_t>>& rows_for_utids() const {
+    const NumericColumn<std::vector<uint32_t>>& rows_for_utids() const {
       return rows_for_utids_;
     }
 
    private:
     // Each deque below has the same number of entries (the number of slices
     // in the trace for the CPU).
-    std::deque<uint32_t> cpus_;
-    std::deque<int64_t> start_ns_;
-    std::deque<int64_t> durations_;
-    std::deque<UniqueTid> utids_;
+    NumericColumn<uint32_t> cpus_;
+    NumericColumn<int64_t> start_ns_;
+    NumericColumn<int64_t> durations_;
+    NumericColumn<UniqueTid> utids_;
     std::deque<ftrace_utils::TaskState> end_states_;
-    std::deque<int32_t> priorities_;
+    NumericColumn<int32_t> priorities_;
 
     // One row per utid.
-    std::deque<std::vector<uint32_t>> rows_for_utids_;
+    NumericColumn<std::vector<uint32_t>> rows_for_utids_;
   };
 
   class NestableSlices {
@@ -307,32 +354,32 @@ class TraceStorage {
       return static_cast<uint32_t>(start_ns_.size());
     }
 
-    const std::deque<int64_t>& start_ns() const { return start_ns_; }
-    const std::deque<int64_t>& durations() const { return durations_; }
-    const std::deque<int64_t>& refs() const { return refs_; }
-    const std::deque<RefType>& types() const { return types_; }
+    const NumericColumn<int64_t>& start_ns() const { return start_ns_; }
+    const NumericColumn<int64_t>& durations() const { return durations_; }
+    const NumericColumn<int64_t>& refs() const { return refs_; }
+    const NumericColumn<RefType>& types() const { return types_; }
     const std::deque<StringId>& cats() const { return cats_; }
     const std::deque<StringId>& names() const { return names_; }
-    const std::deque<uint8_t>& depths() const { return depths_; }
-    const std::deque<int64_t>& stack_ids() const { return stack_ids_; }
-    const std::deque<int64_t>& parent_stack_ids() const {
+    const NumericColumn<uint8_t>& depths() const { return depths_; }
+    const NumericColumn<int64_t>& stack_ids() const { return stack_ids_; }
+    const NumericColumn<int64_t>& parent_stack_ids() const {
       return parent_stack_ids_;
     }
-    const std::deque<ArgSetId>& arg_set_ids() const { return arg_set_ids_; }
+    const NumericColumn<ArgSetId>& arg_set_ids() const { return arg_set_ids_; }
 
    private:
-    std::deque<int64_t> start_ns_;
-    std::deque<int64_t> durations_;
-    std::deque<int64_t> refs_;
-    std::deque<RefType> types_;
+    NumericColumn<int64_t> start_ns_;
+    NumericColumn<int64_t> durations_;
+    NumericColumn<int64_t> refs_;
+    NumericColumn<RefType> types_;
     // TODO(eseckler): Remove this column and store the category in the args
     // table instead, similar to what we do for instant events.
     std::deque<StringId> cats_;
     std::deque<StringId> names_;
-    std::deque<uint8_t> depths_;
-    std::deque<int64_t> stack_ids_;
-    std::deque<int64_t> parent_stack_ids_;
-    std::deque<ArgSetId> arg_set_ids_;
+    NumericColumn<uint8_t> depths_;
+    NumericColumn<int64_t> stack_ids_;
+    NumericColumn<int64_t> parent_stack_ids_;
+    NumericColumn<ArgSetId> arg_set_ids_;
   };
 
   class CounterDefinitions {
@@ -366,14 +413,14 @@ class TraceStorage {
 
     const std::deque<StringId>& name_ids() const { return name_ids_; }
 
-    const std::deque<int64_t>& refs() const { return refs_; }
+    const NumericColumn<int64_t>& refs() const { return refs_; }
 
-    const std::deque<RefType>& types() const { return types_; }
+    const NumericColumn<RefType>& types() const { return types_; }
 
    private:
     std::deque<StringId> name_ids_;
-    std::deque<int64_t> refs_;
-    std::deque<RefType> types_;
+    NumericColumn<int64_t> refs_;
+    NumericColumn<RefType> types_;
 
     std::unordered_map<uint64_t, uint32_t> hash_to_row_idx_;
   };
@@ -414,25 +461,25 @@ class TraceStorage {
 
     uint32_t size() const { return static_cast<uint32_t>(counter_ids_.size()); }
 
-    const std::deque<CounterDefinitions::Id>& counter_ids() const {
+    const NumericColumn<CounterDefinitions::Id>& counter_ids() const {
       return counter_ids_;
     }
 
-    const std::deque<int64_t>& timestamps() const { return timestamps_; }
+    const NumericColumn<int64_t>& timestamps() const { return timestamps_; }
 
-    const std::deque<double>& values() const { return values_; }
+    const NumericColumn<double>& values() const { return values_; }
 
-    const std::deque<ArgSetId>& arg_set_ids() const { return arg_set_ids_; }
+    const NumericColumn<ArgSetId>& arg_set_ids() const { return arg_set_ids_; }
 
-    const std::deque<std::vector<uint32_t>>& rows_for_counter_id() const {
+    const NumericColumn<std::vector<uint32_t>>& rows_for_counter_id() const {
       return rows_for_counter_id_;
     }
 
    private:
-    std::deque<CounterDefinitions::Id> counter_ids_;
-    std::deque<int64_t> timestamps_;
-    std::deque<double> values_;
-    std::deque<ArgSetId> arg_set_ids_;
+    NumericColumn<CounterDefinitions::Id> counter_ids_;
+    NumericColumn<int64_t> timestamps_;
+    NumericColumn<double> values_;
+    NumericColumn<ArgSetId> arg_set_ids_;
 
     // Indexed by counter_id value and contains the row numbers corresponding to
     // it.
@@ -448,22 +495,24 @@ class TraceStorage {
     void RecordQueryFirstNext(uint32_t row, int64_t time_first_next);
     void RecordQueryEnd(uint32_t row, int64_t time_end);
     size_t size() const { return queries_.size(); }
-    const std::deque<std::string>& queries() const { return queries_; }
-    const std::deque<int64_t>& times_queued() const { return times_queued_; }
-    const std::deque<int64_t>& times_started() const { return times_started_; }
-    const std::deque<int64_t>& times_first_next() const {
+    const NumericColumn<std::string>& queries() const { return queries_; }
+    const NumericColumn<int64_t>& times_queued() const { return times_queued_; }
+    const NumericColumn<int64_t>& times_started() const {
+      return times_started_;
+    }
+    const NumericColumn<int64_t>& times_first_next() const {
       return times_first_next_;
     }
-    const std::deque<int64_t>& times_ended() const { return times_ended_; }
+    const NumericColumn<int64_t>& times_ended() const { return times_ended_; }
 
    private:
     uint32_t popped_queries_ = 0;
 
     std::deque<std::string> queries_;
-    std::deque<int64_t> times_queued_;
-    std::deque<int64_t> times_started_;
-    std::deque<int64_t> times_first_next_;
-    std::deque<int64_t> times_ended_;
+    NumericColumn<int64_t> times_queued_;
+    NumericColumn<int64_t> times_started_;
+    NumericColumn<int64_t> times_first_next_;
+    NumericColumn<int64_t> times_ended_;
   };
 
   class Instants {
@@ -488,25 +537,25 @@ class TraceStorage {
 
     size_t instant_count() const { return timestamps_.size(); }
 
-    const std::deque<int64_t>& timestamps() const { return timestamps_; }
+    const NumericColumn<int64_t>& timestamps() const { return timestamps_; }
 
     const std::deque<StringId>& name_ids() const { return name_ids_; }
 
-    const std::deque<double>& values() const { return values_; }
+    const NumericColumn<double>& values() const { return values_; }
 
-    const std::deque<int64_t>& refs() const { return refs_; }
+    const NumericColumn<int64_t>& refs() const { return refs_; }
 
-    const std::deque<RefType>& types() const { return types_; }
+    const NumericColumn<RefType>& types() const { return types_; }
 
-    const std::deque<ArgSetId>& arg_set_ids() const { return arg_set_ids_; }
+    const NumericColumn<ArgSetId>& arg_set_ids() const { return arg_set_ids_; }
 
    private:
-    std::deque<int64_t> timestamps_;
+    NumericColumn<int64_t> timestamps_;
     std::deque<StringId> name_ids_;
-    std::deque<double> values_;
-    std::deque<int64_t> refs_;
-    std::deque<RefType> types_;
-    std::deque<ArgSetId> arg_set_ids_;
+    NumericColumn<double> values_;
+    NumericColumn<int64_t> refs_;
+    NumericColumn<RefType> types_;
+    NumericColumn<ArgSetId> arg_set_ids_;
   };
 
   class RawEvents {
@@ -528,22 +577,22 @@ class TraceStorage {
 
     size_t raw_event_count() const { return timestamps_.size(); }
 
-    const std::deque<int64_t>& timestamps() const { return timestamps_; }
+    const NumericColumn<int64_t>& timestamps() const { return timestamps_; }
 
     const std::deque<StringId>& name_ids() const { return name_ids_; }
 
-    const std::deque<uint32_t>& cpus() const { return cpus_; }
+    const NumericColumn<uint32_t>& cpus() const { return cpus_; }
 
-    const std::deque<UniqueTid>& utids() const { return utids_; }
+    const NumericColumn<UniqueTid>& utids() const { return utids_; }
 
-    const std::deque<ArgSetId>& arg_set_ids() const { return arg_set_ids_; }
+    const NumericColumn<ArgSetId>& arg_set_ids() const { return arg_set_ids_; }
 
    private:
-    std::deque<int64_t> timestamps_;
+    NumericColumn<int64_t> timestamps_;
     std::deque<StringId> name_ids_;
-    std::deque<uint32_t> cpus_;
-    std::deque<UniqueTid> utids_;
-    std::deque<ArgSetId> arg_set_ids_;
+    NumericColumn<uint32_t> cpus_;
+    NumericColumn<UniqueTid> utids_;
+    NumericColumn<ArgSetId> arg_set_ids_;
   };
 
   class AndroidLogs {
@@ -563,16 +612,16 @@ class TraceStorage {
 
     size_t size() const { return timestamps_.size(); }
 
-    const std::deque<int64_t>& timestamps() const { return timestamps_; }
-    const std::deque<UniqueTid>& utids() const { return utids_; }
-    const std::deque<uint8_t>& prios() const { return prios_; }
+    const NumericColumn<int64_t>& timestamps() const { return timestamps_; }
+    const NumericColumn<UniqueTid>& utids() const { return utids_; }
+    const NumericColumn<uint8_t>& prios() const { return prios_; }
     const std::deque<StringId>& tag_ids() const { return tag_ids_; }
     const std::deque<StringId>& msg_ids() const { return msg_ids_; }
 
    private:
-    std::deque<int64_t> timestamps_;
-    std::deque<UniqueTid> utids_;
-    std::deque<uint8_t> prios_;
+    NumericColumn<int64_t> timestamps_;
+    NumericColumn<UniqueTid> utids_;
+    NumericColumn<uint8_t> prios_;
     std::deque<StringId> tag_ids_;
     std::deque<StringId> msg_ids_;
   };
@@ -609,13 +658,13 @@ class TraceStorage {
     }
 
     const std::deque<StringId>& names() const { return names_; }
-    const std::deque<int64_t>& mappings() const { return mappings_; }
-    const std::deque<int64_t>& rel_pcs() const { return rel_pcs_; }
+    const NumericColumn<int64_t>& mappings() const { return mappings_; }
+    const NumericColumn<int64_t>& rel_pcs() const { return rel_pcs_; }
 
    private:
     std::deque<StringId> names_;
-    std::deque<int64_t> mappings_;
-    std::deque<int64_t> rel_pcs_;
+    NumericColumn<int64_t> mappings_;
+    NumericColumn<int64_t> rel_pcs_;
   };
 
   class HeapProfileCallsites {
@@ -640,16 +689,16 @@ class TraceStorage {
       return static_cast<int64_t>(frame_depths_.size()) - 1;
     }
 
-    const std::deque<int64_t>& frame_depths() const { return frame_depths_; }
-    const std::deque<int64_t>& parent_callsite_ids() const {
+    const NumericColumn<int64_t>& frame_depths() const { return frame_depths_; }
+    const NumericColumn<int64_t>& parent_callsite_ids() const {
       return parent_callsite_ids_;
     }
-    const std::deque<int64_t>& frame_ids() const { return frame_ids_; }
+    const NumericColumn<int64_t>& frame_ids() const { return frame_ids_; }
 
    private:
-    std::deque<int64_t> frame_depths_;
-    std::deque<int64_t> parent_callsite_ids_;
-    std::deque<int64_t> frame_ids_;
+    NumericColumn<int64_t> frame_depths_;
+    NumericColumn<int64_t> parent_callsite_ids_;
+    NumericColumn<int64_t> frame_ids_;
   };
 
   class HeapProfileMappings {
@@ -682,18 +731,18 @@ class TraceStorage {
     }
 
     const std::deque<StringId>& build_ids() const { return build_ids_; }
-    const std::deque<int64_t>& offsets() const { return offsets_; }
-    const std::deque<int64_t>& starts() const { return starts_; }
-    const std::deque<int64_t>& ends() const { return ends_; }
-    const std::deque<int64_t>& load_biases() const { return load_biases_; }
+    const NumericColumn<int64_t>& offsets() const { return offsets_; }
+    const NumericColumn<int64_t>& starts() const { return starts_; }
+    const NumericColumn<int64_t>& ends() const { return ends_; }
+    const NumericColumn<int64_t>& load_biases() const { return load_biases_; }
     const std::deque<StringId>& names() const { return names_; }
 
    private:
     std::deque<StringId> build_ids_;
-    std::deque<int64_t> offsets_;
-    std::deque<int64_t> starts_;
-    std::deque<int64_t> ends_;
-    std::deque<int64_t> load_biases_;
+    NumericColumn<int64_t> offsets_;
+    NumericColumn<int64_t> starts_;
+    NumericColumn<int64_t> ends_;
+    NumericColumn<int64_t> load_biases_;
     std::deque<StringId> names_;
   };
 
@@ -717,18 +766,18 @@ class TraceStorage {
       sizes_.emplace_back(row.size);
     }
 
-    const std::deque<int64_t>& timestamps() const { return timestamps_; }
-    const std::deque<UniquePid>& upids() const { return upids_; }
-    const std::deque<int64_t>& callsite_ids() const { return callsite_ids_; }
-    const std::deque<int64_t>& counts() const { return counts_; }
-    const std::deque<int64_t>& sizes() const { return sizes_; }
+    const NumericColumn<int64_t>& timestamps() const { return timestamps_; }
+    const NumericColumn<UniquePid>& upids() const { return upids_; }
+    const NumericColumn<int64_t>& callsite_ids() const { return callsite_ids_; }
+    const NumericColumn<int64_t>& counts() const { return counts_; }
+    const NumericColumn<int64_t>& sizes() const { return sizes_; }
 
    private:
-    std::deque<int64_t> timestamps_;
-    std::deque<UniquePid> upids_;
-    std::deque<int64_t> callsite_ids_;
-    std::deque<int64_t> counts_;
-    std::deque<int64_t> sizes_;
+    NumericColumn<int64_t> timestamps_;
+    NumericColumn<UniquePid> upids_;
+    NumericColumn<int64_t> callsite_ids_;
+    NumericColumn<int64_t> counts_;
+    NumericColumn<int64_t> sizes_;
   };
 
   void ResetStorage();
