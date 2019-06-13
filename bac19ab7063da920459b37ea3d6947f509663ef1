@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7699ace_6e5cc7cb",
+        "filename": "protos/perfetto/metrics/android/cpu_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-13T12:46:38Z",
+      "side": 1,
+      "message": "Also can we have a comment on each of these protos to understand what they are aggregating.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "bac19ab7063da920459b37ea3d6947f509663ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ade38fa5_6ab94526",
+        "filename": "protos/perfetto/metrics/android/cpu_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-13T12:46:38Z",
+      "side": 1,
+      "message": "Can we make these names a bit more specific or (preferably) nest these in the AndroidCpuMetric proto. Making them top level means that they will clash with all other protos in the entire metrics namespace which we definitely want to avoid.",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "bac19ab7063da920459b37ea3d6947f509663ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65cdc811_6a1def89",
+        "filename": "src/trace_processor/metrics/android/android_cpu.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-13T12:46:38Z",
+      "side": 1,
+      "message": "For readability, can we have this one line per field.",
+      "range": {
+        "startLine": 45,
+        "startChar": 65,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "bac19ab7063da920459b37ea3d6947f509663ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
