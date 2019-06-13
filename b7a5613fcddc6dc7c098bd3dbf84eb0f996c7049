@@ -22,6 +22,23 @@
       "revId": "b7a5613fcddc6dc7c098bd3dbf84eb0f996c7049",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14f87bbf_5b5fd839",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-06-13T01:47:31Z",
+      "side": 1,
+      "message": "Forgot, we need to add comments about what these iid refers to, and what the iid in the previous packet refers to. One case it is local data vs other it refers to InternedData.\n\nAlso a comment about what streaming is might help.",
+      "revId": "b7a5613fcddc6dc7c098bd3dbf84eb0f996c7049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
