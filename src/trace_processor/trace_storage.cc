@@ -27,17 +27,15 @@ namespace trace_processor {
 
 namespace {
 
-template <typename T>
-void MaybeUpdateMinMax(T begin_it,
-                       T end_it,
+void MaybeUpdateMinMax(const NumericColumn<int64_t>& col,
                        int64_t* min_value,
                        int64_t* max_value) {
-  if (begin_it == end_it) {
+  if (col.Size() == 0)
     return;
-  }
-  std::pair<T, T> minmax = std::minmax_element(begin_it, end_it);
-  *min_value = std::min(*min_value, *minmax.first);
-  *max_value = std::max(*max_value, *minmax.second);
+
+  PERFETTO_DCHECK(col.IsSorted());
+  *min_value = std::min(*min_value, col.Get(0).value());
+  *max_value = std::max(*max_value, col.Get(col.Size() - 1).value());
 }
 
 std::vector<const char*> CreateRefTypeStringMap() {
@@ -115,18 +113,12 @@ void TraceStorage::SqlStats::RecordQueryEnd(uint32_t row, int64_t time_ended) {
 std::pair<int64_t, int64_t> TraceStorage::GetTraceTimestampBoundsNs() const {
   int64_t start_ns = std::numeric_limits<int64_t>::max();
   int64_t end_ns = std::numeric_limits<int64_t>::min();
-  MaybeUpdateMinMax(slices_.start_ns().begin(), slices_.start_ns().end(),
-                    &start_ns, &end_ns);
-  MaybeUpdateMinMax(counter_values_.timestamps().begin(),
-                    counter_values_.timestamps().end(), &start_ns, &end_ns);
-  MaybeUpdateMinMax(instants_.timestamps().begin(),
-                    instants_.timestamps().end(), &start_ns, &end_ns);
-  MaybeUpdateMinMax(nestable_slices_.start_ns().begin(),
-                    nestable_slices_.start_ns().end(), &start_ns, &end_ns);
-  MaybeUpdateMinMax(android_log_.timestamps().begin(),
-                    android_log_.timestamps().end(), &start_ns, &end_ns);
-  MaybeUpdateMinMax(raw_events_.timestamps().begin(),
-                    raw_events_.timestamps().end(), &start_ns, &end_ns);
+  MaybeUpdateMinMax(slices_.start_ns(), &start_ns, &end_ns);
+  MaybeUpdateMinMax(counter_values_.timestamps(), &start_ns, &end_ns);
+  MaybeUpdateMinMax(instants_.timestamps(), &start_ns, &end_ns);
+  MaybeUpdateMinMax(nestable_slices_.start_ns(), &start_ns, &end_ns);
+  MaybeUpdateMinMax(android_log_.timestamps(), &start_ns, &end_ns);
+  MaybeUpdateMinMax(raw_events_.timestamps(), &start_ns, &end_ns);
 
   if (start_ns == std::numeric_limits<int64_t>::max()) {
     return std::make_pair(0, 0);
