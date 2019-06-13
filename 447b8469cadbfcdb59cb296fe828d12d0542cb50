@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee1a439e_949038d6",
+        "filename": "ui/src/tracks/gpu_freq/common.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-13T15:24:31Z",
+      "side": 1,
+      "message": "nit: if you run \"git cl format\", it should get rid of these space things.",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "447b8469cadbfcdb59cb296fe828d12d0542cb50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
