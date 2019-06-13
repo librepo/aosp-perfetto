@@ -42,6 +42,7 @@ default_targets = [
     '//:perfetto_trace_protos',
     '//:perfetto_unittests',
     '//:perfetto',
+    '//:trace_processor',
     '//:traced',
     '//:traced_probes',
     '//:trace_to_text',
