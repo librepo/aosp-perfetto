@@ -46,6 +46,30 @@
       "revId": "89bd922cc982539ac26c5a6e55a64a61293f6137",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb821b2f_a820f1ee",
+        "filename": "tools/gen_merged_protos",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-13T14:23:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9e6e2f4_dcd9c90c",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 56
+      },
+      "revId": "89bd922cc982539ac26c5a6e55a64a61293f6137",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
