@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f386489b_455f1d32",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-06-13T22:11:57Z",
+      "side": 1,
+      "message": "Can you add a comment with a link to where the \"master\" version of this list is? And we should comment on the Chrome-side of this as well; plus a TODO to avoid needing to manually keep these in sync in the future.",
+      "revId": "57fb5ca2e852593171afcf84fb0e39a8938bb0a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c806319_851ea51e",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-06-13T22:11:57Z",
+      "side": 1,
+      "message": "nit: extra line",
+      "revId": "57fb5ca2e852593171afcf84fb0e39a8938bb0a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
