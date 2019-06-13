@@ -30,6 +30,7 @@ CONFIG_PROTOS = (
   'protos/perfetto/config/chrome/chrome_config.proto',
   'protos/perfetto/config/data_source_config.proto',
   'protos/perfetto/config/ftrace/ftrace_config.proto',
+  'protos/perfetto/config/gpu/gpu_counter_config.proto',
   'protos/perfetto/config/inode_file/inode_file_config.proto',
   'protos/perfetto/config/power/android_power_config.proto',
   'protos/perfetto/config/process_stats/process_stats_config.proto',
