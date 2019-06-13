@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "bacd4d71_0251c9e0",
+        "filename": "ui/src/tracks/gpu_freq/common.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1509412
+      },
+      "writtenOn": "2019-06-13T15:03:18Z",
+      "side": 1,
+      "message": "Yes -- forgot to clear that out.",
+      "parentUuid": "14c64d9f_481e9d84",
+      "revId": "720ae885fcac32b1287cd6d5893a2be9d27af6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b835275e_fd3a0e0f",
         "filename": "ui/src/tracks/gpu_freq/frontend.ts",
         "patchSetId": 4
@@ -47,6 +65,24 @@
       "writtenOn": "2019-06-13T14:51:19Z",
       "side": 1,
       "message": "I guess the change from 45 to 85 was to make the colors different from CPU freq - but they are a bit bright now. Not worth spending lots of time on so maybe just lower the saturation to 70 to make the change less intense",
+      "revId": "720ae885fcac32b1287cd6d5893a2be9d27af6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "407fe752_b4a4039a",
+        "filename": "ui/src/tracks/gpu_freq/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1509412
+      },
+      "writtenOn": "2019-06-13T15:03:18Z",
+      "side": 1,
+      "message": "Yes -- that was the reason. I was thinking of doing something a little more involved (i.e. add another parameter to the color generator that could be set to change the hue offset differently for CPU, GPU or whatever else) but figured this would be easier :)\n\nI\u0027ll dial it down to 70.",
+      "parentUuid": "b835275e_fd3a0e0f",
       "revId": "720ae885fcac32b1287cd6d5893a2be9d27af6b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
