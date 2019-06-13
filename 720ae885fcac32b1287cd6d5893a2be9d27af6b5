@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "891dec01_50dab4b7",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-06-13T14:51:19Z",
+      "side": 1,
+      "message": "Ideally this would have a different icon on the main menu than CPU, not sure what would be appropriate though!",
+      "revId": "720ae885fcac32b1287cd6d5893a2be9d27af6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c64d9f_481e9d84",
+        "filename": "ui/src/tracks/gpu_freq/common.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-06-13T14:51:19Z",
+      "side": 1,
+      "message": "idles is unnecessary for this one right?",
+      "revId": "720ae885fcac32b1287cd6d5893a2be9d27af6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b835275e_fd3a0e0f",
+        "filename": "ui/src/tracks/gpu_freq/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-06-13T14:51:19Z",
+      "side": 1,
+      "message": "I guess the change from 45 to 85 was to make the colors different from CPU freq - but they are a bit bright now. Not worth spending lots of time on so maybe just lower the saturation to 70 to make the change less intense",
+      "revId": "720ae885fcac32b1287cd6d5893a2be9d27af6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
