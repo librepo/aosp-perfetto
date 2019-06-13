@@ -40,6 +40,8 @@ std::string ToHex(const char* build_id, size_t size) {
 
 }  // namespace
 
+HeapProfileTracker::InternLookup::~InternLookup() = default;
+
 HeapProfileTracker::HeapProfileTracker(TraceProcessorContext* context)
     : context_(context), empty_(context_->storage->InternString({"", 0})) {}
 
@@ -51,14 +53,14 @@ void HeapProfileTracker::AddString(ProfileIndex pidx,
   string_map_.emplace(std::make_pair(pidx, id), str);
 }
 
-void HeapProfileTracker::AddMapping(ProfileIndex pidx,
-                                    SourceMappingId id,
-                                    const SourceMapping& mapping) {
+int64_t HeapProfileTracker::AddMapping(ProfileIndex pidx,
+                                       SourceMappingId id,
+                                       const SourceMapping& mapping) {
   auto opt_name_id = FindString(pidx, mapping.name_id);
   if (!opt_name_id) {
     context_->storage->IncrementStats(stats::heapprofd_invalid_string_id);
     PERFETTO_DFATAL("Invalid string.");
-    return;
+    return -1;
   }
   const StringId name_id = opt_name_id.value();
 
@@ -66,7 +68,7 @@ void HeapProfileTracker::AddMapping(ProfileIndex pidx,
   if (!opt_build_id) {
     context_->storage->IncrementStats(stats::heapprofd_invalid_string_id);
     PERFETTO_DFATAL("Invalid string.");
-    return;
+    return -1;
   }
   const StringId raw_build_id = opt_build_id.value();
   NullTermStringView raw_build_id_str =
@@ -95,26 +97,24 @@ void HeapProfileTracker::AddMapping(ProfileIndex pidx,
     mapping_idx_.emplace(row, cur_row);
   }
   mappings_.emplace(std::make_pair(pidx, id), cur_row);
+  return cur_row;
 }
 
-void HeapProfileTracker::AddFrame(ProfileIndex pidx,
-                                  SourceFrameId id,
-                                  const SourceFrame& frame) {
+int64_t HeapProfileTracker::AddFrame(ProfileIndex pidx,
+                                     SourceFrameId id,
+                                     const SourceFrame& frame) {
   auto opt_str_id = FindString(pidx, frame.name_id);
   if (!opt_str_id) {
     context_->storage->IncrementStats(stats::heapprofd_invalid_string_id);
     PERFETTO_DFATAL("Invalid string.");
-    return;
+    return -1;
   }
   const StringId& str_id = opt_str_id.value();
 
-  auto mapping_it = mappings_.find({pidx, frame.mapping_id});
-  if (mapping_it == mappings_.end()) {
-    context_->storage->IncrementStats(stats::heapprofd_invalid_mapping_id);
-    PERFETTO_DFATAL("Invalid mapping.");
-    return;
-  }
-  int64_t mapping_row = mapping_it->second;
+  auto maybe_mapping = FindMapping(pidx, frame.mapping_id);
+  if (!maybe_mapping)
+    return -1;
+  int64_t mapping_row = *maybe_mapping;
 
   TraceStorage::HeapProfileFrames::Row row{str_id, mapping_row,
                                            static_cast<int64_t>(frame.rel_pc)};
@@ -128,11 +128,12 @@ void HeapProfileTracker::AddFrame(ProfileIndex pidx,
     frame_idx_.emplace(row, cur_row);
   }
   frames_.emplace(std::make_pair(pidx, id), cur_row);
+  return cur_row;
 }
 
-void HeapProfileTracker::AddCallstack(ProfileIndex pidx,
-                                      SourceCallstackId id,
-                                      const SourceCallstack& frame_ids) {
+int64_t HeapProfileTracker::AddCallstack(ProfileIndex pidx,
+                                         SourceCallstackId id,
+                                         const SourceCallstack& frame_ids) {
   // TODO(fmayer): This should be NULL.
   int64_t parent_id = -1;
   for (size_t depth = 0; depth < frame_ids.size(); ++depth) {
@@ -145,13 +146,10 @@ void HeapProfileTracker::AddCallstack(ProfileIndex pidx,
     }
 
     uint64_t frame_id = frame_ids[depth];
-    auto it = frames_.find({pidx, frame_id});
-    if (it == frames_.end()) {
-      context_->storage->IncrementStats(stats::heapprofd_invalid_frame_id);
-      PERFETTO_DFATAL("Unknown frames.");
-      return;
-    }
-    int64_t frame_row = it->second;
+    auto maybe_frame_row = FindFrame(pidx, frame_id);
+    if (!maybe_frame_row)
+      return -1;
+    int64_t frame_row = *maybe_frame_row;
 
     TraceStorage::HeapProfileCallsites::Row row{static_cast<int64_t>(depth),
                                                 parent_id, frame_row};
@@ -168,19 +166,16 @@ void HeapProfileTracker::AddCallstack(ProfileIndex pidx,
     parent_id = self_id;
   }
   callstacks_.emplace(std::make_pair(pidx, id), parent_id);
+  return parent_id;
 }
 
 void HeapProfileTracker::AddAllocation(ProfileIndex pidx,
                                        const SourceAllocation& alloc) {
-  auto it = callstacks_.find({pidx, alloc.callstack_id});
-  if (it == callstacks_.end()) {
-    context_->storage->IncrementStats(stats::heapprofd_invalid_callstack_id);
-    PERFETTO_DFATAL("Unknown callstack %" PRIu64 " : %zu", alloc.callstack_id,
-                    callstacks_.size());
+  auto maybe_callstack_id = FindCallstack(pidx, alloc.callstack_id);
+  if (!maybe_callstack_id)
     return;
-  }
 
-  int64_t callstack_id = static_cast<int64_t>(it->second);
+  int64_t callstack_id = *maybe_callstack_id;
 
   UniquePid upid = context_->process_tracker->GetOrCreateProcess(
       static_cast<uint32_t>(alloc.pid));
@@ -234,10 +229,12 @@ void HeapProfileTracker::StoreAllocation(ProfileIndex pidx,
   pending_allocs_.emplace_back(pidx, std::move(alloc));
 }
 
-void HeapProfileTracker::ApplyAllAllocations() {
+void HeapProfileTracker::ApplyAllAllocations(InternLookup* intern_lookup) {
+  intern_lookup_ = intern_lookup;
   for (const auto& p : pending_allocs_)
     AddAllocation(p.first, p.second);
   pending_allocs_.clear();
+  intern_lookup_ = nullptr;
 }
 
 int64_t HeapProfileTracker::GetDatabaseFrameIdForTesting(
@@ -261,8 +258,78 @@ base::Optional<StringId> HeapProfileTracker::FindString(ProfileIndex pidx,
 
   auto it = string_map_.find({pidx, id});
   if (it == string_map_.end()) {
+    if (intern_lookup_) {
+      auto interned_str = intern_lookup_->GetString(id);
+      if (interned_str)
+        return interned_str;
+    }
     context_->storage->IncrementStats(stats::heapprofd_invalid_string_id);
     PERFETTO_DFATAL("Invalid string.");
+    return res;
+  }
+  res = it->second;
+  return res;
+}
+
+base::Optional<int64_t> HeapProfileTracker::FindMapping(
+    ProfileIndex pidx,
+    SourceMappingId mapping_id) {
+  base::Optional<int64_t> res;
+  auto it = mappings_.find({pidx, mapping_id});
+  if (it == mappings_.end()) {
+    if (intern_lookup_) {
+      auto interned_mapping = intern_lookup_->GetMapping(mapping_id);
+      if (interned_mapping) {
+        res = AddMapping(pidx, mapping_id, *interned_mapping);
+        return res;
+      }
+    }
+    context_->storage->IncrementStats(stats::heapprofd_invalid_mapping_id);
+    PERFETTO_DFATAL("Unknown mapping %" PRIu64 " : %zu", mapping_id,
+                    mappings_.size());
+    return res;
+  }
+  res = it->second;
+  return res;
+}
+
+base::Optional<int64_t> HeapProfileTracker::FindFrame(ProfileIndex pidx,
+                                                      SourceFrameId frame_id) {
+  base::Optional<int64_t> res;
+  auto it = frames_.find({pidx, frame_id});
+  if (it == frames_.end()) {
+    if (intern_lookup_) {
+      auto interned_frame = intern_lookup_->GetFrame(frame_id);
+      if (interned_frame) {
+        res = AddFrame(pidx, frame_id, *interned_frame);
+        return res;
+      }
+    }
+    context_->storage->IncrementStats(stats::heapprofd_invalid_frame_id);
+    PERFETTO_DFATAL("Unknown callstack %" PRIu64 " : %zu", frame_id,
+                    frames_.size());
+    return res;
+  }
+  res = it->second;
+  return res;
+}
+
+base::Optional<int64_t> HeapProfileTracker::FindCallstack(
+    ProfileIndex pidx,
+    SourceCallstackId callstack_id) {
+  base::Optional<int64_t> res;
+  auto it = callstacks_.find({pidx, callstack_id});
+  if (it == callstacks_.end()) {
+    if (intern_lookup_) {
+      auto interned_callstack = intern_lookup_->GetCallstack(callstack_id);
+      if (interned_callstack) {
+        res = AddCallstack(pidx, callstack_id, *interned_callstack);
+        return res;
+      }
+    }
+    context_->storage->IncrementStats(stats::heapprofd_invalid_callstack_id);
+    PERFETTO_DFATAL("Unknown callstack %" PRIu64 " : %zu", callstack_id,
+                    callstacks_.size());
     return res;
   }
   res = it->second;
