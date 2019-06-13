@@ -50,6 +50,12 @@ default_targets = [
     '//:trigger_perfetto',
 ]
 
+# Default targets to translate to the blueprint file but adding the module
+# prefix to avoid collisions.
+prefixed_default_targets = [
+    '//:trace_processor',
+]
+
 # Defines a custom init_rc argument to be applied to the corresponding output
 # blueprint target.
 target_initrc = {
@@ -683,7 +689,8 @@ def main():
         desc = gn_utils.create_build_description(gn_args)
 
     blueprint = create_blueprint_for_targets(desc, args.targets or
-                                             default_targets)
+                                             (default_targets +
+                                                prefixed_default_targets))
     output = [
         """// Copyright (C) 2017 The Android Open Source Project
 //
