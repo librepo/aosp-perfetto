@@ -244,12 +244,6 @@ void UnwindingWorker::OnDisconnect(base::UnixSocket* self) {
   // disconnected due to an error condition (i.e. buffer overflow) or
   // volutarily. Because a buffer overflow leads to an immediate disconnect, we
   // do not need these stats when heapprofd tears down the tracing session.
-  //
-  // TODO(fmayer): We should make it that normal disconnects also go through
-  // this code path, so we can write other stats to the result. This will also
-  // allow us to free the bookkeeping data earlier for processes that exit
-  // during the session. See TODO in
-  // HeapprofdProducer::HandleSocketDisconnected.
   SharedRingBuffer::Stats stats = {};
   {
     auto lock = shmem.AcquireLock(ScopedSpinlock::Mode::Try);
@@ -393,7 +387,13 @@ void UnwindingWorker::PostDisconnectSocket(pid_t pid) {
 }
 
 void UnwindingWorker::HandleDisconnectSocket(pid_t pid) {
-  client_data_.erase(pid);
+  auto it = client_data_.find(pid);
+  if (it == client_data_.end()) {
+    PERFETTO_DFATAL_OR_ELOG("Trying to disconnect unknown socket.");
+    return;
+  }
+  ClientData& client_data = it->second;
+  client_data.sock->Shutdown(true);
 }
 
 UnwindingWorker::Delegate::~Delegate() = default;
