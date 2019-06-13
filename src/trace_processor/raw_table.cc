@@ -253,9 +253,9 @@ void RawTable::ToSystrace(sqlite3_context* ctx,
   char line[4096];
   base::StringWriter writer(line, sizeof(line));
 
-  ftrace_utils::FormatSystracePrefix(raw_evts.timestamps()[row],
-                                     raw_evts.cpus()[row], thread.tid, tgid,
-                                     base::StringView(name), &writer);
+  ftrace_utils::FormatSystracePrefix(
+      raw_evts.timestamps().Get(row).value(), raw_evts.cpus().Get(row).value(),
+      thread.tid, tgid, base::StringView(name), &writer);
 
   const auto& event_name = storage_->GetString(raw_evts.name_ids()[row]);
   writer.AppendChar(' ');

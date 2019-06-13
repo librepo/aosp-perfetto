@@ -106,7 +106,7 @@ void SliceTracker::StartSlice(int64_t timestamp,
     return;
   }
   int64_t parent_stack_id =
-      depth == 0 ? 0 : slices->stack_ids()[stack->back().first];
+      depth == 0 ? 0 : slices->stack_ids().Get(stack->back().first).value();
   uint32_t slice_idx = slices->AddSlice(timestamp, duration, ref, ref_type, cat,
                                         name, depth, 0, parent_stack_id);
   stack->emplace_back(std::make_pair(slice_idx, ArgsTracker(context_)));
@@ -182,8 +182,10 @@ void SliceTracker::End(int64_t timestamp,
   if (name && slices->names()[slice_idx] != name)
     return;
 
-  PERFETTO_DCHECK(slices->durations()[slice_idx] == kPendingDuration);
-  slices->set_duration(slice_idx, timestamp - slices->start_ns()[slice_idx]);
+  PERFETTO_DCHECK(slices->durations().Get(slice_idx).value() ==
+                  kPendingDuration);
+  slices->set_duration(slice_idx,
+                       timestamp - slices->start_ns().Get(slice_idx).value());
 
   if (args_callback) {
     args_callback(
@@ -216,8 +218,8 @@ void SliceTracker::MaybeCloseStack(int64_t ts, SlicesStack* stack) {
   for (int i = static_cast<int>(stack->size()) - 1; i >= 0; i--) {
     uint32_t slice_idx = (*stack)[static_cast<size_t>(i)].first;
 
-    int64_t start_ts = slices.start_ns()[slice_idx];
-    int64_t dur = slices.durations()[slice_idx];
+    int64_t start_ts = slices.start_ns().Get(slice_idx).value();
+    int64_t dur = slices.durations().Get(slice_idx).value();
     int64_t end_ts = start_ts + dur;
     if (dur == kPendingDuration) {
       pending_dur_descendent = true;

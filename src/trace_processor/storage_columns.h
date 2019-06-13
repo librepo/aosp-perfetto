@@ -128,14 +128,14 @@ class StringColumn final : public StorageColumn {
 // Acessor trait (see below for definition).
 template <typename Accessor,
           typename sqlite_utils::is_numeric<typename Accessor::Type>* = nullptr>
-class NumericColumn : public StorageColumn {
+class NumericStorageColumn : public StorageColumn {
  public:
   // The type of the column. This is one of uint32_t, int32_t, uint64_t etc.
   using NumericType = typename Accessor::Type;
 
-  NumericColumn(std::string col_name, bool hidden, Accessor accessor)
+  NumericStorageColumn(std::string col_name, bool hidden, Accessor accessor)
       : StorageColumn(col_name, hidden), accessor_(accessor) {}
-  ~NumericColumn() override = default;
+  ~NumericStorageColumn() override = default;
 
   void ReportResult(sqlite3_context* ctx, uint32_t row) const override {
     sqlite_utils::ReportSqliteResult(ctx, accessor_.Get(row));
@@ -350,19 +350,19 @@ class StringVectorAccessor : public Accessor<NullTermStringView> {
 // An accessor implementation for numeric columns which uses a deque as the
 // backing storage with an opitonal index for quick equality filtering.
 template <typename NumericType>
-class NumericDequeAccessor : public Accessor<NumericType> {
+class NumericColumnAccessor : public Accessor<NumericType> {
  public:
-  NumericDequeAccessor(const std::deque<NumericType>* deque,
-                       const std::deque<std::vector<uint32_t>>* index,
-                       bool has_ordering)
+  NumericColumnAccessor(const NumericColumn<NumericType>* deque,
+                        const std::deque<std::vector<uint32_t>>* index,
+                        bool has_ordering)
       : deque_(deque), index_(index), has_ordering_(has_ordering) {}
-  ~NumericDequeAccessor() override = default;
+  ~NumericColumnAccessor() override = default;
 
-  uint32_t Size() const override {
-    return static_cast<uint32_t>(deque_->size());
+  uint32_t Size() const override { return deque_->Size(); }
+
+  NumericType Get(uint32_t idx) const override {
+    return deque_->Get(idx).value();
   }
-
-  NumericType Get(uint32_t idx) const override { return (*deque_)[idx]; }
 
   bool HasOrdering() const override { return has_ordering_; }
 
@@ -390,7 +390,7 @@ class NumericDequeAccessor : public Accessor<NumericType> {
   }
 
  private:
-  const std::deque<NumericType>* deque_ = nullptr;
+  const NumericColumn<NumericType>* deque_ = nullptr;
   const std::deque<std::vector<uint32_t>>* index_ = nullptr;
   bool has_ordering_ = false;
 };
