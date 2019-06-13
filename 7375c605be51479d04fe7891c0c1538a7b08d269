@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fca77d90_8a2c0842",
+        "filename": "src/trace_processor/fuchsia_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-13T10:08:57Z",
+      "side": 1,
+      "message": "You can use .ToStdString() on StringView here.",
+      "range": {
+        "startLine": 211,
+        "startChar": 14,
+        "endLine": 211,
+        "endChar": 69
+      },
+      "revId": "7375c605be51479d04fe7891c0c1538a7b08d269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e84c7a85_01ea2ecb",
+        "filename": "src/trace_processor/fuchsia_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-13T10:08:57Z",
+      "side": 1,
+      "message": "Is a DLOG sufficient here or would adding a stat to the stats table be a good  idea so we see this as an issue on release builds?",
+      "range": {
+        "startLine": 246,
+        "startChar": 59,
+        "endLine": 247,
+        "endChar": 80
+      },
+      "revId": "7375c605be51479d04fe7891c0c1538a7b08d269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
