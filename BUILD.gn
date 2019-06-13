@@ -46,11 +46,10 @@ group("all") {
   testonly = true  # allow to build also test targets
   deps = [
     ":perfetto_unittests",
+    ":trace_processor",
+    ":trace_processor_shell",
     "src/protozero/protoc_plugin($host_toolchain)",
   ]
-  if (perfetto_build_standalone || build_with_chromium) {
-    deps += [ ":trace_processor" ]
-  }
   if (perfetto_build_standalone || perfetto_build_with_android) {
     deps += [
       ":perfetto",
@@ -101,15 +100,22 @@ group("default") {
   ]
 }
 
+# The library which eases processing of Perfetto traces by exposing reading
+# friendly APIs.
+static_library("trace_processor") {
+  complete_static_lib = true
+  deps = [
+    "src/trace_processor:lib",
+  ]
+}
+
 # The trace processor shell executable. An interactive shell that allows to
 # make queries on the trace using the terminal.
-if (perfetto_build_standalone || build_with_chromium) {
-  group("trace_processor") {
-    deps = [
-      "src/trace_processor:trace_processor_shell",
-    ]
-    testonly = true  # We need this for proto full.
-  }
+executable("trace_processor_shell") {
+  deps = [
+    "src/trace_processor:trace_processor_shell",
+  ]
+  testonly = true  # We need this for proto full.
 }
 
 if (perfetto_build_standalone) {
