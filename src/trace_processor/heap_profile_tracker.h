@@ -19,6 +19,8 @@
 
 #include <deque>
 
+#include "perfetto/ext/base/optional.h"
+
 #include "perfetto/trace/profiling/profile_common.pbzero.h"
 #include "perfetto/trace/profiling/profile_packet.pbzero.h"
 #include "src/trace_processor/trace_storage.h"
@@ -36,14 +38,14 @@ struct hash<std::pair<uint32_t, int64_t>> {
 };
 
 template <>
-struct hash<std::vector<uint64_t>> {
-  using argument_type = std::vector<uint64_t>;
+struct hash<std::vector<uint32_t>> {
+  using argument_type = std::vector<uint32_t>;
   using result_type = size_t;
 
   result_type operator()(const argument_type& p) const {
     size_t h = 0u;
     for (auto v : p)
-      h = h ^ std::hash<uint64_t>{}(v);
+      h = h ^ std::hash<uint32_t>{}(v);
     return h;
   }
 };
@@ -56,7 +58,7 @@ class TraceProcessorContext;
 
 class HeapProfileTracker {
  public:
-  using SourceStringId = uint64_t;
+  using SourceStringId = uint32_t;
 
   struct SourceMapping {
     SourceStringId build_id = 0;
@@ -66,14 +68,14 @@ class HeapProfileTracker {
     uint64_t load_bias = 0;
     SourceStringId name_id = 0;
   };
-  using SourceMappingId = uint64_t;
+  using SourceMappingId = uint32_t;
 
   struct SourceFrame {
     SourceStringId name_id = 0;
     SourceMappingId mapping_id = 0;
     uint64_t rel_pc = 0;
   };
-  using SourceFrameId = uint64_t;
+  using SourceFrameId = uint32_t;
 
   using SourceCallstack = std::vector<SourceFrameId>;
   using SourceCallstackId = uint64_t;
@@ -90,21 +92,35 @@ class HeapProfileTracker {
     uint64_t free_count = 0;
   };
 
+  class InternLookup {
+   public:
+    virtual ~InternLookup();
+
+    virtual base::Optional<StringId> GetString(SourceStringId) = 0;
+    virtual base::Optional<SourceMapping> GetMapping(SourceMappingId) = 0;
+    virtual base::Optional<SourceFrame> GetFrame(SourceFrameId) = 0;
+    // In order to support LegacyCallstack messages, SourceCallstackId is
+    // uint64_t. The callstacks that are interned in the global intern
+    // table are always within range of uint32_t, so we use that type
+    // explicitly here.
+    virtual base::Optional<SourceCallstack> GetCallstack(uint32_t) = 0;
+  };
+
   explicit HeapProfileTracker(TraceProcessorContext* context);
 
   void AddString(SourceStringId, StringId);
-  void AddMapping(SourceMappingId, const SourceMapping&);
-  void AddFrame(SourceFrameId, const SourceFrame&);
-  void AddCallstack(SourceCallstackId, const SourceCallstack&);
+  int64_t AddMapping(SourceMappingId, const SourceMapping&);
+  int64_t AddFrame(SourceFrameId, const SourceFrame&);
+  int64_t AddCallstack(SourceCallstackId, const SourceCallstack&);
 
   void StoreAllocation(SourceAllocation);
   // Call after the last profile packet of a dump to commit the allocations
   // that had been stored using StoreAllocation and clear internal indicies
   // for that dump.
-  void FinalizeProfile();
+  void FinalizeProfile(InternLookup* lookup);
   // Only commit the allocations that had been stored using StoreAllocations.
   // This is only needed in tests, use FinalizeProfile instead.
-  void CommitAllocations();
+  void CommitAllocations(InternLookup* lookup);
   int64_t GetDatabaseFrameIdForTesting(SourceFrameId);
 
   ~HeapProfileTracker();
@@ -112,7 +128,20 @@ class HeapProfileTracker {
  private:
   void AddAllocation(const SourceAllocation&);
 
+  // Gets the row number of string / mapping / frame / callstack previously
+  // added through AddString / AddMapping/ AddFrame / AddCallstack.
+  //
+  // If it is not found, look up the string / mapping / frame / callstack in
+  // the global InternedData state, and if found, add to the database, if not
+  // already added before.
+  //
+  // This is to support both ProfilePackets that contain the interned data
+  // (for Android Q) and where the interned data is kept globally in
+  // InternedData (for versions newer than Q).
   base::Optional<StringId> FindString(SourceStringId);
+  base::Optional<int64_t> FindMapping(SourceMappingId);
+  base::Optional<int64_t> FindFrame(SourceFrameId);
+  base::Optional<int64_t> FindCallstack(SourceCallstackId);
 
   std::unordered_map<SourceStringId, StringId> string_map_;
   std::unordered_map<SourceMappingId, int64_t> mappings_;
@@ -133,6 +162,8 @@ class HeapProfileTracker {
   std::unordered_map<std::pair<UniquePid, int64_t>,
                      TraceStorage::HeapProfileAllocations::Row>
       prev_free_;
+
+  InternLookup* intern_lookup_ = nullptr;
 
   TraceProcessorContext* const context_;
   const StringId empty_;
