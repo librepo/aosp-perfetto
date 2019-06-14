@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce92f559_da53c5c0",
+        "filename": "gn/standalone/android.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-14T13:42:54Z",
+      "side": 1,
+      "message": "Is this intentional? Why is this required?\nWe are sticking with 21 because that\u0027s what chrome supports. The risk is that we start using APIs that won\u0027t work in Chrome then.\nI can\u0027t tell which part of the CL requires bumping this",
+      "range": {
+        "startLine": 16,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "432947b1fb244b971d2345c2bcea1f6a2924e3de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b05073ae_3b3249b6",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-14T13:42:54Z",
+      "side": 1,
+      "message": "can you specify is this is a full match only or supports wildcards?",
+      "range": {
+        "startLine": 912,
+        "startChar": 44,
+        "endLine": 912,
+        "endChar": 45
+      },
+      "revId": "432947b1fb244b971d2345c2bcea1f6a2924e3de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a14b908_7b9d702a",
+        "filename": "src/traced/probes/packages_list/packages_list_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-14T13:42:54Z",
+      "side": 1,
+      "message": "since you are here, can we avoid nesting if blockes here and instead:\n\nif (!ReadPackagesListLine(line, \u0026pkg_struct)) {\n  parsed_fully \u003d false;\n  continue;\n}\n\nseems more readable to me",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "432947b1fb244b971d2345c2bcea1f6a2924e3de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
