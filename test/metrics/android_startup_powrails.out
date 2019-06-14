@@ -1,0 +1,36 @@
+android_powrails{
+   power_rails{
+      name: "power.PR_1_uws"
+      energy_data {
+        timestamp_ms: 5
+	energy: 12
+      }
+      energy_data {
+        timestamp_ms: 6
+	energy: 50
+      }
+    }
+   power_rails{
+      name: "power.PR_2_uws"
+      energy_data {
+        timestamp_ms: 5
+	energy: 10
+      }
+      energy_data {
+        timestamp_ms: 6
+	energy: 70
+      }
+    }
+    power_rails{
+      name: "power.PR_3_uws"
+      energy_data {
+        timestamp_ms: 5
+	energy: 8
+      }
+      energy_data {
+        timestamp_ms: 6
+	energy: 15
+      }
+    }
+
+}
