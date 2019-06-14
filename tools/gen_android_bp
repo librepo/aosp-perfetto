@@ -44,10 +44,16 @@ default_targets = [
     '//:perfetto',
     '//:traced',
     '//:traced_probes',
+    '//:trace_processor_shell',
     '//:trace_to_text',
     '//:heapprofd_client',
     '//:heapprofd',
     '//:trigger_perfetto',
+]
+
+# Targets which are testonly but should still be a cc_binary.
+non_test_binaries = [
+    '//:trace_processor_shell',
 ]
 
 # Defines a custom init_rc argument to be applied to the corresponding output
@@ -552,7 +558,7 @@ def create_modules_from_target(blueprint, desc, target_name):
     if target['type'] == 'executable':
         if 'host' in target['toolchain'] or target_name in target_host_only:
             module_type = 'cc_binary_host'
-        elif target.get('testonly'):
+        elif target.get('testonly') and target_name not in non_test_binaries:
             module_type = 'cc_test'
         else:
             module_type = 'cc_binary'
