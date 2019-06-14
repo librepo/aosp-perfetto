@@ -61,7 +61,6 @@ std::string GetTemp() {
   return tmp;
 }
 
-using ::perfetto::protos::Callstack;
 using ::perfetto::protos::Frame;
 using ::perfetto::protos::InternedString;
 using ::perfetto::protos::Mapping;
@@ -107,7 +106,8 @@ void DumpProfilePacket(std::vector<ProfilePacket>& packet_fragments,
 
   std::map<uint64_t, const std::vector<uint64_t>> callstack_lookup;
   for (const ProfilePacket& packet : packet_fragments) {
-    for (const Callstack& callstack : packet.callstacks()) {
+    for (const ProfilePacket::LegacyCallstack& callstack :
+         packet.callstacks()) {
       std::vector<uint64_t> frame_ids(
           static_cast<size_t>(callstack.frame_ids().size()));
       std::reverse_copy(callstack.frame_ids().cbegin(),
