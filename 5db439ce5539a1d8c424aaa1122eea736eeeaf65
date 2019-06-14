@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8ac5844a_ce0a3ee9",
+        "filename": "protos/perfetto/metrics/android/cpu_metric.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1509131
+      },
+      "writtenOn": "2019-06-14T09:50:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc3025e9_06f5f046",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "5db439ce5539a1d8c424aaa1122eea736eeeaf65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26d9759c_98c59071",
         "filename": "protos/perfetto/metrics/android/cpu_metric.proto",
         "patchSetId": 17
@@ -69,6 +93,30 @@
       "revId": "5db439ce5539a1d8c424aaa1122eea736eeeaf65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a7746f_820b1820",
+        "filename": "protos/perfetto/metrics/android/cpu_metric.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1509131
+      },
+      "writtenOn": "2019-06-14T09:50:02Z",
+      "side": 1,
+      "message": "Idle thread is not included.",
+      "parentUuid": "c0872fed_5af08c7c",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "5db439ce5539a1d8c424aaa1122eea736eeeaf65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
