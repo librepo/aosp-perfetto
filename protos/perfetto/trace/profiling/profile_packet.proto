@@ -22,10 +22,19 @@ import "perfetto/trace/profiling/profile_common.proto";
 package perfetto.protos;
 
 message ProfilePacket {
+  // In Android Q, heapprofd produced callstack ids that are out of range for
+  // uint32. This is why we need a separate message here in order to decode
+  // those. All other ids are within range of uint32, so we can reuse the new
+  // messages for strings, mappings, and frames.
+  message LegacyCallstack {
+    optional uint64 iid = 1;
+    // Frames of this callstack. Bottom frame first.
+    repeated uint32 frame_ids = 2;
+  }
   repeated InternedString strings = 1;
   repeated Mapping mappings = 4;
   repeated Frame frames = 2;
-  repeated Callstack callstacks = 3;
+  repeated LegacyCallstack callstacks = 3;
 
   message HeapSample {
     optional uint64 callstack_id = 1;

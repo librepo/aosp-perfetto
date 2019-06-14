@@ -2717,33 +2717,33 @@ message PowerRails {
 
 // TODO(fmayer): Move to a common location.
 message InternedString {
-  optional uint64 iid = 1;
+  optional uint32 iid = 1;
   optional bytes str = 2;
 }
 
 message Mapping {
-  optional uint64 iid = 1;       // Interning key.
-  optional uint64 build_id = 2;  // Interning key.
+  optional uint32 iid = 1;       // Interning key.
+  optional uint32 build_id = 2;  // Interning key.
   optional uint64 offset = 3;
   optional uint64 start = 4;
   optional uint64 end = 5;
   optional uint64 load_bias = 6;
   // E.g. ["system", "lib64", "libc.so"]
-  repeated uint64 path_string_ids = 7;  // id of string.
+  repeated uint32 path_string_ids = 7;  // id of string.
 }
 
 message Frame {
-  optional uint64 iid = 1;  // Interning key
+  optional uint32 iid = 1;  // Interning key
   // E.g. "fopen"
-  optional uint64 function_name_id = 2;  // id of string.
-  optional uint64 mapping_id = 3;
+  optional uint32 function_name_id = 2;  // id of string.
+  optional uint32 mapping_id = 3;
   optional uint64 rel_pc = 4;
 }
 
 message Callstack {
-  optional uint64 iid = 1;
+  optional uint32 iid = 1;
   // Frames of this callstack. Bottom frame first.
-  repeated uint64 frame_ids = 2;
+  repeated uint32 frame_ids = 2;
 }
 
 // End of protos/perfetto/trace/profiling/profile_common.proto
@@ -2751,10 +2751,19 @@ message Callstack {
 // Begin of protos/perfetto/trace/profiling/profile_packet.proto
 
 message ProfilePacket {
+  // In Android Q, heapprofd produced callstack ids that are out of range for
+  // uint32. This is why we need a separate message here in order to decode
+  // those. All other ids are within range of uint32, so we can reuse the new
+  // messages for strings, mappings, and frames.
+  message LegacyCallstack {
+    optional uint64 iid = 1;
+    // Frames of this callstack. Bottom frame first.
+    repeated uint32 frame_ids = 2;
+  }
   repeated InternedString strings = 1;
   repeated Mapping mappings = 4;
   repeated Frame frames = 2;
-  repeated Callstack callstacks = 3;
+  repeated LegacyCallstack callstacks = 3;
 
   message HeapSample {
     optional uint64 callstack_id = 1;
