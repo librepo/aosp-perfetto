@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb89e6f4_993f6764",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-06-14T17:40:25Z",
+      "side": 1,
+      "message": "Mental note for a future CL: I don\u0027t think this is necessary to specify; it\u0027s not really a part of the format itself, it\u0027s just an implementation detail. We could easily have another trace emitter which interleave these symbols alongside the regular trace packets and everything should still work normally.",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "545776eec7dece97afc57ade5fd90c34e4bc4329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
