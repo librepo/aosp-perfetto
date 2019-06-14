@@ -1,0 +1,7 @@
+Code-Review+2: Lalit Maganti <lalitm@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Brian Hamrick <bhamrick@google.com>
+Submitted-at: Fri, 14 Jun 2019 16:45:22 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/980156
+Project: platform/external/perfetto
+Branch: refs/heads/master
