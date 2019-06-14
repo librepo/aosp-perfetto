@@ -589,6 +589,7 @@ struct CommandLineOptions {
   std::string sqlite_file_path;
   std::string metric_names;
   std::string metric_output;
+  std::string metric_extra;
   std::string trace_file_path;
   bool launch_shell = false;
 };
@@ -664,17 +665,19 @@ void PrintUsage(char** argv) {
       "successful\n"
       " -q|--query-file FILE               Read and execute an SQL query from "
       "a file.\n"
-      " -i|--interactive                           Starts interactive mode "
-      "even after a query file is specified with -q or --run-metrics.\n"
+      " -i|--interactive                   Starts interactive mode even after "
+      "a query file is specified with -q or --run-metrics.\n"
       " -e|--export FILE                   Export the trace into a SQLite "
       "database.\n"
       " --run-metrics x,y,z                Runs a comma separated list of "
       "metrics and prints the result as a TraceMetrics proto to stdout. The "
       "metrics specified can either be in-built metrics or SQL/proto files of "
       "extension metrics.\n"
-      " --metrics-output=[binary|text]      Allows the output of --run-metrics "
+      " --metrics-output=[binary|text]     Allows the output of --run-metrics "
       "to be specified in either proto binary or proto text format (default: "
-      "text)",
+      "text)"
+      " --metrics-extra PATH               Registers all SQL files and proto "
+      "files at the given path to the trace processor.",
       argv[0]);
 }
 
@@ -742,6 +745,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
   enum LongOption {
     OPT_RUN_METRICS = 1000,
     OPT_METRICS_OUTPUT,
+    OPT_METRICS_EXTRA,
   };
 
   static const struct option long_options[] = {
@@ -754,6 +758,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       {"export", required_argument, nullptr, 'e'},
       {"run-metrics", required_argument, nullptr, OPT_RUN_METRICS},
       {"metrics-output", required_argument, nullptr, OPT_METRICS_OUTPUT},
+      {"metrics-extra", required_argument, nullptr, OPT_METRICS_EXTRA},
       {nullptr, 0, nullptr, 0}};
 
   bool explicit_interactive = false;
@@ -802,6 +807,11 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
 
     if (option == OPT_METRICS_OUTPUT) {
       command_line_options.metric_output = optarg;
+      continue;
+    }
+
+    if (option == OPT_METRICS_EXTRA) {
+      command_line_options.metric_extra = optarg;
       continue;
     }
 
