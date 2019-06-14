@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "81fcdeda_0e16d138",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-06-14T01:27:22Z",
+      "side": 1,
+      "message": "I\u0027d assume that this is the master version that will be used in the future.\n\nSo, there is the definition of the enum in proto which is the source of truth.\n1. Then there is JSON exporter that converts the enums to strings.\n2. There is perfetto trace process that converts the enums to strings.\n\nIn the future the work of telemetry team will build proto2json using trace processor which will be used to convert these enums. At this point the 1st copy can be deleted. Then this is implicitly part of the delete json exporter TODO.",
+      "parentUuid": "f386489b_455f1d32",
+      "revId": "57fb5ca2e852593171afcf84fb0e39a8938bb0a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c806319_851ea51e",
         "filename": "src/trace_processor/proto_trace_tokenizer.cc",
         "patchSetId": 3
