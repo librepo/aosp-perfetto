@@ -46,6 +46,30 @@
       "revId": "545776eec7dece97afc57ade5fd90c34e4bc4329",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3858220e_d6af5cf2",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-06-14T18:33:14Z",
+      "side": 1,
+      "message": "Ahh I see; okay, yes that makes sense and would be good to clarify.",
+      "parentUuid": "8137c6d8_21dbddac",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "545776eec7dece97afc57ade5fd90c34e4bc4329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
