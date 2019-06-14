@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c8e3073_8658a054",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-14T15:52:46Z",
+      "side": 1,
+      "message": "The format we have in Perfetto is\nNext ID: \u003cnumber\u003e\nand it should be below all other comments.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "53760aa2c1e18da336d970e4fd71ec6f8611d4f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
