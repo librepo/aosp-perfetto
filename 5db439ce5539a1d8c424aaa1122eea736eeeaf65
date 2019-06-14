@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "c0872fed_5af08c7c",
+        "filename": "protos/perfetto/metrics/android/cpu_metric.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-06-14T09:38:04Z",
+      "side": 1,
+      "message": "Ooops, realized that this is only inside Thread now rather than an overall summary of the CPU, so the comment that I mentioned doesn\u0027t really make sense. Something like \"time that that thread was running on this CPU, in nanoseconds\" would work.\n\nBy the way, do we include the Idle thread in the output data?",
+      "parentUuid": "26d9759c_98c59071",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "5db439ce5539a1d8c424aaa1122eea736eeeaf65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6200a4ee_a3e48a04",
         "filename": "protos/perfetto/metrics/metrics.proto",
         "patchSetId": 17
