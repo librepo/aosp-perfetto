@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b341870_6af693aa",
+        "filename": "src/trace_processor/metrics/android/android_powrails.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-06-14T14:28:25Z",
+      "side": 1,
+      "message": "Let\u0027s do \"power.%\" (not sure what the actual format is to include a \"dot\" though, as by default it might be a special character as in some regex). Just to make sure that we don\u0027t match other future counters that start with \"power\"",
+      "range": {
+        "startLine": 19,
+        "startChar": 68,
+        "endLine": 19,
+        "endChar": 73
+      },
+      "revId": "240a7aa2289992d7bdd783f66d818c20c3aaa62e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2991cd_e2a2da15",
+        "filename": "src/trace_processor/metrics/android/android_powrails.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1060758
+      },
+      "writtenOn": "2019-06-14T14:28:25Z",
+      "side": 1,
+      "message": "Why do we divide by 1M? Don\u0027t we want to keep it as millis?",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "240a7aa2289992d7bdd783f66d818c20c3aaa62e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
