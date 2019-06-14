@@ -45,6 +45,54 @@
       "revId": "240a7aa2289992d7bdd783f66d818c20c3aaa62e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66757802_a4e01441",
+        "filename": "src/trace_processor/metrics/android/android_powrails.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1509131
+      },
+      "writtenOn": "2019-06-14T14:32:34Z",
+      "side": 1,
+      "message": "Yes, in the original proto it is ms but it gets converted to ns when creating the tables, so we need to convert back to ms.",
+      "parentUuid": "4d2991cd_e2a2da15",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "240a7aa2289992d7bdd783f66d818c20c3aaa62e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "229fcdee_4843432f",
+        "filename": "src/trace_processor/metrics/android/android_powrails.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1509131
+      },
+      "writtenOn": "2019-06-14T14:32:34Z",
+      "side": 1,
+      "message": "We can use the \u0027.\u0027",
+      "parentUuid": "4b341870_6af693aa",
+      "range": {
+        "startLine": 19,
+        "startChar": 68,
+        "endLine": 19,
+        "endChar": 73
+      },
+      "revId": "240a7aa2289992d7bdd783f66d818c20c3aaa62e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
