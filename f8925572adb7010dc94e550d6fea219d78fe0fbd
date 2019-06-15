@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fcd4cff_99abe05b",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1198568
+      },
+      "writtenOn": "2019-06-15T01:25:46Z",
+      "side": 1,
+      "message": "Without this, I get the following compile error:\n\n  FAILED: obj/ui/frontend/index.js obj/ui/engine/index.js obj/ui/controller/index.js obj/ui/query/index.js \npython ../../gn/standalone/build_tool_wrapper.py --path\u003d../../buildtools/nodejs/bin node ../../ui/node_modules/.bin/tsc --project ../../ui --outDir obj/ui\n../../ui/src/common/actions_unittest.ts(47,27): error TS2345: Argument of type \u0027{ route: string | null; nextId: number; recordConfig: { [x: string]: string | number | boolean | string[] | null; targetOS: string; mode: RecordMode; durationMs: number; bufferSizeMb: number; maxFileSizeMb: number; ... 29 more ...; procStatsPeriodMs: number; }; ... 13 more ...; frontendLocalState: { ...; }; }\u0027 is not assignable to parameter of type \u0027State\u0027.\n  Types of property \u0027engines\u0027 are incompatible.\n    Type \u0027{ [x: string]: { id: string; ready: boolean; source: string | { byteLength: number; slice: (begin: number, end?: number | undefined) \u003d\u003e ArrayBuffer; } | { lastModified: number; name: string; size: number; type: string; slice: (start?: number | undefined, end?: number | undefined, contentType?: string | undefined) \u003d\u003e...\u0027 is not assignable to type \u0027ObjectById\u003cEngineConfig\u003e\u0027.\n      Index signatures are incompatible.\n        Type \u0027{ id: string; ready: boolean; source: string | { byteLength: number; slice: (begin: number, end?: number | undefined) \u003d\u003e ArrayBuffer; } | { lastModified: number; name: string; size: number; type: string; slice: (start?: number | undefined, end?: number | undefined, contentType?: string | undefined) \u003d\u003e Blob; }; }\u0027 is not assignable to type \u0027EngineConfig\u0027.\n          Types of property \u0027source\u0027 are incompatible.\n            Type \u0027string | { byteLength: number; slice: (begin: number, end?: number | undefined) \u003d\u003e ArrayBuffer; } | { lastModified: number; name: string; size: number; type: string; slice: (start?: number | undefined, end?: number | undefined, contentType?: string | undefined) \u003d\u003e Blob; }\u0027 is not assignable to type \u0027string | ArrayBuffer | File\u0027.\n              Type \u0027{ byteLength: number; slice: (begin: number, end?: number | undefined) \u003d\u003e ArrayBuffer; }\u0027 is not assignable to type \u0027string | ArrayBuffer | File\u0027.\n                Property \u0027[Symbol.toStringTag]\u0027 is missing in type \u0027{ byteLength: number; slice: (begin: number, end?: number | undefined) \u003d\u003e ArrayBuffer; }\u0027 but required in type \u0027ArrayBuffer\u0027.\n\n\nIt seems like something is requiring ArrayBuffer to have have toStringTag, which it does not. Apparently StateDraft does something that makes that unnecessary. I couldn\u0027t seem to find the place that required State to have all properties \"stringable\".\n\nThis method signature was changed from StateDraft to State in https://android-review.googlesource.com/c/platform/external/perfetto/+/971436 , and then this CL changes it back.",
+      "revId": "f8925572adb7010dc94e550d6fea219d78fe0fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
