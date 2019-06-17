@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6afde6ee_dca01d15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-17T23:51:04Z",
+      "side": 1,
+      "message": "It\u0027d be good to add `Bug: 135278534` here to make this change easier to track.",
+      "revId": "acb28985a5482f59ee1241a4344244cf3742d24d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
