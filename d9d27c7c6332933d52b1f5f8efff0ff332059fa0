@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e9b059d_da4ca6f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-17T23:23:56Z",
+      "side": 1,
+      "message": "nit: can you re-wrap this so it fits in 80 columns?",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6154b7ab_61a58ac4",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-17T23:23:56Z",
+      "side": 1,
+      "message": "You could probably just replace this with a call to `globals.dispatch(Actions.toggleVideo({}))` instead of needing an extra function here. Same with toggleFlagPause.",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49bf1532_ce37caed",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-17T23:23:56Z",
+      "side": 1,
+      "message": "It\u0027d be nice if we could have this guarded by `state.videoEnabled`, so that the UI doesn\u0027t show anything about video at all unless the user has pushed the secret hot key.",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0885d24d_dbb12d87",
+        "filename": "ui/src/frontend/video_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-17T23:23:56Z",
+      "side": 1,
+      "message": "I don\u0027t think this follows the Mithril virtual DOM model, so there is probably a better way to do it. Hector, do you have a suggestion?\n\nI think this started as a hack I came up with before I understood Mitril just to see if I could make something work. We should be sure we\u0027re doing it right now though.",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
