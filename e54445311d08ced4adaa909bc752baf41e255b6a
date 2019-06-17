@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a542ee9c_ce995e25",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 2720,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-17T20:34:32Z",
+      "side": 1,
+      "message": "From the description \u0026 content of the patch, I cannot tell why we\u0027re doing this uint64-\u003euint32 switch in the protos.\n\nBoth have identical wire format, so the trace size doesn\u0027t change. If the concern is memory footprint of heapprofd, then we only need the change in heapprofd\u0027s data structures, but the proto (\u0026 trace processing) can still stay as uint64.\n\nAlso, the type switch brings in the extra complexity around LegacyCallstack. Is there a reason for the switch that I\u0027m overlooking?",
+      "range": {
+        "startLine": 2720,
+        "startChar": 11,
+        "endLine": 2720,
+        "endChar": 17
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1e31329_19078407",
         "filename": "protos/perfetto/trace/profiling/profile_common.proto",
         "patchSetId": 12
@@ -72,6 +95,29 @@
     },
     {
       "key": {
+        "uuid": "bb46afd1_8ea5b9f3",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-17T20:34:32Z",
+      "side": 1,
+      "message": "This looks very odd (all the way to the caller).\n\n1) The caller constructs an object on the stack, passes a pointer to FinalizeProfile, implying mutation (since otherwise it could\u0027ve been const-ref), but without using it afterwards.\n2) The pointer is stashed as temporary class state for the duration of the AddAllocation() loop, presumably it\u0027s used in that method? I cannot tell at a glance. If it is used, why is it not an argument?",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 32
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c72ac096_dd2d9924",
         "filename": "src/trace_processor/heap_profile_tracker_unittest.cc",
         "patchSetId": 12
@@ -116,6 +162,29 @@
       "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a289d304_99a059cf",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-17T20:34:32Z",
+      "side": 1,
+      "message": "any reason not to use const-ref parameters here?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
@@ -210,6 +279,30 @@
       "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9ad0c15_f3289f30",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-17T20:34:32Z",
+      "side": 1,
+      "message": "Technically, for that particular example, both methods are doing RVO. Note that the address for RVO is passed in x8 on aarch64 according to:\nhttp://infocenter.arm.com/help/topic/com.arm.doc.ihi0055b/IHI0055B_aapcs64.pdf\n\nI\u0027m ok with the version as posted (indeed looks like typical NRVO), but I don\u0027t think it\u0027ll be any different in practice with what Lalit is suggesting. \nI don\u0027t think you actually _need_ the same name on all return statements to get NRVO, it is just a stronger hint? I\u0027d expect the compiler to do copy elision here regardless of which form is used.\n\nOptional: that said, it might be a tiny bit more readable to do use temporaries for both returns. One nullopt, one make_optional(MakeSourceMapping(\u0026entry)).",
+      "parentUuid": "f0aaf5b5_c8aa4e65",
+      "range": {
+        "startLine": 132,
+        "startChar": 33,
+        "endLine": 133,
+        "endChar": 17
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
