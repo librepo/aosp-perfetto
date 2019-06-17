@@ -143,14 +143,14 @@ ResultCode ExportJson(const TraceStorage* storage, FILE* output) {
 
   // Write slices.
   const auto& slices = storage->nestable_slices();
-  for (size_t i = 0; i < slices.slice_count(); ++i) {
+  for (uint32_t i = 0; i < slices.slice_count(); ++i) {
     if (slices.types()[i] == RefType::kRefUtid) {
-      int64_t begin_ts_us = slices.start_ns()[i] / 1000;
-      int64_t duration_us = slices.durations()[i] / 1000;
+      int64_t begin_ts_us = slices.start_ns().Get(i).value() / 1000;
+      int64_t duration_us = slices.durations().Get(i).value() / 1000;
       const char* cat = string_pool.Get(slices.cats()[i]).c_str();
       const char* name = string_pool.Get(slices.names()[i]).c_str();
 
-      UniqueTid utid = static_cast<UniqueTid>(slices.refs()[i]);
+      UniqueTid utid = static_cast<UniqueTid>(slices.refs().Get(i).value());
       auto thread = storage->GetThread(utid);
       uint32_t pid = thread.upid ? storage->GetProcess(*thread.upid).pid : 0;
 

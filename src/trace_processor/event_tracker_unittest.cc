@@ -57,20 +57,20 @@ TEST_F(EventTrackerTest, InsertSecondSched) {
   context.event_tracker->PushSchedSwitch(cpu, timestamp, pid_1, kCommProc2,
                                          prio, prev_state, pid_2, kCommProc1,
                                          prio);
-  ASSERT_EQ(timestamps.size(), 1u);
+  ASSERT_EQ(timestamps.Size(), 1u);
 
   context.event_tracker->PushSchedSwitch(cpu, timestamp + 1, pid_2, kCommProc1,
                                          prio, prev_state, pid_1, kCommProc2,
                                          prio);
 
-  ASSERT_EQ(timestamps.size(), 2ul);
-  ASSERT_EQ(timestamps[0], timestamp);
+  ASSERT_EQ(timestamps.Size(), 2ul);
+  ASSERT_EQ(timestamps.Get(0).value(), timestamp);
   ASSERT_EQ(context.storage->GetThread(1).start_ns, 0);
   ASSERT_STREQ(
       context.storage->GetString(context.storage->GetThread(1).name_id).c_str(),
       kCommProc1);
-  ASSERT_EQ(context.storage->slices().utids().front(), 1u);
-  ASSERT_EQ(context.storage->slices().durations().front(), 1);
+  ASSERT_EQ(context.storage->slices().utids().Get(0).value(), 1u);
+  ASSERT_EQ(context.storage->slices().durations().Get(0).value(), 1);
 }
 
 TEST_F(EventTrackerTest, InsertThirdSched_SameThread) {
@@ -85,7 +85,7 @@ TEST_F(EventTrackerTest, InsertThirdSched_SameThread) {
   context.event_tracker->PushSchedSwitch(cpu, timestamp, /*tid=*/4, kCommProc2,
                                          prio, prev_state,
                                          /*tid=*/2, kCommProc1, prio);
-  ASSERT_EQ(timestamps.size(), 1u);
+  ASSERT_EQ(timestamps.Size(), 1u);
 
   context.event_tracker->PushSchedSwitch(cpu, timestamp + 1, /*tid=*/2,
                                          kCommProc1, prio, prev_state,
@@ -97,14 +97,14 @@ TEST_F(EventTrackerTest, InsertThirdSched_SameThread) {
                                          kCommProc1, prio, prev_state,
                                          /*tid=*/4, kCommProc2, prio);
 
-  ASSERT_EQ(timestamps.size(), 4ul);
-  ASSERT_EQ(timestamps[0], timestamp);
+  ASSERT_EQ(timestamps.Size(), 4ul);
+  ASSERT_EQ(timestamps.Get(0).value(), timestamp);
   ASSERT_EQ(context.storage->GetThread(1).start_ns, 0);
-  ASSERT_EQ(context.storage->slices().durations().at(0), 1u);
-  ASSERT_EQ(context.storage->slices().durations().at(1), 11u - 1u);
-  ASSERT_EQ(context.storage->slices().durations().at(2), 31u - 11u);
-  ASSERT_EQ(context.storage->slices().utids().at(0),
-            context.storage->slices().utids().at(2));
+  ASSERT_EQ(context.storage->slices().durations().Get(0).value(), 1u);
+  ASSERT_EQ(context.storage->slices().durations().Get(1).value(), 11u - 1u);
+  ASSERT_EQ(context.storage->slices().durations().Get(2).value(), 31u - 11u);
+  ASSERT_EQ(context.storage->slices().utids().Get(0).value(),
+            context.storage->slices().utids().Get(2).value());
 }
 
 TEST_F(EventTrackerTest, CounterDuration) {
@@ -122,7 +122,7 @@ TEST_F(EventTrackerTest, CounterDuration) {
 
   ASSERT_EQ(context.storage->counter_definitions().size(), 1ul);
 
-  ASSERT_EQ(context.storage->counter_values().size(), 4ul);
+  ASSERT_EQ(context.storage->counter_values().Size(), 4ul);
   ASSERT_EQ(context.storage->counter_values().timestamps().at(0), timestamp);
   ASSERT_EQ(context.storage->counter_values().values().at(0), 1000);
 

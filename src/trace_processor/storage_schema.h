@@ -50,25 +50,25 @@ class StorageSchema {
     template <class NumericType>
     Builder& AddNumericColumn(
         std::string column_name,
-        const std::deque<NumericType>* vals,
+        const NumericColumn<NumericType>* vals,
         const std::deque<std::vector<uint32_t>>* index = nullptr) {
-      NumericDequeAccessor<NumericType> accessor(vals, index,
-                                                 false /* has_ordering */);
+      NumericColumnAccessor<NumericType> accessor(vals, index,
+                                                  false /* has_ordering */);
       return AddGenericNumericColumn(column_name, accessor);
     }
 
     template <class NumericType>
     Builder& AddOrderedNumericColumn(std::string column_name,
-                                     const std::deque<NumericType>* vals) {
-      NumericDequeAccessor<NumericType> accessor(vals, nullptr,
-                                                 true /* has_ordering */);
+                                     const NumericColumn<NumericType>* vals) {
+      NumericColumnAccessor<NumericType> accessor(vals, nullptr,
+                                                  true /* has_ordering */);
       return AddGenericNumericColumn(column_name, accessor);
     }
 
     template <class Accessor>
     Builder& AddGenericNumericColumn(std::string column_name,
                                      Accessor accessor) {
-      columns_.emplace_back(new NumericColumn<decltype(accessor)>(
+      columns_.emplace_back(new NumericStorageColumn<decltype(accessor)>(
           column_name, false /* hidden */, accessor));
       return *this;
     }

@@ -75,11 +75,11 @@ void EventTracker::PushSchedSwitch(uint32_t cpu,
   // First use this data to close the previous slice.
   bool prev_pid_match_prev_next_pid = false;
   auto* prev_slice = &pending_sched_per_cpu_[cpu];
-  size_t slice_idx = prev_slice->storage_index;
-  if (slice_idx < std::numeric_limits<size_t>::max()) {
+  uint32_t slice_idx = prev_slice->storage_index;
+  if (slice_idx < std::numeric_limits<uint32_t>::max()) {
     prev_pid_match_prev_next_pid = prev_pid == prev_slice->next_pid;
     if (PERFETTO_LIKELY(prev_pid_match_prev_next_pid)) {
-      int64_t duration = ts - slices->start_ns()[slice_idx];
+      int64_t duration = ts - slices->start_ns().Get(slice_idx).value();
       slices->set_duration(slice_idx, duration);
 
       // We store the state as a uint16 as we only consider values up to 2048
@@ -201,11 +201,11 @@ void EventTracker::FlushPendingEvents() {
   int64_t end_ts = context_->storage->GetTraceTimestampBoundsNs().second;
   auto* slices = context_->storage->mutable_slices();
   for (const auto& pending_sched : pending_sched_per_cpu_) {
-    size_t row = pending_sched.storage_index;
-    if (row == std::numeric_limits<size_t>::max())
+    uint32_t row = pending_sched.storage_index;
+    if (row == std::numeric_limits<uint32_t>::max())
       continue;
 
-    int64_t duration = end_ts - slices->start_ns()[row];
+    int64_t duration = end_ts - slices->start_ns().Get(row).value();
     slices->set_duration(row, duration);
     slices->set_end_state(
         row, ftrace_utils::TaskState(ftrace_utils::TaskState::kRunnable));
