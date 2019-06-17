@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bfe8461_337c8cfa",
+        "filename": "tools/screenrecordtest",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-17T12:35:49Z",
+      "side": 1,
+      "message": "is this a default or a maximum? I\u0027m also not sure where this is implemented",
+      "range": {
+        "startLine": 3,
+        "startChar": 46,
+        "endLine": 3,
+        "endChar": 57
+      },
+      "revId": "6fe7e658c49b825c1f30dd9e13b3ccdf9d29a751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84f5f60_7164e59f",
+        "filename": "tools/screenrecordtest",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-17T12:35:49Z",
+      "side": 1,
+      "message": "nit: set -e\nThat will cause the script to fail on the first error which is helpful for debugging :)",
+      "revId": "6fe7e658c49b825c1f30dd9e13b3ccdf9d29a751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bfa8655_aa055fc8",
+        "filename": "tools/screenrecordtest",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-17T12:35:49Z",
+      "side": 1,
+      "message": "might be nice to have something like:\n\nif [ \"$#\" -ne 1 ]; then\n  echo \"Usage: $0 SECONDS_TO_RECORD\"\n  exit 1\nfi\n\nat the beginning so people get a nice error message if they use it wrong.",
+      "revId": "6fe7e658c49b825c1f30dd9e13b3ccdf9d29a751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
