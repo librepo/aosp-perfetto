@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e35df662_0717b372",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-17T12:18:07Z",
+      "side": 1,
+      "message": "nit: position",
+      "range": {
+        "startLine": 289,
+        "startChar": 9,
+        "endLine": 289,
+        "endChar": 12
+      },
+      "revId": "4800da88572dd92fc0b77c9f01bd92a2ab788c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12f3d7e3_b98fa0a3",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-17T12:18:07Z",
+      "side": 1,
+      "message": "If you merge onClick and onMiddleClick (see comment on onClick) it might\nmake sense to do this as:\n\nconst isMovie \u003d e.buttons \u003d\u003d\u003d MIDDLE_CLICK_BUTTON_ID;\nthis.onClick(e.layerX - TRACK_SHELL_WIDTH, e.layerY, isMovie);\ne.stopPropagation();",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "4800da88572dd92fc0b77c9f01bd92a2ab788c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e85649c_8e53990f",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-17T12:18:07Z",
+      "side": 1,
+      "message": "nit: wrap these to 80 chars",
+      "range": {
+        "startLine": 105,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 84
+      },
+      "revId": "4800da88572dd92fc0b77c9f01bd92a2ab788c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff0e1c12_fb14906f",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-17T12:18:07Z",
+      "side": 1,
+      "message": "These methods seem very similar, do you expect them to diverge further?\nIf not maybe they could take an extra parameter (isMovie) that would avoid some duplication.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 0
+      },
+      "revId": "4800da88572dd92fc0b77c9f01bd92a2ab788c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
