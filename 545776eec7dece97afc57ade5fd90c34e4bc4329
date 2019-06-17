@@ -70,6 +70,53 @@
       "revId": "545776eec7dece97afc57ade5fd90c34e4bc4329",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d457efd_cf76dc1d",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-17T07:49:57Z",
+      "side": 1,
+      "message": "Given this difference, and that the message doesn\u0027t have its own \"iid\" (semantically, you\u0027re attaching additional metadata to a frame with this - nobody is referring to the module symbol by \"its\" iid), I think we should move this field out of the \"InternedData\" message.\n\n(At some point, we were hoping we might be able to automate part of the InternedData parsing, thus the requirement for an |iid| field in every message here.)\n\nMaybe we can have a \"SymbolizationData\" message and a field for it in TracePacket, or something like that.",
+      "parentUuid": "3858220e_d6af5cf2",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "545776eec7dece97afc57ade5fd90c34e4bc4329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb6cee5_4e985935",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-17T07:49:57Z",
+      "side": 1,
+      "message": "Is this the |iid| of the Frame message? If so, maybe name it frame_iid.",
+      "range": {
+        "startLine": 2737,
+        "startChar": 17,
+        "endLine": 2737,
+        "endChar": 25
+      },
+      "revId": "545776eec7dece97afc57ade5fd90c34e4bc4329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
