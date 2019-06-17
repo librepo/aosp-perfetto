@@ -24,6 +24,9 @@ export function handleKey(key: string, down: boolean) {
   if (down && 'v' === key) {
     toggleVideo();
   }
+  if (down && 'p' === key) {
+    toggleFlagPause();
+  }
 }
 
 function selectSliceSpan() {
@@ -39,4 +42,8 @@ function selectSliceSpan() {
 
 function toggleVideo() {
   globals.dispatch(Actions.toggleVideo({}));
+}
+
+function toggleFlagPause() {
+  globals.dispatch(Actions.toggleFlagPause({}));
 }

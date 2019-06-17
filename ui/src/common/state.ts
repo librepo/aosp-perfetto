@@ -153,7 +153,10 @@ export interface State {
    */
   frontendLocalState: FrontendLocalState;
 
-  video: boolean;
+  video: string | null;
+  videoEnabled: boolean;
+  onPauseTime: number;
+  flagPauseEnabled: boolean;
 }
 
 export const defaultTraceTime = {
@@ -289,6 +292,9 @@ export function createEmptyState(): State {
     status: {msg: '', timestamp: 0},
     currentSelection: null,
 
-    video: false,
+    video: null,
+    videoEnabled: false,
+    onPauseTime: 0,
+    flagPauseEnabled: false,
   };
 }

@@ -15,47 +15,40 @@
 import * as m from 'mithril';
 
 import { globals } from './globals';
-// import {Actions} from '../common/actions';
+import {Actions} from '../common/actions';
+import {chooseColor} from './notes_panel';
 
-export function updateTimeStamp() {
-    const ts = globals.frontendLocalState.hoveredTimestamp - globals.state.traceTime.startSec;
+export function syncVideo() {
+    const ts = globals.frontendLocalState.hoveredTimestamp -
+               globals.state.traceTime.startSec;
     console.info("Syncing video to " + ts);
-
     const elem = document.getElementById('video_pane') as HTMLVideoElement;
     if (elem != null) {
         elem.currentTime = ts;
-        /** elem.onpause = _event => {
-          globals.dispatch(Actions.addNote({timestamp: 5.3, color: "blue"}));
-          // console.log("test");
-        } */
+        if (globals.state.flagPauseEnabled) {
+          elem.onpause = _event => {
+            globals.dispatch(Actions.updateOnPauseTime({ts: elem.currentTime}));
+            const timestamp = elem.currentTime +
+                              globals.state.traceTime.startSec;
+            const color = chooseColor();
+            globals.dispatch(Actions.addNote({timestamp, color}));
+          }
+          elem.currentTime = globals.state.onPauseTime;
+        }
     }
 }
 
-/** export function pauseVidTest() {
-  const elem = document.getElementById('video_pane') as HTMLVideoElement;if (elem.currentTime > 0 && elem.paused && !elem.ended) {
-  if (elem.currentTime > 0 && elem.paused && !elem.ended) {
-    console.log("where were you");
-  }
-}
-globals.frontendLocalState.setShowNotePreview(true); */
-
-/** const elem = document.getElementById('video_pane') as HTMLVideoElement;
-
-elem.onpause = (_event) => {
-  console.log('OS');
-}; */
-
 export class VideoPanel implements m.Component {
     view() {
-        const ts = globals.frontendLocalState.hoveredTimestamp - globals.state.traceTime.startSec;
+        const ts = globals.frontendLocalState.hoveredTimestamp -
+                   globals.state.traceTime.startSec;
         console.info("Syncing video to " + ts);
         const vid = m('video#video_pane', {
                 controls: true,
                 width: 320,
                 currentTime: ts
             },
-            m('source', { src: "/assets/test-video.mp4", type: 'video/mp4' }));
-
+            m('source', { src: globals.state.video, type: 'video/mp4' }));
         return vid;
     }
 }
