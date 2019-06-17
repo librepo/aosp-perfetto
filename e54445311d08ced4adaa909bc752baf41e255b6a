@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2c7c06b6_8af62d77",
+        "filename": "protos/perfetto/trace/profiling/profile_common.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-17T16:26:17Z",
+      "side": 1,
+      "message": "This is still used in the InternedData, see the comment for LegacyCallstack in ProfilePacket.",
+      "parentUuid": "643db889_7c22ff0f",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c72ac096_dd2d9924",
         "filename": "src/trace_processor/heap_profile_tracker_unittest.cc",
         "patchSetId": 12
@@ -68,6 +92,30 @@
       "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "526d4562_c1f9e747",
+        "filename": "src/trace_processor/heap_profile_tracker_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-17T16:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c72ac096_dd2d9924",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "3119b262_d315204c",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-17T16:26:17Z",
+      "side": 1,
+      "message": "I think the counter at the caller of Find[String|Mapping|Frame] is fine.",
+      "parentUuid": "1ef30dac_b1e8fa28",
+      "range": {
+        "startLine": 130,
+        "startChar": 27,
+        "endLine": 132,
+        "endChar": 33
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5785f039_bd17320b",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 12
@@ -114,6 +186,30 @@
       "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0aaf5b5_c8aa4e65",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-17T16:26:17Z",
+      "side": 1,
+      "message": "On purpose for RVO.\n\nSee https://godbolt.org/z/V1DwII. You can see that GetFoo1 uses x0, the return register, while GetFoo2 doesn\u0027t.",
+      "parentUuid": "5785f039_bd17320b",
+      "range": {
+        "startLine": 132,
+        "startChar": 33,
+        "endLine": 133,
+        "endChar": 17
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "06f938f5_e02e6263",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-17T16:26:17Z",
+      "side": 1,
+      "message": "On purpose for RVO.\n\nSee https://godbolt.org/z/V1DwII. You can see that GetFoo1 uses x0, the return register, while GetFoo2 doesn\u0027t.",
+      "parentUuid": "18b221ee_1cb15078",
+      "range": {
+        "startLine": 146,
+        "startChar": 27,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8acf4b2e_31ed207c",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 12
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "b2ef42a1_2c0e3c93",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-17T16:26:17Z",
+      "side": 1,
+      "message": "On purpose for RVO.\n\nSee https://godbolt.org/z/V1DwII. You can see that GetFoo1 uses x0, the return register, while GetFoo2 doesn\u0027t.",
+      "parentUuid": "8acf4b2e_31ed207c",
+      "range": {
+        "startLine": 161,
+        "startChar": 27,
+        "endLine": 164,
+        "endChar": 17
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4db6048f_b43f9477",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 12
@@ -183,6 +327,30 @@
       "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0777ebd_84df6ec5",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-17T16:26:17Z",
+      "side": 1,
+      "message": "On purpose for RVO.\n\nSee https://godbolt.org/z/V1DwII. You can see that GetFoo1 uses x0, the return register, while GetFoo2 doesn\u0027t.",
+      "parentUuid": "4db6048f_b43f9477",
+      "range": {
+        "startLine": 176,
+        "startChar": 27,
+        "endLine": 179,
+        "endChar": 17
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
