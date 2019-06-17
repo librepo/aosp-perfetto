@@ -341,6 +341,10 @@ class TraceViewer implements m.ClassComponent {
               doesScroll: true,
               panels: scrollingPanels,
             }))),
+<<<<<<< HEAD
+=======
+          m('.video-panel', globals.state.videoEnabled ? m(VideoPanel) : null)),
+>>>>>>> a9b0e20c... UI: Updated video display and commands
         m('.details-content',
           {
             style: {
