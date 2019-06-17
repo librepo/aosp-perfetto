@@ -329,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "c15b4163_8b4c6d37",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-17T23:01:29Z",
+      "side": 1,
+      "message": "re: godbolt interjection: sorry, I was talking nonsense, clarifying:\nx8 carries the indirect result address for a non-trivial return type, regardless of whether it\u0027s RVO or not. This address should always be copied into x0 (therefore returning the caller-provided pointer). It is still the case that the linked godbolt fragment elides copies in both functions (since there are no calls to the copy/move ctors).\n\nFor the code in the posted patch, as it\u0027s equivalent to an if-else, any form should elide the copies.",
+      "parentUuid": "e9ad0c15_f3289f30",
+      "range": {
+        "startLine": 132,
+        "startChar": 33,
+        "endLine": 133,
+        "endChar": 17
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18b221ee_1cb15078",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 12
