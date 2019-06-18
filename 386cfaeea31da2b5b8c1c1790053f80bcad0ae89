@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8987604_11e30b66",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-18T16:39:04Z",
+      "side": 1,
+      "message": "nit: should probably also update this to show both \"reserved\" and regular \"Next ids\" - similar to TracePacket\u0027s \"Next id\" comments.",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "386cfaeea31da2b5b8c1c1790053f80bcad0ae89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18fdd911_86a712d6",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-18T16:39:04Z",
+      "side": 1,
+      "message": "nit: also needs updating, looks like we missed that for StreamingProfilePacket :)",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "386cfaeea31da2b5b8c1c1790053f80bcad0ae89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe275c5e_eeea5188",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-18T16:39:04Z",
+      "side": 1,
+      "message": "hm, if we are starting to reserve ranges here for embedders, we should make that explicit in the \"Next id\" comments above TracePacket (and coordinate with Primiano). Otherwise use 55?",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "386cfaeea31da2b5b8c1c1790053f80bcad0ae89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
