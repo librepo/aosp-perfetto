@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b3b2ee7c_bc669b7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-06-18T21:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e9b059d_da4ca6f6",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6154b7ab_61a58ac4",
         "filename": "ui/src/frontend/keyboard_event_handler.ts",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6de440ea_983e61ce",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-06-18T21:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6154b7ab_61a58ac4",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49bf1532_ce37caed",
         "filename": "ui/src/frontend/sidebar.ts",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a6a5e88_413e8cbb",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-06-18T21:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49bf1532_ce37caed",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
