@@ -45,6 +45,29 @@
       "revId": "4c7a2ba44c1037d4a799b6accc6cfc4539ef62a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee5ee518_beb27f09",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-18T04:38:03Z",
+      "side": 1,
+      "message": "hmm the generator is becoming very hairy. Why do we need all this? Can we avoid this?",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 0
+      },
+      "revId": "4c7a2ba44c1037d4a799b6accc6cfc4539ef62a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
