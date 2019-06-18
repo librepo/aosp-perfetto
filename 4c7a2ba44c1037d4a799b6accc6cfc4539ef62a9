@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3868d973_5fadcbaf",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-18T04:36:54Z",
+      "side": 1,
+      "message": "I think for consistency this should become a source_set(\"shell\") and the executable should be in the root BUILD.gn file. Not sure whaat the Android.bp generator does if you refer to a group that in turn depends on an executable. I\u0027d just stay consistent",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 10
+      },
+      "revId": "4c7a2ba44c1037d4a799b6accc6cfc4539ef62a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abf3641d_070f1676",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-18T04:36:54Z",
+      "side": 1,
+      "message": "how come windows is so special?\nI am not a huge fan of #ifdef making the code diverging so much.\nThis will be a guaranteed breakage, it\u0027s impossible to maintain.\nCan we have #ifdef having minimal code impact?",
+      "range": {
+        "startLine": 694,
+        "startChar": 0,
+        "endLine": 694,
+        "endChar": 39
+      },
+      "revId": "4c7a2ba44c1037d4a799b6accc6cfc4539ef62a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
