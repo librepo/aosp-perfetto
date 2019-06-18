@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d27ad848_a89cf0a7",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-18T21:38:47Z",
+      "side": 1,
+      "message": "do we really need all this? Did you try this doesn\u0027t build by just adding just libsqlite?",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 53
+      },
+      "revId": "edace41f48276b3ffb990241a7464255fdcb053f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
