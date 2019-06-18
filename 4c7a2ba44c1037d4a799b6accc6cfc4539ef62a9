@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "104ce6f9_4bb0ca1b",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-18T12:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3868d973_5fadcbaf",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 10
+      },
+      "revId": "4c7a2ba44c1037d4a799b6accc6cfc4539ef62a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf3641d_070f1676",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "75f6a164_fa62dee8",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-18T12:28:40Z",
+      "side": 1,
+      "message": "It\u0027s because Windows doesn\u0027t have getopt (and in the past, we also had this for AIO)",
+      "parentUuid": "abf3641d_070f1676",
+      "range": {
+        "startLine": 694,
+        "startChar": 0,
+        "endLine": 694,
+        "endChar": 39
+      },
+      "revId": "4c7a2ba44c1037d4a799b6accc6cfc4539ef62a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee5ee518_beb27f09",
         "filename": "tools/gen_android_bp",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2019-06-18T04:38:03Z",
       "side": 1,
       "message": "hmm the generator is becoming very hairy. Why do we need all this? Can we avoid this?",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 0
+      },
+      "revId": "4c7a2ba44c1037d4a799b6accc6cfc4539ef62a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb4a0d9_17c55f83",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-18T12:28:40Z",
+      "side": 1,
+      "message": "write_blueprint_key_value is a copy and paste of _write_value below so no additional code. We do need Target because we need different static/shared dependencies depending on whether it\u0027s a host or target binary.",
+      "parentUuid": "ee5ee518_beb27f09",
       "range": {
         "startLine": 214,
         "startChar": 0,
