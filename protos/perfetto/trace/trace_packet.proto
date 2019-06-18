@@ -87,6 +87,9 @@ message TracePacket {
     GpuRenderStageEvent gpu_render_stage_event = 53;
     StreamingProfilePacket streaming_profile_packet = 54;
 
+    // Only used in profile packets.
+    ProfiledFrameSymbols module_symbols = 901;
+
     // Only used by TrackEvent.
     ProcessDescriptor process_descriptor = 43;
     ThreadDescriptor thread_descriptor = 44;
