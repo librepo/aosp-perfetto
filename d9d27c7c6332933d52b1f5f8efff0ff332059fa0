@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "885e5a75_a1ba26d3",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:17:55Z",
+      "side": 1,
+      "message": "nit: left over",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6154b7ab_61a58ac4",
         "filename": "ui/src/frontend/keyboard_event_handler.ts",
         "patchSetId": 3
@@ -69,6 +86,41 @@
       "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "956ed236_a0d33cc4",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:17:55Z",
+      "side": 1,
+      "message": "Think you might have missed uploading this change :)",
+      "parentUuid": "6de440ea_983e61ce",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aafbd921_8c2c4f1e",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:17:55Z",
+      "side": 1,
+      "message": "Could this live in ui/src/frontend/colorizer.ts? That might be a better place for it. randomColor might also be a slightly better name (chooseColor sounds a bit like you pass in an array of colors)",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
@@ -107,6 +159,52 @@
     },
     {
       "key": {
+        "uuid": "b9180334_91d899f2",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:17:55Z",
+      "side": 1,
+      "message": "Both branches of the if seem to be the same",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 3
+      },
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8e00b8c_2912e62a",
+        "filename": "ui/src/frontend/video_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:17:55Z",
+      "side": 1,
+      "message": "nit: no logs in normal execution if it can possible be avoided (we don\u0027t do a good job of this at the moment I know)",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 42
+      },
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0885d24d_dbb12d87",
         "filename": "ui/src/frontend/video_panel.ts",
         "patchSetId": 3
@@ -118,6 +216,23 @@
       "writtenOn": "2019-06-17T23:23:56Z",
       "side": 1,
       "message": "I don\u0027t think this follows the Mithril virtual DOM model, so there is probably a better way to do it. Hector, do you have a suggestion?\n\nI think this started as a hack I came up with before I understood Mitril just to see if I could make something work. We should be sure we\u0027re doing it right now though.",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb04eda8_b25e4223",
+        "filename": "ui/src/frontend/video_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:17:55Z",
+      "side": 1,
+      "message": "nit: no logs in normal execution if it can possible be avoided (we don\u0027t do a good job of this at the moment I know)",
       "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
