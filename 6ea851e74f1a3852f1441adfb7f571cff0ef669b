@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebb989bd_60cae7ab",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:17:33Z",
+      "side": 1,
+      "message": "if you do it like this:\n\nconst isMovie \u003d e.buttons \u003d\u003d\u003d 4;\nthis.onClick(e.layerX - TRACK_SHELL_WIDTH, e.layerY, isMovie);\ne.stopPropagation();\n\nyou can avoid the duplication.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "6ea851e74f1a3852f1441adfb7f571cff0ef669b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f82479d8_d5858cdc",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:17:33Z",
+      "side": 1,
+      "message": "nit: ws (and below)",
+      "range": {
+        "startLine": 105,
+        "startChar": 69,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "6ea851e74f1a3852f1441adfb7f571cff0ef669b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "023204f1_be9cf5bc",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:17:33Z",
+      "side": 1,
+      "message": "if you name this isMovie you can avoid the variable below.",
+      "range": {
+        "startLine": 165,
+        "startChar": 40,
+        "endLine": 165,
+        "endChar": 45
+      },
+      "revId": "6ea851e74f1a3852f1441adfb7f571cff0ef669b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7ca9873_813a88c7",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:17:33Z",
+      "side": 1,
+      "message": "let (Should be either let and const almost always, var has some confusing semantics)",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 7
+      },
+      "revId": "6ea851e74f1a3852f1441adfb7f571cff0ef669b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d65be51_5bc378d5",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:17:33Z",
+      "side": 1,
+      "message": "This could be:\n\nlet isMovie \u003d movie;\nif (isMovie) {\n ...\n}\n\nBut as mentioned above I think you can get rid of the movie variable altogether",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 21
+      },
+      "revId": "6ea851e74f1a3852f1441adfb7f571cff0ef669b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
