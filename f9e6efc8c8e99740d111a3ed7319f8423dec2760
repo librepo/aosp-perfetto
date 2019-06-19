@@ -16,6 +16,24 @@
       "revId": "f9e6efc8c8e99740d111a3ed7319f8423dec2760",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd2fc458_0901322e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-19T16:42:44Z",
+      "side": 1,
+      "message": "We actually shouldn\u0027t need the mp4 at all now, since we can upload a video through the UI.\n\n`git rm test.mp4` (or something similar) should do the trick.",
+      "parentUuid": "00b2f9ed_0068602d",
+      "revId": "f9e6efc8c8e99740d111a3ed7319f8423dec2760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
