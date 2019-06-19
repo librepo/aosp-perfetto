@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bff2db1_14779440",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-19T15:04:32Z",
+      "side": 1,
+      "message": "TODO about absolute pc removed on purpose?",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 42
+      },
+      "revId": "bbb8962d15b3dea375761e74596355fd6255fada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85be21a7_0f8b4dbe",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-19T15:04:32Z",
+      "side": 1,
+      "message": "This look a bit weird. \"GProfileBuilder\" sounds like it should build a full GProfile (on Finalize()), but it\u0027s in fact used to build a template that is then further filled in by each Write() invocation.\n\nConsider:\n* renaming \"GProfileBuilder\" to \"GProfileWriter\", and \"Write()\" to \"WriteProfileForProcess\", or similar.\n* renaming the local variable appropriately (builder is again, not descriptive of how it\u0027s used imo).",
+      "range": {
+        "startLine": 332,
+        "startChar": 2,
+        "endLine": 332,
+        "endChar": 18
+      },
+      "revId": "bbb8962d15b3dea375761e74596355fd6255fada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
