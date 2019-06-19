@@ -22,6 +22,30 @@
       "revId": "edace41f48276b3ffb990241a7464255fdcb053f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e8bda59_c68868ee",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-19T11:37:30Z",
+      "side": 1,
+      "message": "Yes we definitely do need this. Without this, building on Android ends up with compile errors (see Treehugger from earlier).",
+      "parentUuid": "d27ad848_a89cf0a7",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 53
+      },
+      "revId": "edace41f48276b3ffb990241a7464255fdcb053f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
