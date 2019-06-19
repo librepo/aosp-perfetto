@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00b2f9ed_0068602d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T16:40:49Z",
+      "side": 1,
+      "message": "Would be nice to avoid committing the mp4 if possible, I can show you how to add it to tool/install-build-deps and add a gn rule to copy to the right place, or maybe we can add it to .gitignore for now. Feel free to ping me on the group if you want details on the install-build-deps route.",
+      "revId": "f9e6efc8c8e99740d111a3ed7319f8423dec2760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
