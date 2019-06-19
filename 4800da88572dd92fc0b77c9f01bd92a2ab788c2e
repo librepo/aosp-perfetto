@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed2877e5_ce91fb94",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-19T16:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e35df662_0717b372",
+      "range": {
+        "startLine": 289,
+        "startChar": 9,
+        "endLine": 289,
+        "endChar": 12
+      },
+      "revId": "4800da88572dd92fc0b77c9f01bd92a2ab788c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12f3d7e3_b98fa0a3",
         "filename": "ui/src/frontend/notes_panel.ts",
         "patchSetId": 1
