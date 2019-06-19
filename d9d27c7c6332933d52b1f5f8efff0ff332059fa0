@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "e648924d_bf59cc0e",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-06-19T16:45:04Z",
+      "side": 1,
+      "message": "Haha yeah my bad, should be fixed in Patchset 4",
+      "parentUuid": "956ed236_a0d33cc4",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aafbd921_8c2c4f1e",
         "filename": "ui/src/frontend/notes_panel.ts",
         "patchSetId": 3
