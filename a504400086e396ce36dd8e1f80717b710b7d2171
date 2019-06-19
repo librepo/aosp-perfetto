@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eba8f24_08dd9e6d",
+        "filename": "include/perfetto/base/copyable_ptr.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:25:26Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a504400086e396ce36dd8e1f80717b710b7d2171",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd6f3818_f2762869",
+        "filename": "test/cts/end_to_end_integrationtest_cts.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-19T10:25:26Z",
+      "side": 1,
+      "message": "nit: normally I think we do:\n\n#include \u003crandom\u003e\n\n#include \u003cgtest/gtest.h\u003e\t\n#include \u003csys/system_properties.h\u003e\n\n#include \"perfetto/ext/traced/traced.h\"\n#include \"perfetto/ext/tracing/core/trace_packet.h\"\n#include \"perfetto/ext/tracing/core/trace_pa",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "a504400086e396ce36dd8e1f80717b710b7d2171",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
