@@ -32,6 +32,8 @@ source_set("common") {
   ]
   sources = [
     "main.cc",
+    "pprof_builder.cc",
+    "pprof_builder.h",
     "trace_to_profile.cc",
     "trace_to_profile.h",
     "trace_to_systrace.cc",
