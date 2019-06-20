@@ -22,6 +22,30 @@
       "revId": "667e085aa7acf42259e92baddcbe24d7331cc1c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a753393_feab424e",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-06-20T13:44:48Z",
+      "side": 1,
+      "message": "Because trace stats is no longer at the beginning of the trace, and we don\u0027t write it at the end since we exceeded the file size limit. See your earlier comments ;)",
+      "parentUuid": "fd4c8c8b_2adcd4c5",
+      "range": {
+        "startLine": 1350,
+        "startChar": 41,
+        "endLine": 1350,
+        "endChar": 42
+      },
+      "revId": "667e085aa7acf42259e92baddcbe24d7331cc1c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
