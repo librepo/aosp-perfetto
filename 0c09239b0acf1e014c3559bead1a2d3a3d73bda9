@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46ceb23d_0d76faa5",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-06-20T16:01:27Z",
+      "side": 1,
+      "message": "This seems to be unused at this point",
+      "revId": "0c09239b0acf1e014c3559bead1a2d3a3d73bda9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d907262f_99e5f92c",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-06-20T16:01:27Z",
+      "side": 1,
+      "message": "Also unused?",
+      "revId": "0c09239b0acf1e014c3559bead1a2d3a3d73bda9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a40be2c1_d3236f01",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-06-20T16:01:27Z",
+      "side": 1,
+      "message": "If the only difference between this and the code below is the MOVIE_WIDTH vs FLAG_WIDTH then perhaps we can avoid some of this code duplication.\nSomething like:\nconst width \u003d isMovie ? MOVIE_WIDTH : FLAG_WIDTH;\nThen use the width constant inside the for loop.",
+      "revId": "0c09239b0acf1e014c3559bead1a2d3a3d73bda9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
