@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86a069f1_a170c85b",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-20T11:58:57Z",
+      "side": 1,
+      "message": "Generally we tend to add an event to the stats table instead of ELOGing as trace processor is often embedded as a library where this ELOG will  be silently lost.",
+      "range": {
+        "startLine": 1855,
+        "startChar": 12,
+        "endLine": 1859,
+        "endChar": 38
+      },
+      "revId": "a183f5ee47eab9fcca6cda520a392570430572b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91bf94cc_f65105b7",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-20T11:58:57Z",
+      "side": 1,
+      "message": "We definitely want to avoid pulling in string stream. Can we use a simple printf or perfetto/ext/base/string_writer.h otherwise.",
+      "range": {
+        "startLine": 1869,
+        "startChar": 72,
+        "endLine": 1871,
+        "endChar": 51
+      },
+      "revId": "a183f5ee47eab9fcca6cda520a392570430572b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aecc8a3a_83dfd5d7",
+        "filename": "src/trace_processor/proto_trace_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-20T11:58:57Z",
+      "side": 1,
+      "message": "Is there no way to use a vector here? How big are these keys? Generally we try to avoid using maps where possible as it is a lot slower than a vector/array when parsing the trace.",
+      "range": {
+        "startLine": 154,
+        "startChar": 45,
+        "endLine": 155,
+        "endChar": 64
+      },
+      "revId": "a183f5ee47eab9fcca6cda520a392570430572b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "920485ab_a228d652",
+        "filename": "src/trace_processor/proto_trace_parser_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-20T11:58:57Z",
+      "side": 1,
+      "message": "Better than this, is there a representative trace with this data so we can add a diff test?",
+      "range": {
+        "startLine": 1485,
+        "startChar": 0,
+        "endLine": 1517,
+        "endChar": 1
+      },
+      "revId": "a183f5ee47eab9fcca6cda520a392570430572b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
