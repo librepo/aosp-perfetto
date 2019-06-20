@@ -17,16 +17,13 @@
 syntax = "proto2";
 option optimize_for = LITE_RUNTIME;
 
+import "perfetto/common/gpu_counter_descriptor.proto";
+
 package perfetto.protos;
 
 message GpuCounterEvent {
   // The first trace packet of each session should include counter_spec.
-  message GpuCounterSpec {
-    optional uint32 counter_id = 1;
-    optional string name = 2;
-    optional string description = 3;
-  }
-  repeated GpuCounterSpec counter_specs = 1;
+  repeated GpuCounterDescriptor counter_descriptors = 1;
 
   message GpuCounter {
     // required. Identifier for counter.
