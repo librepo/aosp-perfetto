@@ -42,6 +42,7 @@
 #include "src/trace_processor/variadic.h"
 
 #include "perfetto/common/android_log_constants.pbzero.h"
+#include "perfetto/common/gpu_counter_descriptor.pbzero.h"
 #include "perfetto/common/trace_stats.pbzero.h"
 #include "perfetto/ext/base/string_writer.h"
 #include "perfetto/trace/android/android_log.pbzero.h"
@@ -1948,9 +1949,10 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
 void ProtoTraceParser::ParseGpuCounterEvent(int64_t ts, ConstBytes blob) {
   protos::pbzero::GpuCounterEvent::Decoder event(blob.data, blob.size);
 
+  protos::pbzero::GpuCounterDescriptor::Decoder desc(event.counter_descriptor());
   // Add counter spec to ID map.
-  for (auto it = event.counter_specs(); it; ++it) {
-    protos::pbzero::GpuCounterEvent_GpuCounterSpec::Decoder spec(it->data(), it->size());
+  for (auto it = desc.specs(); it; ++it) {
+    protos::pbzero::GpuCounterDescriptor_GpuCounterSpec::Decoder spec(it->data(), it->size());
     if (!spec.has_counter_id()) {
       PERFETTO_ELOG("Counter spec missing counter id");
       context_->storage->IncrementStats(stats::gpu_counters_invalid_spec);
