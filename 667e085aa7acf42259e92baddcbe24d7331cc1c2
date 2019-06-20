@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd4c8c8b_2adcd4c5",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-20T13:10:23Z",
+      "side": 1,
+      "message": "why did this change?",
+      "range": {
+        "startLine": 1350,
+        "startChar": 41,
+        "endLine": 1350,
+        "endChar": 42
+      },
+      "revId": "667e085aa7acf42259e92baddcbe24d7331cc1c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
