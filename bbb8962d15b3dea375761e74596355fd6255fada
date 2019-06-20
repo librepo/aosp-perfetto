@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00e4b640_0d30a414",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-20T02:28:12Z",
+      "side": 1,
+      "message": "Yeah, that was most likely incorrect. abspc would be pretty useless, not sure why I left that comment.",
+      "parentUuid": "9bff2db1_14779440",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 42
+      },
+      "revId": "bbb8962d15b3dea375761e74596355fd6255fada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85be21a7_0f8b4dbe",
         "filename": "tools/trace_to_text/trace_to_profile.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "bbb8962d15b3dea375761e74596355fd6255fada",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70a1da23_0d76e6bf",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-20T02:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85be21a7_0f8b4dbe",
+      "range": {
+        "startLine": 332,
+        "startChar": 2,
+        "endLine": 332,
+        "endChar": 18
+      },
+      "revId": "bbb8962d15b3dea375761e74596355fd6255fada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
