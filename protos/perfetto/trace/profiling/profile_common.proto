@@ -51,7 +51,7 @@ message Mapping {
   optional uint64 end = 5;
   optional uint64 load_bias = 6;
   // E.g. ["system", "lib64", "libc.so"]
-  repeated uint64 path_string_ids = 7;  // id of string.
+  repeated uint32 path_string_ids = 7;  // id of string.
 }
 
 message Frame {
