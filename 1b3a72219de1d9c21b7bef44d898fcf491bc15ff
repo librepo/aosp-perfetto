@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0c36dddf_28eda4ef",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-06-21T10:33:51Z",
+      "side": 1,
+      "message": "Actually, given a single trace can contain multiple heapprof dumps we cannot easily capture success / failure without refactoring a bit more. I\u0027ve changed to return void (since it always used to return 0 in the past). Caller can inspect the output buffer to check for results.",
+      "parentUuid": "99a29a22_130d631e",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 3
+      },
+      "revId": "1b3a72219de1d9c21b7bef44d898fcf491bc15ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c719cde3_823759c4",
         "filename": "tools/trace_to_text/pprof_builder.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "1b3a72219de1d9c21b7bef44d898fcf491bc15ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f6d2502_5a58a469",
+        "filename": "tools/trace_to_text/pprof_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-06-21T10:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c719cde3_823759c4",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1b3a72219de1d9c21b7bef44d898fcf491bc15ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a27b57d3_7531127d",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-06-21T10:33:51Z",
+      "side": 1,
+      "message": "Done. There\u0027s no concept of failure given how this currently looks - but we should return early if we have no profiles.",
+      "parentUuid": "071aab1b_e3172429",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "1b3a72219de1d9c21b7bef44d898fcf491bc15ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea75eed4_a0dccbe5",
         "filename": "tools/trace_to_text/trace_to_profile.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "1b3a72219de1d9c21b7bef44d898fcf491bc15ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fa4d007_aad7ffc3",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-06-21T10:33:51Z",
+      "side": 1,
+      "message": "sorry, missed this somehow",
+      "parentUuid": "ea75eed4_a0dccbe5",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "1b3a72219de1d9c21b7bef44d898fcf491bc15ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
