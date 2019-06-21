@@ -61,11 +61,11 @@ std::string GetTemp() {
   return tmp;
 }
 
-using ::perfetto::protos::Callstack;
 using ::perfetto::protos::Frame;
 using ::perfetto::protos::InternedString;
 using ::perfetto::protos::Mapping;
 using ::perfetto::protos::ProfilePacket;
+using ::perfetto::protos::Callstack;
 
 using GLine = ::perftools::profiles::Line;
 using GMapping = ::perftools::profiles::Mapping;
