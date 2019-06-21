@@ -17,14 +17,14 @@ import("gn/test.gni")
 
 if (perfetto_build_standalone || perfetto_build_with_android) {
   import("//gn/standalone/android.gni")
-} else {
+} else if (!is_fuchsia_tree) {
   import("//build/config/android/config.gni")
 }
 
 # For use_libfuzzer.
 if (perfetto_build_standalone || perfetto_build_with_android) {
   import("//gn/standalone/sanitizers/vars.gni")
-} else {
+} else if (!is_fuchsia_tree) {
   import("//build/config/sanitizers/sanitizers.gni")
 }
 
@@ -105,13 +105,21 @@ group("default") {
 # The trace processor shell executable. An interactive shell that allows to
 # make queries on the trace using the terminal.
 if (perfetto_build_standalone || perfetto_build_with_android ||
-    build_with_chromium) {
+    build_with_chromium || is_fuchsia_tree) {
   executable("trace_processor_shell") {
     deps = [
       "gn:default_deps",
       "src/trace_processor:trace_processor_shell",
     ]
-    testonly = true  # We need this for proto full.
+
+    # HACK(bhamrick): Don't set testonly flag because dart tests are not marked
+    # testonly (probably should consider that as a bug)
+    if (!is_fuchsia_tree) {
+      testonly = true  # We need this for proto full.
+    }
+    if (is_fuchsia_tree) {
+      libs = [ "rt" ]
+    }
   }
 }
 
@@ -302,8 +310,9 @@ if (perfetto_build_with_embedder) {
     deps = [
       "src/tracing",
     ]
-    configs -= [ "//build/config/compiler:chromium_code" ]
-    configs += [ "//build/config/compiler:no_chromium_code" ]
+
+    # configs -= [ "//build/config/compiler:chromium_code" ]
+    # configs += [ "//build/config/compiler:no_chromium_code" ]
     public_deps = [
       "include/perfetto/ext/tracing/core",
       "protos/perfetto/trace:zero",
@@ -311,6 +320,16 @@ if (perfetto_build_with_embedder) {
       "protos/perfetto/trace/interned_data:zero",
       "protos/perfetto/trace/track_event:zero",
     ]
+  }
+}
+
+if (is_fuchsia_tree) {
+  source_set("trace_processor_for_fuchsia") {
+    testonly = true
+    deps = [
+      "src/trace_processor:lib",
+    ]
+    public_configs = [ "gn:public_config" ]
   }
 }
 

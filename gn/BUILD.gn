@@ -17,7 +17,8 @@ import("proto_library.gni")
 if (perfetto_build_standalone || perfetto_build_with_android) {
   import("//gn/standalone/sanitizers/vars.gni")
 } else {
-  import("//build/config/sanitizers/sanitizers.gni")
+  # import("//build/config/sanitizers/sanitizers.gni")
+  import("standalone/sanitizers/vars.gni")
 }
 
 # All targets should depend on this target to inherit the right flags and
@@ -143,7 +144,7 @@ group("sqlite") {
     public_deps = [
       "//buildtools:sqlite",
     ]
-  } else if (build_with_chromium) {
+  } else if (build_with_chromium || is_fuchsia_tree) {
     public_deps = [
       "//third_party/sqlite:sqlite",
     ]
@@ -166,7 +167,10 @@ if (current_toolchain == host_toolchain) {
 }
 
 group("protobuf_full") {
-  testonly = true
+  # HACK(bhamrick)
+  if (!is_fuchsia_tree) {
+    testonly = true
+  }
   public_deps = [
     "${perfetto_protobuf_target_prefix}:protobuf_full",
   ]
@@ -201,6 +205,10 @@ group("zlib") {
     ]
   } else if (build_with_chromium) {
     public_configs = [ "//third_party/zlib:zlib_config" ]
+    public_deps = [
+      "//third_party/zlib",
+    ]
+  } else if (is_fuchsia_tree) {
     public_deps = [
       "//third_party/zlib",
     ]

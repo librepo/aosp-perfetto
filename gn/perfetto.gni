@@ -12,7 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//build_overrides/build.gni")
+if (!(defined(is_fuchsia_tree) && is_fuchsia_tree)) {
+  import("//build_overrides/build.gni")
+}
 
 # Summary of our build configurations:
 
@@ -57,9 +59,14 @@ if (!defined(build_with_chromium)) {
   build_with_chromium = false
 }
 
+# Fuchsia sets this to true.
+if (!defined(is_fuchsia_tree)) {
+  is_fuchsia_tree = false
+}
+
 # Embedders can override this to true.
 if (!defined(perfetto_build_with_embedder)) {
-  perfetto_build_with_embedder = build_with_chromium
+  perfetto_build_with_embedder = build_with_chromium || is_fuchsia_tree
 }
 
 perfetto_force_dlog_default = ""

@@ -209,7 +209,10 @@ source_set("lib") {
 }
 
 source_set("trace_processor_shell") {
-  testonly = true  # We need this for proto full.
+  # HACK(bhamrick): allow building as dep of dart test
+  if (!is_fuchsia_tree) {
+    testonly = true  # We need this for proto full.
+  }
   deps = [
     ":lib",
     "../../gn:default_deps",
