@@ -802,6 +802,8 @@ cc_binary(
         "src/trace_processor/window_operator_table.cc",
         "src/trace_processor/window_operator_table.h",
         "tools/trace_to_text/main.cc",
+        "tools/trace_to_text/pprof_builder.cc",
+        "tools/trace_to_text/pprof_builder.h",
         "tools/trace_to_text/proto_full_utils.cc",
         "tools/trace_to_text/proto_full_utils.h",
         "tools/trace_to_text/trace_to_profile.cc",
