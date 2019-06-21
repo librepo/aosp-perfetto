@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99a29a22_130d631e",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-21T10:07:14Z",
+      "side": 1,
+      "message": "might be better to return bool here for when this is used not in the context of a command line tool.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 3
+      },
+      "revId": "1b3a72219de1d9c21b7bef44d898fcf491bc15ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c719cde3_823759c4",
+        "filename": "tools/trace_to_text/pprof_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-21T10:07:14Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1b3a72219de1d9c21b7bef44d898fcf491bc15ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "071aab1b_e3172429",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-21T10:07:14Z",
+      "side": 1,
+      "message": "Probably should early return if this fails",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "1b3a72219de1d9c21b7bef44d898fcf491bc15ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea75eed4_a0dccbe5",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-21T10:07:14Z",
+      "side": 1,
+      "message": "nit:\nconst auto\u0026\nor\nconst SerializedProfile\u0026",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "1b3a72219de1d9c21b7bef44d898fcf491bc15ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

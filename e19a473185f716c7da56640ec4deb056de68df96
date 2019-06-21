@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05c70098_529f573a",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-21T10:07:14Z",
+      "side": 1,
+      "message": "Did you want to separate these into a source_set+static_library so it becomes a cc_library in the Bazel build?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 22
+      },
+      "revId": "e19a473185f716c7da56640ec4deb056de68df96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9730f4c_fc0077c4",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-21T10:07:14Z",
+      "side": 1,
+      "message": "nit: return 1;",
+      "revId": "e19a473185f716c7da56640ec4deb056de68df96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
