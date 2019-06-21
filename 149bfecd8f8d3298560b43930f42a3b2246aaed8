@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6b08813_98497270",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-21T15:45:02Z",
+      "side": 1,
+      "message": "nit: I think you may be able to make this just deps (rather than public_deps) but no worries if not",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "149bfecd8f8d3298560b43930f42a3b2246aaed8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edd787cc_018fbec8",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-21T15:45:02Z",
+      "side": 1,
+      "message": "think you don\u0027t need this dep",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 59
+      },
+      "revId": "149bfecd8f8d3298560b43930f42a3b2246aaed8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965be94c_f9bc1db9",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-21T15:45:02Z",
+      "side": 1,
+      "message": "Think you don\u0027t need this dep",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 46
+      },
+      "revId": "149bfecd8f8d3298560b43930f42a3b2246aaed8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d464770_c4fb07da",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-21T15:45:02Z",
+      "side": 1,
+      "message": "nit: this might want to be wrapped in\nif (perfetto_build_standalone) {}\nJust to avoid issues with the chromium build (the bazel build is perfetto_build_standalone in spite of the name)",
+      "revId": "149bfecd8f8d3298560b43930f42a3b2246aaed8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
