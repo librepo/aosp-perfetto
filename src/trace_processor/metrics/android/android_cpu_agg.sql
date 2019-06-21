@@ -20,11 +20,12 @@ CREATE VIEW cpu_freq_view AS
 SELECT
   ref as cpu_id,
   ts as start_ts,
-  LEAD(ts, 1, end_ts) OVER (PARTITION by ref ORDER BY ts) AS end_ts,
-  LEAD(ts, 1, end_ts) OVER (PARTITION by ref ORDER BY ts) - ts AS dur,
+  LEAD(ts, 1, (SELECT end_ts from trace_bounds))
+    OVER (PARTITION by ref ORDER BY ts) AS end_ts,
+  LEAD(ts, 1, (SELECT end_ts from trace_bounds))
+    OVER (PARTITION by ref ORDER BY ts) - ts AS dur,
   value as freq
-FROM counters,
-     trace_bounds
+FROM counters
 WHERE name='cpufreq';
 
 -- View that maps threads with schduling events and processes.

@@ -42,7 +42,6 @@ GROUP BY utid, cpu;
 
 -- CPU info aggregated per thread, with repeated containing separate data for each CPU.
 CREATE TABLE agg_by_thread AS
-WITH RECURSIVE utid AS (SELECT DISTINCT utid FROM cpu_per_thread)
 SELECT utid,
        upid,
        thread_name,
@@ -59,7 +58,6 @@ GROUP BY utid;
 
 -- CPU info aggregated per process, with repeated containing separate data for thread.
 CREATE VIEW agg_by_process AS
-WITH RECURSIVE upid AS (SELECT DISTINCT upid FROM process)
 SELECT upid,
        process_name,
        RepeatedField(AndroidCpuMetric_Thread(
