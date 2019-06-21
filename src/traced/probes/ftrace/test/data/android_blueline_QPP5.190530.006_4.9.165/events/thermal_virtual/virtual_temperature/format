@@ -1,0 +1,14 @@
+name: virtual_temperature
+ID: 844
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:__data_loc char[] virt_zone;	offset:8;	size:4;	signed:0;
+	field:__data_loc char[] therm_zone;	offset:12;	size:4;	signed:0;
+	field:int sens_temp;	offset:16;	size:4;	signed:1;
+	field:int est_temp;	offset:20;	size:4;	signed:1;
+
+print fmt: "virt_zone=%s zone=%s temp=%d virtual zone estimated temp=%d", __get_str(virt_zone), __get_str(therm_zone), REC->sens_temp, REC->est_temp

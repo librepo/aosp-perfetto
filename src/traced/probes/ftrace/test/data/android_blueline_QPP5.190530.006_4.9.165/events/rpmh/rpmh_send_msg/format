@@ -1,0 +1,19 @@
+name: rpmh_send_msg
+ID: 869
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:const char* name;	offset:8;	size:8;	signed:0;
+	field:unsigned long base;	offset:16;	size:8;	signed:0;
+	field:int m;	offset:24;	size:4;	signed:1;
+	field:int n;	offset:28;	size:4;	signed:1;
+	field:u32 hdr;	offset:32;	size:4;	signed:0;
+	field:u32 addr;	offset:36;	size:4;	signed:0;
+	field:u32 data;	offset:40;	size:4;	signed:0;
+	field:bool complete;	offset:44;	size:1;	signed:0;
+	field:bool trigger;	offset:45;	size:1;	signed:0;
+
+print fmt: "%s: reg: 0x%08lx send-msg: tcs(m): %d cmd(n): %d msgid: 0x%08x addr: 0x%08x data: 0x%08x complete: %d trigger: %d", REC->name, REC->base, REC->m, REC->n, REC->hdr, REC->addr, REC->data, REC->complete, REC->trigger

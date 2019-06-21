@@ -1,0 +1,21 @@
+name: sched_migration_update_sum
+ID: 73
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:int tcpu;	offset:8;	size:4;	signed:1;
+	field:int pid;	offset:12;	size:4;	signed:1;
+	field:enum migrate_types migrate_type;	offset:16;	size:4;	signed:0;
+	field:s64 src_cs;	offset:24;	size:8;	signed:1;
+	field:s64 src_ps;	offset:32;	size:8;	signed:1;
+	field:s64 dst_cs;	offset:40;	size:8;	signed:1;
+	field:s64 dst_ps;	offset:48;	size:8;	signed:1;
+	field:s64 src_nt_cs;	offset:56;	size:8;	signed:1;
+	field:s64 src_nt_ps;	offset:64;	size:8;	signed:1;
+	field:s64 dst_nt_cs;	offset:72;	size:8;	signed:1;
+	field:s64 dst_nt_ps;	offset:80;	size:8;	signed:1;
+
+print fmt: "pid %d task_cpu %d migrate_type %s src_cs %llu src_ps %llu dst_cs %lld dst_ps %lld src_nt_cs %llu src_nt_ps %llu dst_nt_cs %lld dst_nt_ps %lld", REC->pid, REC->tcpu, migrate_type_names[REC->migrate_type], REC->src_cs, REC->src_ps, REC->dst_cs, REC->dst_ps, REC->src_nt_cs, REC->src_nt_ps, REC->dst_nt_cs, REC->dst_nt_ps

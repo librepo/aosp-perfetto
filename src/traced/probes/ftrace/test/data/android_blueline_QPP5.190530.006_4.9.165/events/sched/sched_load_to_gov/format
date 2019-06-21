@@ -1,0 +1,23 @@
+name: sched_load_to_gov
+ID: 71
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:int cpu;	offset:8;	size:4;	signed:1;
+	field:int policy;	offset:12;	size:4;	signed:1;
+	field:int ed_task_pid;	offset:16;	size:4;	signed:1;
+	field:u64 aggr_grp_load;	offset:24;	size:8;	signed:0;
+	field:u64 freq_aggr_thresh;	offset:32;	size:8;	signed:0;
+	field:u64 tt_load;	offset:40;	size:8;	signed:0;
+	field:u64 rq_ps;	offset:48;	size:8;	signed:0;
+	field:u64 grp_rq_ps;	offset:56;	size:8;	signed:0;
+	field:u64 nt_ps;	offset:64;	size:8;	signed:0;
+	field:u64 grp_nt_ps;	offset:72;	size:8;	signed:0;
+	field:u64 pl;	offset:80;	size:8;	signed:0;
+	field:u64 load;	offset:88;	size:8;	signed:0;
+	field:int big_task_rotation;	offset:96;	size:4;	signed:1;
+
+print fmt: "cpu=%d policy=%d ed_task_pid=%d aggr_grp_load=%llu freq_aggr_thresh=%llu tt_load=%llu rq_ps=%llu grp_rq_ps=%llu nt_ps=%llu grp_nt_ps=%llu pl=%llu load=%llu big_task_rotation=%d", REC->cpu, REC->policy, REC->ed_task_pid, REC->aggr_grp_load, REC->freq_aggr_thresh, REC->tt_load, REC->rq_ps, REC->grp_rq_ps, REC->nt_ps, REC->grp_nt_ps, REC->pl, REC->load, REC->big_task_rotation

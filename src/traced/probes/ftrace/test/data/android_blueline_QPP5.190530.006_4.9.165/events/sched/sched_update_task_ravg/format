@@ -1,0 +1,41 @@
+name: sched_update_task_ravg
+ID: 101
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:char comm[16];	offset:8;	size:16;	signed:0;
+	field:pid_t pid;	offset:24;	size:4;	signed:1;
+	field:pid_t cur_pid;	offset:28;	size:4;	signed:1;
+	field:unsigned int cur_freq;	offset:32;	size:4;	signed:0;
+	field:u64 wallclock;	offset:40;	size:8;	signed:0;
+	field:u64 mark_start;	offset:48;	size:8;	signed:0;
+	field:u64 delta_m;	offset:56;	size:8;	signed:0;
+	field:u64 win_start;	offset:64;	size:8;	signed:0;
+	field:u64 delta;	offset:72;	size:8;	signed:0;
+	field:u64 irqtime;	offset:80;	size:8;	signed:0;
+	field:enum task_event evt;	offset:88;	size:4;	signed:0;
+	field:unsigned int demand;	offset:92;	size:4;	signed:0;
+	field:unsigned int coloc_demand;	offset:96;	size:4;	signed:0;
+	field:unsigned int sum;	offset:100;	size:4;	signed:0;
+	field:int cpu;	offset:104;	size:4;	signed:1;
+	field:unsigned int pred_demand;	offset:108;	size:4;	signed:0;
+	field:u64 rq_cs;	offset:112;	size:8;	signed:0;
+	field:u64 rq_ps;	offset:120;	size:8;	signed:0;
+	field:u64 grp_cs;	offset:128;	size:8;	signed:0;
+	field:u64 grp_ps;	offset:136;	size:8;	signed:0;
+	field:u64 grp_nt_cs;	offset:144;	size:8;	signed:0;
+	field:u64 grp_nt_ps;	offset:152;	size:8;	signed:0;
+	field:u32 curr_window;	offset:160;	size:4;	signed:0;
+	field:u32 prev_window;	offset:164;	size:4;	signed:0;
+	field:__data_loc u32[] curr_sum;	offset:168;	size:4;	signed:0;
+	field:__data_loc u32[] prev_sum;	offset:172;	size:4;	signed:0;
+	field:u64 nt_cs;	offset:176;	size:8;	signed:0;
+	field:u64 nt_ps;	offset:184;	size:8;	signed:0;
+	field:u32 active_windows;	offset:192;	size:4;	signed:0;
+	field:u8 curr_top;	offset:196;	size:1;	signed:0;
+	field:u8 prev_top;	offset:197;	size:1;	signed:0;
+
+print fmt: "wc %llu ws %llu delta %llu event %s cpu %d cur_freq %u cur_pid %d task %d (%s) ms %llu delta %llu demand %u coloc_demand: %u sum %u irqtime %llu pred_demand %u rq_cs %llu rq_ps %llu cur_window %u (%s) prev_window %u (%s) nt_cs %llu nt_ps %llu active_wins %u grp_cs %lld grp_ps %lld, grp_nt_cs %llu, grp_nt_ps: %llu curr_top %u prev_top %u", REC->wallclock, REC->win_start, REC->delta, task_event_names[REC->evt], REC->cpu, REC->cur_freq, REC->cur_pid, REC->pid, REC->comm, REC->mark_start, REC->delta_m, REC->demand, REC->coloc_demand, REC->sum, REC->irqtime, REC->pred_demand, REC->rq_cs, REC->rq_ps, REC->curr_window, __window_print(p, __get_dynamic_array(curr_sum), nr_cpu_ids), REC->prev_window, __window_print(p, __get_dynamic_array(prev_sum), nr_cpu_ids), REC->nt_cs, REC->nt_ps, REC->active_windows, REC->grp_cs, REC->grp_ps, REC->grp_nt_cs, REC->grp_nt_ps, REC->curr_top, REC->prev_top

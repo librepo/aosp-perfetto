@@ -1,0 +1,20 @@
+name: fib6_table_lookup
+ID: 917
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:u32 tb_id;	offset:8;	size:4;	signed:0;
+	field:int oif;	offset:12;	size:4;	signed:1;
+	field:int iif;	offset:16;	size:4;	signed:1;
+	field:__u8 tos;	offset:20;	size:1;	signed:0;
+	field:__u8 scope;	offset:21;	size:1;	signed:0;
+	field:__u8 flags;	offset:22;	size:1;	signed:0;
+	field:__u8 src[16];	offset:23;	size:16;	signed:0;
+	field:__u8 dst[16];	offset:39;	size:16;	signed:0;
+	field:__data_loc char[] name;	offset:56;	size:4;	signed:0;
+	field:__u8 gw[16];	offset:60;	size:16;	signed:0;
+
+print fmt: "table %3u oif %d iif %d src %pI6c dst %pI6c tos %d scope %d flags %x ==> dev %s gw %pI6c", REC->tb_id, REC->oif, REC->iif, REC->src, REC->dst, REC->tos, REC->scope, REC->flags, __get_str(name), REC->gw

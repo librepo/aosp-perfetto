@@ -1,0 +1,15 @@
+name: core_ctl_set_busy
+ID: 51
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:u32 cpu;	offset:8;	size:4;	signed:0;
+	field:u32 busy;	offset:12;	size:4;	signed:0;
+	field:u32 old_is_busy;	offset:16;	size:4;	signed:0;
+	field:u32 is_busy;	offset:20;	size:4;	signed:0;
+	field:bool high_irqload;	offset:24;	size:1;	signed:0;
+
+print fmt: "cpu=%u, busy=%u, old_is_busy=%u, new_is_busy=%u high_irqload=%d", REC->cpu, REC->busy, REC->old_is_busy, REC->is_busy, REC->high_irqload

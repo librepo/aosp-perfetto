@@ -1,0 +1,18 @@
+name: dwc3_complete_trb
+ID: 724
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:__data_loc char[] name;	offset:8;	size:4;	signed:0;
+	field:struct dwc3_trb * trb;	offset:16;	size:8;	signed:0;
+	field:u32 allocated;	offset:24;	size:4;	signed:0;
+	field:u32 queued;	offset:28;	size:4;	signed:0;
+	field:u32 bpl;	offset:32;	size:4;	signed:0;
+	field:u32 bph;	offset:36;	size:4;	signed:0;
+	field:u32 size;	offset:40;	size:4;	signed:0;
+	field:u32 ctrl;	offset:44;	size:4;	signed:0;
+
+print fmt: "%s: %d/%d trb %pK buf %08x%08x size %d ctrl %08x (%c%c%c%c:%c%c:%s)", __get_str(name), REC->queued, REC->allocated, REC->trb, REC->bph, REC->bpl, REC->size, REC->ctrl, REC->ctrl & (1 << 0) ? 'H' : 'h', REC->ctrl & (1 << 1) ? 'L' : 'l', REC->ctrl & (1 << 2) ? 'C' : 'c', REC->ctrl & (1 << 3) ? 'S' : 's', REC->ctrl & (1 << 10) ? 'S' : 's', REC->ctrl & (1 << 11) ? 'C' : 'c', ({char *s; switch (REC->ctrl & 0x3f0) { case (((1) & 0x3f) << 4): s = "normal"; break; case (((2) & 0x3f) << 4): s = "setup"; break; case (((3) & 0x3f) << 4): s = "status2"; break; case (((4) & 0x3f) << 4): s = "status3"; break; case (((5) & 0x3f) << 4): s = "data"; break; case (((6) & 0x3f) << 4): s = "isoc-first"; break; case (((7) & 0x3f) << 4): s = "isoc"; break; case (((8) & 0x3f) << 4): s = "link"; break; default: s = "UNKNOWN"; break; } s; })

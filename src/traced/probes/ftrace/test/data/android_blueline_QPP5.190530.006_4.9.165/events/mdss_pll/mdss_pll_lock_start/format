@@ -1,0 +1,16 @@
+name: mdss_pll_lock_start
+ID: 525
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:u64 vco_cached_rate;	offset:8;	size:8;	signed:0;
+	field:s64 vco_current_rate;	offset:16;	size:8;	signed:1;
+	field:u32 cached_cfg0;	offset:24;	size:4;	signed:0;
+	field:u32 cached_cfg1;	offset:28;	size:4;	signed:0;
+	field:u32 cached_outdiv;	offset:32;	size:4;	signed:0;
+	field:u32 resource_ref_cnt;	offset:36;	size:4;	signed:0;
+
+print fmt: "vco_cached_rate=%llu vco_current_rate=%lld cached_cfg0=%d cached_cfg1=%d cached_outdiv=%d resource_ref_cnt=%d", REC->vco_cached_rate, REC->vco_current_rate, REC->cached_cfg0, REC->cached_cfg1, REC->cached_outdiv, REC->resource_ref_cnt

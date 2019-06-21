@@ -1,0 +1,17 @@
+name: sched_update_pred_demand
+ID: 100
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:char comm[16];	offset:8;	size:16;	signed:0;
+	field:pid_t pid;	offset:24;	size:4;	signed:1;
+	field:unsigned int runtime;	offset:28;	size:4;	signed:0;
+	field:int pct;	offset:32;	size:4;	signed:1;
+	field:unsigned int pred_demand;	offset:36;	size:4;	signed:0;
+	field:u8 bucket[10];	offset:40;	size:10;	signed:0;
+	field:int cpu;	offset:52;	size:4;	signed:1;
+
+print fmt: "%d (%s): runtime %u pct %d cpu %d pred_demand %u (buckets: %u %u %u %u %u %u %u %u %u %u)", REC->pid, REC->comm, REC->runtime, REC->pct, REC->cpu, REC->pred_demand, REC->bucket[0], REC->bucket[1], REC->bucket[2], REC->bucket[3],REC->bucket[4], REC->bucket[5], REC->bucket[6], REC->bucket[7], REC->bucket[8], REC->bucket[9]

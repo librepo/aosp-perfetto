@@ -1,0 +1,17 @@
+name: sched_energy_diff
+ID: 59
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:int pid;	offset:8;	size:4;	signed:1;
+	field:int prev_cpu;	offset:12;	size:4;	signed:1;
+	field:int prev_energy;	offset:16;	size:4;	signed:1;
+	field:int next_cpu;	offset:20;	size:4;	signed:1;
+	field:int next_energy;	offset:24;	size:4;	signed:1;
+	field:int backup_cpu;	offset:28;	size:4;	signed:1;
+	field:int backup_energy;	offset:32;	size:4;	signed:1;
+
+print fmt: "pid=%d prev_cpu=%d prev_energy=%u next_cpu=%d next_energy=%u backup_cpu=%d backup_energy=%u", REC->pid, REC->prev_cpu, REC->prev_energy, REC->next_cpu, REC->next_energy, REC->backup_cpu, REC->backup_energy

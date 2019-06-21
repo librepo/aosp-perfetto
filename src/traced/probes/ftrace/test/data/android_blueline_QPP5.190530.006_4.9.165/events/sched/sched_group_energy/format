@@ -1,0 +1,17 @@
+name: sched_group_energy
+ID: 64
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:int cpu;	offset:8;	size:4;	signed:1;
+	field:long group_util;	offset:16;	size:8;	signed:1;
+	field:u64 total_nrg;	offset:24;	size:8;	signed:0;
+	field:int busy_nrg;	offset:32;	size:4;	signed:1;
+	field:int idle_nrg;	offset:36;	size:4;	signed:1;
+	field:int grp_idle_idx;	offset:40;	size:4;	signed:1;
+	field:int new_capacity;	offset:44;	size:4;	signed:1;
+
+print fmt: "cpu=%d group_util=%ld total_nrg=%llu busy_nrg=%d idle_nrg=%d grp_idle_idx=%d new_capacity=%d", REC->cpu, REC->group_util, REC->total_nrg, REC->busy_nrg, REC->idle_nrg, REC->grp_idle_idx, REC->new_capacity

@@ -1,0 +1,22 @@
+name: sched_task_util
+ID: 94
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:int pid;	offset:8;	size:4;	signed:1;
+	field:char comm[16];	offset:12;	size:16;	signed:0;
+	field:unsigned long util;	offset:32;	size:8;	signed:0;
+	field:int prev_cpu;	offset:40;	size:4;	signed:1;
+	field:int next_cpu;	offset:44;	size:4;	signed:1;
+	field:int backup_cpu;	offset:48;	size:4;	signed:1;
+	field:int target_cpu;	offset:52;	size:4;	signed:1;
+	field:bool need_idle;	offset:56;	size:1;	signed:0;
+	field:int fastpath;	offset:60;	size:4;	signed:1;
+	field:bool placement_boost;	offset:64;	size:1;	signed:0;
+	field:int rtg_cpu;	offset:68;	size:4;	signed:1;
+	field:u64 latency;	offset:72;	size:8;	signed:0;
+
+print fmt: "pid=%d comm=%s util=%lu prev_cpu=%d next_cpu=%d backup_cpu=%d target_cpu=%d need_idle=%d fastpath=%d placement_boost=%d rtg_cpu=%d latency=%llu", REC->pid, REC->comm, REC->util, REC->prev_cpu, REC->next_cpu, REC->backup_cpu, REC->target_cpu, REC->need_idle, REC->fastpath, REC->placement_boost, REC->rtg_cpu, REC->latency

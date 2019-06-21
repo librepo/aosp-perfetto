@@ -1,0 +1,19 @@
+name: sched_cpu_util
+ID: 58
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:unsigned int cpu;	offset:8;	size:4;	signed:0;
+	field:unsigned int nr_running;	offset:12;	size:4;	signed:0;
+	field:long cpu_util;	offset:16;	size:8;	signed:1;
+	field:long cpu_util_cum;	offset:24;	size:8;	signed:1;
+	field:unsigned int capacity_curr;	offset:32;	size:4;	signed:0;
+	field:unsigned int capacity;	offset:36;	size:4;	signed:0;
+	field:unsigned int capacity_orig;	offset:40;	size:4;	signed:0;
+	field:int idle_state;	offset:44;	size:4;	signed:1;
+	field:u64 irqload;	offset:48;	size:8;	signed:0;
+
+print fmt: "cpu=%d nr_running=%d cpu_util=%ld cpu_util_cum=%ld capacity_curr=%u capacity=%u capacity_orig=%u idle_state=%d irqload=%llu", REC->cpu, REC->nr_running, REC->cpu_util, REC->cpu_util_cum, REC->capacity_curr, REC->capacity, REC->capacity_orig, REC->idle_state, REC->irqload

@@ -1,0 +1,15 @@
+name: cam_req_mgr_apply_request
+ID: 829
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:__data_loc char[] name;	offset:8;	size:4;	signed:0;
+	field:uint32_t dev_id;	offset:12;	size:4;	signed:0;
+	field:uint64_t req_id;	offset:16;	size:8;	signed:0;
+	field:void* link;	offset:24;	size:8;	signed:0;
+	field:void* session;	offset:32;	size:8;	signed:0;
+
+print fmt: "ReqMgr ApplyRequest devname=%s devid=%u request=%lld link=%pK session=%pK", __get_str(name), REC->dev_id, REC->req_id, REC->link, REC->session

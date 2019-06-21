@@ -1,0 +1,25 @@
+name: mm_event_vmstat_record
+ID: 259
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:unsigned long free;	offset:8;	size:8;	signed:0;
+	field:unsigned long file;	offset:16;	size:8;	signed:0;
+	field:unsigned long anon;	offset:24;	size:8;	signed:0;
+	field:unsigned long ion;	offset:32;	size:8;	signed:0;
+	field:unsigned long slab;	offset:40;	size:8;	signed:0;
+	field:unsigned long ws_refault;	offset:48;	size:8;	signed:0;
+	field:unsigned long ws_activate;	offset:56;	size:8;	signed:0;
+	field:unsigned long mapped;	offset:64;	size:8;	signed:0;
+	field:unsigned long pgin;	offset:72;	size:8;	signed:0;
+	field:unsigned long pgout;	offset:80;	size:8;	signed:0;
+	field:unsigned long swpin;	offset:88;	size:8;	signed:0;
+	field:unsigned long swpout;	offset:96;	size:8;	signed:0;
+	field:unsigned long reclaim_steal;	offset:104;	size:8;	signed:0;
+	field:unsigned long reclaim_scan;	offset:112;	size:8;	signed:0;
+	field:unsigned long compact_scan;	offset:120;	size:8;	signed:0;
+
+print fmt: "free=%lu file=%lu anon=%lu ion=%lu slab=%lu ws_refault=%lu ws_activate=%lu mapped=%lu pgin=%lu pgout=%lu swpin=%lu swpout=%lu reclaim_steal=%lu reclaim_scan=%lu compact_scan=%lu", REC->free, REC->file, REC->anon, REC->ion, REC->slab, REC->ws_refault, REC->ws_activate, REC->mapped, REC->pgin, REC->pgout, REC->swpin, REC->swpout, REC->reclaim_steal, REC->reclaim_scan, REC->compact_scan

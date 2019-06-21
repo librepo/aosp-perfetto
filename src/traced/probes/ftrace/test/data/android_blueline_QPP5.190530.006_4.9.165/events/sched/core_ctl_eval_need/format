@@ -1,0 +1,14 @@
+name: core_ctl_eval_need
+ID: 49
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:u32 cpu;	offset:8;	size:4;	signed:0;
+	field:u32 old_need;	offset:12;	size:4;	signed:0;
+	field:u32 new_need;	offset:16;	size:4;	signed:0;
+	field:u32 updated;	offset:20;	size:4;	signed:0;
+
+print fmt: "cpu=%u, old_need=%u, new_need=%u, updated=%u", REC->cpu, REC->old_need, REC->new_need, REC->updated

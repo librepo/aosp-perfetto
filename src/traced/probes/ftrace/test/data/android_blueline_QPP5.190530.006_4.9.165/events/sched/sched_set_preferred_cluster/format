@@ -1,0 +1,16 @@
+name: sched_set_preferred_cluster
+ID: 85
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:int id;	offset:8;	size:4;	signed:1;
+	field:u64 demand;	offset:16;	size:8;	signed:0;
+	field:int cluster_first_cpu;	offset:24;	size:4;	signed:1;
+	field:char comm[16];	offset:28;	size:16;	signed:0;
+	field:pid_t pid;	offset:44;	size:4;	signed:1;
+	field:unsigned int task_demand;	offset:48;	size:4;	signed:0;
+
+print fmt: "group_id %d total_demand %llu preferred_cluster_first_cpu %d", REC->id, REC->demand, REC->cluster_first_cpu
