@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac8d197b_1ed8645b",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 2720,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-21T01:17:09Z",
+      "side": 1,
+      "message": "Did a uint32-\u003euint64 switch instead.",
+      "parentUuid": "a542ee9c_ce995e25",
+      "range": {
+        "startLine": 2720,
+        "startChar": 11,
+        "endLine": 2720,
+        "endChar": 17
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1e31329_19078407",
         "filename": "protos/perfetto/trace/profiling/profile_common.proto",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dbcec10_a084fc68",
+        "filename": "protos/perfetto/trace/profiling/profile_common.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-21T01:17:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d1e31329_19078407",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "6913fa3e_6e25645d",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-21T01:17:09Z",
+      "side": 1,
+      "message": "This is used in the Find* below.\n\nI could pass it as an argument, but then I\u0027d have to essentially add it as an argument to every method.\n\nPreferences?",
+      "parentUuid": "bb46afd1_8ea5b9f3",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 32
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b71bb20_2275fa05",
         "filename": "src/trace_processor/heap_profile_tracker.h",
         "patchSetId": 12
@@ -138,6 +210,30 @@
       "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4f1a0e3_46252821",
+        "filename": "src/trace_processor/heap_profile_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-21T01:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b71bb20_2275fa05",
+      "range": {
+        "startLine": 118,
+        "startChar": 67,
+        "endLine": 118,
+        "endChar": 75
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -208,6 +304,30 @@
       "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d1e961_bd90c882",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-21T01:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a289d304_99a059cf",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "e54445311d08ced4adaa909bc752baf41e255b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
