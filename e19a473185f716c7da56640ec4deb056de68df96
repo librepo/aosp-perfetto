@@ -25,6 +25,76 @@
     },
     {
       "key": {
+        "uuid": "6ae80b11_fd78257f",
+        "filename": "tools/trace_to_text/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-21T10:25:27Z",
+      "side": 1,
+      "message": "+1 the way you want to use this means you definitely want to do that.",
+      "parentUuid": "05c70098_529f573a",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 22
+      },
+      "revId": "e19a473185f716c7da56640ec4deb056de68df96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bf537d5_774ed486",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-21T10:25:27Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e19a473185f716c7da56640ec4deb056de68df96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe05f68_9ee2ba58",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-21T10:25:27Z",
+      "side": 1,
+      "message": "I think it makes more sense to return util::Status and then ELOG in the top level.",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 16
+      },
+      "revId": "e19a473185f716c7da56640ec4deb056de68df96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9730f4c_fc0077c4",
         "filename": "tools/trace_to_text/pprof_builder.cc",
         "patchSetId": 3
@@ -36,6 +106,29 @@
       "writtenOn": "2019-06-21T10:07:14Z",
       "side": 1,
       "message": "nit: return 1;",
+      "revId": "e19a473185f716c7da56640ec4deb056de68df96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c1af1f_fc93bd31",
+        "filename": "tools/trace_to_text/pprof_builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-21T10:25:27Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
       "revId": "e19a473185f716c7da56640ec4deb056de68df96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
