@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "01b9a5da_9fb7f816",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-22T01:11:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86a069f1_a170c85b",
+      "range": {
+        "startLine": 1855,
+        "startChar": 12,
+        "endLine": 1859,
+        "endChar": 38
+      },
+      "revId": "a183f5ee47eab9fcca6cda520a392570430572b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91bf94cc_f65105b7",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "a183f5ee47eab9fcca6cda520a392570430572b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64504dc_dd4c7fa4",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-22T01:11:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91bf94cc_f65105b7",
+      "range": {
+        "startLine": 1869,
+        "startChar": 72,
+        "endLine": 1871,
+        "endChar": 51
+      },
+      "revId": "a183f5ee47eab9fcca6cda520a392570430572b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "2d53f00b_f1409b96",
+        "filename": "src/trace_processor/proto_trace_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-22T01:11:24Z",
+      "side": 1,
+      "message": "Unfortunately, the ID is unbounded.",
+      "parentUuid": "1b2208ad_5a812285",
+      "range": {
+        "startLine": 154,
+        "startChar": 45,
+        "endLine": 155,
+        "endChar": 64
+      },
+      "revId": "a183f5ee47eab9fcca6cda520a392570430572b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "920485ab_a228d652",
         "filename": "src/trace_processor/proto_trace_parser_unittest.cc",
         "patchSetId": 6
@@ -130,6 +202,30 @@
       "writtenOn": "2019-06-20T11:58:57Z",
       "side": 1,
       "message": "Better than this, is there a representative trace with this data so we can add a diff test?",
+      "range": {
+        "startLine": 1485,
+        "startChar": 0,
+        "endLine": 1517,
+        "endChar": 1
+      },
+      "revId": "a183f5ee47eab9fcca6cda520a392570430572b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c24eacc_555c5bd5",
+        "filename": "src/trace_processor/proto_trace_parser_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-22T01:11:24Z",
+      "side": 1,
+      "message": "Done...but how do I add the trace?",
+      "parentUuid": "920485ab_a228d652",
       "range": {
         "startLine": 1485,
         "startChar": 0,
