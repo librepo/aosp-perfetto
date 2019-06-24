@@ -79,6 +79,9 @@ class PERFETTO_EXPORT DataSourceConfig {
   uint32_t trace_duration_ms() const { return trace_duration_ms_; }
   void set_trace_duration_ms(uint32_t value) { trace_duration_ms_ = value; }
 
+  uint32_t stop_timeout_ms() const { return stop_timeout_ms_; }
+  void set_stop_timeout_ms(uint32_t value) { stop_timeout_ms_ = value; }
+
   bool enable_extra_guardrails() const { return enable_extra_guardrails_; }
   void set_enable_extra_guardrails(bool value) {
     enable_extra_guardrails_ = value;
@@ -152,6 +155,7 @@ class PERFETTO_EXPORT DataSourceConfig {
   TestConfig* mutable_for_testing() { return for_testing_.get(); }
 
  private:
+<<<<<<< HEAD
   std::string name_{};
   uint32_t target_buffer_{};
   uint32_t trace_duration_ms_{};
@@ -169,6 +173,26 @@ class PERFETTO_EXPORT DataSourceConfig {
   ::perfetto::base::CopyablePtr<ChromeConfig> chrome_config_;
   std::string legacy_config_{};
   ::perfetto::base::CopyablePtr<TestConfig> for_testing_;
+=======
+  std::string name_ = {};
+  uint32_t target_buffer_ = {};
+  uint32_t trace_duration_ms_ = {};
+  uint32_t stop_timeout_ms_ = {};
+  bool enable_extra_guardrails_ = {};
+  uint64_t tracing_session_id_ = {};
+  std::string ftrace_config_ = {};         // [lazy=true]
+  std::string inode_file_config_ = {};     // [lazy=true]
+  std::string process_stats_config_ = {};  // [lazy=true]
+  std::string sys_stats_config_ = {};      // [lazy=true]
+  std::string heapprofd_config_ = {};      // [lazy=true]
+  std::string android_power_config_ = {};  // [lazy=true]
+  std::string android_log_config_ = {};    // [lazy=true]
+  std::string gpu_counter_config_ = {};    // [lazy=true]
+  std::string packages_list_config_ = {};  // [lazy=true]
+  ChromeConfig chrome_config_ = {};
+  std::string legacy_config_ = {};
+  TestConfig for_testing_ = {};
+>>>>>>> Dump on StopDataSource rather than on Flush.
 
   // Allows to preserve unknown protobuf fields for compatibility
   // with future versions of .proto files.
