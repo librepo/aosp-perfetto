@@ -42,6 +42,7 @@ void DumpState::WriteMap(const Interned<Mapping> map) {
     auto mapping = current_profile_packet_->add_mappings();
     mapping->set_iid(map.id());
     mapping->set_offset(map->offset);
+    mapping->set_start_offset(map->offset);
     mapping->set_start(map->start);
     mapping->set_end(map->end);
     mapping->set_load_bias(map->load_bias);
