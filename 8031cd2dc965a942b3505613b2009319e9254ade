@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bca2ff34_24c7a756",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-24T12:50:23Z",
+      "side": 1,
+      "message": "To confirm (as this looks like something with fun edge cases), how rigorously did you test this calculation?\n\nIn particular, did you check both binaries with .text in the first segment, as well as ones with .text in the second segment (from lld)?\n\nUnfortunately unwindstack::FrameData isn\u0027t really documented, so I cannot tell what the rel_pc is supposed to be relative to in all cases. Are we sure load_bias isn\u0027t supposed to be added?\n\nI did some manual testing on:\n* toybox with lld defaults - i.e. two seprate mappings\n* toybox with a \"-Wl,--no-rosegment\" override to force a single rx mapping\n\nload_bias \u0026 map_elf_start_offset were zero in all cases (the latter being contrary to the comment in Unwinder.h for two segment case!?). So typical linker output is probably fine (even if we have overlooked something here).",
+      "range": {
+        "startLine": 126,
+        "startChar": 41,
+        "endLine": 127,
+        "endChar": 61
+      },
+      "revId": "8031cd2dc965a942b3505613b2009319e9254ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
