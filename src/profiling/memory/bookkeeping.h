@@ -98,20 +98,25 @@ struct Mapping {
 
   Interned<std::string> build_id;
   uint64_t offset = 0;
+  uint64_t start_offset = 0;
   uint64_t start = 0;
   uint64_t end = 0;
   uint64_t load_bias = 0;
   std::vector<Interned<std::string>> path_components{};
 
   bool operator<(const Mapping& other) const {
-    return std::tie(build_id, offset, start, end, load_bias, path_components) <
-           std::tie(other.build_id, other.offset, other.start, other.end,
-                    other.load_bias, other.path_components);
+    return std::tie(build_id, offset, start_offset, start, end, load_bias,
+                    path_components) < std::tie(other.build_id, other.offset,
+                                                other.start_offset, other.start,
+                                                other.end, other.load_bias,
+                                                other.path_components);
   }
   bool operator==(const Mapping& other) const {
-    return std::tie(build_id, offset, start, end, load_bias, path_components) ==
-           std::tie(other.build_id, other.offset, other.start, other.end,
-                    other.load_bias, other.path_components);
+    return std::tie(build_id, offset, start_offset, start, end, load_bias,
+                    path_components) ==
+           std::tie(other.build_id, other.offset, other.start_offset,
+                    other.start, other.end, other.load_bias,
+                    other.path_components);
   }
 };
 
