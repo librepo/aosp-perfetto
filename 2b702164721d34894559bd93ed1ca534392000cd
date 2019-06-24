@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c716c88_34131d2d",
+        "filename": "protos/perfetto/trace/profiling/profile_common.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-24T14:54:36Z",
+      "side": 1,
+      "message": "kept at uint32 on purpose?",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "2b702164721d34894559bd93ed1ca534392000cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828a9df7_ac530fe7",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-24T14:54:36Z",
+      "side": 1,
+      "message": "to confirm: are the chrome proto changes for consistency within trace processor\u0027s handling of interned data?",
+      "range": {
+        "startLine": 103,
+        "startChar": 13,
+        "endLine": 103,
+        "endChar": 19
+      },
+      "revId": "2b702164721d34894559bd93ed1ca534392000cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0439ea4a_9396e124",
+        "filename": "src/trace_processor/heap_profile_tracker_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-24T14:54:36Z",
+      "side": 1,
+      "message": "this is no longer necessary, right?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "2b702164721d34894559bd93ed1ca534392000cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
