@@ -425,6 +425,24 @@
     },
     {
       "key": {
+        "uuid": "62eb022a_01820de2",
+        "filename": "ui/src/frontend/video_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-06-24T13:04:12Z",
+      "side": 1,
+      "message": "Sorry for the slow response to this comment. We can leave it as a TODO to fix in a follow-up CL as long as this only gets called when a video is loaded.\nBut ideally we shouldn\u0027t call syncVideo from the raf scheduler.\nThe onpause event handler can be defined within the video panel class below. (See https://mithril.js.org/hyperscript.html#events)\nTo handle the sync we can create a new animation (frontend/animation.ts) similar to the one used in pan_and_zoom_handler.ts.\nI know I haven\u0027t given heaps of details here so feel free to ask some more questions when you come to implementing it.",
+      "parentUuid": "0885d24d_dbb12d87",
+      "revId": "d9d27c7c6332933d52b1f5f8efff0ff332059fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb04eda8_b25e4223",
         "filename": "ui/src/frontend/video_panel.ts",
         "patchSetId": 3
