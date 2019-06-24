@@ -165,6 +165,7 @@ void HeapprofdProducer::OnConnect() {
 
   DataSourceDescriptor desc;
   desc.set_name(kHeapprofdDataSource);
+  desc.set_will_notify_on_stop(true);
   endpoint_->RegisterDataSource(desc);
 }
 
@@ -367,6 +368,7 @@ void HeapprofdProducer::SetupDataSource(DataSourceInstanceID id,
   cli_config.block_client = heapprofd_config.block_client();
   data_source.config = heapprofd_config;
   data_source.normalized_cmdlines = std::move(normalized_cmdlines);
+  data_source.stop_timeout_ms = ds_config.stop_timeout_ms();
 
   data_sources_.emplace(id, std::move(data_source));
   PERFETTO_DLOG("Set up data source.");
@@ -481,20 +483,44 @@ void HeapprofdProducer::StopDataSource(DataSourceInstanceID id) {
   }
 
   DataSource& data_source = it->second;
+  data_source.shutting_down = true;
+
+  auto weak_producer = weak_factory_.GetWeakPtr();
+
+  if (data_source.process_states.empty()) {
+    endpoint_->NotifyDataSourceStopped(id);
+    data_sources_.erase(it);
+
+    if (mode_ == HeapprofdMode::kChild) {
+      task_runner_->PostTask([weak_producer] {
+        if (!weak_producer)
+          return;
+        weak_producer->TerminateProcess(/*exit_status=*/0);  // does not return
+      });
+    }
+    return;
+  }
+
   for (const auto& pid_and_process_state : data_source.process_states) {
     pid_t pid = pid_and_process_state.first;
     UnwinderForPID(pid).PostDisconnectSocket(pid);
   }
-
-  data_sources_.erase(it);
-
-  if (mode_ == HeapprofdMode::kChild)
-    TerminateProcess(/*exit_status=*/0);  // does not return
+  task_runner_->PostDelayedTask(
+      [weak_producer, id] {
+        if (!weak_producer)
+          return;
+        auto ds_it = weak_producer->data_sources_.find(id);
+        if (ds_it != weak_producer->data_sources_.end()) {
+          PERFETTO_ELOG("Final dump timed out.");
+          weak_producer->data_sources_.erase(ds_it);
+        }
+      },
+      data_source.stop_timeout_ms);
 }
 
 void HeapprofdProducer::DoContinuousDump(DataSourceInstanceID id,
                                          uint32_t dump_interval) {
-  if (!Dump(id, 0 /* flush_id */, false /* is_flush */))
+  if (!Dump(id))
     return;
   auto weak_producer = weak_factory_.GetWeakPtr();
   task_runner_->PostDelayedTask(
@@ -506,9 +532,88 @@ void HeapprofdProducer::DoContinuousDump(DataSourceInstanceID id,
       dump_interval);
 }
 
-bool HeapprofdProducer::Dump(DataSourceInstanceID id,
-                             FlushRequestID flush_id,
-                             bool has_flush_id) {
+void HeapprofdProducer::DumpProcess(DataSource* data_source,
+                                    pid_t pid,
+                                    ProcessState* process_state,
+                                    DumpState* dump_state) {
+  HeapTracker& heap_tracker = process_state->heap_tracker;
+
+  bool from_startup =
+      data_source->signaled_pids.find(pid) == data_source->signaled_pids.cend();
+  uint64_t committed_timestamp = heap_tracker.committed_timestamp();
+  auto new_heapsamples = [pid, from_startup, committed_timestamp,
+                          &process_state](
+                             ProfilePacket::ProcessHeapSamples* proto) {
+    proto->set_pid(static_cast<uint64_t>(pid));
+    proto->set_timestamp(committed_timestamp);
+    proto->set_from_startup(from_startup);
+    proto->set_disconnected(process_state->disconnected);
+    proto->set_buffer_overran(process_state->buffer_overran);
+    proto->set_buffer_corrupted(process_state->buffer_corrupted);
+    auto* stats = proto->set_stats();
+    stats->set_unwinding_errors(process_state->unwinding_errors);
+    stats->set_heap_samples(process_state->heap_samples);
+    stats->set_map_reparses(process_state->map_reparses);
+    stats->set_total_unwinding_time_us(process_state->total_unwinding_time_us);
+    auto* unwinding_hist = stats->set_unwinding_time_us();
+    for (const auto& p : process_state->unwinding_time_us.GetData()) {
+      auto* bucket = unwinding_hist->add_buckets();
+      if (p.first == LogHistogram::kMaxBucket)
+        bucket->set_max_bucket(true);
+      else
+        bucket->set_upper_limit(p.first);
+      bucket->set_count(p.second);
+    }
+  };
+  dump_state->StartProcessDump(std::move(new_heapsamples));
+
+  if (process_state->page_idle_checker) {
+    PageIdleChecker& page_idle_checker = *process_state->page_idle_checker;
+    heap_tracker.GetAllocations(
+        [&dump_state, &page_idle_checker](uint64_t addr, uint64_t size,
+                                          uintptr_t callstack_id) {
+          int64_t idle = page_idle_checker.OnIdlePage(addr, size);
+          if (idle < 0) {
+            PERFETTO_PLOG("OnIdlePage.");
+            return;
+          }
+          if (idle > 0)
+            dump_state->AddIdleBytes(callstack_id, static_cast<uint64_t>(idle));
+        });
+  }
+
+  heap_tracker.GetCallstackAllocations(
+      [&dump_state](const HeapTracker::CallstackAllocations& alloc) {
+        dump_state->WriteAllocation(alloc);
+      });
+  if (process_state->page_idle_checker)
+    process_state->page_idle_checker->MarkPagesIdle();
+}
+
+bool HeapprofdProducer::DumpSingleProcess(DataSourceInstanceID id, pid_t pid) {
+  auto it = data_sources_.find(id);
+  if (it == data_sources_.end()) {
+    PERFETTO_LOG(
+        "Data source not found (harmless if using continuous_dump_config).");
+    return false;
+  }
+  DataSource& data_source = it->second;
+
+  auto proc_it = data_source.process_states.find(pid);
+  if (proc_it == data_source.process_states.end()) {
+    PERFETTO_LOG("Dumping invalid process.");
+    return false;
+  }
+  ProcessState& process_state = proc_it->second;
+  DumpState dump_state(data_source.trace_writer.get(),
+                       &data_source.next_index_);
+  DumpProcess(&data_source, pid, &process_state, &dump_state);
+  dump_state.DumpCallstacks(&callsites_);
+  dump_state.Finalize();
+  return true;
+}
+
+bool HeapprofdProducer::Dump(DataSourceInstanceID id) {
   auto it = data_sources_.find(id);
   if (it == data_sources_.end()) {
     PERFETTO_LOG(
@@ -528,80 +633,17 @@ bool HeapprofdProducer::Dump(DataSourceInstanceID id,
        data_source.process_states) {
     pid_t pid = pid_and_process_state.first;
     ProcessState& process_state = pid_and_process_state.second;
-    HeapTracker& heap_tracker = process_state.heap_tracker;
-
-    bool from_startup =
-        data_source.signaled_pids.find(pid) == data_source.signaled_pids.cend();
-    uint64_t committed_timestamp = heap_tracker.committed_timestamp();
-    auto new_heapsamples = [pid, from_startup, committed_timestamp,
-                            &process_state](
-                               ProfilePacket::ProcessHeapSamples* proto) {
-      proto->set_pid(static_cast<uint64_t>(pid));
-      proto->set_timestamp(committed_timestamp);
-      proto->set_from_startup(from_startup);
-      proto->set_disconnected(process_state.disconnected);
-      proto->set_buffer_overran(process_state.buffer_overran);
-      proto->set_buffer_corrupted(process_state.buffer_corrupted);
-      auto* stats = proto->set_stats();
-      stats->set_unwinding_errors(process_state.unwinding_errors);
-      stats->set_heap_samples(process_state.heap_samples);
-      stats->set_map_reparses(process_state.map_reparses);
-      stats->set_total_unwinding_time_us(process_state.total_unwinding_time_us);
-      auto* unwinding_hist = stats->set_unwinding_time_us();
-      for (const auto& p : process_state.unwinding_time_us.GetData()) {
-        auto* bucket = unwinding_hist->add_buckets();
-        if (p.first == LogHistogram::kMaxBucket)
-          bucket->set_max_bucket(true);
-        else
-          bucket->set_upper_limit(p.first);
-        bucket->set_count(p.second);
-      }
-    };
-    dump_state.StartProcessDump(std::move(new_heapsamples));
-
-    if (process_state.page_idle_checker) {
-      PageIdleChecker& page_idle_checker = *process_state.page_idle_checker;
-      heap_tracker.GetAllocations([&dump_state, &page_idle_checker](
-                                      uint64_t addr, uint64_t size,
-                                      uintptr_t callstack_id) {
-        int64_t idle = page_idle_checker.OnIdlePage(addr, size);
-        if (idle < 0) {
-          PERFETTO_PLOG("OnIdlePage.");
-          return;
-        }
-        if (idle > 0)
-          dump_state.AddIdleBytes(callstack_id, static_cast<uint64_t>(idle));
-      });
-    }
-
-    heap_tracker.GetCallstackAllocations(
-        [&dump_state](const HeapTracker::CallstackAllocations& alloc) {
-          dump_state.WriteAllocation(alloc);
-        });
-    if (process_state.page_idle_checker)
-      process_state.page_idle_checker->MarkPagesIdle();
+    DumpProcess(&data_source, pid, &process_state, &dump_state);
   }
 
   dump_state.DumpCallstacks(&callsites_);
   dump_state.Finalize();
-
-  if (has_flush_id) {
-    auto weak_producer = weak_factory_.GetWeakPtr();
-    auto callback = [weak_producer, flush_id] {
-      if (weak_producer)
-        return weak_producer->task_runner_->PostTask([weak_producer, flush_id] {
-          if (weak_producer)
-            return weak_producer->FinishDataSourceFlush(flush_id);
-        });
-    };
-    data_source.trace_writer->Flush(std::move(callback));
-  }
   return true;
 }
 
 void HeapprofdProducer::DumpAll() {
   for (const auto& id_and_data_source : data_sources_) {
-    if (!Dump(id_and_data_source.first, 0 /* flush_id */, false /* is_flush */))
+    if (!Dump(id_and_data_source.first))
       PERFETTO_DLOG("Failed to dump %" PRIu64, id_and_data_source.first);
   }
 }
@@ -615,8 +657,26 @@ void HeapprofdProducer::Flush(FlushRequestID flush_id,
   size_t& flush_in_progress = flushes_in_progress_[flush_id];
   PERFETTO_DCHECK(flush_in_progress == 0);
   flush_in_progress = num_ids;
-  for (size_t i = 0; i < num_ids; ++i)
-    Dump(ids[i], flush_id, true);
+  for (size_t i = 0; i < num_ids; ++i) {
+    auto it = data_sources_.find(ids[i]);
+    if (it == data_sources_.end()) {
+      PERFETTO_DFATAL_OR_ELOG("Trying to flush unknown data-source %" PRIu64,
+                              ids[i]);
+      continue;
+    }
+
+    DataSource& data_source = it->second;
+    auto weak_producer = weak_factory_.GetWeakPtr();
+
+    auto callback = [weak_producer, flush_id] {
+      if (weak_producer)
+        return weak_producer->task_runner_->PostTask([weak_producer, flush_id] {
+          if (weak_producer)
+            return weak_producer->FinishDataSourceFlush(flush_id);
+        });
+    };
+    data_source.trace_writer->Flush(std::move(callback));
+  }
 }
 
 void HeapprofdProducer::FinishDataSourceFlush(FlushRequestID flush_id) {
@@ -900,14 +960,36 @@ void HeapprofdProducer::HandleSocketDisconnected(
   if (process_state_it == ds.process_states.end())
     return;
   ProcessState& process_state = process_state_it->second;
-  process_state.disconnected = true;
+  process_state.disconnected = !ds.shutting_down;
   process_state.buffer_overran = stats.num_writes_overflow > 0;
   process_state.buffer_corrupted =
       stats.num_writes_corrupt > 0 || stats.num_reads_corrupt > 0;
 
-  // TODO(fmayer): Dump on process disconnect rather than data source
-  // destruction. This prevents us needing to hold onto the bookkeeping data
-  // after the process disconnected.
+  Dump(id);
+
+  auto weak_producer = weak_factory_.GetWeakPtr();
+  ds.trace_writer->Flush([id, pid, weak_producer] {
+    if (!weak_producer)
+      return;
+
+    auto ds_it = weak_producer->data_sources_.find(id);
+    if (ds_it != weak_producer->data_sources_.end()) {
+      DataSource& datasource = ds_it->second;
+      datasource.process_states.erase(pid);
+      if (datasource.process_states.empty() && datasource.shutting_down) {
+        weak_producer->endpoint_->NotifyDataSourceStopped(id);
+        weak_producer->data_sources_.erase(ds_it);
+      }
+    }
+
+    if (weak_producer->mode_ == HeapprofdMode::kChild) {
+      weak_producer->task_runner_->PostTask([weak_producer] {
+        if (!weak_producer)
+          return;
+        weak_producer->TerminateProcess(/*exit_status=*/0);  // does not return
+      });
+    }
+  });
 }
 
 }  // namespace profiling
