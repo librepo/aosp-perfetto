@@ -259,6 +259,30 @@
       "revId": "a183f5ee47eab9fcca6cda520a392570430572b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d964f1f5_fdee7398",
+        "filename": "src/trace_processor/proto_trace_parser_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-06-24T18:32:28Z",
+      "side": 1,
+      "message": "I get an AccessDeniedException when using  tools/add_test_trace.sh.  Could you give me access?  Or should I send the file to a member in your team?\n\nAccessDeniedException: 403 chiur@google.com does not have storage.objects.list access to perfetto.",
+      "parentUuid": "4e103f40_6f81cf3a",
+      "range": {
+        "startLine": 1485,
+        "startChar": 0,
+        "endLine": 1517,
+        "endChar": 1
+      },
+      "revId": "a183f5ee47eab9fcca6cda520a392570430572b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
