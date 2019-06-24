@@ -43,6 +43,8 @@
 namespace perfetto {
 namespace profiling {
 
+class DumpState;
+
 struct Process {
   pid_t pid;
   std::string cmdline;
@@ -194,6 +196,8 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
     std::map<pid_t, ProcessState> process_states;
     std::vector<std::string> normalized_cmdlines;
     uint64_t next_index_ = 0;
+    bool shutting_down = false;
+    uint32_t stop_timeout_ms;
   };
 
   struct PendingProcess {
@@ -211,9 +215,13 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   void IncreaseConnectionBackoff();
 
   void FinishDataSourceFlush(FlushRequestID flush_id);
-  bool Dump(DataSourceInstanceID id,
-            FlushRequestID flush_id,
-            bool has_flush_id);
+  bool Dump(DataSourceInstanceID id);
+  void DumpProcess(DataSource* ds,
+                   pid_t pid,
+                   ProcessState* process,
+                   DumpState* dump_state);
+  bool DumpSingleProcess(DataSourceInstanceID id, pid_t pid);
+
   void DoContinuousDump(DataSourceInstanceID id, uint32_t dump_interval);
 
   UnwindingWorker& UnwinderForPID(pid_t);
