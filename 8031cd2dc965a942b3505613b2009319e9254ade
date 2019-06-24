@@ -22,6 +22,30 @@
       "revId": "8031cd2dc965a942b3505613b2009319e9254ade",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "084ac0c9_d2394778",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-24T15:36:30Z",
+      "side": 1,
+      "message": "Addendum: I didn\u0027t check how uncompressed dsos inside apks look like in terms of unwindstack::FrameData.",
+      "parentUuid": "bca2ff34_24c7a756",
+      "range": {
+        "startLine": 126,
+        "startChar": 41,
+        "endLine": 127,
+        "endChar": 61
+      },
+      "revId": "8031cd2dc965a942b3505613b2009319e9254ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
