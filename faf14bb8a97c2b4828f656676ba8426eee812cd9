@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34fa65a9_413f036d",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-06-25T15:03:40Z",
+      "side": 1,
+      "message": "this should be thread_name (we only check whether it\u0027s the main thread afterwards)",
+      "range": {
+        "startLine": 168,
+        "startChar": 13,
+        "endLine": 168,
+        "endChar": 29
+      },
+      "revId": "faf14bb8a97c2b4828f656676ba8426eee812cd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc84ad12_bf36ce80",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-06-25T15:03:40Z",
+      "side": 1,
+      "message": "should this be GetThreadOrNull ?",
+      "range": {
+        "startLine": 169,
+        "startChar": 14,
+        "endLine": 169,
+        "endChar": 31
+      },
+      "revId": "faf14bb8a97c2b4828f656676ba8426eee812cd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
