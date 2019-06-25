@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7a0500d1_1c3f4c59",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2746,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-25T14:56:48Z",
+      "side": 1,
+      "message": "per the chat, my understanding:\n\n* FrameData.map_exact_offset is the file offset of the mapping where the pc is in (segment containing the .text section in our case)\n* FrameData.map_elf_start_offset is the file offset of the mapping where the ELF\u0027s header starts\n\nThe latter should be zero for native binaries, but can be non-zero for things mmap\u0027d out of other files (such as uncompressed dso\u0027s within apks).\n\nFor relpc\u003c-\u003eabspc conversions, we shouldn\u0027t need either.",
+      "parentUuid": "f5d3afd6_e98c0d20",
+      "range": {
+        "startLine": 2746,
+        "startChar": 19,
+        "endLine": 2746,
+        "endChar": 57
+      },
+      "revId": "f639286704608cabc40ccb1aad8e8b9f0dd9599e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cd76cf0_1d4bbfb1",
         "filename": "src/profiling/memory/bookkeeping.cc",
         "patchSetId": 3
