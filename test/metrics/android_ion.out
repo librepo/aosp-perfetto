@@ -1,0 +1,14 @@
+android_ion {
+  buffer {
+    name: "adsp"
+    avg_size: 1000.0
+    min_size: 1000.0
+    max_size: 1000.0
+  }
+  buffer {
+    name: "system"
+    avg_size: 1500.0
+    min_size: 1000.0
+    max_size: 2000.0
+  }
+}
