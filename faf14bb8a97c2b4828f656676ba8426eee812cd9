@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "15a43ead_6b219481",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-25T15:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34fa65a9_413f036d",
+      "range": {
+        "startLine": 168,
+        "startChar": 13,
+        "endLine": 168,
+        "endChar": 29
+      },
+      "revId": "faf14bb8a97c2b4828f656676ba8426eee812cd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc84ad12_bf36ce80",
         "filename": "src/trace_processor/process_tracker.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "faf14bb8a97c2b4828f656676ba8426eee812cd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72adbbaa_6f5f42bc",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-25T15:07:55Z",
+      "side": 1,
+      "message": "I really don\u0027t think we should use GetThreadOrNull unless we are sure that it makes sense to use it. I would prefer to leave this as is here.",
+      "parentUuid": "cc84ad12_bf36ce80",
+      "range": {
+        "startLine": 169,
+        "startChar": 14,
+        "endLine": 169,
+        "endChar": 31
+      },
+      "revId": "faf14bb8a97c2b4828f656676ba8426eee812cd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
