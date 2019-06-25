@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cce1f51_398ac3f7",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-25T11:33:49Z",
+      "side": 1,
+      "message": "optional nit: the two sizes are ordered different in argument lists of:\n* Client::RecordMalloc(alloc_sz, sample_sz, ...)\n* HeapTracker::RecordMalloc(..., sample_sz, alloc_sz, ...)\n\nNot a big deal, but having them ordered consistently makes it a bit more consistent (especially since everything here is a uint64).",
+      "range": {
+        "startLine": 254,
+        "startChar": 5,
+        "endLine": 254,
+        "endChar": 25
+      },
+      "revId": "a56a9214f21bba2687b8ca6616e860f9516c2ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
