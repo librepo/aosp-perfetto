@@ -75,7 +75,9 @@ class ProcessTracker {
 
   // Called when a task_newtask without the CLONE_THREAD flag is observed.
   // This force the tracker to start both a new UTID and a new UPID.
-  UniquePid StartNewProcess(int64_t timestamp, uint32_t pid);
+  UniquePid StartNewProcess(int64_t timestamp,
+                            uint32_t pid,
+                            StringId main_thread_name);
 
   // Called when a process is seen in a process tree. Retrieves the UniquePid
   // for that pid or assigns a new one.

@@ -873,7 +873,7 @@ void ProtoTraceParser::ParseTaskNewTask(int64_t ts,
   static const uint32_t kCloneThread = 0x00010000;  // From kernel's sched.h.
   if ((clone_flags & kCloneThread) == 0) {
     // This is a plain-old fork() or equivalent.
-    proc_tracker->StartNewProcess(ts, new_tid);
+    proc_tracker->StartNewProcess(ts, new_tid, new_comm);
     return;
   }
 

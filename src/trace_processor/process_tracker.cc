@@ -127,16 +127,22 @@ UniqueTid ProcessTracker::UpdateThread(uint32_t tid, uint32_t pid) {
   return utid;
 }
 
-UniquePid ProcessTracker::StartNewProcess(int64_t timestamp, uint32_t pid) {
+UniquePid ProcessTracker::StartNewProcess(int64_t timestamp,
+                                          uint32_t pid,
+                                          StringId main_thread_name) {
   pids_.erase(pid);
 
   // Create a new UTID for the main thread, so we don't end up reusing an old
   // entry in case of TID recycling.
   StartNewThread(timestamp, /*tid=*/pid, 0);
 
+  // Note that we erased the pid above so this should always return a new
+  // process.
   std::pair<UniquePid, TraceStorage::Process*> process =
       GetOrCreateProcessPtr(pid);
+  PERFETTO_DCHECK(process.second->name_id == 0);
   process.second->start_ns = timestamp;
+  process.second->name_id = main_thread_name;
   return process.first;
 }
 
