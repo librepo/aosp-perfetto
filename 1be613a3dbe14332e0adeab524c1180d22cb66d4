@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a80dc35_c510e55e",
+        "filename": "src/trace_processor/metrics/android/android_startup_launches.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-25T17:54:50Z",
+      "side": 1,
+      "message": "Why TRUE AND?",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 3
+      },
+      "revId": "1be613a3dbe14332e0adeab524c1180d22cb66d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
