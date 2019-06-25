@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5d3afd6_e98c0d20",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2746,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-25T13:17:30Z",
+      "side": 1,
+      "message": "noise: I was going to say that we can do better, and started drafting a comment... An hour later I am still stuck in the map offset vortex once again :P TODO lgtm as long as this works.",
+      "range": {
+        "startLine": 2746,
+        "startChar": 19,
+        "endLine": 2746,
+        "endChar": 57
+      },
+      "revId": "f639286704608cabc40ccb1aad8e8b9f0dd9599e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd76cf0_1d4bbfb1",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-25T13:17:30Z",
+      "side": 1,
+      "message": "To confirm: are we ok with the change of definition? Mostly thinking about re-parsing of existing droidfood traces and such.",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 41
+      },
+      "revId": "f639286704608cabc40ccb1aad8e8b9f0dd9599e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9073df01_e637728c",
+        "filename": "src/profiling/memory/bookkeeping_dump.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-06-25T13:17:30Z",
+      "side": 1,
+      "message": "looks like a copy-paste error, I think you meant map-\u003estart_offset.",
+      "range": {
+        "startLine": 45,
+        "startChar": 30,
+        "endLine": 45,
+        "endChar": 41
+      },
+      "revId": "f639286704608cabc40ccb1aad8e8b9f0dd9599e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
