@@ -22,6 +22,30 @@
       "revId": "a56a9214f21bba2687b8ca6616e860f9516c2ba4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7de06893_4e6ac8f9",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-25T20:58:45Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "7cce1f51_398ac3f7",
+      "range": {
+        "startLine": 254,
+        "startChar": 5,
+        "endLine": 254,
+        "endChar": 25
+      },
+      "revId": "a56a9214f21bba2687b8ca6616e860f9516c2ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
