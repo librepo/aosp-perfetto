@@ -22,6 +22,30 @@
       "revId": "9c2d3eee9d89ddf5e2163872c360847f960a81a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d91f4d9_befe4c9e",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-06-25T11:22:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b32d0569_21a1b09f",
+      "range": {
+        "startLine": 142,
+        "startChar": 30,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "9c2d3eee9d89ddf5e2163872c360847f960a81a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
