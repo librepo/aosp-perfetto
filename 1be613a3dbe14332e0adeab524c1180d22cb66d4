@@ -22,6 +22,30 @@
       "revId": "1be613a3dbe14332e0adeab524c1180d22cb66d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba5a4e9b_0990dafa",
+        "filename": "src/trace_processor/metrics/android/android_startup_launches.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-06-25T17:59:39Z",
+      "side": 1,
+      "message": "This is just to align (each line is an AND condition)",
+      "parentUuid": "0a80dc35_c510e55e",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 3
+      },
+      "revId": "1be613a3dbe14332e0adeab524c1180d22cb66d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
