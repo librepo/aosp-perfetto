@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da88139d_5b42d599",
+        "filename": "tools/proto_to_cpp/proto_to_cpp.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2019-06-25T12:56:55Z",
+      "side": 1,
+      "message": "The code that executes for the \u0027if\u0027 and \u0027else\u0027 cases looks to be identical (the string split across two lines will get concatenated by the preprocessor).  Did we intend different behavior for these cases?",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 7
+      },
+      "revId": "3b39fc70403e55e9637041f18480aa383928b0e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
