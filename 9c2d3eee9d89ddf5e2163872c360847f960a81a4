@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b32d0569_21a1b09f",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-06-25T11:19:05Z",
+      "side": 1,
+      "message": "Can you add a TODO here please?",
+      "range": {
+        "startLine": 142,
+        "startChar": 30,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "9c2d3eee9d89ddf5e2163872c360847f960a81a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
