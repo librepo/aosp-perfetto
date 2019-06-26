@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da61f154_38d7a07f",
+        "filename": "ui/src/frontend/vertical_line_helper.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-06-26T12:12:47Z",
+      "side": 1,
+      "message": "If we\u0027re highlighting the middle by overfilling the sides maybe we could could gray it out (e.g. rgba(0,0,0,0.5) or something) rather than making it blue, wdyt?",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "007818541199ceb3713e04e0dae309cef1c1b9fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
