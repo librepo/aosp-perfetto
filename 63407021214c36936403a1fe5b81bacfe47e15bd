@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6bfdd81_2135a827",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-26T17:17:36Z",
+      "side": 1,
+      "message": "I think this is not reuqired anhmore",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "63407021214c36936403a1fe5b81bacfe47e15bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02903268_6f75b360",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-26T17:17:36Z",
+      "side": 1,
+      "message": "leftover?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 64
+      },
+      "revId": "63407021214c36936403a1fe5b81bacfe47e15bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d72d3aad_5f695aaa",
+        "filename": "tools/protoprofile/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-26T17:17:36Z",
+      "side": 1,
+      "message": "make all this paart of the executable?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "63407021214c36936403a1fe5b81bacfe47e15bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
