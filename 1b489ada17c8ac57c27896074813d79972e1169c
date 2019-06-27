@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31119e7b_5ce33609",
+        "filename": "src/profiling/memory/page_idle_checker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1124848
+      },
+      "writtenOn": "2019-06-27T15:14:46Z",
+      "side": 1,
+      "message": "It seems to be that only touched pages are marked as idle. However, I was wondering if we can just set all pages as idle even if they were untouched. I am just worried about the idle flag being cleared for other reasons (such as pages getting migrated in the kernel but idle flags possibly not getting updated - that would be a bug but still.). If it is fast to set idle flag, then can we just set it for entire heap?",
+      "revId": "1b489ada17c8ac57c27896074813d79972e1169c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
