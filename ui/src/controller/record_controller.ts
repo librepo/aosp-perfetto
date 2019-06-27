@@ -29,6 +29,7 @@ import {RecordConfig} from '../common/state';
 import {Controller} from './controller';
 import {App} from './globals';
 
+
 export function uint8ArrayToBase64(buffer: Uint8Array): string {
   return btoa(String.fromCharCode.apply(null, Array.from(buffer)));
 }
@@ -36,6 +37,14 @@ export function uint8ArrayToBase64(buffer: Uint8Array): string {
 export function genConfigProto(uiCfg: RecordConfig): Uint8Array {
   const protoCfg = new TraceConfig();
   protoCfg.durationMs = uiCfg.durationMs;
+
+  protoCfg.durationS = uiCfg.durationMs / 1000;
+  var time = protoCfg.durationS;
+  const maxTime = 180;
+
+  if(time > maxTime) {
+    time = maxTime;
+  }
 
   // Auxiliary buffer for slow-rate events.
   // Set to 1/8th of the main buffer size, with reasonable limits.
