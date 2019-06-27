@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "903f3486_523ebf14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-27T21:12:49Z",
+      "side": 1,
+      "message": "It might be worth adding that this is an intermediate step. Eventually, we\u0027d like screen recording to be integrated into Perfetto, but for now we just invoke the screenrecord command directly.",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "652e7483_a21cc714",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-27T21:12:49Z",
+      "side": 1,
+      "message": "nit: how about `screenRecord`?",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9821523_af41858f",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-27T21:12:49Z",
+      "side": 1,
+      "message": "Do you need both durationMs and durationS? Would it work to just divide durationMs by 1000 when seconds are needed?",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2586ba_c1f1e825",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-27T21:12:49Z",
+      "side": 1,
+      "message": "nit: extraneous whitespace change.",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c126c92_f75673a1",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-27T21:12:49Z",
+      "side": 1,
+      "message": "What this change intentional?",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fd136c_f0e33254",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-27T21:12:49Z",
+      "side": 1,
+      "message": "These functions are kind of cool!",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe84069f_e905f886",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-27T21:12:49Z",
+      "side": 1,
+      "message": "You have maxTime here and in the previous file. Could the be combined into one single location?",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f560aab5_727b9858",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-27T21:12:49Z",
+      "side": 1,
+      "message": "The `\\n` should probably be `\\\\\\n` like below. The `\\\\` turns into a `\\`, which the shell interprets as saying the command continues on the next line. That turns this into a single compound command, rather than a command followed immediately by another command.",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55efe365_bdd24c1f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-27T21:12:49Z",
+      "side": 1,
+      "message": "nit: trailing whitespace",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
