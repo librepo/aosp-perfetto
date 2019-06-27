@@ -37,6 +37,13 @@ export function genConfigProto(uiCfg: RecordConfig): Uint8Array {
   const protoCfg = new TraceConfig();
   protoCfg.durationMs = uiCfg.durationMs;
 
+  var time = protoCfg.durationMs / 1000;
+  const maxTime = 180;
+
+  if(time > maxTime) {
+    time = maxTime;
+  }
+
   // Auxiliary buffer for slow-rate events.
   // Set to 1/8th of the main buffer size, with reasonable limits.
   let slowBufSizeKb = uiCfg.bufferSizeMb * (1024 / 8);
