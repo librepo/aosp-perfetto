@@ -16,6 +16,24 @@
       "revId": "1b489ada17c8ac57c27896074813d79972e1169c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2532f236_5f7bfbe6",
+        "filename": "src/profiling/memory/page_idle_checker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-06-27T18:14:53Z",
+      "side": 1,
+      "message": "I do not see the problem with this.\n\ntouched means we just read a 0 for idle. So not touched means we read a 1 for idle.\n\nSo resetting everything to 1 only solves the small race window between reading and writing again, so I am not sure how that would make a difference.",
+      "parentUuid": "31119e7b_5ce33609",
+      "revId": "1b489ada17c8ac57c27896074813d79972e1169c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
