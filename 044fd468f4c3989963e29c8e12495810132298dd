@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33e0367a_9c96f95f",
+        "filename": "protos/perfetto/trace/gpu/gpu_counter_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-06-27T16:53:47Z",
+      "side": 1,
+      "message": "maybe you want both? there are things (e.g. timestamps \u003e 2**53) that you cannot represent accurately in a double",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "044fd468f4c3989963e29c8e12495810132298dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
