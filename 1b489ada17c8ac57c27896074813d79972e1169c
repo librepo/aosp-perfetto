@@ -34,6 +34,24 @@
       "revId": "1b489ada17c8ac57c27896074813d79972e1169c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7614f91e_d244b80d",
+        "filename": "src/profiling/memory/page_idle_checker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1124848
+      },
+      "writtenOn": "2019-06-27T18:24:13Z",
+      "side": 1,
+      "message": "But what difference does it make if you have to set everything to 1? Are you concerned with performance? Generally with complex software, I prefer to do the safe thing even if it costs a bit more. It might pay off in the long run by avoiding having weird bugs showing however small the race window might be. The Linux kernel\u0027s memory management system is extremely complex.\n\nThis is not a deal breaker for me, it was just a suggestion. Thanks.",
+      "parentUuid": "2532f236_5f7bfbe6",
+      "revId": "1b489ada17c8ac57c27896074813d79972e1169c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
