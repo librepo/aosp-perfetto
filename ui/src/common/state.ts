@@ -181,6 +181,9 @@ export interface RecordConfig {
   cpuCoarsePollMs: number;
   cpuSyscall: boolean;
 
+  screenRec: boolean;
+  durationS: number;
+
   gpuFreq: boolean;
 
   ftrace: boolean;
@@ -225,6 +228,9 @@ export function createEmptyRecordConfig(): RecordConfig {
     cpuLatency: false,
     cpuFreq: false,
     cpuSyscall: false,
+
+    screenRec: false,
+    durationS: 10,
 
     gpuFreq: false,
 
