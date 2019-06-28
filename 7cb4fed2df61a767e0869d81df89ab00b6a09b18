@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "793376cf_18e128c1",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-28T22:34:29Z",
+      "side": 1,
+      "message": "Oh sorry, rather than put maxTime in the RecordConfig struct, I meant putting it as a top level constant, like `export const maxTime \u003d 180`, and then in the top of record_controller and record_page, you\u0027d add maxTime to the list of things you import from \"../common/state\" at the top of the file. Does that make sense?",
+      "revId": "7cb4fed2df61a767e0869d81df89ab00b6a09b18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4bd5c92_e3e18e0b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-28T22:34:29Z",
+      "side": 1,
+      "message": "nit: trailing whitespace",
+      "revId": "7cb4fed2df61a767e0869d81df89ab00b6a09b18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41feebdb_25c9e3bd",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-06-28T22:34:29Z",
+      "side": 1,
+      "message": "nit: trailing whitespace",
+      "revId": "7cb4fed2df61a767e0869d81df89ab00b6a09b18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
