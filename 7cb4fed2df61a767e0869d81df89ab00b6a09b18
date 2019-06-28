@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b5641057_0451ea70",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T22:53:37Z",
+      "side": 1,
+      "message": "Ah, I thought you meant just add it in that struct. This does make sense.",
+      "parentUuid": "793376cf_18e128c1",
+      "revId": "7cb4fed2df61a767e0869d81df89ab00b6a09b18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4bd5c92_e3e18e0b",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "70c4a48e_66afa8ef",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T22:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4bd5c92_e3e18e0b",
+      "revId": "7cb4fed2df61a767e0869d81df89ab00b6a09b18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41feebdb_25c9e3bd",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "7cb4fed2df61a767e0869d81df89ab00b6a09b18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844bba92_389fe3b2",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T22:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41feebdb_25c9e3bd",
+      "revId": "7cb4fed2df61a767e0869d81df89ab00b6a09b18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
