@@ -1,0 +1,157 @@
+#!/usr/bin/env python2
+# Copyright (C) 2019 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import httplib2
+import json
+import logging
+import os
+import socket
+import subprocess
+import sys
+import time
+
+from datetime import datetime, timedelta
+from oauth2client.client import GoogleCredentials
+from config import *
+
+
+class ConcurrentModification(Exception):
+  pass
+
+
+def assert_http_200(response, content):
+  if response.status == 200:
+    return
+  raise Exception(response, content)
+
+def now_iso():
+  return datetime.utcnow().isoformat()
+
+
+def req(method, uri, body=None, req_etag=False, etag=None):
+  http = httplib2.Http()
+  # SCOPES = [
+  #     'https://www.googleapis.com/auth/firebase.database',
+  #     'https://www.googleapis.com/auth/userinfo.email']
+  # creds = GoogleCredentials.get_application_default().create_scoped(SCOPES)
+  # creds.authorize(http)
+
+  hdr = {}
+  if req_etag:
+    hdr['X-Firebase-ETag'] = 'true'
+  if etag:
+    hdr['if-match'] = etag
+  resp, res = http.request(uri, method=method, headers=hdr, body=body)
+  if resp.status == 200:
+    return (json.loads(res), resp['etag']) if req_etag else json.loads(res)
+  elif resp.status == 412:
+    raise ConcurrentModification()
+  else:
+    raise Exception(resp, res)
+
+
+def acquire_job_atomic(job_id):
+  logging.debug('Trying to acquire job %s', job_id)
+
+  uri = '%s/jobs/%s.json' % (DB, job_id)
+  job, etag = req('GET', uri, req_etag=True)
+  if job['status'] != 'QUEUED':
+    return None  # Somebody else took it
+  try:
+    job['status'] = 'STARTED'
+    job['time_started'] = now_iso()
+    job['bot'] = socket.gethostname()
+    req('PUT', uri, body=json.dumps(job), etag=etag)
+    return job
+  except ConcurrentModification:
+    return None
+
+
+def worker_loop():
+  uri = '%s/jobs_queued.json?orderBy="$key"&limitToFirst=1' % DB
+  jobs = req('GET', uri)
+  if not jobs:
+    return
+
+  job_id = sorted(jobs.keys())[0]
+  job = acquire_job_atomic(job_id)
+  if job is None:
+    logging.error('Failed to acquire job %s', job_id)
+    return
+
+  req('DELETE', '%s/jobs_queued/%s.json' % (DB, job_id))
+  req('PUT', '%s/jobs_running/%s.json' % (DB, job_id), body='1')
+
+  # job_runner.py handles times outs.
+  cmd = [os.path.join(os.path.dirname(__file__), 'job_runner.py'), job_id]
+  res = subprocess.call(cmd)
+  status = 'TIMED_OUT' if res == 2 else 'FAILED' if res else 'COMPLETED'
+  logging.debug('Job %s %s with code %s', job_id, status, res)
+
+  req('DELETE', '%s/jobs_running/%s.json' % (DB, job_id))
+
+  job_patch = {
+      'status': status,
+      'time_ended': now_iso(),
+  }
+  uri = '%s/jobs/%s.json' % (DB, job_id)
+  req('PATCH', uri, body=json.dumps(job_patch))
+
+  # Atomically update the CL's job status
+  success = False
+  for i in xrange(10):
+    try:
+      uri = '%s/cls/%s/%s/jobs.json' % (DB, job['cl'], job['ps'])
+      cl_jobs, etag = req('GET', uri, req_etag=True)
+      cl_jobs[job_id] = 1
+      req('PUT', uri, body=json.dumps(cl_jobs), etag=etag)
+      success = True
+      break
+    except ConcurrentModification:
+      time.sleep(0.25 * i)
+      continue
+  if not success:
+    logging.error('Failed to atomically update %s', uri)
+
+  # If this was the last pending job for the CL update its status.
+  if all(cl_jobs.values()):
+    logging.debug('All jobs completed for CL %s/%s', job['cl'], job['ps'])
+
+    uri = '%s/cls/%s/%s.json' % (DB, job['cl'], job['ps'])
+    patch_obj = {
+      'status': 'COMPLETED',
+      'time_ended': now_iso(),
+    }
+    req('PATCH', uri, body=json.dumps(patch_obj))
+
+    # Append an entry to /completed_cls. The AppEngine looper will update the
+    # Gerrit CL.
+    uri = '%s/completed_cls/%s-%s.json' % (DB, job['cl'], job['ps'])
+    req('PUT', uri, body='1')
+
+
+def main():
+  logging.basicConfig(
+      format='%(asctime)s %(levelname)-8s %(message)s',
+      level=logging.DEBUG if os.getenv('VERBOSE') else logging.INFO,
+      datefmt='%Y-%m-%d %H:%M:%S')
+  while True:
+    logging.debug('Starting poll cycle')
+    worker_loop()
+    time.sleep(5)
+
+
+if __name__ == '__main__':
+  main()
