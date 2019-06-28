@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8a645bb8_13c4079f",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T15:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "652e7483_a21cc714",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9821523_af41858f",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2019-06-27T21:12:49Z",
       "side": 1,
       "message": "Do you need both durationMs and durationS? Would it work to just divide durationMs by 1000 when seconds are needed?",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb3429d2_c5bcfa01",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T15:06:16Z",
+      "side": 1,
+      "message": "I think I could just take durationS out because its only used once.",
+      "parentUuid": "f9821523_af41858f",
       "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "f8a08181_3f5f1068",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T15:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a2586ba_c1f1e825",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c126c92_f75673a1",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 2
@@ -81,6 +135,24 @@
       "writtenOn": "2019-06-27T21:12:49Z",
       "side": 1,
       "message": "What this change intentional?",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38340311_eb48d77b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T15:06:16Z",
+      "side": 1,
+      "message": "This change was not intentional.",
+      "parentUuid": "4c126c92_f75673a1",
       "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -138,6 +210,24 @@
     },
     {
       "key": {
+        "uuid": "04dc7700_00f24f81",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T15:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f560aab5_727b9858",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55efe365_bdd24c1f",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 2
@@ -152,6 +242,24 @@
       "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e447ca03_7a8cac91",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T15:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55efe365_bdd24c1f",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
