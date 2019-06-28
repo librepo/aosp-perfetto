@@ -111,6 +111,9 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
 
   void NotifyFlushComplete(FlushRequestID) override;
 
+  size_t page_size() const { return shmem_abi_.page_size(); }
+  size_t num_pages() const { return shmem_abi_.num_pages(); }
+
  private:
   friend class TraceWriterImpl;
   friend class StartupTraceWriterTest;
