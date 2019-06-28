@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2221cd99_055f13cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T16:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "903f3486_523ebf14",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "652e7483_a21cc714",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 2
@@ -86,6 +104,24 @@
       "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2646ef38_a122928a",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T16:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb3429d2_c5bcfa01",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -159,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "7dc78993_c81b3da4",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T16:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38340311_eb48d77b",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13fd136c_f0e33254",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 2
@@ -190,6 +244,24 @@
       "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc4615c_a65edc93",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1509597
+      },
+      "writtenOn": "2019-06-28T16:11:27Z",
+      "side": 1,
+      "message": "Yes, this is possible.",
+      "parentUuid": "fe84069f_e905f886",
+      "revId": "7c6519cc6ae54bbf126f59336f6578c9a611821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
