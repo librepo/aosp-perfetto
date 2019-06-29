@@ -1,0 +1,4 @@
+cron:
+- description: "Gerrit poller"
+  url: /poll
+  schedule: every 1 minutes
