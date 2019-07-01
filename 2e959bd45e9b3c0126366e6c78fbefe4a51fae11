@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "445774b2_ced512f5",
+        "filename": "src/profiling/memory/bookkeeping_dump.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-01T13:43:45Z",
+      "side": 1,
+      "message": "optional: how about naming this WriteFixedInternings() or similar for emphasis on the main action? To me, Init* looks like a datastructure initialization at first glance (without looking at the argument list).",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d0ae744_5fedde3d",
+        "filename": "src/profiling/memory/bookkeeping_dump.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-01T13:43:45Z",
+      "side": 1,
+      "message": "optional: wdyt about deleting move/copy ctrs of DumpState? To highlight that we expect it to be a temporary object that lives only within an iteration of the dump loop? (and making sure we do pass it by reference in all lambdas, without accidental copies).",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213cb8b4_f817716c",
+        "filename": "src/profiling/memory/bookkeeping_dump.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-01T13:43:45Z",
+      "side": 1,
+      "message": "optional: is the class declaration nested purely for namespacing? I\u0027d consider lifting it, I think it\u0027s fair to say that they\u0027re logically parallel (even if DumpState needs to refer to InternState).",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "494ec82a_5dfbe72f",
+        "filename": "src/profiling/memory/bookkeeping_dump.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-01T13:43:45Z",
+      "side": 1,
+      "message": "not necessarily in this cl: this is an interning id, but is separate from the \"InternID\" type, which looks weird.",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "466cd2da_08e69536",
+        "filename": "src/profiling/memory/bookkeeping_dump.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-01T13:43:45Z",
+      "side": 1,
+      "message": "nit: linebreak",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 4
+      },
+      "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a67a4968_11ced733",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-01T13:43:45Z",
+      "side": 1,
+      "message": "This will still emit an empty packet if there are no rejected pids, right? I\u0027d put this behind an if-check.",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 0
+      },
+      "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
