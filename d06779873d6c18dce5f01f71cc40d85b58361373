@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fed6c014_6b0ef5bc",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-01T15:40:35Z",
+      "side": 1,
+      "message": "nit: Let\u0027s update this to e.g.:\n\n|shared_memory_size_hint_bytes| and |shared_memory_page_size_hint_bytes| are optional hints on the size of the shared memory buffer and its pages. The service can ignore the hints (e.g., if the hints are unreasonably large or other sizes were configured in a tracing session\u0027s config).",
+      "range": {
+        "startLine": 264,
+        "startChar": 5,
+        "endLine": 266,
+        "endChar": 28
+      },
+      "revId": "d06779873d6c18dce5f01f71cc40d85b58361373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
