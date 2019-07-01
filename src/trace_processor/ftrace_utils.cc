@@ -165,6 +165,8 @@ void FormatSystracePrefix(int64_t timestamp,
     name = "<idle>";
   } else if (name == "") {
     name = "<unknown>";
+  } else if (name == "CrRendererMain") {
+    name = "CrRendererMainThread";
   }
 
   int64_t padding = 16 - static_cast<int64_t>(name.size());
