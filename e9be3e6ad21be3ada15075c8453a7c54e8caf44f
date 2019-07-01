@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e79c6fd_107cc47c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-01T11:48:51Z",
+      "side": 1,
+      "message": "/ 1024 - and probably need to validate that this is a multiple of 4kB?",
+      "range": {
+        "startLine": 185,
+        "startChar": 42,
+        "endLine": 185,
+        "endChar": 76
+      },
+      "revId": "e9be3e6ad21be3ada15075c8453a7c54e8caf44f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33685861_65356ada",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-01T11:48:51Z",
+      "side": 1,
+      "message": "Gotta make sure we don\u0027t override this here then: https://cs.chromium.org/chromium/src/third_party/perfetto/src/tracing/core/tracing_service_impl.cc?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1852",
+      "range": {
+        "startLine": 185,
+        "startChar": 12,
+        "endLine": 185,
+        "endChar": 39
+      },
+      "revId": "e9be3e6ad21be3ada15075c8453a7c54e8caf44f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f5b8bd_f9cf9540",
+        "filename": "src/tracing/test/mock_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-01T11:48:51Z",
+      "side": 1,
+      "message": "also have to pass this in https://cs.chromium.org/chromium/src/third_party/perfetto/src/tracing/ipc/service/producer_ipc_service.cc?type\u003dcs\u0026g\u003d0\u0026l\u003d82\n\nit\u0027s already in the InitializeConnectionRequest proto:\nhttps://cs.chromium.org/chromium/src/third_party/perfetto/protos/perfetto/ipc/producer_port.proto?g\u003d0\u0026l\u003d88\n\nProducerIPCClientImpl needs to have the two hints in its constructor and then set them before sending the request:\nhttps://cs.chromium.org/chromium/src/third_party/perfetto/src/tracing/ipc/producer/producer_ipc_client_impl.cc?q\u003dInitializeConnection+file:%5Esrc/third_party/perfetto/src/tracing/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d83",
+      "range": {
+        "startLine": 53,
+        "startChar": 32,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "e9be3e6ad21be3ada15075c8453a7c54e8caf44f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
