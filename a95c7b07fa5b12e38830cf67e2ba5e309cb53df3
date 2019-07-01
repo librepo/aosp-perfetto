@@ -22,6 +22,30 @@
       "revId": "a95c7b07fa5b12e38830cf67e2ba5e309cb53df3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18803efb_47ad0c97",
+        "filename": "src/trace_processor/metrics/android/span_view_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-01T16:05:44Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "2fc86938_7ef8441b",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "a95c7b07fa5b12e38830cf67e2ba5e309cb53df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
