@@ -16,6 +16,40 @@
       "revId": "1521c06b0350d9a06fee2a871233cf5950f5feb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ff8d024_a2666742",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-01T15:42:16Z",
+      "side": 1,
+      "message": "This should be cfg.screenRecord to match variable in state.ts",
+      "revId": "1521c06b0350d9a06fee2a871233cf5950f5feb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b043e6_6709f93d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-01T15:42:16Z",
+      "side": 1,
+      "message": "I assume you aren\u0027t wanting to set the trace duration here, just the screen record duration? If so an extra variable should be added to the config in state.ts, something like screenRecordDurationMs is fine.",
+      "revId": "1521c06b0350d9a06fee2a871233cf5950f5feb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
