@@ -50,6 +50,24 @@
       "revId": "1521c06b0350d9a06fee2a871233cf5950f5feb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e79551c_c69eb951",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-07-01T15:47:27Z",
+      "side": 1,
+      "message": "We\u0027d actually like the screen record duration and trace duration to match. Eventually, we would like to build screen recording into Perfetto so Perfetto runs screenrecord as long as it is recording a trace, but for now we\u0027ll just start screenrecord and Perfetto side by side with the same time duration.",
+      "parentUuid": "47b043e6_6709f93d",
+      "revId": "1521c06b0350d9a06fee2a871233cf5950f5feb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
