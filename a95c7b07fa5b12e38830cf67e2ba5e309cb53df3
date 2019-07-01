@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fc86938_7ef8441b",
+        "filename": "src/trace_processor/metrics/android/span_view_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-07-01T15:58:49Z",
+      "side": 0,
+      "message": "This is the only section of the CL we should revert. The rest is useful and important:\n- Ensures the process_mem does not create stats if not needed\n- Builds primary key indexed tables for the stats (so that the final join on process name is efficient)",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "a95c7b07fa5b12e38830cf67e2ba5e309cb53df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
