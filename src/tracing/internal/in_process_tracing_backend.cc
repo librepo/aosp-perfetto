@@ -92,7 +92,8 @@ std::unique_ptr<ProducerEndpoint> InProcessTracingBackend::ConnectProducer(
 
   return GetOrCreateService(args.task_runner)
       ->ConnectProducer(args.producer, /*uid=*/0, args.producer_name,
-                        /*shm_hint=*/0, /*in_process=*/true,
+                        /*shm_page_hint*/ 0, /*shm_hint=*/0,
+                        /*in_process=*/true,
                         TracingService::ProducerSMBScrapingMode::kEnabled);
 }
 

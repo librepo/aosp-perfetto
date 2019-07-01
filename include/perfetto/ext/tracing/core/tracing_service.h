@@ -272,6 +272,7 @@ class PERFETTO_EXPORT TracingService {
       Producer*,
       uid_t uid,
       const std::string& name,
+      size_t shared_memory_page_size_hint_bytes = 0,
       size_t shared_memory_size_hint_bytes = 0,
       bool in_process = false,
       ProducerSMBScrapingMode smb_scraping_mode =
