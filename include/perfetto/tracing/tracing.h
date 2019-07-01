@@ -25,6 +25,8 @@
 #include <string>
 #include <vector>
 
+#include "perfetto/base/logging.h"
+
 namespace perfetto {
 
 class TracingBackend;
@@ -58,6 +60,10 @@ struct TracingInitArgs {
   // of platform-specific bits like thread creation and TLS slot handling. If
   // not set it will use Platform::GetDefaultPlatform().
   Platform* platform = nullptr;
+
+ private:
+  friend class Tracing;
+  const bool dcheck_is_on_ = PERFETTO_DCHECK_IS_ON();
 };
 
 // The entry-point for using perfetto.
