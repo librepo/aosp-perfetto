@@ -46,11 +46,12 @@ MockProducer::~MockProducer() {
 void MockProducer::Connect(TracingService* svc,
                            const std::string& producer_name,
                            uid_t uid,
-                           size_t shared_memory_size_hint_bytes) {
+                           size_t shared_memory_size_hint_bytes,
+                           size_t shared_memory_page_size_hint_bytes) {
   producer_name_ = producer_name;
-  service_endpoint_ =
-      svc->ConnectProducer(this, uid, producer_name,
-                           shared_memory_size_hint_bytes, /*in_process=*/true);
+  service_endpoint_ = svc->ConnectProducer(
+      this, uid, producer_name, shared_memory_page_size_hint_bytes,
+      shared_memory_size_hint_bytes, /*in_process=*/true);
   auto checkpoint_name = "on_producer_connect_" + producer_name;
   auto on_connect = task_runner_->CreateCheckpoint(checkpoint_name);
   EXPECT_CALL(*this, OnConnect()).WillOnce(Invoke(on_connect));
