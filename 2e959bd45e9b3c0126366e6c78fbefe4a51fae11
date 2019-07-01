@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "92f3dbb5_bc88ce9e",
+        "filename": "src/profiling/memory/bookkeeping_dump.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-01T17:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "445774b2_ced512f5",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d0ae744_5fedde3d",
         "filename": "src/profiling/memory/bookkeeping_dump.h",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926ade6e_f57c9390",
+        "filename": "src/profiling/memory/bookkeeping_dump.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-01T17:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d0ae744_5fedde3d",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0320331a_739521ea",
+        "filename": "src/profiling/memory/bookkeeping_dump.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-01T17:17:54Z",
+      "side": 1,
+      "message": "This way it\u0027s obvious that it\u0027s stuff that\u0027s interned for DumpState.",
+      "parentUuid": "213cb8b4_f817716c",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "494ec82a_5dfbe72f",
         "filename": "src/profiling/memory/bookkeeping_dump.h",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a7d11c1_56aca2d4",
+        "filename": "src/profiling/memory/bookkeeping_dump.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-01T17:17:54Z",
+      "side": 1,
+      "message": "Ack. Will do in followup.",
+      "parentUuid": "494ec82a_5dfbe72f",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "32decb75_415286b4",
+        "filename": "src/profiling/memory/bookkeeping_dump.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-01T17:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "466cd2da_08e69536",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 4
+      },
+      "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a67a4968_11ced733",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22bdce3d_a4af4142",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-01T17:17:54Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "a67a4968_11ced733",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 0
+      },
+      "revId": "2e959bd45e9b3c0126366e6c78fbefe4a51fae11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
