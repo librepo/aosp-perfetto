@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87221e7b_8864753a",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-01T15:34:44Z",
+      "side": 1,
+      "message": "nit: I\u0027d move this after the shared_memory_size_hint_bytes param - and make sure that it\u0027s set in the right place in the callers - e.g. producer_ipc_service.cc uses a different param order (page_size_hint_bytes after size_hint_bytes) than in_process_tracing_backend.cc (shm_page_hint before shm_hint).",
+      "range": {
+        "startLine": 275,
+        "startChar": 6,
+        "endLine": 275,
+        "endChar": 52
+      },
+      "revId": "54e8c582043616f683c5a4e3594d5c995aebce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83a1bfee_e99e85d9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-01T15:34:44Z",
+      "side": 1,
+      "message": "Thanks for adding this comment, nice! :)",
+      "revId": "54e8c582043616f683c5a4e3594d5c995aebce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97759c88_06d730f1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-01T15:34:44Z",
+      "side": 1,
+      "message": "nit: add \"is\"",
+      "range": {
+        "startLine": 1855,
+        "startChar": 31,
+        "endLine": 1855,
+        "endChar": 32
+      },
+      "revId": "54e8c582043616f683c5a4e3594d5c995aebce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e287d565_06d73de6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-01T15:34:44Z",
+      "side": 1,
+      "message": "nit: probably should also make sure this doesn\u0027t exceed kMaxPageSize, so replace it with:\n\nstd::min\u003csize_t\u003e(producer-\u003eshmem_page_size_hint_bytes, SharedMemoryABI::kMaxPageSize)",
+      "range": {
+        "startLine": 1861,
+        "startChar": 18,
+        "endLine": 1861,
+        "endChar": 54
+      },
+      "revId": "54e8c582043616f683c5a4e3594d5c995aebce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75c28753_90e7dba4",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-01T15:34:44Z",
+      "side": 1,
+      "message": "we should also set these in ProducerIPCClient, e.g. take the shared_memory_size_hint_bytes and shared_buffer_page_size[_hint]_bytes as a param in its constructor, store it in a field and then set it in OnConnect().\n\nWhile you\u0027re at it, might be worth renaming the shared_buffer_page_size_bytes to shared_buffer_page_size_hint_bytes in the proto definition (adding \"_hint\"), for consistency in naming :)",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 78
+      },
+      "revId": "54e8c582043616f683c5a4e3594d5c995aebce87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
