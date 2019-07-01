@@ -84,10 +84,12 @@ class TracingSession {
   virtual void Setup(const TraceConfig&) = 0;
 
   virtual void Start() = 0;
+  virtual void StartBlocking() = 0;
 
   // Use SetOnStopCallback() to get a notification when the tracing session is
   // fully stopped and all data sources have acked.
   virtual void Stop() = 0;
+  virtual void StopBlocking() = 0;
 
   // This callback will be invoked when tracing is disabled.
   // This can happen either when explicitly calling TracingSession.Stop() or

@@ -226,6 +226,7 @@ source_set("client_api") {
     "internal/tracing_muxer_impl.cc",
     "platform.cc",
     "tracing.cc",
+    "track_event.cc",
     "virtual_destructors.cc",
   ]
 

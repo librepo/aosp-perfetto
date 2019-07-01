@@ -233,12 +233,22 @@ void TracingMuxerImpl::TracingSessionImpl::Start() {
       [muxer, session_id] { muxer->StartTracingSession(session_id); });
 }
 
+void TracingMuxerImpl::TracingSessionImpl::StartBlocking() {
+  // TODO: Make this actually blocking.
+  Start();
+}
+
 // Can be called from any thread.
 void TracingMuxerImpl::TracingSessionImpl::Stop() {
   auto* muxer = muxer_;
   auto session_id = session_id_;
   muxer->task_runner_->PostTask(
       [muxer, session_id] { muxer->StopTracingSession(session_id); });
+}
+
+void TracingMuxerImpl::TracingSessionImpl::StopBlocking() {
+  // TODO: Make this actually blocking.
+  Stop();
 }
 
 // Can be called from any thread.

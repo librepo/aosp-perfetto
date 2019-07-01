@@ -220,7 +220,9 @@ class TracingMuxerImpl : public TracingMuxer {
     ~TracingSessionImpl() override;
     void Setup(const TraceConfig&) override;
     void Start() override;
+    void StartBlocking() override;
     void Stop() override;
+    void StopBlocking() override;
     void ReadTrace(ReadTraceCallback) override;
     void SetOnStopCallback(std::function<void()>) override;
 

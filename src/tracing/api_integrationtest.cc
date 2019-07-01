@@ -108,9 +108,14 @@ class PerfettoApiTest : public ::testing::Test {
 
   void SetUp() override {
     instance = this;
-    perfetto::TracingInitArgs args;
-    args.backends = perfetto::kInProcessBackend;
-    perfetto::Tracing::Initialize(args);
+    // Perfetto can only be initialized once in a process.
+    static bool was_initialized;
+    if (!was_initialized) {
+      perfetto::TracingInitArgs args;
+      args.backends = perfetto::kInProcessBackend;
+      perfetto::Tracing::Initialize(args);
+      was_initialized = true;
+    }
   }
 
   void TearDown() override { instance = nullptr; }
@@ -231,6 +236,55 @@ TEST_F(PerfettoApiTest, OneDataSourceOneEvent) {
     test_packet_found = true;
   }
   EXPECT_TRUE(test_packet_found);
+}
+
+TEST_F(PerfettoApiTest, TrackEvent) {
+  perfetto::TrackEvent::Register(/* TODO: Categories here? */);
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("test");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  // Emit one complete track event.
+  perfetto::TrackEvent::Begin("test", "TestEvent");
+  perfetto::TrackEvent::End("test", "TestEvent");
+  perfetto::TrackEvent::FlushForTesting();
+
+  tracing_session->on_stop.Wait();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  ASSERT_GE(raw_trace.size(), 0u);
+
+  perfetto::protos::Trace trace;
+  ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), int(raw_trace.size())));
+  bool begin_found = false;
+  bool end_found = false;
+  for (const auto& packet : trace.packet()) {
+    if (!packet.has_track_event())
+      continue;
+    const auto& track_event = packet.track_event();
+    EXPECT_EQ(1u, track_event.category_iids().size());
+    EXPECT_GE(track_event.category_iids().Get(0), 1);
+    if (track_event.legacy_event().phase() == 'B') {
+      EXPECT_FALSE(begin_found);
+      EXPECT_GE(track_event.legacy_event().name_iid(), 1);
+      begin_found = true;
+    } else if (track_event.legacy_event().phase() == 'E') {
+      EXPECT_FALSE(end_found);
+      end_found = true;
+    }
+    // TODO: Verify timestamp.
+  }
+  EXPECT_TRUE(begin_found);
+  EXPECT_TRUE(end_found);
 }
 
 }  // namespace
