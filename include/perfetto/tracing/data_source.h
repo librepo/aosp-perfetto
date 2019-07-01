@@ -47,7 +47,7 @@ class DataSourceConfig;
 
 // Base class with the virtual methods to get start/stop notifications.
 // Embedders are supposed to derive the templated version below, not this one.
-class DataSourceBase {
+class PERFETTO_EXPORT DataSourceBase {
  public:
   virtual ~DataSourceBase();
 

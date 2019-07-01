@@ -46,7 +46,7 @@ struct DataSourceStaticState;
 // and methods that are required to implement them should go into
 // src/tracing/internal/tracing_muxer_impl.h instead: that one can pull in
 // perfetto headers outside of public, this one cannot.
-class TracingMuxer {
+class PERFETTO_EXPORT TracingMuxer {
  public:
   static TracingMuxer* Get() { return instance_; }
 
