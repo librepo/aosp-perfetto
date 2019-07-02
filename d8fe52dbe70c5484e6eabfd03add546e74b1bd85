@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcc335a5_81b403bf",
+        "filename": "docs/heapprofd.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-02T15:11:22Z",
+      "side": 1,
+      "message": "s/you/your\n\nAlso, instead of saying \"on the device\", is it sufficient to say \"if the profiled binary/libraries do not have debug symbols\"? We don\u0027t currently support separate on-device symbol files, right?",
+      "range": {
+        "startLine": 163,
+        "startChar": 3,
+        "endLine": 163,
+        "endChar": 6
+      },
+      "revId": "d8fe52dbe70c5484e6eabfd03add546e74b1bd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c59c2159_ae9e854b",
+        "filename": "docs/heapprofd.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-02T15:11:22Z",
+      "side": 1,
+      "message": "optional: heap_profile.${n}.${pid}.gz would be clearer \u0026 more sanitary.",
+      "range": {
+        "startLine": 168,
+        "startChar": 39,
+        "endLine": 168,
+        "endChar": 62
+      },
+      "revId": "d8fe52dbe70c5484e6eabfd03add546e74b1bd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3afaa3fc_34374426",
+        "filename": "docs/heapprofd.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-02T15:11:22Z",
+      "side": 1,
+      "message": "s/back// ?",
+      "range": {
+        "startLine": 171,
+        "startChar": 13,
+        "endLine": 171,
+        "endChar": 17
+      },
+      "revId": "d8fe52dbe70c5484e6eabfd03add546e74b1bd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
