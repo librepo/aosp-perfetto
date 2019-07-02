@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01f89a87_75489598",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T15:00:39Z",
+      "side": 1,
+      "message": "nit: decision tree",
+      "range": {
+        "startLine": 1855,
+        "startChar": 38,
+        "endLine": 1855,
+        "endChar": 53
+      },
+      "revId": "99c65bd003f4acbf068b909f2350526209c9c5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0575374_8609cec9",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T15:00:39Z",
+      "side": 1,
+      "message": "nit: names of private member variables should end with an underscore :)\n(see https://google.github.io/styleguide/cppguide.html#Variable_Names)",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 37
+      },
+      "revId": "99c65bd003f4acbf068b909f2350526209c9c5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43ed14c7_83a1a3f9",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T15:00:39Z",
+      "side": 1,
+      "message": "nice! thanks for updating the test!",
+      "range": {
+        "startLine": 1398,
+        "startChar": 0,
+        "endLine": 1398,
+        "endChar": 6
+      },
+      "revId": "99c65bd003f4acbf068b909f2350526209c9c5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a1353be_3f4521ae",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T15:00:39Z",
+      "side": 1,
+      "message": "nit: kMaxPageSizeKb",
+      "range": {
+        "startLine": 1401,
+        "startChar": 15,
+        "endLine": 1401,
+        "endChar": 29
+      },
+      "revId": "99c65bd003f4acbf068b909f2350526209c9c5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5580281_bbfd5592",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T15:00:39Z",
+      "side": 1,
+      "message": "consider setting this to 0 as well, so we test the fallback to the default if neither config nor hint are specified.",
+      "range": {
+        "startLine": 1402,
+        "startChar": 73,
+        "endLine": 1402,
+        "endChar": 74
+      },
+      "revId": "99c65bd003f4acbf068b909f2350526209c9c5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "752df42c_7f3aa31f",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T15:00:39Z",
+      "side": 1,
+      "message": "nit: \"Use config value.\"",
+      "range": {
+        "startLine": 1405,
+        "startChar": 33,
+        "endLine": 1405,
+        "endChar": 52
+      },
+      "revId": "99c65bd003f4acbf068b909f2350526209c9c5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30136fe3_9da1693a",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T15:00:39Z",
+      "side": 1,
+      "message": "nit: add periods to the ends of these comments (comments should generally be sentences).",
+      "range": {
+        "startLine": 1406,
+        "startChar": 53,
+        "endLine": 1406,
+        "endChar": 54
+      },
+      "revId": "99c65bd003f4acbf068b909f2350526209c9c5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c06c01d4_2629cdcb",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T15:00:39Z",
+      "side": 1,
+      "message": "nit: \"Use config value.\"",
+      "range": {
+        "startLine": 1410,
+        "startChar": 33,
+        "endLine": 1410,
+        "endChar": 48
+      },
+      "revId": "99c65bd003f4acbf068b909f2350526209c9c5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c96c62e_68477dcd",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T15:00:39Z",
+      "side": 1,
+      "message": "nit: Let\u0027s add a comment for this one as well (e.g. \"Fallback to default.\")",
+      "range": {
+        "startLine": 1413,
+        "startChar": 6,
+        "endLine": 1413,
+        "endChar": 7
+      },
+      "revId": "99c65bd003f4acbf068b909f2350526209c9c5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d08051_c8df870d",
+        "filename": "tools/gen_merged_protos",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T15:00:39Z",
+      "side": 1,
+      "message": "thanks for fixing this! :)",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 56
+      },
+      "revId": "99c65bd003f4acbf068b909f2350526209c9c5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
