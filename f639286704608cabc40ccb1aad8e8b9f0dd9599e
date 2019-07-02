@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b98f63d8_693b4238",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2746,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-02T14:01:50Z",
+      "side": 1,
+      "message": "Ack. Writing a proper comment in a follow up.",
+      "parentUuid": "7a0500d1_1c3f4c59",
+      "range": {
+        "startLine": 2746,
+        "startChar": 19,
+        "endLine": 2746,
+        "endChar": 57
+      },
+      "revId": "f639286704608cabc40ccb1aad8e8b9f0dd9599e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cd76cf0_1d4bbfb1",
         "filename": "src/profiling/memory/bookkeeping.cc",
         "patchSetId": 3
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ed21b273_1b7c3e3c",
+        "filename": "src/profiling/memory/bookkeeping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-02T14:01:50Z",
+      "side": 1,
+      "message": "Good point, we are as we do not look at this, but it\u0027s unnecessary to change the meaning. Swapped the field numbers and renamed to make more explicit.",
+      "parentUuid": "3cd76cf0_1d4bbfb1",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 41
+      },
+      "revId": "f639286704608cabc40ccb1aad8e8b9f0dd9599e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9073df01_e637728c",
         "filename": "src/profiling/memory/bookkeeping_dump.cc",
         "patchSetId": 3
@@ -92,6 +140,30 @@
       "revId": "f639286704608cabc40ccb1aad8e8b9f0dd9599e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7856b994_6175e716",
+        "filename": "src/profiling/memory/bookkeeping_dump.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-02T14:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9073df01_e637728c",
+      "range": {
+        "startLine": 45,
+        "startChar": 30,
+        "endLine": 45,
+        "endChar": 41
+      },
+      "revId": "f639286704608cabc40ccb1aad8e8b9f0dd9599e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
