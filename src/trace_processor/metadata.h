@@ -37,7 +37,8 @@ namespace metadata {
   F(benchmark_story_name,                kSingle,  Variadic::kString), \
   F(benchmark_story_run_index,           kSingle,  Variadic::kInt),    \
   F(benchmark_story_run_time_us,         kSingle,  Variadic::kInt),    \
-  F(benchmark_story_tags,                kMulti,   Variadic::kString)
+  F(benchmark_story_tags,                kMulti,   Variadic::kString), \
+  F(android_packages_list,               kMulti,   Variadic::kInt)
 // clang-format on
 
 enum KeyType {
@@ -63,6 +64,11 @@ constexpr KeyType kKeyTypes[] = {
 #define PERFETTO_TP_META_VALUETYPE(_, __, type, ...) type
 constexpr Variadic::Type kValueTypes[] = {
     PERFETTO_TP_METADATA(PERFETTO_TP_META_VALUETYPE)};
+
+// For mapping storage entries to unique RowId's, see
+// TraceStorage::MetadataRowId.
+static constexpr uint32_t kRowIdKeyBitwidth = 5;
+static constexpr uint32_t kRowIdOffsetBitwidth = 27;
 
 }  // namespace metadata
 }  // namespace trace_processor

@@ -63,7 +63,7 @@ ArgsTable::ValueColumn::ValueColumn(std::string col_name,
 void ArgsTable::ValueColumn::ReportResult(sqlite3_context* ctx,
                                           uint32_t row) const {
   const auto& value = storage_->args().arg_values()[row];
-  if (value.type != type_) {
+  if (value.type != type_) {  // cast to int...
     sqlite3_result_null(ctx);
     return;
   }
