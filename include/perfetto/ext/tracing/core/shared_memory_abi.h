@@ -335,7 +335,13 @@ class SharedMemoryABI {
 
   class Chunk {
    public:
-    Chunk();  // Constructs an invalid chunk.
+    // Constructs an invalid chunk.
+    Chunk();
+
+    // Constructs a garbage chunk of the specified size. Such a chunk is backed
+    // by heap-allocated memory that will be discarded upon the Chunk's
+    // commit/destruction.
+    Chunk(uint16_t size);
 
     // Chunk is move-only, to document the scope of the Acquire/Release
     // TryLock operations below.
@@ -343,6 +349,8 @@ class SharedMemoryABI {
     Chunk operator=(const Chunk&) = delete;
     Chunk(Chunk&&) noexcept;
     Chunk& operator=(Chunk&&);
+
+    ~Chunk();
 
     uint8_t* begin() const { return begin_; }
     uint8_t* end() const { return begin_ + size_; }
@@ -359,13 +367,20 @@ class SharedMemoryABI {
 
     bool is_valid() const { return begin_ && size_; }
 
+    bool is_garbage_chunk() const { return chunk_idx_ == kGarbageChunkIndex; }
+
     // Index of the chunk within the page [0..13] (13 comes from kPageDiv14).
+    // An chunk_idx outside this range denotes a garbage chunk.
     uint8_t chunk_idx() const { return chunk_idx_; }
 
     ChunkHeader* header() { return reinterpret_cast<ChunkHeader*>(begin_); }
 
     uint16_t writer_id() {
       return header()->writer_id.load(std::memory_order_relaxed);
+    }
+
+    uint32_t chunk_id() {
+      return header()->chunk_id.load(std::memory_order_relaxed);
     }
 
     // Returns the count of packets and the flags with acquire-load semantics.
@@ -417,6 +432,8 @@ class SharedMemoryABI {
    private:
     friend class SharedMemoryABI;
     Chunk(uint8_t* begin, uint16_t size, uint8_t chunk_idx);
+
+    static constexpr uint8_t kGarbageChunkIndex = 15;
 
     // Don't add extra fields, keep the move operator fast.
     uint8_t* begin_ = nullptr;
