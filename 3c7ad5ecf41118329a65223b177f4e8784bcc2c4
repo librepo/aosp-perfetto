@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2200a7ba_c4f587c7",
+        "filename": "heapprofd.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-02T12:16:04Z",
+      "side": 0,
+      "message": "DAC_READ_SEARCH part of the comment should be kept.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 76
+      },
+      "revId": "3c7ad5ecf41118329a65223b177f4e8784bcc2c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
