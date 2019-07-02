@@ -46,6 +46,30 @@
       "revId": "e7e185cc4a3d40bf8f616304ff281da7004a3073",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb92e2fc_7b423dec",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-02T15:32:46Z",
+      "side": 1,
+      "message": "thanks, lgtm",
+      "parentUuid": "58b10b10_ed22b932",
+      "range": {
+        "startLine": 351,
+        "startChar": 4,
+        "endLine": 351,
+        "endChar": 50
+      },
+      "revId": "e7e185cc4a3d40bf8f616304ff281da7004a3073",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
