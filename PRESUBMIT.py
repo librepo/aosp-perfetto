@@ -54,8 +54,6 @@ def CheckBuild(input_api, output_api):
   def build_file_filter(x): return input_api.FilterSourceFile(
       x,
       white_list=('.*BUILD[.]gn$', '.*[.]gni$', 'tools/gen_bazel'))
-  if not input_api.AffectedSourceFiles(build_file_filter):
-    return []
 
   with open('BUILD') as f:
     current_build = f.read()
@@ -85,8 +83,6 @@ def CheckAndroidBlueprint(input_api, output_api):
   def build_file_filter(x): return input_api.FilterSourceFile(
       x,
       white_list=('.*BUILD[.]gn$', '.*[.]gni$', 'tools/gen_android_bp'))
-  if not input_api.AffectedSourceFiles(build_file_filter):
-    return []
 
   with open('Android.bp') as f:
     current_blueprint = f.read()
@@ -109,8 +105,6 @@ def CheckIncludeGuards(input_api, output_api):
   def file_filter(x): return input_api.FilterSourceFile(
       x,
       white_list=['.*[.]cc$', '.*[.]h$', tool])
-  if not input_api.AffectedSourceFiles(file_filter):
-    return []
   if subprocess.call([tool, '--check-only']):
     return [
         output_api.PresubmitError(
@@ -125,8 +119,6 @@ def CheckIncludeViolations(input_api, output_api):
   def file_filter(x): return input_api.FilterSourceFile(
       x,
       white_list=['include/.*[.]h$', tool])
-  if not input_api.AffectedSourceFiles(file_filter):
-    return []
   if subprocess.call([tool]):
     return [output_api.PresubmitError(tool + ' failed.')]
   return []
@@ -138,8 +130,6 @@ def CheckBinaryDescriptors(input_api, output_api):
   def file_filter(x): return input_api.FilterSourceFile(
       x,
       white_list=['protos/perfetto/.*[.]proto$', '.*[.]h', tool])
-  if not input_api.AffectedSourceFiles(file_filter):
-    return []
   if subprocess.call([tool, '--check-only']):
     return [
         output_api.PresubmitError(
@@ -154,8 +144,6 @@ def CheckMergedTraceConfigProto(input_api, output_api):
   def build_file_filter(x): return input_api.FilterSourceFile(
       x,
       white_list=['protos/perfetto/.*[.]proto$', tool])
-  if not input_api.AffectedSourceFiles(build_file_filter):
-    return []
   if subprocess.call([tool, '--check-only']):
     return [
         output_api.PresubmitError(
