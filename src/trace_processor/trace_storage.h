@@ -53,6 +53,8 @@ using UniqueTid = uint32_t;
 using StringId = StringPool::Id;
 
 // Identifiers for all the tables in the database.
+// TODO(rsavitski): to use kMetadata = 6, need to resolve ambiguity in fuchsia
+// trace parser, or make this a class enum.
 enum TableId : uint8_t {
   // Intentionally don't have TableId == 0 so that RowId == 0 can refer to an
   // invalid row id.
@@ -61,6 +63,7 @@ enum TableId : uint8_t {
   kInstants = 3,
   kSched = 4,
   kNestableSlices = 5,
+  kMetadataTable = 6,
 };
 
 // The top 8 bits are set to the TableId and the bottom 32 to the row of the
@@ -791,23 +794,68 @@ class TraceStorage {
   // Example usage:
   // SetMetadata(metadata::benchmark_name,
   //             Variadic::String(storage->InternString("foo"));
+  // Returns a RowId for the inserted value.
   // Virtual for testing.
-  virtual void SetMetadata(size_t key, Variadic value) {
+  virtual RowId SetMetadata(size_t key, Variadic value) {
     PERFETTO_DCHECK(key < metadata::kNumKeys);
     PERFETTO_DCHECK(metadata::kKeyTypes[key] == metadata::kSingle);
     PERFETTO_DCHECK(value.type == metadata::kValueTypes[key]);
     metadata_[key] = {value};
+    return MetadataRowId(key, metadata_[key].size() - 1);
   }
 
   // Example usage:
   // AppendMetadata(metadata::benchmark_story_tags,
   //                Variadic::String(storage->InternString("bar"));
+  // Returns a RowId for the inserted value.
   // Virtual for testing.
-  virtual void AppendMetadata(size_t key, Variadic value) {
+  virtual RowId AppendMetadata(size_t key, Variadic value) {
     PERFETTO_DCHECK(key < metadata::kNumKeys);
     PERFETTO_DCHECK(metadata::kKeyTypes[key] == metadata::kMulti);
     PERFETTO_DCHECK(value.type == metadata::kValueTypes[key]);
     metadata_[key].push_back(value);
+    return MetadataRowId(key, metadata_[key].size() - 1);
+  }
+
+  // Overwrites a previously-set metadata entry.
+  void OverwriteMetadata(RowId row_id, Variadic value) {
+    auto kv = ParseMetadataRowId(row_id);
+    auto key = kv.first;
+    auto offset = kv.second;
+    // Single and repeated types handled equivalently.
+    PERFETTO_DCHECK(offset < metadata_[key].size());
+    metadata_[key][offset] = value;
+  }
+
+  // Maps metadata storage entries to a unique RowId.
+  // Format:
+  // [ 24 unused bits ] [ 8 table id bits ] [ 5 key id bits ] [ 27 offset bits ]
+  static RowId MetadataRowId(size_t key, size_t multi_offset = 0) {
+    static_assert(metadata::kNumKeys < 1 << metadata::kRowIdKeyBitwidth,
+                  "Exhausted metadata key space, requires a rework of metadata "
+                  "row addressing.");
+    PERFETTO_DCHECK(multi_offset < 1 << metadata::kRowIdOffsetBitwidth);
+    PERFETTO_DCHECK(metadata::kKeyTypes[key] == metadata::KeyType::kMulti ||
+                    multi_offset == 0);
+
+    uint32_t row = static_cast<uint32_t>(
+        (key << metadata::kRowIdOffsetBitwidth) | multi_offset);
+    return CreateRowId(TableId::kMetadataTable, row);
+  }
+
+  // Performs the reverse operation of MetadataRowId().
+  static std::pair<size_t /*key*/, size_t /*offset*/> ParseMetadataRowId(
+      RowId row_id) {
+    auto kv = ParseRowId(row_id);
+    auto table_id = kv.first;
+    uint32_t row = kv.second;
+    PERFETTO_DCHECK(table_id == TableId::kMetadataTable);
+
+    size_t key = row >> metadata::kRowIdOffsetBitwidth;
+    size_t offset = row & ((1 << metadata::kRowIdOffsetBitwidth) - 1);
+    PERFETTO_DCHECK(metadata::kKeyTypes[key] == metadata::KeyType::kMulti ||
+                    offset == 0);
+    return {key, offset};
   }
 
   class ScopedStatsTracer {
@@ -971,7 +1019,9 @@ class TraceStorage {
   // Stats about parsing the trace.
   StatsMap stats_{};
 
-  // Trace metadata from chrome and benchmarking infrastructure.
+  // Extra data extracted from the trace. Includes:
+  // * metadata from chrome and benchmarking infrastructure
+  // * descriptions of android packages
   MetadataMap metadata_{};
 
   // One entry for each CPU in the trace.
