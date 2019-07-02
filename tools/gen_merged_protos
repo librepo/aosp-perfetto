@@ -22,6 +22,7 @@ import sys
 
 COMMON_PROTOS = (
   'protos/perfetto/common/android_log_constants.proto',
+  'protos/perfetto/trace/gpu/gpu_counter_event.proto', 
   'protos/perfetto/common/sys_stats_counters.proto',
 )
 

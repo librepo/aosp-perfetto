@@ -38,6 +38,26 @@ enum AndroidLogPriority {
 
 // End of protos/perfetto/common/android_log_constants.proto
 
+// Begin of protos/perfetto/trace/gpu/gpu_counter_event.proto
+
+message GpuCounterEvent {
+  // The first trace packet of each session should include counter_spec.
+  // removed field with id 1
+
+  message GpuCounter {
+    // required. Identifier for counter.
+    optional uint32 counter_id = 1;
+    // required. Value of the counter.
+    oneof value {
+      int64 int_value = 2;
+      double double_value = 3;
+    }
+  }
+  repeated GpuCounter counters = 2;
+}
+
+// End of protos/perfetto/trace/gpu/gpu_counter_event.proto
+
 // Begin of protos/perfetto/common/sys_stats_counters.proto
 
 // When editing entries here remember also to update "sys_stats_counters.h" with
