@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+<!--
+    Copyright 2017 The Android Open Source Project
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+  -->
+
+<head>
+    <meta charset="utf-8">
+    <title>Perfetto CI</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:100,300,400" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:100,300,400" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="/static/third_party/xterm.min.css">
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+    <link href="static/icon.png" rel="shortcut icon">
+
+</head>
+
+<body>
+    <header>
+        <h1>Perfetto <span>CI</span></h1>
+        <nav>
+            <div><a href="/#!/cls">CLs</a></div>
+            <div><a href="/#!/jobs">Jobs</a></div>
+            <div><a href="/#!/stats">Stats</a></div>
+        </nav>
+    </header>
+    <div id="main-scrolling-container">
+        <div id="cls">
+        <table class="cls-table">
+            <thead>
+                <tr>
+                    <td rowspan="4">Subject</td>
+                    <td rowspan="4">Status</td>
+                    <td rowspan="4">Owner</td>
+                    <td rowspan="4">Updated</td>
+                    <td colspan="10">Bots</td>
+                </tr>
+                <tr>
+                    <td colspan="8">linux</td>
+                    <td colspan="2">android</td>
+                </tr>
+                <tr>
+                    <td>gcc7</td>
+                    <td colspan="5">clang</td>
+                    <td colspan="2">ui</td>
+                    <td colspan="2">clang-arm</td>
+                </tr>
+                <tr id="cls_header">
+                    <td id="linux-gcc7-x86_64-release">rel</td>
+                    <td id="linux-clang-x86_64-debug">dbg</td>
+                    <td id="linux-clang-x86_64-tsan">tsan</td>
+                    <td id="linux-clang-x86_64-msan">msan</td>
+                    <td id="linux-clang-x86_64-asan_lsan">{a,l}san</td>
+                    <td id="linux-clang-x86_64-libfuzzer">fuzzer</td>
+                    <td id="ui-clang-x86_64-debug">dbg</td>
+                    <td id="ui-clang-x86_64-release">rel</td>
+                    <td id="android-clang-arm-release">rel</td>
+                    <td id="android-clang-arm-asan">asan</td>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+        </div>
+
+        <div id="jobs">
+        </div>
+
+
+        <div id="logs">
+        </div>
+
+        <div id="stats">
+            <div class="stats-grid">
+                <iframe src="https://public.google.stackdriver.com/public/chart/2617092544855936024?timeframe=1w&drawMode=color&showLegend=true&theme=light" scrolling="no" seamless="seamless"></iframe>
+                <iframe src="https://public.google.stackdriver.com/public/chart/4267839446710144510?timeframe=1w&drawMode=color&showLegend=true&theme=light" scrolling="no" seamless="seamless"></iframe>
+                <iframe src="https://public.google.stackdriver.com/public/chart/13112965165933080534?timeframe=1w&drawMode=color&showLegend=true&theme=light" scrolling="no" seamless="seamless"></iframe>
+                <iframe src="https://public.google.stackdriver.com/public/chart/2617092544855936456?timeframe=1w&drawMode=color&showLegend=true&theme=light" scrolling="no" seamless="seamless"></iframe>
+                <iframe src="https://public.google.stackdriver.com/public/chart/13690177744284761489?timeframe=1w&drawMode=color&showLegend=true&theme=light" scrolling="no" seamless="seamless"></iframe>
+                <iframe src="https://public.google.stackdriver.com/public/chart/6055813426334723906?timeframe=1w&drawMode=color&showLegend=true&theme=light" scrolling="no" seamless="seamless"></iframe>
+            </div>
+        </div>
+
+    </div>
+    <div id="term-container">
+        <div id="term-toolbox">
+        </div>
+        <div id="term"></div>
+    </div>
+</body>
+
+</html>
+<script src="/static/third_party/firebase.js"></script>
+<script src="/static/third_party/xterm.min.js"></script>
+<script src="/static/third_party/fit.min.js"></script>
+<script src="/static/third_party/search.min.js"></script>
+<script src="/static/script.js"></script>
