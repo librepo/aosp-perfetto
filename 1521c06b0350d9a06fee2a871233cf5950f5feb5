@@ -104,6 +104,24 @@
       "revId": "1521c06b0350d9a06fee2a871233cf5950f5feb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8a6da2c_7df4e974",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-02T20:22:53Z",
+      "side": 1,
+      "message": "Ah makes sense. SGTM",
+      "parentUuid": "1e79551c_c69eb951",
+      "revId": "1521c06b0350d9a06fee2a871233cf5950f5feb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
