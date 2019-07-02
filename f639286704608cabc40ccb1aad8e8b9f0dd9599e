@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "9d79843d_d4e29845",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2746,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-02T15:31:47Z",
+      "side": 1,
+      "message": "optional: LGTM to submit as is, but noting that maybe we could resolve some ambiguity by choosing longer names. For example:\n\nmessage Mapping {\n...\n  optional uint64 map_file_offset \u003d 3;\n  optional uint64 elf_start_file_offset \u003d 8;\n...\n}\n\nNot sure if that\u0027s better. Otherwise, the fact that \"start_offset\" has nothing to do with \"offset\" looks odd.\n(also, please do double-check that my interpretation of the values was correct, thanks).",
+      "parentUuid": "b98f63d8_693b4238",
+      "range": {
+        "startLine": 2746,
+        "startChar": 19,
+        "endLine": 2746,
+        "endChar": 57
+      },
+      "revId": "f639286704608cabc40ccb1aad8e8b9f0dd9599e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cd76cf0_1d4bbfb1",
         "filename": "src/profiling/memory/bookkeeping.cc",
         "patchSetId": 3
