@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd187a2b_e4e94ca8",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T07:35:11Z",
+      "side": 1,
+      "message": "nit: move after shared_memory_size_hint_bytes",
+      "range": {
+        "startLine": 269,
+        "startChar": 7,
+        "endLine": 269,
+        "endChar": 52
+      },
+      "revId": "9ec7f9fdc3c32ae17e728b2882b8202500d5cdfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad9c432_e1509c7a",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T07:35:11Z",
+      "side": 1,
+      "message": "nit: fix order :)",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 41
+      },
+      "revId": "9ec7f9fdc3c32ae17e728b2882b8202500d5cdfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
