@@ -1,0 +1,7 @@
+Code-Review+2: Ryan Savitski <rsavitski@google.com>
+Presubmit-Ready+1: Android Presubmit Service Prod User <android-test-infra-android-presubmit-service@system.gserviceaccount.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Tue, 02 Jul 2019 10:56:55 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1009568
+Project: platform/external/perfetto
+Branch: refs/heads/master
