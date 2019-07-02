@@ -16,6 +16,29 @@
       "revId": "62b5e19aee2a49774089c5284c3a5dc5e03e7471",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40441947_a60171eb",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-02T16:20:58Z",
+      "side": 1,
+      "message": "Both of these have never been set",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 39
+      },
+      "revId": "62b5e19aee2a49774089c5284c3a5dc5e03e7471",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
