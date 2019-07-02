@@ -41,10 +41,11 @@ std::unique_ptr<SharedMemoryArbiter> SharedMemoryArbiter::CreateInstance(
     SharedMemory* shared_memory,
     size_t page_size,
     TracingService::ProducerEndpoint* producer_endpoint,
-    base::TaskRunner* task_runner) {
-  return std::unique_ptr<SharedMemoryArbiterImpl>(
-      new SharedMemoryArbiterImpl(shared_memory->start(), shared_memory->size(),
-                                  page_size, producer_endpoint, task_runner));
+    base::TaskRunner* task_runner,
+    BufferExhaustedPolicy buffer_exhausted_policy) {
+  return std::unique_ptr<SharedMemoryArbiterImpl>(new SharedMemoryArbiterImpl(
+      shared_memory->start(), shared_memory->size(), page_size,
+      producer_endpoint, task_runner, buffer_exhausted_policy));
 }
 
 SharedMemoryArbiterImpl::SharedMemoryArbiterImpl(
@@ -52,9 +53,11 @@ SharedMemoryArbiterImpl::SharedMemoryArbiterImpl(
     size_t size,
     size_t page_size,
     TracingService::ProducerEndpoint* producer_endpoint,
-    base::TaskRunner* task_runner)
+    base::TaskRunner* task_runner,
+    BufferExhaustedPolicy buffer_exhausted_policy)
     : task_runner_(task_runner),
       producer_endpoint_(producer_endpoint),
+      buffer_exhausted_policy_(buffer_exhausted_policy),
       shmem_abi_(reinterpret_cast<uint8_t*>(start), size, page_size),
       active_writer_ids_(kMaxWriterID),
       weak_ptr_factory_(this) {}
@@ -69,6 +72,7 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
   static const int kLogAfterNStalls = 3;
   static const int kFlushCommitsAfterEveryNStalls = 2;
   static const int kAssertAtNStalls = 100;
+  static const int kUseGarbageChunkAfterNStalls = 1;
 
   for (;;) {
     // TODO(primiano): Probably this lock is not really required and this code
@@ -114,10 +118,21 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
     }  // std::lock_guard<std::mutex>
 
     // All chunks are taken (either kBeingWritten by us or kBeingRead by the
-    // Service). TODO: at this point we should return a bankrupcy chunk, not
-    // crash the process.
+    // Service). Decide whether we should stall and wait for the service to free
+    // up some chunks or whether to return a garbage chunk.
+
     if (stall_count++ == kLogAfterNStalls) {
       PERFETTO_ELOG("Shared memory buffer overrun! Stalling");
+    }
+
+    if (buffer_exhausted_policy_ ==
+            BufferExhaustedPolicy::kBufferExhaustedPolicyDrop &&
+        stall_count > kUseGarbageChunkAfterNStalls) {
+      PERFETTO_DCHECK(static_cast<uint16_t>(shmem_abi_.page_size()) ==
+                      shmem_abi_.page_size());
+      // Return a garbage chunk which discards any data written to it. We detect
+      // and handle such garbage chunks in UpdateCommitDataRequest().
+      return Chunk(static_cast<uint16_t>(shmem_abi_.page_size()));
     }
 
     if (stall_count == kAssertAtNStalls) {
@@ -190,32 +205,41 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(Chunk chunk,
     // If a valid chunk is specified, return it and attach it to the request.
     if (chunk.is_valid()) {
       PERFETTO_DCHECK(chunk.writer_id() == writer_id);
-      uint8_t chunk_idx = chunk.chunk_idx();
-      bytes_pending_commit_ += chunk.size();
-      size_t page_idx = shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
+      if (chunk.is_garbage_chunk()) {
+        uint32_t chunk_id = chunk.chunk_id();
+        CommitDataRequest::GarbageChunk* gc =
+            commit_data_req_->add_garbage_chunks();
+        gc->set_writer_id(writer_id);
+        gc->set_chunk_id(chunk_id);
+        gc->set_target_buffer(target_buffer);
+      } else {
+        uint8_t chunk_idx = chunk.chunk_idx();
+        bytes_pending_commit_ += chunk.size();
+        size_t page_idx = shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
 
-      // DO NOT access |chunk| after this point, has been std::move()-d above.
+        // DO NOT access |chunk| after this point, has been std::move()-d above.
 
-      CommitDataRequest::ChunksToMove* ctm =
-          commit_data_req_->add_chunks_to_move();
-      ctm->set_page(static_cast<uint32_t>(page_idx));
-      ctm->set_chunk(chunk_idx);
-      ctm->set_target_buffer(target_buffer);
+        CommitDataRequest::ChunksToMove* ctm =
+            commit_data_req_->add_chunks_to_move();
+        ctm->set_page(static_cast<uint32_t>(page_idx));
+        ctm->set_chunk(chunk_idx);
+        ctm->set_target_buffer(target_buffer);
 
-      // If more than half of the SMB.size() is filled with completed chunks for
-      // which we haven't notified the service yet (i.e. they are still enqueued
-      // in |commit_data_req_|), force a synchronous CommitDataRequest(), to
-      // reduce the likeliness of stalling the writer.
-      //
-      // We can only do this if we're writing on the same thread that we access
-      // the producer endpoint on, since we cannot notify the producer endpoint
-      // to commit synchronously on a different thread. Attempting to flush
-      // synchronously on another thread will lead to subtle bugs caused by
-      // out-of-order commit requests (crbug.com/919187#c28).
-      if (task_runner_->RunsTasksOnCurrentThread() &&
-          bytes_pending_commit_ >= shmem_abi_.size() / 2) {
-        should_commit_synchronously = true;
-        should_post_callback = false;
+        // If more than half of the SMB.size() is filled with completed chunks
+        // for which we haven't notified the service yet (i.e. they are still
+        // enqueued in |commit_data_req_|), force a synchronous
+        // CommitDataRequest(), to reduce the likeliness of stalling the writer.
+        //
+        // We can only do this if we're writing on the same thread that we
+        // access the producer endpoint on, since we cannot notify the producer
+        // endpoint to commit synchronously on a different thread. Attempting to
+        // flush synchronously on another thread will lead to subtle bugs caused
+        // by out-of-order commit requests (crbug.com/919187#c28).
+        if (task_runner_->RunsTasksOnCurrentThread() &&
+            bytes_pending_commit_ >= shmem_abi_.size() / 2) {
+          should_commit_synchronously = true;
+          should_post_callback = false;
+        }
       }
     }
 
