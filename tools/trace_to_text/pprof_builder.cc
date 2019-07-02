@@ -336,15 +336,22 @@ void DumpProfilePacket(std::vector<ProfilePacket>& packet_fragments,
 }  // namespace
 
 void TraceToPprof(std::istream* input, std::vector<SerializedProfile>* output) {
-  std::vector<ProfilePacket> rolling_profile_packets;
-  std::vector<InternedData> rolling_interned_data;
-  ForEachPacketInTrace(input, [&rolling_profile_packets, &rolling_interned_data,
+  std::map<uint32_t, std::vector<ProfilePacket>> rolling_profile_packets_by_seq;
+  std::map<uint32_t, std::vector<InternedData>> rolling_interned_data_by_seq;
+  ForEachPacketInTrace(input, [&rolling_profile_packets_by_seq,
+                               &rolling_interned_data_by_seq,
                                &output](const protos::TracePacket& packet) {
+    uint32_t seq_id = packet.trusted_packet_sequence_id();
     if (packet.has_interned_data())
-      rolling_interned_data.emplace_back(packet.interned_data());
+      rolling_interned_data_by_seq[seq_id].emplace_back(packet.interned_data());
 
     if (!packet.has_profile_packet())
       return;
+
+    std::vector<InternedData>& rolling_interned_data =
+        rolling_interned_data_by_seq[seq_id];
+    std::vector<ProfilePacket>& rolling_profile_packets =
+        rolling_profile_packets_by_seq[seq_id];
 
     rolling_profile_packets.emplace_back(packet.profile_packet());
     if (!packet.profile_packet().continued()) {
@@ -355,11 +362,11 @@ void TraceToPprof(std::istream* input, std::vector<SerializedProfile>* output) {
       }
       DumpProfilePacket(rolling_profile_packets, rolling_interned_data, output);
       // We do not clear rolling_interned_data, as it is globally scoped.
-      rolling_profile_packets.clear();
+      rolling_profile_packets_by_seq.erase(seq_id);
     }
   });
 
-  if (!rolling_profile_packets.empty()) {
+  if (!rolling_profile_packets_by_seq.empty()) {
     PERFETTO_ELOG("WARNING: Truncated heap dump. Not generating profile.");
   }
 }
