@@ -1,0 +1,7 @@
+cron:
+# This is unnecessary if everything works fine 100% of the times, because each
+# /poll task enqueues the next one. However if anything goes wrong the chain
+# would break. We use this cron job to re-kick it if this happens.
+- description: "Gerrit poller failsafe"
+  url: /poll
+  schedule: every 5 minutes
