@@ -229,6 +229,30 @@
       "revId": "99c65bd003f4acbf068b909f2350526209c9c5fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cdb9a08_4055ac47",
+        "filename": "tools/gen_merged_protos",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-02T15:04:54Z",
+      "side": 1,
+      "message": "Ah, looks like Florian also just fixed this:\nhttps://android-review.git.corp.google.com/c/platform/external/perfetto/+/1009097\n\nYou can probably revert this change then.",
+      "parentUuid": "a9d08051_c8df870d",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 56
+      },
+      "revId": "99c65bd003f4acbf068b909f2350526209c9c5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
