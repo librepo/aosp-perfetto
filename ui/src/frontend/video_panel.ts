@@ -18,39 +18,29 @@ import {globals} from './globals';
 import {Actions} from '../common/actions';
 import {randomColor} from './colorizer';
 
-// TODO: kodiobika - Capture onpause event within VideoPanel and handle sync
-// by creating a new animation rather than via raf_scheduler
-
-export function syncVideo() {
-    const ts = globals.frontendLocalState.hoveredTimestamp -
-               globals.state.traceTime.startSec;
-    const elem = document.getElementById('video_pane') as HTMLVideoElement;
-    if (elem != null) {
-        elem.currentTime = ts;
-        elem.onpause = _event => {
-          if (globals.state.flagPauseEnabled && !(elem.ended)) {
-              globals.dispatch(
-                Actions.updateOnPauseTime({ts: elem.currentTime}));
-              const timestamp = elem.currentTime +
-                                globals.state.traceTime.startSec;
-              const color = randomColor();
-              globals.dispatch(Actions.addNote({timestamp, color, isMovie: true}));
-          }
-        }
-        elem.currentTime = globals.state.onPauseTime;
-    }
-}
+// TODO (kodiobika): There seems to be a noticeable delay between pausing the
+// video and creating the respective flag; going to try and find a way to
+// close this gap
 
 export class VideoPanel implements m.Component {
     view() {
-        const ts = globals.frontendLocalState.hoveredTimestamp -
-                   globals.state.traceTime.startSec;
-        const vid = m('video#video_pane', {
-                controls: true,
-                width: 320,
-                currentTime: ts
-            },
-            m('source', { src: globals.state.video, type: 'video/mp4' }));
-        return vid;
+      const ts = globals.frontendLocalState.vidTimestamp -
+                 globals.state.traceTime.startSec;
+      const vid = m('video#video_pane', {
+        controls: true,
+        width: 320,
+        currentTime: ts,
+        onpause: (e: Event) => {
+          const elem = e.target as HTMLVideoElement;
+          if (globals.state.flagPauseEnabled && !(elem.ended)) {
+            globals.dispatch(Actions.addNote({
+              timestamp: elem.currentTime + globals.state.traceTime.startSec,
+              color: randomColor(),
+              isMovie: true}));
+          }
+        },
+      },
+      m('source', { src: globals.state.video, type: 'video/mp4' }));
+      return vid;
     }
 }
