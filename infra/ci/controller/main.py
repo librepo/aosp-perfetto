@@ -1,0 +1,315 @@
+# Copyright (C) 2019 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import logging
+import httplib2
+import json
+import webapp2
+
+from datetime import datetime, timedelta
+from google.appengine.api import app_identity
+from google.appengine.api import taskqueue
+
+from config import *
+from common_utils import req, utc_now_iso, parse_iso_time, SCOPES
+from stackdriver_metrics import STACKDRIVER_METRICS
+
+STACKDRIVER_API = 'https://monitoring.googleapis.com/v3/projects/%s' % PROJECT
+
+SCOPES.append('https://www.googleapis.com/auth/firebase.database')
+SCOPES.append('https://www.googleapis.com/auth/userinfo.email')
+SCOPES.append('https://www.googleapis.com/auth/datastore')
+SCOPES.append('https://www.googleapis.com/auth/monitoring')
+SCOPES.append('https://www.googleapis.com/auth/monitoring.write')
+
+# ------------------------------------------------------------------------------
+# Misc utility functions
+# ------------------------------------------------------------------------------
+
+
+def defer(action, **kwargs):
+  '''Appends a task to the deferred queue.
+
+  Each task will become a new HTTP request made by the AppEngine service.
+  This pattern is used extensively here for several reasons:
+  - Auditability in logs: it's easier to scrape logs and debug.
+  - Stability: an exception fails only the current task not the whole function.
+  - Performance: tasks are run concurrently, which is quite important given that
+    most of them are bound by HTTP latency to Gerrit of Firestore.
+  '''
+  taskqueue.add(queue_name='deferred-jobs', url='/deferred/' + action,
+                params=kwargs, method='GET')
+
+
+def create_stackdriver_metric_definitions():
+  logging.info('Creating Stackdriver metric definitions')
+  for name, metric in STACKDRIVER_METRICS.iteritems():
+    logging.info('Creating metric %s', name)
+    req('POST', STACKDRIVER_API + '/metricDescriptors', body=metric)
+
+
+def write_metrics(metric_dict):
+  now = utc_now_iso()
+  desc = {'timeSeries': []}
+  for key, spec in metric_dict.iteritems():
+    desc['timeSeries'] += [{
+        'metric': {
+            'type': STACKDRIVER_METRICS[key]['type'],
+            'labels': spec.get('l', {})
+        },
+        'resource': {'type': 'global'},
+        'points': [{
+            'interval': {'endTime': now},
+            'value': {'int64Value': str(spec['v'])}
+        }]}]
+  try:
+    req('POST', STACKDRIVER_API + '/timeSeries', body=desc)
+  except Exception as e:
+    # Metric updates can easily fail due to API throttling. Don't propagate the
+    # exception up, only log it.
+    logging.error('Metrics update failed: %s', e)
+
+# ------------------------------------------------------------------------------
+# Deferred job handlers
+# ------------------------------------------------------------------------------
+
+
+def start(handler):
+  create_stackdriver_metric_definitions()
+  tick(handler)
+
+
+def tick(handler):
+  taskqueue.add(url='/deferred/tick', queue_name='tick',
+                countdown=GERRIT_POLL_SEC)
+  defer('check_new_cls')
+  defer('check_pending_cls')
+  defer('update_queue_metrics')
+
+
+def check_new_cls(handler):
+  ''' Poll for new CLs and enqueue jobs for them.'''
+  logging.info('Polling for new Gerrit CLs')
+  date_limit = (datetime.utcnow() - timedelta(days=1)).strftime('%Y-%m-%d')
+  url = 'https://%s/a/changes/?o=CURRENT_REVISION&n=200&q=is:open+after:%s+branch:master+project:%s' % (
+      GERRIT_HOST, date_limit, GERRIT_PROJECT)
+  resp = req('GET', url, gerrit=True)
+  for change in (change for change in resp if 'revisions' in change):
+    rev_hash = change['revisions'].keys()[0]
+    ref = change['revisions'][rev_hash]['ref']
+    patchset = str(change['revisions'][rev_hash]['_number'])
+    defer('check_new_cl', change_id=change['id'], rev_hash=rev_hash, ref=ref,
+          cl=str(change['_number']), patchset=patchset)
+
+
+def append_jobs(patch_obj, src, git_ref):
+  '''Creates the worker jobs (defined in config.py) for the given CL.
+
+  Jobs are keyed by timestamp-cl-patchset-config to get a fair schedule (workers
+  pull jobs ordered by the key above).
+  It dosn't directly write into the DB, it just appends keys to the passed
+  |patch_obj|, so the whole set of CL descriptor + jobs can be added atomically
+  to the datastore.
+  src: is cls/1234/1 (cl and patchset number).
+  '''
+  logging.info('Enqueueing jobs fos cl %s', src)
+  timestamp = datetime.utcnow().strftime('%Y%m%d%H%M%S')
+  for cfg_name, env in JOB_CONFIGS.iteritems():
+    job_id = '%s-%s-%s' % (timestamp, src.replace('/', '-'), cfg_name)
+    logging.info('Enqueueing job %s', job_id)
+    patch_obj['jobs/' + job_id] = {
+        'src': src,
+        'type': cfg_name,
+        'env': dict(env, PERFETTO_TEST_GIT_REF=git_ref),
+        'status': 'QUEUED',
+        'time_queued': utc_now_iso(),
+    }
+    patch_obj['jobs_queued/' + job_id] = 0
+    patch_obj[src]['jobs'][job_id] = 0
+
+
+def check_new_cl(handler):
+  '''Creates the CL + jobs entries in the DB for the given CL if not existing'''
+  change_id = handler.request.get('change_id')
+  rev_hash = handler.request.get('rev_hash')
+  cl = handler.request.get('cl')
+  patchset = handler.request.get('patchset')
+  ref = handler.request.get('ref')
+
+  # If we have an entry for the patchset there is nothing to do, we have
+  # enqueued the jobs for the patchset already.
+  cl_obj = req('GET', '%s/cls/%s-%s.json?shallow=true' % (DB, cl, patchset))
+  if cl_obj:
+    return
+
+  # Dequeue jobs for older patchsets, if any.
+  defer('cancel_older_jobs', cl=cl, patchset=patchset)
+
+  src = 'cls/%s-%s' % (cl, patchset)
+  # Enqueue jobs for the latest patchset.
+  patch_obj = {}
+  patch_obj['cls_queued/%s-%s' % (cl, patchset)] = 0
+  patch_obj[src] = {
+      'change_id': change_id,
+      'revision_id': rev_hash,
+      'status': 'QUEUED',
+      'time_queued': utc_now_iso(),
+      'jobs': {},
+  }
+  append_jobs(patch_obj, src, ref)
+  logging.info('Enqueueing jobs for %s', src)
+  req('PATCH', DB + '.json', body=patch_obj)
+  defer('update_queue_metrics')
+
+
+def cancel_older_jobs(handler):
+  cl = handler.request.get('cl')
+  patchset = handler.request.get('patchset')
+  first_key = '%s-0' % cl
+  last_key = '%s-%s' % (cl, int(patchset) - 1)
+  filter = 'orderBy="$key"&startAt="%s"&endAt="%s"' % (first_key, last_key)
+  cl_objs = req('GET', '%s/cls.json?%s' % (DB, filter)) or {}
+  patch_obj = {}
+  for cl_obj in cl_objs.itervalues():
+    for job_id, job_completed in cl_obj['jobs'].iteritems():
+      if not job_completed:
+        # This is racy (workers can complete the queued jobs while we mark them
+        # as cancelled). But it's so rare to not be worth an etag transaction.
+        logging.info('Cancelling job for previous patchset %s', job_id)
+        patch_obj['jobs_queued/%s' % job_id] = {}  # "= {}" deletes the entry.
+        patch_obj['jobs/%s/status' % job_id] = 'CANCELLED'
+  req('PATCH', DB + '.json', body=patch_obj)
+
+
+def check_pending_cls(handler):
+  # Check if any pending CL has complete (all jobs are done). If so publish
+  # the comment and vote on the CL.
+  for cl_and_ps, _ in (req('GET', '%s/cls_queued.json' % DB) or {}).iteritems():
+    defer('check_pending_cl', cl_and_ps=cl_and_ps)
+
+
+def check_pending_cl(handler):
+  cl_and_ps = handler.request.get('cl_and_ps')
+  cl_obj = req('GET', '%s/cls/%s.json' % (DB, cl_and_ps))
+  # Each value in the cls/1234-56/jobs dict can be:
+  # 0: if the job is still running.
+  # 1: if the job completed successfully.
+  # -1: if the job failed or timed out.
+  if not all(cl_obj['jobs'].values()):
+    return
+
+  logging.info('All jobs completed for CL %s', cl_and_ps)
+  patch_obj = {
+      'cls_queued/%s' % cl_and_ps: {},  # = DELETE
+      'cls/%s/status' % cl_and_ps: 'COMPLETED',
+      'cls/%s/time_ended' % cl_and_ps: utc_now_iso()
+  }
+  req('PATCH', '%s.json' % DB, body=patch_obj)
+
+  # Post Gerrit update
+  cl_vote = 1
+  passed_jobs = []
+  failed_jobs = []
+  for job_id, job_success in cl_obj['jobs'].iteritems():
+    if job_success:
+      passed_jobs.append(job_id)
+    if not job_success:
+      cl_vote = -1
+      failed_jobs.append(job_id)
+    defer('update_job_metrics', job_id=job_id)
+  log_url = 'https://ci.perfetto.dev/#!/logs/'
+  msg = ''
+  if failed_jobs:
+    msg += 'FAIL:\n'
+    msg += '\n'.join([' %s/%s' % (log_url, job_id) for job_id in failed_jobs])
+  if passed_jobs:
+    msg += 'PASS:\n'
+    msg += '\n'.join([' %s/%s' % (log_url, job_id) for job_id in passed_jobs])
+  body = {'labels': {'Code-Review': cl_vote}, 'message': msg}
+  if SKIP_GERRIT_VOTING:
+    logging.info('Skipping Voting on CL %s:\n%s', cl_and_ps, msg)
+    return
+  logging.info('Posting results for CL %s' % cl_and_ps)
+  url = 'https://%s/a/changes/%s/revisions/%s/review' % (
+      GERRIT_HOST, cl_obj['change_id'], cl_obj['revision_id'])
+  req('POST', url, body=body, gerrit=True)
+
+
+def update_job_metrics(handler):
+  job_id = handler.request.get('job_id')
+  job = req('GET', '%s/jobs/%s.json' % (DB, job_id))
+  metrics = {}
+  if 'time_queued' in job and 'time_started' in job:
+    t_queued = parse_iso_time(job['time_queued'])
+    t_started = parse_iso_time(job['time_started'])
+    metrics['ci_job_queue_time'] = {
+        'l': {'job_type': job['type']},
+        'v': int((t_started - t_queued).total_seconds())}
+  if 'time_ended' in job and 'time_started' in job:
+    t_started = parse_iso_time(job['time_started'])
+    t_ended = parse_iso_time(job['time_ended'])
+    metrics['ci_job_run_time'] = {
+        'l': {'job_type': job['type']},
+        'v': int((t_ended - t_started).total_seconds())}
+  if metrics:
+    write_metrics(metrics)
+
+
+def update_queue_metrics(handler):
+  # Update the stackdriver metric that will drive the autoscaler.
+  queue = req('GET', DB + '/jobs_queued.json?shallow=true') or {}
+  write_metrics({'ci_job_queue_len': {'v': len(queue)}})
+
+
+class DeferredHandler(webapp2.RequestHandler):
+  ACTIONS = {
+      'start': start,
+      'tick': tick,
+      'check_pending_cls': check_pending_cls,
+      'check_pending_cl': check_pending_cl,
+      'check_new_cls': check_new_cls,
+      'check_new_cl': check_new_cl,
+      'cancel_older_jobs': cancel_older_jobs,
+      'update_job_metrics': update_job_metrics,
+      'update_queue_metrics': update_queue_metrics,
+  }
+
+  def handle(self):
+    action = self.request.path.split('/')[2]
+    if action in DeferredHandler.ACTIONS:
+      return DeferredHandler.ACTIONS[action](self)
+    raise Exception('Unknown deferred action %s' % action)
+
+  get = handle
+  post = handle
+
+
+class ChangesHandler(webapp2.RequestHandler):
+  '''This just proxies requests to Gerrit coming from the UI.
+
+  It's needed to work around the lack of CORS headers from AOSP Gerrit.
+  '''
+
+  def get(self):
+    url = 'https://%s/changes/?q=project:platform/external/perfetto+-age:7days+-is:abandoned&o=DETAILED_ACCOUNTS&o=CURRENT_REVISION' % GERRIT_HOST
+    resp = req('GET', url, gerrit=True)
+    self.response.status_int = 200
+    self.response.write(json.dumps(resp))
+
+
+app = webapp2.WSGIApplication([
+    ('/changes', ChangesHandler),
+    ('/_ah/start', DeferredHandler),
+    ('/deferred/\w+', DeferredHandler),
+], debug=True)
