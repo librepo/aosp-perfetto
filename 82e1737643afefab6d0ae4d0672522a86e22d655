@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67b15dfe_8f517af0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:22:56Z",
+      "side": 1,
+      "message": "nit: s/server/service/? :)",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "82e1737643afefab6d0ae4d0672522a86e22d655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ada17e3e_fe38a349",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_abi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:22:56Z",
+      "side": 1,
+      "message": "explicit\n\n(I wonder if for readability this should be Chunk::CreateGarbageChunk(), or maybe we could have a singleton kGarbageChunk somewhere?)",
+      "range": {
+        "startLine": 344,
+        "startChar": 4,
+        "endLine": 344,
+        "endChar": 9
+      },
+      "revId": "82e1737643afefab6d0ae4d0672522a86e22d655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f3be06_68300ad6",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_abi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:22:56Z",
+      "side": 1,
+      "message": "nit: Comment doesn\u0027t match is_garbage_chunk()",
+      "range": {
+        "startLine": 373,
+        "startChar": 20,
+        "endLine": 373,
+        "endChar": 38
+      },
+      "revId": "82e1737643afefab6d0ae4d0672522a86e22d655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0204d3b_cfa844d2",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:22:56Z",
+      "side": 1,
+      "message": "optional bikeshed: use an enum class?",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 7
+      },
+      "revId": "82e1737643afefab6d0ae4d0672522a86e22d655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f23d4045_0a037ed5",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:22:56Z",
+      "side": 1,
+      "message": "Should we check that the service supports the new GarbageChunk IPC before dropping? Otherwise we don\u0027t have any way to log stats about data loss.",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 32
+      },
+      "revId": "82e1737643afefab6d0ae4d0672522a86e22d655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22900900_1380efbf",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:22:56Z",
+      "side": 1,
+      "message": "Could we point all writers to a shared garbage chunk? With this we\u0027re effectively buffering the extra data -- only to throw it away later :)",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "82e1737643afefab6d0ae4d0672522a86e22d655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b454849b_1dc0906f",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:22:56Z",
+      "side": 1,
+      "message": "typo: garbage",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 15
+      },
+      "revId": "82e1737643afefab6d0ae4d0672522a86e22d655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
