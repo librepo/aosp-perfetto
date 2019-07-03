@@ -41,7 +41,6 @@ trace.add_rss_stat(200, 4, swap_member, 100)
 
 trace.add_rss_stat(300, 3, anon_member, 3000)
 trace.add_rss_stat(300, 3, swap_member, 3000)
-trace.add_rss_stat(300, 4, anon_member, 50)
-trace.add_rss_stat(300, 4, swap_member, 100)
+trace.add_rss_stat(300, 4, anon_member, 151)
 
 print(trace.trace.SerializeToString())
