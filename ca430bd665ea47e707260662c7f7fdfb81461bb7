@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8011334_50520bb2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:08:40Z",
+      "side": 1,
+      "message": "For clarity, should we say before all batches of buffered chunks have been committed, or in the middle of committing the batches?",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "ca430bd665ea47e707260662c7f7fdfb81461bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec177b4d_579ce806",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:08:40Z",
+      "side": 1,
+      "message": "nit: s/possible/not an issue/ or something to that effect to make it clearer that the service handling chunks out of order isn\u0027t the *cause* of TraceWriter committing future chunks before earlier ones.",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "ca430bd665ea47e707260662c7f7fdfb81461bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9abc8f2c_a1af7ffb",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:08:40Z",
+      "side": 1,
+      "message": "Mentioned this offline: the logic here is pretty complicated -- maybe there\u0027s a way to separate out the batching and packet writing logic to make them more independent?",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "ca430bd665ea47e707260662c7f7fdfb81461bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0baf216_cb43b167",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:08:40Z",
+      "side": 1,
+      "message": "Is this assuming one chunk per page?",
+      "range": {
+        "startLine": 136,
+        "startChar": 15,
+        "endLine": 136,
+        "endChar": 31
+      },
+      "revId": "ca430bd665ea47e707260662c7f7fdfb81461bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2a67807_961798d1",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:08:40Z",
+      "side": 1,
+      "message": "nit: Maybe add a comment about the data lifetimes here, i.e., all the state is owned by the closure (except the arbiter?) so we don\u0027t need to worry about when the service calls us back.",
+      "range": {
+        "startLine": 217,
+        "startChar": 12,
+        "endLine": 217,
+        "endChar": 19
+      },
+      "revId": "ca430bd665ea47e707260662c7f7fdfb81461bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a9d140_06518eeb",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:08:40Z",
+      "side": 1,
+      "message": "Do we need to ensure this is at least 1?",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 23
+      },
+      "revId": "ca430bd665ea47e707260662c7f7fdfb81461bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9285b5b_ab5906a1",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T10:08:40Z",
+      "side": 1,
+      "message": "num_writers?",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 64
+      },
+      "revId": "ca430bd665ea47e707260662c7f7fdfb81461bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
