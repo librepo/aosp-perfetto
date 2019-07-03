@@ -18,7 +18,6 @@
 
 #include <stdint.h>
 
-#include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/slice_tracker.h"
 #include "src/trace_processor/trace_processor_context.h"
@@ -34,7 +33,12 @@ constexpr int64_t kPendingDuration = -1;
 
 SliceTracker::SliceTracker(TraceProcessorContext* context)
     : context_(context),
-      ref_scope_id_(context_->storage->InternString("ref_scope")) {}
+      ref_scope_id_(context_->storage->InternString("ref_scope")),
+      thread_timestamp_id_(context_->storage->InternString("tts")),
+      thread_duration_id_(context_->storage->InternString("tdur")),
+      thread_instruction_count_id_(context_->storage->InternString("ticount")),
+      thread_instruction_count_delta_id_(
+          context_->storage->InternString("tidelta")) {}
 
 SliceTracker::~SliceTracker() = default;
 
@@ -55,6 +59,7 @@ void SliceTracker::Begin(int64_t timestamp,
                          StringId cat,
                          StringId name,
                          StringId ref_scope,
+                         SliceCounters counters,
                          SetArgsCallback args_callback) {
   // At this stage all events should be globally timestamp ordered.
   if (timestamp < prev_timestamp_) {
@@ -65,7 +70,7 @@ void SliceTracker::Begin(int64_t timestamp,
 
   MaybeCloseStack(timestamp, &stacks_[{ref, ref_type, ref_scope}]);
   StartSlice(timestamp, kPendingDuration, ref, ref_type, cat, name, ref_scope,
-             args_callback);
+             counters, /*counter_deltas=*/{}, args_callback);
 }
 
 void SliceTracker::Scoped(int64_t timestamp,
@@ -75,6 +80,8 @@ void SliceTracker::Scoped(int64_t timestamp,
                           StringId name,
                           int64_t duration,
                           StringId ref_scope,
+                          SliceCounters counters,
+                          SliceCounterDeltas counter_deltas,
                           SetArgsCallback args_callback) {
   // At this stage all events should be globally timestamp ordered.
   if (timestamp < prev_timestamp_) {
@@ -85,8 +92,8 @@ void SliceTracker::Scoped(int64_t timestamp,
 
   PERFETTO_DCHECK(duration >= 0);
   MaybeCloseStack(timestamp, &stacks_[{ref, ref_type, ref_scope}]);
-  StartSlice(timestamp, duration, ref, ref_type, cat, name, ref_scope,
-             args_callback);
+  StartSlice(timestamp, duration, ref, ref_type, cat, name, ref_scope, counters,
+             counter_deltas, args_callback);
 }
 
 void SliceTracker::StartSlice(int64_t timestamp,
@@ -96,6 +103,8 @@ void SliceTracker::StartSlice(int64_t timestamp,
                               StringId cat,
                               StringId name,
                               StringId ref_scope,
+                              SliceCounters counters,
+                              SliceCounterDeltas counter_deltas,
                               SetArgsCallback args_callback) {
   auto* stack = &stacks_[{ref, ref_type, ref_scope}];
   auto* slices = context_->storage->mutable_nestable_slices();
@@ -106,24 +115,50 @@ void SliceTracker::StartSlice(int64_t timestamp,
     return;
   }
   int64_t parent_stack_id =
-      depth == 0 ? 0 : slices->stack_ids()[stack->back().first];
+      depth == 0 ? 0 : slices->stack_ids()[stack->back().row];
   uint32_t slice_idx = slices->AddSlice(timestamp, duration, ref, ref_type, cat,
                                         name, depth, 0, parent_stack_id);
-  stack->emplace_back(std::make_pair(slice_idx, ArgsTracker(context_)));
+  stack->emplace_back(
+      SlicesStackEntry{slice_idx, counters, ArgsTracker(context_)});
+
+  const auto row_id =
+      TraceStorage::CreateRowId(TableId::kNestableSlices, slice_idx);
 
   if (ref_scope) {
     // TODO(eseckler): Consider whether ref_scope should be a column in slices
     // instead. For now, store it as an arg to save space, since most events
     // won't have a ref_scope.
-    stack->back().second.AddArg(
-        TraceStorage::CreateRowId(TableId::kNestableSlices, slice_idx),
-        ref_scope_id_, ref_scope_id_, Variadic::String(ref_scope));
+    stack->back().args.AddArg(row_id, ref_scope_id_, ref_scope_id_,
+                              Variadic::String(ref_scope));
+  }
+
+  if (counters.thread_timestamp) {
+    stack->back().args.AddArg(row_id, thread_timestamp_id_,
+                              thread_timestamp_id_,
+                              Variadic::Integer(counters.thread_timestamp));
+  }
+
+  if (counters.thread_instruction_count) {
+    stack->back().args.AddArg(
+        row_id, thread_instruction_count_id_, thread_instruction_count_id_,
+        Variadic::Integer(counters.thread_instruction_count));
+  }
+
+  if (counter_deltas.thread_duration) {
+    stack->back().args.AddArg(
+        row_id, thread_duration_id_, thread_duration_id_,
+        Variadic::Integer(counter_deltas.thread_duration));
+  }
+
+  if (counter_deltas.thread_instruction_count_delta) {
+    stack->back().args.AddArg(
+        row_id, thread_instruction_count_delta_id_,
+        thread_instruction_count_delta_id_,
+        Variadic::Integer(counter_deltas.thread_instruction_count_delta));
   }
 
   if (args_callback) {
-    args_callback(
-        &stack->back().second,
-        TraceStorage::CreateRowId(TableId::kNestableSlices, slice_idx));
+    args_callback(&stack->back().args, row_id);
   }
 
   slices->set_stack_id(slice_idx, GetStackHash(*stack));
@@ -157,6 +192,7 @@ void SliceTracker::End(int64_t timestamp,
                        StringId cat,
                        StringId name,
                        StringId ref_scope,
+                       SliceCounters counters,
                        SetArgsCallback args_callback) {
   // At this stage all events should be globally timestamp ordered.
   if (timestamp < prev_timestamp_) {
@@ -173,7 +209,7 @@ void SliceTracker::End(int64_t timestamp,
     return;
 
   auto* slices = context_->storage->mutable_nestable_slices();
-  uint32_t slice_idx = stack.back().first;
+  uint32_t slice_idx = stack.back().row;
 
   // If we are trying to close mismatching slices (e.g., slices that began
   // before tracing started), bail out.
@@ -185,10 +221,27 @@ void SliceTracker::End(int64_t timestamp,
   PERFETTO_DCHECK(slices->durations()[slice_idx] == kPendingDuration);
   slices->set_duration(slice_idx, timestamp - slices->start_ns()[slice_idx]);
 
+  const auto row_id =
+      TraceStorage::CreateRowId(TableId::kNestableSlices, slice_idx);
+
+  if (counters.thread_timestamp && stack.back().counters.thread_timestamp) {
+    stack.back().args.AddArg(
+        row_id, thread_duration_id_, thread_duration_id_,
+        Variadic::Integer(counters.thread_timestamp -
+                          stack.back().counters.thread_timestamp));
+  }
+
+  if (counters.thread_instruction_count &&
+      stack.back().counters.thread_instruction_count) {
+    stack.back().args.AddArg(
+        row_id, thread_instruction_count_delta_id_,
+        thread_instruction_count_delta_id_,
+        Variadic::Integer(counters.thread_instruction_count -
+                          stack.back().counters.thread_instruction_count));
+  }
+
   if (args_callback) {
-    args_callback(
-        &stack.back().second,
-        TraceStorage::CreateRowId(TableId::kNestableSlices, slice_idx));
+    args_callback(&stack.back().args, row_id);
   }
 
   CompleteSlice(stack_key);
@@ -214,7 +267,7 @@ void SliceTracker::MaybeCloseStack(int64_t ts, SlicesStack* stack) {
   const auto& slices = context_->storage->nestable_slices();
   bool pending_dur_descendent = false;
   for (int i = static_cast<int>(stack->size()) - 1; i >= 0; i--) {
-    uint32_t slice_idx = (*stack)[static_cast<size_t>(i)].first;
+    uint32_t slice_idx = (*stack)[static_cast<size_t>(i)].row;
 
     int64_t start_ts = slices.start_ns()[slice_idx];
     int64_t dur = slices.durations()[slice_idx];
@@ -243,7 +296,7 @@ int64_t SliceTracker::GetStackHash(const SlicesStack& stack) {
   std::string s;
   s.reserve(stack.size() * sizeof(uint64_t) * 2);
   for (size_t i = 0; i < stack.size(); i++) {
-    uint32_t slice_idx = stack[i].first;
+    uint32_t slice_idx = stack[i].row;
     s.append(reinterpret_cast<const char*>(&slices.cats()[slice_idx]),
              sizeof(slices.cats()[slice_idx]));
     s.append(reinterpret_cast<const char*>(&slices.names()[slice_idx]),

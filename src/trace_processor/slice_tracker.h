@@ -19,17 +19,27 @@
 
 #include <stdint.h>
 
+#include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/trace_storage.h"
 
 namespace perfetto {
 namespace trace_processor {
 
-class ArgsTracker;
 class TraceProcessorContext;
 
 class SliceTracker {
  public:
   using SetArgsCallback = std::function<void(ArgsTracker*, RowId row_id)>;
+
+  struct SliceCounters {
+    int64_t thread_timestamp;
+    int64_t thread_instruction_count;
+  };
+
+  struct SliceCounterDeltas {
+    int64_t thread_duration;
+    int64_t thread_instruction_count_delta;
+  };
 
   explicit SliceTracker(TraceProcessorContext*);
   virtual ~SliceTracker();
@@ -47,6 +57,7 @@ class SliceTracker {
                      StringId cat,
                      StringId name,
                      StringId opt_ref_scope = {},
+                     SliceCounters counters = {},
                      SetArgsCallback args_callback = SetArgsCallback());
 
   // virtual for testing
@@ -57,6 +68,8 @@ class SliceTracker {
                       StringId name,
                       int64_t duration,
                       StringId opt_ref_scope = {},
+                      SliceCounters counters = {},
+                      SliceCounterDeltas counter_deltas = {},
                       SetArgsCallback args_callback = SetArgsCallback());
 
   void EndAndroid(int64_t timestamp, uint32_t ftrace_tid, uint32_t atrace_tgid);
@@ -68,12 +81,18 @@ class SliceTracker {
                    StringId opt_cat = {},
                    StringId opt_name = {},
                    StringId opt_ref_scope = {},
+                   SliceCounters counters = {},
                    SetArgsCallback args_callback = SetArgsCallback());
 
   void FlushPendingSlices();
 
  private:
-  using SlicesStack = std::vector<std::pair<uint32_t /* row */, ArgsTracker>>;
+  struct SlicesStackEntry {
+    uint32_t row;
+    SliceCounters counters;
+    ArgsTracker args;
+  };
+  using SlicesStack = std::vector<SlicesStackEntry>;
 
   struct StackMapKey {
     int64_t ref;
@@ -105,6 +124,8 @@ class SliceTracker {
                   StringId cat,
                   StringId name,
                   StringId ref_scope,
+                  SliceCounters counters,
+                  SliceCounterDeltas counter_deltas,
                   SetArgsCallback args_callback);
   void CompleteSlice(StackMapKey stack_key);
 
@@ -117,9 +138,25 @@ class SliceTracker {
 
   TraceProcessorContext* const context_;
   const StringId ref_scope_id_;
+  const StringId thread_timestamp_id_;
+  const StringId thread_duration_id_;
+  const StringId thread_instruction_count_id_;
+  const StringId thread_instruction_count_delta_id_;
   StackMap stacks_;
   std::unordered_map<uint32_t, uint32_t> ftrace_to_atrace_tgid_;
 };
+
+inline bool operator==(const SliceTracker::SliceCounters& l,
+                       const SliceTracker::SliceCounters& r) {
+  return l.thread_timestamp == r.thread_timestamp &&
+         l.thread_instruction_count == r.thread_instruction_count;
+}
+
+inline bool operator==(const SliceTracker::SliceCounterDeltas& l,
+                       const SliceTracker::SliceCounterDeltas& r) {
+  return l.thread_duration == r.thread_duration &&
+         l.thread_instruction_count_delta == r.thread_instruction_count_delta;
+}
 
 }  // namespace trace_processor
 }  // namespace perfetto

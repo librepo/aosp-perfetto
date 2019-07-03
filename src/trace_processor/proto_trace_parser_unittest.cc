@@ -135,31 +135,35 @@ class MockSliceTracker : public SliceTracker {
  public:
   MockSliceTracker(TraceProcessorContext* context) : SliceTracker(context) {}
 
-  MOCK_METHOD7(Begin,
+  MOCK_METHOD8(Begin,
                void(int64_t timestamp,
                     int64_t ref,
                     RefType ref_type,
                     StringId cat,
                     StringId name,
                     StringId ref_scope,
+                    SliceCounters counters,
                     SetArgsCallback args_callback));
-  MOCK_METHOD7(End,
+  MOCK_METHOD8(End,
                void(int64_t timestamp,
                     int64_t ref,
                     RefType ref_type,
                     StringId cat,
                     StringId name,
                     StringId ref_scope,
+                    SliceCounters counters,
                     SetArgsCallback args_callback));
-  MOCK_METHOD8(Scoped,
-               void(int64_t timestamp,
-                    int64_t ref,
-                    RefType ref_type,
-                    StringId cat,
-                    StringId name,
-                    int64_t duration,
-                    StringId ref_scope,
-                    SetArgsCallback args_callback));
+  MOCK_METHOD10(Scoped,
+                void(int64_t timestamp,
+                     int64_t ref,
+                     RefType ref_type,
+                     StringId cat,
+                     StringId name,
+                     int64_t duration,
+                     StringId ref_scope,
+                     SliceCounters counters,
+                     SliceCounterDeltas counter_deltas,
+                     SetArgsCallback args_callback));
 };
 
 class ProtoTraceParserTest : public ::testing::Test {
@@ -674,10 +678,13 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutInternedData) {
       .WillRepeatedly(Return(1));
 
   InSequence in_sequence;  // Below slices should be sorted by timestamp.
-  EXPECT_CALL(*slice_,
-              Scoped(1005000, 1, RefType::kRefUtid, 0, 0, 23000, 0, _));
-  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefUtid, 0, 0, 0, _));
-  EXPECT_CALL(*slice_, End(1020000, 1, RefType::kRefUtid, 0, 0, 0, _));
+  EXPECT_CALL(*slice_, Scoped(1005000, 1, RefType::kRefUtid, 0, 0, 23000, 0,
+                              SliceTracker::SliceCounters{2003000, 0},
+                              SliceTracker::SliceCounterDeltas{12000, 0}, _));
+  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefUtid, 0, 0, 0,
+                             SliceTracker::SliceCounters{2005000, 0}, _));
+  EXPECT_CALL(*slice_, End(1020000, 1, RefType::kRefUtid, 0, 0, 0,
+                           SliceTracker::SliceCounters{2010000, 0}, _));
 
   context_.sorter->ExtractEventsForced();
 }
@@ -790,20 +797,27 @@ TEST_F(ProtoTraceParserTest, TrackEventWithInternedData) {
       .WillOnce(Return(1));
   EXPECT_CALL(*storage_, InternString(base::StringView("ev2")))
       .WillOnce(Return(2));
-  EXPECT_CALL(*slice_,
-              Scoped(1005000, 1, RefType::kRefUtid, 1, 2, 23000, 0, _));
+  EXPECT_CALL(*slice_, Scoped(1005000, 1, RefType::kRefUtid, 1, 2, 23000, 0,
+                              SliceTracker::SliceCounters{2003000, 0},
+                              SliceTracker::SliceCounterDeltas{12000, 0}, _));
 
   EXPECT_CALL(*storage_, InternString(base::StringView("cat1")))
       .WillOnce(Return(3));
   EXPECT_CALL(*storage_, InternString(base::StringView("ev1")))
       .WillOnce(Return(4));
-  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefUtid, 3, 4, 0, _));
+  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefUtid, 3, 4, 0,
+                             SliceTracker::SliceCounters{2005000, 0}, _));
 
-  EXPECT_CALL(*slice_, End(1020000, 1, RefType::kRefUtid, 3, 4, 0, _));
+  EXPECT_CALL(*slice_, End(1020000, 1, RefType::kRefUtid, 3, 4, 0,
+                           SliceTracker::SliceCounters{2010000, 0}, _));
 
-  EXPECT_CALL(*slice_, Scoped(1040000, 1, RefType::kRefUtid, 3, 4, 0, 0, _));
+  EXPECT_CALL(*slice_, Scoped(1040000, 1, RefType::kRefUtid, 3, 4, 0, 0,
+                              SliceTracker::SliceCounters{2030000, 0},
+                              SliceTracker::SliceCounterDeltas{0, 0}, _));
 
-  EXPECT_CALL(*slice_, Scoped(1050000, 2, RefType::kRefUpid, 3, 4, 0, 0, _));
+  EXPECT_CALL(*slice_, Scoped(1050000, 2, RefType::kRefUpid, 3, 4, 0, 0,
+                              SliceTracker::SliceCounters{0, 0},
+                              SliceTracker::SliceCounterDeltas{0, 0}, _));
 
   context_.sorter->ExtractEventsForced();
 }
@@ -899,23 +913,25 @@ TEST_F(ProtoTraceParserTest, TrackEventAsyncEvents) {
       .WillOnce(Return(1));
   EXPECT_CALL(*storage_, InternString(base::StringView("ev1")))
       .WillOnce(Return(2));
-  EXPECT_CALL(*slice_,
-              Begin(1010000, 10, RefType::kRefGlobalAsyncTrack, 1, 2, 0, _));
+  EXPECT_CALL(*slice_, Begin(1010000, 10, RefType::kRefGlobalAsyncTrack, 1, 2,
+                             0, SliceTracker::SliceCounters{0, 0}, _));
 
   EXPECT_CALL(*storage_, InternString(base::StringView("cat2")))
       .WillOnce(Return(3));
   EXPECT_CALL(*storage_, InternString(base::StringView("ev2")))
       .WillOnce(Return(4));
   EXPECT_CALL(*slice_, Scoped(1015000, 10, RefType::kRefGlobalAsyncTrack, 3, 4,
-                              0, 0, _));
+                              0, 0, SliceTracker::SliceCounters{0, 0},
+                              SliceTracker::SliceCounterDeltas{0, 0}, _));
 
-  EXPECT_CALL(*slice_,
-              End(1020000, 10, RefType::kRefGlobalAsyncTrack, 1, 2, 0, _));
+  EXPECT_CALL(*slice_, End(1020000, 10, RefType::kRefGlobalAsyncTrack, 1, 2, 0,
+                           SliceTracker::SliceCounters{0, 0}, _));
 
   EXPECT_CALL(*storage_, InternString(base::StringView("scope1")))
       .WillOnce(Return(5));
   EXPECT_CALL(*slice_, Scoped(1030000, 15, RefType::kRefProcessAsyncTrack, 3, 4,
-                              0, 5, _));
+                              0, 5, SliceTracker::SliceCounters{0, 0},
+                              SliceTracker::SliceCounterDeltas{0, 0}, _));
 
   context_.sorter->ExtractEventsForced();
 }
@@ -949,7 +965,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutIncrementalStateReset) {
 
   Tokenize();
 
-  EXPECT_CALL(*slice_, Begin(_, _, _, _, _, _, _)).Times(0);
+  EXPECT_CALL(*slice_, Begin(_, _, _, _, _, _, _, _)).Times(0);
   context_.sorter->ExtractEventsForced();
 }
 
@@ -974,7 +990,7 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutThreadDescriptor) {
 
   Tokenize();
 
-  EXPECT_CALL(*slice_, Begin(_, _, _, _, _, _, _)).Times(0);
+  EXPECT_CALL(*slice_, Begin(_, _, _, _, _, _, _, _)).Times(0);
   context_.sorter->ExtractEventsForced();
 }
 
@@ -1070,8 +1086,8 @@ TEST_F(ProtoTraceParserTest, TrackEventWithDataLoss) {
       .WillRepeatedly(Return(1));
 
   InSequence in_sequence;  // Below slices should be sorted by timestamp.
-  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefUtid, 0, 0, 0, _));
-  EXPECT_CALL(*slice_, End(2010000, 1, RefType::kRefUtid, 0, 0, 0, _));
+  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefUtid, 0, 0, 0, _, _));
+  EXPECT_CALL(*slice_, End(2010000, 1, RefType::kRefUtid, 0, 0, 0, _, _));
 
   context_.sorter->ExtractEventsForced();
 }
@@ -1155,7 +1171,7 @@ TEST_F(ProtoTraceParserTest, TrackEventMultipleSequences) {
     packet->set_trusted_packet_sequence_id(2);
     auto* event = packet->set_track_event();
     event->set_timestamp_delta_us(10);   // absolute: 1015.
-    event->set_thread_time_delta_us(5);  // absolute: 3015.
+    event->set_thread_time_delta_us(5);  // absolute: 3010.
     event->add_category_iids(1);
     auto* legacy_event = event->set_legacy_event();
     legacy_event->set_name_iid(1);
@@ -1178,16 +1194,20 @@ TEST_F(ProtoTraceParserTest, TrackEventMultipleSequences) {
   EXPECT_CALL(*storage_, InternString(base::StringView("ev2")))
       .WillOnce(Return(2));
 
-  EXPECT_CALL(*slice_, Begin(1005000, 2, RefType::kRefUtid, 1, 2, 0, _));
+  EXPECT_CALL(*slice_, Begin(1005000, 2, RefType::kRefUtid, 1, 2, 0,
+                             SliceTracker::SliceCounters{3005000, 0}, _));
 
   EXPECT_CALL(*storage_, InternString(base::StringView("cat1")))
       .WillOnce(Return(1));
   EXPECT_CALL(*storage_, InternString(base::StringView("ev1")))
       .WillOnce(Return(3));
 
-  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefUtid, 1, 3, 0, _));
-  EXPECT_CALL(*slice_, End(1015000, 2, RefType::kRefUtid, 1, 2, 0, _));
-  EXPECT_CALL(*slice_, End(1020000, 1, RefType::kRefUtid, 1, 3, 0, _));
+  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefUtid, 1, 3, 0,
+                             SliceTracker::SliceCounters{2005000, 0}, _));
+  EXPECT_CALL(*slice_, End(1015000, 2, RefType::kRefUtid, 1, 2, 0,
+                           SliceTracker::SliceCounters{3010000, 0}, _));
+  EXPECT_CALL(*slice_, End(1020000, 1, RefType::kRefUtid, 1, 3, 0,
+                           SliceTracker::SliceCounters{2010000, 0}, _));
 
   context_.sorter->ExtractEventsForced();
 }
@@ -1323,8 +1343,8 @@ TEST_F(ProtoTraceParserTest, TrackEventWithDebugAnnotations) {
       .WillOnce(Return(1));
   EXPECT_CALL(*storage_, InternString(base::StringView("ev1")))
       .WillOnce(Return(2));
-  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefUtid, 1, 2, 0, _))
-      .WillOnce(testing::InvokeArgument<6>(&args, 1u));
+  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefUtid, 1, 2, 0, _, _))
+      .WillOnce(testing::InvokeArgument<7>(&args, 1u));
   EXPECT_CALL(*storage_, InternString(base::StringView("debug.an1")))
       .WillOnce(Return(3));
   EXPECT_CALL(args, AddArg(1u, 3, 3, Variadic::UnsignedInteger(10u)));
@@ -1357,8 +1377,8 @@ TEST_F(ProtoTraceParserTest, TrackEventWithDebugAnnotations) {
       .WillOnce(Return(10));
   EXPECT_CALL(args, AddArg(1u, 6, 10, Variadic::Integer(23)));
 
-  EXPECT_CALL(*slice_, End(1020000, 1, RefType::kRefUtid, 1, 2, 0, _))
-      .WillOnce(testing::InvokeArgument<6>(&args, 1u));
+  EXPECT_CALL(*slice_, End(1020000, 1, RefType::kRefUtid, 1, 2, 0, _, _))
+      .WillOnce(testing::InvokeArgument<7>(&args, 1u));
 
   EXPECT_CALL(*storage_, InternString(base::StringView("debug.an3")))
       .WillOnce(Return(11));
@@ -1438,8 +1458,8 @@ TEST_F(ProtoTraceParserTest, TrackEventWithTaskExecution) {
       .WillOnce(Return(1));
   EXPECT_CALL(*storage_, InternString(base::StringView("ev1")))
       .WillOnce(Return(2));
-  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefUtid, 1, 2, 0, _))
-      .WillOnce(testing::InvokeArgument<6>(&args, 1u));
+  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefUtid, 1, 2, 0, _, _))
+      .WillOnce(testing::InvokeArgument<7>(&args, 1u));
   EXPECT_CALL(*storage_, InternString(base::StringView("file1")))
       .WillOnce(Return(3));
   EXPECT_CALL(*storage_, InternString(base::StringView("func1")))

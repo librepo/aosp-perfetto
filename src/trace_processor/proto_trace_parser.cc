@@ -1451,7 +1451,7 @@ void ProtoTraceParser::ParseSystemInfo(ConstBytes blob) {
 
 void ProtoTraceParser::ParseTrackEvent(
     int64_t ts,
-    int64_t /*tts*/,
+    int64_t tts,
     ProtoIncrementalState::PacketSequenceState* sequence_state,
     ConstBytes blob) {
   protos::pbzero::TrackEvent::Decoder event(blob.data, blob.size);
@@ -1598,44 +1598,51 @@ void ProtoTraceParser::ParseTrackEvent(
   switch (static_cast<char>(phase)) {
     case 'B': {  // TRACE_EVENT_PHASE_BEGIN.
       slice_tracker->Begin(ts, utid, RefType::kRefUtid, category_id, name_id,
-                           /*ref_scope=*/0, args_callback);
+                           /*ref_scope=*/0, {tts, /*ticount=*/0},
+                           args_callback);
       break;
     }
     case 'E': {  // TRACE_EVENT_PHASE_END.
       slice_tracker->End(ts, utid, RefType::kRefUtid, category_id, name_id,
-                         /*ref_scope=*/0, args_callback);
+                         /*ref_scope=*/0, {tts, /*ticount=*/0}, args_callback);
       break;
     }
     case 'X': {  // TRACE_EVENT_PHASE_COMPLETE.
       auto duration_ns = legacy_event.duration_us() * 1000;
+      auto thread_duration_ns = legacy_event.thread_duration_us() * 1000;
       if (duration_ns < 0)
         return;
       slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id, name_id,
-                            duration_ns, /*ref_scope=*/0, args_callback);
+                            duration_ns, /*ref_scope=*/0, {tts, /*ticount=*/0},
+                            {thread_duration_ns, /*tidelta=*/0}, args_callback);
       break;
     }
     case 'i':
     case 'I': {  // TRACE_EVENT_PHASE_INSTANT.
       // Handle instant events as slices with zero duration, so that they end
       // up nested underneath their parent slices.
-      int64_t duration_ns = 0;
+      const int64_t duration_ns = 0;
 
       switch (legacy_event.instant_event_scope()) {
         case LegacyEvent::SCOPE_UNSPECIFIED:
         case LegacyEvent::SCOPE_THREAD:
           slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id,
-                                name_id, duration_ns, /*ref_scope=*/0,
-                                args_callback);
+                                name_id, duration_ns,
+                                /*ref_scope=*/0, {tts, /*ticount=*/0},
+                                {duration_ns, /*tidelta=*/0}, args_callback);
           break;
         case LegacyEvent::SCOPE_GLOBAL:
           slice_tracker->Scoped(ts, /*ref=*/0, RefType::kRefNoRef, category_id,
                                 name_id, duration_ns, /*ref_scope=*/0,
-                                args_callback);
+                                {tts, /*ticount=*/0},
+                                {duration_ns, /*tidelta=*/0}, args_callback);
           break;
         case LegacyEvent::SCOPE_PROCESS:
           slice_tracker->Scoped(ts, procs->GetOrCreateProcess(pid),
                                 RefType::kRefUpid, category_id, name_id,
-                                duration_ns, /*ref_scope=*/0, args_callback);
+                                duration_ns, /*ref_scope=*/0,
+                                {tts, /*ticount=*/0},
+                                {duration_ns, /*tidelta=*/0}, args_callback);
           break;
         default:
           PERFETTO_FATAL("Unknown instant event scope: %u",
@@ -1646,12 +1653,12 @@ void ProtoTraceParser::ParseTrackEvent(
     }
     case 'b': {  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_BEGIN
       slice_tracker->Begin(ts, id, async_ref_type, category_id, name_id,
-                           scope_id, args_callback);
+                           scope_id, {/*tts=*/0, /*ticount=*/0}, args_callback);
       break;
     }
     case 'e': {  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_END
       slice_tracker->End(ts, id, async_ref_type, category_id, name_id, scope_id,
-                         args_callback);
+                         {/*tts=*/0, /*ticount=*/0}, args_callback);
       break;
     }
     case 'n': {  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_INSTANT
@@ -1659,7 +1666,8 @@ void ProtoTraceParser::ParseTrackEvent(
       // nested underneath their parent slices.
       int64_t duration_ns = 0;
       slice_tracker->Scoped(ts, id, async_ref_type, category_id, name_id,
-                            duration_ns, scope_id, args_callback);
+                            duration_ns, scope_id, {/*tts=*/0, /*ticount=*/0},
+                            {/*tdur=*/0, /*tidelta=*/0}, args_callback);
       break;
     }
     case 'M': {  // TRACE_EVENT_PHASE_METADATA (process and thread names).

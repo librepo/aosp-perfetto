@@ -78,12 +78,14 @@ TEST(SliceTrackerTest, OneSliceWithArgs) {
   SliceTracker tracker(&context);
 
   tracker.Begin(2 /*ts*/, 42 /*ref*/, RefType::kRefUtid, 0 /*cat*/, 1 /*name*/,
-                0 /*ref_scope*/, [](ArgsTracker* args_tracker, RowId row) {
+                0 /*ref_scope*/, {} /*counters*/,
+                [](ArgsTracker* args_tracker, RowId row) {
                   args_tracker->AddArg(row, /*flat_key=*/1, /*key=*/2,
                                        /*value=*/Variadic::Integer(10));
                 });
   tracker.End(10 /*ts*/, 42 /*ref*/, RefType::kRefUtid, 0 /*cat*/, 1 /*name*/,
-              0 /*ref_scope*/, [](ArgsTracker* args_tracker, RowId row) {
+              0 /*ref_scope*/, {} /*counters*/,
+              [](ArgsTracker* args_tracker, RowId row) {
                 args_tracker->AddArg(row, /*flat_key=*/3, /*key=*/4,
                                      /*value=*/Variadic::Integer(20));
               });
@@ -108,6 +110,46 @@ TEST(SliceTrackerTest, OneSliceWithArgs) {
   EXPECT_EQ(args.flat_keys()[1], 3u);
   EXPECT_EQ(args.keys()[1], 4u);
   EXPECT_EQ(args.arg_values()[1], Variadic::Integer(20));
+}
+
+TEST(SliceTrackerTest, OneSliceWithCounters) {
+  TraceProcessorContext context;
+  context.storage.reset(new TraceStorage());
+  SliceTracker tracker(&context);
+
+  tracker.Begin(2 /*ts*/, 42 /*ref*/, RefType::kRefUtid, 0 /*cat*/, 1 /*name*/,
+                0 /*ref_scope*/, {10, 20} /*counters*/);
+  tracker.End(10 /*ts*/, 42 /*ref*/, RefType::kRefUtid, 0 /*cat*/, 1 /*name*/,
+              0 /*ref_scope*/, {15, 50} /*counters*/);
+
+  auto slices = context.storage->nestable_slices();
+  EXPECT_EQ(slices.slice_count(), 1u);
+  EXPECT_EQ(slices.start_ns()[0], 2);
+  EXPECT_EQ(slices.durations()[0], 8);
+  EXPECT_EQ(slices.cats()[0], 0u);
+  EXPECT_EQ(slices.names()[0], 1u);
+  EXPECT_EQ(slices.refs()[0], 42);
+  EXPECT_EQ(slices.types()[0], kRefUtid);
+  EXPECT_EQ(slices.depths()[0], 0);
+  auto set_id = slices.arg_set_ids()[0];
+
+  auto args = context.storage->args();
+  EXPECT_EQ(args.set_ids()[0], set_id);
+  EXPECT_EQ(args.flat_keys()[0], context.storage->InternString("tts"));
+  EXPECT_EQ(args.keys()[0], context.storage->InternString("tts"));
+  EXPECT_EQ(args.arg_values()[0], Variadic::Integer(10));
+  EXPECT_EQ(args.set_ids()[1], set_id);
+  EXPECT_EQ(args.flat_keys()[1], context.storage->InternString("ticount"));
+  EXPECT_EQ(args.keys()[1], context.storage->InternString("ticount"));
+  EXPECT_EQ(args.arg_values()[1], Variadic::Integer(20));
+  EXPECT_EQ(args.set_ids()[2], set_id);
+  EXPECT_EQ(args.flat_keys()[2], context.storage->InternString("tdur"));
+  EXPECT_EQ(args.keys()[2], context.storage->InternString("tdur"));
+  EXPECT_EQ(args.arg_values()[2], Variadic::Integer(5));
+  EXPECT_EQ(args.set_ids()[3], set_id);
+  EXPECT_EQ(args.flat_keys()[3], context.storage->InternString("tidelta"));
+  EXPECT_EQ(args.keys()[3], context.storage->InternString("tidelta"));
+  EXPECT_EQ(args.arg_values()[3], Variadic::Integer(30));
 }
 
 TEST(SliceTrackerTest, TwoSliceDetailed) {
