@@ -1,0 +1,8 @@
+Verified+1: kokoro <noreply+kokoro@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Sami Kyostila <skyostil@google.com>
+Submitted-by: Peter Marshall <petermarshall@google.com>
+Submitted-at: Wed, 03 Jul 2019 10:26:59 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1008617
+Project: platform/external/perfetto
+Branch: refs/heads/master
