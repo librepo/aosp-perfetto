@@ -169,6 +169,9 @@ export class NotesPanel extends Panel {
           globals.frontendLocalState.setVidTimestamp(note.timestamp);
         }
         globals.dispatch(Actions.selectNote({id: note.id}));
+        if (note.isMovie) {
+          globals.frontendLocalState.setVidTimestamp(note.timestamp);
+        }
         return;
       }
     }
