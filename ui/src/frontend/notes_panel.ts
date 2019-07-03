@@ -166,10 +166,15 @@ export class NotesPanel extends Panel {
       const noteX = timeScale.timeToPx(note.timestamp);
       if (noteX <= x && x < noteX + width) {
         globals.dispatch(Actions.selectNote({id: note.id}));
+        if (note.isMovie) {
+          globals.frontendLocalState.setVidTimestamp(note.timestamp);
+        }
         return;
       }
     }
-    // 40 different random hues 9 degrees apart.
+    if (isMovie) {
+      globals.frontendLocalState.setVidTimestamp(timestamp);
+    }
     const color = randomColor();
     globals.dispatch(Actions.addNote({timestamp, color, isMovie}));
   }
