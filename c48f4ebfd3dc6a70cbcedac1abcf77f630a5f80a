@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c28a10ef_68d0796b",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-03T11:24:23Z",
+      "side": 1,
+      "message": "should\u0027t this be non-const and non-private?\n\nI am wondering if the compiler can do some const propagation by observing that:\n1. this is a private field, so an the override constructor won\u0027t be able to change it\n2. This is const, so nothing else can change it\n\nso that later when you do args.dcheck_is_on_ \u003d\u003d PERFETTO_DCHECK_IS_ON() the compiler would short-circuit it at compile time.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "c48f4ebfd3dc6a70cbcedac1abcf77f630a5f80a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
