@@ -200,14 +200,13 @@ void StaticAssertSingleBytePreamble() {
 // to the next unconsumed byte (so start < retval <= end) or |start| if the
 // VarInt could not be fully parsed because there was not enough space in the
 // buffer.
-inline const uint8_t* ParseVarInt(const uint8_t* start,
-                                  const uint8_t* end,
-                                  uint64_t* value) {
-  const uint8_t* pos = start;
+template <typename T>
+inline T ParseVarInt(const T start, const T end, uint64_t* value) {
+  T pos = start;
   uint64_t shift = 0;
   *value = 0;
   do {
-    if (PERFETTO_UNLIKELY(pos >= end)) {
+    if (PERFETTO_UNLIKELY(pos == end)) {
       *value = 0;
       return start;
     }

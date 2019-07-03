@@ -25,6 +25,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/traced/sys_stats_counters.h"
+#include "perfetto/protozero/proto_utils.h"
 #include "perfetto/trace/ftrace/ftrace_stats.pb.h"
 
 #include "perfetto/trace/trace.pb.h"
@@ -32,6 +33,10 @@
 
 namespace perfetto {
 namespace trace_to_text {
+namespace {
+using ::protozero::proto_utils::MakeTagLengthDelimited;
+using ::protozero::proto_utils::ParseVarInt;
+}  // namespace
 
 void ForEachPacketBlobInTrace(
     std::istream* input,
@@ -54,20 +59,17 @@ void ForEachPacketBlobInTrace(
     if (!input->good())
       break;
     bytes_processed++;
-    PERFETTO_DCHECK(preamble == 0x0a);  // Field ID:1, type:length delimited.
+    PERFETTO_DCHECK(preamble == MakeTagLengthDelimited(1));
 
     // ... a varint stating its size ...
-    uint32_t field_size = 0;
-    uint32_t shift = 0;
-    for (;;) {
-      char c = 0;
-      input->get(c);
-      field_size |= static_cast<uint32_t>(c & 0x7f) << shift;
-      shift += 7;
-      bytes_processed++;
-      if (!(c & 0x80))
-        break;
-    }
+    uint64_t field_size;
+    constexpr auto end = std::istream_iterator<char>();
+    if (ParseVarInt(std::istream_iterator<char>(*input), end, &field_size) ==
+        end)
+      break;
+    // istream_iterator consumes the char just beyond what was parsed, put
+    // that back.
+    input->unget();
 
     // ... and the actual TracePacket itself.
     std::unique_ptr<char[]> buf(new char[field_size]);
