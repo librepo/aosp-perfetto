@@ -16,10 +16,22 @@
 
 DROP VIEW IF EXISTS {{table_name}}_span;
 
+CREATE TABLE IF NOT EXISTS counters_max_ts AS
+SELECT
+  ref AS upid,
+  MAX(ts) AS max_ts
+FROM counters
+WHERE ref_type = 'upid'
+GROUP BY 1;
+
+CREATE UNIQUE INDEX IF NOT EXISTS counters_max_ts_idx
+ON counters_max_ts(upid);
+
 CREATE VIEW {{table_name}}_span AS
 SELECT
   ts,
-  LEAD(ts, 1, ts + 1) OVER(PARTITION BY counter_id ORDER BY ts) - ts AS dur,
+  LEAD(ts, 1, (SELECT max_ts + 1 FROM counters_max_ts AS cmt WHERE cmt.upid = ref) + 1)
+    OVER(PARTITION BY counter_id ORDER BY ts) - ts AS dur,
   ref AS upid,
   value AS {{table_name}}_val
 FROM counters
