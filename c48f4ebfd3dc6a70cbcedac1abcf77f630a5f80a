@@ -22,6 +22,30 @@
       "revId": "c48f4ebfd3dc6a70cbcedac1abcf77f630a5f80a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2db0970_805c400f",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-03T13:31:00Z",
+      "side": 1,
+      "message": "Good point -- I\u0027m not completely sure what the compiler can or cannot assume here, but let\u0027s be on the safe side.",
+      "parentUuid": "c28a10ef_68d0796b",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "c48f4ebfd3dc6a70cbcedac1abcf77f630a5f80a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
