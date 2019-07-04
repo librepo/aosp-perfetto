@@ -96,6 +96,29 @@
     },
     {
       "key": {
+        "uuid": "b3f827f0_2200574d",
+        "filename": "include/perfetto/ext/tracing/core/startup_trace_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-04T18:51:01Z",
+      "side": 1,
+      "message": "out of curiosity how come you need a uptr of a vector? Isn\u0027t that moveable?",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 41
+      },
+      "revId": "ca430bd665ea47e707260662c7f7fdfb81461bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9abc8f2c_a1af7ffb",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 2
@@ -187,6 +210,30 @@
       "revId": "ca430bd665ea47e707260662c7f7fdfb81461bb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "335b2a72_ac1cd9c6",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-04T18:51:01Z",
+      "side": 1,
+      "message": "yeah I think in the worst possible case the upper-bound is what Eric wrote here",
+      "parentUuid": "e0baf216_cb43b167",
+      "range": {
+        "startLine": 136,
+        "startChar": 15,
+        "endLine": 136,
+        "endChar": 31
+      },
+      "revId": "ca430bd665ea47e707260662c7f7fdfb81461bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {

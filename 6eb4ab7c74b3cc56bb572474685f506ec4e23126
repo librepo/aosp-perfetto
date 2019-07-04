@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c829f3b1_83edc809",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-04T18:51:01Z",
+      "side": 1,
+      "message": "what happens if that\u0027s not the case? Doees it work less optimally (under-estimating the payload budget) or breaks? If it breaks it\u0027s fine but maybe add a CHECK so it breaks explicitly?",
+      "range": {
+        "startLine": 144,
+        "startChar": 27,
+        "endLine": 145,
+        "endChar": 16
+      },
+      "revId": "6eb4ab7c74b3cc56bb572474685f506ec4e23126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4718f811_3ac94503",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-04T18:51:01Z",
+      "side": 1,
+      "message": "I usually wrap them in shared_ptr, which is copiable so if for any reason the task runner goes away they don\u0027t leak. Not sure it\u0027s a huge deal here given that this is about startup. Up to you, more pointing out for future.",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 48
+      },
+      "revId": "6eb4ab7c74b3cc56bb572474685f506ec4e23126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d24bb5f6_f2666bcf",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-04T18:51:01Z",
+      "side": 1,
+      "message": "do you need this term (kPacketHeaderSize)? In line 199 you addeed kPacketHeaderSize to cur_payload_size, so shoudln\u0027t this be just cur_payload_size \u003e max_payload_size_  ?",
+      "range": {
+        "startLine": 207,
+        "startChar": 34,
+        "endLine": 207,
+        "endChar": 70
+      },
+      "revId": "6eb4ab7c74b3cc56bb572474685f506ec4e23126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "decf0687_b5c22036",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-04T18:51:01Z",
+      "side": 1,
+      "message": "\u003d 0 ?",
+      "range": {
+        "startLine": 320,
+        "startChar": 33,
+        "endLine": 320,
+        "endChar": 34
+      },
+      "revId": "6eb4ab7c74b3cc56bb572474685f506ec4e23126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81d1f056_bced3383",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-04T18:51:01Z",
+      "side": 1,
+      "message": "out of curiosity, why the floating point math here?",
+      "range": {
+        "startLine": 117,
+        "startChar": 9,
+        "endLine": 117,
+        "endChar": 65
+      },
+      "revId": "6eb4ab7c74b3cc56bb572474685f506ec4e23126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
