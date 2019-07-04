@@ -288,6 +288,18 @@ size_t SharedMemoryABI::ReleaseChunk(Chunk chunk,
 
 SharedMemoryABI::Chunk::Chunk() = default;
 
+SharedMemoryABI::Chunk SharedMemoryABI::Chunk::CreateGarbageChunk(
+    uint16_t size) {
+  return Chunk(new uint8_t[size], size, kGarbageChunkIndex);
+}
+
+SharedMemoryABI::Chunk::~Chunk() {
+  if (is_garbage_chunk()) {
+    PERFETTO_DCHECK(is_valid());
+    delete[] begin_;
+  }
+}
+
 SharedMemoryABI::Chunk::Chunk(uint8_t* begin, uint16_t size, uint8_t chunk_idx)
     : begin_(begin), size_(size), chunk_idx_(chunk_idx) {
   PERFETTO_CHECK(reinterpret_cast<uintptr_t>(begin) % kChunkAlignment == 0);
@@ -311,6 +323,7 @@ SharedMemoryABI::Chunk& SharedMemoryABI::Chunk::operator=(Chunk&& o) {
 std::pair<size_t, size_t> SharedMemoryABI::GetPageAndChunkIndex(
     const Chunk& chunk) {
   PERFETTO_DCHECK(chunk.is_valid());
+  PERFETTO_DCHECK(!chunk.is_garbage_chunk());
   PERFETTO_DCHECK(chunk.begin() >= start_);
   PERFETTO_DCHECK(chunk.end() <= start_ + size_);
 

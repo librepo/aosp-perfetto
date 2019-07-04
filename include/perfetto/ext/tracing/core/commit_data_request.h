@@ -43,6 +43,7 @@ class CommitDataRequest;
 class CommitDataRequest_ChunksToMove;
 class CommitDataRequest_ChunkToPatch;
 class CommitDataRequest_ChunkToPatch_Patch;
+class CommitDataRequest_GarbageChunk;
 }  // namespace protos
 }  // namespace perfetto
 
@@ -178,6 +179,44 @@ class PERFETTO_EXPORT CommitDataRequest {
     std::string unknown_fields_;
   };
 
+  class PERFETTO_EXPORT GarbageChunk {
+   public:
+    GarbageChunk();
+    ~GarbageChunk();
+    GarbageChunk(GarbageChunk&&) noexcept;
+    GarbageChunk& operator=(GarbageChunk&&);
+    GarbageChunk(const GarbageChunk&);
+    GarbageChunk& operator=(const GarbageChunk&);
+    bool operator==(const GarbageChunk&) const;
+    bool operator!=(const GarbageChunk& other) const {
+      return !(*this == other);
+    }
+
+    // Raw proto decoding.
+    void ParseRawProto(const std::string&);
+    // Conversion methods from/to the corresponding protobuf types.
+    void FromProto(const perfetto::protos::CommitDataRequest_GarbageChunk&);
+    void ToProto(perfetto::protos::CommitDataRequest_GarbageChunk*) const;
+
+    uint32_t writer_id() const { return writer_id_; }
+    void set_writer_id(uint32_t value) { writer_id_ = value; }
+
+    uint32_t chunk_id() const { return chunk_id_; }
+    void set_chunk_id(uint32_t value) { chunk_id_ = value; }
+
+    uint32_t target_buffer() const { return target_buffer_; }
+    void set_target_buffer(uint32_t value) { target_buffer_ = value; }
+
+   private:
+    uint32_t writer_id_{};
+    uint32_t chunk_id_{};
+    uint32_t target_buffer_{};
+
+    // Allows to preserve unknown protobuf fields for compatibility
+    // with future versions of .proto files.
+    std::string unknown_fields_;
+  };
+
   CommitDataRequest();
   ~CommitDataRequest();
   CommitDataRequest(CommitDataRequest&&) noexcept;
@@ -225,12 +264,28 @@ class PERFETTO_EXPORT CommitDataRequest {
     return &chunks_to_patch_.back();
   }
 
+  int garbage_chunks_size() const {
+    return static_cast<int>(garbage_chunks_.size());
+  }
+  const std::vector<GarbageChunk>& garbage_chunks() const {
+    return garbage_chunks_;
+  }
+  std::vector<GarbageChunk>* mutable_garbage_chunks() {
+    return &garbage_chunks_;
+  }
+  void clear_garbage_chunks() { garbage_chunks_.clear(); }
+  GarbageChunk* add_garbage_chunks() {
+    garbage_chunks_.emplace_back();
+    return &garbage_chunks_.back();
+  }
+
   uint64_t flush_request_id() const { return flush_request_id_; }
   void set_flush_request_id(uint64_t value) { flush_request_id_ = value; }
 
  private:
   std::vector<ChunksToMove> chunks_to_move_;
   std::vector<ChunkToPatch> chunks_to_patch_;
+  std::vector<GarbageChunk> garbage_chunks_;
   uint64_t flush_request_id_{};
 
   // Allows to preserve unknown protobuf fields for compatibility

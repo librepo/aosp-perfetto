@@ -19,6 +19,7 @@ option optimize_for = LITE_RUNTIME;
 
 package perfetto.protos;
 
+// Next id: 5.
 message CommitDataRequest {
   // When |chunks_to_move| is present, the producer is requesting the service to
   // move the given chunks form the share memory buffer into the central
@@ -70,6 +71,22 @@ message CommitDataRequest {
     optional bool has_more_patches = 5;
   }
   repeated ChunkToPatch chunks_to_patch = 2;
+
+  // Informs the service that the producer wrote some data in a writer's
+  // sequence to a garbage chunk (due to SMB exhaustion), effectively discarding
+  // the trace data. The service will mark this data missing in the writer's
+  // target buffer and record statistics about the number of garbage chunks.
+  message GarbageChunk {
+    // {WriterID, ChunkID} uniquely identify a chunk for the current producer.
+    optional uint32 writer_id = 1;
+    optional uint32 chunk_id = 2;
+
+    // The target buffer the chunk would have been copied into. The service will
+    // check that the producer is allowed to write into that buffer before
+    // marking the chunk missing.
+    optional uint32 target_buffer = 3;
+  }
+  repeated GarbageChunk garbage_chunks = 4;
 
   // Optional. If this commit is made in response to a Flush(id) request coming
   // from the service, copy back the id of the request so the service can tell

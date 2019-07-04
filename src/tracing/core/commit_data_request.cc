@@ -44,6 +44,7 @@ CommitDataRequest& CommitDataRequest::operator=(CommitDataRequest&&) = default;
 bool CommitDataRequest::operator==(const CommitDataRequest& other) const {
   return (chunks_to_move_ == other.chunks_to_move_) &&
          (chunks_to_patch_ == other.chunks_to_patch_) &&
+         (garbage_chunks_ == other.garbage_chunks_) &&
          (flush_request_id_ == other.flush_request_id_);
 }
 #pragma GCC diagnostic pop
@@ -68,6 +69,12 @@ void CommitDataRequest::FromProto(
     chunks_to_patch_.back().FromProto(field);
   }
 
+  garbage_chunks_.clear();
+  for (const auto& field : proto.garbage_chunks()) {
+    garbage_chunks_.emplace_back();
+    garbage_chunks_.back().FromProto(field);
+  }
+
   static_assert(sizeof(flush_request_id_) == sizeof(proto.flush_request_id()),
                 "size mismatch");
   flush_request_id_ =
@@ -86,6 +93,11 @@ void CommitDataRequest::ToProto(
 
   for (const auto& it : chunks_to_patch_) {
     auto* entry = proto->add_chunks_to_patch();
+    it.ToProto(entry);
+  }
+
+  for (const auto& it : garbage_chunks_) {
+    auto* entry = proto->add_garbage_chunks();
     it.ToProto(entry);
   }
 
@@ -281,6 +293,66 @@ void CommitDataRequest::ChunkToPatch::Patch::ToProto(
 
   static_assert(sizeof(data_) == sizeof(proto->data()), "size mismatch");
   proto->set_data(static_cast<decltype(proto->data())>(data_));
+  *(proto->mutable_unknown_fields()) = unknown_fields_;
+}
+
+CommitDataRequest::GarbageChunk::GarbageChunk() = default;
+CommitDataRequest::GarbageChunk::~GarbageChunk() = default;
+CommitDataRequest::GarbageChunk::GarbageChunk(
+    const CommitDataRequest::GarbageChunk&) = default;
+CommitDataRequest::GarbageChunk& CommitDataRequest::GarbageChunk::operator=(
+    const CommitDataRequest::GarbageChunk&) = default;
+CommitDataRequest::GarbageChunk::GarbageChunk(
+    CommitDataRequest::GarbageChunk&&) noexcept = default;
+CommitDataRequest::GarbageChunk& CommitDataRequest::GarbageChunk::operator=(
+    CommitDataRequest::GarbageChunk&&) = default;
+
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wfloat-equal"
+bool CommitDataRequest::GarbageChunk::operator==(
+    const CommitDataRequest::GarbageChunk& other) const {
+  return (writer_id_ == other.writer_id_) && (chunk_id_ == other.chunk_id_) &&
+         (target_buffer_ == other.target_buffer_);
+}
+#pragma GCC diagnostic pop
+
+void CommitDataRequest::GarbageChunk::ParseRawProto(const std::string& raw) {
+  perfetto::protos::CommitDataRequest_GarbageChunk proto;
+  proto.ParseFromString(raw);
+  FromProto(proto);
+}
+
+void CommitDataRequest::GarbageChunk::FromProto(
+    const perfetto::protos::CommitDataRequest_GarbageChunk& proto) {
+  static_assert(sizeof(writer_id_) == sizeof(proto.writer_id()),
+                "size mismatch");
+  writer_id_ = static_cast<decltype(writer_id_)>(proto.writer_id());
+
+  static_assert(sizeof(chunk_id_) == sizeof(proto.chunk_id()), "size mismatch");
+  chunk_id_ = static_cast<decltype(chunk_id_)>(proto.chunk_id());
+
+  static_assert(sizeof(target_buffer_) == sizeof(proto.target_buffer()),
+                "size mismatch");
+  target_buffer_ = static_cast<decltype(target_buffer_)>(proto.target_buffer());
+  unknown_fields_ = proto.unknown_fields();
+}
+
+void CommitDataRequest::GarbageChunk::ToProto(
+    perfetto::protos::CommitDataRequest_GarbageChunk* proto) const {
+  proto->Clear();
+
+  static_assert(sizeof(writer_id_) == sizeof(proto->writer_id()),
+                "size mismatch");
+  proto->set_writer_id(static_cast<decltype(proto->writer_id())>(writer_id_));
+
+  static_assert(sizeof(chunk_id_) == sizeof(proto->chunk_id()),
+                "size mismatch");
+  proto->set_chunk_id(static_cast<decltype(proto->chunk_id())>(chunk_id_));
+
+  static_assert(sizeof(target_buffer_) == sizeof(proto->target_buffer()),
+                "size mismatch");
+  proto->set_target_buffer(
+      static_cast<decltype(proto->target_buffer())>(target_buffer_));
   *(proto->mutable_unknown_fields()) = unknown_fields_;
 }
 
