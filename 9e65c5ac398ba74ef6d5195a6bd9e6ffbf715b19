@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "65926416_c80ed4e1",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-04T17:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "185dd050_52df5210",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 5
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01ce465f_5c8fc35c",
         "filename": "tools/trace_to_text/symbolize_profile.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "864eadd0_3e7cc4b6",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-04T17:07:48Z",
+      "side": 1,
+      "message": "No.",
+      "parentUuid": "01ce465f_5c8fc35c",
+      "range": {
+        "startLine": 81,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3233e4ab_a336ac04",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-04T17:07:48Z",
+      "side": 1,
+      "message": "Failing gracefully for corrupted ELF now, see below.",
+      "parentUuid": "15dc5fd1_7f18d275",
+      "range": {
+        "startLine": 133,
+        "startChar": 78,
+        "endLine": 135,
+        "endChar": 78
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "570ae5ac_a6c1ff08",
         "filename": "tools/trace_to_text/symbolize_profile.cc",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bcf3e8d_7492db4b",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-04T17:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "570ae5ac_a6c1ff08",
+      "range": {
+        "startLine": 139,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 69
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "55443957_b377dc77",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-04T17:07:48Z",
+      "side": 1,
+      "message": "No, this just means it\u0027s not the record we are looking for.",
+      "parentUuid": "8ee80fd3_0f426118",
+      "range": {
+        "startLine": 152,
+        "startChar": 67,
+        "endLine": 153,
+        "endChar": 42
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b220396f_6d2e4904",
         "filename": "tools/trace_to_text/symbolize_profile.cc",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b28a78ea_7f3356b0",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-04T17:07:48Z",
+      "side": 1,
+      "message": "This is on purpose, so we put it in the cache in the assignment below.\n\nRenamed to cache_entry to be more explicit.",
+      "parentUuid": "b220396f_6d2e4904",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 42
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "6f3f8a79_b6a41861",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-04T17:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aa14517_8cb5fed7",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 80
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b2e56e9_09e577b3",
         "filename": "tools/trace_to_text/symbolize_profile.cc",
         "patchSetId": 6
@@ -183,6 +351,30 @@
       "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecc97810_0c636ce8",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-04T17:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b2e56e9_09e577b3",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 280,
+        "endChar": 23
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "2c0965e9_59ba3ad9",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-04T17:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c35925c_b469e0a3",
+      "range": {
+        "startLine": 303,
+        "startChar": 5,
+        "endLine": 306,
+        "endChar": 36
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5af6e340_b1d6e3f9",
         "filename": "tools/trace_to_text/symbolize_profile.cc",
         "patchSetId": 6
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "5c2c1ab5_16e7e8fb",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-04T17:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5af6e340_b1d6e3f9",
+      "range": {
+        "startLine": 316,
+        "startChar": 9,
+        "endLine": 318,
+        "endChar": 56
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "261a942c_51fee0d4",
         "filename": "tools/trace_to_text/symbolize_profile.cc",
         "patchSetId": 6
@@ -252,6 +492,30 @@
       "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b3d3aae_5ed4ea54",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-04T17:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "261a942c_51fee0d4",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 1
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
