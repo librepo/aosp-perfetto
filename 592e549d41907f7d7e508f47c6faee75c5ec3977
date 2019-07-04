@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30ff4d8b_aa2a434b",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-04T17:32:13Z",
+      "side": 1,
+      "message": "don\u0027t we have to create a process record for  kthreadd? or will happen automatically?",
+      "range": {
+        "startLine": 503,
+        "startChar": 51,
+        "endLine": 503,
+        "endChar": 63
+      },
+      "revId": "592e549d41907f7d7e508f47c6faee75c5ec3977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
