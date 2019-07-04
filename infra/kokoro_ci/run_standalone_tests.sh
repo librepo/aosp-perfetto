@@ -41,12 +41,26 @@ fi
 tools/gn gen ${OUT_PATH} --args="${PERFETTO_TEST_GN_ARGS}" --check
 tools/ninja -C ${OUT_PATH}
 
-# Run the tests
-${OUT_PATH}/perfetto_unittests
-${OUT_PATH}/perfetto_integrationtests
+if [[ "$PERFETTO_TEST_GN_ARGS" =~ "android" ]]; then
+  tools/run_android_emulator --pid /tmp/emulator.pid -v &
+  tools/run_android_test -n ${OUT_PATH} perfetto_unittests
+  tools/run_android_test -n ${OUT_PATH} perfetto_integrationtests
+  tools/run_android_test -n --env BENCHMARK_FUNCTIONAL_TEST_ONLY=true \
+    ${OUT_PATH} perfetto_benchmarks
+  test -f /tmp/emulator.pid && kill -9 $(cat /tmp/emulator.pid); true
+elif [[ "$PERFETTO_TEST_GN_ARGS" =~ "is_fuzzer" ]]; then
+  # Run a single iteration each to make sure they are not crashing.
+  for fuzzer in $(find ${OUT_PATH} -name '*_fuzzer' -executable); do
+    $fuzzer -runs=1
+  done
+else
+  # Run the tests
+  ${OUT_PATH}/perfetto_unittests
+  ${OUT_PATH}/perfetto_integrationtests
 
-BENCHMARK_FUNCTIONAL_TEST_ONLY=true ${OUT_PATH}/perfetto_benchmarks
-tools/diff_test_trace_processor.py \
-  --test-type=queries ${OUT_PATH}/trace_processor_shell
-tools/diff_test_trace_processor.py \
-  --test-type=metrics ${OUT_PATH}/trace_processor_shell
+  BENCHMARK_FUNCTIONAL_TEST_ONLY=true ${OUT_PATH}/perfetto_benchmarks
+  tools/diff_test_trace_processor.py \
+    --test-type=queries ${OUT_PATH}/trace_processor_shell
+  tools/diff_test_trace_processor.py \
+    --test-type=metrics ${OUT_PATH}/trace_processor_shell
+fi
