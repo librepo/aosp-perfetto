@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "185dd050_52df5210",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-04T16:37:31Z",
+      "side": 1,
+      "message": "Do we want some error handling here?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 5
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01ce465f_5c8fc35c",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-04T16:37:31Z",
+      "side": 1,
+      "message": "Is detach something which may be important down the line?",
+      "range": {
+        "startLine": 81,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15dc5fd1_7f18d275",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-04T16:37:31Z",
+      "side": 1,
+      "message": "I\u0027d add a CHECK here to make sure we don\u0027t get memory corruption",
+      "range": {
+        "startLine": 133,
+        "startChar": 78,
+        "endLine": 135,
+        "endChar": 78
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "570ae5ac_a6c1ff08",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-04T16:37:31Z",
+      "side": 1,
+      "message": "Checks for memory corruption",
+      "range": {
+        "startLine": 139,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 69
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ee80fd3_0f426118",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-04T16:37:31Z",
+      "side": 1,
+      "message": "What if this fails? Seems like this should cause an error of some sort?",
+      "range": {
+        "startLine": 152,
+        "startChar": 67,
+        "endLine": 153,
+        "endChar": 42
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b220396f_6d2e4904",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-04T16:37:31Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 42
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa14517_8cb5fed7",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-04T16:37:31Z",
+      "side": 1,
+      "message": "Do we have an RAII wrapper for mmap? We should probably build one if we don\u0027t as there\u0027s many codepaths here which can fail",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 80
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b2e56e9_09e577b3",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-04T16:37:31Z",
+      "side": 1,
+      "message": "return \"\"?",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 280,
+        "endChar": 23
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c35925c_b469e0a3",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-04T16:37:31Z",
+      "side": 1,
+      "message": "Small explanation of why % 2 \u003d\u003d 0",
+      "range": {
+        "startLine": 303,
+        "startChar": 5,
+        "endLine": 306,
+        "endChar": 36
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af6e340_b1d6e3f9",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-04T16:37:31Z",
+      "side": 1,
+      "message": "I\u0027d do this in the constructor to be more explicit and consistent with the rest of Perfetto.",
+      "range": {
+        "startLine": 316,
+        "startChar": 9,
+        "endLine": 318,
+        "endChar": 56
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "261a942c_51fee0d4",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-04T16:37:31Z",
+      "side": 1,
+      "message": "Surely we can use the protozero implementation of tracepacket here?",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 1
+      },
+      "revId": "9e65c5ac398ba74ef6d5195a6bd9e6ffbf715b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
