@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "2e90f4a6_afa81cac",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-04T10:17:17Z",
+      "side": 1,
+      "message": "I *think* I prefer stalling to losing data, but that\u0027s just me. WDYT?",
+      "parentUuid": "34c99d3e_15fd539a",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 32
+      },
+      "revId": "82e1737643afefab6d0ae4d0672522a86e22d655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22900900_1380efbf",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 2
@@ -281,6 +305,30 @@
       "revId": "82e1737643afefab6d0ae4d0672522a86e22d655",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "951d1aa8_2efeffa0",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-04T10:17:17Z",
+      "side": 1,
+      "message": "Ah, right, there\u0027s just one per writer, so 4KB per stalled thread, which perhaps isn\u0027t that bad after all. Maybe let\u0027s start with this and look at stats to figure out if we need to adjust some parameters.",
+      "parentUuid": "f5438ce4_8f6da75b",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "82e1737643afefab6d0ae4d0672522a86e22d655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {

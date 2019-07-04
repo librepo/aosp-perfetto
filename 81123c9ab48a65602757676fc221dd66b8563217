@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64faa3c4_5cf08acc",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-04T10:17:17Z",
+      "side": 1,
+      "message": "// static",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 15
+      },
+      "revId": "81123c9ab48a65602757676fc221dd66b8563217",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb8a5db_37193e20",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-04T10:17:17Z",
+      "side": 1,
+      "message": "Should we DLOG this at least?",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 21
+      },
+      "revId": "81123c9ab48a65602757676fc221dd66b8563217",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
