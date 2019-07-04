@@ -864,6 +864,10 @@ void ProtoTraceParser::ParseSchedProcessExit(int64_t ts, ConstBytes blob) {
 void ProtoTraceParser::ParseTaskNewTask(int64_t ts,
                                         uint32_t source_tid,
                                         ConstBytes blob) {
+  // kthreadd is the parent process for all kernel threads and always has
+  // pid == 2 on Linux and Android.
+  const uint32_t kKthreaddPid = 2;
+
   protos::pbzero::TaskNewtaskFtraceEvent::Decoder evt(blob.data, blob.size);
   uint32_t clone_flags = static_cast<uint32_t>(evt.clone_flags());
   uint32_t new_tid = static_cast<uint32_t>(evt.pid());
@@ -873,7 +877,10 @@ void ProtoTraceParser::ParseTaskNewTask(int64_t ts,
   // task_newtask is raised both in the case of a new process creation (fork()
   // family) and thread creation (clone(CLONE_THREAD, ...)).
   static const uint32_t kCloneThread = 0x00010000;  // From kernel's sched.h.
-  if ((clone_flags & kCloneThread) == 0) {
+
+  // If the process is a fork, start a new process except if the source tid is
+  // kthreadd in which case just make it a new thread associated with kthreadd.
+  if ((clone_flags & kCloneThread) == 0 && source_tid != kKthreaddPid) {
     // This is a plain-old fork() or equivalent.
     proc_tracker->StartNewProcess(ts, new_tid, new_comm);
     return;
