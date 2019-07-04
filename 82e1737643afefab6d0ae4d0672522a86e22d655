@@ -285,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "1dc2fdad_0676331d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-04T11:10:37Z",
+      "side": 1,
+      "message": "That\u0027s a good point. Maybe a garbage chunk is a good default for all service versions then (at least in Chrome)?",
+      "parentUuid": "1e23d53b_1f79dc58",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 32
+      },
+      "revId": "82e1737643afefab6d0ae4d0672522a86e22d655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22900900_1380efbf",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 2
