@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "1e23d53b_1f79dc58",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-04T10:56:51Z",
+      "side": 1,
+      "message": "Well, in chrome that can cause crashes/deadlocks, so chrome might prefer data loss since that at least won\u0027t impact users?",
+      "parentUuid": "2e90f4a6_afa81cac",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 32
+      },
+      "revId": "82e1737643afefab6d0ae4d0672522a86e22d655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22900900_1380efbf",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 2
