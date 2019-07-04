@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "80ee8177_1aca8ab8",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-04T10:51:32Z",
+      "side": 1,
+      "message": "AFAICT, that\u0027s not possible, because you only know about the page layout once you get a chunk. Each page has a different layout. Thus I DCHECK after acquiring each chunk.",
+      "parentUuid": "fae2173d_354f0557",
+      "range": {
+        "startLine": 143,
+        "startChar": 11,
+        "endLine": 143,
+        "endChar": 15
+      },
+      "revId": "a0e6923b3e5ad769f4921afcf5c0012fc8258e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b3f3c00_ee0a39f7",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "a0e6923b3e5ad769f4921afcf5c0012fc8258e8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f89eac1_47f9854e",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-04T10:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b3f3c00_ee0a39f7",
+      "range": {
+        "startLine": 157,
+        "startChar": 31,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "a0e6923b3e5ad769f4921afcf5c0012fc8258e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fc213938_7b96550a",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-04T10:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de9fadaf_5b65fad1",
+      "range": {
+        "startLine": 229,
+        "startChar": 7,
+        "endLine": 229,
+        "endChar": 22
+      },
+      "revId": "a0e6923b3e5ad769f4921afcf5c0012fc8258e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8c4adf3_82b5ee60",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a3ac813b_ce91cc05",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-04T10:51:32Z",
+      "side": 1,
+      "message": "Still need it - some tests disable it. Only the registry clamps. Added a comment that 0 disables batching.",
+      "parentUuid": "d8c4adf3_82b5ee60",
+      "range": {
+        "startLine": 231,
+        "startChar": 11,
+        "endLine": 231,
+        "endChar": 28
+      },
+      "revId": "a0e6923b3e5ad769f4921afcf5c0012fc8258e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0a777fd_be75e533",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 5
@@ -108,6 +204,24 @@
       "revId": "a0e6923b3e5ad769f4921afcf5c0012fc8258e8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a0fe2ce_9af06072",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-04T10:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a777fd_be75e533",
+      "revId": "a0e6923b3e5ad769f4921afcf5c0012fc8258e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
