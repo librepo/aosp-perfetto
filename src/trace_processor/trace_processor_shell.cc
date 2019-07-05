@@ -549,12 +549,6 @@ bool RunQueryAndPrintResult(const std::vector<std::string> queries,
     PERFETTO_ILOG("Executing query: %s", sql_query.c_str());
 
     auto it = g_tp->ExecuteQuery(sql_query);
-    util::Status status = it.Status();
-    if (!status.ok()) {
-      PERFETTO_ELOG("SQLite error: %s", status.c_message());
-      is_query_error = true;
-      break;
-    }
     if (it.ColumnCount() == 0) {
       bool it_has_more = it.Next();
       PERFETTO_DCHECK(!it_has_more);
@@ -570,6 +564,13 @@ bool RunQueryAndPrintResult(const std::vector<std::string> queries,
     }
     PrintQueryResultAsCsv(&it, output);
     has_output = true;
+
+    util::Status status = it.Status();
+    if (!status.ok()) {
+      PERFETTO_ELOG("SQLite error: %s", status.c_message());
+      is_query_error = true;
+      break;
+    }
   }
   return !is_query_error;
 }
