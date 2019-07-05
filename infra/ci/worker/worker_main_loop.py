@@ -1,0 +1,163 @@
+#!/usr/bin/env python2
+# Copyright (C) 2019 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import httplib2
+import logging
+import os
+import random
+import signal
+import socket
+import subprocess
+import sys
+import threading
+import time
+import traceback
+
+from datetime import datetime, timedelta
+from oauth2client.client import GoogleCredentials
+from config import DB, JOB_TIMEOUT_SEC
+from common_utils import req, utc_now_iso, parse_iso_time
+from common_utils import ConcurrentModification, SCOPES
+
+SCOPES.append('https://www.googleapis.com/auth/firebase.database')
+SCOPES.append('https://www.googleapis.com/auth/userinfo.email')
+
+
+def try_acquire_job(job_id):
+  ''' Transactionally acquirer the given job.
+
+  Returns the job JSON object if it managed to acquire and put it into the
+  STARTED state, None if another worker got there first.
+  '''
+  logging.debug('Trying to acquire job %s', job_id)
+
+  uri = '%s/jobs/%s.json' % (DB, job_id)
+  job, etag = req('GET', uri, req_etag=True)
+  if job['status'] != 'QUEUED':
+    return None  # Somebody else took it
+  try:
+    job['status'] = 'STARTED'
+    job['time_started'] = utc_now_iso()
+    job['bot'] = socket.gethostname()
+    req('PUT', uri, body=job, etag=etag)
+    return job
+  except ConcurrentModification:
+    return None
+
+
+def worker_loop():
+  ''' Pulls a job from the queue and runs it invoking job_runner.py  '''
+  uri = '%s/jobs_queued.json?orderBy="$key"&limitToLast=10' % DB
+  jobs = req('GET', uri)
+  if not jobs:
+    return
+
+  # Transactionally acquire a job. Deal with races (two workers trying to
+  # acquire the same job).
+  job = None
+  for job_id in sorted(jobs.keys(), reverse=True):
+    job = try_acquire_job(job_id)
+    if job is not None:
+      break
+    logging.info('Raced while trying to acquire job %s, retrying', job_id)
+    time.sleep(int(random.random() * 3))
+  if job is None:
+    logging.error('Failed to acquire a job')
+    return
+
+  logging.info('Starting job %s', job_id)
+
+  # Update the db, move the job to the running queue.
+  patch_obj = {
+      'jobs_queued/' + job_id: {},  # = DELETE
+      'jobs_running/' + job_id: socket.gethostname(),
+  }
+  req('PATCH', '%s.json' % DB, body=patch_obj)
+
+  cmd = [os.path.join(os.path.dirname(__file__), 'job_runner.py'), job_id]
+  job_runner = subprocess.Popen(cmd, env=dict(os.environ, **job['env']))
+  abort = threading.Event()
+
+  def sig_handler(sig, __):
+    logging.warn('%s signal %s, aborting runner for %s', __file__, sig, job_id)
+    abort.set()
+  signal.signal(signal.SIGTERM, sig_handler)
+
+  # Run the job in a python subprocess, to isolate the main loop from logs
+  # uploader failures.
+  res = None
+  cancelled = False
+  timed_out = False
+  time_started = time.time()
+  time_last_db_poll = time_started
+  job_status = 'STARTED'
+  while res is None:
+    time.sleep(0.25)
+    res = job_runner.poll()
+    now = time.time()
+    if now - time_last_db_poll > 10:  # Throttle DB polling.
+      job_status = req('GET', '%s/jobs/%s/status.json' % (DB, job_id))
+      time_last_db_poll = now
+    if now - time_started > JOB_TIMEOUT_SEC:
+      logging.info('Job %s timed out, terminating', job_id)
+      timed_out = True
+      job_runner.terminate()
+    if (abort.is_set() or job_status != 'STARTED') and not cancelled:
+      logging.info('Job %s cancelled, terminating', job_id)
+      cancelled = True
+      job_runner.terminate()
+
+  status = ('CANCELLED' if cancelled else
+            'TIMED_OUT' if timed_out else
+            'COMPLETED' if res == 0 else
+            'FAILED')
+  status_num = 1 if status == 'COMPLETED' else -1
+  logging.info('Job %s %s with code %s', job_id, status, res)
+
+  # Update the DB, unless the job has been cancelled. The "not cancelled"
+  # condition deals with a very niche case, that is, avoid creating a partial
+  # job entry after doing a full clear of the DB (which is super rare, happens
+  # only when re-deploying the CI).
+  if not cancelled:
+    patch = {
+        # This updates cls/1234-56/jobs/xxx-clang-arm: 1|-1
+        '%s/jobs/%s' % (job['src'], job_id): status_num,
+        'jobs/%s/status' % job_id: status,
+        'jobs/%s/time_ended' % job_id: utc_now_iso(),
+        'jobs_running/%s' % job_id: {},  # = DELETE
+    }
+    req('PATCH', '%s.json' % (DB), body=patch)
+
+  if abort.is_set():
+    logging.warn('Exiting the worker loop because of abort signal')
+    os._exit(1)  # sys.exit() throws exceptions.
+
+
+def main():
+  logging.basicConfig(
+      format='%(asctime)s %(levelname)-8s %(message)s',
+      level=logging.DEBUG if os.getenv('VERBOSE') else logging.INFO,
+      datefmt='%Y-%m-%d %H:%M:%S')
+  while True:
+    logging.debug('Starting poll cycle')
+    try:
+      worker_loop()
+    except:
+      logging.error('Exception in worker loop:\n%s', traceback.format_exc())
+    time.sleep(5)
+
+
+if __name__ == '__main__':
+  main()
