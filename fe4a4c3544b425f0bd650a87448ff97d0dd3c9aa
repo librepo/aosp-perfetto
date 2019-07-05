@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4552ea5c_347a8fb4",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-05T16:05:37Z",
+      "side": 1,
+      "message": "worth adding a short comment saying that this means that either:\n* no processes connected\n* the processes have already been dumped \u0026 disconnected\n\n(if I understood this correctly?)",
+      "range": {
+        "startLine": 475,
+        "startChar": 6,
+        "endLine": 475,
+        "endChar": 40
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8177c331_5eccff62",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-05T16:05:37Z",
+      "side": 1,
+      "message": "passing note: I can see that this is the standard pattern for the callback, but I wonder if we should ever be in a situation where the child mode producer is running, but the handle got invalidated...",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 17
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aae17bc_93c971bc",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-05T16:05:37Z",
+      "side": 1,
+      "message": "\"child\" mode still needs to clean up (i.e. die) if this fires (presumably we\u0027re unable to process immediate tasks, or have ended up missing a step of the disconnect flow). I think the [working on one data source if child] watchdog would catch this, but it wouldn\u0027t be a clean exit.",
+      "range": {
+        "startLine": 493,
+        "startChar": 2,
+        "endLine": 493,
+        "endChar": 31
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97f1c499_54378c01",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-05T16:05:37Z",
+      "side": 1,
+      "message": "is this unused?",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 581,
+        "endChar": 79
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c33f79_3e9205ae",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-05T16:05:37Z",
+      "side": 1,
+      "message": "optional nit: empty line looks excessive.",
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6a99466_06d97540",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-05T16:05:37Z",
+      "side": 1,
+      "message": "worth clarifying that the re-posting is because the callback will fire on the ipc thread, which is not technically guaranteed to be the same (though atm it is in practice?).",
+      "range": {
+        "startLine": 659,
+        "startChar": 44,
+        "endLine": 659,
+        "endChar": 52
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f398a9_cdb4f8b4",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-05T16:05:37Z",
+      "side": 1,
+      "message": "optional nit: consider renaming s/id/ds_id/, to avoid asking the reader to look at the arg type to clarify which id it is.",
+      "range": {
+        "startLine": 957,
+        "startChar": 7,
+        "endLine": 957,
+        "endChar": 9
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3e09bb_729292c5",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-05T16:05:37Z",
+      "side": 1,
+      "message": "tbh, I don\u0027t understand this sentence. I don\u0027t see a causality link between buffer overruns \u0026 heapprofd-initiated teardown.",
+      "range": {
+        "startLine": 245,
+        "startChar": 17,
+        "endLine": 246,
+        "endChar": 75
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12c0f2fd_16a695f2",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-05T16:05:37Z",
+      "side": 1,
+      "message": "imo worth adding a comment to say that the Shutdown() is used to invoke the OnDisconnect() callback, the naked `(true)` doesn\u0027t really indicate anything without knowing the implementation.",
+      "range": {
+        "startLine": 396,
+        "startChar": 2,
+        "endLine": 396,
+        "endChar": 35
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
