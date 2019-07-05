@@ -1,0 +1,10 @@
+Presubmit-Ready+1: Primiano Tucci <primiano@google.com>
+Code-Review+2: Ryan Savitski <rsavitski@google.com>
+Code-Review-1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Autosubmit+1: Primiano Tucci <primiano@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Submitted-by: Ryan Savitski <rsavitski@google.com>
+Submitted-at: Fri, 05 Jul 2019 17:35:13 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1011833
+Project: platform/external/perfetto
+Branch: refs/heads/master
