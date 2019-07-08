@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ca539227_9c6a70c5",
+        "filename": "test/ci/android_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-08T19:42:42Z",
+      "side": 1,
+      "message": "TIL. Done",
+      "parentUuid": "40a56e47_e09679ef",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef9d0359_45d8a037",
         "filename": "test/ci/android_tests.sh",
         "patchSetId": 1
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1da36c80_c27eef34",
+        "filename": "test/ci/android_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-08T19:42:42Z",
+      "side": 1,
+      "message": "run_android_test does wait-for-device. This just launches the emulator earlier enough.\nadded a comment",
+      "parentUuid": "672ff64c_44ac6c07",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 55
+      },
+      "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f548e048_100dc1dc",
         "filename": "test/ci/fuzzer_tests.sh",
         "patchSetId": 1
@@ -92,6 +140,30 @@
       "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d751e725_ff180c80",
+        "filename": "test/ci/fuzzer_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-08T19:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f548e048_100dc1dc",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "bd85578b_bd10e0ef",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-08T19:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61f8318e_dc2214a8",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bfe2255_08eb1791",
         "filename": "test/ci/ui_tests.sh",
         "patchSetId": 1
@@ -138,6 +234,30 @@
       "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f1446e_d35d4636",
+        "filename": "test/ci/ui_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-08T19:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfe2255_08eb1791",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
