@@ -46,6 +46,30 @@
       "revId": "637589a12a8f2b30f6d3af0b06dddd422ea3a52d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cddcaa9_5e8a0fc6",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-07-08T11:19:32Z",
+      "side": 1,
+      "message": "Yeah sorry I didn\u0027t phrase this correctly. I meant, right now we\u0027ll select this thread over a thread that has a upid and pid matches parent pid (the last block)\nLet\u0027s ignore this for now, out of scope for this change",
+      "parentUuid": "bf1f3cc5_e2ef3003",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 41
+      },
+      "revId": "637589a12a8f2b30f6d3af0b06dddd422ea3a52d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
