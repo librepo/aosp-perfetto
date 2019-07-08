@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40a56e47_e09679ef",
+        "filename": "test/ci/android_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-08T18:51:17Z",
+      "side": 1,
+      "message": "Do we want -o pipefail as well?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9d0359_45d8a037",
+        "filename": "test/ci/android_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-08T18:51:17Z",
+      "side": 1,
+      "message": "Should we wait on /tmp/emulator.pid to not depend on timing?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 55
+      },
+      "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f548e048_100dc1dc",
+        "filename": "test/ci/fuzzer_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-08T18:51:17Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f8318e_dc2214a8",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-08T18:51:17Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bfe2255_08eb1791",
+        "filename": "test/ci/ui_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-08T18:51:17Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
