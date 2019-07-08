@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "672ff64c_44ac6c07",
+        "filename": "test/ci/android_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-08T18:53:04Z",
+      "side": 1,
+      "message": "Ehm, that did not make any sense. Nevermind. This won\u0027t return when the emulator is up.",
+      "parentUuid": "ef9d0359_45d8a037",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 55
+      },
+      "revId": "cfe19d7aea2142d4a808e986787f0118e5c99e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f548e048_100dc1dc",
         "filename": "test/ci/fuzzer_tests.sh",
         "patchSetId": 1
