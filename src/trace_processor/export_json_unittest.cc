@@ -205,6 +205,45 @@ TEST(ExportJsonTest, StorageWithMetadata) {
   EXPECT_EQ(telemetry_metadata["hadFailures"][0].asBool(), kHadFailures);
 }
 
+TEST(ExportJsonTest, StorageWithArgs) {
+  const char* kCategory = "cat";
+  const char* kName = "name";
+  const char* kSrc = "source_file.cc";
+
+  TraceStorage storage;
+  UniqueTid utid = storage.AddEmptyThread(0);
+  StringId cat_id = storage.InternString(base::StringView(kCategory));
+  StringId name_id = storage.InternString(base::StringView(kName));
+  storage.mutable_nestable_slices()->AddSlice(0, 0, utid, RefType::kRefUtid,
+                                              cat_id, name_id, 0, 0, 0);
+
+  StringId arg_key_id =
+      storage.InternString(base::StringView("task.posted_from.file_name"));
+  StringId arg_value_id = storage.InternString(base::StringView(kSrc));
+  TraceStorage::Args::Arg arg;
+  arg.flat_key = arg_key_id;
+  arg.key = arg_key_id;
+  arg.value = Variadic::String(arg_value_id);
+  storage.mutable_args()->AddArgSet({arg}, 0, 1);
+  storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
+
+  base::TempFile temp_file = base::TempFile::Create();
+  FILE* output = fopen(temp_file.path().c_str(), "w+");
+  int code = ExportJson(&storage, output);
+
+  EXPECT_EQ(code, kResultOk);
+
+  Json::Reader reader;
+  Json::Value result;
+  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  EXPECT_EQ(result["traceEvents"].size(), 1u);
+
+  Json::Value event = result["traceEvents"][0];
+  EXPECT_EQ(event["cat"].asString(), kCategory);
+  EXPECT_EQ(event["name"].asString(), kName);
+  EXPECT_EQ(event["args"]["src"].asString(), kSrc);
+}
+
 }  // namespace
 }  // namespace json
 }  // namespace trace_processor
