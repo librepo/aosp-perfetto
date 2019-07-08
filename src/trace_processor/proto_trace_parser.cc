@@ -192,6 +192,12 @@ class ProfilePacketInternLookup : public HeapProfileTracker::InternLookup {
   TraceStorage* storage_;
 };
 
+namespace {
+// Slices which have been opened but haven't been closed yet will be marked
+// with this placeholder value.
+constexpr int64_t kPendingThreadDuration = -1;
+}  // namespace
+
 }  // namespace
 
 ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
@@ -1451,7 +1457,7 @@ void ProtoTraceParser::ParseSystemInfo(ConstBytes blob) {
 
 void ProtoTraceParser::ParseTrackEvent(
     int64_t ts,
-    int64_t /*tts*/,
+    int64_t tts,
     ProtoIncrementalState::PacketSequenceState* sequence_state,
     ConstBytes blob) {
   protos::pbzero::TrackEvent::Decoder event(blob.data, blob.size);
@@ -1558,13 +1564,14 @@ void ProtoTraceParser::ParseTrackEvent(
     }
   }
 
-  // TODO(eseckler): Handle thread timestamp/duration, legacy event attributes,
+  // TODO(eseckler): Handle thread instruction counts, legacy event attributes,
   // legacy event types (async S, T, p, F phases, flow events, sample events,
   // object events, metadata events, memory dumps, mark events, clock sync
   // events, context events, counter events), ...
 
-  auto args_callback = [this, &event, &sequence_state](
-                           ArgsTracker* args_tracker, RowId row) {
+  std::function<void(ArgsTracker*, RowId)> args_callback;
+  args_callback = [this, &event, &sequence_state](ArgsTracker* args_tracker,
+                                                  RowId row) {
     for (auto it = event.debug_annotations(); it; ++it) {
       ParseDebugAnnotationArgs(it->as_bytes(), sequence_state, args_tracker,
                                row);
@@ -1597,11 +1604,31 @@ void ProtoTraceParser::ParseTrackEvent(
   int32_t phase = legacy_event.phase();
   switch (static_cast<char>(phase)) {
     case 'B': {  // TRACE_EVENT_PHASE_BEGIN.
+      args_callback = [args_callback, storage, tts](ArgsTracker* args_tracker,
+                                                    RowId row) {
+        uint32_t slice_id = TraceStorage::ParseRowId(row).second;
+        auto* thread_slices = storage->mutable_thread_slices();
+        PERFETTO_DCHECK(!thread_slices->slice_count() ||
+                        thread_slices->slice_ids().back() < slice_id);
+        thread_slices->AddThreadSlice(slice_id, tts, kPendingThreadDuration,
+                                      /*thread_instruction_count=*/0,
+                                      /*thread_instruction_delta=*/0);
+
+        args_callback(args_tracker, row);
+      };
       slice_tracker->Begin(ts, utid, RefType::kRefUtid, category_id, name_id,
                            /*ref_scope=*/0, args_callback);
       break;
     }
     case 'E': {  // TRACE_EVENT_PHASE_END.
+      args_callback = [args_callback, storage, tts](ArgsTracker* args_tracker,
+                                                    RowId row) {
+        uint32_t slice_id = TraceStorage::ParseRowId(row).second;
+        auto* thread_slices = storage->mutable_thread_slices();
+        thread_slices->UpdateThreadDurationForSliceId(slice_id, tts);
+
+        args_callback(args_tracker, row);
+      };
       slice_tracker->End(ts, utid, RefType::kRefUtid, category_id, name_id,
                          /*ref_scope=*/0, args_callback);
       break;
@@ -1610,6 +1637,19 @@ void ProtoTraceParser::ParseTrackEvent(
       auto duration_ns = legacy_event.duration_us() * 1000;
       if (duration_ns < 0)
         return;
+      args_callback = [args_callback, storage, tts, &legacy_event](
+                          ArgsTracker* args_tracker, RowId row) {
+        uint32_t slice_id = TraceStorage::ParseRowId(row).second;
+        auto* thread_slices = storage->mutable_thread_slices();
+        PERFETTO_DCHECK(!thread_slices->slice_count() ||
+                        thread_slices->slice_ids().back() < slice_id);
+        auto thread_duration_ns = legacy_event.thread_duration_us() * 1000;
+        thread_slices->AddThreadSlice(slice_id, tts, thread_duration_ns,
+                                      /*thread_instruction_count=*/0,
+                                      /*thread_instruction_delta=*/0);
+
+        args_callback(args_tracker, row);
+      };
       slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id, name_id,
                             duration_ns, /*ref_scope=*/0, args_callback);
       break;
@@ -1623,6 +1663,18 @@ void ProtoTraceParser::ParseTrackEvent(
       switch (legacy_event.instant_event_scope()) {
         case LegacyEvent::SCOPE_UNSPECIFIED:
         case LegacyEvent::SCOPE_THREAD:
+          args_callback = [args_callback, storage, tts, duration_ns](
+                              ArgsTracker* args_tracker, RowId row) {
+            auto slice_id = TraceStorage::ParseRowId(row).second;
+            auto* thread_slices = storage->mutable_thread_slices();
+            PERFETTO_DCHECK(!thread_slices->slice_count() ||
+                            thread_slices->slice_ids().back() < slice_id);
+            thread_slices->AddThreadSlice(slice_id, tts, duration_ns,
+                                          /*thread_instruction_count=*/0,
+                                          /*thread_instruction_delta=*/0);
+
+            args_callback(args_tracker, row);
+          };
           slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id,
                                 name_id, duration_ns, /*ref_scope=*/0,
                                 args_callback);
