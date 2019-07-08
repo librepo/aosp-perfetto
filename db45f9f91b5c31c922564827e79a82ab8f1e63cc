@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cb8751e_d7337e65",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-08T11:32:30Z",
+      "side": 1,
+      "message": "It feels super weird to me to rename the same variable and call the parent inside the body of the child.\n\nCan we instead call this function common_callback and declare new variables for the child functions?",
+      "range": {
+        "startLine": 1570,
+        "startChar": 38,
+        "endLine": 1597,
+        "endChar": 3
+      },
+      "revId": "db45f9f91b5c31c922564827e79a82ab8f1e63cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85ccde54_f2bbf84e",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-08T11:32:30Z",
+      "side": 1,
+      "message": "Can we call this row_id here and below? row makes me think of the row number which is almost what this is but not quite.",
+      "range": {
+        "startLine": 1608,
+        "startChar": 58,
+        "endLine": 1608,
+        "endChar": 61
+      },
+      "revId": "db45f9f91b5c31c922564827e79a82ab8f1e63cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
