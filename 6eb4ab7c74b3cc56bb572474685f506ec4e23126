@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7afcd5a1_fde7899a",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-08T09:11:37Z",
+      "side": 1,
+      "message": "There was a DCHECK already, made it a real CHECK.",
+      "parentUuid": "c829f3b1_83edc809",
+      "range": {
+        "startLine": 144,
+        "startChar": 27,
+        "endLine": 145,
+        "endChar": 16
+      },
+      "revId": "6eb4ab7c74b3cc56bb572474685f506ec4e23126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4718f811_3ac94503",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-04T18:51:01Z",
       "side": 1,
       "message": "I usually wrap them in shared_ptr, which is copiable so if for any reason the task runner goes away they don\u0027t leak. Not sure it\u0027s a huge deal here given that this is about startup. Up to you, more pointing out for future.",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 48
+      },
+      "revId": "6eb4ab7c74b3cc56bb572474685f506ec4e23126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64ae443c_860e7a0f",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-08T09:11:37Z",
+      "side": 1,
+      "message": "How would you \"release\" it from the shared_ptr without destroying, to convert back to unique_ptr? I don\u0027t see a way to do that.",
+      "parentUuid": "4718f811_3ac94503",
       "range": {
         "startLine": 166,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "45dbac86_78393720",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-08T09:11:37Z",
+      "side": 1,
+      "message": "We should only keep adding to the packet if we can fit at least the header for the next fragment. Added a comment. (Also, cur_payload_size should never be \u003e max_payload_size_, for obvious reasons :))",
+      "parentUuid": "d24bb5f6_f2666bcf",
+      "range": {
+        "startLine": 207,
+        "startChar": 34,
+        "endLine": 207,
+        "endChar": 70
+      },
+      "revId": "6eb4ab7c74b3cc56bb572474685f506ec4e23126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "decf0687_b5c22036",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ded9fed2_451de3a6",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-08T09:11:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "decf0687_b5c22036",
+      "range": {
+        "startLine": 320,
+        "startChar": 33,
+        "endLine": 320,
+        "endChar": 34
+      },
+      "revId": "6eb4ab7c74b3cc56bb572474685f506ec4e23126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81d1f056_bced3383",
         "filename": "src/tracing/core/startup_trace_writer_registry.cc",
         "patchSetId": 6
@@ -114,6 +210,30 @@
       "revId": "6eb4ab7c74b3cc56bb572474685f506ec4e23126",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "085f7f91_45d1ddfe",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-08T09:11:37Z",
+      "side": 1,
+      "message": "Figured it would be more accurate since wouldn\u0027t truncate twice, but that\u0027s probably unnecessary since the factor 2 is a guess anyway. Done.",
+      "parentUuid": "81d1f056_bced3383",
+      "range": {
+        "startLine": 117,
+        "startChar": 9,
+        "endLine": 117,
+        "endChar": 65
+      },
+      "revId": "6eb4ab7c74b3cc56bb572474685f506ec4e23126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
