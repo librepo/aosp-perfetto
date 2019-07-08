@@ -81,6 +81,30 @@
       "revId": "8d6f11655e464ac057697dbdbeb8074704b9bceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0241ece_d026bef7",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-08T12:37:54Z",
+      "side": 1,
+      "message": "Ah this is the subtle case I ran into last week with the metrics stuff. Any time you call a SQL function it returns a single null basically. \n\nWe still want the ColumnCount check for other things though.",
+      "parentUuid": "cd6678da_f86cace9",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 573,
+        "endChar": 5
+      },
+      "revId": "8d6f11655e464ac057697dbdbeb8074704b9bceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
