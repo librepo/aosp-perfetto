@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "76f709ab_9c0c5c62",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-08T14:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b03a3b45_d17eb1e3",
+      "range": {
+        "startLine": 157,
+        "startChar": 22,
+        "endLine": 157,
+        "endChar": 23
+      },
+      "revId": "f47d76fe598c2715deee07b795e768b45d756794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa655240_718a07d4",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9ee40345_c2f9bd62",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-08T14:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa655240_718a07d4",
+      "range": {
+        "startLine": 178,
+        "startChar": 17,
+        "endLine": 178,
+        "endChar": 33
+      },
+      "revId": "f47d76fe598c2715deee07b795e768b45d756794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "835e1e24_2cf62d4d",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "f47d76fe598c2715deee07b795e768b45d756794",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e33d867_90123e68",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-08T14:03:14Z",
+      "side": 1,
+      "message": "Changed string_pool_ to a pointer.\n\nAs for args_, it appeared that it doesn\u0027t have to be a class member at all.",
+      "parentUuid": "835e1e24_2cf62d4d",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 34
+      },
+      "revId": "f47d76fe598c2715deee07b795e768b45d756794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
