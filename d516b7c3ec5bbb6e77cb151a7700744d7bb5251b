@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d01db1b_b033ded1",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-08T16:49:16Z",
+      "side": 1,
+      "message": "Is this used?",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 37
+      },
+      "revId": "d516b7c3ec5bbb6e77cb151a7700744d7bb5251b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be54bcf2_7306dd0c",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-08T16:49:16Z",
+      "side": 1,
+      "message": "Should this be --width\u003dblah? --wide seems like it might inevitably lead to ---extra-wide, --super-wide etc",
+      "range": {
+        "startLine": 750,
+        "startChar": 7,
+        "endLine": 750,
+        "endChar": 11
+      },
+      "revId": "d516b7c3ec5bbb6e77cb151a7700744d7bb5251b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
