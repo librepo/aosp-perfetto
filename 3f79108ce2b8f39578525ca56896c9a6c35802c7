@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1309a95_35a349d3",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-08T12:40:33Z",
+      "side": 1,
+      "message": "I think you also need to check that ptr \u003e\u003d base",
+      "range": {
+        "startLine": 144,
+        "startChar": 27,
+        "endLine": 146,
+        "endChar": 53
+      },
+      "revId": "3f79108ce2b8f39578525ca56896c9a6c35802c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d43c8c_e30cbd54",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-08T12:40:33Z",
+      "side": 1,
+      "message": "Would use base::Optional\u003cstd::string\u003e to better express intent here.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 11
+      },
+      "revId": "3f79108ce2b8f39578525ca56896c9a6c35802c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c55a9f_ef7a4a6a",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-08T12:40:33Z",
+      "side": 1,
+      "message": "base::Optional again for same reason as above.",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 280,
+        "endChar": 13
+      },
+      "revId": "3f79108ce2b8f39578525ca56896c9a6c35802c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
