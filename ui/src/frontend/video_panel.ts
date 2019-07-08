@@ -20,7 +20,8 @@ import {randomColor} from './colorizer';
 
 export class VideoPanel implements m.Component {
     view() {
-      const offset = globals.state.traceTime.startSec;
+      // To offset delay between trace and video
+      const offset = globals.state.traceTime.startSec - 1.08700648;
       const ts = globals.frontendLocalState.vidTimestamp - offset;
       const vid = m('video#video_pane', {
         controls: true,
