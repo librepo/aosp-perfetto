@@ -260,7 +260,15 @@ function onInputElementFileSelectionChanged(e: Event) {
     if (isLegacyTrace(file.name)) {
       openFileWithLegacyTraceViewer(file);
     } else {
-      globals.dispatch(Actions.convertTraceToJson({file}));
+      let truncate = false;
+      if (file.size > 1024 * 1024 * 100) {
+        truncate = confirm(
+            'This is a large trace, press \'OK\' to load the first 100Mb.\n' +
+            'Press \'Cancel\' to attempt opening the whole trace.\nHint: You ' +
+            'can try google-chrome-unstable --js-flags="--max-old-space-size=' +
+            '10000" to open large traces.');
+      }
+      globals.dispatch(Actions.convertTraceToJson({file, truncate}));
     }
     return;
   }
