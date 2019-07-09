@@ -398,6 +398,76 @@ message PackagesList {
 
 // End of protos/perfetto/trace/android/packages_list.proto
 
+// Begin of protos/perfetto/trace/android/surfaceflinger_event.proto
+
+message SurfaceFlingerEvent {
+  optional uint32 frameNumber    = 1;
+  enum SFEventType {
+    LATCH         = 0;
+    ACQUIRE       = 1;
+    COMPOSITION   = 2;
+    POST          = 3;
+    PRESENT       = 4;
+    CLIENT_TARGET = 5;
+  }
+  optional SFEventType type      = 2;
+  repeated string layerName      = 3;
+  optional uint64 duration       = 4;
+  optional uint32 buffer_id      = 5;
+}
+
+message BufferDesc {
+  optional uint32 id              = 1;
+  optional uint32 pid             = 2;
+  optional uint32 allocationSize  = 3;
+  //optional void*  baseAddress   = 4;
+  optional uint32 bytesPerElement = 5;
+  optional uint32 bytesPerRow     = 6;
+  optional uint32 width           = 7;
+  optional uint32 height          = 8;
+  optional uint32 actualWidth     = 9;
+  optional uint32 actualheight    = 10;
+  optional bool   isInUse         = 11;
+  optional uint32 localUseCount   = 12;
+  optional uint32 pixelFormat     = 13;
+  optional uint32 planeCount      = 14;
+  optional uint64 usage           = 15;
+  // dynamic metadata
+  optional uint32 transform       = 16;
+  optional uint32 dataspace       = 17;
+  optional bool   hasHDRmetaData  = 18;
+  optional uint32 alpha           = 19;
+}
+
+message TransactionEvent {
+  repeated string layerName = 1;
+
+  enum TransactionType {
+    IDENTITY  = 0;
+    TRANSLATE = 1;
+    ROTATION  = 2;
+    SCALE     = 3;
+    UNKNOWN   = 4;
+  }
+  optional TransactionType transform = 2;
+
+  enum OrientationType {
+    ROT_0   = 0;
+    FLIP_H  = 1;
+    FLIP_V  = 2;
+    ROT_90  = 3;
+    ROT_180 = 4;
+    ROT_270 = 5;
+    INVALID = 6;
+  }
+  optional OrientationType orientation = 3;
+}
+
+message BufferChangeEvent {
+  optional BufferDesc description  = 1;
+}
+// End of protos/perfetto/trace/android/surfaceflinger_event.proto
+
 // Begin of protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto
 
 // This message is not intended to be written by the chrome on the device.
@@ -3068,7 +3138,7 @@ message Trace {
 // TracePacket(s).
 //
 // Next reserved id: 13 (up to 15).
-// Next id: 56.
+// Next id: 57.
 message TracePacket {
   // TODO(primiano): in future we should add a timestamp_clock_domain field to
   // allow mixing timestamps from different clock domains.
@@ -3103,6 +3173,7 @@ message TracePacket {
     GpuCounterEvent gpu_counter_event = 52;
     GpuRenderStageEvent gpu_render_stage_event = 53;
     StreamingProfilePacket streaming_profile_packet = 54;
+    SurfaceFlingerEvent surfaceflinger_event = 56;
 
     // Only used in profile packets.
     ProfiledFrameSymbols profiled_frame_symbols = 55;

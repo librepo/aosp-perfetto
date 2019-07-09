@@ -415,6 +415,7 @@ proto_library(
     srcs = [
         "perfetto/trace/android/android_log.proto",
         "perfetto/trace/android/packages_list.proto",
+        "perfetto/trace/android/surfaceflinger_event.proto",
     ],
     has_services = 1,
     cc_api_version = 2,
@@ -455,6 +456,7 @@ proto_library(
     srcs = [
         "perfetto/trace/android/android_log.proto",
         "perfetto/trace/android/packages_list.proto",
+        "perfetto/trace/android/surfaceflinger_event.proto",
     ],
     deps = [
         "//third_party/perfetto/protos:common_zero",

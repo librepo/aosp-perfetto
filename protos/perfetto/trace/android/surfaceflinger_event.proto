@@ -1,0 +1,86 @@
+/*
+ * Copyright (C) 2019 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+option optimize_for = LITE_RUNTIME;
+package perfetto.protos;
+
+message SurfaceFlingerEvent {
+  optional uint32 frameNumber    = 1;
+  enum SFEventType {
+    LATCH         = 0;
+    ACQUIRE       = 1;
+    COMPOSITION   = 2;
+    POST          = 3;
+    PRESENT       = 4;
+    CLIENT_TARGET = 5;
+  }
+  optional SFEventType type      = 2;
+  repeated string layerName      = 3;
+  optional uint64 duration       = 4;
+  optional uint32 buffer_id      = 5;
+}
+
+message BufferDesc {
+  optional uint32 id              = 1;
+  optional uint32 pid             = 2;
+  optional uint32 allocationSize  = 3;
+  //optional void*  baseAddress   = 4;
+  optional uint32 bytesPerElement = 5;
+  optional uint32 bytesPerRow     = 6;
+  optional uint32 width           = 7;
+  optional uint32 height          = 8;
+  optional uint32 actualWidth     = 9;
+  optional uint32 actualheight    = 10;
+  optional bool   isInUse         = 11;
+  optional uint32 localUseCount   = 12;
+  optional uint32 pixelFormat     = 13;
+  optional uint32 planeCount      = 14;
+  optional uint64 usage           = 15;
+  // dynamic metadata
+  optional uint32 transform       = 16;
+  optional uint32 dataspace       = 17;
+  optional bool   hasHDRmetaData  = 18;
+  optional uint32 alpha           = 19;
+}
+
+message TransactionEvent {
+  repeated string layerName = 1;
+
+  enum TransactionType {
+    IDENTITY  = 0;
+    TRANSLATE = 1;
+    ROTATION  = 2;
+    SCALE     = 3;
+    UNKNOWN   = 4;
+  }
+  optional TransactionType transform = 2;
+
+  enum OrientationType {
+    ROT_0   = 0;
+    FLIP_H  = 1;
+    FLIP_V  = 2;
+    ROT_90  = 3;
+    ROT_180 = 4;
+    ROT_270 = 5;
+    INVALID = 6;
+  }
+  optional OrientationType orientation = 3;
+}
+
+message BufferChangeEvent {
+  optional BufferDesc description  = 1;
+}
