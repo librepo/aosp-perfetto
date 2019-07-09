@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03ea6a3e_2e2dd813",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-09T16:33:16Z",
+      "side": 1,
+      "message": "nit: ipcFlows",
+      "range": {
+        "startLine": 230,
+        "startChar": 12,
+        "endLine": 230,
+        "endChar": 20
+      },
+      "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee4951dc_b0f01d98",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-09T16:33:16Z",
+      "side": 1,
+      "message": "nit: jsExecution",
+      "range": {
+        "startLine": 235,
+        "startChar": 12,
+        "endLine": 235,
+        "endChar": 23
+      },
+      "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5009b589_ed750405",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-09T16:33:16Z",
+      "side": 1,
+      "message": "nit: uiRendering",
+      "range": {
+        "startLine": 246,
+        "startChar": 12,
+        "endLine": 246,
+        "endChar": 23
+      },
+      "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6c6f7c_0b060834",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-09T16:33:16Z",
+      "side": 1,
+      "message": "I think we also have to add the wrapper part of the config to this. So far you\u0027re generating:\n\n\"[\\\"toplevel\\\",\\\"benchmark\\\"]\"\n\nbut what we want in the end is:\n\n\"{\\\"included_categories\\\": [\\\"toplevel\\\",\\\"benchmark\\\"]}\"\n\nI\u0027m also not sure if TraceConfig.encode already takes care of escaping the quotes?",
+      "range": {
+        "startLine": 267,
+        "startChar": 10,
+        "endLine": 267,
+        "endChar": 25
+      },
+      "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc861972_2a14eb98",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-09T16:33:16Z",
+      "side": 1,
+      "message": "I think we also have to add the wrapper part of the config to this. So far you\u0027re generating:\n\n\"[\\\"toplevel\\\",\\\"benchmark\\\"]\"\n\nbut what we want in the end is:\n\n\"{\\\"included_categories\\\": [\\\"toplevel\\\",\\\"benchmark\\\"]}\"\n\nI\u0027m also not sure if TraceConfig.encode already takes care of escaping the quotes?",
+      "range": {
+        "startLine": 267,
+        "startChar": 10,
+        "endLine": 267,
+        "endChar": 25
+      },
+      "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c356eb48_8a36ca5b",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-09T16:33:16Z",
+      "side": 1,
+      "message": "not sure if we need to set this for these data sources, looks like we don\u0027t for other data source configs such as ftrace. Can probably remove this for now (here and for the metadata source)",
+      "range": {
+        "startLine": 272,
+        "startChar": 19,
+        "endLine": 272,
+        "endChar": 31
+      },
+      "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c96e7335_6d08dd57",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-09T16:33:16Z",
+      "side": 1,
+      "message": "Don\u0027t need these (forward or backward) slashes (here and below), since you\u0027re using the fancy apostrophe ` to encode a multi-line string",
+      "range": {
+        "startLine": 418,
+        "startChar": 74,
+        "endLine": 418,
+        "endChar": 75
+      },
+      "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a14494_62da935f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-09T16:33:16Z",
+      "side": 1,
+      "message": "hjd, do you use something special for formatting these files? nicomazz, I assume that this was \"git cl format\"?",
+      "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
