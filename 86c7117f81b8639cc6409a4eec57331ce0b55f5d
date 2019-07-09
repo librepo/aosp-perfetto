@@ -163,6 +163,29 @@
     },
     {
       "key": {
+        "uuid": "2276a911_6db704d3",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-09T16:40:54Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 434,
+        "startChar": 73,
+        "endLine": 434,
+        "endChar": 74
+      },
+      "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7a14494_62da935f",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 2
@@ -174,6 +197,24 @@
       "writtenOn": "2019-07-09T16:33:16Z",
       "side": 1,
       "message": "hjd, do you use something special for formatting these files? nicomazz, I assume that this was \"git cl format\"?",
+      "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7761d87_ed6d4005",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-09T16:40:54Z",
+      "side": 1,
+      "message": "git cl format --js\n\nShould do the right thing but the typescript formatting is a bit finicky.",
+      "parentUuid": "b7a14494_62da935f",
       "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
