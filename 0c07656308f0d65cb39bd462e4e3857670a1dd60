@@ -1368,6 +1368,30 @@
     },
     {
       "key": {
+        "uuid": "424956a0_1a44678a",
+        "filename": "infra/ci/controller/controller.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T13:31:15Z",
+      "side": 1,
+      "message": "For more context, see https://wiki.python.org/moin/UsingAssertionsEffectively\n\n  Assertions should *not* be used to test for failure cases that can occur \n  because of bad user input or operating system/environment failures, such as \n  a file not being found. Instead, you should raise an exception, or print an \n  error message, or whatever is appropriate. One important reason why \n  assertions should only be used for self-tests of the program is that \n  assertions can be disabled at compile time.",
+      "parentUuid": "03b8ce12_4a3de467",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 15
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af3e0e31_bc9f0d05",
         "filename": "infra/ci/controller/controller.py",
         "patchSetId": 84
