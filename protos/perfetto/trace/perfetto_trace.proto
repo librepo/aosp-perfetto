@@ -398,6 +398,53 @@ message PackagesList {
 
 // End of protos/perfetto/trace/android/packages_list.proto
 
+// Begin of protos/perfetto/trace/android/surfaceflinger_event.proto
+
+message SurfaceFlingerEvent {
+  optional uint32 frame_number = 1;
+  enum SFEventType {
+    LATCH = 0;
+    ACQUIRE = 1;
+    COMPOSITION = 2;
+    POST = 3;
+    PRESENT = 4;
+    CLIENT_TARGET = 5;
+    RELEASE = 6;
+  }
+  optional SFEventType type = 2;
+  repeated string layer_name = 3;
+  optional uint64 duration = 4;
+  optional uint32 buffer_id = 5;
+}
+
+message BufferDescription {
+  optional uint32 id = 1;
+  optional uint32 pid = 2;
+  optional uint64 allocation_size = 3;
+  optional uint64 base_address = 4;
+  optional uint32 bytes_per_element = 5;
+  optional uint32 bytes_per_row = 6;
+  optional uint32 width = 7;
+  optional uint32 height = 8;
+  optional uint32 actual_width = 9;
+  optional uint32 actual_height = 10;
+  optional bool   is_in_use = 11;
+  optional uint32 local_use_count = 12;
+  optional uint32 pixel_format = 13;
+  optional uint32 plane_count = 14;
+  optional uint64 usage = 15;
+  // dynamic metadata
+  optional uint32 transform = 16;
+  optional uint32 dataspace = 17;
+  optional bool   has_HDR_metadata = 18;
+  optional uint32 alpha = 19;
+}
+
+message BufferChangeEvent {
+  optional BufferDescription description = 1;
+}
+// End of protos/perfetto/trace/android/surfaceflinger_event.proto
+
 // Begin of protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto
 
 // This message is not intended to be written by the chrome on the device.
@@ -3068,7 +3115,7 @@ message Trace {
 // TracePacket(s).
 //
 // Next reserved id: 13 (up to 15).
-// Next id: 56.
+// Next id: 57.
 message TracePacket {
   // TODO(primiano): in future we should add a timestamp_clock_domain field to
   // allow mixing timestamps from different clock domains.
@@ -3103,6 +3150,7 @@ message TracePacket {
     GpuCounterEvent gpu_counter_event = 52;
     GpuRenderStageEvent gpu_render_stage_event = 53;
     StreamingProfilePacket streaming_profile_packet = 54;
+    SurfaceFlingerEvent surfaceflinger_event = 56;
 
     // Only used in profile packets.
     ProfiledFrameSymbols profiled_frame_symbols = 55;

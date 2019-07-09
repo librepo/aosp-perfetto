@@ -1421,6 +1421,7 @@ genrule {
   srcs: [
     "protos/perfetto/trace/android/android_log.proto",
     "protos/perfetto/trace/android/packages_list.proto",
+    "protos/perfetto/trace/android/surfaceflinger_event.proto",
   ],
   tools: [
     "aprotoc",
@@ -1429,6 +1430,7 @@ genrule {
   out: [
     "external/perfetto/protos/perfetto/trace/android/android_log.pb.cc",
     "external/perfetto/protos/perfetto/trace/android/packages_list.pb.cc",
+    "external/perfetto/protos/perfetto/trace/android/surfaceflinger_event.pb.cc",
   ],
 }
 
@@ -1438,6 +1440,7 @@ genrule {
   srcs: [
     "protos/perfetto/trace/android/android_log.proto",
     "protos/perfetto/trace/android/packages_list.proto",
+    "protos/perfetto/trace/android/surfaceflinger_event.proto",
   ],
   tools: [
     "aprotoc",
@@ -1446,6 +1449,7 @@ genrule {
   out: [
     "external/perfetto/protos/perfetto/trace/android/android_log.pb.h",
     "external/perfetto/protos/perfetto/trace/android/packages_list.pb.h",
+    "external/perfetto/protos/perfetto/trace/android/surfaceflinger_event.pb.h",
   ],
   export_include_dirs: [
     "protos",
@@ -1458,6 +1462,7 @@ genrule {
   srcs: [
     "protos/perfetto/trace/android/android_log.proto",
     "protos/perfetto/trace/android/packages_list.proto",
+    "protos/perfetto/trace/android/surfaceflinger_event.proto",
   ],
   tools: [
     "aprotoc",
@@ -1467,6 +1472,7 @@ genrule {
   out: [
     "external/perfetto/protos/perfetto/trace/android/android_log.pbzero.cc",
     "external/perfetto/protos/perfetto/trace/android/packages_list.pbzero.cc",
+    "external/perfetto/protos/perfetto/trace/android/surfaceflinger_event.pbzero.cc",
   ],
 }
 
@@ -1476,6 +1482,7 @@ genrule {
   srcs: [
     "protos/perfetto/trace/android/android_log.proto",
     "protos/perfetto/trace/android/packages_list.proto",
+    "protos/perfetto/trace/android/surfaceflinger_event.proto",
   ],
   tools: [
     "aprotoc",
@@ -1485,6 +1492,7 @@ genrule {
   out: [
     "external/perfetto/protos/perfetto/trace/android/android_log.pbzero.h",
     "external/perfetto/protos/perfetto/trace/android/packages_list.pbzero.h",
+    "external/perfetto/protos/perfetto/trace/android/surfaceflinger_event.pbzero.h",
   ],
   export_include_dirs: [
     "protos",

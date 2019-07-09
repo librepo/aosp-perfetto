@@ -1,0 +1,63 @@
+/*
+ * Copyright (C) 2019 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+option optimize_for = LITE_RUNTIME;
+package perfetto.protos;
+
+message SurfaceFlingerEvent {
+  optional uint32 frame_number = 1;
+  enum SFEventType {
+    LATCH = 0;
+    ACQUIRE = 1;
+    COMPOSITION = 2;
+    POST = 3;
+    PRESENT = 4;
+    CLIENT_TARGET = 5;
+    RELEASE = 6;
+  }
+  optional SFEventType type = 2;
+  repeated string layer_name = 3;
+  optional uint64 duration = 4;
+  optional uint32 buffer_id = 5;
+}
+
+message BufferDescription {
+  optional uint32 id = 1;
+  optional uint32 pid = 2;
+  optional uint64 allocation_size = 3;
+  optional uint64 base_address = 4;
+  optional uint32 bytes_per_element = 5;
+  optional uint32 bytes_per_row = 6;
+  optional uint32 width = 7;
+  optional uint32 height = 8;
+  optional uint32 actual_width = 9;
+  optional uint32 actual_height = 10;
+  optional bool   is_in_use = 11;
+  optional uint32 local_use_count = 12;
+  optional uint32 pixel_format = 13;
+  optional uint32 plane_count = 14;
+  optional uint64 usage = 15;
+  // dynamic metadata
+  optional uint32 transform = 16;
+  optional uint32 dataspace = 17;
+  optional bool   has_HDR_metadata = 18;
+  optional uint32 alpha = 19;
+}
+
+message BufferChangeEvent {
+  optional BufferDescription description = 1;
+}

@@ -19,6 +19,7 @@ import("../../../../gn/protozero_library.gni")
 android_proto_names = [
   "android_log.proto",
   "packages_list.proto",
+  "surfaceflinger_event.proto",
 ]
 
 proto_library("lite") {
