@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d81ffd3_09a9ab0b",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1489981
+      },
+      "writtenOn": "2019-07-09T22:51:19Z",
+      "side": 1,
+      "message": "I would hold off on the TransactionEvent and TransactionType definition as the display team may want a different level of detail. For now remove this event.\n\nAs an example, here is the list of operations that a transaction could do\nhttps://cs.corp.google.com/android/frameworks/native/libs/gui/include/gui/SurfaceComposerClient.h?l\u003d324",
+      "revId": "a502827c3b3bad3c7f2cada407366275c4e66b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
