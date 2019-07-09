@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c751d71d_a6092499",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-09T14:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1826578_1cf4c366",
+      "range": {
+        "startLine": 118,
+        "startChar": 7,
+        "endLine": 118,
+        "endChar": 18
+      },
+      "revId": "d0aeefa5cefac4ab28d7e32b1a29818b2fb6c51e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9613360_be0facb6",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "d0aeefa5cefac4ab28d7e32b1a29818b2fb6c51e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fff26a4f_7e9303fb",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-09T14:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9613360_be0facb6",
+      "range": {
+        "startLine": 147,
+        "startChar": 21,
+        "endLine": 147,
+        "endChar": 47
+      },
+      "revId": "d0aeefa5cefac4ab28d7e32b1a29818b2fb6c51e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "16ee53e8_465770da",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-09T14:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "046e452f_19fa9f5b",
+      "range": {
+        "startLine": 173,
+        "startChar": 11,
+        "endLine": 173,
+        "endChar": 26
+      },
+      "revId": "d0aeefa5cefac4ab28d7e32b1a29818b2fb6c51e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b49446b_de60b3df",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-07-08T16:58:09Z",
       "side": 1,
       "message": "btw, I wonder if we need to escape some characters during import... Not sure if we have arg names that contain e.g. dots or [ ] brackets. Might be worth adding a TODO to here and/or in ProtoTraceParser.",
+      "range": {
+        "startLine": 183,
+        "startChar": 15,
+        "endLine": 183,
+        "endChar": 45
+      },
+      "revId": "d0aeefa5cefac4ab28d7e32b1a29818b2fb6c51e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dd711a7_3fa60601",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-09T14:47:35Z",
+      "side": 1,
+      "message": "I haven\u0027t seen any names with dots or brackets in Chrome traces, but agree that we should handle this case correctly.\n\nI\u0027m not sure what the best solution should be. For now I added a comment in ProtoTraceParser.",
+      "parentUuid": "8b49446b_de60b3df",
       "range": {
         "startLine": 183,
         "startChar": 15,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "59598deb_9692683b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-09T14:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c87d3ad8_5bf6a8d5",
+      "range": {
+        "startLine": 184,
+        "startChar": 14,
+        "endLine": 184,
+        "endChar": 44
+      },
+      "revId": "d0aeefa5cefac4ab28d7e32b1a29818b2fb6c51e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bad35af1_8a3aa276",
         "filename": "src/trace_processor/export_json_unittest.cc",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "d0aeefa5cefac4ab28d7e32b1a29818b2fb6c51e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a61cf7_5babe36a",
+        "filename": "src/trace_processor/export_json_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-09T14:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bad35af1_8a3aa276",
+      "range": {
+        "startLine": 208,
+        "startChar": 21,
+        "endLine": 208,
+        "endChar": 36
+      },
+      "revId": "d0aeefa5cefac4ab28d7e32b1a29818b2fb6c51e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
