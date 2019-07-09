@@ -85,6 +85,9 @@ config("default") {
       "-fcolor-diagnostics",
       "-fdiagnostics-show-template-tree",
     ]
+    if (is_hermetic_clang) {
+      ldflags += [ "-fuse-ld=lld" ]
+    }
   }
 
   if (is_lto) {
@@ -196,11 +199,13 @@ config("release") {
     ldflags = [ "-dead_strip" ]
   } else {
     ldflags = [
-      "-fuse-ld=gold",
       "-Wl,--gc-sections",
       "-Wl,--icf=all",
       "-Wl,-O1",
     ]
+    if (!is_hermetic_clang) {
+      ldflags += [ "-fuse-ld=gold" ]
+    }
   }
   defines = [ "NDEBUG" ]
 }
