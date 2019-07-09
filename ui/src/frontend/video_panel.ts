@@ -35,6 +35,7 @@ export class VideoPanel implements m.Component {
             const isMovie = true;
             globals.dispatch(Actions.addNote({timestamp, color, isMovie}));
             elem.currentTime = timestamp - offset;
+            globals.frontendLocalState.setVidTimestamp(timestamp);
           }
         },
       },
