@@ -218,6 +218,24 @@
       "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a20aebb_0a6c944d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-09T16:40:58Z",
+      "side": 1,
+      "message": "Even if I revert these changes, `git cl format` format it again like in the changes here",
+      "parentUuid": "b7a14494_62da935f",
+      "revId": "86c7117f81b8639cc6409a4eec57331ce0b55f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
