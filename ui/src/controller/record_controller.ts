@@ -17,6 +17,7 @@ import {
   AndroidLogId,
   AndroidPowerConfig,
   BufferConfig,
+  ChromeConfig,
   DataSourceConfig,
   FtraceConfig,
   ProcessStatsConfig,
@@ -24,7 +25,7 @@ import {
   TraceConfig
 } from '../common/protos';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
-import {RecordConfig, MAX_TIME} from '../common/state';
+import {MAX_TIME, RecordConfig} from '../common/state';
 
 import {Controller} from './controller';
 import {App} from './globals';
@@ -37,9 +38,9 @@ export function genConfigProto(uiCfg: RecordConfig): Uint8Array {
   const protoCfg = new TraceConfig();
   protoCfg.durationMs = uiCfg.durationMs;
 
-  var time = protoCfg.durationMs / 1000;
+  let time = protoCfg.durationMs / 1000;
 
-  if(time > MAX_TIME) {
+  if (time > MAX_TIME) {
     time = MAX_TIME;
   }
 
@@ -74,6 +75,8 @@ export function genConfigProto(uiCfg: RecordConfig): Uint8Array {
   const ftraceEvents = new Set<string>(uiCfg.ftrace ? uiCfg.ftraceEvents : []);
   const atraceCats = new Set<string>(uiCfg.atrace ? uiCfg.atraceCats : []);
   const atraceApps = new Set<string>();
+  const chromeCategories = new Set<string>();
+
   let procThreadAssociationPolling = false;
   let procThreadAssociationFtrace = false;
   let trackInitialOomScore = false;
@@ -218,6 +221,69 @@ export function genConfigProto(uiCfg: RecordConfig): Uint8Array {
     protoCfg.dataSources.push(ds);
   }
 
+  if (uiCfg.taskScheduling) {
+    chromeCategories.add('toplevel');
+    chromeCategories.add('sequence_manager');
+    chromeCategories.add('disabled-by-default-toplevel.flow');
+  }
+
+  if (uiCfg.IPCFlows) {
+    chromeCategories.add('toplevel');
+    chromeCategories.add('disabled-by-default-ipc.flow');
+  }
+
+  if (uiCfg.JSExecution) {
+    chromeCategories.add('toplevel');
+    chromeCategories.add('v8');
+  }
+
+  if (uiCfg.webContentRendering) {
+    chromeCategories.add('toplevel');
+    chromeCategories.add('blink');
+    chromeCategories.add('cc');
+    chromeCategories.add('gpu');
+  }
+  if (uiCfg.UIRendering) {
+    chromeCategories.add('toplevel');
+    chromeCategories.add('cc');
+    chromeCategories.add('gpu');
+    chromeCategories.add('viz');
+    chromeCategories.add('ui');
+    chromeCategories.add('views');
+  }
+  if (uiCfg.inputEvents) {
+    chromeCategories.add('toplevel');
+    chromeCategories.add('benchmark');
+    chromeCategories.add('evdev');
+    chromeCategories.add('input');
+    chromeCategories.add('disabled-by-default-toplevel.flow');
+  }
+  if (uiCfg.navigationAndLoading) {
+    chromeCategories.add('loading');
+    chromeCategories.add('net');
+    chromeCategories.add('netlog');
+  }
+  if (chromeCategories.size !== 0) {
+    const traceConfigJson = JSON.stringify([...chromeCategories.values()])
+                                .replace(new RegExp('"', 'g'), '\\"');
+
+    const traceDs = new TraceConfig.DataSource();
+    traceDs.config = new DataSourceConfig();
+    traceDs.config.targetBuffer = 0;
+    traceDs.config.name = 'org.chromium.trace_event';
+    traceDs.config.chromeConfig = new ChromeConfig();
+    traceDs.config.chromeConfig.traceConfig = traceConfigJson;
+    protoCfg.dataSources.push(traceDs);
+
+
+    const metadataDs = new TraceConfig.DataSource();
+    metadataDs.config = new DataSourceConfig();
+    metadataDs.config.targetBuffer = 0;
+    metadataDs.config.name = 'org.chromium.trace_metadata';
+    metadataDs.config.chromeConfig = new ChromeConfig();
+    metadataDs.config.chromeConfig.traceConfig = traceConfigJson;
+    protoCfg.dataSources.push(metadataDs);
+  }
   // Keep these last. The stages above can enrich them.
 
   if (sysStatsCfg !== undefined) {
