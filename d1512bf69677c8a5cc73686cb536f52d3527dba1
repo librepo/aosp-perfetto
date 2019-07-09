@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5908137d_51d4140e",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-09T07:37:55Z",
+      "side": 1,
+      "message": "nit: should we early out if this is nullptr before computing all_data_sources_started above?",
+      "range": {
+        "startLine": 249,
+        "startChar": 36,
+        "endLine": 249,
+        "endChar": 69
+      },
+      "revId": "d1512bf69677c8a5cc73686cb536f52d3527dba1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
