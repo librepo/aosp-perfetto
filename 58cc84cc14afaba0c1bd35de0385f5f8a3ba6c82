@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "600b7561_fd352f6c",
+        "filename": "infra/ci/frontend/static/script.js",
+        "patchSetId": 85
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-09T15:59:48Z",
+      "side": 1,
+      "message": "nit: could be const",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "58cc84cc14afaba0c1bd35de0385f5f8a3ba6c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "770a8c75_b6f27d02",
+        "filename": "infra/ci/frontend/static/script.js",
+        "patchSetId": 85
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-09T15:59:48Z",
+      "side": 1,
+      "message": "nit, could be:\n\ngetBranchKeys: () \u003d\u003e {\n return ...;\n}\n\nor:\n\ngetBranchKeys: () \u003d\u003e Object.keys(state.dbBranches).sort().reverse(),",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 30
+      },
+      "revId": "58cc84cc14afaba0c1bd35de0385f5f8a3ba6c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94b50a41_e85fb95d",
+        "filename": "infra/ci/frontend/static/script.js",
+        "patchSetId": 85
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-09T15:59:48Z",
+      "side": 1,
+      "message": "nit: const\nnit: act \u003d id \u003d\u003e { ... }",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 5
+      },
+      "revId": "58cc84cc14afaba0c1bd35de0385f5f8a3ba6c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00d930c6_2726788d",
+        "filename": "infra/ci/frontend/static/script.js",
+        "patchSetId": 85
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-09T15:59:48Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 3
+      },
+      "revId": "58cc84cc14afaba0c1bd35de0385f5f8a3ba6c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b0ec161_a119d851",
+        "filename": "infra/ci/frontend/static/script.js",
+        "patchSetId": 85
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-09T15:59:48Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 422,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 3
+      },
+      "revId": "58cc84cc14afaba0c1bd35de0385f5f8a3ba6c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e15a518_dfbfbe96",
+        "filename": "infra/ci/frontend/static/script.js",
+        "patchSetId": 85
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-09T15:59:48Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 3
+      },
+      "revId": "58cc84cc14afaba0c1bd35de0385f5f8a3ba6c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b024689_b2a96a16",
+        "filename": "infra/ci/frontend/static/script.js",
+        "patchSetId": 85
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-09T15:59:48Z",
+      "side": 1,
+      "message": "nit: const makeWorkerRow \u003d\u003e workerId \u003d\u003e {\n};\nWoker -\u003e Worker",
+      "range": {
+        "startLine": 441,
+        "startChar": 4,
+        "endLine": 441,
+        "endChar": 43
+      },
+      "revId": "58cc84cc14afaba0c1bd35de0385f5f8a3ba6c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d8f8b3d_b35eed0d",
+        "filename": "infra/ci/frontend/static/script.js",
+        "patchSetId": 85
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-09T15:59:48Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 539,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 3
+      },
+      "revId": "58cc84cc14afaba0c1bd35de0385f5f8a3ba6c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc3f45d_7625cc71",
+        "filename": "infra/ci/frontend/static/script.js",
+        "patchSetId": 85
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-09T15:59:48Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 541,
+        "startChar": 4,
+        "endLine": 541,
+        "endChar": 7
+      },
+      "revId": "58cc84cc14afaba0c1bd35de0385f5f8a3ba6c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b9120e_2861d772",
+        "filename": "infra/ci/frontend/static/script.js",
+        "patchSetId": 85
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-09T15:59:48Z",
+      "side": 1,
+      "message": "nit: missing ;",
+      "range": {
+        "startLine": 572,
+        "startChar": 41,
+        "endLine": 572,
+        "endChar": 42
+      },
+      "revId": "58cc84cc14afaba0c1bd35de0385f5f8a3ba6c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
