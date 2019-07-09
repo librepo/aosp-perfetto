@@ -1,0 +1,1016 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "020d7fe3_66382ef0",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "gives.",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 8
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12c64856_cfe644ac",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "The are coupled via a Firebase DB.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96ee213c_683c6a81",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "the CI.",
+      "range": {
+        "startLine": 26,
+        "startChar": 28,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a5b740c_261896bd",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "This is ambiguous. If the Controller is stopped, the CI stops working completely?",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 53
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63f123c3_68d9f192",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": ", it",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b8758b_d36ef13d",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "it is exposed to the public via HTTP.",
+      "range": {
+        "startLine": 52,
+        "startChar": 29,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20852778_dccefffa",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "a CrOS-based",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "048c630b_d8b85a22",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "currently?",
+      "range": {
+        "startLine": 82,
+        "startChar": 34,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b269853e_0c3cc4ae",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "M?",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74c2799_8cb9e469",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "niy: trailing whitespace.",
+      "range": {
+        "startLine": 101,
+        "startChar": 72,
+        "endLine": 101,
+        "endChar": 73
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f28500e9_03b1d434",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "the sandbox prematurely",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 36
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8f8c5c2_6841f23f",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 263,
+        "startChar": 61,
+        "endLine": 263,
+        "endChar": 62
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b095df9_bd38ac89",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 277,
+        "startChar": 72,
+        "endLine": 277,
+        "endChar": 73
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f427fbf_2b2ba23d",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "nit:space",
+      "range": {
+        "startLine": 278,
+        "startChar": 24,
+        "endLine": 278,
+        "endChar": 25
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237ef0a0_7b5b937f",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "also has",
+      "range": {
+        "startLine": 327,
+        "startChar": 26,
+        "endLine": 327,
+        "endChar": 34
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a51360e5_8437ff9f",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "Ready",
+      "range": {
+        "startLine": 341,
+        "startChar": 40,
+        "endLine": 341,
+        "endChar": 48
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f6d7fd_66d7e8a6",
+        "filename": "docs/continuous-integration.md",
+        "patchSetId": 84
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "nit:space",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 2
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "326ea45c_0eb6cd17",
+        "filename": "infra/ci/Makefile",
+        "patchSetId": 84
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "nit: blank lines",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 0
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8211ea92_f23d4e4c",
+        "filename": "infra/ci/common_utils.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "nit: ConcurrentModificationError?",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b5f089a_f35a1a89",
+        "filename": "infra/ci/common_utils.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "if body is not None:\n  body \u003d json.dumps(body)\n\n?",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 51
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0e68ac_44256308",
+        "filename": "infra/ci/config.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "Out of curiosity, why the group around google.com?",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6743c64d_6ff1ef3b",
+        "filename": "infra/ci/config.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "environment variables?",
+      "range": {
+        "startLine": 63,
+        "startChar": 7,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "820a3d65_d4d0e006",
+        "filename": "infra/ci/controller/controller.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "Maybe pull this out? This is used again below.",
+      "range": {
+        "startLine": 154,
+        "startChar": 50,
+        "endLine": 154,
+        "endChar": 64
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cbc52ba_179b3231",
+        "filename": "infra/ci/controller/controller.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "Would remove this sentence, I think the reason this is fine is not that it\u0027s  rare, but because it\u0027s benign to mark a job as canceled even if it finished, if we meant to cancel it anyway.",
+      "range": {
+        "startLine": 230,
+        "startChar": 25,
+        "endLine": 230,
+        "endChar": 78
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f5ee87f_147f52fc",
+        "filename": "infra/ci/controller/controller.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "The function name does not really express this, IMO",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 239,
+        "endChar": 34
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5e45b01_77e58e40",
+        "filename": "infra/ci/controller/controller.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "https://github.com/google/styleguide/blob/gh-pages/pyguide.md#244-decision\n\nassert is used to ensure internal correctness, not to enforce correct usage nor to indicate that some unexpected event occurred.",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 15
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af3e0e31_bc9f0d05",
+        "filename": "infra/ci/controller/controller.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 19
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbdc5f66_0724e6a2",
+        "filename": "infra/ci/controller/stackdriver_metrics.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "Maybe be consistent about run_time / completion_time. They seem to refer to the same thing, just at a job vs CL level",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37944f7f_f8720b70",
+        "filename": "infra/ci/frontend/Makefile",
+        "patchSetId": 84
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "Maybe check the signature after this?\n\necho \"xterm.min.css $SHA\" | shasum -c?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 78
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03a544f0_fed0df39",
+        "filename": "infra/ci/frontend/Makefile",
+        "patchSetId": 84
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 77
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f28fc549_0dbe196a",
+        "filename": "infra/ci/frontend/Makefile",
+        "patchSetId": 84
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 92
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64b95d15_6de90e8e",
+        "filename": "infra/ci/frontend/Makefile",
+        "patchSetId": 84
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 86
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6de1ea76_ee364a1c",
+        "filename": "infra/ci/frontend/Makefile",
+        "patchSetId": 84
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 80
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5cff3fd_dcfbc6a3",
+        "filename": "infra/ci/sandbox/Dockerfile",
+        "patchSetId": 84
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "+ libxml2 for buildtools/clang/bin/lld",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9df6df_8c7a3138",
+        "filename": "infra/ci/sandbox/init.sh",
+        "patchSetId": 84
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be perfetto:perfetto?",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fd117bb_1eae7adf",
+        "filename": "infra/ci/sandbox/testrunner.sh",
+        "patchSetId": 84
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "Awesome, wanted to suggest this, turns out you are already doing that.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 78
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1602d130_10b2ee81",
+        "filename": "infra/ci/worker/Dockerfile",
+        "patchSetId": 84
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "note: Alpine uses musl as libc, not glibc. Do we care?",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 42
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f23bb1d_f3230518",
+        "filename": "infra/ci/worker/artifacts_uploader.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "if upl_size \u003e\u003d 0:\n  uploads +\u003d 1\nif upl_size \u003c 0:\n  failures +\u003d 1",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 42
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b5bdfd3_dcaf4838",
+        "filename": "infra/ci/worker/artifacts_uploader.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "Do we actually want to add a negative number if upl_size \u003c 0? I think this should be in the upl_size \u003e\u003d 0 case (see above).",
+      "range": {
+        "startLine": 85,
+        "startChar": 6,
+        "endLine": 85,
+        "endChar": 28
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6395d4f_25bcef7c",
+        "filename": "infra/ci/worker/artifacts_uploader.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "Pull this constant.",
+      "range": {
+        "startLine": 99,
+        "startChar": 15,
+        "endLine": 99,
+        "endChar": 16
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a343519f_148da17b",
+        "filename": "infra/ci/worker/gce-startup-script.sh",
+        "patchSetId": 84
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "Do we also want set -uo pipefail here?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 6
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f55edb09_a1361444",
+        "filename": "infra/ci/worker/gce-startup-script.sh",
+        "patchSetId": 84
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "There is no SHARED_WORKER_CACHE in config.py",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8fddb86_c72f88f7",
+        "filename": "infra/ci/worker/run_job.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "This temporary is not really needed, let\u0027s just open(os.devnull) below.",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4976b45b_047293f2",
+        "filename": "infra/ci/worker/worker.py",
+        "patchSetId": 84
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-09T11:10:19Z",
+      "side": 1,
+      "message": "nit: acquire",
+      "range": {
+        "startLine": 48,
+        "startChar": 22,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "0c07656308f0d65cb39bd462e4e3857670a1dd60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
