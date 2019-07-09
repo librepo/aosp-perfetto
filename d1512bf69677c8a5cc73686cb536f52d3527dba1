@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "28c938dc_22d072b7",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-09T15:31:10Z",
+      "side": 1,
+      "message": "I do actually -- BlockingStartAndStop relies on MockDataSource being already registered. This is a bit tricky because you can\u0027t unregister data sources and you can\u0027t register the same data source type twice (each registration needs unique static storage).",
+      "parentUuid": "c425aa7d_73e1d986",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 21
+      },
+      "revId": "d1512bf69677c8a5cc73686cb536f52d3527dba1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4f11c68_ebbc8d0c",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-09T08:37:28Z",
       "side": 1,
       "message": "isn\u0027t this base/event.h?\nfor the notifier IMHO setting a lambda in place is clearer, e.g.:\n consumer-\u003eblocking_start_complete_callback_ \u003d [event\u0026] {event.notify()};",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "d1512bf69677c8a5cc73686cb536f52d3527dba1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcf6fae_962b33c9",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-09T15:31:10Z",
+      "side": 1,
+      "message": "base/event.h only works with poll/select -- did you mean some other class I missed?\n\nDid the latter refactor.",
+      "parentUuid": "c4f11c68_ebbc8d0c",
       "range": {
         "startLine": 45,
         "startChar": 7,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "57b36149_fcbc210a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-09T15:31:10Z",
+      "side": 1,
+      "message": "Yep, we already do that for all the data sources registered by the muxer. Of course, there might be other data sources that haven\u0027t gone through the muxer (e.g., with system tracing), but there\u0027s no way for us to observer them either. Added a note to the API comment.",
+      "parentUuid": "55b9d6f0_8879a3b2",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 66
+      },
+      "revId": "d1512bf69677c8a5cc73686cb536f52d3527dba1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5908137d_51d4140e",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -115,6 +187,30 @@
       "revId": "d1512bf69677c8a5cc73686cb536f52d3527dba1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2bdf9d4_e458c533",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-09T15:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5908137d_51d4140e",
+      "range": {
+        "startLine": 249,
+        "startChar": 36,
+        "endLine": 249,
+        "endChar": 69
+      },
+      "revId": "d1512bf69677c8a5cc73686cb536f52d3527dba1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
