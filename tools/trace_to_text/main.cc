@@ -32,7 +32,7 @@ namespace {
 
 int Usage(const char* argv0) {
   printf(
-      "Usage: %s systrace|json|text|profile [trace.pb] "
+      "Usage: %s systrace|json|text|profile [--truncate] [trace.pb] "
       "[trace.txt]\n",
       argv0);
   return 1;
@@ -41,6 +41,8 @@ int Usage(const char* argv0) {
 }  // namespace
 
 int main(int argc, char** argv) {
+  uint64_t file_size_limit = std::numeric_limits<uint64_t>::max();
+  int next_arg = 2;
   for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "-v") == 0 || strcmp(argv[i], "--version") == 0) {
       printf("%s\n", PERFETTO_GET_GIT_REVISION());
@@ -48,13 +50,19 @@ int main(int argc, char** argv) {
     }
   }
 
-  if (argc < 2)
+  if (argc > 2 &&
+      (strcmp(argv[2], "-t") == 0 || strcmp(argv[2], "--truncate") == 0)) {
+    file_size_limit = 1024u * 1024u * 100u;  // 100mb
+    next_arg = 3;
+  }
+
+  if (argc < next_arg)
     return Usage(argv[0]);
 
   std::istream* input_stream;
   std::ifstream file_istream;
-  if (argc > 2) {
-    const char* file_path = argv[2];
+  if (argc > next_arg) {
+    const char* file_path = argv[next_arg];
     file_istream.open(file_path, std::ios_base::in | std::ios_base::binary);
     if (!file_istream.is_open())
       PERFETTO_FATAL("Could not open %s", file_path);
@@ -71,8 +79,8 @@ int main(int argc, char** argv) {
 
   std::ostream* output_stream;
   std::ofstream file_ostream;
-  if (argc > 3) {
-    const char* file_path = argv[3];
+  if (argc > next_arg + 1) {
+    const char* file_path = argv[next_arg + 1];
     file_ostream.open(file_path, std::ios_base::out | std::ios_base::trunc);
     if (!file_ostream.is_open())
       PERFETTO_FATAL("Could not open %s", file_path);
@@ -85,9 +93,11 @@ int main(int argc, char** argv) {
 
   if (format == "json")
     return perfetto::trace_to_text::TraceToSystrace(input_stream, output_stream,
+                                                    file_size_limit,
                                                     /*wrap_in_json=*/true);
   if (format == "systrace")
     return perfetto::trace_to_text::TraceToSystrace(input_stream, output_stream,
+                                                    file_size_limit,
                                                     /*wrap_in_json=*/false);
   if (format == "text")
     return perfetto::trace_to_text::TraceToText(input_stream, output_stream);
