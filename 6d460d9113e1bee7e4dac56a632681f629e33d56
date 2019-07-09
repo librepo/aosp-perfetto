@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65427c94_0ef8fd49",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-09T13:14:57Z",
+      "side": 1,
+      "message": "Is this fast enough to be a view?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "6d460d9113e1bee7e4dac56a632681f629e33d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a8ac979_2f5a91d7",
+        "filename": "src/trace_processor/metrics/android/process_mem.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-09T13:14:57Z",
+      "side": 1,
+      "message": "Do we need DROP VIEW for the other tables below?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "6d460d9113e1bee7e4dac56a632681f629e33d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5fd97c6_c43f1240",
+        "filename": "test/metrics/android_mem_counters.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-09T13:14:57Z",
+      "side": 1,
+      "message": "Why are this and below numbers changing?",
+      "range": {
+        "startLine": 82,
+        "startChar": 20,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "6d460d9113e1bee7e4dac56a632681f629e33d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
