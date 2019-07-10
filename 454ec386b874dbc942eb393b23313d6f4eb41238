@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32f05d79_0067517d",
+        "filename": "src/trace_processor/process_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-10T16:24:50Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "454ec386b874dbc942eb393b23313d6f4eb41238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "362a3162_f03fa1b5",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-10T16:24:50Z",
+      "side": 1,
+      "message": "Adding:\n\nUniqueTid parent_utid \u003d it-\u003efirst;\nUniquePid child_upid \u003d it-\u003esecond;\n\nmight make the below clearer",
+      "revId": "454ec386b874dbc942eb393b23313d6f4eb41238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "765a56e0_1f26f0d0",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-10T16:24:50Z",
+      "side": 1,
+      "message": "maybe child_upid",
+      "range": {
+        "startLine": 272,
+        "startChar": 16,
+        "endLine": 272,
+        "endChar": 26
+      },
+      "revId": "454ec386b874dbc942eb393b23313d6f4eb41238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "203b1a5f_2e3973ff",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-10T16:24:50Z",
+      "side": 1,
+      "message": "child here maybe also",
+      "range": {
+        "startLine": 276,
+        "startChar": 12,
+        "endLine": 276,
+        "endChar": 17
+      },
+      "revId": "454ec386b874dbc942eb393b23313d6f4eb41238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
