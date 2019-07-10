@@ -1,0 +1,9 @@
+Verified+1: kokoro <noreply+kokoro@google.com>
+Code-Review+1: Sidath Senanayake <sidaths@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Isabelle Taylor <taylori@google.com>
+Submitted-at: Wed, 10 Jul 2019 08:36:32 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1012258
+Project: platform/external/perfetto
+Branch: refs/heads/master
