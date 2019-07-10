@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "99e736ad_b2fe15d4",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-10T15:52:40Z",
+      "side": 1,
+      "message": "Does the trace_metadata datasouce need the whole config again?",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 65
+      },
+      "revId": "53d71f316692ac4452cae7623d8709685ae76750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5d69c83_130341af",
         "filename": "ui/src/controller/record_controller_jsdomtest.ts",
         "patchSetId": 6
