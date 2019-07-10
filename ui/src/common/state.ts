@@ -19,8 +19,6 @@
  */
 export interface ObjectById<Class extends{id: string}> { [id: string]: Class; }
 
-export const MAX_TIME = 180;
-
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
 export interface TrackState {

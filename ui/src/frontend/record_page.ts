@@ -17,7 +17,7 @@ import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
-import {RecordMode, MAX_TIME} from '../common/state';
+import {RecordMode} from '../common/state';
 
 import {globals} from './globals';
 import {createPage} from './pages';
@@ -409,8 +409,6 @@ function AndroidSettings(cssClass: string) {
 
 
 function AdvancedSettings(cssClass: string) {
-  const S = (x: number) => x * 1000;
-  const M = (x: number) => x * 1000 * 60;
   return m(
       `.record-section${cssClass}`,
       m(Probe,
@@ -457,20 +455,10 @@ function AdvancedSettings(cssClass: string) {
         {
           title: 'Screen Recording',
           img: '',
-          descr: `Records the screen along with running a trace. Max
-                  time of recording is 3 minutes (180 seconds).`,
+          descr: `Records the screen along with running a trace.`,
           setEnabled: (cfg, val) => cfg.screenRecord = val,
           isEnabled: (cfg) => cfg.screenRecord,
-        } as ProbeAttrs,
-        m(Slider, {
-          title: 'Max duration',
-          icon: 'timer',
-          values: [S(10), S(15), S(30), S(60), M(2), M(3)],
-          isTime: true,
-          unit: 'm:s',
-          set: (cfg, val) => cfg.durationMs = val,
-          get: (cfg) => cfg.durationMs,
-        } as SliderAttrs),));
+        } as ProbeAttrs));
 }
 
 function Instructions(cssClass: string) {
@@ -481,10 +469,6 @@ function Instructions(cssClass: string) {
 
   const cfg = globals.state.recordConfig;
   var time = cfg.durationMs / 1000;
-
-  if (time > MAX_TIME) {
-    time = MAX_TIME;
-  }
 
   const pbtx = data ? data.pbtxt : '';
   let cmd = '';
