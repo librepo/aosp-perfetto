@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "625fc86a_314c2c96",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-10T14:03:06Z",
+      "side": 1,
+      "message": "@Hector: Should we modify toPbtxt() to handle this escaping?",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 50
+      },
+      "revId": "c8334692e3d50c04026bbb3a82d461959f9b9e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e44209_c19d9d45",
+        "filename": "ui/src/controller/record_controller_jsdomtest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-10T14:03:06Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be in the output, since traceConfigSource should only has \"name\" and \"chrome_config\".",
+      "range": {
+        "startLine": 135,
+        "startChar": 34,
+        "endLine": 136,
+        "endChar": 12
+      },
+      "revId": "c8334692e3d50c04026bbb3a82d461959f9b9e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
