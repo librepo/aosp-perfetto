@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37dbd058_510b28b6",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-10T09:48:03Z",
+      "side": 1,
+      "message": "Thanks for fixing this oversight of mine :)",
+      "range": {
+        "startLine": 1763,
+        "startChar": 18,
+        "endLine": 1763,
+        "endChar": 22
+      },
+      "revId": "c834497f4f6cc6c5bd64d9997d8b4cfa410e51e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
