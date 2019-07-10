@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "eb38759e_879d396e",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-10T14:15:30Z",
+      "side": 1,
+      "message": "Yes that sounds good to me",
+      "parentUuid": "625fc86a_314c2c96",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 50
+      },
+      "revId": "c8334692e3d50c04026bbb3a82d461959f9b9e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0e44209_c19d9d45",
         "filename": "ui/src/controller/record_controller_jsdomtest.ts",
         "patchSetId": 3
