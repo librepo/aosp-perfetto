@@ -18,10 +18,12 @@ import {globals} from './globals';
 import {Actions} from '../common/actions';
 import {randomColor} from './colorizer';
 
+// import {PanAndZoomHandler} from './pan_and_zoom_handler';
+
 export class VideoPanel implements m.Component {
     view() {
       // To offset delay between trace and video
-      const offset = globals.state.traceTime.startSec - 1.08700648;
+      const offset = globals.state.traceTime.startSec - 1.0737;
       const ts = globals.frontendLocalState.vidTimestamp - offset;
       const vid = m('video#video_pane', {
         controls: true,
@@ -38,6 +40,10 @@ export class VideoPanel implements m.Component {
             globals.frontendLocalState.setVidTimestamp(timestamp);
           }
         },
+        // ontimeupdate: (e: Event) => {
+        //   const elem = e.target as HTMLVideoElement;
+        //   console.log(elem.currentTime);
+        // },
       },
       m('source', { src: globals.state.video, type: 'video/mp4' }));
       return vid;
