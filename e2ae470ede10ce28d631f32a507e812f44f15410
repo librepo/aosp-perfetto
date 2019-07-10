@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50df2dcb_c0e5dd36",
+        "filename": "ui/src/controller/record_controller_jsdomtest.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-10T15:41:35Z",
+      "side": 1,
+      "message": "nit: let\u0027s also expect this for traceConfig (in addition to traceConfigM)",
+      "range": {
+        "startLine": 134,
+        "startChar": 9,
+        "endLine": 134,
+        "endChar": 21
+      },
+      "revId": "e2ae470ede10ce28d631f32a507e812f44f15410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
