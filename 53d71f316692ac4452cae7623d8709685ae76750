@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5d69c83_130341af",
+        "filename": "ui/src/controller/record_controller_jsdomtest.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-10T15:50:26Z",
+      "side": 1,
+      "message": "nit: don\u0027t need this anymore then :)",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 64
+      },
+      "revId": "53d71f316692ac4452cae7623d8709685ae76750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
