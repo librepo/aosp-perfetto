@@ -25,7 +25,7 @@ from google.appengine.api import taskqueue
 
 from config import DB, GERRIT_HOST, GERRIT_PROJECT, GERRIT_POLL_SEC, PROJECT
 from config import CI_SITE, GERRIT_VOTING_ENABLED, JOB_CONFIGS, LOGS_TTL_DAYS
-from config import TRUSTED_EMAILS, GCS_ARTIFACTS
+from config import TRUSTED_EMAILS, GCS_ARTIFACTS, JOB_TIMEOUT_SEC
 
 from common_utils import req, utc_now_iso, parse_iso_time, SCOPES
 from stackdriver_metrics import STACKDRIVER_METRICS
@@ -222,16 +222,13 @@ def cancel_older_jobs(handler):
   last_key = '%s-%s' % (cl, int(patchset) - 1)
   filter = 'orderBy="$key"&startAt="%s"&endAt="%s"' % (first_key, last_key)
   cl_objs = req('GET', '%s/cls.json?%s' % (DB, filter)) or {}
-  patch_obj = {}
   for cl_obj in cl_objs.itervalues():
     for job_id, job_completed in cl_obj['jobs'].iteritems():
       if not job_completed:
         # This is racy: workers can complete the queued jobs while we mark them
         # as cancelled. The result of such race is still acceptable.
         logging.info('Cancelling job for previous patchset %s', job_id)
-        patch_obj['jobs_queued/%s' % job_id] = {}  # "= {}" deletes the entry.
-        patch_obj['jobs/%s/status' % job_id] = 'CANCELLED'
-  req('PATCH', DB + '.json', body=patch_obj)
+        defer('cancel_job', job_id=job_id)
 
 
 def check_pending_cls(handler):
@@ -351,6 +348,31 @@ def queue_postsubmit_jobs(handler):
   req('PATCH', DB + '.json', body=patch_obj)
 
 
+def delete_stale_jobs(handler):
+  '''Deletes jobs that are left in the running queue for too long
+
+  This is usually due to a crash in the VM that handles them.
+  '''
+  running_jobs = req('GET', '%s/jobs_running.json?shallow=true' % (DB))
+  for job_id in running_jobs.iterkeys():
+    job = req('GET', '%s/jobs/%s.json' % (DB, job_id))
+    time_started = parse_iso_time(job.get('time_started', utc_now_iso()))
+    age = (datetime.now() - time_started).total_seconds()
+    if job.get('status') != 'STARTED' or age > JOB_TIMEOUT_SEC * 2:
+      defer('cancel_job', job_id=job_id)
+
+
+def cancel_job(handler):
+  job_id = handler.request.get('job_id')
+  patch_obj = {
+    'jobs_running/%s' % job_id: {},  # = DELETE,
+    'jobs_queued/%s' % job_id: {},  # = DELETE,
+    'jobs/%s/status': 'CANCELLED',
+    'jobs/%s/time_ended': utc_now_iso(),
+  }
+  req('PATCH', DB + '.json', body=patch_obj)
+
+
 def delete_expired_logs(handler):
   logs = req('GET', '%s/logs.json?shallow=true' % (DB))
   for job_id in logs.iterkeys():
@@ -415,6 +437,8 @@ class ControllerHandler(webapp2.RequestHandler):
       'update_cl_metrics': update_cl_metrics,
       'delete_expired_logs': delete_expired_logs,
       'delete_job_logs': delete_job_logs,
+      'delete_stale_jobs': delete_stale_jobs,
+      'cancel_job': cancel_job,
   }
 
   def handle(self, action):
