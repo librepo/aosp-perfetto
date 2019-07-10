@@ -1,0 +1,10 @@
+Autosubmit+1: Primiano Tucci <primiano@google.com>
+Presubmit-Ready+1: Treehugger Robot <android-test-infra-android-presubmit-service@system.gserviceaccount.com>
+Code-Review-1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Florian Mayer <fmayer@google.com>
+Verified+1: kokoro <noreply+kokoro@google.com>
+Submitted-by: Primiano Tucci <primiano@google.com>
+Submitted-at: Wed, 10 Jul 2019 11:05:24 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1013549
+Project: platform/external/perfetto
+Branch: refs/heads/master
