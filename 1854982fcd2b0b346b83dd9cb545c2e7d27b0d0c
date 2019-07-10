@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "968d8fc4_0ff1e9a3",
+        "filename": "ui/src/controller/record_controller_jsdomtest.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-10T15:03:05Z",
+      "side": 1,
+      "message": "now that you\u0027ve moved the toPbtxt test separately, let\u0027s also verify that the traceConfig generated here is as expected (and doesn\u0027t only include \u0027included_categories\u0027), i.e something like:\n\nconst expectedTraceConfig \u003d \u0027{\"included_categories\":[\"toplevel\",...]}\u0027;\n...\nexpect(traceConfig).toBe(expectedTraceConfig);\n...\nexpect(traceConfigM).toBe(expectedTraceConfig);\n\nor, if you want to be really adventurous and/or want to avoid having to list explicit categories, parse the config from JSON and verify that it (a) parses into a JS object and (b) \"included_categories\" is a list of strings with length \u003e 1.",
+      "range": {
+        "startLine": 131,
+        "startChar": 26,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "revId": "1854982fcd2b0b346b83dd9cb545c2e7d27b0d0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
