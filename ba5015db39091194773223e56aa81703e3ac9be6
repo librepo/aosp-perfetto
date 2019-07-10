@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5f67cad_1a198f5f",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-10T16:51:44Z",
+      "side": 1,
+      "message": "next_arg logic is a little complicated and also (if I understand correctly)\nit enforces the position of --truncate in the middle of the other options which is a little unusual.\n\nMaybe instead the structure could be:\n\nuint64_t file_size_limit \u003d ...;\nstd::vector\u003cchar*\u003e positional_args;\nfor (size_t i\u003d1; i\u003cargc; i++) {\n  if (is \"-t\" or \"-truncate\") {\n    // ...\n  } else {\n    positional_args.push_back(argv[i]);\n  }\n}\n\nthen the code below could be almost unchanged % argv[x] -\u003e positional_args[x-1]",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "ba5015db39091194773223e56aa81703e3ac9be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3a5b4a_cf993e2f",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-10T16:51:44Z",
+      "side": 1,
+      "message": "nit: maybe we should return 1; here with a message about --truncate not working with text/profile",
+      "revId": "ba5015db39091194773223e56aa81703e3ac9be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
