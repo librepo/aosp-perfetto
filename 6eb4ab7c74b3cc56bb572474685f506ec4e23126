@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "afe46994_d6961375",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-10T13:18:30Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "653c3cad_c6be0e1f",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 48
+      },
+      "revId": "6eb4ab7c74b3cc56bb572474685f506ec4e23126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d24bb5f6_f2666bcf",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 6
