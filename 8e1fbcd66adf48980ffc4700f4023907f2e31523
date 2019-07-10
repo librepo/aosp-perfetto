@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f86bbcb_f799fe2a",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-10T13:35:10Z",
+      "side": 1,
+      "message": "might be slightly better to iterate over newState, this way round we I think we won\u0027t redraw if:\n\noldState \u003d {foo: 42};\nnewState \u003d {foo: 42, bar: \"new key\"}\n\nIterating over newState has the reverse problem:\n\noldState \u003d {foo: 42,  bar: \"old key\"};\nnewState \u003d {foo: 42}\n\nbut that is probably much rarer\n\n\n(technically it would be best to iterate over the union of both keys but it seems like a bit of a waste)",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "8e1fbcd66adf48980ffc4700f4023907f2e31523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6737ea45_57e4b4a7",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-10T13:35:10Z",
+      "side": 1,
+      "message": "You could move the for loop above to here and avoid the |changed| variable:\n\nfor (const key in oldState)\n  if (...) {\n    this.redraw();\n    return;\n  }\n}\n\nbut this is fine also.",
+      "revId": "8e1fbcd66adf48980ffc4700f4023907f2e31523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dacba3b_bbf47afd",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-10T13:35:10Z",
+      "side": 1,
+      "message": "nit:\n\nif (foo) bar;\n\nor\n\nif (foo) {\n  bar;\n}\n\nnot\n\nif (foo) (bar);",
+      "range": {
+        "startLine": 89,
+        "startChar": 31,
+        "endLine": 89,
+        "endChar": 32
+      },
+      "revId": "8e1fbcd66adf48980ffc4700f4023907f2e31523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
