@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "cdf83c78_c733ec3b",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-10T16:27:07Z",
+      "side": 1,
+      "message": "Yeah I\u0027m not sure how to create a deep copy of a proto js wrapper class wither. I think this is the simplest way to do what you want, I just wasn\u0027t sure that you actually wanted that. lgtm",
+      "parentUuid": "7425a37a_12dfcec7",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 65
+      },
+      "revId": "53d71f316692ac4452cae7623d8709685ae76750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5d69c83_130341af",
         "filename": "ui/src/controller/record_controller_jsdomtest.ts",
         "patchSetId": 6
