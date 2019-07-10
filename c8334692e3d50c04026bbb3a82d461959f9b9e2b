@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "74aac03a_d15dfcf4",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-10T14:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01bdc5d5_84f6685c",
+      "revId": "c8334692e3d50c04026bbb3a82d461959f9b9e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "625fc86a_314c2c96",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 3
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "25857b43_db465291",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-10T14:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb38759e_879d396e",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 50
+      },
+      "revId": "c8334692e3d50c04026bbb3a82d461959f9b9e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0e44209_c19d9d45",
         "filename": "ui/src/controller/record_controller_jsdomtest.ts",
         "patchSetId": 3
@@ -77,6 +119,30 @@
       "writtenOn": "2019-07-10T14:03:06Z",
       "side": 1,
       "message": "I don\u0027t think this should be in the output, since traceConfigSource should only has \"name\" and \"chrome_config\".",
+      "range": {
+        "startLine": 135,
+        "startChar": 34,
+        "endLine": 136,
+        "endChar": 12
+      },
+      "revId": "c8334692e3d50c04026bbb3a82d461959f9b9e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14662223_75871a1f",
+        "filename": "ui/src/controller/record_controller_jsdomtest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-10T14:55:37Z",
+      "side": 1,
+      "message": "I moved this to another test. But yes, was definetly wrong here!",
+      "parentUuid": "d0e44209_c19d9d45",
       "range": {
         "startLine": 135,
         "startChar": 34,
