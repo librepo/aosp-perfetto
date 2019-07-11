@@ -41,6 +41,13 @@ export class NotesPanel extends Panel {
     dom.addEventListener('mousemove', (e: Event) => {
       this.hoveredX =
         (e as MouseEvent).layerX - TRACK_SHELL_WIDTH - MOUSE_OFFSET;
+      if (globals.state.flagPauseEnabled) {
+        const timeScale = globals.frontendLocalState.timeScale;
+        const timestamp = timeScale.pxToTime(this.hoveredX) -
+                            globals.state.traceTime.startSec;
+        globals.frontendLocalState.setVidTimestamp(timestamp);
+        console.log(globals.frontendLocalState.vidTimestamp);
+      }
       globals.rafScheduler.scheduleRedraw();
     }, {passive: true});
     dom.addEventListener('mouseenter', (e: Event) => {
