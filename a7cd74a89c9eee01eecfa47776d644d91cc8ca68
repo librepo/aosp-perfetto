@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "45b0b4a4_13bdb896",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-11T13:06:21Z",
+      "side": 1,
+      "message": "Ha, ok. Actually, this only exists for specific trace events, e.g. ResourceLoad: https://cs.chromium.org/chromium/src/third_party/blink/renderer/platform/loader/fetch/resource_fetcher.cc?type\u003dcs\u0026q\u003d%5C%22resourceload%5C%22\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d985\n\nI think we still do what I mentioned in the first comment here. Let\u0027s emit all the args only for the \"b\" event.",
+      "parentUuid": "4187e4fd_8a7b6c5a",
+      "range": {
+        "startLine": 150,
+        "startChar": 39,
+        "endLine": 150,
+        "endChar": 48
+      },
+      "revId": "a7cd74a89c9eee01eecfa47776d644d91cc8ca68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffcd9919_1ff8ff91",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
