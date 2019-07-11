@@ -1,0 +1,8 @@
+Presubmit-Ready+1: Lalit Maganti <lalitm@google.com>
+Code-Review+2: Ryan Savitski <rsavitski@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Submitted-by: Lalit Maganti <lalitm@google.com>
+Submitted-at: Thu, 11 Jul 2019 16:11:16 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1014549
+Project: platform/external/perfetto
+Branch: refs/heads/master
