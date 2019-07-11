@@ -102,11 +102,6 @@ const SECTIONS = [
     expanded: true,
     items: [
       {t: 'Open trace file', a: popupFileSelectionDialog, i: 'folder_open'},
-      {
-        t: 'Open with legacy UI',
-        a: popupFileSelectionDialogOldUI,
-        i: 'folder_open'
-      },
       {t: 'Record new trace', a: navigateRecord, i: 'fiber_smart_record'},
       {t: 'Show timeline', a: navigateViewer, i: 'line_style'},
       {
@@ -137,6 +132,23 @@ const SECTIONS = [
         t: 'Open Chrome example',
         a: openTraceUrl(EXAMPLE_CHROME_TRACE_URL),
         i: 'description'
+      },
+    ],
+  },
+  {
+    title: 'Legacy UI',
+    expanded: false,
+    summary: 'Open trace with legacy UI',
+    items: [
+      {
+        t: 'Open with legacy UI',
+        a: popupFileSelectionDialogOldUI,
+        i: 'folder_open'
+      },
+      {
+        t: 'Truncate and open with legacy UI',
+        a: popupFileSelectionDialogOldUITruncate,
+        i: 'flip'
       },
     ],
   },
@@ -223,13 +235,23 @@ function popupFileSelectionDialog(e: Event) {
   e.preventDefault();
   delete getFileElement().dataset['useCatapultLegacyUi'];
   delete getFileElement().dataset['video'];
+  delete getFileElement().dataset['truncate'];
   getFileElement().click();
 }
 
 function popupFileSelectionDialogOldUI(e: Event) {
   e.preventDefault();
   delete getFileElement().dataset['video'];
+  delete getFileElement().dataset['truncate'];
   getFileElement().dataset['useCatapultLegacyUi'] = '1';
+  getFileElement().click();
+}
+
+function popupFileSelectionDialogOldUITruncate(e: Event) {
+  e.preventDefault();
+  delete getFileElement().dataset['video'];
+  getFileElement().dataset['useCatapultLegacyUi'] = '1';
+  getFileElement().dataset['truncate'] = '1';
   getFileElement().click();
 }
 
@@ -254,15 +276,29 @@ function onInputElementFileSelectionChanged(e: Event) {
   }
   if (!e.target.files) return;
   const file = e.target.files[0];
+  // Reset the value so onchange will be fired with the same file.
+  e.target.value = '';
 
   globals.frontendLocalState.localOnlyMode = false;
 
   if (e.target.dataset['useCatapultLegacyUi'] === '1') {
-    // Switch back the old catapult UI.
+    // Switch back to the old catapult UI.
     if (isLegacyTrace(file.name)) {
       openFileWithLegacyTraceViewer(file);
     } else {
-      globals.dispatch(Actions.convertTraceToJson({file}));
+      if (e.target.dataset['truncate'] === '1') {
+        globals.dispatch(Actions.convertTraceToJson({file, truncate: true}));
+        return;
+      } else if (file.size > 1024 * 1024 * 50) {
+        const size = Math.round(file.size / (1024 * 1024));
+        const result = confirm(`This trace is ${size}mb, opening it in
+            the legacy UI may fail.\nDo you want to continue?\nUse
+            \"Truncate and open with legacy UI\" to load the first 50mb or
+            launch Chrome with --js-flags=\"--max-old-space-size=10000\"
+            to open large traces.`);
+        if (!result) return;
+      }
+      globals.dispatch(Actions.convertTraceToJson({file, truncate: false}));
     }
     return;
   }
