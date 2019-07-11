@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "496ae36a_0690e1a5",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-11T12:23:28Z",
+      "side": 1,
+      "message": "This isn\u0027t in alphabetical order.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "8f9dd6de6857f52e47c1a9b24dd05cdc4fb72dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
