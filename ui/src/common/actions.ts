@@ -83,6 +83,11 @@ export const StateActions = {
     state.videoEnabled = true;
   },
 
+  changeVidState(state: StateDraft): void {
+    state.videoPlaying = !(state.videoPlaying);
+    console.log(state.videoPlaying);
+  },
+
   convertTraceToJson(_: StateDraft, args: {file: File}): void {
     ConvertTrace(args.file);
   },

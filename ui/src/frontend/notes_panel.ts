@@ -27,7 +27,7 @@ const FLAG_WIDTH = 16;
 const MOVIE_WIDTH = 16;
 const MOUSE_OFFSET = 6;
 const FLAG = `\uE153`;
-const MOVIE = '\uE8DA'
+const MOVIE = '\uE8DA';
 
 function toSummary(s: string) {
   const newlineIndex = s.indexOf('\n') > 0 ? s.indexOf('\n') : s.length;
@@ -41,6 +41,13 @@ export class NotesPanel extends Panel {
     dom.addEventListener('mousemove', (e: Event) => {
       this.hoveredX =
         (e as MouseEvent).layerX - TRACK_SHELL_WIDTH - MOUSE_OFFSET;
+      if (globals.state.flagPauseEnabled) {
+        const timeScale = globals.frontendLocalState.timeScale;
+        const timestamp = timeScale.pxToTime(this.hoveredX) -
+                            globals.state.traceTime.startSec;
+        globals.frontendLocalState.setVidTimestamp(timestamp);
+        console.log(globals.frontendLocalState.vidTimestamp);
+      }
       globals.rafScheduler.scheduleRedraw();
     }, {passive: true});
     dom.addEventListener('mouseenter', (e: Event) => {
