@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3da210c9_a0c75fe1",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2019-07-11T18:56:59Z",
+      "side": 1,
+      "message": "Here we\u0027re making a copy of \u0027file\u0027, but I don\u0027t think we need to.  It\u0027s more efficient to pass by const reference.  Follow-up at https://android-review.googlesource.com/c/platform/external/perfetto/+/1014010",
+      "revId": "0b06375587f79aa1681eb19233edaf248209fe7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a055064_b7bf6848",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2019-07-11T18:56:59Z",
+      "side": 1,
+      "message": "Here we\u0027re making a copy of \u0027str\u0027, but I don\u0027t think we need to.  It\u0027s more efficient to pass by const reference.  Follow-up at https://android-review.googlesource.com/c/platform/external/perfetto/+/1014010",
+      "revId": "0b06375587f79aa1681eb19233edaf248209fe7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
