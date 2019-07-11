@@ -1632,54 +1632,54 @@ void ProtoTraceParser::ParseTrackEvent(
   int32_t phase = legacy_event.phase();
   switch (static_cast<char>(phase)) {
     case 'B': {  // TRACE_EVENT_PHASE_BEGIN.
-      auto args_callback = [common_args_callback, storage, tts](
-                               ArgsTracker* args_tracker, RowId row_id) {
-        uint32_t slice_id = TraceStorage::ParseRowId(row_id).second;
+      auto opt_slice_id = slice_tracker->Begin(ts, utid, RefType::kRefUtid,
+                                               name_id, common_args_callback);
+      if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
         PERFETTO_DCHECK(!thread_slices->slice_count() ||
-                        thread_slices->slice_ids().back() < slice_id);
-        thread_slices->AddThreadSlice(slice_id, tts, kPendingThreadDuration,
+                        thread_slices->slice_ids().back() <
+                            opt_slice_id.value());
+        thread_slices->AddThreadSlice(opt_slice_id.value(), tts,
+                                      kPendingThreadDuration,
                                       /*thread_instruction_count=*/0,
                                       /*thread_instruction_delta=*/0);
 
-        common_args_callback(args_tracker, row_id);
-      };
-      slice_tracker->Begin(ts, utid, RefType::kRefUtid, category_id, name_id,
-                           args_callback);
+        auto chrome_slices = storage->mutable_chrome_slices();
+        chrome_slices->AddChromeSlice(opt_slice_id.value(), category_id);
+      }
       break;
     }
     case 'E': {  // TRACE_EVENT_PHASE_END.
-      auto args_callback = [common_args_callback, storage, tts](
-                               ArgsTracker* args_tracker, RowId row_id) {
-        uint32_t slice_id = TraceStorage::ParseRowId(row_id).second;
+      auto opt_slice_id = slice_tracker->End(ts, utid, RefType::kRefUtid,
+                                             name_id, common_args_callback);
+      if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
-        thread_slices->UpdateThreadDurationForSliceId(slice_id, tts);
-
-        common_args_callback(args_tracker, row_id);
-      };
-      slice_tracker->End(ts, utid, RefType::kRefUtid, category_id, name_id,
-                         args_callback);
+        thread_slices->UpdateThreadDurationForSliceId(opt_slice_id.value(),
+                                                      tts);
+      }
       break;
     }
     case 'X': {  // TRACE_EVENT_PHASE_COMPLETE.
       auto duration_ns = legacy_event.duration_us() * 1000;
       if (duration_ns < 0)
         return;
-      auto args_callback = [common_args_callback, storage, tts, &legacy_event](
-                               ArgsTracker* args_tracker, RowId row_id) {
-        uint32_t slice_id = TraceStorage::ParseRowId(row_id).second;
+      auto opt_slice_id =
+          slice_tracker->Scoped(ts, utid, RefType::kRefUtid, name_id,
+                                duration_ns, common_args_callback);
+      if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
         PERFETTO_DCHECK(!thread_slices->slice_count() ||
-                        thread_slices->slice_ids().back() < slice_id);
+                        thread_slices->slice_ids().back() <
+                            opt_slice_id.value());
         auto thread_duration_ns = legacy_event.thread_duration_us() * 1000;
-        thread_slices->AddThreadSlice(slice_id, tts, thread_duration_ns,
+        thread_slices->AddThreadSlice(opt_slice_id.value(), tts,
+                                      thread_duration_ns,
                                       /*thread_instruction_count=*/0,
                                       /*thread_instruction_delta=*/0);
 
-        common_args_callback(args_tracker, row_id);
-      };
-      slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id, name_id,
-                            duration_ns, args_callback);
+        auto chrome_slices = storage->mutable_chrome_slices();
+        chrome_slices->AddChromeSlice(opt_slice_id.value(), category_id);
+      }
       break;
     }
     case 'i':
@@ -1691,32 +1691,44 @@ void ProtoTraceParser::ParseTrackEvent(
       switch (legacy_event.instant_event_scope()) {
         case LegacyEvent::SCOPE_UNSPECIFIED:
         case LegacyEvent::SCOPE_THREAD: {
-          auto args_callback = [common_args_callback, storage, tts,
-                                duration_ns](ArgsTracker* args_tracker,
-                                             RowId row_id) {
-            auto slice_id = TraceStorage::ParseRowId(row_id).second;
+          auto opt_slice_id =
+              slice_tracker->Scoped(ts, utid, RefType::kRefUtid, name_id,
+                                    duration_ns, common_args_callback);
+          if (opt_slice_id.has_value()) {
             auto* thread_slices = storage->mutable_thread_slices();
             PERFETTO_DCHECK(!thread_slices->slice_count() ||
-                            thread_slices->slice_ids().back() < slice_id);
-            thread_slices->AddThreadSlice(slice_id, tts, duration_ns,
+                            thread_slices->slice_ids().back() <
+                                opt_slice_id.value());
+            thread_slices->AddThreadSlice(opt_slice_id.value(), tts,
+                                          duration_ns,
                                           /*thread_instruction_count=*/0,
                                           /*thread_instruction_delta=*/0);
 
-            common_args_callback(args_tracker, row_id);
-          };
-          slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id,
-                                name_id, duration_ns, args_callback);
+            auto chrome_slices = storage->mutable_chrome_slices();
+            chrome_slices->AddChromeSlice(opt_slice_id.value(), category_id);
+          }
           break;
         }
-        case LegacyEvent::SCOPE_GLOBAL:
-          slice_tracker->Scoped(ts, /*ref=*/0, RefType::kRefNoRef, category_id,
-                                name_id, duration_ns, common_args_callback);
+        case LegacyEvent::SCOPE_GLOBAL: {
+          auto opt_slice_id =
+              slice_tracker->Scoped(ts, /*ref=*/0, RefType::kRefNoRef, name_id,
+                                    duration_ns, common_args_callback);
+          if (opt_slice_id.has_value()) {
+            auto chrome_slices = storage->mutable_chrome_slices();
+            chrome_slices->AddChromeSlice(opt_slice_id.value(), category_id);
+          }
           break;
-        case LegacyEvent::SCOPE_PROCESS:
-          slice_tracker->Scoped(ts, procs->GetOrCreateProcess(pid),
-                                RefType::kRefUpid, category_id, name_id,
-                                duration_ns, common_args_callback);
+        }
+        case LegacyEvent::SCOPE_PROCESS: {
+          auto opt_slice_id = slice_tracker->Scoped(
+              ts, procs->GetOrCreateProcess(pid), RefType::kRefUpid, name_id,
+              duration_ns, common_args_callback);
+          if (opt_slice_id.has_value()) {
+            auto chrome_slices = storage->mutable_chrome_slices();
+            chrome_slices->AddChromeSlice(opt_slice_id.value(), category_id);
+          }
           break;
+        }
         default:
           PERFETTO_FATAL("Unknown instant event scope: %u",
                          legacy_event.instant_event_scope());
@@ -1727,15 +1739,23 @@ void ProtoTraceParser::ParseTrackEvent(
     case 'b': {  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_BEGIN
       TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
           {vtrack_scope, vtrack_upid, id, id_scope}, name_id);
-      slice_tracker->Begin(ts, track_id, RefType::kRefTrack, category_id,
-                           name_id, common_args_callback);
+      auto opt_slice_id = slice_tracker->Begin(ts, track_id, RefType::kRefTrack,
+                                               name_id, common_args_callback);
+      if (opt_slice_id.has_value()) {
+        auto chrome_slices = storage->mutable_chrome_slices();
+        chrome_slices->AddChromeSlice(opt_slice_id.value(), category_id);
+      }
       break;
     }
     case 'e': {  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_END
       TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
           {vtrack_scope, vtrack_upid, id, id_scope}, name_id);
-      slice_tracker->End(ts, track_id, RefType::kRefTrack, category_id, name_id,
-                         common_args_callback);
+      auto opt_slice_id = slice_tracker->End(ts, track_id, RefType::kRefTrack,
+                                             name_id, common_args_callback);
+      if (opt_slice_id.has_value()) {
+        auto chrome_slices = storage->mutable_chrome_slices();
+        chrome_slices->AddChromeSlice(opt_slice_id.value(), category_id);
+      }
       break;
     }
     case 'n': {  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_INSTANT
@@ -1744,8 +1764,13 @@ void ProtoTraceParser::ParseTrackEvent(
       int64_t duration_ns = 0;
       TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
           {vtrack_scope, vtrack_upid, id, id_scope}, name_id);
-      slice_tracker->Scoped(ts, track_id, RefType::kRefTrack, category_id,
-                            name_id, duration_ns, common_args_callback);
+      auto opt_slice_id =
+          slice_tracker->Scoped(ts, track_id, RefType::kRefTrack, name_id,
+                                duration_ns, common_args_callback);
+      if (opt_slice_id.has_value()) {
+        auto chrome_slices = storage->mutable_chrome_slices();
+        chrome_slices->AddChromeSlice(opt_slice_id.value(), category_id);
+      }
       break;
     }
     case 'M': {  // TRACE_EVENT_PHASE_METADATA (process and thread names).
@@ -2006,7 +2031,6 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
   protos::pbzero::PerfettoMetatrace::Decoder event(blob.data, blob.size);
   auto utid = context_->process_tracker->GetOrCreateThread(event.thread_id());
 
-  StringId cat_id = metatrace_id_;
   StringId name_id = 0;
   char fallback[64];
 
@@ -2018,8 +2042,8 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
       sprintf(fallback, "Event %d", eid);
       name_id = context_->storage->InternString(fallback);
     }
-    context_->slice_tracker->Scoped(ts, utid, RefType::kRefUtid, cat_id,
-                                    name_id, event.event_duration_ns());
+    context_->slice_tracker->Scoped(ts, utid, RefType::kRefUtid, name_id,
+                                    event.event_duration_ns());
   } else if (event.has_counter_id()) {
     auto cid = event.counter_id();
     if (cid < metatrace::COUNTERS_MAX) {

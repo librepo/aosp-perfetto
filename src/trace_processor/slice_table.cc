@@ -29,6 +29,9 @@ void SliceTable::RegisterTable(sqlite3* db, const TraceStorage* storage) {
 }
 
 StorageSchema SliceTable::CreateStorageSchema() {
+  // TODO(lalitm): this is a hack to avoid adding SQLite tables as currently
+  // chrome slices is a dense view intp
+  const auto& chrome_slices = storage_->chrome_slices();
   const auto& slices = storage_->nestable_slices();
   return StorageSchema::Builder()
       .AddGenericNumericColumn("slice_id", RowAccessor())
@@ -36,7 +39,7 @@ StorageSchema SliceTable::CreateStorageSchema() {
       .AddNumericColumn("dur", &slices.durations())
       .AddNumericColumn("ref", &slices.refs())
       .AddStringColumn("ref_type", &slices.types(), &GetRefTypeStringMap())
-      .AddStringColumn("cat", &slices.cats(), &storage_->string_pool())
+      .AddStringColumn("cat", &chrome_slices.cats(), &storage_->string_pool())
       .AddStringColumn("name", &slices.names(), &storage_->string_pool())
       .AddNumericColumn("depth", &slices.depths())
       .AddNumericColumn("stack_id", &slices.stack_ids())

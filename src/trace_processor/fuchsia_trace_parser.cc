@@ -266,16 +266,17 @@ void FuchsiaTraceParser::ParseTracePacket(
           UniqueTid utid =
               procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
                                   static_cast<uint32_t>(tinfo.pid));
-          slices->Begin(ts, utid, RefType::kRefUtid, cat, name);
+          auto opt_slice_id = slices->Begin(ts, utid, RefType::kRefUtid, name);
+          if (opt_slice_id.has_value()) {
+            auto chrome_slices = context_->storage->mutable_chrome_slices();
+            chrome_slices->AddChromeSlice(opt_slice_id.value(), cat);
+          }
           break;
         }
         case kDurationEnd: {
           UniqueTid utid =
               procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
                                   static_cast<uint32_t>(tinfo.pid));
-          // TODO(b/131181693): |cat| and |name| are not passed here so that
-          // if two slices end at the same timestep, the slices get closed in
-          // the correct order regardless of which end event is processed first.
           slices->End(ts, utid, RefType::kRefUtid);
           break;
         }
@@ -285,7 +286,12 @@ void FuchsiaTraceParser::ParseTracePacket(
           UniqueTid utid =
               procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
                                   static_cast<uint32_t>(tinfo.pid));
-          slices->Scoped(ts, utid, RefType::kRefUtid, cat, name, end_ts - ts);
+          auto opt_slice_id =
+              slices->Scoped(ts, utid, RefType::kRefUtid, name, end_ts - ts);
+          if (opt_slice_id.has_value()) {
+            auto chrome_slices = context_->storage->mutable_chrome_slices();
+            chrome_slices->AddChromeSlice(opt_slice_id.value(), cat);
+          }
           break;
         }
         case kAsyncBegin: {
@@ -294,7 +300,12 @@ void FuchsiaTraceParser::ParseTracePacket(
               {VirtualTrackScope::kGlobal, /*upid=*/0, correlation_id,
                /*id_scope=*/0},
               name);
-          slices->Begin(ts, track_id, RefType::kRefTrack, cat, name);
+          auto opt_slice_id =
+              slices->Begin(ts, track_id, RefType::kRefTrack, name);
+          if (opt_slice_id.has_value()) {
+            auto chrome_slices = context_->storage->mutable_chrome_slices();
+            chrome_slices->AddChromeSlice(opt_slice_id.value(), cat);
+          }
           break;
         }
         case kAsyncInstant: {
@@ -322,7 +333,7 @@ void FuchsiaTraceParser::ParseTracePacket(
               {VirtualTrackScope::kGlobal, /*upid=*/0, correlation_id,
                /*id_scope=*/0},
               name);
-          slices->End(ts, track_id, RefType::kRefTrack, cat, name);
+          slices->End(ts, track_id, RefType::kRefTrack, name);
           break;
         }
       }

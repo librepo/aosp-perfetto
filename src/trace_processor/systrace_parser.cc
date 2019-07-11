@@ -80,8 +80,7 @@ void SystraceParser::ParseSystracePoint(
   switch (point.phase) {
     case 'B': {
       StringId name_id = context_->storage->InternString(point.name);
-      context_->slice_tracker->BeginAndroid(ts, pid, point.tgid, 0 /*cat_id*/,
-                                            name_id);
+      context_->slice_tracker->BeginAndroid(ts, pid, point.tgid, name_id);
       break;
     }
 

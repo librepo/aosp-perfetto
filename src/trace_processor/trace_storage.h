@@ -312,7 +312,6 @@ class TraceStorage {
                              int64_t duration_ns,
                              int64_t ref,
                              RefType type,
-                             StringId cat,
                              StringId name,
                              uint8_t depth,
                              int64_t stack_id,
@@ -321,7 +320,6 @@ class TraceStorage {
       durations_.emplace_back(duration_ns);
       refs_.emplace_back(ref);
       types_.emplace_back(type);
-      cats_.emplace_back(cat);
       names_.emplace_back(name);
       depths_.emplace_back(depth);
       stack_ids_.emplace_back(stack_id);
@@ -350,7 +348,6 @@ class TraceStorage {
     const std::deque<int64_t>& durations() const { return durations_; }
     const std::deque<int64_t>& refs() const { return refs_; }
     const std::deque<RefType>& types() const { return types_; }
-    const std::deque<StringId>& cats() const { return cats_; }
     const std::deque<StringId>& names() const { return names_; }
     const std::deque<uint8_t>& depths() const { return depths_; }
     const std::deque<int64_t>& stack_ids() const { return stack_ids_; }
@@ -364,9 +361,6 @@ class TraceStorage {
     std::deque<int64_t> durations_;
     std::deque<int64_t> refs_;
     std::deque<RefType> types_;
-    // TODO(eseckler): Remove this column and store the category in the args
-    // table instead, similar to what we do for instant events.
-    std::deque<StringId> cats_;
     std::deque<StringId> names_;
     std::deque<uint8_t> depths_;
     std::deque<int64_t> stack_ids_;
@@ -438,6 +432,26 @@ class TraceStorage {
     std::deque<int64_t> thread_instruction_deltas_;
   };
 
+  class ChromeSlices {
+   public:
+    inline uint32_t AddChromeSlice(uint32_t, StringId cat) {
+      cats_.emplace_back(cat);
+      return chrome_slice_count() - 1;
+    }
+
+    uint32_t chrome_slice_count() const {
+      return static_cast<uint32_t>(cats_.size());
+    }
+
+    const std::deque<StringId>& cats() const { return cats_; }
+
+   private:
+    // TODO(lalitm): currently this table is a dense index into the slices
+    // table so we don't add ids but eventually we will want to index the slice
+    // table as most slices will not be Chrome slices.
+    std::deque<StringId> cats_;
+  };
+
   class CounterDefinitions {
    public:
     using Id = uint32_t;
@@ -477,7 +491,6 @@ class TraceStorage {
     std::deque<StringId> name_ids_;
     std::deque<int64_t> refs_;
     std::deque<RefType> types_;
-
     std::unordered_map<uint64_t, uint32_t> hash_to_row_idx_;
   };
 
@@ -1041,6 +1054,9 @@ class TraceStorage {
   const ThreadSlices& thread_slices() const { return thread_slices_; }
   ThreadSlices* mutable_thread_slices() { return &thread_slices_; }
 
+  const ChromeSlices& chrome_slices() const { return chrome_slices_; }
+  ChromeSlices* mutable_chrome_slices() { return &chrome_slices_; }
+
   const CounterDefinitions& counter_definitions() const {
     return counter_definitions_;
   }
@@ -1160,6 +1176,9 @@ class TraceStorage {
 
   // Additional attributes for threads slices (sub-type of NestableSlices).
   ThreadSlices thread_slices_;
+
+  // Additional attributes for Chrome slices (sub-type of NestableSlices).
+  ChromeSlices chrome_slices_;
 
   // The type of counters in the trace. Can be thought of as the "metadata".
   CounterDefinitions counter_definitions_;

@@ -261,13 +261,16 @@ ResultCode ExportJson(const TraceStorage* storage, FILE* output) {
   }
 
   // Write slices.
+  // TODO(lalitm): currently |chrome_slices|->Size() == |slices|->Size() but
+  // this will change in the future in which case this logic should be updated.
+  const auto& chrome_slices = storage->chrome_slices();
   const auto& slices = storage->nestable_slices();
   for (size_t i = 0; i < slices.slice_count(); ++i) {
     if (slices.types()[i] == RefType::kRefUtid) {
       ArgSetId arg_set_id = slices.arg_set_ids()[i];
       int64_t begin_ts_us = slices.start_ns()[i] / 1000;
       int64_t duration_us = slices.durations()[i] / 1000;
-      const char* cat = string_pool.Get(slices.cats()[i]).c_str();
+      const char* cat = string_pool.Get(chrome_slices.cats()[i]).c_str();
       const char* name = string_pool.Get(slices.names()[i]).c_str();
 
       UniqueTid utid = static_cast<UniqueTid>(slices.refs()[i]);
