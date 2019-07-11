@@ -29,6 +29,11 @@ ProcessTracker::ProcessTracker(TraceProcessorContext* context)
   // Create a mapping from (t|p)id 0 -> u(t|p)id 0 for the idle process.
   tids_.emplace(0, 0);
   pids_.emplace(0, 0);
+
+  // Add the kthreadd process which always has pid 2 and is conceptually
+  // the parent process for all kernel threads in a trace.
+  constexpr uint32_t kKthreaddPid = 2;
+  StartNewProcess(0, kKthreaddPid, context_->storage->InternString("kthreadd"));
 }
 
 ProcessTracker::~ProcessTracker() = default;
