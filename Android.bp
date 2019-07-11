@@ -404,11 +404,8 @@ cc_library_shared {
     "libbase",
     "libbinder",
     "libhidlbase",
-    "libhidltransport",
-    "libhwbinder",
     "libincident",
     "liblog",
-    "libservices",
     "libutils",
   ],
   static_libs: [
