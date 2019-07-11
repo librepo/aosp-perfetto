@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5377145f_b501b2b4",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-11T12:50:10Z",
+      "side": 1,
+      "message": "Don\u0027t quite follow what\u0027s the deal with \"beginData\" and \"endData\" here :)\n\nI believe we only have to add the args to either the begin or the end event (catapult should merge the begin/end together and use the union of the args). I\u0027d probably add them to the begin event here (value[\"args\"] \u003d args) and just omit \"args\" altogether for the end.",
+      "range": {
+        "startLine": 150,
+        "startChar": 39,
+        "endLine": 150,
+        "endChar": 48
+      },
+      "revId": "a7cd74a89c9eee01eecfa47776d644d91cc8ca68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffcd9919_1ff8ff91",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-11T12:50:10Z",
+      "side": 1,
+      "message": "Does catapult accept these if two nested events are sorted b-e-b-e instead of b-b-e-e? (may well be fine :))",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 22
+      },
+      "revId": "a7cd74a89c9eee01eecfa47776d644d91cc8ca68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9acf1aad_9e4680c9",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-11T12:50:10Z",
+      "side": 1,
+      "message": "nit: add period",
+      "range": {
+        "startLine": 258,
+        "startChar": 45,
+        "endLine": 258,
+        "endChar": 46
+      },
+      "revId": "a7cd74a89c9eee01eecfa47776d644d91cc8ca68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79f71ded_8e92fab1",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-11T12:50:10Z",
+      "side": 1,
+      "message": "nit: add period",
+      "range": {
+        "startLine": 372,
+        "startChar": 53,
+        "endLine": 372,
+        "endChar": 54
+      },
+      "revId": "a7cd74a89c9eee01eecfa47776d644d91cc8ca68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4661167_a608d80d",
+        "filename": "src/trace_processor/export_json_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-11T12:50:10Z",
+      "side": 1,
+      "message": "Might be worth adding an arg to this as well, if that\u0027s not too difficult :)",
+      "range": {
+        "startLine": 512,
+        "startChar": 37,
+        "endLine": 512,
+        "endChar": 45
+      },
+      "revId": "a7cd74a89c9eee01eecfa47776d644d91cc8ca68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef41cdc_a2c5a74f",
+        "filename": "src/trace_processor/export_json_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-11T12:50:10Z",
+      "side": 1,
+      "message": "same here :)",
+      "range": {
+        "startLine": 556,
+        "startChar": 37,
+        "endLine": 556,
+        "endChar": 45
+      },
+      "revId": "a7cd74a89c9eee01eecfa47776d644d91cc8ca68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
