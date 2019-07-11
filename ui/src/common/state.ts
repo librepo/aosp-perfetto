@@ -156,7 +156,6 @@ export interface State {
 
   video: string | null;
   videoEnabled: boolean;
-  videoPlaying: boolean;
   flagPauseEnabled: boolean;
 }
 
@@ -299,7 +298,6 @@ export function createEmptyState(): State {
 
     video: null,
     videoEnabled: false,
-    videoPlaying: false,
     flagPauseEnabled: false,
   };
 }

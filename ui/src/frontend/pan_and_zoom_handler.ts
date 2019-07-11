@@ -38,26 +38,22 @@ const TAP_ANIMATION_TIME = 200;
 enum Pan {
   None = 0,
   Left = -1,
-  Right = 1,
-  toStart = Number.MIN_SAFE_INTEGER
+  Right = 1
 }
 function keyToPan(e: KeyboardEvent): Pan {
   if (['a'].includes(e.key)) return Pan.Left;
   if (['d'].includes(e.key)) return Pan.Right;
-  if (['f'].includes(e.key)) return Pan.toStart;
   return Pan.None;
 }
 
 enum Zoom {
   None = 0,
   In = 1,
-  Out = -1,
-  toStart = Number.MAX_SAFE_INTEGER
+  Out = -1
 }
 function keyToZoom(e: KeyboardEvent): Zoom {
   if (['w'].includes(e.key)) return Zoom.In;
   if (['s'].includes(e.key)) return Zoom.Out;
-  if (['f'].includes(e.key)) return Zoom.toStart;
   return Zoom.None;
 }
 
@@ -167,7 +163,6 @@ export class PanAndZoomHandler {
 
   private onKeyDown(e: KeyboardEvent) {
     this.updateShift(e.shiftKey);
-
     if (keyToPan(e) !== Pan.None) {
       this.panning = keyToPan(e);
       const animationTime = e.repeat ?
