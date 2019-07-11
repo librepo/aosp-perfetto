@@ -27,6 +27,7 @@ declare_args() {
       linux_clang_bin = "$_hermetic_llvm_dir/bin/clang"
       linux_clangxx_bin = "$_hermetic_llvm_dir/bin/clang++"
       linux_clangrt_dir = "$_hermetic_llvm_dir/lib/clang/9.0.0/lib/linux"
+      linux_clangrt_dir = "$_hermetic_llvm_dir/lib/clang/9.0.0/lib/linux"
       linux_clang_linker = "lld"
     } else if (is_clang) {
       # Guess the path for the system clang.
