@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0fecbb3_4c8b144a",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2618,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-12T13:45:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure that this change has been done by me.. but maybe that\u0027s the case",
+      "range": {
+        "startLine": 2618,
+        "startChar": 2,
+        "endLine": 2618,
+        "endChar": 28
+      },
+      "revId": "405afd5d691915673431966f3ce92210a1aca329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
