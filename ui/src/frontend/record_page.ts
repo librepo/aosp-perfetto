@@ -513,6 +513,7 @@ function AdvancedSettings(cssClass: string) {
           set: (cfg, val) => cfg.ftraceExtraEvents = val,
           get: (cfg) => cfg.ftraceExtraEvents
         } as TextareaAttrs)),
+      globals.state.videoEnabled ?
       m(Probe,
         {
           title: 'Screen Recording',
@@ -530,7 +531,7 @@ function AdvancedSettings(cssClass: string) {
           unit: 'm:s',
           set: (cfg, val) => cfg.durationMs = val,
           get: (cfg) => cfg.durationMs,
-        } as SliderAttrs),));
+        } as SliderAttrs),) : null);
 }
 
 function Instructions(cssClass: string) {
