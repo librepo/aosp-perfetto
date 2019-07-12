@@ -20,6 +20,7 @@ import {randomColor} from './colorizer';
 
 export class VideoPanel implements m.Component {
     view() {
+<<<<<<< HEAD   (d4e76a .)
       // To offset delay between trace and video
       const offset = globals.state.traceTime.startSec - 1.0737;
       const ts = globals.frontendLocalState.vidTimestamp - offset;
@@ -37,6 +38,22 @@ export class VideoPanel implements m.Component {
             globals.dispatch(Actions.addNote({timestamp, color, isMovie}));
             elem.currentTime = timestamp - offset;
             globals.frontendLocalState.setVidTimestamp(timestamp);
+=======
+      const offset = globals.state.traceTime.startSec;
+      const ts = globals.frontendLocalState.vidTimestamp - offset;
+      const vid = m('video#video_pane', {
+        controls: true,
+        width: 320,
+        currentTime: ts,
+        onpause: (e: Event) => {
+          const elem = e.target as HTMLVideoElement;
+          if (globals.state.flagPauseEnabled && !(elem.ended)) {
+            const timestamp = elem.currentTime + offset;
+            const color = randomColor();
+            const isMovie = true;
+            globals.dispatch(Actions.addNote({timestamp, color, isMovie}));
+            elem.currentTime = timestamp - offset;
+>>>>>>> BRANCH (25abeb Merge "trace_processor: cleanup category and general slice h)
           }
         },
       },

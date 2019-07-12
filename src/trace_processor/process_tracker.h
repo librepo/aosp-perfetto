@@ -55,7 +55,7 @@ class ProcessTracker {
 
   // Called when sched_process_exit is observed. This forces the tracker to
   // end the thread lifetime for the utid associated with the given tid.
-  void EndThread(int64_t timestamp, uint32_t tid, uint32_t pid);
+  void EndThread(int64_t timestamp, uint32_t tid);
 
   // Returns the thread utid or base::nullopt if it doesn't exist.
   base::Optional<UniqueTid> GetThreadOrNull(uint32_t tid);
@@ -76,6 +76,7 @@ class ProcessTracker {
   // Called when a task_newtask without the CLONE_THREAD flag is observed.
   // This force the tracker to start both a new UTID and a new UPID.
   UniquePid StartNewProcess(int64_t timestamp,
+                            uint32_t parent_tid,
                             uint32_t pid,
                             StringId main_thread_name);
 
@@ -137,6 +138,11 @@ class ProcessTracker {
   // don't know yet which process. A and A are idempotent, as in, pair<A,B> is
   // equivalent to pair<B,A>.
   std::vector<std::pair<UniqueTid, UniqueTid>> pending_assocs_;
+
+  // Pending parent process associations. The meaning of pair<ThreadA, ProcessB>
+  // in this vector is: we know that A created process B but we don't know the
+  // process of A. That is, we don't know the parent *process* of B.
+  std::vector<std::pair<UniqueTid, UniquePid>> pending_parent_assocs_;
 };
 
 }  // namespace trace_processor

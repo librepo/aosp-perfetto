@@ -44,10 +44,20 @@ UniqueTid ProcessTracker::StartNewThread(int64_t timestamp,
   return new_utid;
 }
 
-void ProcessTracker::EndThread(int64_t timestamp, uint32_t tid, uint32_t pid) {
-  UniqueTid utid = pid == 0 ? GetOrCreateThread(tid) : UpdateThread(tid, pid);
+void ProcessTracker::EndThread(int64_t timestamp, uint32_t tid) {
+  UniqueTid utid = GetOrCreateThread(tid);
   TraceStorage::Thread* thread = context_->storage->GetMutableThread(utid);
   thread->end_ns = timestamp;
+  if (thread->upid.has_value()) {
+    TraceStorage::Process* process =
+        context_->storage->GetMutableProcess(thread->upid.value());
+
+    // If the process pid and thread tid are equal, then this is the main thread
+    // of the process.
+    if (process->pid == thread->tid) {
+      process->end_ns = timestamp;
+    }
+  }
 }
 
 base::Optional<UniqueTid> ProcessTracker::GetThreadOrNull(uint32_t tid) {
@@ -102,6 +112,11 @@ UniqueTid ProcessTracker::UpdateThread(uint32_t tid, uint32_t pid) {
     }
     const auto& iter_process =
         context_->storage->GetProcess(iter_thread->upid.value());
+    if (iter_process.end_ns != 0) {
+      // If the process is already dead, don't bother choosing the associated
+      // thread.
+      continue;
+    }
     if (iter_process.pid == pid) {
       // We found a thread that matches both the tid and its parent pid.
       thread = iter_thread;
@@ -128,6 +143,7 @@ UniqueTid ProcessTracker::UpdateThread(uint32_t tid, uint32_t pid) {
 }
 
 UniquePid ProcessTracker::StartNewProcess(int64_t timestamp,
+                                          uint32_t parent_tid,
                                           uint32_t pid,
                                           StringId main_thread_name) {
   pids_.erase(pid);
@@ -143,6 +159,14 @@ UniquePid ProcessTracker::StartNewProcess(int64_t timestamp,
   PERFETTO_DCHECK(process.second->name_id == 0);
   process.second->start_ns = timestamp;
   process.second->name_id = main_thread_name;
+
+  UniqueTid parent_utid = GetOrCreateThread(parent_tid);
+  auto* parent_thread = context_->storage->GetMutableThread(parent_utid);
+  if (parent_thread->upid.has_value()) {
+    process.second->parent_upid = parent_thread->upid.value();
+  } else {
+    pending_parent_assocs_.emplace_back(parent_utid, process.first);
+  }
   return process.first;
 }
 
@@ -159,7 +183,7 @@ UniquePid ProcessTracker::SetProcessMetadata(uint32_t pid,
   TraceStorage::Process* process;
   std::tie(upid, process) = GetOrCreateProcessPtr(pid);
   process->name_id = proc_name_id;
-  process->pupid = pupid;
+  process->parent_upid = pupid;
   return upid;
 }
 
@@ -238,6 +262,29 @@ void ProcessTracker::ResolvePendingAssociations(UniqueTid utid_arg,
   while (!resolved_utids.empty()) {
     UniqueTid utid = resolved_utids.back();
     resolved_utids.pop_back();
+    for (auto it = pending_parent_assocs_.begin();
+         it != pending_parent_assocs_.end();) {
+      UniqueTid parent_utid = it->first;
+      UniquePid child_upid = it->second;
+
+      if (parent_utid != utid) {
+        ++it;
+        continue;
+      }
+      PERFETTO_DCHECK(child_upid != upid);
+
+      // Set the parent pid of the other process
+      auto* child_proc = context_->storage->GetMutableProcess(child_upid);
+      PERFETTO_DCHECK(!child_proc->parent_upid ||
+                      child_proc->parent_upid == upid);
+      child_proc->parent_upid = upid;
+
+      // Erase the pair. The |pending_parent_assocs_| vector is not sorted and
+      // swapping a std::pair<uint32_t, uint32_t> is cheap.
+      std::swap(*it, pending_parent_assocs_.back());
+      pending_parent_assocs_.pop_back();
+    }
+
     for (auto it = pending_assocs_.begin(); it != pending_assocs_.end();) {
       UniqueTid other_utid;
       if (it->first == utid) {
