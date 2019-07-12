@@ -9,5 +9,5 @@ Bugs
 ----
 * For bugs affecting Android or the tracing internals use the internal
 bug tracker ([go/perfetto-bugs](http://goto.google.com/perfetto-bugs)).
-* For bugs affecting Chrome use http://crbug.com, Component:Speed>Tracing
-label:Perfetto.
+* For bugs affecting Chrome use [http://crbug.com, Component:Speed>Tracing
+label:Perfetto](https://bugs.chromium.org/p/chromium/issues/entry?labels=Perfetto,Pri-2,Type-Bug&components=Speed>Tracing&summary=&description=)
