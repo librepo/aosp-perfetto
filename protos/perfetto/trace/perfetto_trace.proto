@@ -2602,7 +2602,7 @@ message MmVmscanKswapdSleepFtraceEvent {
 // refers to them (since the last reset of interning state). They may also be
 // emitted proactively in advance of referring to them in later packets.
 //
-// Next reserved id: 8 (up to 15).
+// Next reserved id: 9 (up to 15).
 // Next id: 20.
 message InternedData {
   // Each field's message type needs to specify an |iid| field, which is the ID
@@ -2615,7 +2615,8 @@ message InternedData {
   repeated EventCategory event_categories = 1;
   repeated LegacyEventName legacy_event_names = 2;
   repeated DebugAnnotationName debug_annotation_names = 3;
-  repeated SourceLocation source_locations = 4;
+  // removed field with id 4
+  repeated LogMessage log_message = 8;
 
   // Note: field IDs up to 15 should be used for frequent data only.
 
@@ -3276,19 +3277,6 @@ message TaskExecution {
   // Source location that the task was posted from.
   optional uint64 posted_from_iid = 1;  // interned SourceLocation.
 }
-
-// --------------------
-// Interned data types:
-// --------------------
-
-message SourceLocation {
-  optional uint64 iid = 1;
-
-  // We intend to add a binary symbol version of this in the future.
-  optional string file_name = 2;
-  optional string function_name = 3;
-}
-
 // End of protos/perfetto/trace/track_event/task_execution.proto
 
 // Begin of protos/perfetto/trace/track_event/thread_descriptor.proto
@@ -3365,7 +3353,7 @@ message ThreadDescriptor {
 // messages in separate TracePackets instead.
 //
 // Next reserved id: 8 (up to 15).
-// Next id: 21.
+// Next id: 22.
 message TrackEvent {
   // Timestamp in microseconds (usually CLOCK_MONOTONIC).
   oneof timestamp {
@@ -3414,6 +3402,8 @@ message TrackEvent {
 
   // Typed event arguments:
   optional TaskExecution task_execution = 5;
+  optional LogMessage log_message = 21;
+
   // TODO(eseckler): New argument types go here :)
 
   // Apart from {category, time, thread time, tid, pid}, other legacy trace
@@ -3491,6 +3481,12 @@ message EventCategory {
 message LegacyEventName {
   optional uint64 iid = 1;
   optional string name = 2;
+}
+
+message LogMessage {
+  optional uint64 iid = 1;
+  optional uint64 source_location_iid = 2;  // interned SourceLocation.
+  optional string body = 3;
 }
 
 // End of protos/perfetto/trace/track_event/track_event.proto

@@ -1266,6 +1266,7 @@ proto_library(
     srcs = [
         "perfetto/trace/track_event/debug_annotation.proto",
         "perfetto/trace/track_event/process_descriptor.proto",
+        "perfetto/trace/track_event/source_location.proto",
         "perfetto/trace/track_event/task_execution.proto",
         "perfetto/trace/track_event/thread_descriptor.proto",
         "perfetto/trace/track_event/track_event.proto",
@@ -1306,6 +1307,7 @@ proto_library(
     srcs = [
         "perfetto/trace/track_event/debug_annotation.proto",
         "perfetto/trace/track_event/process_descriptor.proto",
+        "perfetto/trace/track_event/source_location.proto",
         "perfetto/trace/track_event/task_execution.proto",
         "perfetto/trace/track_event/thread_descriptor.proto",
         "perfetto/trace/track_event/track_event.proto",
