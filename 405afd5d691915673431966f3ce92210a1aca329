@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "813c0472_a953b34f",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T16:13:46Z",
+      "side": 1,
+      "message": "Let\u0027s use a regular (non-reserved) id for the new field. Log messages may be frequent if log message tracing is enabled, but we won\u0027t be able to collect them from devices in the field (because they may contain privacy sensitive data in their bodies). So I think we shouldn\u0027t waste a reserved id on them :)\n\n(We reserve the \"small\" IDs for frequently used fields, because they can be encoded as a single byte in the binary proto representation, whereas higher IDs up to 2047 need two bytes. Proto uses a varint encoding for this: https://developers.google.com/protocol-buffers/docs/encoding#varints)",
+      "revId": "405afd5d691915673431966f3ce92210a1aca329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2480f349_bf06f79a",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T16:13:46Z",
+      "side": 1,
+      "message": "LogMessageBody (see comment in track_event.proto and chromium change)",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "405afd5d691915673431966f3ce92210a1aca329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0fecbb3_4c8b144a",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 1
@@ -19,6 +59,93 @@
         "endLine": 2618,
         "endChar": 28
       },
+      "revId": "405afd5d691915673431966f3ce92210a1aca329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa2a845_51091968",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2618,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T16:13:46Z",
+      "side": 1,
+      "message": "Ah, that\u0027s because this is now in a new .proto file, and we\u0027ll need to include the new proto files in gen_merged_protos: https://osscs.corp.google.com/chromium/chromium/src/+/master:third_party/perfetto/tools/gen_merged_protos;l\u003d87?q\u003dgen_merged_protos\u0026ss\u003dchromium\n\nOtherwise, the fields will be omitted, as you saw here.",
+      "parentUuid": "e0fecbb3_4c8b144a",
+      "range": {
+        "startLine": 2618,
+        "startChar": 2,
+        "endLine": 2618,
+        "endChar": 28
+      },
+      "revId": "405afd5d691915673431966f3ce92210a1aca329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c5df592_ffc62136",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T16:13:46Z",
+      "side": 1,
+      "message": "let\u0027s move this message (and LogMessageBody) into a separate log_message.proto file :)",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 18
+      },
+      "revId": "405afd5d691915673431966f3ce92210a1aca329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c94bb7_e9c88120",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T16:13:46Z",
+      "side": 1,
+      "message": "don\u0027t need this here, but instead in LogMessageBody (see below)",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 26
+      },
+      "revId": "405afd5d691915673431966f3ce92210a1aca329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151083b8_07509ba8",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T16:13:46Z",
+      "side": 1,
+      "message": "optional uint64 body_iid \u003d 3;  // interned LogMessageBody.\n\nSee comment in chromium patch - we\u0027ll also need another message:\n\nmessage LogMessageBody {\n  optional uint64 iid \u003d 1;\n  optional string body \u003d 2;\n}",
       "revId": "405afd5d691915673431966f3ce92210a1aca329",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
