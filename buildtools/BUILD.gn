@@ -842,6 +842,7 @@ source_set("libunwindstack") {
 
 config("jsoncpp_config") {
   visibility = _buildtools_visibility
+  include_dirs = [ "jsoncpp_generated" ]
   cflags = [
     "-DJSON_USE_EXCEPTION=0",
 
