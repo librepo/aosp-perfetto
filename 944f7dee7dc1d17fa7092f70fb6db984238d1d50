@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45d923bd_46bccdc4",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T07:08:54Z",
+      "side": 0,
+      "message": "does it make sense to replace this just yet? We\u0027d have to update ArgsTracker for this as well, and change the signature of SetArgsCallback to uint32_t instead of RowId right?",
+      "range": {
+        "startLine": 112,
+        "startChar": 22,
+        "endLine": 112,
+        "endChar": 33
+      },
+      "revId": "944f7dee7dc1d17fa7092f70fb6db984238d1d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36b1544c_7e77d497",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T07:08:54Z",
+      "side": 0,
+      "message": "This will probably bite us eventually. category name + event name identify one \"class\" of events, and AFAICT stack hashes should continue to include it somehow. Otherwise stacks including e.g. [cat:\"blink\" name:\"GC\"] and [cat:\"v8\" name:\"GC\"] may overlap even though they shouldn\u0027t.",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 47
+      },
+      "revId": "944f7dee7dc1d17fa7092f70fb6db984238d1d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

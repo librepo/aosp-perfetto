@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48045c0f_0d4a25d5",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T07:08:54Z",
+      "side": 1,
+      "message": "nit: could rename this back to args_callback now :P",
+      "range": {
+        "startLine": 1636,
+        "startChar": 56,
+        "endLine": 1636,
+        "endChar": 76
+      },
+      "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70cff777_33841609",
+        "filename": "src/trace_processor/slice_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T07:08:54Z",
+      "side": 1,
+      "message": "nit: replace with period?",
+      "range": {
+        "startLine": 33,
+        "startChar": 34,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4b3e221_9b70743d",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T07:08:54Z",
+      "side": 1,
+      "message": "slice_idx?",
+      "range": {
+        "startLine": 107,
+        "startChar": 41,
+        "endLine": 107,
+        "endChar": 60
+      },
+      "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e78d68a9_cf4033d3",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T07:08:54Z",
+      "side": 1,
+      "message": "slice_idx?",
+      "range": {
+        "startLine": 165,
+        "startChar": 40,
+        "endLine": 165,
+        "endChar": 58
+      },
+      "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cacaaca2_01f535d8",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T07:08:54Z",
+      "side": 1,
+      "message": "bikeshed: I wonder if we should call this TrackEventSlices (or something else that\u0027s non-chrome specific)? We\u0027ve made some effort in the proto layer to make TrackEvents product-independent, so e.g. v8 folks can use them. (There\u0027ll undoubtedly be some chrome-specific args, but those go into the args table for now anyway.)",
+      "range": {
+        "startLine": 435,
+        "startChar": 8,
+        "endLine": 435,
+        "endChar": 20
+      },
+      "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "082a0fee_a4cfc8a9",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T07:08:54Z",
+      "side": 1,
+      "message": "Just want to confirm: what\u0027s the \"inheritance hierarchy\" between these in the end? Looks like they\u0027ll both be direct subclasses of NestableSlices, and a \"chrome thread event\" will then \"inherit\" from both ThreadSlices and ChromeSlices, i.e. be present in both \"sub-tables\"?",
+      "range": {
+        "startLine": 1177,
+        "startChar": 2,
+        "endLine": 1181,
+        "endChar": 30
+      },
+      "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
