@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "644843f0_3ca64823",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-07-12T14:59:45Z",
+      "side": 1,
+      "message": "Can we name this differently (not same as the output perf file) as it can be confusing?",
+      "range": {
+        "startLine": 189,
+        "startChar": 42,
+        "endLine": 189,
+        "endChar": 51
+      },
+      "revId": "b82af31074cae8f59cf57e4b4b928e51588db5c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
