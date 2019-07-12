@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0ba09cb8_1bd32209",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-12T13:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48045c0f_0d4a25d5",
+      "range": {
+        "startLine": 1636,
+        "startChar": 56,
+        "endLine": 1636,
+        "endChar": 76
+      },
+      "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70cff777_33841609",
         "filename": "src/trace_processor/slice_table.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02001eb6_71d6eec5",
+        "filename": "src/trace_processor/slice_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-12T13:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70cff777_33841609",
+      "range": {
+        "startLine": 33,
+        "startChar": 34,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4629beae_7f0cef2f",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-12T13:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b3e221_9b70743d",
+      "range": {
+        "startLine": 107,
+        "startChar": 41,
+        "endLine": 107,
+        "endChar": 60
+      },
+      "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e78d68a9_cf4033d3",
         "filename": "src/trace_processor/slice_tracker.cc",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a5177909_54a3a2ff",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-12T13:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e78d68a9_cf4033d3",
+      "range": {
+        "startLine": 165,
+        "startChar": 40,
+        "endLine": 165,
+        "endChar": 58
+      },
+      "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cacaaca2_01f535d8",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d408ccec_8733c291",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-12T13:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cacaaca2_01f535d8",
+      "range": {
+        "startLine": 435,
+        "startChar": 8,
+        "endLine": 435,
+        "endChar": 20
+      },
+      "revId": "4012cf5d7a95c26116616f508802bffc043c6747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
