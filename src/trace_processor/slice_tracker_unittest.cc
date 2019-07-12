@@ -64,7 +64,7 @@ TEST(SliceTrackerTest, OneSliceDetailed) {
   EXPECT_EQ(slices.slice_count(), 1u);
   EXPECT_EQ(slices.start_ns()[0], 2);
   EXPECT_EQ(slices.durations()[0], 8);
-  EXPECT_EQ(slices.cats()[0], 0u);
+  EXPECT_EQ(slices.categories()[0], 0u);
   EXPECT_EQ(slices.names()[0], 1u);
   EXPECT_EQ(slices.refs()[0], 42);
   EXPECT_EQ(slices.types()[0], kRefUtid);
@@ -78,12 +78,12 @@ TEST(SliceTrackerTest, OneSliceWithArgs) {
   SliceTracker tracker(&context);
 
   tracker.Begin(2 /*ts*/, 42 /*ref*/, RefType::kRefUtid, 0 /*cat*/, 1 /*name*/,
-                0 /*ref_scope*/, [](ArgsTracker* args_tracker, RowId row) {
+                [](ArgsTracker* args_tracker, RowId row) {
                   args_tracker->AddArg(row, /*flat_key=*/1, /*key=*/2,
                                        /*value=*/Variadic::Integer(10));
                 });
   tracker.End(10 /*ts*/, 42 /*ref*/, RefType::kRefUtid, 0 /*cat*/, 1 /*name*/,
-              0 /*ref_scope*/, [](ArgsTracker* args_tracker, RowId row) {
+              [](ArgsTracker* args_tracker, RowId row) {
                 args_tracker->AddArg(row, /*flat_key=*/3, /*key=*/4,
                                      /*value=*/Variadic::Integer(20));
               });
@@ -92,7 +92,7 @@ TEST(SliceTrackerTest, OneSliceWithArgs) {
   EXPECT_EQ(slices.slice_count(), 1u);
   EXPECT_EQ(slices.start_ns()[0], 2);
   EXPECT_EQ(slices.durations()[0], 8);
-  EXPECT_EQ(slices.cats()[0], 0u);
+  EXPECT_EQ(slices.categories()[0], 0u);
   EXPECT_EQ(slices.names()[0], 1u);
   EXPECT_EQ(slices.refs()[0], 42);
   EXPECT_EQ(slices.types()[0], kRefUtid);
@@ -127,7 +127,7 @@ TEST(SliceTrackerTest, TwoSliceDetailed) {
   size_t idx = 0;
   EXPECT_EQ(slices.start_ns()[idx], 2);
   EXPECT_EQ(slices.durations()[idx], 8);
-  EXPECT_EQ(slices.cats()[idx], 0u);
+  EXPECT_EQ(slices.categories()[idx], 0u);
   EXPECT_EQ(slices.names()[idx], 1u);
   EXPECT_EQ(slices.refs()[idx], 42);
   EXPECT_EQ(slices.types()[idx], kRefUtid);
@@ -135,7 +135,7 @@ TEST(SliceTrackerTest, TwoSliceDetailed) {
 
   EXPECT_EQ(slices.start_ns()[idx], 3);
   EXPECT_EQ(slices.durations()[idx], 2);
-  EXPECT_EQ(slices.cats()[idx], 0u);
+  EXPECT_EQ(slices.categories()[idx], 0u);
   EXPECT_EQ(slices.names()[idx], 2u);
   EXPECT_EQ(slices.refs()[idx], 42);
   EXPECT_EQ(slices.types()[idx], kRefUtid);
@@ -198,15 +198,14 @@ TEST(SliceTrackerTest, ZeroLengthScoped) {
                                   SliceInfo{12, 1}, SliceInfo{13, 1}));
 }
 
-TEST(SliceTrackerTest, DifferentRefTypesOrScopes) {
+TEST(SliceTrackerTest, DifferentRefTypes) {
   TraceProcessorContext context;
   context.storage.reset(new TraceStorage());
   SliceTracker tracker(&context);
 
   tracker.Begin(0 /*ts*/, 42 /*ref*/, RefType::kRefUtid, 0, 0);
   tracker.Scoped(2 /*ts*/, 42 /*ref*/, RefType::kRefUpid, 0, 0, 6);
-  tracker.Scoped(3 /*ts*/, 42 /*ref*/, RefType::kRefUpid, 0, 0, 4,
-                 1 /*ref_scope*/);
+  tracker.Scoped(3 /*ts*/, 42 /*ref*/, RefType::kRefUpid, 0, 0, 4);
   tracker.End(10 /*ts*/, 42 /*ref*/, RefType::kRefUtid);
   tracker.FlushPendingSlices();
 
@@ -219,8 +218,7 @@ TEST(SliceTrackerTest, DifferentRefTypesOrScopes) {
   EXPECT_EQ(context.storage->nestable_slices().types()[2], RefType::kRefUpid);
   EXPECT_EQ(context.storage->nestable_slices().depths()[0], 0);
   EXPECT_EQ(context.storage->nestable_slices().depths()[1], 0);
-  EXPECT_EQ(context.storage->nestable_slices().depths()[2], 0);
-  EXPECT_NE(context.storage->nestable_slices().arg_set_ids()[2], 0u);
+  EXPECT_EQ(context.storage->nestable_slices().depths()[2], 1);
 }
 
 }  // namespace

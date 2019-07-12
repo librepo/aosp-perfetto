@@ -40,12 +40,14 @@
 #include "src/trace_processor/systrace_parser.h"
 #include "src/trace_processor/trace_processor_context.h"
 #include "src/trace_processor/variadic.h"
+#include "src/trace_processor/virtual_track_tracker.h"
 
 #include "perfetto/common/android_log_constants.pbzero.h"
 #include "perfetto/common/gpu_counter_descriptor.pbzero.h"
 #include "perfetto/common/trace_stats.pbzero.h"
 #include "perfetto/ext/base/string_writer.h"
 #include "perfetto/trace/android/android_log.pbzero.h"
+#include "perfetto/trace/android/packages_list.pbzero.h"
 #include "perfetto/trace/chrome/chrome_benchmark_metadata.pbzero.h"
 #include "perfetto/trace/clock_snapshot.pbzero.h"
 #include "perfetto/trace/ftrace/ftrace.pbzero.h"
@@ -84,13 +86,19 @@ namespace trace_processor {
 
 namespace {
 
+// kthreadd is the parent process for all kernel threads and always has
+// pid == 2 on Linux and Android.
+const uint32_t kKthreaddPid = 2;
+const char kKthreaddName[] = "kthreadd";
+
 using protozero::ProtoDecoder;
 
 HeapProfileTracker::SourceMapping MakeSourceMapping(
     const protos::pbzero::Mapping::Decoder& entry) {
   HeapProfileTracker::SourceMapping src_mapping{};
   src_mapping.build_id = entry.build_id();
-  src_mapping.offset = entry.offset();
+  src_mapping.exact_offset = entry.exact_offset();
+  src_mapping.start_offset = entry.start_offset();
   src_mapping.start = entry.start();
   src_mapping.end = entry.end();
   src_mapping.load_bias = entry.load_bias();
@@ -191,6 +199,12 @@ class ProfilePacketInternLookup : public HeapProfileTracker::InternLookup {
   ProtoIncrementalState::PacketSequenceState* seq_state_;
   TraceStorage* storage_;
 };
+
+namespace {
+// Slices which have been opened but haven't been closed yet will be marked
+// with this placeholder value.
+constexpr int64_t kPendingThreadDuration = -1;
+}  // namespace
 
 }  // namespace
 
@@ -386,6 +400,10 @@ void ProtoTraceParser::ParseTracePacket(
     ParseGpuCounterEvent(ts, packet.gpu_counter_event());
   }
 
+  if (packet.has_packages_list()) {
+    ParseAndroidPackagesList(packet.packages_list());
+  }
+
   // TODO(lalitm): maybe move this to the flush method in the trace processor
   // once we have it. This may reduce performance in the ArgsTracker though so
   // needs to be handled carefully.
@@ -492,8 +510,16 @@ void ProtoTraceParser::ParseProcessTree(ConstBytes blob) {
     auto pid = static_cast<uint32_t>(proc.pid());
     auto ppid = static_cast<uint32_t>(proc.ppid());
 
-    context_->process_tracker->SetProcessMetadata(pid, ppid,
-                                                  proc.cmdline()->as_string());
+    // If the parent pid is kthreadd's pid, even though this pid is of a
+    // "process", we want to treat it as being a child thread of kthreadd.
+    if (ppid == kKthreaddPid) {
+      context_->process_tracker->SetProcessMetadata(kKthreaddPid, base::nullopt,
+                                                    kKthreaddName);
+      context_->process_tracker->UpdateThread(pid, kKthreaddPid);
+    } else {
+      context_->process_tracker->SetProcessMetadata(
+          pid, ppid, proc.cmdline()->as_string());
+    }
   }
 
   for (auto it = ps.threads(); it; ++it) {
@@ -597,8 +623,8 @@ void ProtoTraceParser::ParseFtracePacket(
         ParseSchedWaking(ts, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kSchedProcessExitFieldNumber: {
-        ParseSchedProcessExit(ts, data);
+      case protos::pbzero::FtraceEvent::kSchedProcessFreeFieldNumber: {
+        ParseSchedProcessFree(ts, data);
         break;
       }
       case protos::pbzero::FtraceEvent::kCpuFrequencyFieldNumber: {
@@ -853,11 +879,10 @@ void ProtoTraceParser::ParseSchedWaking(int64_t ts, ConstBytes blob) {
                                        utid, RefType::kRefUtid);
 }
 
-void ProtoTraceParser::ParseSchedProcessExit(int64_t ts, ConstBytes blob) {
-  protos::pbzero::SchedProcessExitFtraceEvent::Decoder ex(blob.data, blob.size);
+void ProtoTraceParser::ParseSchedProcessFree(int64_t ts, ConstBytes blob) {
+  protos::pbzero::SchedProcessFreeFtraceEvent::Decoder ex(blob.data, blob.size);
   uint32_t pid = static_cast<uint32_t>(ex.pid());
-  uint32_t tgid = static_cast<uint32_t>(ex.tgid());
-  context_->process_tracker->EndThread(ts, pid, tgid);
+  context_->process_tracker->EndThread(ts, pid);
 }
 
 void ProtoTraceParser::ParseTaskNewTask(int64_t ts,
@@ -872,10 +897,18 @@ void ProtoTraceParser::ParseTaskNewTask(int64_t ts,
   // task_newtask is raised both in the case of a new process creation (fork()
   // family) and thread creation (clone(CLONE_THREAD, ...)).
   static const uint32_t kCloneThread = 0x00010000;  // From kernel's sched.h.
-  if ((clone_flags & kCloneThread) == 0) {
+
+  // If the process is a fork, start a new process except if the source tid is
+  // kthreadd in which case just make it a new thread associated with kthreadd.
+  if ((clone_flags & kCloneThread) == 0 && source_tid != kKthreaddPid) {
     // This is a plain-old fork() or equivalent.
-    proc_tracker->StartNewProcess(ts, new_tid, new_comm);
+    proc_tracker->StartNewProcess(ts, source_tid, new_tid, new_comm);
     return;
+  }
+
+  if (source_tid == kKthreaddPid) {
+    context_->process_tracker->SetProcessMetadata(kKthreaddPid, base::nullopt,
+                                                  kKthreaddName);
   }
 
   // This is a pthread_create or similar. Bind the two threads together, so
@@ -1451,7 +1484,7 @@ void ProtoTraceParser::ParseSystemInfo(ConstBytes blob) {
 
 void ProtoTraceParser::ParseTrackEvent(
     int64_t ts,
-    int64_t /*tts*/,
+    int64_t tts,
     ProtoIncrementalState::PacketSequenceState* sequence_state,
     ConstBytes blob) {
   protos::pbzero::TrackEvent::Decoder event(blob.data, blob.size);
@@ -1558,60 +1591,89 @@ void ProtoTraceParser::ParseTrackEvent(
     }
   }
 
-  // TODO(eseckler): Handle thread timestamp/duration, legacy event attributes,
+  // TODO(eseckler): Handle thread instruction counts, legacy event attributes,
   // legacy event types (async S, T, p, F phases, flow events, sample events,
   // object events, metadata events, memory dumps, mark events, clock sync
   // events, context events, counter events), ...
 
   auto args_callback = [this, &event, &sequence_state](
-                           ArgsTracker* args_tracker, RowId row) {
+                           ArgsTracker* args_tracker, RowId row_id) {
     for (auto it = event.debug_annotations(); it; ++it) {
       ParseDebugAnnotationArgs(it->as_bytes(), sequence_state, args_tracker,
-                               row);
+                               row_id);
     }
 
     if (event.has_task_execution()) {
       ParseTaskExecutionArgs(event.task_execution(), sequence_state,
-                             args_tracker, row);
+                             args_tracker, row_id);
     }
   };
 
   using LegacyEvent = protos::pbzero::TrackEvent::LegacyEvent;
 
   int64_t id = 0;
-  RefType async_ref_type = RefType::kRefGlobalAsyncTrack;
+  VirtualTrackScope vtrack_scope = VirtualTrackScope::kGlobal;
+  UniquePid vtrack_upid = 0;
   if (legacy_event.has_unscoped_id()) {
     id = static_cast<int64_t>(legacy_event.unscoped_id());
   } else if (legacy_event.has_global_id()) {
     id = static_cast<int64_t>(legacy_event.global_id());
   } else if (legacy_event.has_local_id()) {
     id = static_cast<int64_t>(legacy_event.local_id());
-    async_ref_type = RefType::kRefProcessAsyncTrack;
+    vtrack_scope = VirtualTrackScope::kProcess;
+    vtrack_upid = procs->GetOrCreateProcess(pid);
   }
 
-  StringId scope_id = 0;
+  StringId id_scope = 0;
   if (legacy_event.has_id_scope()) {
-    scope_id = storage->InternString(legacy_event.id_scope());
+    id_scope = storage->InternString(legacy_event.id_scope());
   }
 
   int32_t phase = legacy_event.phase();
   switch (static_cast<char>(phase)) {
     case 'B': {  // TRACE_EVENT_PHASE_BEGIN.
-      slice_tracker->Begin(ts, utid, RefType::kRefUtid, category_id, name_id,
-                           /*ref_scope=*/0, args_callback);
+      auto opt_slice_id = slice_tracker->Begin(
+          ts, utid, RefType::kRefUtid, category_id, name_id, args_callback);
+      if (opt_slice_id.has_value()) {
+        auto* thread_slices = storage->mutable_thread_slices();
+        PERFETTO_DCHECK(!thread_slices->slice_count() ||
+                        thread_slices->slice_ids().back() <
+                            opt_slice_id.value());
+        thread_slices->AddThreadSlice(opt_slice_id.value(), tts,
+                                      kPendingThreadDuration,
+                                      /*thread_instruction_count=*/0,
+                                      /*thread_instruction_delta=*/0);
+      }
       break;
     }
     case 'E': {  // TRACE_EVENT_PHASE_END.
-      slice_tracker->End(ts, utid, RefType::kRefUtid, category_id, name_id,
-                         /*ref_scope=*/0, args_callback);
+      auto opt_slice_id = slice_tracker->End(
+          ts, utid, RefType::kRefUtid, category_id, name_id, args_callback);
+      if (opt_slice_id.has_value()) {
+        auto* thread_slices = storage->mutable_thread_slices();
+        thread_slices->UpdateThreadDurationForSliceId(opt_slice_id.value(),
+                                                      tts);
+      }
       break;
     }
     case 'X': {  // TRACE_EVENT_PHASE_COMPLETE.
       auto duration_ns = legacy_event.duration_us() * 1000;
       if (duration_ns < 0)
         return;
-      slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id, name_id,
-                            duration_ns, /*ref_scope=*/0, args_callback);
+      auto opt_slice_id =
+          slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id,
+                                name_id, duration_ns, args_callback);
+      if (opt_slice_id.has_value()) {
+        auto* thread_slices = storage->mutable_thread_slices();
+        PERFETTO_DCHECK(!thread_slices->slice_count() ||
+                        thread_slices->slice_ids().back() <
+                            opt_slice_id.value());
+        auto thread_duration_ns = legacy_event.thread_duration_us() * 1000;
+        thread_slices->AddThreadSlice(opt_slice_id.value(), tts,
+                                      thread_duration_ns,
+                                      /*thread_instruction_count=*/0,
+                                      /*thread_instruction_delta=*/0);
+      }
       break;
     }
     case 'i':
@@ -1622,35 +1684,52 @@ void ProtoTraceParser::ParseTrackEvent(
 
       switch (legacy_event.instant_event_scope()) {
         case LegacyEvent::SCOPE_UNSPECIFIED:
-        case LegacyEvent::SCOPE_THREAD:
-          slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id,
-                                name_id, duration_ns, /*ref_scope=*/0,
-                                args_callback);
+        case LegacyEvent::SCOPE_THREAD: {
+          auto opt_slice_id =
+              slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id,
+                                    name_id, duration_ns, args_callback);
+          if (opt_slice_id.has_value()) {
+            auto* thread_slices = storage->mutable_thread_slices();
+            PERFETTO_DCHECK(!thread_slices->slice_count() ||
+                            thread_slices->slice_ids().back() <
+                                opt_slice_id.value());
+            thread_slices->AddThreadSlice(opt_slice_id.value(), tts,
+                                          duration_ns,
+                                          /*thread_instruction_count=*/0,
+                                          /*thread_instruction_delta=*/0);
+          }
           break;
-        case LegacyEvent::SCOPE_GLOBAL:
+        }
+        case LegacyEvent::SCOPE_GLOBAL: {
           slice_tracker->Scoped(ts, /*ref=*/0, RefType::kRefNoRef, category_id,
-                                name_id, duration_ns, /*ref_scope=*/0,
-                                args_callback);
+                                name_id, duration_ns, args_callback);
           break;
-        case LegacyEvent::SCOPE_PROCESS:
+        }
+        case LegacyEvent::SCOPE_PROCESS: {
           slice_tracker->Scoped(ts, procs->GetOrCreateProcess(pid),
                                 RefType::kRefUpid, category_id, name_id,
-                                duration_ns, /*ref_scope=*/0, args_callback);
+                                duration_ns, args_callback);
           break;
-        default:
+        }
+        default: {
           PERFETTO_FATAL("Unknown instant event scope: %u",
                          legacy_event.instant_event_scope());
           break;
+        }
       }
       break;
     }
     case 'b': {  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_BEGIN
-      slice_tracker->Begin(ts, id, async_ref_type, category_id, name_id,
-                           scope_id, args_callback);
+      TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
+          {vtrack_scope, vtrack_upid, id, id_scope}, name_id);
+      slice_tracker->Begin(ts, track_id, RefType::kRefTrack, category_id,
+                           name_id, args_callback);
       break;
     }
     case 'e': {  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_END
-      slice_tracker->End(ts, id, async_ref_type, category_id, name_id, scope_id,
+      TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
+          {vtrack_scope, vtrack_upid, id, id_scope}, name_id);
+      slice_tracker->End(ts, track_id, RefType::kRefTrack, category_id, name_id,
                          args_callback);
       break;
     }
@@ -1658,8 +1737,10 @@ void ProtoTraceParser::ParseTrackEvent(
       // Handle instant events as slices with zero duration, so that they end up
       // nested underneath their parent slices.
       int64_t duration_ns = 0;
-      slice_tracker->Scoped(ts, id, async_ref_type, category_id, name_id,
-                            duration_ns, scope_id, args_callback);
+      TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
+          {vtrack_scope, vtrack_upid, id, id_scope}, name_id);
+      slice_tracker->Scoped(ts, track_id, RefType::kRefTrack, category_id,
+                            name_id, duration_ns, args_callback);
       break;
     }
     case 'M': {  // TRACE_EVENT_PHASE_METADATA (process and thread names).
@@ -1699,7 +1780,7 @@ void ProtoTraceParser::ParseDebugAnnotationArgs(
     ConstBytes debug_annotation,
     ProtoIncrementalState::PacketSequenceState* sequence_state,
     ArgsTracker* args_tracker,
-    RowId row) {
+    RowId row_id) {
   protos::pbzero::DebugAnnotation::Decoder annotation(debug_annotation.data,
                                                       debug_annotation.size);
   uint64_t iid = annotation.name_iid();
@@ -1724,6 +1805,10 @@ void ProtoTraceParser::ParseDebugAnnotationArgs(
   if (name_view_it->second.storage_refs) {
     name_id = name_view_it->second.storage_refs->name_id;
   } else {
+    // TODO(khokhlov): If there are dots or brackets in argument names,
+    // they will confuse the JSON exporter. Either introduce escape
+    // sequences (both here and in export_json.cc), or find another way
+    // to encode such names.
     auto name = name_view_it->second.CreateDecoder();
     std::string name_prefixed = "debug." + name.name().ToStdString();
     name_id = storage->InternString(base::StringView(name_prefixed));
@@ -1734,32 +1819,32 @@ void ProtoTraceParser::ParseDebugAnnotationArgs(
   }
 
   if (annotation.has_bool_value()) {
-    args_tracker->AddArg(row, name_id, name_id,
+    args_tracker->AddArg(row_id, name_id, name_id,
                          Variadic::Boolean(annotation.bool_value()));
   } else if (annotation.has_uint_value()) {
-    args_tracker->AddArg(row, name_id, name_id,
+    args_tracker->AddArg(row_id, name_id, name_id,
                          Variadic::UnsignedInteger(annotation.uint_value()));
   } else if (annotation.has_int_value()) {
-    args_tracker->AddArg(row, name_id, name_id,
+    args_tracker->AddArg(row_id, name_id, name_id,
                          Variadic::Integer(annotation.int_value()));
   } else if (annotation.has_double_value()) {
-    args_tracker->AddArg(row, name_id, name_id,
+    args_tracker->AddArg(row_id, name_id, name_id,
                          Variadic::Real(annotation.double_value()));
   } else if (annotation.has_string_value()) {
     args_tracker->AddArg(
-        row, name_id, name_id,
+        row_id, name_id, name_id,
         Variadic::String(storage->InternString(annotation.string_value())));
   } else if (annotation.has_pointer_value()) {
-    args_tracker->AddArg(row, name_id, name_id,
+    args_tracker->AddArg(row_id, name_id, name_id,
                          Variadic::Pointer(annotation.pointer_value()));
   } else if (annotation.has_legacy_json_value()) {
-    args_tracker->AddArg(row, name_id, name_id,
-                         Variadic::String(storage->InternString(
-                             annotation.legacy_json_value())));
+    args_tracker->AddArg(
+        row_id, name_id, name_id,
+        Variadic::Json(storage->InternString(annotation.legacy_json_value())));
   } else if (annotation.has_nested_value()) {
     auto name = storage->GetString(name_id);
     ParseNestedValueArgs(annotation.nested_value(), name, name, args_tracker,
-                         row);
+                         row_id);
   }
 }
 
@@ -1767,7 +1852,7 @@ void ProtoTraceParser::ParseNestedValueArgs(ConstBytes nested_value,
                                             base::StringView flat_key,
                                             base::StringView key,
                                             ArgsTracker* args_tracker,
-                                            RowId row) {
+                                            RowId row_id) {
   protos::pbzero::DebugAnnotation::NestedValue::Decoder value(
       nested_value.data, nested_value.size);
   switch (value.nested_type()) {
@@ -1776,16 +1861,16 @@ void ProtoTraceParser::ParseNestedValueArgs(ConstBytes nested_value,
       auto key_id = context_->storage->InternString(key);
       // Leaf value.
       if (value.has_bool_value()) {
-        args_tracker->AddArg(row, flat_key_id, key_id,
+        args_tracker->AddArg(row_id, flat_key_id, key_id,
                              Variadic::Boolean(value.bool_value()));
       } else if (value.has_int_value()) {
-        args_tracker->AddArg(row, flat_key_id, key_id,
+        args_tracker->AddArg(row_id, flat_key_id, key_id,
                              Variadic::Integer(value.int_value()));
       } else if (value.has_double_value()) {
-        args_tracker->AddArg(row, flat_key_id, key_id,
+        args_tracker->AddArg(row_id, flat_key_id, key_id,
                              Variadic::Real(value.double_value()));
       } else if (value.has_string_value()) {
-        args_tracker->AddArg(row, flat_key_id, key_id,
+        args_tracker->AddArg(row_id, flat_key_id, key_id,
                              Variadic::String(context_->storage->InternString(
                                  value.string_value())));
       }
@@ -1800,7 +1885,7 @@ void ProtoTraceParser::ParseNestedValueArgs(ConstBytes nested_value,
         std::string child_key = key.ToStdString() + "." + child_name;
         ParseNestedValueArgs(value_it->as_bytes(),
                              base::StringView(child_flat_key),
-                             base::StringView(child_key), args_tracker, row);
+                             base::StringView(child_key), args_tracker, row_id);
       }
       break;
     }
@@ -1813,7 +1898,7 @@ void ProtoTraceParser::ParseNestedValueArgs(ConstBytes nested_value,
             key.ToStdString() + "[" + std::to_string(child_index) + "]";
         ParseNestedValueArgs(value_it->as_bytes(),
                              base::StringView(child_flat_key),
-                             base::StringView(child_key), args_tracker, row);
+                             base::StringView(child_key), args_tracker, row_id);
       }
       break;
     }
@@ -2002,6 +2087,38 @@ void ProtoTraceParser::ParseGpuCounterEvent(int64_t ts, ConstBytes blob) {
             ts, counter.double_value(), gpu_counter_ids_[counter_id], 0, RefType::kRefGpuId);
       }
     }
+  }
+}
+
+void ProtoTraceParser::ParseAndroidPackagesList(ConstBytes blob) {
+  protos::pbzero::PackagesList::Decoder pkg_list(blob.data, blob.size);
+  context_->storage->SetStats(stats::packages_list_has_read_errors,
+                              pkg_list.read_error());
+  context_->storage->SetStats(stats::packages_list_has_parse_errors,
+                              pkg_list.parse_error());
+
+  // Insert the package info into arg sets (one set per package), with the arg
+  // set ids collected in the Metadata table, under
+  // metadata::android_packages_list key type.
+  for (auto it = pkg_list.packages(); it; ++it) {
+    // Insert a placeholder metadata entry, which will be overwritten by the
+    // arg_set_id when the arg tracker is flushed.
+    RowId row_id = context_->storage->AppendMetadata(
+        metadata::android_packages_list, Variadic::Integer(0));
+
+    auto add_arg = [this, row_id](base::StringView name, Variadic value) {
+      StringId key_id = context_->storage->InternString(name);
+      context_->args_tracker->AddArg(row_id, key_id, key_id, value);
+    };
+    protos::pbzero::PackagesList_PackageInfo::Decoder pkg(it->data(),
+                                                          it->size());
+    add_arg("name",
+            Variadic::String(context_->storage->InternString(pkg.name())));
+    add_arg("uid", Variadic::UnsignedInteger(pkg.uid()));
+    add_arg("debuggable", Variadic::Boolean(pkg.debuggable()));
+    add_arg("profileable_from_shell",
+            Variadic::Boolean(pkg.profileable_from_shell()));
+    add_arg("version_code", Variadic::Integer(pkg.version_code()));
   }
 }
 

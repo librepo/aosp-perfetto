@@ -20,6 +20,7 @@
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/slice_tracker.h"
+#include "src/trace_processor/virtual_track_tracker.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -34,6 +35,9 @@ constexpr uint32_t kCounter = 1;
 constexpr uint32_t kDurationBegin = 2;
 constexpr uint32_t kDurationEnd = 3;
 constexpr uint32_t kDurationComplete = 4;
+constexpr uint32_t kAsyncBegin = 5;
+constexpr uint32_t kAsyncInstant = 6;
+constexpr uint32_t kAsyncEnd = 7;
 
 // Argument Types
 constexpr uint32_t kNull = 0;
@@ -282,6 +286,43 @@ void FuchsiaTraceParser::ParseTracePacket(
               procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
                                   static_cast<uint32_t>(tinfo.pid));
           slices->Scoped(ts, utid, RefType::kRefUtid, cat, name, end_ts - ts);
+          break;
+        }
+        case kAsyncBegin: {
+          int64_t correlation_id = static_cast<int64_t>(*current++);
+          TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
+              {VirtualTrackScope::kGlobal, /*upid=*/0, correlation_id,
+               /*id_scope=*/0},
+              name);
+          slices->Begin(ts, track_id, RefType::kRefTrack, cat, name);
+          break;
+        }
+        case kAsyncInstant: {
+          // TODO(eseckler): Consider storing these instants as 0-duration
+          // slices instead, so that they get nested underneath begin/end
+          // slices.
+          int64_t correlation_id = static_cast<int64_t>(*current++);
+          TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
+              {VirtualTrackScope::kGlobal, /*upid=*/0, correlation_id,
+               /*id_scope=*/0},
+              name);
+          RowId row = context_->event_tracker->PushInstant(
+              ts, name, 0, track_id, RefType::kRefTrack);
+          for (const Arg& arg : args) {
+            context_->args_tracker->AddArg(
+                row, arg.name, arg.name,
+                arg.value.ToStorageVariadic(context_->storage.get()));
+          }
+          context_->args_tracker->Flush();
+          break;
+        }
+        case kAsyncEnd: {
+          int64_t correlation_id = static_cast<int64_t>(*current++);
+          TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
+              {VirtualTrackScope::kGlobal, /*upid=*/0, correlation_id,
+               /*id_scope=*/0},
+              name);
+          slices->End(ts, track_id, RefType::kRefTrack, cat, name);
           break;
         }
       }
