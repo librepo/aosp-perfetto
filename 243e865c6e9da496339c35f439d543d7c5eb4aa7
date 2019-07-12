@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9ca49f5_393d295a",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T15:04:59Z",
+      "side": 1,
+      "message": "nit: do we need the braces still? (probably ok to keep them, but maybe also add them to the \"default:\" case below)",
+      "range": {
+        "startLine": 1703,
+        "startChar": 40,
+        "endLine": 1703,
+        "endChar": 41
+      },
+      "revId": "243e865c6e9da496339c35f439d543d7c5eb4aa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a52c3ec8_0c786115",
+        "filename": "src/trace_processor/slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-12T15:04:59Z",
+      "side": 1,
+      "message": "should we rename the column as well and make the sqlite view rename it back for compat?",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "243e865c6e9da496339c35f439d543d7c5eb4aa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
