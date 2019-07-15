@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbb6b314_17ba5000",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-15T17:00:12Z",
+      "side": 1,
+      "message": "If this is not ordered by field id, you should have a Next ID comment for ease of finding the max.",
+      "range": {
+        "startLine": 47,
+        "startChar": 34,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "4d1ec1424a4347851f244fed2699640a944dd9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ae6013_98620988",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-15T17:00:12Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to specify this given the anonymous nature of the union",
+      "range": {
+        "startLine": 233,
+        "startChar": 10,
+        "endLine": 233,
+        "endChar": 15
+      },
+      "revId": "4d1ec1424a4347851f244fed2699640a944dd9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a45bae_ac7947d9",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-15T17:00:12Z",
+      "side": 1,
+      "message": "Neater to not do negation when both if and else branch are present.",
+      "range": {
+        "startLine": 374,
+        "startChar": 4,
+        "endLine": 376,
+        "endChar": 12
+      },
+      "revId": "4d1ec1424a4347851f244fed2699640a944dd9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cde8674_9c1a30f4",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-15T17:00:12Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 404,
+        "startChar": 46,
+        "endLine": 405,
+        "endChar": 29
+      },
+      "revId": "4d1ec1424a4347851f244fed2699640a944dd9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c0747a9_95f540c0",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-15T17:00:12Z",
+      "side": 1,
+      "message": "Comments about when each of these is valid would be helpful. For example, it looks like max_* are only set when dump_at_max_mode_?",
+      "range": {
+        "startLine": 437,
+        "startChar": 34,
+        "endLine": 442,
+        "endChar": 30
+      },
+      "revId": "4d1ec1424a4347851f244fed2699640a944dd9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3038617_33b705b9",
+        "filename": "src/profiling/memory/bookkeeping_dump.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-15T17:00:12Z",
+      "side": 1,
+      "message": "As before.",
+      "range": {
+        "startLine": 130,
+        "startChar": 45,
+        "endLine": 131,
+        "endChar": 26
+      },
+      "revId": "4d1ec1424a4347851f244fed2699640a944dd9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b388697_74211354",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-15T17:00:12Z",
+      "side": 1,
+      "message": "As before.",
+      "range": {
+        "startLine": 526,
+        "startChar": 28,
+        "endLine": 527,
+        "endChar": 42
+      },
+      "revId": "4d1ec1424a4347851f244fed2699640a944dd9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
