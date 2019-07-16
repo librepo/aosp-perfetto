@@ -129,6 +129,14 @@ TraceWriterImpl::TracePacketHandle TraceWriterImpl::NewTracePacket() {
 // In this case |fragmenting_packet_| == false and we just want a new chunk
 // without creating any fragments.
 protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
+  // Attempt to get a new chunk first. If this fails because the SMB is
+  // exhausted (and SMA is configured not to stall), we need to invalidate any
+  // incomplete packet by patching its size to 0.
+
+  // This idea doesn't work: The total packet size is not encoded anywhere. We
+  // may have a packet that spans >2 chunks - and we can't patch the first
+  // fragment's size to 0 after the fact anymore.
+
   if (fragmenting_packet_) {
     uint8_t* const wptr = protobuf_stream_writer_.write_ptr();
     PERFETTO_DCHECK(wptr >= cur_fragment_start_);
