@@ -203,11 +203,7 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
             height: `${this.track.getHeight()}px`,
           }
         },
-        [
-          m(TrackShell, {trackState: this.trackState}),
-          m(TrackContent, {track: this.track})
-        ]);
-    return m(TrackComponent, {trackState: this.trackState, track: this.track});
+        m(TrackComponent, {trackState: this.trackState, track: this.track}));
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
@@ -221,6 +217,7 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
 
     ctx.translate(TRACK_SHELL_WIDTH, 0);
 
+    this.track.setVisible();
     this.track.renderCanvas(ctx);
 
     ctx.restore();

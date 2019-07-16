@@ -113,6 +113,7 @@ export class TrackGroupPanel extends Panel<Attrs> {
 
     ctx.translate(this.shellWidth, 0);
     if (this.summaryTrack) {
+      this.summaryTrack.setVisible();
       this.summaryTrack.renderCanvas(ctx);
     }
     ctx.restore();
