@@ -57,10 +57,17 @@ class PERFETTO_EXPORT SharedMemoryArbiter {
   // want to rebind all the writers created in the early startup phase.
   //
   // All StartupTraceWriters created by the registry are bound to the arbiter
-  // and the given target buffer. The writers may not be bound immediately if
-  // they are concurrently being written to or if this method isn't called on
-  // the arbiter's TaskRunner. The registry will retry on the arbiter's
-  // TaskRunner until all writers were bound successfully.
+  // and the given target buffer. The writers will be bound on either the passed
+  // TaskRunner or the arbiter's TaskRunner. If a TaskRunner is provided to the
+  // method, it needs to execute on the same thread (or task sequence) as the
+  // arbiter. Callers may choose to do this to wrap any StartupTraceWriter
+  // binding tasks with custom code (e.g. to prevent trace events while
+  // binding).
+  //
+  // The writers will not be bound immediately if they are concurrently being
+  // written to or if this method isn't called on the chosen TaskRunner. The
+  // registry will retry on the chosen TaskRunner until all writers were bound
+  // successfully.
   //
   // The commit of the StartupTraceWriters' locally buffered data to the SMB is
   // rate limited to avoid exhausting the SMB, and may continue asynchronously
@@ -73,7 +80,8 @@ class PERFETTO_EXPORT SharedMemoryArbiter {
   // writer). For now, embedders can use multiple registries instead.
   virtual void BindStartupTraceWriterRegistry(
       std::unique_ptr<StartupTraceWriterRegistry>,
-      BufferID target_buffer) = 0;
+      BufferID target_buffer,
+      base::TaskRunner* = nullptr) = 0;
 
   // Notifies the service that all data for the given FlushRequestID has been
   // committed in the shared memory buffer.

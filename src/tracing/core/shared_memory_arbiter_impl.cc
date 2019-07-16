@@ -320,19 +320,28 @@ std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriter(
 
 void SharedMemoryArbiterImpl::BindStartupTraceWriterRegistry(
     std::unique_ptr<StartupTraceWriterRegistry> registry,
-    BufferID target_buffer) {
-  if (!task_runner_->RunsTasksOnCurrentThread()) {
+    BufferID target_buffer,
+    base::TaskRunner* task_runner) {
+  if (!task_runner)
+    task_runner = task_runner_;
+
+  if (!task_runner->RunsTasksOnCurrentThread()) {
     auto weak_this = weak_ptr_factory_.GetWeakPtr();
     auto* raw_reg = registry.release();
-    task_runner_->PostTask([weak_this, raw_reg, target_buffer]() {
+    task_runner->PostTask([weak_this, raw_reg, target_buffer, task_runner]() {
       std::unique_ptr<StartupTraceWriterRegistry> owned_reg(raw_reg);
       if (!weak_this)
         return;
       weak_this->BindStartupTraceWriterRegistry(std::move(owned_reg),
-                                                target_buffer);
+                                                target_buffer, task_runner);
     });
     return;
   }
+
+  // |task_runner| needs to run on the same thread as the arbiter's
+  // |task_runner_| for registry weak pointers to be valid, since the registry
+  // may be deleted on |task_runner_|.
+  PERFETTO_DCHECK(task_runner_->RunsTasksOnCurrentThread());
 
   // The registry will be owned by the arbiter, so it's safe to capture |this|
   // in the callback.
@@ -357,7 +366,7 @@ void SharedMemoryArbiterImpl::BindStartupTraceWriterRegistry(
     PERFETTO_DCHECK(registry_to_delete);
     registry_to_delete.reset();
   };
-  registry->BindToArbiter(this, target_buffer, task_runner_, on_bound_callback);
+  registry->BindToArbiter(this, target_buffer, task_runner, on_bound_callback);
   std::lock_guard<std::mutex> scoped_lock(lock_);
   startup_trace_writer_registries_.push_back(std::move(registry));
 }

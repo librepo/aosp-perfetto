@@ -170,6 +170,8 @@ class LocalBufferCommitter {
           ->arbiter_->FlushPendingCommitDataRequests([committer_shared]() {
             std::unique_ptr<LocalBufferCommitter> owned_committer(
                 committer_shared->release());
+            // It's OK for the remaining commits to happen on the arbiter's task
+            // runner as opposed to the registry's, because we acquire no locks.
             CommitRemainingDataInBatches(std::move(owned_committer));
           });
       return;
