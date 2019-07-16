@@ -113,7 +113,8 @@ export const StateActions = {
 
   addTrack(state: StateDraft, args: {
     id?: string; engineId: string; kind: string; name: string;
-    trackGroup?: string; config: {};
+    trackGroup?: string;
+    config: {};
   }): void {
     const id = args.id !== undefined ? args.id : `${state.nextId++}`;
     state.tracks[id] = {
@@ -145,20 +146,8 @@ export const StateActions = {
     };
   },
 
-  reqTrackData(state: StateDraft, args: {
-    trackId: string; start: number; end: number; resolution: number;
-  }): void {
-    const id = args.trackId;
-    state.tracks[id].dataReq = {
-      start: args.start,
-      end: args.end,
-      resolution: args.resolution
-    };
-  },
-
-  clearTrackDataReq(state: StateDraft, args: {trackId: string}): void {
-    const id = args.trackId;
-    state.tracks[id].dataReq = undefined;
+  setVisibleTracks(state: StateDraft, args: {tracks: Set<string>}) {
+    state.visibleTracks = args.tracks;
   },
 
   executeQuery(
@@ -259,8 +248,10 @@ export const StateActions = {
   },
 
   setVisibleTraceTime(
-      state: StateDraft, args: {time: TraceTime; lastUpdate: number;}): void {
+      state: StateDraft,
+      args: {time: TraceTime; res: number, lastUpdate: number;}): void {
     state.frontendLocalState.visibleTraceTime = args.time;
+    state.frontendLocalState.curResolution = args.res;
     state.frontendLocalState.lastUpdate = args.lastUpdate;
   },
 
@@ -293,7 +284,9 @@ export const StateActions = {
     }
   },
 
-  addNote(state: StateDraft, args: {timestamp: number, color: string, isMovie: boolean}): void {
+  addNote(
+      state: StateDraft,
+      args: {timestamp: number, color: string, isMovie: boolean}): void {
     const id = `${state.nextId++}`;
     state.notes[id] = {
       id,
