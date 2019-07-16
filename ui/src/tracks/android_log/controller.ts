@@ -69,6 +69,7 @@ class AndroidLogTrackController extends TrackController<Config, Data> {
       result.numEvents += +cols[2].longValues![i];
     }
     this.publish(result);
+    this.busy = false;
   }
 }
 
