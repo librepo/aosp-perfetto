@@ -247,6 +247,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
       clipRect.rect(0, 0, size.width, size.height);
       this.ctx.clip(clipRect);
       const beforeRender = debugNow();
+
       panel.state.renderCanvas(this.ctx, size, panel);
       this.updatePanelStats(
           i, panel.state, debugNow() - beforeRender, this.ctx, size);

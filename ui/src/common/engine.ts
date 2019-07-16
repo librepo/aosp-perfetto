@@ -42,6 +42,7 @@ export abstract class Engine {
    */
   abstract notifyEof(): void;
 
+
   /*
    * The RCP interface to call service methods defined in trace_processor.proto.
    */
