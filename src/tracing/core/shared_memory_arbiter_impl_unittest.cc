@@ -59,9 +59,9 @@ class SharedMemoryArbiterImplTest : public AlignedBufferTest {
   void SetUp() override {
     AlignedBufferTest::SetUp();
     task_runner_.reset(new base::TestTaskRunner());
-    arbiter_.reset(new SharedMemoryArbiterImpl(buf(), buf_size(), page_size(),
-                                               &mock_producer_endpoint_,
-                                               task_runner_.get()));
+    arbiter_.reset(new SharedMemoryArbiterImpl(
+        buf(), buf_size(), page_size(), &mock_producer_endpoint_,
+        task_runner_.get(), SharedMemory::BufferExhaustedPolicy::kStall));
   }
 
   void TearDown() override {
@@ -164,6 +164,29 @@ TEST_P(SharedMemoryArbiterImplTest, WriterIDsAllocation) {
 
   // This should run the Register/UnregisterTraceWriter calls expected above.
   task_runner_->RunUntilCheckpoint("last_unregistered", 15000);
+}
+
+// Verify that getting a new chunk doesn't stall when kDrop policy is chosen.
+TEST_P(SharedMemoryArbiterImplTest, BufferExhaustedPolicyDrop) {
+  arbiter_.reset(new SharedMemoryArbiterImpl(
+      buf(), buf_size(), page_size(), &mock_producer_endpoint_,
+      task_runner_.get(), SharedMemory::BufferExhaustedPolicy::kDrop));
+
+  // Grab all chunks in the SMB.
+  SharedMemoryArbiterImpl::set_default_layout_for_testing(
+      SharedMemoryABI::PageLayout::kPageDiv1);
+  static constexpr size_t kTotChunks = kNumPages;
+  SharedMemoryABI::Chunk chunks[kTotChunks];
+  for (size_t i = 0; i < kTotChunks; i++) {
+    chunks[i] = arbiter_->GetNewChunk({}, 0 /*size_hint*/);
+    ASSERT_TRUE(chunks[i].is_valid());
+  }
+
+  // SMB is exhausted, thus GetNewChunk() should return an invalid chunk. In
+  // kStall mode, this would stall.
+  SharedMemoryABI::Chunk invalid_chunk =
+      arbiter_->GetNewChunk({}, 0 /*size_hint*/);
+  ASSERT_FALSE(invalid_chunk.is_valid());
 }
 
 // TODO(primiano): add multi-threaded tests.
