@@ -17,11 +17,12 @@ import * as m from 'mithril';
 import {globals} from './globals';
 import {Actions} from '../common/actions';
 import {randomColor} from './colorizer';
+// import {QueryResponse} from '../common/queries';
 
 export class VideoPanel implements m.ClassComponent {
   view() {
     const vidSections = [];
-    const offset = globals.state.traceTime.startSec;
+    const offset = globals.state.traceTime.startSec + globals.state.offset;
     vidSections.push(
       m('video', {
         class: 'video-panel',
