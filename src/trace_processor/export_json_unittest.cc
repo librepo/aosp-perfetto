@@ -59,6 +59,8 @@ TEST(ExportJsonTest, EmptyStorage) {
 TEST(ExportJsonTest, StorageWithOneSlice) {
   const int64_t kTimestamp = 10000000;
   const int64_t kDuration = 10000;
+  const int64_t kThreadTimestamp = 20000000;
+  const int64_t kThreadDuration = 20000;
   const int64_t kThreadID = 100;
   const char* kCategory = "cat";
   const char* kName = "name";
@@ -69,6 +71,8 @@ TEST(ExportJsonTest, StorageWithOneSlice) {
   StringId name_id = storage.InternString(base::StringView(kName));
   storage.mutable_nestable_slices()->AddSlice(
       kTimestamp, kDuration, utid, RefType::kRefUtid, cat_id, name_id, 0, 0, 0);
+  storage.mutable_thread_slices()->AddThreadSlice(0, kThreadTimestamp,
+                                                  kThreadDuration, 0, 0);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -85,6 +89,8 @@ TEST(ExportJsonTest, StorageWithOneSlice) {
   EXPECT_EQ(event["ph"].asString(), "X");
   EXPECT_EQ(event["ts"].asInt64(), kTimestamp / 1000);
   EXPECT_EQ(event["dur"].asInt64(), kDuration / 1000);
+  EXPECT_EQ(event["tts"].asInt64(), kThreadTimestamp / 1000);
+  EXPECT_EQ(event["tdur"].asInt64(), kThreadDuration / 1000);
   EXPECT_EQ(event["tid"].asUInt(), kThreadID);
   EXPECT_EQ(event["cat"].asString(), kCategory);
   EXPECT_EQ(event["name"].asString(), kName);
@@ -228,6 +234,7 @@ TEST(ExportJsonTest, StorageWithArgs) {
   arg.value = Variadic::String(arg_value_id);
   storage.mutable_args()->AddArgSet({arg}, 0, 1);
   storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
+  storage.mutable_thread_slices()->AddThreadSlice(0, 0, 0, 0, 0);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -257,6 +264,7 @@ TEST(ExportJsonTest, StorageWithListArgs) {
   StringId name_id = storage.InternString(base::StringView(kName));
   storage.mutable_nestable_slices()->AddSlice(0, 0, utid, RefType::kRefUtid,
                                               cat_id, name_id, 0, 0, 0);
+  storage.mutable_thread_slices()->AddThreadSlice(0, 0, 0, 0, 0);
 
   StringId arg_flat_key_id =
       storage.InternString(base::StringView("debug.draw_duration_ms"));
@@ -306,6 +314,7 @@ TEST(ExportJsonTest, StorageWithMultiplePointerArgs) {
   StringId name_id = storage.InternString(base::StringView(kName));
   storage.mutable_nestable_slices()->AddSlice(0, 0, utid, RefType::kRefUtid,
                                               cat_id, name_id, 0, 0, 0);
+  storage.mutable_thread_slices()->AddThreadSlice(0, 0, 0, 0, 0);
 
   StringId arg_key0_id = storage.InternString(base::StringView("arg0"));
   StringId arg_key1_id = storage.InternString(base::StringView("arg1"));
@@ -349,6 +358,7 @@ TEST(ExportJsonTest, StorageWithObjectListArgs) {
   StringId name_id = storage.InternString(base::StringView(kName));
   storage.mutable_nestable_slices()->AddSlice(0, 0, utid, RefType::kRefUtid,
                                               cat_id, name_id, 0, 0, 0);
+  storage.mutable_thread_slices()->AddThreadSlice(0, 0, 0, 0, 0);
 
   StringId arg_flat_key_id = storage.InternString(base::StringView("a.b"));
   StringId arg_key0_id = storage.InternString(base::StringView("a[0].b"));
@@ -394,6 +404,7 @@ TEST(ExportJsonTest, StorageWithNestedListArgs) {
   StringId name_id = storage.InternString(base::StringView(kName));
   storage.mutable_nestable_slices()->AddSlice(0, 0, utid, RefType::kRefUtid,
                                               cat_id, name_id, 0, 0, 0);
+  storage.mutable_thread_slices()->AddThreadSlice(0, 0, 0, 0, 0);
 
   StringId arg_flat_key_id = storage.InternString(base::StringView("a"));
   StringId arg_key0_id = storage.InternString(base::StringView("a[0][0]"));
@@ -439,6 +450,7 @@ TEST(ExportJsonTest, StorageWithLegacyJsonArgs) {
   StringId name_id = storage.InternString(base::StringView(kName));
   storage.mutable_nestable_slices()->AddSlice(0, 0, utid, RefType::kRefUtid,
                                               cat_id, name_id, 0, 0, 0);
+  storage.mutable_thread_slices()->AddThreadSlice(0, 0, 0, 0, 0);
 
   StringId arg_key_id = storage.InternString(base::StringView("a"));
   StringId arg_value_id = storage.InternString(base::StringView("{\"b\":123}"));
