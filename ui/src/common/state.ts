@@ -19,6 +19,8 @@
  */
 export interface ObjectById<Class extends{id: string}> { [id: string]: Class; }
 
+export const MAX_TIME = 180;
+
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
 export interface TrackState {
@@ -157,6 +159,7 @@ export interface State {
   video: string | null;
   videoEnabled: boolean;
   flagPauseEnabled: boolean;
+  videoNotes: Array<Note>;
 }
 
 export const defaultTraceTime = {
@@ -184,6 +187,8 @@ export interface RecordConfig {
   cpuCoarse: boolean;
   cpuCoarsePollMs: number;
   cpuSyscall: boolean;
+
+  screenRecord: boolean;
 
   gpuFreq: boolean;
 
@@ -229,6 +234,8 @@ export function createEmptyRecordConfig(): RecordConfig {
     cpuLatency: false,
     cpuFreq: false,
     cpuSyscall: false,
+
+    screenRecord: false,
 
     gpuFreq: false,
 
@@ -299,5 +306,6 @@ export function createEmptyState(): State {
     video: null,
     videoEnabled: false,
     flagPauseEnabled: false,
+    videoNotes: [],
   };
 }

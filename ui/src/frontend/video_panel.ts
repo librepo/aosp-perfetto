@@ -18,14 +18,10 @@ import {globals} from './globals';
 import {Actions} from '../common/actions';
 import {randomColor} from './colorizer';
 
-// TODO (kodiobika): There seems to be a noticeable delay between pausing the
-// video and creating the respective flag; going to try and find a way to
-// close this gap
-
 export class VideoPanel implements m.Component {
     view() {
-      const ts = globals.frontendLocalState.vidTimestamp -
-                 globals.state.traceTime.startSec;
+      const offset = globals.state.traceTime.startSec;
+      const ts = globals.frontendLocalState.vidTimestamp - offset;
       const vid = m('video#video_pane', {
         controls: true,
         width: 320,
@@ -33,10 +29,11 @@ export class VideoPanel implements m.Component {
         onpause: (e: Event) => {
           const elem = e.target as HTMLVideoElement;
           if (globals.state.flagPauseEnabled && !(elem.ended)) {
-            globals.dispatch(Actions.addNote({
-              timestamp: elem.currentTime + globals.state.traceTime.startSec,
-              color: randomColor(),
-              isMovie: false}));
+            const timestamp = elem.currentTime + offset;
+            const color = randomColor();
+            const isMovie = true;
+            globals.dispatch(Actions.addNote({timestamp, color, isMovie}));
+            elem.currentTime = timestamp - offset;
           }
         },
       },

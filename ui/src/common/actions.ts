@@ -302,11 +302,22 @@ export const StateActions = {
       text: '',
       isMovie: args.isMovie
     };
+    if (state.notes[id].isMovie) {
+      state.videoNotes.push(state.notes[id]);
+    }
     this.selectNote(state, {id});
   },
 
   toggleVideo(state: StateDraft): void {
     state.videoEnabled = !state.videoEnabled;
+    if (!state.videoEnabled) {
+      state.video = null;
+      state.flagPauseEnabled = false;
+      state.videoNotes.forEach(note => {
+        this.removeNote(state, {id: note.id});
+      })
+      state.videoNotes = [];
+    }
   },
 
   toggleFlagPause(state: StateDraft): void {
