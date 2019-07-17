@@ -35,8 +35,6 @@ import {
 } from './record_widgets';
 import {Router} from './router';
 
-
-
 const POLL_RATE_MS = [250, 500, 1000, 2500, 5000, 30000, 60000];
 
 const ATRACE_CATEGORIES = new Map<string, string>();
@@ -516,7 +514,7 @@ function AdvancedSettings(cssClass: string) {
       globals.state.videoEnabled ?
       m(Probe,
         {
-          title: 'Screen Recording',
+          title: 'Screen recording',
           img: '',
           descr: `Records the screen along with running a trace. Max
                   time of recording is 3 minutes (180 seconds).`,

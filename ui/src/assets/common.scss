@@ -142,6 +142,31 @@ button.close {
 
 .video-panel {
   position: relative;
+  background-color: hsl(213, 22%, 20%);
+}
+
+.video-panel-message {
+  position: sticky;
+  word-wrap: break-word;
+  font-size: 20;
+  font-weight: 400;
+  font-family: "Raleway";
+  line-height: 1.5;
+  padding: 10px 10px 10px 5px;
+  color: #fff;
+  width: 320px;
+}
+
+.video-panel-setting {
+  position: sticky;
+  word-wrap: break-word;
+  font-size: 20;
+  font-weight: 400;
+  font-family: "Raleway";
+  line-height: 1.5;
+  padding: 0px 0px 0px 5px;
+  color: #fff;
+  width: 320px;
 }
 
 .alerts {
