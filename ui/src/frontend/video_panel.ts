@@ -18,26 +18,87 @@ import {globals} from './globals';
 import {Actions} from '../common/actions';
 import {randomColor} from './colorizer';
 
-export class VideoPanel implements m.Component {
-    view() {
-      const offset = globals.state.traceTime.startSec;
-      const ts = globals.frontendLocalState.vidTimestamp - offset;
-      const vid = m('video#video_pane', {
+export class VideoPanel implements m.ClassComponent {
+  view() {
+    const vidSections = [];
+    vidSections.push(
+      m('video', {
+        class: 'video-panel',
         controls: true,
         width: 320,
-        currentTime: ts,
+        currentTime: globals.frontendLocalState.vidTimestamp -
+                     globals.state.traceTime.startSec,
         onpause: (e: Event) => {
           const elem = e.target as HTMLVideoElement;
           if (globals.state.flagPauseEnabled && !(elem.ended)) {
-            const timestamp = elem.currentTime + offset;
+            const timestamp = elem.currentTime + globals.state.traceTime.startSec;
             const color = randomColor();
             const isMovie = true;
             globals.dispatch(Actions.addNote({timestamp, color, isMovie}));
-            elem.currentTime = timestamp - offset;
+            elem.currentTime = timestamp - globals.state.traceTime.startSec;
+            globals.frontendLocalState.setVidTimestamp(timestamp);
           }
         },
+        onplaying: (e: Event) => {
+          const elem = e.target as HTMLVideoElement;
+          if (globals.state.scrubbingEnabled) {
+            elem.currentTime = globals.frontendLocalState.vidTimestamp -
+                               globals.state.traceTime.startSec;
+          }
+        }
       },
-      m('source', { src: globals.state.video, type: 'video/mp4' }));
-      return vid;
+      m('source', { src: globals.state.video, type: 'video/mp4' })));
+    const vidMessages = [];
+    const defaultMsg = m('h1', {
+      class: 'video-panel-message'
+    },
+    "You have enabled Perfetto's video components. Press 'View hotkeys' in \
+    order to see the commands for the settings below.");
+    const pMsg = m('h1', {
+      class: 'video-panel-message'
+    },
+    "You have enabled pause/flag synchronization. Now when you \
+    pause the video, a video flag will be drawn at the corresponding point in \
+    the trace timeline. Additionally, flagging a point on the trace timeline \
+    will add a video flag and change the video's position to that point.");
+    const tMsg = m('h1', {
+      class: 'video-panel-message'
+    },
+    "You have enabled timeline scrubbing. Now when you play the \
+    video, it will remain paused and allow you to mouse over the trace \
+    timeline in order to change its position.");
+    const pSetting = "Pause/flag synchronization: ";
+    const tSetting = "Timeline scrubbing: ";
+    vidMessages.push(defaultMsg);
+    vidMessages.push(m('h1', {
+      class: 'video-panel-setting'
+    },
+    "\n Current settings: \n"));
+    vidMessages.push(m('hr', {
+      color: '#fff'
+    }));
+    vidMessages.push(
+      m('h1', {
+        class: 'video-panel-setting'
+      },
+      globals.state.flagPauseEnabled ?
+      pSetting.concat("Enabled") : pSetting.concat("Disabled")));
+    vidMessages.push(
+      m('h1', {
+        class: 'video-panel-setting'
+      },
+      globals.state.scrubbingEnabled ?
+      tSetting.concat("Enabled") : tSetting.concat("Disabled")));
+    vidMessages.push(m('hr', {
+      color: '#fff'
+    }));
+    if (globals.state.flagPauseEnabled) {
+      vidMessages[0] = pMsg;
     }
+    if (globals.state.scrubbingEnabled) {
+      vidMessages[0] = tMsg;
+    }
+    vidSections.push(vidMessages);
+    return m('.video-panel', vidSections);
+  }
 }

@@ -207,11 +207,10 @@ const vidSection = {
 
 function showHotkeys() {
   let hks = '';
-  hks += '\'v\': Shows/hides video components \n';
-  hks += '\'p\': Enables/disables pausing and flagging synchronization \n';
-  hks += '\'mid + left mouse click\': Flags point on trace timeline and jumps ';
-  hks += 'to same position in video \n';
-  window.alert(hks);
+  hks += "'v': Shows/hides video components \n";
+  hks += "'p': Enables/disables pause/flag synchronization \n";
+  hks += "'t': Enables/disables timeline scrubbing \n";
+  alert(hks);
   return false;
 }
 
@@ -257,6 +256,12 @@ function onInputElementFileSelectionChanged(e: Event) {
 
   globals.frontendLocalState.localOnlyMode = false;
 
+  if (e.target.dataset['video'] === '1') {
+    globals.dispatch(Actions.openVideoFromFile({file}));
+    e.target.files = null;
+    return;
+  }
+
   if (e.target.dataset['useCatapultLegacyUi'] === '1') {
     // Switch back the old catapult UI.
     if (isLegacyTrace(file.name)) {
@@ -267,11 +272,7 @@ function onInputElementFileSelectionChanged(e: Event) {
     return;
   }
 
-  if (e.target.dataset['video'] === '1') {
-    globals.dispatch(Actions.openVideoFromFile({file}));
-  } else {
-    globals.dispatch(Actions.openTraceFromFile({file}));
-  }
+  globals.dispatch(Actions.openTraceFromFile({file}));
 }
 
 function navigateRecord(e: Event) {
