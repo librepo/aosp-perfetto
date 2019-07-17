@@ -520,8 +520,9 @@ function AdvancedSettings(cssClass: string) {
           img: '',
           descr: `Records the screen along with running a trace. Max
                   time of recording is 3 minutes (180 seconds).`,
-          setEnabled: (cfg, val) => cfg.screenRecord = val,
-          isEnabled: (cfg) => cfg.screenRecord,
+          setEnabled: (cfg, val) => {cfg.screenRecord = cfg.atrace = val;
+                                     cfg.atraceCats = ['gfx'];},
+          isEnabled: (cfg) => cfg.screenRecord = cfg.atrace,
         } as ProbeAttrs,
         m(Slider, {
           title: 'Max duration',
@@ -550,8 +551,8 @@ function Instructions(cssClass: string) {
   const pbtx = data ? data.pbtxt : '';
   let cmd = '';
   if (cfg.screenRecord) {
-    cmd += `adb shell screenrecord --time-limit ${time}`;
-    cmd += ' "/sdcard/tracescr.mp4" &\\\n';
+    cmd += `(sleep 0.5 && adb shell screenrecord --time-limit ${time}`;
+    cmd += ' "/sdcard/tracescr.mp4") &\\\n';
   }
   cmd += 'adb shell perfetto \\\n';
   cmd += '  -c - --txt \\\n';

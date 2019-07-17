@@ -163,6 +163,7 @@ export interface State {
   scrubbingEnabled: boolean;
   flagPauseEnabled: boolean;
   videoNoteIds: string[];
+  offset: number;
 }
 
 export const defaultTraceTime = {
@@ -313,5 +314,6 @@ export function createEmptyState(): State {
     scrubbingEnabled: false,
     flagPauseEnabled: false,
     videoNoteIds: [],
+    offset: 0,
   };
 }

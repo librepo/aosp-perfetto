@@ -17,15 +17,18 @@ import * as m from 'mithril';
 import {globals} from './globals';
 import {Actions} from '../common/actions';
 import {randomColor} from './colorizer';
+import {QueryResponse} from '../common/queries';
 
-export class VideoPanel implements m.Component {
-    view() {
-      const offset = globals.state.traceTime.startSec;
-      const ts = globals.frontendLocalState.vidTimestamp - offset;
-      const vid = m('video#video_pane', {
+export class VideoPanel implements m.ClassComponent {
+  view() {
+    const vidSections = [];
+    const offset = globals.state.traceTime.startSec + globals.state.offset;
+    vidSections.push(
+      m('video', {
+        class: 'video-panel',
         controls: true,
         width: 320,
-        currentTime: ts,
+        currentTime: globals.frontendLocalState.vidTimestamp - offset,
         onpause: (e: Event) => {
           const elem = e.target as HTMLVideoElement;
           if (globals.state.flagPauseEnabled && !(elem.ended)) {
@@ -34,17 +37,48 @@ export class VideoPanel implements m.Component {
             const isMovie = true;
             globals.dispatch(Actions.addNote({timestamp, color, isMovie}));
             elem.currentTime = timestamp - offset;
+            globals.frontendLocalState.setVidTimestamp(timestamp);
           }
         },
-        onplaying: (e: Event) => {
+        ontimeupdate: (e: Event) => {
           const elem = e.target as HTMLVideoElement;
           if (globals.state.scrubbingEnabled) {
-            elem.currentTime = globals.frontendLocalState.vidTimestamp -
-                               globals.state.traceTime.startSec;
+            elem.currentTime = globals.frontendLocalState.vidTimestamp - offset;
           }
+        },
+        onloadedmetadata: () => {
+          const resp = globals.queryResults.get('command') as QueryResponse;
+          const offset = (parseInt(resp.rows[1]['ts'].toString()) -
+                          parseInt(resp.rows[0]['ts'].toString())) / 1e9;
+          globals.queryResults.delete('command');
+          globals.rafScheduler.scheduleFullRedraw();
+          globals.dispatch(Actions.deleteQuery({queryId: 'command'}));
+          globals.dispatch(Actions.setOffset({offset}));
         }
       },
-      m('source', { src: globals.state.video, type: 'video/mp4' }));
-      return vid;
+      m('source', { src: globals.state.video, type: 'video/mp4' })));
+    const vidMessages = [];
+    const pSetting = `Pause/Flag Synchronization: `;
+    const pEnabled = `When you pause the video, a video flag ` +
+    `will be drawn at this position. \n Also, adding a video flag by ` +
+    `clicking on the notes panel (below the time axis) will move the video ` +
+    `to this position.`;
+    const pDisabled = `Press 'p' to enable.`;
+    const tSetting = `Timeline Scrubbing: `;
+    const tEnabled = `When you hover over the notes panel, the video will ` +
+    `skip to the hovered timestamp.`;
+    const tDisabled = `Press 't' to enable.`;
+    function makeMsg(setting: boolean, msgType: string, e: string, d: string) {
+      return m('h1', { class: `video-panel-${msgType}` }, setting ? e : d);
     }
+    vidMessages.push(
+      makeMsg(globals.state.flagPauseEnabled, 'setting',
+              pSetting.concat('Enabled'), pSetting.concat('Disabled')),
+      makeMsg(globals.state.flagPauseEnabled, 'message', pEnabled, pDisabled),
+      makeMsg(globals.state.scrubbingEnabled, 'setting',
+              tSetting.concat('Enabled'), tSetting.concat('Disabled')),
+      makeMsg(globals.state.scrubbingEnabled, 'message', tEnabled, tDisabled))
+    vidSections.push(vidMessages);
+    return m('.video-panel', vidSections);
+  }
 }
