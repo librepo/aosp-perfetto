@@ -18,22 +18,34 @@ import {globals} from './globals';
 import {Actions} from '../common/actions';
 import {randomColor} from './colorizer';
 
-export class VideoPanel implements m.Component {
-    view() {
-      const offset = globals.state.traceTime.startSec;
-      const ts = globals.frontendLocalState.vidTimestamp - offset;
-      const vid = m('video#video_pane', {
+export class VideoPanel implements m.ClassComponent {
+  view() {
+    const vidSections = [];
+    vidSections.push(
+      m('video', {
+        class: 'video-panel',
         controls: true,
         width: 320,
-        currentTime: ts,
+        currentTime: globals.frontendLocalState.vidTimestamp -
+                     globals.state.traceTime.startSec,
         onpause: (e: Event) => {
           const elem = e.target as HTMLVideoElement;
           if (globals.state.flagPauseEnabled && !(elem.ended)) {
-            const timestamp = elem.currentTime + offset;
+            const timestamp = elem.currentTime +
+                              globals.state.traceTime.startSec;
             const color = randomColor();
             const isMovie = true;
             globals.dispatch(Actions.addNote({timestamp, color, isMovie}));
-            elem.currentTime = timestamp - offset;
+            elem.currentTime = timestamp -
+                               globals.state.traceTime.startSec;
+            globals.frontendLocalState.setVidTimestamp(timestamp);
+          }
+        },
+        onplaying: (e: Event) => {
+          const elem = e.target as HTMLVideoElement;
+          if (globals.state.scrubbingEnabled) {
+            elem.currentTime = globals.frontendLocalState.vidTimestamp -
+                               globals.state.traceTime.startSec;
           }
         },
         onplaying: (e: Event) => {
@@ -44,7 +56,23 @@ export class VideoPanel implements m.Component {
           }
         }
       },
-      m('source', { src: globals.state.video, type: 'video/mp4' }));
-      return vid;
-    }
+      m('source', { src: globals.state.video, type: 'video/mp4' })));
+    const vidMessages = [];
+    const pSetting = 'Pause/flag synchronization: ';
+    const tSetting = 'Timeline scrubbing: ';
+    const border = m('hr', { color: '#fff' });
+    vidMessages.push(
+      (m('h1', { class: 'video-panel-message' }, globals.state.videoMessage)),
+      (border),
+      (m('h1', { class: 'video-panel-setting' }, '\n Settings: \n')),
+      (m('h1', { class: 'video-panel-setting' },
+        globals.state.flagPauseEnabled ?
+        pSetting.concat('Enabled') : pSetting.concat('Disabled'))),
+      (m('h1', { class: 'video-panel-setting' },
+        globals.state.scrubbingEnabled ?
+        tSetting.concat('Enabled') : tSetting.concat('Disabled'))),
+      (border));
+    vidSections.push(vidMessages);
+    return m('.video-panel', vidSections);
+  }
 }
