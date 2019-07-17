@@ -50,25 +50,18 @@ class TaskRunner;
 // current thread-local chunk.
 class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
  public:
-  // Args:
-  // |start|,|size|: boundaries of the shared memory buffer.
-  // |page_size|: a multiple of 4KB that defines the granularity of tracing
-  // pages. See tradeoff considerations in shared_memory_abi.h.
-  // |OnPagesCompleteCallback|: a callback that will be posted on the passed
-  // |TaskRunner| when one or more pages are complete (and hence the Producer
-  // should send a CommitData request to the Service).
-  // |TaskRunner|: Task runner for perfetto's main thread, which executes the
-  // OnPagesCompleteCallback and IPC calls to the |ProducerEndpoint|.
+  // See SharedMemoryArbiter::CreateInstance(). |start|, |size| define the
+  // boundaries of the shared memory buffer.
   SharedMemoryArbiterImpl(void* start,
                           size_t size,
                           size_t page_size,
                           TracingService::ProducerEndpoint*,
-                          base::TaskRunner*);
+                          base::TaskRunner*,
+                          SharedMemory::BufferExhaustedPolicy);
 
-  // Returns a new Chunk to write tracing data. The call always returns a valid
-  // Chunk. TODO(primiano): right now this blocks if there are no free chunks
-  // in the SMB. In the long term the caller should be allowed to pick a policy
-  // and handle the retry itself asynchronously.
+  // Returns a new Chunk to write tracing data. Depending on the
+  // BufferExhaustedPolicy passed in the arbiter's constructor, this may return
+  // an invalid chunk if no valid free chunk could be found in the SMB.
   SharedMemoryABI::Chunk GetNewChunk(const SharedMemoryABI::ChunkHeader&,
                                      size_t size_hint = 0);
 
@@ -138,6 +131,7 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
 
   base::TaskRunner* const task_runner_;
   TracingService::ProducerEndpoint* const producer_endpoint_;
+  SharedMemory::BufferExhaustedPolicy const buffer_exhausted_policy_;
 
   // --- Begin lock-protected members ---
   std::mutex lock_;

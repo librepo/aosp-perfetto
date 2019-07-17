@@ -59,9 +59,9 @@ class SharedMemoryArbiterImplTest : public AlignedBufferTest {
   void SetUp() override {
     AlignedBufferTest::SetUp();
     task_runner_.reset(new base::TestTaskRunner());
-    arbiter_.reset(new SharedMemoryArbiterImpl(buf(), buf_size(), page_size(),
-                                               &mock_producer_endpoint_,
-                                               task_runner_.get()));
+    arbiter_.reset(new SharedMemoryArbiterImpl(
+        buf(), buf_size(), page_size(), &mock_producer_endpoint_,
+        task_runner_.get(), SharedMemory::BufferExhaustedPolicy::kStall));
   }
 
   void TearDown() override {

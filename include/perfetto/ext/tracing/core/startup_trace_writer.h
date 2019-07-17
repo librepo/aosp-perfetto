@@ -26,6 +26,7 @@
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/thread_checker.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
+#include "perfetto/ext/tracing/core/shared_memory_abi.h"
 #include "perfetto/ext/tracing/core/trace_writer.h"
 #include "perfetto/protozero/message_handle.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
@@ -153,7 +154,8 @@ class PERFETTO_EXPORT StartupTraceWriter
   ChunkID CommitLocalBufferChunks(SharedMemoryArbiterImpl*,
                                   WriterID,
                                   BufferID,
-                                  size_t chunks_per_batch);
+                                  size_t chunks_per_batch,
+                                  SharedMemoryABI::Chunk first_chunk);
 
   PERFETTO_THREAD_CHECKER(writer_thread_checker_)
 
