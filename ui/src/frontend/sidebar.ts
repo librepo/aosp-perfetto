@@ -211,7 +211,7 @@ function showHotkeys() {
   hks += '\'p\': Enables/disables pausing and flagging synchronization \n';
   hks += '\'mid + left mouse click\': Flags point on trace timeline and jumps ';
   hks += 'to same position in video \n';
-  window.alert(hks);
+  alert(hks);
   return false;
 }
 
