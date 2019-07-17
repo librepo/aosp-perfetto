@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "95da27ad_185026dc",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-17T16:19:04Z",
+      "side": 1,
+      "message": "Hm, we add a row for each thread slice in either case [1] - so, don\u0027t think we need to change the ThreadSlices API. Just should check for \u003d\u003d 0 to avoid emitting it if no real value is set.\n\n[1] https://osscs.corp.google.com/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/proto_trace_parser.cc;l\u003d1642;bpt\u003d0",
+      "parentUuid": "4250495a_69eab1eb",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 45
+      },
+      "revId": "f1a0c2f2f9898ded417a61e49fbc0e338ff56d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d5f8d1e_9cd324e2",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Initially I wanted to avoid optional fields, I had the idea that every event type should have a fixed set of fields verified at compile time. But now it appears that it\u0027s not possible to avoid them completely, so it makes sense to refactor this and reduce duplicate code. I\u0027ll file a separate CL for that.",
       "parentUuid": "5d5f8d1e_9cd324e2",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "f1a0c2f2f9898ded417a61e49fbc0e338ff56d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dccf02d_422b4cf1",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-17T16:19:04Z",
+      "side": 1,
+      "message": "sgtm! :) FWIW, the json encoding has always attempted to avoid emitting empty fields to reduce the file size.",
+      "parentUuid": "4d64ba1d_808e8b14",
       "range": {
         "startLine": 61,
         "startChar": 0,
