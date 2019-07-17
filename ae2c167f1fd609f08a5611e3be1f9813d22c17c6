@@ -16,6 +16,24 @@
       "revId": "ae2c167f1fd609f08a5611e3be1f9813d22c17c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d82ef981_21275875",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_event.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1491351
+      },
+      "writtenOn": "2019-07-17T17:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3c9936b_08a15007",
+      "revId": "ae2c167f1fd609f08a5611e3be1f9813d22c17c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
