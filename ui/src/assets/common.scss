@@ -142,6 +142,18 @@ button.close {
 
 .video-panel {
   position: relative;
+  color: #b4b7ba;
+  background-color: #262f3c;
+}
+
+.video-panel-message {
+  position: sticky;
+  word-wrap: break-word;
+  font-weight: 400;
+  font-family: "Raleway";
+  line-height: 1.5;
+  padding: 10px 10px 0px 5px;
+  width: 320px;
 }
 
 .alerts {
