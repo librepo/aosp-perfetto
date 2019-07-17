@@ -75,8 +75,8 @@ void StartupTraceWriterRegistry::ReturnTraceWriter(
     }
 
     // This should succeed since nobody can write to this writer concurrently.
-    bool success = trace_writer->BindToArbiter(arbiter_, target_buffer_,
-                                               chunks_per_batch_);
+    bool success = trace_writer->BindToArbiter(
+        arbiter_, target_buffer_, chunks_per_batch_, base::IdentityTaskAdaptor);
     PERFETTO_DCHECK(success);
     unbound_writers_.erase(it);
 
@@ -94,6 +94,7 @@ void StartupTraceWriterRegistry::BindToArbiter(
     SharedMemoryArbiterImpl* arbiter,
     BufferID target_buffer,
     base::TaskRunner* task_runner,
+    base::TaskAdaptor task_adaptor,
     std::function<void(StartupTraceWriterRegistry*)> on_bound_callback) {
   std::vector<std::unique_ptr<StartupTraceWriter>> unbound_owned_writers;
   {
@@ -136,19 +137,21 @@ void StartupTraceWriterRegistry::BindToArbiter(
   // Bind and destroy the owned writers.
   for (const auto& writer : unbound_owned_writers) {
     // This should succeed since nobody can write to these writers concurrently.
-    bool success =
-        writer->BindToArbiter(arbiter_, target_buffer_, chunks_per_batch_);
+    bool success = writer->BindToArbiter(arbiter_, target_buffer_,
+                                         chunks_per_batch_, task_adaptor);
     PERFETTO_DCHECK(success);
   }
   unbound_owned_writers.clear();
 
-  TryBindWriters();
+  TryBindWriters(task_adaptor);
 }
 
-void StartupTraceWriterRegistry::TryBindWriters() {
+void StartupTraceWriterRegistry::TryBindWriters(
+    base::TaskAdaptor task_adaptor) {
   std::lock_guard<std::mutex> lock(lock_);
   for (auto it = unbound_writers_.begin(); it != unbound_writers_.end();) {
-    if ((*it)->BindToArbiter(arbiter_, target_buffer_, chunks_per_batch_)) {
+    if ((*it)->BindToArbiter(arbiter_, target_buffer_, chunks_per_batch_,
+                             task_adaptor)) {
       it = unbound_writers_.erase(it);
     } else {
       it++;
@@ -156,10 +159,10 @@ void StartupTraceWriterRegistry::TryBindWriters() {
   }
   if (!unbound_writers_.empty()) {
     auto weak_this = weak_ptr_factory_->GetWeakPtr();
-    task_runner_->PostTask([weak_this] {
+    task_runner_->PostTask(std::bind(task_adaptor, [weak_this, task_adaptor] {
       if (weak_this)
-        weak_this->TryBindWriters();
-    });
+        weak_this->TryBindWriters(task_adaptor);
+    }));
   }
   OnUnboundWritersRemovedLocked();
 }
