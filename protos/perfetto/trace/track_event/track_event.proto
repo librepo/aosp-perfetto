@@ -40,7 +40,7 @@ package perfetto.protos;
 // messages in separate TracePackets instead.
 //
 // Next reserved id: 8 (up to 15).
-// Next id: 21.
+// Next id: 22.
 message TrackEvent {
   // Timestamp in microseconds (usually CLOCK_MONOTONIC).
   oneof timestamp {
@@ -89,6 +89,8 @@ message TrackEvent {
 
   // Typed event arguments:
   optional TaskExecution task_execution = 5;
+  optional LogMessage log_message = 21;
+
   // TODO(eseckler): New argument types go here :)
 
   // Apart from {category, time, thread time, tid, pid}, other legacy trace
@@ -166,4 +168,10 @@ message EventCategory {
 message LegacyEventName {
   optional uint64 iid = 1;
   optional string name = 2;
+}
+
+message LogMessage {
+  optional uint64 iid = 1;
+  optional uint64 source_location_iid = 2;  // interned SourceLocation.
+  optional string body = 3;
 }
