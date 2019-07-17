@@ -74,6 +74,8 @@ static const ArgSetId kInvalidArgSetId = 0;
 
 using TrackId = uint32_t;
 
+static const uint32_t kInvalidThreadSliceRow = static_cast<uint32_t>(-1);
+
 enum class VirtualTrackScope : uint8_t {
   // VirtualTrack with global scope, will not have a |upid| set.
   kGlobal = 0,
@@ -417,7 +419,9 @@ class TraceStorage {
     uint32_t FindRowForSliceId(uint32_t slice_id) const {
       auto it =
           std::lower_bound(slice_ids().begin(), slice_ids().end(), slice_id);
-      PERFETTO_DCHECK(it != slice_ids().end() && *it == slice_id);
+      if (it == slice_ids().end() || *it != slice_id) {
+        return kInvalidThreadSliceRow;
+      }
       return static_cast<uint32_t>(std::distance(slice_ids().begin(), it));
     }
 
