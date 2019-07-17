@@ -17,11 +17,12 @@ import * as m from 'mithril';
 import {globals} from './globals';
 import {Actions} from '../common/actions';
 import {randomColor} from './colorizer';
+import {QueryResponse} from '../common/queries';
 
 export class VideoPanel implements m.ClassComponent {
   view() {
     const vidSections = [];
-    const offset = globals.state.traceTime.startSec;
+    const offset = globals.state.traceTime.startSec + globals.state.offset;
     vidSections.push(
       m('video', {
         class: 'video-panel',
@@ -45,6 +46,18 @@ export class VideoPanel implements m.ClassComponent {
             elem.currentTime = globals.frontendLocalState.vidTimestamp - offset;
           }
         },
+        onloadedmetadata: () => {
+          /** Parsing query that is executed when video file is opened
+          (in sidebar.ts). First value is screenrecord trace event timestamp
+          and second value is trace boundary's start timestamp */
+          const resp = globals.queryResults.get('command') as QueryResponse;
+          const offset = (parseInt(resp.rows[1]['ts'].toString()) -
+                          parseInt(resp.rows[0]['ts'].toString())) / 1e9;
+          globals.queryResults.delete('command');
+          globals.rafScheduler.scheduleFullRedraw();
+          globals.dispatch(Actions.deleteQuery({queryId: 'command'}));
+          globals.dispatch(Actions.setOffset({offset}));
+        }
       },
       m('source', { src: globals.state.video, type: 'video/mp4' })));
     const vidMessages = [];

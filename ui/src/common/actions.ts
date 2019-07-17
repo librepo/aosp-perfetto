@@ -325,6 +325,10 @@ export const StateActions = {
     }
   },
 
+  setOffset(state: StateDraft, args: {offset: number}): void {
+    state.offset = args.offset;
+  },
+
   changeNoteColor(state: StateDraft, args: {id: string, newColor: string}):
       void {
         const note = state.notes[args.id];
