@@ -809,6 +809,26 @@ TEST_F(TraceBufferTest, Fragments_PreserveUID) {
   ASSERT_THAT(ReadPacket(), IsEmpty());
 }
 
+TEST_F(TraceBufferTest, Fragments_DiscardedOnMissingContinuation) {
+  ResetBuffer(4096);
+  // Set up a fragmented packet in the first chunk, but don't write its
+  // remaining fragment(s) in the next chunk. The corrupted fragmented packet
+  // should be dropped.
+  CreateChunk(ProducerID(1), WriterID(1), ChunkID(0))
+      .AddPacket(10, 'a')
+      .AddPacket(10, 'b', kContOnNextChunk)
+      .CopyIntoTraceBuffer();
+  CreateChunk(ProducerID(1), WriterID(1), ChunkID(1))
+      .AddPacket(20, 'c')  // no kContFromPrevChunk.
+      .AddPacket(10, 'd')
+      .CopyIntoTraceBuffer();
+  trace_buffer()->BeginRead();
+  ASSERT_THAT(ReadPacket(), ElementsAre(FakePacketFragment(10, 'a')));
+  ASSERT_THAT(ReadPacket(), ElementsAre(FakePacketFragment(20, 'c')));
+  ASSERT_THAT(ReadPacket(), ElementsAre(FakePacketFragment(10, 'd')));
+  ASSERT_THAT(ReadPacket(), IsEmpty());
+}
+
 // --------------------------
 // Out of band patching tests
 // --------------------------
