@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b6fc4e8_9a39ae65",
+        "filename": "protos/perfetto/trace/android/frame_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1073546
+      },
+      "writtenOn": "2019-07-17T21:13:14Z",
+      "side": 1,
+      "message": "we should also add is_compressed",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "645c676b_6a756ce0",
+        "filename": "protos/perfetto/trace/android/frame_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1073546
+      },
+      "writtenOn": "2019-07-17T21:13:14Z",
+      "side": 1,
+      "message": "We can\u0027t tell who allocated the buffer so we can\u0027t know their PID",
+      "range": {
+        "startLine": 25,
+        "startChar": 21,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99aac850_a14972e1",
+        "filename": "protos/perfetto/trace/android/frame_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1073546
+      },
+      "writtenOn": "2019-07-17T21:13:14Z",
+      "side": 1,
+      "message": "Is this safe to expose? It could be nice to have for debugging. Maybe if it is only done during debugging this isn\u0027t a security vulnerability. We will have to be very careful if we actually expose it.",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "438b09d0_337c8083",
+        "filename": "protos/perfetto/trace/android/frame_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1073546
+      },
+      "writtenOn": "2019-07-17T21:13:14Z",
+      "side": 1,
+      "message": "can you define this? how will we know if it is in use?",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9162c5f_eb03d20c",
+        "filename": "protos/perfetto/trace/android/frame_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1073546
+      },
+      "writtenOn": "2019-07-17T21:13:14Z",
+      "side": 1,
+      "message": "there is a difference between requested pixel format and actual pixel format. we should include both",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0eb274_0d1149ce",
+        "filename": "protos/perfetto/trace/android/frame_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1073546
+      },
+      "writtenOn": "2019-07-17T21:13:14Z",
+      "side": 1,
+      "message": "do you care about the type? HDR10 vs HDR10+ etc",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcaca32e_d706ede1",
+        "filename": "protos/perfetto/trace/android/frame_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1073546
+      },
+      "writtenOn": "2019-07-17T21:13:14Z",
+      "side": 1,
+      "message": "I don\u0027t think we can support this. is there something in particular you had in mind?",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89cb1eff_74982a4b",
+        "filename": "protos/perfetto/trace/android/frame_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1073546
+      },
+      "writtenOn": "2019-07-17T21:13:14Z",
+      "side": 1,
+      "message": "framenumbers aren\u0027t global. does that matter for you?",
+      "range": {
+        "startLine": 61,
+        "startChar": 21,
+        "endLine": 61,
+        "endChar": 33
+      },
+      "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98a2a6bc_238ca6df",
+        "filename": "protos/perfetto/trace/android/frame_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1073546
+      },
+      "writtenOn": "2019-07-17T21:13:14Z",
+      "side": 1,
+      "message": "is this for the case where it is in multiple layers at the same time?",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 13
+      },
+      "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "380fd876_4ada0260",
+        "filename": "protos/perfetto/trace/android/frame_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1073546
+      },
+      "writtenOn": "2019-07-17T21:13:14Z",
+      "side": 1,
+      "message": "how is duration defined for each of the events?",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
