@@ -107,7 +107,8 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
       BufferID target_buffer) override;
   void BindStartupTraceWriterRegistry(
       std::unique_ptr<StartupTraceWriterRegistry>,
-      BufferID target_buffer) override;
+      BufferID target_buffer,
+      base::TaskAdaptor = base::IdentityTaskAdaptor) override;
 
   void NotifyFlushComplete(FlushRequestID) override;
 
