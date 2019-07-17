@@ -304,9 +304,13 @@ export const StateActions = {
 
   toggleVideo(state: StateDraft): void {
     state.videoEnabled = !state.videoEnabled;
+    state.videoMessage = `You have enabled Perfetto's video components. For ` +
+    `additional information on toggling the settings below, press 'View ` +
+    `hotkeys' on the sidebar. `;
     if (!state.videoEnabled) {
       state.video = null;
       state.flagPauseEnabled = false;
+      state.scrubbingEnabled = false;
       state.videoNoteIds.forEach(id => {
         this.removeNote(state, {id});
       });
@@ -314,10 +318,30 @@ export const StateActions = {
   },
 
   toggleFlagPause(state: StateDraft): void {
-    if (state.video === null) {
-      state.flagPauseEnabled = false;
-    } else {
+    if (state.video != null) {
       state.flagPauseEnabled = !state.flagPauseEnabled;
+      if (state.flagPauseEnabled) {
+        state.videoMessage = `You have enabled pause/flag synchronization. ` +
+        `Now when you pause the video, a video flag will be drawn at the ` +
+        `corresponding point in the trace timeline. Additionally, flagging a ` +
+        `point on the trace timeline will add a video flag and change the ` +
+        `video's position to that point.`;
+      } else {
+        state.videoMessage = `You have disabled pause/flag synchronization.`;
+      }
+    }
+  },
+
+  toggleScrubbing(state: StateDraft): void {
+    if (state.video != null) {
+      state.scrubbingEnabled = !state.scrubbingEnabled;
+      if (state.scrubbingEnabled) {
+        state.videoMessage = `You have enabled timeline scrubbing. Now when ` +
+        `you play the video, it will remain paused and allow you to mouse ` +
+        `over the notes panel in order to change its position.`;
+      } else {
+        state.videoMessage = `You have disabled timeline scrubbing.`;
+      }
     }
   },
 
