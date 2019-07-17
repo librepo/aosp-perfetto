@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d60c54b_bee563a7",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-17T13:43:07Z",
+      "side": 1,
+      "message": "nit: maybe only write these if they are not 0 (thread timestamps aren\u0027t supported on all platforms)",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 45
+      },
+      "revId": "f1a0c2f2f9898ded417a61e49fbc0e338ff56d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d5f8d1e_9cd324e2",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-17T13:43:07Z",
+      "side": 1,
+      "message": "unrelated nit: We should probably also avoid setting \"args\" if |args| is empty. Could be a separate patch though :)",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "f1a0c2f2f9898ded417a61e49fbc0e338ff56d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bcf158d_e38c2df1",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-17T13:43:07Z",
+      "side": 1,
+      "message": "nit: thread_slice_row (same below)",
+      "range": {
+        "startLine": 391,
+        "startChar": 32,
+        "endLine": 391,
+        "endChar": 34
+      },
+      "revId": "f1a0c2f2f9898ded417a61e49fbc0e338ff56d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
