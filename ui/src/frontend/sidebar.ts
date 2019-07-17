@@ -219,8 +219,9 @@ const vidSection = {
 
 function showHotkeys() {
   let hks = '';
-  hks += '\'v\': Shows/hides video components \n';
-  hks += '\'p\': Enables/disables pausing and flagging synchronization \n';
+  hks += "'v': Shows/hides video components \n";
+  hks += "'p': Enables/disables pause/flag synchronization \n";
+  hks += "'t': Enables/disables timeline scrubbing \n";
   alert(hks);
   return false;
 }

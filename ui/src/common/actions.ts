@@ -331,6 +331,14 @@ export const StateActions = {
     }
   },
 
+  toggleScrubbing(state: StateDraft): void {
+    if (state.video === null) {
+      state.scrubbingEnabled = false;
+    } else {
+      state.scrubbingEnabled = !state.scrubbingEnabled;
+    }
+  },
+
   changeNoteColor(state: StateDraft, args: {id: string, newColor: string}):
       void {
         const note = state.notes[args.id];
