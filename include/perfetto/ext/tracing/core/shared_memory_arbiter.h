@@ -24,14 +24,11 @@
 #include <vector>
 
 #include "perfetto/base/export.h"
+#include "perfetto/ext/base/task_adaptor.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
 #include "perfetto/ext/tracing/core/tracing_service.h"
 
 namespace perfetto {
-
-namespace base {
-class TaskRunner;
-}
 
 class CommitDataRequest;
 class StartupTraceWriter;
@@ -62,6 +59,10 @@ class PERFETTO_EXPORT SharedMemoryArbiter {
   // the arbiter's TaskRunner. The registry will retry on the arbiter's
   // TaskRunner until all writers were bound successfully.
   //
+  // Callers may choose to wrap any StartupTraceWriter binding tasks with custom
+  // code by providing a TaskAdaptor (e.g. to prevent emitting further trace
+  // events while binding).
+  //
   // The commit of the StartupTraceWriters' locally buffered data to the SMB is
   // rate limited to avoid exhausting the SMB, and may continue asynchronously
   // even after all writers were bound.
@@ -73,7 +74,8 @@ class PERFETTO_EXPORT SharedMemoryArbiter {
   // writer). For now, embedders can use multiple registries instead.
   virtual void BindStartupTraceWriterRegistry(
       std::unique_ptr<StartupTraceWriterRegistry>,
-      BufferID target_buffer) = 0;
+      BufferID target_buffer,
+      base::TaskAdaptor = base::IdentityTaskAdaptor) = 0;
 
   // Notifies the service that all data for the given FlushRequestID has been
   // committed in the shared memory buffer.
