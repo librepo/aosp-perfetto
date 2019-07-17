@@ -306,11 +306,22 @@ export const StateActions = {
       text: '',
       isMovie: args.isMovie
     };
+    if (args.isMovie) {
+      state.videoNotes.push(id);
+      console.log(state.videoNotes.length);
+    }
     this.selectNote(state, {id});
   },
 
   toggleVideo(state: StateDraft): void {
     state.videoEnabled = !state.videoEnabled;
+    if (!state.videoEnabled) {
+      state.video = null;
+      state.flagPauseEnabled = false;
+      state.videoNotes.forEach(id => {
+        this.removeNote(state, {id: id});
+      });
+    }
   },
 
   toggleFlagPause(state: StateDraft): void {
@@ -335,12 +346,18 @@ export const StateActions = {
   },
 
   removeNote(state: StateDraft, args: {id: string}): void {
+    if (state.notes[args.id].isMovie) {
+      state.videoNotes = state.videoNotes.filter(function(id) {
+        return id != args.id;
+      });
+    }
     delete state.notes[args.id];
     if (state.currentSelection === null) return;
     if (state.currentSelection.kind === 'NOTE' &&
         state.currentSelection.id === args.id) {
       state.currentSelection = null;
     }
+    console.log(state.videoNotes.length);
   },
 
   selectSlice(state: StateDraft, args: {utid: number, id: number}): void {
