@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4250495a_69eab1eb",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-17T15:42:36Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! I didn\u0027t realize that thread timestamps can be absent.\n\nWe need to change the interface of ThreadSlices a little bit then, to allow for slices without thread timestamps.",
+      "parentUuid": "4d60c54b_bee563a7",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 45
+      },
+      "revId": "f1a0c2f2f9898ded417a61e49fbc0e338ff56d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d5f8d1e_9cd324e2",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-17T13:43:07Z",
       "side": 1,
       "message": "unrelated nit: We should probably also avoid setting \"args\" if |args| is empty. Could be a separate patch though :)",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "f1a0c2f2f9898ded417a61e49fbc0e338ff56d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d64ba1d_808e8b14",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-17T15:42:36Z",
+      "side": 1,
+      "message": "Initially I wanted to avoid optional fields, I had the idea that every event type should have a fixed set of fields verified at compile time. But now it appears that it\u0027s not possible to avoid them completely, so it makes sense to refactor this and reduce duplicate code. I\u0027ll file a separate CL for that.",
+      "parentUuid": "5d5f8d1e_9cd324e2",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -68,6 +116,30 @@
       "revId": "f1a0c2f2f9898ded417a61e49fbc0e338ff56d20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d38656a1_4166b4ae",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-17T15:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bcf158d_e38c2df1",
+      "range": {
+        "startLine": 391,
+        "startChar": 32,
+        "endLine": 391,
+        "endChar": 34
+      },
+      "revId": "f1a0c2f2f9898ded417a61e49fbc0e338ff56d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
