@@ -28,6 +28,7 @@
 #include "perfetto/trace/ftrace/ftrace.pbzero.h"
 #include "perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "perfetto/trace/ftrace/sched.pbzero.h"
+#include "perfetto/trace/ftrace/workqueue.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -243,6 +244,30 @@ void RawTable::FormatSystraceArgs(NullTermStringView event_name,
                               : str.size();
     writer->AppendChar(' ');
     writer->AppendString(str.c_str(), chars_to_print);
+    return;
+  } else if (event_name == "sched_blocked_reason") {
+    using SBR = protos::pbzero::SchedBlockedReasonFtraceEvent;
+    write_value_at_index(SBR::kPidFieldNumber - 1, write_value);
+    write_value_at_index(SBR::kIoWaitFieldNumber - 1, write_value);
+    write_value_at_index(SBR::kCallerFieldNumber - 1,
+                         [writer](const Variadic& value) {
+                           writer->AppendHexInt(value.int_value);
+                         });
+    return;
+  } else if (event_name == "workqueue_queue_work") {
+    using WQW = protos::pbzero::WorkqueueQueueWorkFtraceEvent;
+    writer->AppendString(" work ");
+    write_arg(WQW::kWorkFieldNumber - 1, [writer](const Variadic& value) {
+      writer->AppendHexInt(value.int_value);
+    });
+    write_arg(WQW::kFunctionFieldNumber - 1, [writer](const Variadic& value) {
+      writer->AppendHexInt(value.int_value);
+    });
+    write_arg(WQW::kWorkqueueFieldNumber - 1, [writer](const Variadic& value) {
+      writer->AppendHexInt(value.int_value);
+    });
+    write_value_at_index(WQW::kReqCpuFieldNumber - 1, write_value);
+    write_value_at_index(WQW::kCpuFieldNumber - 1, write_value);
     return;
   }
 
