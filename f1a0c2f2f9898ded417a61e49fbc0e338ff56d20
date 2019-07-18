@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "15507d1d_d8c8802c",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-18T10:36:50Z",
+      "side": 1,
+      "message": "But there are still many events that don\u0027t have an associated thread slice row (async events; instant events with scope other than thread; there may be other when we add new event types).\n\nSo we have two different situations in ThreadSlices API: sometimes it throws an error, sometimes it returns tts\u003d0. Wouldn\u0027t it be better to leave only one way to signal about absent tts? I mean, stop adding rows with tts\u003d0 to ThreadSlices and provide a way to determine if there is a thread slice for given slice_id.",
+      "parentUuid": "95da27ad_185026dc",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 45
+      },
+      "revId": "f1a0c2f2f9898ded417a61e49fbc0e338ff56d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d5f8d1e_9cd324e2",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
