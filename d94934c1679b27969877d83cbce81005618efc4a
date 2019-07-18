@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49ea32e8_cf2cfcff",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-18T13:58:24Z",
+      "side": 1,
+      "message": "Selecting seems slide_id unnecessary",
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cd4709c_017b9895",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-18T13:58:24Z",
+      "side": 1,
+      "message": "This heading and the one on line 52 should match",
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a2c56eb_5ed4b31e",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-18T13:58:24Z",
+      "side": 1,
+      "message": "I don\u0027t think this would work? Or it might be just picking the first one. Since this is a group by query we need to either aggregate the value or group by it. In this case it doesn\u0027t make sense to do either of these things, since a \u0027Busy\u0027 slice doesn\u0027t technically have a slice id. Maybe just use \u0027-1 as slice_id\u0027 and then handle it when clicked.",
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
