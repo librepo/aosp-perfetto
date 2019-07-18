@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "3d754e33_c099118d",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-18T14:55:25Z",
+      "side": 1,
+      "message": "general naming bikeshed: Should we continue to call these \"chrome slices\" in the UI? I guess it\u0027s fine for now, but it feels wrong long-term, because other non-chrome producers are already filling the slice table, too.\n\nThe trace processor calls internally these \"nestable slices\" right now.",
+      "range": {
+        "startLine": 352,
+        "startChar": 8,
+        "endLine": 352,
+        "endChar": 14
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf36584_f93502ea",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-18T14:55:25Z",
+      "side": 1,
+      "message": "For this early-out case, we should also verify that selection.kind \u003d\u003d\u003d this.lastSelectionKind (and introduce the latter).",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49ea32e8_cf2cfcff",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 2
@@ -37,6 +83,75 @@
     },
     {
       "key": {
+        "uuid": "5212cc34_1d95899d",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-18T14:55:25Z",
+      "side": 1,
+      "message": "nit: slice (\"slices\" works too but is deprecated)",
+      "range": {
+        "startLine": 69,
+        "startChar": 60,
+        "endLine": 69,
+        "endChar": 66
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc79f7d_76021d9b",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-18T14:55:25Z",
+      "side": 1,
+      "message": "should this be called \"name\" instead?\n\nand let\u0027s also add \"category\" here and display it in the details (corresponding column is also named \"category\") :)",
+      "range": {
+        "startLine": 83,
+        "startChar": 54,
+        "endLine": 83,
+        "endChar": 63
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c86a03b_14e402e0",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-18T14:55:25Z",
+      "side": 1,
+      "message": "nit: let\u0027s add a \"TODO(nicomazz): Also publish thread timestamps and slice arguments.\" comment above this :)",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 52
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0cd4709c_017b9895",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 2
@@ -69,6 +184,52 @@
       "revId": "d94934c1679b27969877d83cbce81005618efc4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b7f8f6e_a91ba17e",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-18T14:55:25Z",
+      "side": 1,
+      "message": "name? (see also comment in selection_controller.ts)",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab0844ec_d3947d3c",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-18T14:55:25Z",
+      "side": 1,
+      "message": "Arguments?",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
