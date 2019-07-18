@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77828135_0bb2c9cd",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-18T18:42:17Z",
+      "side": 1,
+      "message": "doing a special case sgtm, but we should then handle all four workqueue events consistently:\nworkqueue_activate_work  \nworkqueue_execute_end  \nworkqueue_execute_start  \nworkqueue_queue_work",
+      "range": {
+        "startLine": 257,
+        "startChar": 28,
+        "endLine": 257,
+        "endChar": 48
+      },
+      "revId": "4e0b91416a02bd5c87ec96fafa1fc83ca39d125c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
