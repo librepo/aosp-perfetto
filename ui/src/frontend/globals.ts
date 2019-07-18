@@ -30,6 +30,7 @@ export interface SliceDetails {
   wakeupTs?: number;
   wakerUtid?: number;
   wakerCpu?: number;
+  arguments?: string;
 }
 
 export interface QuantizedLoad {
