@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7d92ea16_637bcee9",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-18T15:03:11Z",
+      "side": 1,
+      "message": "I\u0027d agree to change to nestable slices, but we can do that all in one go in a separate CL because there are other places to change it too :)",
+      "parentUuid": "3d754e33_c099118d",
+      "range": {
+        "startLine": 352,
+        "startChar": 8,
+        "endLine": 352,
+        "endChar": 14
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bf36584_f93502ea",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 2
@@ -262,6 +286,24 @@
       "side": 1,
       "message": "You are right, that also explains why the content doesn\u0027t always change when I click on a new slice. \nIf I handle it only when clicked, where shoud I get the slice_id from?",
       "parentUuid": "4a2c56eb_5ed4b31e",
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e40de8b_3ee36f25",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-18T15:03:11Z",
+      "side": 1,
+      "message": "Hmm ok I think the best think to do for now is to allow -1 to be passed through as the slice_id and then in the selection_controller check if the id \u003d\u003d -1.\nIf it is then don\u0027t do any query, instead just publish slice details where the name says \u0027Summarized slice\u0027 and the rest of the fields can be blank.",
+      "parentUuid": "4a73679a_570f1025",
       "revId": "d94934c1679b27969877d83cbce81005618efc4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
