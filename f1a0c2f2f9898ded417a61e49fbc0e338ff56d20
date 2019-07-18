@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "e4b046fd_dcbab671",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-18T13:32:57Z",
+      "side": 1,
+      "message": "I think we have to deal with tts\u003d0 in a threadslice row either way - e.g. if some other field in ThreadSlices is set (like instruction count), but thread timestamp isn\u0027t.\n\nFor absence of rows, yes, eventually we need to deal with that, but for now all users of ThreadSlices only query it for thread-track slices. If you want to change the Find() method so you can call it with vtrack (async) slice IDs, we should return a base::Optional\u003cuint32_t\u003e to indicate that we didn\u0027t find a row :)",
+      "parentUuid": "15507d1d_d8c8802c",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 45
+      },
+      "revId": "f1a0c2f2f9898ded417a61e49fbc0e338ff56d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d5f8d1e_9cd324e2",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
