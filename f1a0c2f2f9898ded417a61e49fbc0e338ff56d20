@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "a057e1b8_b014a49c",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-18T14:00:54Z",
+      "side": 1,
+      "message": "OK, thank you! I made the FindRowForSliceId() return optional.",
+      "parentUuid": "e4b046fd_dcbab671",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 45
+      },
+      "revId": "f1a0c2f2f9898ded417a61e49fbc0e338ff56d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d5f8d1e_9cd324e2",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
