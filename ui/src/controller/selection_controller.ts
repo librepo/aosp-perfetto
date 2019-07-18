@@ -34,23 +34,23 @@ export class SelectionController extends Controller<'main'> {
   run() {
     const selection = globals.state.currentSelection;
     if (selection === null ||
-        selection.kind !== 'SLICE' ||
+        (selection.kind !== 'SLICE' && selection.kind !== 'CHROME_SLICE') ||
         selection.id === this.lastSelectedSlice) {
       return;
     }
     const selectedSlice = selection.id;
     this.lastSelectedSlice = selectedSlice;
 
-    if (selectedSlice !== undefined) {
+    if (selectedSlice === undefined) return;
+
+    if (selection.kind === 'SLICE') {
       const sqlQuery = `SELECT ts, dur, priority, end_state, utid FROM sched
                         WHERE row_id = ${selectedSlice}`;
       this.args.engine.query(sqlQuery).then(result => {
         // Check selection is still the same on completion of query.
         const selection = globals.state.currentSelection;
-        if (result.numRecords === 1 &&
-            selection &&
-            selection.kind === 'SLICE' &&
-            selection.id === selectedSlice) {
+        if (result.numRecords === 1 && selection &&
+            selection.kind === 'SLICE' && selection.id === selectedSlice) {
           const ts = result.columns[0].longValues![0] as number;
           const timeFromStart = fromNs(ts) - globals.state.traceTime.startSec;
           const dur = fromNs(result.columns[1].longValues![0] as number);
@@ -63,6 +63,25 @@ export class SelectionController extends Controller<'main'> {
             Object.assign(selected, wakeResult);
             globals.publish('SliceDetails', selected);
           });
+        }
+      });
+    } else if (selection.kind === 'CHROME_SLICE') {
+      const sqlQuery = `SELECT ts, dur, name, slice_id FROM slices
+      WHERE slice_id = ${selectedSlice}`;
+      this.args.engine.query(sqlQuery).then(result => {
+        console.log('query resulted for chrome slices!');
+        // Check selection is still the same on completion of query.
+        const selection = globals.state.currentSelection;
+        if (result.numRecords === 1 && selection &&
+            selection.kind === 'CHROME_SLICE' &&
+            selection.id === selectedSlice) {
+          const ts = result.columns[0].longValues![0] as number;
+          const timeFromStart = fromNs(ts) - globals.state.traceTime.startSec;
+          const name = result.columns[2].stringValues![0];
+          const dur = fromNs(result.columns[1].longValues![0] as number);
+          const selected:
+              SliceDetails = {ts: timeFromStart, dur, arguments: name};
+          globals.publish('SliceDetails', selected);
         }
       });
     }
