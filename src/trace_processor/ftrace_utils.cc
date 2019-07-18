@@ -97,6 +97,8 @@ TaskState::TaskState(const char* state_str) {
       state_ |= Atom::kParked;
     else if (c == 'N')
       state_ |= Atom::kNoLoad;
+    else if (c == '|')
+      continue;
     else {
       invalid_char = true;
       break;
@@ -124,26 +126,56 @@ TaskState::TaskStateStr TaskState::ToString() const {
   } else {
     if (state_ & Atom::kInterruptibleSleep)
       buffer[pos++] = 'S';
-    if (state_ & Atom::kUninterruptibleSleep)
+    if (state_ & Atom::kUninterruptibleSleep) {
+      if (pos != 0)
+        buffer[pos++] = '|';
       buffer[pos++] = 'D';  // D for (D)isk sleep
-    if (state_ & Atom::kStopped)
+    }
+    if (state_ & Atom::kStopped) {
+      if (pos != 0)
+        buffer[pos++] = '|';
       buffer[pos++] = 'T';
-    if (state_ & Atom::kTraced)
+    }
+    if (state_ & Atom::kTraced) {
+      if (pos != 0)
+        buffer[pos++] = '|';
       buffer[pos++] = 't';
-    if (state_ & Atom::kExitDead)
+    }
+    if (state_ & Atom::kExitDead) {
+      if (pos != 0)
+        buffer[pos++] = '|';
       buffer[pos++] = 'X';
-    if (state_ & Atom::kExitZombie)
+    }
+    if (state_ & Atom::kExitZombie) {
+      if (pos != 0)
+        buffer[pos++] = '|';
       buffer[pos++] = 'Z';
-    if (state_ & Atom::kTaskDead)
+    }
+    if (state_ & Atom::kTaskDead) {
+      if (pos != 0)
+        buffer[pos++] = '|';
       buffer[pos++] = 'x';
-    if (state_ & Atom::kWakeKill)
+    }
+    if (state_ & Atom::kWakeKill) {
+      if (pos != 0)
+        buffer[pos++] = '|';
       buffer[pos++] = 'K';
-    if (state_ & Atom::kWaking)
+    }
+    if (state_ & Atom::kWaking) {
+      if (pos != 0)
+        buffer[pos++] = '|';
       buffer[pos++] = 'W';
-    if (state_ & Atom::kParked)
+    }
+    if (state_ & Atom::kParked) {
+      if (pos != 0)
+        buffer[pos++] = '|';
       buffer[pos++] = 'P';
-    if (state_ & Atom::kNoLoad)
+    }
+    if (state_ & Atom::kNoLoad) {
+      if (pos != 0)
+        buffer[pos++] = '|';
       buffer[pos++] = 'N';
+    }
   }
 
   if (is_kernel_preempt())
