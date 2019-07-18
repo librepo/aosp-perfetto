@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e0d5b77_ee1b3812",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-18T14:40:55Z",
+      "side": 1,
+      "message": "optional nit: no need, thread_slice_row auto-converts to bool",
+      "range": {
+        "startLine": 389,
+        "startChar": 26,
+        "endLine": 389,
+        "endChar": 38
+      },
+      "revId": "107a7e61d424894cd3532c3621241269f0a61c80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1ed1f33_faf28493",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-18T14:40:55Z",
+      "side": 1,
+      "message": "nit: I think you can make this a simple \"return static_cast..\", and the return below a \"return base::nullopt;\". then there\u0027s no need for |row| anymore.",
+      "range": {
+        "startLine": 422,
+        "startChar": 8,
+        "endLine": 422,
+        "endChar": 14
+      },
+      "revId": "107a7e61d424894cd3532c3621241269f0a61c80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
