@@ -32,6 +32,7 @@
 #include "perfetto/ext/tracing/core/commit_data_request.h"
 #include "perfetto/ext/tracing/core/observable_events.h"
 #include "perfetto/ext/tracing/core/shared_memory_abi.h"
+#include "perfetto/ext/tracing/core/shared_memory_arbiter.h"
 #include "perfetto/ext/tracing/core/trace_stats.h"
 #include "perfetto/ext/tracing/core/tracing_service.h"
 #include "perfetto/tracing/core/data_source_config.h"
@@ -71,14 +72,16 @@ class TracingServiceImpl : public TracingService {
   // The implementation behind the service endpoint exposed to each producer.
   class ProducerEndpointImpl : public TracingService::ProducerEndpoint {
    public:
-    ProducerEndpointImpl(ProducerID,
-                         uid_t uid,
-                         TracingServiceImpl*,
-                         base::TaskRunner*,
-                         Producer*,
-                         const std::string& producer_name,
-                         bool in_process,
-                         bool smb_scraping_enabled);
+    ProducerEndpointImpl(
+        ProducerID,
+        uid_t uid,
+        TracingServiceImpl*,
+        base::TaskRunner*,
+        Producer*,
+        const std::string& producer_name,
+        bool in_process,
+        bool smb_scraping_enabled,
+        SharedMemory::BufferExhaustedPolicy buffer_exhausted_policy);
     ~ProducerEndpointImpl() override;
 
     // TracingService::ProducerEndpoint implementation.
@@ -139,6 +142,7 @@ class TracingServiceImpl : public TracingService {
     const std::string name_;
     bool in_process_;
     bool smb_scraping_enabled_;
+    SharedMemory::BufferExhaustedPolicy buffer_exhausted_policy_;
 
     // Set of the global target_buffer IDs that the producer is configured to
     // write into in any active tracing session.
@@ -271,7 +275,9 @@ class TracingServiceImpl : public TracingService {
       bool in_process = false,
       ProducerSMBScrapingMode smb_scraping_mode =
           ProducerSMBScrapingMode::kDefault,
-      size_t shared_memory_page_size_hint_bytes = 0) override;
+      size_t shared_memory_page_size_hint_bytes = 0,
+      SharedMemory::BufferExhaustedPolicy =
+          SharedMemory::BufferExhaustedPolicy::kStall) override;
 
   std::unique_ptr<TracingService::ConsumerEndpoint> ConnectConsumer(
       Consumer*,
