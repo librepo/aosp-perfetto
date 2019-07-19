@@ -113,7 +113,6 @@ source_set("test_support") {
   deps = [
     ":base",
     "../../gn:default_deps",
-    "../../gn:gtest_and_gmock",
   ]
   sources = [
     "test/utils.cc",
@@ -137,7 +136,6 @@ source_set("unittests") {
     ":base",
     ":test_support",
     "../../gn:default_deps",
-    "../../gn:gtest_and_gmock",
   ]
 
   if (is_android &&
