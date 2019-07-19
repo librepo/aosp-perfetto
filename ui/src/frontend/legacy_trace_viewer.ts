@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {inflate} from 'pako';
+//import {inflate} from 'pako';
 
 import {assertTrue} from '../base/logging';
 
@@ -60,7 +60,7 @@ export function openBufferWithLegacyTraceViewer(
     const enc = new TextDecoder('utf-8');
     const header = enc.decode(data.slice(0, 7));
     if (header === 'TRACE:\n') {
-      data = inflate(new Uint8Array(data.slice(7, size)), {to: 'string'});
+      //data = inflate(new Uint8Array(data.slice(7, size)), {to: 'string'});
     }
   }
 
