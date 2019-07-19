@@ -190,6 +190,23 @@
     },
     {
       "key": {
+        "uuid": "0ba3dfa2_f5b1444f",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-19T11:01:58Z",
+      "side": 1,
+      "message": "nit - TODO style http://go/js-style#formatting-todo-comments",
+      "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c873f73f_ad3e9fd7",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 4
@@ -207,6 +224,23 @@
         "endLine": 42,
         "endChar": 54
       },
+      "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac165881_fe1c980b",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-19T11:01:58Z",
+      "side": 1,
+      "message": "This still has that problem we discussed about selecting the wrong slice, are you planning to fix it in this cl?",
       "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
