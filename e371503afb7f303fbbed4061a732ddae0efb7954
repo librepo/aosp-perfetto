@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "971d1d85_7d759c7b",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-19T13:55:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure I get what you mean, but why can\u0027t we simply make storage.virtual_track_slices_ and storage.thread_slices_ instances of the same class? They both share the same interface.",
+      "parentUuid": "ddce4521_915d2dd0",
+      "revId": "e371503afb7f303fbbed4061a732ddae0efb7954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f8871dd_5cb4d2a2",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 3
