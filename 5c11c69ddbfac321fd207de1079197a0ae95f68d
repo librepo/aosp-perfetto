@@ -207,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "b69e297a_35987bd7",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T16:03:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba3dfa2_f5b1444f",
+      "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c873f73f_ad3e9fd7",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 4
@@ -230,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "95c2c8e9_b21739d9",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T16:03:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c873f73f_ad3e9fd7",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 54
+      },
+      "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac165881_fe1c980b",
         "filename": "ui/src/tracks/chrome_slices/frontend.ts",
         "patchSetId": 4
@@ -244,6 +286,24 @@
       "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1de62a0_c13e6e0e",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T16:03:16Z",
+      "side": 1,
+      "message": "I\u0027m planning to fix it, but not in this CL. I\u0027ll add a TODO now!",
+      "parentUuid": "ac165881_fe1c980b",
+      "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
