@@ -64,7 +64,7 @@ class Globals {
   private _overviewStore?: OverviewStore = undefined;
   private _threadMap?: ThreadMap = undefined;
   private _sliceDetails?: SliceDetails = undefined;
-  private _pendingTrackRequests?: Set<string> = undefined;
+  private _pendingTrackRequests = 0;
 
   initialize(dispatch: Dispatch, controllerWorker: Worker) {
     this._dispatch = dispatch;
@@ -79,7 +79,7 @@ class Globals {
     this._overviewStore = new Map<string, QuantizedLoad[]>();
     this._threadMap = new Map<number, ThreadDesc>();
     this._sliceDetails = {};
-    this._pendingTrackRequests = new Set<string>();
+    this._pendingTrackRequests = 0;
   }
 
   get state(): State {
@@ -127,9 +127,16 @@ class Globals {
     this._sliceDetails = assertExists(click);
   }
 
+  addPending(numPending: number) {
+    this._pendingTrackRequests += numPending;
+  }
+
+  loadingTrackData() {
+    return this._pendingTrackRequests > 0;
+  }
+
   setTrackData(id: string, data: {}) {
     this.trackDataStore.set(id, data);
-    assertExists(this._pendingTrackRequests).delete(id);
   }
 
   getCurResolution() {
@@ -150,7 +157,7 @@ class Globals {
     this._overviewStore = undefined;
     this._threadMap = undefined;
     this._sliceDetails = undefined;
-    this._pendingTrackRequests = undefined;
+    this._pendingTrackRequests = 0;
   }
 
   // Used when switching to the legacy TraceViewer UI.

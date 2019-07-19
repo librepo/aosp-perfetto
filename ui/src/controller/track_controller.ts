@@ -56,6 +56,7 @@ export abstract class TrackController<Config = {},
     this.data = data;
     this.pending = false;
     globals.publish('TrackData', {id: this.trackId, data});
+    globals.publish('Pending', -1);
   }
 
   /**
@@ -102,6 +103,7 @@ export abstract class TrackController<Config = {},
     const dur = visibleTime.endSec - visibleTime.startSec;
     if (globals.state.visibleTracks.has(this.trackId) && !this.pending &&
         this.shouldRequestData(visibleTime)) {
+      globals.publish('Pending', 1);
       this.pending = true;
       this.onBoundsChange(
           visibleTime.startSec - dur,

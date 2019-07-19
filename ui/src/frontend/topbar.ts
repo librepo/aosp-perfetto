@@ -140,14 +140,41 @@ class Omnibox implements m.ClassComponent {
   }
 }
 
-export class Topbar implements m.ClassComponent {
+class Progress implements m.ClassComponent {
+  private loading: () => void;
+  private progBar?: HTMLElement;
+
+  constructor() {
+    this.loading = () => this.loadingAnim();
+    globals.rafScheduler.addRedrawCallback(this.loading);
+  }
+
+  oncreate(vnodeDom: m.CVnodeDOM) {
+    this.progBar = vnodeDom.dom as HTMLElement;
+  }
+
+  onremove() {
+    globals.rafScheduler.removeRedrawCallback(this.loading);
+  }
+
   view() {
-    const progBar = [];
+    return m('.progress');
+  }
+
+  loadingAnim() {
+    if (this.progBar === undefined) return;
     const engine: EngineConfig = globals.state.engines['0'];
     if (globals.state.queries[QUERY_ID] !== undefined ||
-        (engine !== undefined && !engine.ready)) {
-      progBar.push(m('.progress'));
+        (engine !== undefined && !engine.ready) || globals.loadingTrackData()) {
+      this.progBar.setAttribute('class', 'progress progress-anim');
+    } else {
+      this.progBar.setAttribute('class', 'progress');
     }
-    return m('.topbar', m(Omnibox), ...progBar);
+  }
+}
+
+export class Topbar implements m.ClassComponent {
+  view() {
+    return m('.topbar', m(Omnibox), m(Progress));
   }
 }

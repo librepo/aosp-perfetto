@@ -23,7 +23,7 @@ import {
 import {fromNs, TimeSpan} from '../common/time';
 
 import {Controller} from './controller';
-import {App} from './globals';
+import {App, globals} from './globals';
 
 async function updateLogBounds(
     engine: Engine, span: TimeSpan): Promise<LogBounds> {
@@ -194,7 +194,9 @@ export class LogsController extends Controller<'main'> {
     // We should avoid enqueuing a request when one is in progress.
     if (needSpanUpdate) {
       this.span = newSpan;
+      globals.publish('Pending', 1);
       updateLogBounds(this.engine, newSpan).then(data => {
+        globals.publish('Pending', -1);
         if (!newSpan.equals(this.span)) return;
         this.app.publish('TrackData', {
           id: LogBoundsKey,
@@ -207,8 +209,9 @@ export class LogsController extends Controller<'main'> {
     // We should avoid enqueuing a request when one is in progress.
     if (needSpanUpdate || needPaginationUpdate) {
       this.pagination = requestedPagination.grow(100);
-
+      globals.publish('Pending', 1);
       updateLogEntries(this.engine, newSpan, this.pagination).then(data => {
+        globals.publish('Pending', -1);
         if (!this.pagination.contains(requestedPagination)) return;
         this.app.publish('TrackData', {
           id: LogEntriesKey,
