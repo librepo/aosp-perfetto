@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "021e8575_85349e71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-19T10:13:07Z",
+      "side": 1,
+      "message": "This explains what you did but *why* you did it is normally more important for commit messages. What\u0027s LogMessage?, how will it get into the trace? Why is that important?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a60b3b06_f7299981",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-19T10:13:07Z",
+      "side": 1,
+      "message": "Better wording might be something like:\n\nThe SourceLocation proto has been extracted into its own file so that both task_execution.proto and log_message.proto can depend on it.",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e52b46f6_7c9d0aa3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-19T10:13:07Z",
+      "side": 1,
+      "message": "This will link to b/ be default, I think you meant chrome:983534 which will get you to crbug.com/983534",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a89a61ff_f92ecde7",
+        "filename": "protos/perfetto/trace/track_event/log_message.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-19T10:13:07Z",
+      "side": 1,
+      "message": "Could do with a note explaining what is a LogMessage actually is.",
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c64c3bf_f538c283",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-19T10:13:07Z",
+      "side": 1,
+      "message": "Do you need this here?",
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8c3aa7_ccecdac0",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-19T10:13:07Z",
+      "side": 1,
+      "message": "Do you need this here?",
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85b16112_cdcfea1f",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-19T10:13:07Z",
+      "side": 1,
+      "message": "Do you need this here?",
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
