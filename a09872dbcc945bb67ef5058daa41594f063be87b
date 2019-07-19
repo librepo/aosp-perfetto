@@ -22,6 +22,30 @@
       "revId": "a09872dbcc945bb67ef5058daa41594f063be87b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39176970_1b9bc001",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-19T10:42:33Z",
+      "side": 1,
+      "message": "I tested the exported traces with trace2html script (the only json trace consumer I know), and it appeared that pid is indeed mandatory (trace import fails when it encounters an event without pid), but tid is not. So I always initialize pid to 0 (line 262) but set tid only when it makes sense.\n\nFor complete events tid will always be present, so we don\u0027t violate the format specification.",
+      "parentUuid": "99e07da6_47dc4572",
+      "range": {
+        "startLine": 335,
+        "startChar": 17,
+        "endLine": 335,
+        "endChar": 20
+      },
+      "revId": "a09872dbcc945bb67ef5058daa41594f063be87b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
