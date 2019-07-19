@@ -98,6 +98,24 @@
       "revId": "6ab7a8ff7787e5c4a4e3cb8cff697605467a3fde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3d29764_0e48fbdc",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-07-19T20:55:05Z",
+      "side": 1,
+      "message": "It seems to be broken either way, and it looks like it doesn\u0027t work in the master branch as well so I think it may be something else?",
+      "parentUuid": "6612a3e8_1660441d",
+      "revId": "6ab7a8ff7787e5c4a4e3cb8cff697605467a3fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
