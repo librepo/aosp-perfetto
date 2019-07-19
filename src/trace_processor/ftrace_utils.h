@@ -68,9 +68,10 @@ class TaskState {
   bool is_valid() const { return state_ & kValid; }
 
   // Returns the string representation of this (valid) TaskState. This array
-  // is null terminated.
+  // is null terminated. |old_separator| controls whether | is printed between
+  // task state characters.
   // Note: This function CHECKs that |is_valid()| is true.
-  TaskStateStr ToString() const;
+  TaskStateStr ToString(bool old_separator = false) const;
 
   // Returns the raw state this class was created from.
   uint16_t raw_state() const {
