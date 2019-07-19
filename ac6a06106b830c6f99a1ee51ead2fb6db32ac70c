@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01828528_d7c60539",
+        "filename": "src/trace_processor/proto_trace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-19T09:08:49Z",
+      "side": 1,
+      "message": "We try to avoid having proto headers in the header file. Any way we can remove or forward declare this?",
+      "range": {
+        "startLine": 32,
+        "startChar": 46,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "ac6a06106b830c6f99a1ee51ead2fb6db32ac70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c66acae_08d83a03",
+        "filename": "src/trace_processor/proto_trace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-19T09:08:49Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 55
+      },
+      "revId": "ac6a06106b830c6f99a1ee51ead2fb6db32ac70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
