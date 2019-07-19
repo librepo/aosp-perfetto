@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e8522f5e_77a7267a",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-19T12:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4552ea5c_347a8fb4",
+      "range": {
+        "startLine": 475,
+        "startChar": 6,
+        "endLine": 475,
+        "endChar": 40
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8177c331_5eccff62",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 17
@@ -45,6 +69,30 @@
       "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e420c7_a92c75c8",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-19T12:19:21Z",
+      "side": 1,
+      "message": "Then this producer is gone, and the caller needs to know whether we should exit or not. I think this is fine.",
+      "parentUuid": "8177c331_5eccff62",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 17
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "97d43054_be619871",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-19T12:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aae17bc_93c971bc",
+      "range": {
+        "startLine": 493,
+        "startChar": 2,
+        "endLine": 493,
+        "endChar": 31
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97f1c499_54378c01",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 17
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9e07a6a8_96b8ed3e",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-19T12:19:21Z",
+      "side": 1,
+      "message": "Good catch. This should have been called in HandleSocketDisconnected, of course.",
+      "parentUuid": "97f1c499_54378c01",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 581,
+        "endChar": 79
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9c33f79_3e9205ae",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 17
@@ -108,6 +204,24 @@
       "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eada48e_1176dbbd",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-19T12:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9c33f79_3e9205ae",
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "4434a514_73d67648",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-19T12:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6a99466_06d97540",
+      "range": {
+        "startLine": 659,
+        "startChar": 44,
+        "endLine": 659,
+        "endChar": 52
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1f398a9_cdb4f8b4",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 17
@@ -154,6 +292,30 @@
       "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a3d696_d76c45ae",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-19T12:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1f398a9_cdb4f8b4",
+      "range": {
+        "startLine": 957,
+        "startChar": 7,
+        "endLine": 957,
+        "endChar": 9
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "f0305e84_a145ffbd",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-19T12:19:21Z",
+      "side": 1,
+      "message": "This comment is kind of stale.\n\nheapprofd client always tears down the session immediately when there is a buffer overrun, so this code did not use to be reached when heapprofd initiated the shut down (before this CL).",
+      "parentUuid": "1e3e09bb_729292c5",
+      "range": {
+        "startLine": 245,
+        "startChar": 17,
+        "endLine": 246,
+        "endChar": 75
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12c0f2fd_16a695f2",
         "filename": "src/profiling/memory/unwinding.cc",
         "patchSetId": 17
@@ -200,6 +386,30 @@
       "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed69cb05_e02b4a57",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-19T12:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c0f2fd_16a695f2",
+      "range": {
+        "startLine": 396,
+        "startChar": 2,
+        "endLine": 396,
+        "endChar": 35
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
