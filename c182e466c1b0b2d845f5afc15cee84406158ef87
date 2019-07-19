@@ -22,6 +22,30 @@
       "revId": "c182e466c1b0b2d845f5afc15cee84406158ef87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42181f02_18ad7183",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-07-19T17:53:31Z",
+      "side": 0,
+      "message": "Yes, this isn\u0027t used for real yet.  So I want to clean things up while I still can.",
+      "parentUuid": "c2d7145a_b033773f",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "c182e466c1b0b2d845f5afc15cee84406158ef87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
