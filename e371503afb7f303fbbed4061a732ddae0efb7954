@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "19b08b30_fb81e868",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-07-19T13:40:10Z",
+      "side": 1,
+      "message": "Can we reuse ThreadSlices class? They look pretty similar.",
+      "revId": "e371503afb7f303fbbed4061a732ddae0efb7954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f8871dd_5cb4d2a2",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 3
