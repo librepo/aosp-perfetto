@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0675dc39_408da927",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T09:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf36584_f93502ea",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49ea32e8_cf2cfcff",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 2
@@ -130,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "2a95d4d3_5b2d5ec8",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T09:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5212cc34_1d95899d",
+      "range": {
+        "startLine": 69,
+        "startChar": 60,
+        "endLine": 69,
+        "endChar": 66
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcc79f7d_76021d9b",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 2
@@ -153,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "bfab20a9_8be36a65",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T09:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcc79f7d_76021d9b",
+      "range": {
+        "startLine": 83,
+        "startChar": 54,
+        "endLine": 83,
+        "endChar": 63
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c86a03b_14e402e0",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 2
@@ -173,6 +245,30 @@
       "revId": "d94934c1679b27969877d83cbce81005618efc4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a4c179c_79a3ce66",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T09:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c86a03b_14e402e0",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 52
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -234,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "c87af8d7_c1c87df0",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T09:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b7f8f6e_a91ba17e",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab0844ec_d3947d3c",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 2
@@ -254,6 +374,30 @@
       "revId": "d94934c1679b27969877d83cbce81005618efc4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f5eb38d_eae5b83d",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T09:16:49Z",
+      "side": 1,
+      "message": "arguments was only a placeholder, I added category instead (:",
+      "parentUuid": "ab0844ec_d3947d3c",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -307,6 +451,24 @@
       "revId": "d94934c1679b27969877d83cbce81005618efc4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7286107a_84432993",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T09:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e40de8b_3ee36f25",
+      "revId": "d94934c1679b27969877d83cbce81005618efc4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
