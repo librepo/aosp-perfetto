@@ -157,7 +157,8 @@ export interface State {
    * key is most up to date.
    */
   frontendLocalState: FrontendLocalState;
-
+  //img : CanvasImageSource | null;
+  image: string | null | void;
   video: string | null;
   videoEnabled: boolean;
   flagPauseEnabled: boolean;
@@ -304,6 +305,8 @@ export function createEmptyState(): State {
     status: {msg: '', timestamp: 0},
     currentSelection: null,
 
+    //img: null,
+    image: null,
     video: null,
     videoEnabled: false,
     flagPauseEnabled: false,
