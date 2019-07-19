@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99e07da6_47dc4572",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-19T09:49:43Z",
+      "side": 1,
+      "message": "Did we verify that leaving out \"tid\" (process-scope instant events) and/or \"pid\" (here and global instant events) is ok? For example, the JSON trace event format description [1] says: \"The only required fields for the E events are the pid, tid, ph and ts fields, all others are optional.\" .. but maybe catapult handles this just fine?\n\n[1] https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview#",
+      "range": {
+        "startLine": 335,
+        "startChar": 17,
+        "endLine": 335,
+        "endChar": 20
+      },
+      "revId": "a09872dbcc945bb67ef5058daa41594f063be87b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
