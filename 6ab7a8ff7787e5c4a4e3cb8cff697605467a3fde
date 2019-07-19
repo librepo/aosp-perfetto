@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "4a99c2d3_26d8c9f1",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-19T10:50:08Z",
+      "side": 1,
+      "message": "nit: isn\u0027t this args.isMovie?",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 31
+      },
+      "revId": "6ab7a8ff7787e5c4a4e3cb8cff697605467a3fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fca34bd3_bc43a62f",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-19T10:50:08Z",
+      "side": 1,
+      "message": "Do you need to update state.videoNotes here also?",
+      "revId": "6ab7a8ff7787e5c4a4e3cb8cff697605467a3fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6612a3e8_1660441d",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
