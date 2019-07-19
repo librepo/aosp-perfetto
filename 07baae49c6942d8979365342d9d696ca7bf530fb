@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d29430f_f17ae3b7",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-19T10:40:35Z",
+      "side": 1,
+      "message": "What\u0027s a zoom level, one press of the w key?",
+      "range": {
+        "startLine": 137,
+        "startChar": 59,
+        "endLine": 137,
+        "endChar": 72
+      },
+      "revId": "07baae49c6942d8979365342d9d696ca7bf530fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
