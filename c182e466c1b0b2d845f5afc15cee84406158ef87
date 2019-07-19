@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2d7145a_b033773f",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-19T11:58:55Z",
+      "side": 0,
+      "message": "I assume we haven\u0027t been using this proto for real until now? In which case re-numbering is fine.\nOtherwise leave this as a reserved field with a comment and don\u0027t re-number.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "c182e466c1b0b2d845f5afc15cee84406158ef87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
