@@ -376,6 +376,62 @@ message AndroidLogPacket {
 
 // End of protos/perfetto/trace/android/android_log.proto
 
+// Begin of protos/perfetto/trace/android/frame_event.proto
+
+ message FrameEvent {
+
+   message BufferDescription {
+     optional uint32 id = 1;
+     optional uint32 pid = 2;
+     optional bool   is_compressed = 3;
+     optional uint64 allocation_size = 4;
+     optional uint64 base_address = 5;
+     optional uint32 bytes_per_element = 6;
+     optional uint32 bytes_per_row = 7;
+     optional uint32 width = 8;
+     optional uint32 height = 9;
+     optional uint32 actual_width = 10;
+     optional uint32 actual_height = 11;
+     optional uint32 local_use_count = 12;
+     optional uint32 requested_pixel_format = 13;
+     optional uint32 actual_pixel_format = 14;
+     optional uint32 plane_count = 15;
+     optional uint64 usage = 16;
+     // dynamic metadata
+     optional uint32 transform = 17;
+     optional uint32 dataspace = 18;
+     optional bool   has_HDR_metadata = 19;
+     optional uint32 alpha = 20;
+   }
+
+   enum BufferEventType {
+     UNSPECIFIED = 0;
+     DEQUEUE = 1;
+     QUEUE = 2;
+     POST = 3;
+     ACQUIRE = 4;
+     LATCH = 5;
+     COMPOSITION = 6;
+     PRESENT = 7;
+     RELEASE = 8;
+     CLIENT_TARGET = 9; //renderEngine composition
+   }
+
+   message BufferEvent {
+     optional uint32 frame_number = 1;
+     optional BufferEventType type = 2;
+     optional string layer_name = 3;
+     // If no duration is set, the event is an instant event.
+     optional uint64 duration = 4;
+     optional uint32 buffer_id = 5;
+   }
+
+   optional BufferEvent buffer_event = 1;
+   optional BufferDescription buffer_description = 2;
+ }
+
+// End of protos/perfetto/trace/android/frame_event.proto
+
 // Begin of protos/perfetto/trace/android/packages_list.proto
 
 message PackagesList {
@@ -3074,7 +3130,7 @@ message Trace {
 // TracePacket(s).
 //
 // Next reserved id: 13 (up to 15).
-// Next id: 56.
+// Next id: 57.
 message TracePacket {
   // TODO(primiano): in future we should add a timestamp_clock_domain field to
   // allow mixing timestamps from different clock domains.
@@ -3109,6 +3165,7 @@ message TracePacket {
     GpuCounterEvent gpu_counter_event = 52;
     GpuRenderStageEvent gpu_render_stage_event = 53;
     StreamingProfilePacket streaming_profile_packet = 54;
+    FrameEvent frame_event = 56;
 
     // Only used in profile packets.
     ProfiledFrameSymbols profiled_frame_symbols = 55;

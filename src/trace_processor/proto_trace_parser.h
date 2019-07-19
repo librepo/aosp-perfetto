@@ -30,6 +30,7 @@
 #include "src/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/trace_parser.h"
 #include "src/trace_processor/trace_storage.h"
+#include "src/trace_processor/frame_event_parser.h"
 
 #include "perfetto/trace/track_event/track_event.pbzero.h"
 
@@ -133,6 +134,8 @@ class ProtoTraceParser : public TraceParser {
 
  private:
   TraceProcessorContext* context_;
+  FrameEventParser frame_event_parser_;
+
   const StringId utid_name_id_;
   const StringId sched_wakeup_name_id_;
   const StringId sched_waking_name_id_;

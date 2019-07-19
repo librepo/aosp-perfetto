@@ -46,6 +46,7 @@
 #include "perfetto/common/trace_stats.pbzero.h"
 #include "perfetto/ext/base/string_writer.h"
 #include "perfetto/trace/android/android_log.pbzero.h"
+#include "perfetto/trace/android/frame_event.pbzero.h"
 #include "perfetto/trace/android/packages_list.pbzero.h"
 #include "perfetto/trace/chrome/chrome_benchmark_metadata.pbzero.h"
 #include "perfetto/trace/clock_snapshot.pbzero.h"
@@ -209,6 +210,7 @@ constexpr int64_t kPendingThreadDuration = -1;
 
 ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
     : context_(context),
+      frame_event_parser_(context),
       utid_name_id_(context->storage->InternString("utid")),
       sched_wakeup_name_id_(context->storage->InternString("sched_wakeup")),
       sched_waking_name_id_(context->storage->InternString("sched_waking")),
@@ -436,6 +438,10 @@ void ProtoTraceParser::ParseTracePacket(
 
   if (packet.has_packages_list()) {
     ParseAndroidPackagesList(packet.packages_list());
+  }
+
+  if (packet.has_frame_event()) {
+    frame_event_parser_.ParseFrameEvent(ts, packet.frame_event());
   }
 
   // TODO(lalitm): maybe move this to the flush method in the trace processor
