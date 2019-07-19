@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "434fd83b_57303199",
+        "filename": "include/perfetto/ext/base/string_writer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-19T11:46:43Z",
+      "side": 1,
+      "message": "When you convert to hex signed v sunsigned doesn\u0027t make a difference. Could this be just a templated AppendHexInt?",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "0b9b10db900481cac8fb5a00f219ce5fb89d8223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
