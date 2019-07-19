@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5f876e1_22680bf0",
+        "filename": "src/trace_processor/ftrace_utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-19T11:50:13Z",
+      "side": 1,
+      "message": "maybe the whole code is more readable if you make this:\n\nToString(char separator \u003d \u0027\\0\u0027)\n\nand you omit the separator if !separator.\nSo the code below reads as\n\nToString(\u0027|\u0027) instead of ToString(true)",
+      "range": {
+        "startLine": 114,
+        "startChar": 49,
+        "endLine": 114,
+        "endChar": 62
+      },
+      "revId": "528d330545a526f2c45da9cdeeccf5905cf12ca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
