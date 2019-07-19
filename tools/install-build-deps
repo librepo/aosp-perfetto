@@ -87,8 +87,8 @@ BUILD_DEPS_HOST = [
 
   # Keep in sync with Android's //external/googletest/README.version.
   ('buildtools/googletest.zip',
-   'https://github.com/google/googletest/archive/ff07a5de0e81580547f1685e101194ed1a4fcd56.zip',
-   'c7edec7d7e6db1fc37a20710de9c4d89e3a3893b',
+   'https://github.com/google/googletest/archive/437e1008c97b6bf595fec85da42c6925babd96b2.zip',
+   'dc01aedc77021b7f62b306acb2e8063b04abde74',
    'all'
   ),
 
@@ -120,8 +120,8 @@ BUILD_DEPS_HOST = [
   # Keep the revision in sync with Chrome's PACKAGE_VERSION in
   # tools/clang/scripts/update.py.
   ('buildtools/clang.tgz',
-   'https://commondatastorage.googleapis.com/chromium-browser-clang/Linux_x64/clang-365097-f7e52fbd-1.tgz',
-   '157a09ef43bd47f4e7cb9b5068dcfe5eeba54610',
+   'https://commondatastorage.googleapis.com/chromium-browser-clang/Linux_x64/clang-365097-f7e52fbd-2.tgz',
+   '3591ac8848169a27dfbaf11949d9375066c21ce6',
    'linux2'
   ),
 
