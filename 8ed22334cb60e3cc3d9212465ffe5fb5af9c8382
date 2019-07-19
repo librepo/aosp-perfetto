@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b131e7b_e36c1973",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-19T10:40:06Z",
+      "side": 1,
+      "message": "nit: truncate or should_truncate_trace might be better.",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "8ed22334cb60e3cc3d9212465ffe5fb5af9c8382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c4244a_44b46e74",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-19T10:40:06Z",
+      "side": 1,
+      "message": "nit: and symbolize",
+      "range": {
+        "startLine": 106,
+        "startChar": 61,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "8ed22334cb60e3cc3d9212465ffe5fb5af9c8382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
