@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6612a3e8_1660441d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-19T10:35:19Z",
+      "side": 1,
+      "message": "The record page seems to not be working and I thinks it must be to do with this change. I think you probably need to move the ternary statement outside of the return",
+      "revId": "6ab7a8ff7787e5c4a4e3cb8cff697605467a3fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
