@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "fd9e60a1_610e2e01",
+        "filename": "protos/perfetto/trace/android/frame_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1097853
+      },
+      "writtenOn": "2019-07-19T00:35:46Z",
+      "side": 1,
+      "message": "Need to understand the intent better here.\n\nWhose mapping of the buffer do we care about here? My understanding is that these events would be reported by code in SurfaceFlinger, so they have no idea about how/if the buffer may be mapped in any address spaces associated with an app. If we\u0027re talking about an address space associated with SurfaceFlinger, is it intended to be a CPU mapping? GPU mapping? DPU?\n\nIf we can\u0027t get it precisely defined, suggest removing. Can always re-add it later.",
+      "parentUuid": "256fe296_fbb801f9",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "438b09d0_337c8083",
         "filename": "protos/perfetto/trace/android/frame_event.proto",
         "patchSetId": 3
@@ -567,6 +591,23 @@
       "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5abecc4c_39f17b20",
+        "filename": "protos/perfetto/trace/android/frame_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1097853
+      },
+      "writtenOn": "2019-07-19T00:35:46Z",
+      "side": 1,
+      "message": "Need to see state diagrams for the various scenarios to understand whether this is the right set of events or not.",
+      "revId": "e11fb4786935f5f55ea3623737f088b6a27fb9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
