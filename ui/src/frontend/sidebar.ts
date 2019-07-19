@@ -202,6 +202,7 @@ const vidSection = {
   items: [
     {t: 'Open video file', a: popupVideoSelectionDialog, i: 'folder_open'},
     {t: 'View hotkeys', a: showHotkeys, i: 'description'},
+    //{t: 'Files for Timeline', a: popupTimeLineDialog, i: 'folder_open'},
   ],
 };
 
@@ -240,6 +241,13 @@ function popupVideoSelectionDialog(e: Event) {
   getFileElement().click();
 }
 
+// function popupTimeLineDialog(e: Event) {
+//   e.preventDefault();
+//   delete getFileElement().dataset['useCatapultLegacyUi'];
+//   getFileElement().dataset['image'] = '1';
+//   globals.state.img = getFileElement().click();
+// }
+
 function openTraceUrl(url: string): (e: Event) => void {
   return e => {
     e.preventDefault();
@@ -269,6 +277,8 @@ function onInputElementFileSelectionChanged(e: Event) {
 
   if (e.target.dataset['video'] === '1') {
     globals.dispatch(Actions.openVideoFromFile({file}));
+  } else if (e.target.dataset['image'] === '1') {
+    globals.dispatch(Actions.openImageFromFile({file}));
   } else {
     globals.dispatch(Actions.openTraceFromFile({file}));
   }

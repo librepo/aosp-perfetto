@@ -17,13 +17,16 @@ import * as m from 'mithril';
 import {assertExists} from '../base/logging';
 import {TimeSpan, timeToString} from '../common/time';
 
-import {hueForCpu} from './colorizer';
+import {hueForCpu} from './colorizer'; //, randomColor} from './colorizer';
 import {DragGestureHandler} from './drag_gesture_handler';
 import {globals} from './globals';
 import {Panel, PanelSize} from './panel';
 import {TimeScale} from './time_scale';
+//import { ViewerPage } from './viewer_page';
 
-export class OverviewTimelinePanel extends Panel {
+//const image = 'thumb0001.jpg';
+
+export class OverviewTimelinePanel extends Panel implements m.Component {
   private width = 0;
   private dragStartPx = 0;
   private gesture?: DragGestureHandler;
@@ -46,21 +49,27 @@ export class OverviewTimelinePanel extends Panel {
           this.onDragEnd.bind(this));
     }
   }
-
+  
   oncreate(vnode: m.CVnodeDOM) {
     this.onupdate(vnode);
   }
 
   view() {
+    // const image = m('.image', {
+    //   width: 320});
+    // m('source', {src: globals.state.image, type: 'image/jpg' });
     return m('.overview-timeline');
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+    ctx.fillRect(0, 0, size.width, size.height);
+    
     if (this.width === undefined) return;
     if (this.timeScale === undefined) return;
     const headerHeight = 25;
     const tracksHeight = size.height - headerHeight;
-
     // Draw time labels on the top header.
     ctx.font = '10px Google Sans';
     ctx.fillStyle = '#999';
@@ -76,7 +85,7 @@ export class OverviewTimelinePanel extends Panel {
         ctx.fillRect(xPos, 0, 1, 5);
       }
     }
-
+    
     // Draw mini-tracks with quanitzed density for each process.
     if (globals.overviewStore.size > 0) {
       const numTracks = globals.overviewStore.size;
@@ -89,7 +98,7 @@ export class OverviewTimelinePanel extends Panel {
           const xEnd = Math.ceil(this.timeScale.timeToPx(loads[i].endSec));
           const yOff = Math.floor(headerHeight + y * trackHeight);
           const lightness = Math.ceil((1 - loads[i].load * 0.7) * 100);
-          ctx.fillStyle = `hsl(${hueForCpu(y)}, 50%, ${lightness}%)`;
+          ctx.fillStyle = `hsla(${hueForCpu(y)}, 50%, ${lightness}%, 0.8)`;
           ctx.fillRect(xStart, yOff, xEnd - xStart, Math.ceil(trackHeight));
         }
         y++;

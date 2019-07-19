@@ -145,6 +145,10 @@ button.close {
   position: relative;
 }
 
+#video_pane2 {
+  display: none;
+}
+
 .alerts {
   * {
     user-select: text;
@@ -394,6 +398,10 @@ canvas.main-canvas {
 .overview-timeline {
   height: 100px;
 }
+
+.filmstrip_panel {
+  height: 100px;
+} 
 
 .time-axis-panel {
   height: 12px;

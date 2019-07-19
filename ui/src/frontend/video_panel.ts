@@ -22,7 +22,7 @@ export class VideoPanel implements m.Component {
     view() {
       const offset = globals.state.traceTime.startSec;
       const ts = globals.frontendLocalState.vidTimestamp - offset;
-      const vid = m('video#video_pane', {
+      const vid = m('', m('video#video_pane', {
         controls: true,
         width: 320,
         currentTime: ts,
@@ -37,7 +37,12 @@ export class VideoPanel implements m.Component {
           }
         },
       },
-      m('source', { src: globals.state.video, type: 'video/mp4' }));
+      m('source', { src: globals.state.video, type: 'video/mp4' })),
+      m('video#video_pane2', {
+        controls: true,
+        width: 320},  
+        m('source', { src: globals.state.video, type: 'video/mp4' })),
+        );
       return vid;
     }
 }

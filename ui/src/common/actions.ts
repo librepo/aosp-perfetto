@@ -83,6 +83,10 @@ export const StateActions = {
     state.videoEnabled = true;
   },
 
+  openImageFromFile(state: StateDraft, args: {file: File}): void {
+    state.image = URL.createObjectURL(args.file);
+  },
+
   convertTraceToJson(_: StateDraft, args: {file: File}): void {
     ConvertTrace(args.file);
   },
