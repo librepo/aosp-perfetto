@@ -22,6 +22,30 @@
       "revId": "07baae49c6942d8979365342d9d696ca7bf530fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "736bf586_726d59f7",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-19T12:23:17Z",
+      "side": 1,
+      "message": "Yes! Or a notch on the mouse scroll wheel, both are the same.",
+      "parentUuid": "1d29430f_f17ae3b7",
+      "range": {
+        "startLine": 137,
+        "startChar": 59,
+        "endLine": 137,
+        "endChar": 72
+      },
+      "revId": "07baae49c6942d8979365342d9d696ca7bf530fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
