@@ -59,7 +59,8 @@ class StartupTraceWriterTest : public AlignedBufferTest {
 
   bool BindWriter(StartupTraceWriter* writer, size_t chunks_per_batch = 0) {
     const BufferID kBufId = 42;
-    return writer->BindToArbiter(arbiter_.get(), kBufId, chunks_per_batch);
+    return writer->BindToArbiter(arbiter_.get(), kBufId, chunks_per_batch,
+                                 SharedMemoryArbiter::IdentityTaskAdaptor);
   }
 
   void WritePackets(StartupTraceWriter* writer, size_t packet_count) {

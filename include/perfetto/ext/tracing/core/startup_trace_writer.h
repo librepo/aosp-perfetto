@@ -26,6 +26,7 @@
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/thread_checker.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
+#include "perfetto/ext/tracing/core/shared_memory_arbiter.h"
 #include "perfetto/ext/tracing/core/trace_writer.h"
 #include "perfetto/protozero/message_handle.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
@@ -144,16 +145,20 @@ class PERFETTO_EXPORT StartupTraceWriter
   // |true| if successfully bound and should then not be called again.
   bool BindToArbiter(SharedMemoryArbiterImpl*,
                      BufferID target_buffer,
-                     size_t chunks_per_batch) PERFETTO_WARN_UNUSED_RESULT;
+                     size_t chunks_per_batch,
+                     SharedMemoryArbiter::TaskAdaptor task_adaptor)
+      PERFETTO_WARN_UNUSED_RESULT;
 
   // protozero::MessageHandleBase::FinalizationListener implementation.
   void OnMessageFinalized(protozero::Message* message) override;
 
   void OnTracePacketCompleted();
-  ChunkID CommitLocalBufferChunks(SharedMemoryArbiterImpl*,
-                                  WriterID,
-                                  BufferID,
-                                  size_t chunks_per_batch);
+  ChunkID CommitLocalBufferChunks(
+      SharedMemoryArbiterImpl*,
+      WriterID,
+      BufferID,
+      size_t chunks_per_batch,
+      SharedMemoryArbiter::TaskAdaptor task_adaptor);
 
   PERFETTO_THREAD_CHECKER(writer_thread_checker_)
 
