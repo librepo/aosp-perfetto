@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "8e170443_10073950",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-19T13:56:53Z",
+      "side": 1,
+      "message": "While they are identical right now, we are soon going to add more columns to VirtualTrackSlices.",
+      "parentUuid": "971d1d85_7d759c7b",
+      "revId": "e371503afb7f303fbbed4061a732ddae0efb7954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f8871dd_5cb4d2a2",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 3
