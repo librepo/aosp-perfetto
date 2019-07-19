@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "dc26c176_01dd42a6",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-19T14:12:42Z",
+      "side": 1,
+      "message": "Right, we believe that the two interfaces will diverge soon, thus are adding separate implementations for them already now. If there continues to be a lot of overlap, we could consider a common base class in the future. Right now, that\u0027s probably more confusing especially since we\u0027re still sorting out what the slice hierarchy in SQL will look like :)",
+      "parentUuid": "8e170443_10073950",
+      "revId": "e371503afb7f303fbbed4061a732ddae0efb7954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f8871dd_5cb4d2a2",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 3
