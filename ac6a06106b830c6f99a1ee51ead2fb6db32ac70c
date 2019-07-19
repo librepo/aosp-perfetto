@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3863b4e5_6d14bb3d",
+        "filename": "src/trace_processor/proto_trace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-19T10:11:40Z",
+      "side": 1,
+      "message": "chatted offline - this isn\u0027t quite as easy. I\u0027d like to pass the protozero decoder as a param because that avoids having to parse the LegacyEvent twice. We can\u0027t forward declare the decoder class because it\u0027s a nested class. We can\u0027t move ParseLegacyEventAsRawEvent to anonymous namespace because I need access to all those StringId fields of ProtoTraceParser.\n\nWe could convert the helper method into a static method on an inner helper class that\u0027s forward declared in the header instead (and then pass it a reference to the parser). But that doesn\u0027t seem quite worth the effort :)",
+      "parentUuid": "01828528_d7c60539",
+      "range": {
+        "startLine": 32,
+        "startChar": 46,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "ac6a06106b830c6f99a1ee51ead2fb6db32ac70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c66acae_08d83a03",
         "filename": "src/trace_processor/proto_trace_parser.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ac6a06106b830c6f99a1ee51ead2fb6db32ac70c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "981373d1_4c4b189a",
+        "filename": "src/trace_processor/proto_trace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-19T10:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c66acae_08d83a03",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 55
+      },
+      "revId": "ac6a06106b830c6f99a1ee51ead2fb6db32ac70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
