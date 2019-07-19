@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18cbae89_f867d8a2",
+        "filename": "gn/standalone/sanitizers/sanitizers.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-19T00:16:33Z",
+      "side": 0,
+      "message": "Tangentially related, these are duplicate with vars.gni",
+      "revId": "edd4fc045ba2949f5a206cb66d84e0ec7d31bc39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
