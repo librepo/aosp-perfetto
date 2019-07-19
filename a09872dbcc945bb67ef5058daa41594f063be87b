@@ -46,6 +46,30 @@
       "revId": "a09872dbcc945bb67ef5058daa41594f063be87b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22065ebb_6fe2c88b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-19T12:17:47Z",
+      "side": 1,
+      "message": "Ah, great, I missed ln 262 :) sgtm.\n\n(Another way to test this is to open chrome://tracing and attempt to import the JSON trace. Should be pretty much the same as opening the html file trace2html generated.)",
+      "parentUuid": "39176970_1b9bc001",
+      "range": {
+        "startLine": 335,
+        "startChar": 17,
+        "endLine": 335,
+        "endChar": 20
+      },
+      "revId": "a09872dbcc945bb67ef5058daa41594f063be87b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
