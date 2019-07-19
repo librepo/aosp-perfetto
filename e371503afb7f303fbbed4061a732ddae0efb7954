@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ddce4521_915d2dd0",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-19T13:42:16Z",
+      "side": 1,
+      "message": "Eric and I discussed this. While it would make sense for this particular case, it breaks the single inheritance view that go/perfetto-vtracks takes of the world (i.e. async slices would be both vtrack slices and thread slices).",
+      "parentUuid": "19b08b30_fb81e868",
+      "revId": "e371503afb7f303fbbed4061a732ddae0efb7954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f8871dd_5cb4d2a2",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 3
