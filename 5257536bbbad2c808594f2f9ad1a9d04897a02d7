@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bda55592_319c74f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T10:38:56Z",
+      "side": 1,
+      "message": "I tried to modify it, tell me what you think about it! And thanks for the suggestions (:",
+      "parentUuid": "021e8575_85349e71",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a60b3b06_f7299981",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "747e0cd5_d6563554",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T10:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a60b3b06_f7299981",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a6bf6c81_bdc73116",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T10:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e52b46f6_7c9d0aa3",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a89a61ff_f92ecde7",
         "filename": "protos/perfetto/trace/track_event/log_message.proto",
         "patchSetId": 4
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "cbff37d4_deb89081",
+        "filename": "protos/perfetto/trace/track_event/log_message.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T10:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a89a61ff_f92ecde7",
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c64c3bf_f538c283",
         "filename": "src/trace_processor/proto_incremental_state.h",
         "patchSetId": 4
@@ -99,6 +189,24 @@
       "writtenOn": "2019-07-19T10:13:07Z",
       "side": 1,
       "message": "Do you need this here?",
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae57b9f5_31a48f97",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T10:38:56Z",
+      "side": 1,
+      "message": "It is used in line 71 in this file, and is not in task_execution.proto anymore",
+      "parentUuid": "9c64c3bf_f538c283",
       "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "5b79b788_57cc278e",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T10:38:56Z",
+      "side": 1,
+      "message": "used in lnie 1944",
+      "parentUuid": "3f8c3aa7_ccecdac0",
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85b16112_cdcfea1f",
         "filename": "src/trace_processor/proto_trace_tokenizer.cc",
         "patchSetId": 4
@@ -136,6 +262,24 @@
       "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec5109d3_12b891dd",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-19T10:38:56Z",
+      "side": 1,
+      "message": "SouceLocation is used on line 320 in this file, and since the definition of it is not in task_execution.proto anymore, it is needed to include it",
+      "parentUuid": "85b16112_cdcfea1f",
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
