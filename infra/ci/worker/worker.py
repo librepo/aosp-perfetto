@@ -141,15 +141,12 @@ def worker_loop():
             'FAILED')
   logging.info('Job %s %s with code %s', job_id, status, res)
 
-  # Update the DB, unless the job has been cancelled. The "is not Non"
+  # Update the DB, unless the job has been cancelled. The "is not None"
   # condition deals with a very niche case, that is, avoid creating a partial
   # job entry after doing a full clear of the DB (which is super rare, happens
   # only when re-deploying the CI).
   if polled_status is not None:
-    status_num = 1 if status == 'COMPLETED' else -1
     patch = {
-        # This updates cls/1234-56/jobs/xxx-clang-arm: 1|-1
-        '%s/jobs/%s' % (job['src'], job_id): status_num,
         'jobs/%s/status' % job_id: status,
         'jobs/%s/time_ended' % job_id: utc_now_iso(),
         'jobs_running/%s' % job_id: {},  # = DELETE
