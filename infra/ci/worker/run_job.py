@@ -94,6 +94,7 @@ def main(argv):
   # termination of the worker container, which dispatches a SIGTERM on stop.
   def sig_handler(sig, _):
     logging.warn('Job runner got signal %s, terminating job %s', sig, job_id)
+    subprocess.call(['sudo', 'docker', 'kill', container])
     subprocess.call(['sudo', 'docker', 'rm', '-f', container])
     os._exit(1)  # sys.exit throws a SystemExit exception, _exit really exits.
   signal.signal(signal.SIGTERM, sig_handler)
