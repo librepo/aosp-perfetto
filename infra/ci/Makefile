@@ -15,10 +15,14 @@
 include $(shell python config.py makefile)
 
 COMMON_DEPS := Makefile *.py
-GCE_LOCAL_STARTUP_SCRIPT := worker/gce-startup-script.sh
-SCRIPT_HASH := $(shell git hash-object ${GCE_LOCAL_STARTUP_SCRIPT} | cut -c 1-8)
-GCE_STARTUP_SCRIPT := gs://perfetto/ci/worker-startup-script/${SCRIPT_HASH}
 
+GCE_LOCAL_STARTUP_SCRIPT := worker/gce-startup-script.sh
+STARTUP_SCRIPT_HASH := $(shell git hash-object ${GCE_LOCAL_STARTUP_SCRIPT} | cut -c 1-8)
+GCE_STARTUP_SCRIPT := gs://perfetto/ci/worker-gce-scripts/${STARTUP_SCRIPT_HASH}
+
+GCE_LOCAL_SHUTDOWN_SCRIPT := worker/gce-shutdown-script.sh
+SHUTDOWN_SCRIPT_HASH := $(shell git hash-object ${GCE_LOCAL_SHUTDOWN_SCRIPT} | cut -c 1-8)
+GCE_SHUTDOWN_SCRIPT := gs://perfetto/ci/worker-gce-scripts/${SHUTDOWN_SCRIPT_HASH}
 
 help:
 	@echo "build:              Builds the worker and sandbox Docker containers"
@@ -54,7 +58,11 @@ clean:
 	gsutil -q cp -a public-read ${GCE_LOCAL_STARTUP_SCRIPT} ${GCE_STARTUP_SCRIPT}
 	touch $@
 
-.deps/gce-template: ${COMMON_DEPS} .deps/upload-startup-script
+.deps/upload-shutdown-script: ${GCE_LOCAL_SHUTDOWN_SCRIPT} ${COMMON_DEPS}
+	gsutil -q cp -a public-read ${GCE_LOCAL_SHUTDOWN_SCRIPT} ${GCE_SHUTDOWN_SCRIPT}
+	touch $@
+
+.deps/gce-template: ${COMMON_DEPS} .deps/upload-startup-script .deps/upload-shutdown-script
 	gcloud compute --quiet --project=$(PROJECT) \
 		instance-templates delete --quiet ${GCE_TEMPLATE} || true
 	gcloud compute --quiet --project=$(PROJECT) \
@@ -62,7 +70,7 @@ clean:
 		--machine-type=${GCE_VM_TYPE} \
 		--network=projects/perfetto-ci/global/networks/default \
 		--network-tier=PREMIUM \
-		--metadata='startup-script-url=${GCE_STARTUP_SCRIPT},num-workers=${NUM_WORKERS_PER_VM},google-logging-enabled=true' \
+		--metadata='startup-script-url=${GCE_STARTUP_SCRIPT},shutdown-script-url=${GCE_SHUTDOWN_SCRIPT},num-workers=${NUM_WORKERS_PER_VM},google-logging-enabled=true' \
 		--maintenance-policy=MIGRATE \
 		--service-account=gce-ci-worker@perfetto-ci.iam.gserviceaccount.com \
 		--scopes=${GCE_SCOPES} \
