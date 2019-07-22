@@ -45,59 +45,23 @@ export class VideoPanel implements m.ClassComponent {
             elem.currentTime = globals.frontendLocalState.vidTimestamp -
                                globals.state.traceTime.startSec;
           }
-        }
+        },
       },
       m('source', { src: globals.state.video, type: 'video/mp4' })));
     const vidMessages = [];
-    const defaultMsg = m('h1', {
-      class: 'video-panel-message'
-    },
-    "You have enabled Perfetto's video components. Press 'View hotkeys' in \
-    order to see the commands for the settings below.");
-    const pMsg = m('h1', {
-      class: 'video-panel-message'
-    },
-    "You have enabled pause/flag synchronization. Now when you \
-    pause the video, a video flag will be drawn at the corresponding point in \
-    the trace timeline. Additionally, flagging a point on the trace timeline \
-    will add a video flag and change the video's position to that point.");
-    const tMsg = m('h1', {
-      class: 'video-panel-message'
-    },
-    "You have enabled timeline scrubbing. Now when you play the \
-    video, it will remain paused and allow you to mouse over the trace \
-    timeline in order to change its position.");
     const pSetting = "Pause/flag synchronization: ";
     const tSetting = "Timeline scrubbing: ";
-    vidMessages.push(defaultMsg);
-    vidMessages.push(m('h1', {
-      class: 'video-panel-setting'
-    },
-    "\n Current settings: \n"));
-    vidMessages.push(m('hr', {
-      color: '#fff'
-    }));
     vidMessages.push(
-      m('h1', {
-        class: 'video-panel-setting'
-      },
-      globals.state.flagPauseEnabled ?
-      pSetting.concat("Enabled") : pSetting.concat("Disabled")));
-    vidMessages.push(
-      m('h1', {
-        class: 'video-panel-setting'
-      },
-      globals.state.scrubbingEnabled ?
-      tSetting.concat("Enabled") : tSetting.concat("Disabled")));
-    vidMessages.push(m('hr', {
-      color: '#fff'
-    }));
-    if (globals.state.flagPauseEnabled) {
-      vidMessages[0] = pMsg;
-    }
-    if (globals.state.scrubbingEnabled) {
-      vidMessages[0] = tMsg;
-    }
+      (m('h1', { class: 'video-panel-message' }, globals.state.videoMessage)),
+      (m('h1', { class: 'video-panel-setting' }, "\n Current settings: \n")),
+      (m('hr', { color: '#fff' })),
+      (m('h1', { class: 'video-panel-setting' },
+        globals.state.flagPauseEnabled ?
+        pSetting.concat("Enabled") : pSetting.concat("Disabled"))),
+      (m('h1', { class: 'video-panel-setting' },
+        globals.state.scrubbingEnabled ?
+        tSetting.concat("Enabled") : tSetting.concat("Disabled"))),
+      (m('hr', { color: '#fff' })));
     vidSections.push(vidMessages);
     return m('.video-panel', vidSections);
   }
