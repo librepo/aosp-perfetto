@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59cf8496_69bc06b4",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T23:28:24Z",
+      "side": 1,
+      "message": "this seems a bit misplaced.\nlemme look at the rest of the CL, feels like this enum should be somewhere else and not be a property of the SharedMemory (see other comments with full rationale).",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c7ad92e_cc3b08eb",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T23:28:24Z",
+      "side": 1,
+      "message": "IMHO this shouldn\u0027t be a fixed property of SMA. I\u0027d make this an argumnt of GetNewChunk rather than a fixed property of SMA. I can see somebody wanting to do this on a per-data-source basis.",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0713da13_1611de92",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T23:28:24Z",
+      "side": 1,
+      "message": "ditto (see other comment on SMArtibter), imho this should be a per-data-source (or per TraceWriter) property",
+      "range": {
+        "startLine": 283,
+        "startChar": 6,
+        "endLine": 284,
+        "endChar": 53
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec05cbf_535108de",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T23:28:24Z",
+      "side": 1,
+      "message": "since you  are here can you remove this todo?",
+      "range": {
+        "startLine": 126,
+        "startChar": 17,
+        "endLine": 127,
+        "endChar": 24
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "814c5936_df45b130",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T23:28:24Z",
+      "side": 1,
+      "message": "[EDIT after reading some more code, it might make the rest of the comments below in this file less relevant]\n\nCould we avoid introducing this extra layer of complexity here?\nIf we get into this state it means that the |size| field of the last packet being fragmented is 0000 and is pending a patch (kChunkNeedsPatching).\nYou can\u0027t get around the need of patching because at the moment when the first fragment (the one in the last valid chunk) is written you don\u0027t know yet that the next GetNewChunk call will fail)\n\nIn this case, I think we could solve this by patching the fragment to make it 0 sized (Q: does the trace buffer deal with it?) and continue the new chunk with a 0 sized continuation (so we stitch a 0 last fragment with a 0 first fragment). Maybe the continuation might be non-0 and carry the \"lost data\" flag.\n\nIf you do what you are doing here, aren\u0027t you still in the situation where the chunk is still marked as kChunkNeedsPatching? Who (and how) patches the first valid fragment of a packet that then continues in the garbage memory?\n\nI might need to sleep a bit on this,  but I feel I\u0027d like more the option of handling this completely within TraceWriterImpl vs adding more things to worry about in TraceBuffer (and overall having this logic handled in 2 places). TraceBugger Feels already too complicated and hard to reason about.",
+      "range": {
+        "startLine": 755,
+        "startChar": 0,
+        "endLine": 756,
+        "endChar": 67
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "263776e7_6db20d16",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T23:28:24Z",
+      "side": 1,
+      "message": "i am not sure I\u0027d mark this as an ABI violation given that we know it will legitimately happen.\nI\u0027d much rather have false negatives rather than false positives.",
+      "range": {
+        "startLine": 757,
+        "startChar": 0,
+        "endLine": 757,
+        "endChar": 61
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a770fc_43464ad6",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T23:28:24Z",
+      "side": 1,
+      "message": "isn\u0027t this misplaced w.r.t the if+break below? I mean shouldn\u0027t this go after the break?\n\nmaybe while (read_iter.is_valid() \u0026\u0026 reaD_iter.cur !\u003d it.cur) is a bit easier to read and reason about?",
+      "range": {
+        "startLine": 762,
+        "startChar": 8,
+        "endLine": 762,
+        "endChar": 73
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c866a3dd_69f1ff59",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T23:28:24Z",
+      "side": 1,
+      "message": "pass nullptr here? I don\u0027t think we care about the packet itself",
+      "range": {
+        "startLine": 766,
+        "startChar": 46,
+        "endLine": 766,
+        "endChar": 52
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e653c74d_3e73fe78",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T23:28:24Z",
+      "side": 1,
+      "message": "do we need this if we pass nullptr above?",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 41
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f50453f1_252b4cc1",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T23:28:24Z",
+      "side": 1,
+      "message": "s/garbage_mode/drop_packets/?",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 20
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
