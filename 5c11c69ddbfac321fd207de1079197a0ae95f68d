@@ -304,6 +304,24 @@
       "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db5fe4fe_f633845f",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-22T10:31:46Z",
+      "side": 1,
+      "message": "Unfortunately I think this CL shouldn\u0027t be submitted when the functionality doesn\u0027t do what is expected (select the exact slice you click on).\nThere are two options: \nHave another CL based on this one with the correct change and then submit them both at the same time\nor \nMake this onMouseClick function a no-op function (so no slice is selected) and then submit it and work on your change.",
+      "parentUuid": "b1de62a0_c13e6e0e",
+      "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
