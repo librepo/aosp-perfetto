@@ -116,6 +116,24 @@
       "revId": "6ab7a8ff7787e5c4a4e3cb8cff697605467a3fde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c62c641_0b707afc",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-22T10:18:01Z",
+      "side": 1,
+      "message": "Oh good catch, I only compared it to ui.perfetto.dev not to tip of tree. I\u0027ll look into this.",
+      "parentUuid": "e3d29764_0e48fbdc",
+      "revId": "6ab7a8ff7787e5c4a4e3cb8cff697605467a3fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
