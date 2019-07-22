@@ -164,6 +164,7 @@ export interface State {
   flagPauseEnabled: boolean;
   videoNoteIds: Array<string>;
   videoMessage: string;
+  offset: number;
 }
 
 export const defaultTraceTime = {
@@ -313,5 +314,6 @@ export function createEmptyState(): State {
     flagPauseEnabled: false,
     videoNoteIds: [],
     videoMessage: '',
+    offset: 0.0955,
   };
 }

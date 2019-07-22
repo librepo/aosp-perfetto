@@ -27,15 +27,20 @@ export class VideoPanel implements m.ClassComponent {
         controls: true,
         width: 320,
         currentTime: globals.frontendLocalState.vidTimestamp -
-                     globals.state.traceTime.startSec,
+                     globals.state.traceTime.startSec +
+                     globals.state.offset,
         onpause: (e: Event) => {
           const elem = e.target as HTMLVideoElement;
           if (globals.state.flagPauseEnabled && !(elem.ended)) {
-            const timestamp = elem.currentTime + globals.state.traceTime.startSec;
+            const timestamp = elem.currentTime +
+                              globals.state.traceTime.startSec -
+                              globals.state.offset;
             const color = randomColor();
             const isMovie = true;
             globals.dispatch(Actions.addNote({timestamp, color, isMovie}));
-            elem.currentTime = timestamp - globals.state.traceTime.startSec;
+            elem.currentTime = timestamp -
+                               globals.state.traceTime.startSec +
+                               globals.state.offset;
             globals.frontendLocalState.setVidTimestamp(timestamp);
           }
         },
