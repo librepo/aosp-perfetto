@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ec251c31_7fbc9b2d",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T20:51:30Z",
+      "side": 1,
+      "message": "agreed (count doesn\u0027t really matter)",
+      "parentUuid": "7d9ceb24_acd086fd",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 49
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d0c2349_f3f1cf58",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "d6037038_1d1730d4",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T20:51:30Z",
+      "side": 1,
+      "message": "Ahh I see. I didn\u0027t realize that, but now that you make me think about that it makes sense.\nIMHO either max_pages_per_batch or parsing_buf_size_pages (because that\u0027s what really is, no?)",
+      "parentUuid": "7ab641c3_082ea519",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 32
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41635b2b_82bb87d0",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -125,6 +173,24 @@
       "side": 1,
       "message": "The double loop is:\n* inner loop inside ReadAndProcessBatch: read-\u003eparse at most 32 pages (a batch), to limit the working set.\n* outer loop here: keep processing batches until we\u0027ve caught up with the writer.\n\nThe comment here reminds the reader as to why there\u0027s the two-tier looping. The phrasing you suggested sounds wrong (the batch buffer saturation is within the nested loop, not here). I\u0027m not sure what to change, do you want me to move the method comments (with longer explanations) from the header to this impl file?\n\nPS. While on the topic of the looping. I was thinking of a guardrail constant to stop reading if we\u0027re completely not keeping up with ftrace bandwidth (and are sitting in this loop forever), but there isn\u0027t a constant that makes sense for all configurations, so I\u0027m leaving it at \"you might consume 100% of a core if you provide a really poor config\". Does that sound reasonable?",
       "parentUuid": "41635b2b_82bb87d0",
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d1df7fa_7ae2da1c",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T20:51:30Z",
+      "side": 1,
+      "message": "TBH what really worries me is not the 100% usage (we can\u0027t do too much about that), but:\n1. blocking the task runner for too long. \n2. Accidental bugs that we are not thinking of right now.\n\n1 is quite bad, as in, even if there is a lot of ftrace traffic realistically we\u0027ll start dropping on the userspace buffer if we don\u0027t allow IPCs to flow.\n\nWhat I\u0027d do here is re-post a continuation task after some arbitrary number of pages, some like:\n\n- return a bool from this function to signal the \"I\u0027d like to read more\"\n- In FtraceController::ReadAllCpuBuffers check the return value and if so post an immediate task to continue. \nYou need to rearrange the code a bit to deal with the generation check in the continuation, and to avoid doubling the periodic tick tasks.\n\nMaybe instead of having 3 layers (task continuations, outer loopp, inner loop) I\u0027d just make it tasks + inner loop. As in: within one task we do one read batch, then the rest (if anything) happens in a continuation. that might make everything easier to reason about. I think paying the cost of a posttask every 128 KB is fine (and if it\u0027s not I\u0027d rather just bump that constant instead having too many layers to reason about)",
+      "parentUuid": "c2b0ebf2_fa7f6934",
       "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -178,6 +244,30 @@
     },
     {
       "key": {
+        "uuid": "d902dfb1_6c4407d7",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T20:51:30Z",
+      "side": 1,
+      "message": "Oh that was a stale comment, eventually I figured out.",
+      "parentUuid": "9392e4a8_caaf488e",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 61
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8590c4d_1c3965ab",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -213,6 +303,30 @@
       "side": 1,
       "message": "And, imo, makes this much more confusing to understand. Keeping as is unless you insist (in which case I\u0027ll still argue about this one little line).",
       "parentUuid": "f8590c4d_1c3965ab",
+      "range": {
+        "startLine": 176,
+        "startChar": 41,
+        "endLine": 176,
+        "endChar": 78
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2cf5a7b_1bb9d0f2",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T20:51:30Z",
+      "side": 1,
+      "message": "if we switch to one task \u003d\u003d one batch, maybe this makes sense again?",
+      "parentUuid": "15ae67c2_73b7d87e",
       "range": {
         "startLine": 176,
         "startChar": 41,
@@ -413,6 +527,30 @@
     },
     {
       "key": {
+        "uuid": "aa3cc5fe_be1a6d1c",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T20:51:30Z",
+      "side": 1,
+      "message": "if that happens we have major problems regardless. \nNot too strong on this though, feel free to leave if you think it\u0027s useful.",
+      "parentUuid": "b969c43f_3f1561ec",
+      "range": {
+        "startLine": 218,
+        "startChar": 65,
+        "endLine": 219,
+        "endChar": 66
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28c4beae_01f272eb",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -460,6 +598,30 @@
     },
     {
       "key": {
+        "uuid": "5d2700fd_f81a5697",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T20:51:30Z",
+      "side": 1,
+      "message": "\u003e \u003e For res \u003d\u003d 0, break is fine (I remember seeing that as well and digging into the sources, but I forgot now. \n\u003e \n\u003e I stared at the kernel sources for a little bit, but couldn\u0027t quite tell which circumstances would return 0. Regardless, agreed, seems benign and safe to break out of. Removed TODO.\n\u003e \n\u003e \u003e 1. Either we accept that in future the kernel might change and return a non-zero-padded page. In this case we should consider the page as valid and zero-pad ourselves, not breaking.\n\u003e \n\u003e Considered handling the partial reads originally, seemed very much not worth the complexity given that we don\u0027t expect this situation to arise in practice. Note that this would mean gluing reads back together into the *same* page (this is higher-level than the code that always constructs synthetic pages).\n\u003e \n\u003e In other words, given a raw page:\n\u003e [header] [evt A] [evt B] [evt C] [ zero padding ]\n\u003e \n\u003e and the first read returning:\n\u003e [header] [evt A]\n\nOhh, I was more assuming that if a kernel change happens, that would be more likely to just get rid of the zero padding, like: [header] [evt A] [evt B] [evt C] \n\n\n\u003e the next read would give just the rest of the page, i.e.:\n\u003e [evt B] [evt C] [ zero padding ]\n\u003e \n\u003e So we can\u0027t just zero-pad and start the next read at a new page boundary. Anyways, this shouldn\u0027t happen under normal operation, so I really didn\u0027t want to add extra complexity to deal with the partial reads beyond a simple \"give up\".\n\u003e \n\u003e \u003e 2. We should declare \"this is weird, we don\u0027t know what\u0027s going on\" and hard crash.\n\u003e \n\u003e Crashing here sounds excessive (might be a DoS vector), given that it\u0027s not that difficult to deal with. I think it\u0027s fine to throw out the bogus read, and continue. I didn\u0027t bother adding any extra flags to report it within the trace since it \"should [almost] never happen\" anyway.\n\u003e \n\u003e I\u0027ve separated out the res\u003d\u003d0 and 0\u003cres\u003c4096 logging. Otherwise not making any other changes. WDYT?\n\nOkay given the discussion I think the think that makes more sense to do here is:\n\n1) Not deal with it, ELOG and skip\n2) Record the fact that it happened in the trace\n3) report as an error in trace processor stats, so if it happens we notice and don\u0027t just silently slip it in for years.",
+      "parentUuid": "52193914_d8fdfad8",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 57
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f2194b6_e84d0ba7",
         "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
         "patchSetId": 9
@@ -495,6 +657,30 @@
       "side": 1,
       "message": "Could you clarify what your suggestion is? Not having transient mem spikes is what I meant by \"limiting the memory footprint\".",
       "parentUuid": "6f2194b6_e84d0ba7",
+      "range": {
+        "startLine": 58,
+        "startChar": 50,
+        "endLine": 59,
+        "endChar": 47
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99e17093_4a79d8db",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T20:51:30Z",
+      "side": 1,
+      "message": "Yeah this is only about the wording, we both mean the same. I just felt that \"limiting the memory footprint\" was a bit too vague. Not too strong, up to you.",
+      "parentUuid": "74626684_466699b4",
       "range": {
         "startLine": 58,
         "startChar": 50,
