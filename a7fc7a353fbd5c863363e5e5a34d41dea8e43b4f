@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcbb60fd_395d8286",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 0,
+      "message": "imho paranoid-me would keep these thread checkers to prevent that call sites start doing something too clever in future.",
+      "revId": "a7fc7a353fbd5c863363e5e5a34d41dea8e43b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

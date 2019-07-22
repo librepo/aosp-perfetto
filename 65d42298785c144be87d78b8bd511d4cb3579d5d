@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eff2437_58b304c9",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 1,
+      "message": "Yah let\u0027s review this in a second CL. I think the reality is that we never use that overwrite field because:\n1. We never understood how it works\n2. Reading the per_cpu/stats seemed more reliable.\n\nSo I think the right resolution here is just getting rid of \"overwrite\" :)\nBut let\u0027s keep it as-is in the current cl",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 49
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d0c2349_f3f1cf58",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 1,
+      "message": "IMHO working_set adds only more confusion. I\u0027d just go for max_pages",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 32
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41635b2b_82bb87d0",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 1,
+      "message": "I\u0027d add also a\n// Keep looping until ReadAndProcessBatch saturates the full batch buffer.\n\nIt took me a bit to realize why there were two loops (this one and the one within ReadAndProcessBatch)",
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f2eaa8_ae5f09d6",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 1,
+      "message": "I am a bit confused by the double loop here. there is an outer loop here that counts until max_pags, but then the loop within ReadAndProcessBatch does the same.\nWhy do we need both?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 61
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8590c4d_1c3965ab",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 1,
+      "message": "if you s/max_working_set_pages/max_pages/, s/is_first_batch/first/ this fits in one line ;)",
+      "range": {
+        "startLine": 176,
+        "startChar": 41,
+        "endLine": 176,
+        "endChar": 78
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bcb608c_b08e6ad0",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 1,
+      "message": "I\u0027d add a DCHECK(pages_read \u003c\u003d max_working_set_pages) before this",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 44
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e85249bf_8d8a29ae",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 1,
+      "message": "just max_pages",
+      "range": {
+        "startLine": 195,
+        "startChar": 11,
+        "endLine": 195,
+        "endChar": 25
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a12518_9a4f1b18",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 1,
+      "message": "wrap in PERFETTO_EINTR?",
+      "range": {
+        "startLine": 204,
+        "startChar": 20,
+        "endLine": 204,
+        "endChar": 65
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0516523_8f75021e",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 1,
+      "message": "Imho this part adds more confusion, because seems to suggest that in some conditions we have concurrent readers, which we don\u0027t.",
+      "range": {
+        "startLine": 218,
+        "startChar": 65,
+        "endLine": 219,
+        "endChar": 66
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28c4beae_01f272eb",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 1,
+      "message": "For res \u003d\u003d 0, break is fine (I remember seeing that as well and digging into the sources, but I forgot now. It was something along the lines of \"the previous partial read puts the ftrace buffer in a state where there\u0027s nothing left on the current page and the kernel just returns 0\", or something like that).\n\nif res 0 but \u003c 4K, it\u0027s a bit more of a drama. practically:\n\n1. Either we accept that in future the kernel might change and return a non-zero-padded page. In this case we should consider the page as valid and zero-pad ourselves, not breaking.\n\n2. We should declare \"this is weird, we don\u0027t know what\u0027s going on\" and hard crash.\n\n\nWhat I\u0027d do (but I\u0027m up for discussion is):\n\n- Do 1 if the read size is \u003e header (so if there is hope)\n- Do 2 if the read size \u003c header \n\nWDYT?",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 57
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f2194b6_e84d0ba7",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 1,
+      "message": "The Batch size affects memory peaks of traced_probes",
+      "range": {
+        "startLine": 58,
+        "startChar": 50,
+        "endLine": 59,
+        "endChar": 47
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea0a0aa_0ae7fe9d",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-22T08:59:47Z",
+      "side": 1,
+      "message": "if (only_post_next_task)\n  return;\n\nIt\u0027s more future-proof. I can see a distracted myself adding stuff after the ReadAll...() without noticing.",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 27
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
