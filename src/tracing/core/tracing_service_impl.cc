@@ -1385,9 +1385,11 @@ void TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
     // This will be hit systematically from the PostDelayedTask when directly
     // writing into the file (in which case consumer == nullptr). Suppress the
     // log in this case as it's just spam.
-    if (consumer)
+    if (consumer) {
       PERFETTO_DLOG("Cannot ReadBuffers(): no tracing session is active");
-    return;  // TODO(primiano): signal failure?
+      consumer->consumer_->OnTraceData({}, /* has_more = */ false);
+    }
+    return;
   }
 
   // When a tracing session is waiting for a trigger it is considered empty. If
@@ -2367,6 +2369,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::ReadBuffers() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   if (!tracing_session_id_) {
     PERFETTO_LOG("Consumer called ReadBuffers() but tracing was not active");
+    consumer_->OnTraceData({}, /* has_more = */ false);
     return;
   }
   service_->ReadBuffers(tracing_session_id_, this);
