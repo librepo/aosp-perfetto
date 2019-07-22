@@ -22,6 +22,30 @@
       "revId": "65c898e6e26a3bf4bb714a70f93c2a183e99af38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f4acf20_39d7a3e2",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7fd0a63a_8832e206",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 43
+      },
+      "revId": "65c898e6e26a3bf4bb714a70f93c2a183e99af38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7d9ceb24_acd086fd",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 1,
+      "message": "I now understand this, and do think that at least a bit of \"loss happened here\" info is useful (or would become useful in the future, as we probably want to visualize regions of known data loss better in the UI). I was considering a follow-up CL where we turn the weird \"zero or non-zero\" overwrite_count into a proper bool, but don\u0027t bother with the conditionally-appended lost event count (since we don\u0027t need that complexity).",
+      "parentUuid": "1eff2437_58b304c9",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 49
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d0c2349_f3f1cf58",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7ab641c3_082ea519",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 1,
+      "message": "The body of this function has a \"total_pages_read\" counter, naming this arg as vaguely as \"max_pages\" might suggest that the two are related, and that \"total_pages_read \u003c\u003d max_pages\" holds true (which isn\u0027t the case). I want to avoid that ambiguity, and think that \"working set\" does make sense here. Do you have any  alternative name suggestions?\n\nSince the double-looping structure is not immediately obvious, I\u0027m more than willing to pay with longer var names.",
+      "parentUuid": "9d0c2349_f3f1cf58",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 32
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41635b2b_82bb87d0",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -59,6 +107,24 @@
       "writtenOn": "2019-07-22T08:59:47Z",
       "side": 1,
       "message": "I\u0027d add also a\n// Keep looping until ReadAndProcessBatch saturates the full batch buffer.\n\nIt took me a bit to realize why there were two loops (this one and the one within ReadAndProcessBatch)",
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b0ebf2_fa7f6934",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 1,
+      "message": "The double loop is:\n* inner loop inside ReadAndProcessBatch: read-\u003eparse at most 32 pages (a batch), to limit the working set.\n* outer loop here: keep processing batches until we\u0027ve caught up with the writer.\n\nThe comment here reminds the reader as to why there\u0027s the two-tier looping. The phrasing you suggested sounds wrong (the batch buffer saturation is within the nested loop, not here). I\u0027m not sure what to change, do you want me to move the method comments (with longer explanations) from the header to this impl file?\n\nPS. While on the topic of the looping. I was thinking of a guardrail constant to stop reading if we\u0027re completely not keeping up with ftrace bandwidth (and are sitting in this loop forever), but there isn\u0027t a constant that makes sense for all configurations, so I\u0027m leaving it at \"you might consume 100% of a core if you provide a really poor config\". Does that sound reasonable?",
+      "parentUuid": "41635b2b_82bb87d0",
       "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "9392e4a8_caaf488e",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 1,
+      "message": "See preceding comment thread.",
+      "parentUuid": "78f2eaa8_ae5f09d6",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 61
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8590c4d_1c3965ab",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -108,6 +198,30 @@
       "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ae67c2_73b7d87e",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 1,
+      "message": "And, imo, makes this much more confusing to understand. Keeping as is unless you insist (in which case I\u0027ll still argue about this one little line).",
+      "parentUuid": "f8590c4d_1c3965ab",
+      "range": {
+        "startLine": 176,
+        "startChar": 41,
+        "endLine": 176,
+        "endChar": 78
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "270baf68_53db64b0",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bcb608c_b08e6ad0",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 44
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e85249bf_8d8a29ae",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -154,6 +292,30 @@
       "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baa94ce7_83a545e3",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e85249bf_8d8a29ae",
+      "range": {
+        "startLine": 195,
+        "startChar": 11,
+        "endLine": 195,
+        "endChar": 25
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "e20a3d62_82c702b2",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 1,
+      "message": "Good point, forgot, thanks.",
+      "parentUuid": "88a12518_9a4f1b18",
+      "range": {
+        "startLine": 204,
+        "startChar": 20,
+        "endLine": 204,
+        "endChar": 65
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0516523_8f75021e",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -191,6 +377,30 @@
       "writtenOn": "2019-07-22T08:59:47Z",
       "side": 1,
       "message": "Imho this part adds more confusion, because seems to suggest that in some conditions we have concurrent readers, which we don\u0027t.",
+      "range": {
+        "startLine": 218,
+        "startChar": 65,
+        "endLine": 219,
+        "endChar": 66
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b969c43f_3f1561ec",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 1,
+      "message": "What\u0027s stopping some other process from reading from the raw ftrace buffer? Is there actual data exclusivity/duplication across reader processes?",
+      "parentUuid": "d0516523_8f75021e",
       "range": {
         "startLine": 218,
         "startChar": 65,
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "52193914_d8fdfad8",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 1,
+      "message": "\u003e For res \u003d\u003d 0, break is fine (I remember seeing that as well and digging into the sources, but I forgot now. \n\nI stared at the kernel sources for a little bit, but couldn\u0027t quite tell which circumstances would return 0. Regardless, agreed, seems benign and safe to break out of. Removed TODO.\n\n\u003e 1. Either we accept that in future the kernel might change and return a non-zero-padded page. In this case we should consider the page as valid and zero-pad ourselves, not breaking.\n\nConsidered handling the partial reads originally, seemed very much not worth the complexity given that we don\u0027t expect this situation to arise in practice. Note that this would mean gluing reads back together into the *same* page (this is higher-level than the code that always constructs synthetic pages).\n\nIn other words, given a raw page:\n[header] [evt A] [evt B] [evt C] [ zero padding ]\n\nand the first read returning:\n[header] [evt A]\n\nthe next read would give just the rest of the page, i.e.:\n[evt B] [evt C] [ zero padding ]\n\nSo we can\u0027t just zero-pad and start the next read at a new page boundary. Anyways, this shouldn\u0027t happen under normal operation, so I really didn\u0027t want to add extra complexity to deal with the partial reads beyond a simple \"give up\".\n\n\u003e 2. We should declare \"this is weird, we don\u0027t know what\u0027s going on\" and hard crash.\n\nCrashing here sounds excessive (might be a DoS vector), given that it\u0027s not that difficult to deal with. I think it\u0027s fine to throw out the bogus read, and continue. I didn\u0027t bother adding any extra flags to report it within the trace since it \"should [almost] never happen\" anyway.\n\nI\u0027ve separated out the res\u003d\u003d0 and 0\u003cres\u003c4096 logging. Otherwise not making any other changes. WDYT?",
+      "parentUuid": "28c4beae_01f272eb",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 57
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f2194b6_e84d0ba7",
         "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
         "patchSetId": 9
@@ -237,6 +471,30 @@
       "writtenOn": "2019-07-22T08:59:47Z",
       "side": 1,
       "message": "The Batch size affects memory peaks of traced_probes",
+      "range": {
+        "startLine": 58,
+        "startChar": 50,
+        "endLine": 59,
+        "endChar": 47
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74626684_466699b4",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 1,
+      "message": "Could you clarify what your suggestion is? Not having transient mem spikes is what I meant by \"limiting the memory footprint\".",
+      "parentUuid": "6f2194b6_e84d0ba7",
       "range": {
         "startLine": 58,
         "startChar": 50,
@@ -269,6 +527,30 @@
       "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "952ddde9_901981ba",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ea0a0aa_0ae7fe9d",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 27
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

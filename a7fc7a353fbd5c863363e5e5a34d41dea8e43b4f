@@ -16,6 +16,24 @@
       "revId": "a7fc7a353fbd5c863363e5e5a34d41dea8e43b4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a79bef6_45e10390",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T13:59:25Z",
+      "side": 0,
+      "message": "We can add the thread checker back in as needed. Imo, having it would be misleading. Imagine you\u0027re an unfamiliar reader, you open this file and see thread checkers around, what is the first impression you get? To me, it\u0027s a clear signal that it\u0027s multithreaded, and I\u0027d immediately context switch to figure out what the threading approach is (only to be left with nothing at the end of the dig).",
+      "parentUuid": "dcbb60fd_395d8286",
+      "revId": "a7fc7a353fbd5c863363e5e5a34d41dea8e43b4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
