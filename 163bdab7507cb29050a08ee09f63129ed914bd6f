@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "480e7fe0_fa073c75",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T16:26:47Z",
+      "side": 1,
+      "message": "Orthogonally to the other comment thread, remind me why this is a PostTask and not an immediate exit? Are we posting something above that we need to process before exiting? Note that there\u0027s a possibility that the child mode watchdog polls before the task fires(?), which would kill the process depending on timing.",
+      "range": {
+        "startLine": 484,
+        "startChar": 20,
+        "endLine": 484,
+        "endChar": 28
+      },
+      "revId": "163bdab7507cb29050a08ee09f63129ed914bd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17fb50ee_3e4673e1",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T16:26:47Z",
+      "side": 1,
+      "message": "I originally added this to the Dump() log as a short-term note for the known \"periodic task firing after the session is over\" situation, does it still apply here?",
+      "range": {
+        "startLine": 595,
+        "startChar": 31,
+        "endLine": 595,
+        "endChar": 73
+      },
+      "revId": "163bdab7507cb29050a08ee09f63129ed914bd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab9b160_035f6466",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T16:26:47Z",
+      "side": 1,
+      "message": "Comparing to the previous revision: noting that Dump() does some iteration over (data_source.rejected_pids), are we going to miss that now by only dumping individual processes on disconnect?\n\nOpen ended followup: did we fully consider other corner-cases arising from no longer dumping the DS as a whole?",
+      "range": {
+        "startLine": 970,
+        "startChar": 2,
+        "endLine": 970,
+        "endChar": 19
+      },
+      "revId": "163bdab7507cb29050a08ee09f63129ed914bd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9be5e1_ed2c91ea",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T16:26:47Z",
+      "side": 1,
+      "message": "Now that `DumpSingleProcess` is used...\n\nI strongly dislike the naming/structure choices. There\u0027s now:\nDumpProcess() !\u003d DumpSingleProcess()\n\nThere\u0027s no indication of why there are two nearly identical methods, their differences, or that one calls the other.\n\nAnd then there\u0027s Dump() itself, which is now quite niche (only used in the periodic dumps, +- the dump-on-signal).\n\nWe should be able to do better for readability/maintainability sake.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 0
+      },
+      "revId": "163bdab7507cb29050a08ee09f63129ed914bd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f9d838_0a09387f",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T16:26:47Z",
+      "side": 1,
+      "message": "nit: typo?",
+      "range": {
+        "startLine": 392,
+        "startChar": 14,
+        "endLine": 392,
+        "endChar": 16
+      },
+      "revId": "163bdab7507cb29050a08ee09f63129ed914bd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9c3f914d_87200fe6",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-22T16:26:47Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t follow. What I meant is that we |exit()| whenever the forked case producer disconnects, or is done with the single process it\u0027s supposed to be servicing. \n\nSo I was wondering whether this could even be a CHECK(weak_producer), since we shouldn\u0027t be taking the early return in this lambda, which would attempt to leak the forked heapprofd (though there\u0027s still the watchdog catching this).\n\nSame for the lambda below.\n\n(we\u0027re already tying the lifetime of the process with the lifetime of this producer for the child case, so might as well keep the same assumption considently throughout the code)",
+      "parentUuid": "22e420c7_a92c75c8",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 17
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2aae17bc_93c971bc",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 17
