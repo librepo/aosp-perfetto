@@ -20,6 +20,7 @@
 #include "perfetto/ext/base/utils.h"
 
 #include <memory>
+#include <vector>
 
 #include <errno.h>
 #include <string.h>
