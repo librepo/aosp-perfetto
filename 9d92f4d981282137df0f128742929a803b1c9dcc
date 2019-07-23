@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa59b9a9_cb870dc9",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-23T09:11:31Z",
+      "side": 1,
+      "message": "I think this should be trigger_timeout + max(stop_delay_ms)",
+      "range": {
+        "startLine": 637,
+        "startChar": 40,
+        "endLine": 637,
+        "endChar": 61
+      },
+      "revId": "9d92f4d981282137df0f128742929a803b1c9dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fadd168a_39c802c0",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-23T09:11:31Z",
+      "side": 1,
+      "message": "maybe I\u0027d reword this as \", TTL: %d s\", (expected + 999)/1000",
+      "range": {
+        "startLine": 670,
+        "startChar": 68,
+        "endLine": 670,
+        "endChar": 71
+      },
+      "revId": "9d92f4d981282137df0f128742929a803b1c9dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39dc8448_1443bc6f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-23T09:11:31Z",
+      "side": 1,
+      "message": "instead of having to remember to do this in all the failure paths (note there are others below) I\u0027d do the following:\n\n- Make this function return a bool, so we are forced to return false in all the failure paths.\n- Remove the consumer-\u003econsumer_-\u003eOnTraceData({},...)  anywhere in this file in the failure paths\n- In ConsumerEndpointImpl::ReadBuffers I\u0027d do something like:\n\n\nvoid TracingServiceImpl::ConsumerEndpointImpl::ReadBuffers() {\n  PERFETTO_DCHECK_THREAD(thread_checker_);\n  bool success \u003d false;\n  if (!tracing_session_id_) {\n    PERFETTO_LOG(\"Consumer called ReadBuffers() but tracing was not active\");\n    return;\n  } else {\n    success \u003d service_-\u003eReadBuffers(tracing_session_id_, this);\n  }\n  if (!success) {\n    consumer-\u003econsumer_-\u003eOnTraceData({}, /* has_more \u003d */ false);\n  }\n}",
+      "range": {
+        "startLine": 1390,
+        "startChar": 0,
+        "endLine": 1390,
+        "endChar": 67
+      },
+      "revId": "9d92f4d981282137df0f128742929a803b1c9dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
