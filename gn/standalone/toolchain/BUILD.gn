@@ -49,7 +49,7 @@ declare_args() {
   } else {
     host_cc = cc
     host_cxx = cxx
-    host_linker = linker
+    host_linker = ""
   }
 
   if (is_android) {
