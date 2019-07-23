@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fef7a483_f8dde337",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T15:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59cf8496_69bc06b4",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c7ad92e_cc3b08eb",
         "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cf141f96_eaed586c",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T15:14:00Z",
+      "side": 1,
+      "message": "Done - this is now an argument to TraceWriter creation and GetNewChunk.",
+      "parentUuid": "0c7ad92e_cc3b08eb",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0713da13_1611de92",
         "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
         "patchSetId": 11
@@ -68,6 +116,30 @@
       "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe93e372_a7cf1a70",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T15:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0713da13_1611de92",
+      "range": {
+        "startLine": 283,
+        "startChar": 6,
+        "endLine": 284,
+        "endChar": 53
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +234,30 @@
       "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "590427e9_c9a57f90",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T15:14:00Z",
+      "side": 1,
+      "message": "Discussed with Primiano offline, and we came up with a way that also works for the existing service: We can try to acquire the new chunk in TraceWriter before releasing the current one. If the new chunk can\u0027t be acquired, we can modify the current chunk\u0027s last fragment\u0027s size to an invalid size (too large to fit into the chunk). This will cause the service-side TraceBuffer to fail parsing the fragment, discard the packet and skip to the next chunk.\n\nThat\u0027s pretty much exactly what we want, except that we also record an ABI violation. We can\u0027t fix that for Android Q, but we can detect the fixed invalid fragment size in \u003e\u003dR and avoid recording the ABI violation there.",
+      "parentUuid": "cebdf022_59f766f5",
+      "range": {
+        "startLine": 755,
+        "startChar": 0,
+        "endLine": 756,
+        "endChar": 67
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
