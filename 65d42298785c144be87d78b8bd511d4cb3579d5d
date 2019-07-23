@@ -197,6 +197,24 @@
     },
     {
       "key": {
+        "uuid": "333a5b20_9c18d89b",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-23T15:35:49Z",
+      "side": 1,
+      "message": "PTAL, reshuffled the cpu readers to give up after 1 MB of data. I reused the ReadTick task, but kept the two-tier loop.\n\nI don\u0027t think it\u0027s good to make 1 task \u003d\u003d 1 batch, as the batching is about cache locality + memory footprint, while task granularity is about making sure the event loop is not starved.\n\nOTOH I was considering doing away with the batching, and instead doing single page read-\u003eparse-\u003ewrite inner loop, might be simpler in terms of code structure. But I\u0027ll leave that for a separate CL as it needs some benchmarking as well.",
+      "parentUuid": "3d1df7fa_7ae2da1c",
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78f2eaa8_ae5f09d6",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -551,6 +569,30 @@
     },
     {
       "key": {
+        "uuid": "2ff60430_b082a940",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-23T15:35:49Z",
+      "side": 1,
+      "message": "I want to keep the comment, as this is the best explanation for why this /could/ happen that I have at this moment (and I will forget in exactly a week, so having a reminder is useful imo).",
+      "parentUuid": "aa3cc5fe_be1a6d1c",
+      "range": {
+        "startLine": 218,
+        "startChar": 65,
+        "endLine": 219,
+        "endChar": 66
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28c4beae_01f272eb",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -619,6 +661,30 @@
       "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7086f09a_8e422ea7",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-23T15:35:49Z",
+      "side": 1,
+      "message": "You\u0027re right, swallowing data with only an ELOG is bad, even if it\u0027s a \"should never happen\" situation.\nFor this CL, I\u0027ve made it crash on a CHECK. Will look at adding the relevant bit of info (maybe reusing the kernel data loss bit) in a separate CL.",
+      "parentUuid": "5d2700fd_f81a5697",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 57
+      },
+      "revId": "65d42298785c144be87d78b8bd511d4cb3579d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
