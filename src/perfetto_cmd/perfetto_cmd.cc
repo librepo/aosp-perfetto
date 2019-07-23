@@ -16,7 +16,6 @@
 
 #include "src/perfetto_cmd/perfetto_cmd.h"
 
-#include <dlfcn.h>
 #include <fcntl.h>
 #include <getopt.h>
 #include <signal.h>
@@ -47,6 +46,8 @@
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/core/trace_config.h"
 #include "perfetto/tracing/core/tracing_service_state.h"
+#include "src/android_internal/incident_service.h"
+#include "src/android_internal/lazy_library_loader.h"
 #include "src/perfetto_cmd/config.h"
 #include "src/perfetto_cmd/packet_writer.h"
 #include "src/perfetto_cmd/pbtxt_to_pb.h"
@@ -54,18 +55,25 @@
 
 #include <google/protobuf/io/zero_copy_stream_impl_lite.h>
 
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #include <sys/sendfile.h>
+#endif
 
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
 #include <android/os/DropBoxManager.h>
 #include <utils/Looper.h>
 #include <utils/StrongPointer.h>
-
-#include "src/android_internal/incident_service.h"
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
 
 namespace perfetto {
 namespace {
+
+// If writing into an incident, the trace is written to a hardcoded location
+// that is known to incidentd.
+const char kIncidentTracePath[] = "/data/misc/perfetto-traces/incident-trace";
+const char kTempIncidentTracePath[] =
+    "/data/misc/perfetto-traces/incident-trace.temp";
 
 perfetto::PerfettoCmd* g_consumer_cmd;
 
@@ -135,42 +143,19 @@ void ClearUmask() {
 #endif
 }
 
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
 static bool StartIncidentReport(const TraceConfig::IncidentReportConfig& cfg) {
-  using ScopedDlHandle = base::ScopedResource<void*, dlclose, nullptr>;
-
-  static const char kLibName[] = "libperfetto_android_internal.so";
-  ScopedDlHandle handle(dlopen(kLibName, RTLD_NOW));
-  PERFETTO_CHECK(handle);
-
-  void* fn = dlsym(*handle, "StartIncidentReport");
-  PERFETTO_CHECK(fn);
-  auto start_incident =
-      reinterpret_cast<decltype(&android_internal::StartIncidentReport)>(fn);
-
-  return start_incident(cfg.destination_package().c_str(),
-                        cfg.destination_class().c_str(), cfg.privacy_level());
+  PERFETTO_LAZY_LOAD(StartIncidentReport, start_incident_report_fn);
+  PERFETTO_CHECK(start_incident_report_fn);
+  return start_incident_report_fn(cfg.destination_package().c_str(),
+                                  cfg.destination_class().c_str(),
+                                  cfg.privacy_level());
 }
-#else
-static bool StartIncidentReport(const TraceConfig::IncidentReportConfig&) {
-  PERFETTO_FATAL("should not be called");
-};
-#endif
 
 }  // namespace
 
 // Directory for temporary trace files. Note that this is automatically created
 // by the system by setting setprop persist.traced.enable=1.
 const char* kTempDropBoxTraceDir = "/data/misc/perfetto-traces";
-
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-// If writing into an incident, the trace is written to a hardcoded location
-// that is known to incidentd.
-static const char kIncidentTraceLocation[] =
-    "/data/misc/perfetto-traces/incident-trace";
-static const char kTempIncidentTraceLocation[] =
-    "/data/misc/perfetto-traces/incident-trace.temp";
-#endif
 
 using protozero::proto_utils::MakeTagLengthDelimited;
 using protozero::proto_utils::WriteVarInt;
@@ -794,29 +779,32 @@ void PerfettoCmd::SaveOutputToDropboxOrCrash() {
 // should not normally overlap. We do not use unique unique filenames to avoid
 // creating an unbounded amount of files in case of errors.
 void PerfettoCmd::SaveOutputToIncidentTraceOrCrash() {
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
   if (bytes_written_ == 0) {
     PERFETTO_LOG("Skipping incident report. Empty trace.");
     return;
   }
 
-  PERFETTO_CHECK(unlink(kTempIncidentTraceLocation) == 0 || errno == ENOENT);
+  PERFETTO_CHECK(unlink(kTempIncidentTracePath) == 0 || errno == ENOENT);
 
   // SELinux constrains the set of readers.
   base::ScopedFile staging_fd =
-      base::OpenFile(kTempIncidentTraceLocation, O_CREAT | O_RDWR, 0666);
+      base::OpenFile(kTempIncidentTracePath, O_CREAT | O_RDWR, 0666);
   PERFETTO_CHECK(staging_fd);
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   off_t offset = 0;
   PERFETTO_CHECK(sendfile(*staging_fd, fileno(*trace_out_stream_), &offset,
-                          bytes_written_) == bytes_written_);
+                          static_cast<size_t>(bytes_written_)) ==
+                 static_cast<ssize_t>(bytes_written_));
+#else
+  PERFETTO_FATAL("%s is supported only on Linux/Android", __func__);
+#endif
 
   staging_fd.reset();
-  PERFETTO_CHECK(rename(kTempIncidentTraceLocation, kIncidentTraceLocation) ==
-                 0);
-// Note: not calling fsync(2), as we're not interested in the file being
-// consistent in case of a crash.
-#endif
+  PERFETTO_CHECK(rename(kTempIncidentTracePath, kIncidentTracePath) == 0);
+  // Note: not calling fsync(2), as we're not interested in the file being
+  // consistent in case of a crash.
 }
 
 bool PerfettoCmd::OpenOutputFile() {
