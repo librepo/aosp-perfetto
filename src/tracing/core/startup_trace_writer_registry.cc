@@ -34,10 +34,11 @@ StartupTraceWriterRegistryHandle::StartupTraceWriterRegistryHandle(
     : registry_(registry) {}
 
 void StartupTraceWriterRegistryHandle::ReturnWriterToRegistry(
-    std::unique_ptr<StartupTraceWriter> writer) {
+    std::unique_ptr<StartupTraceWriter> writer,
+    SharedMemoryArbiter::TaskAdaptor task_adaptor) {
   std::lock_guard<std::mutex> lock(lock_);
   if (registry_)
-    registry_->ReturnTraceWriter(std::move(writer));
+    registry_->ReturnTraceWriter(std::move(writer), task_adaptor);
 }
 
 void StartupTraceWriterRegistryHandle::OnRegistryDestroyed() {
@@ -62,8 +63,9 @@ StartupTraceWriterRegistry::CreateUnboundTraceWriter() {
 }
 
 void StartupTraceWriterRegistry::ReturnTraceWriter(
-    std::unique_ptr<StartupTraceWriter> trace_writer) {
-  std::lock_guard<std::mutex> lock(lock_);
+    std::unique_ptr<StartupTraceWriter> trace_writer,
+    SharedMemoryArbiter::TaskAdaptor task_adaptor) {
+  std::unique_lock<std::mutex> lock(lock_);
   PERFETTO_DCHECK(!trace_writer->write_in_progress_);
 
   // If the registry is already bound, but the writer wasn't, bind it now.
@@ -74,13 +76,16 @@ void StartupTraceWriterRegistry::ReturnTraceWriter(
       return;
     }
 
-    // This should succeed since nobody can write to this writer concurrently.
-    bool success = trace_writer->BindToArbiter(arbiter_, target_buffer_,
-                                               chunks_per_batch_);
-    PERFETTO_DCHECK(success);
-    unbound_writers_.erase(it);
+    task_adaptor([&] {
+      // Binding should succeed since nobody can write to this writer
+      // concurrently.
+      bool success = trace_writer->BindToArbiter(
+          arbiter_, target_buffer_, chunks_per_batch_, task_adaptor);
+      PERFETTO_DCHECK(success);
+    });
 
-    OnUnboundWritersRemovedLocked();
+    unbound_writers_.erase(it);
+    OnUnboundWritersRemovedLocked(std::move(lock));
     return;
   }
 
@@ -94,6 +99,7 @@ void StartupTraceWriterRegistry::BindToArbiter(
     SharedMemoryArbiterImpl* arbiter,
     BufferID target_buffer,
     base::TaskRunner* task_runner,
+    SharedMemoryArbiter::TaskAdaptor task_adaptor,
     std::function<void(StartupTraceWriterRegistry*)> on_bound_callback) {
   std::vector<std::unique_ptr<StartupTraceWriter>> unbound_owned_writers;
   {
@@ -136,19 +142,21 @@ void StartupTraceWriterRegistry::BindToArbiter(
   // Bind and destroy the owned writers.
   for (const auto& writer : unbound_owned_writers) {
     // This should succeed since nobody can write to these writers concurrently.
-    bool success =
-        writer->BindToArbiter(arbiter_, target_buffer_, chunks_per_batch_);
+    bool success = writer->BindToArbiter(arbiter_, target_buffer_,
+                                         chunks_per_batch_, task_adaptor);
     PERFETTO_DCHECK(success);
   }
   unbound_owned_writers.clear();
 
-  TryBindWriters();
+  TryBindWriters(task_adaptor);
 }
 
-void StartupTraceWriterRegistry::TryBindWriters() {
-  std::lock_guard<std::mutex> lock(lock_);
+void StartupTraceWriterRegistry::TryBindWriters(
+    SharedMemoryArbiter::TaskAdaptor task_adaptor) {
+  std::unique_lock<std::mutex> lock(lock_);
   for (auto it = unbound_writers_.begin(); it != unbound_writers_.end();) {
-    if ((*it)->BindToArbiter(arbiter_, target_buffer_, chunks_per_batch_)) {
+    if ((*it)->BindToArbiter(arbiter_, target_buffer_, chunks_per_batch_,
+                             task_adaptor)) {
       it = unbound_writers_.erase(it);
     } else {
       it++;
@@ -156,15 +164,16 @@ void StartupTraceWriterRegistry::TryBindWriters() {
   }
   if (!unbound_writers_.empty()) {
     auto weak_this = weak_ptr_factory_->GetWeakPtr();
-    task_runner_->PostTask([weak_this] {
+    task_runner_->PostTask(std::bind(task_adaptor, [weak_this, task_adaptor] {
       if (weak_this)
-        weak_this->TryBindWriters();
-    });
+        weak_this->TryBindWriters(task_adaptor);
+    }));
   }
-  OnUnboundWritersRemovedLocked();
+  OnUnboundWritersRemovedLocked(std::move(lock));
 }
 
-void StartupTraceWriterRegistry::OnUnboundWritersRemovedLocked() {
+void StartupTraceWriterRegistry::OnUnboundWritersRemovedLocked(
+    std::unique_lock<std::mutex> lock) {
   if (!unbound_writers_.empty() || !task_runner_ || !on_bound_callback_)
     return;
 
@@ -174,6 +183,9 @@ void StartupTraceWriterRegistry::OnUnboundWritersRemovedLocked() {
   // might otherwise cause a deadlock.
   auto callback = on_bound_callback_;
   on_bound_callback_ = nullptr;
+
+  // Don't PostTask() while holding the lock.
+  lock.release();
   task_runner_->PostTask([weak_this, callback]() {
     if (!weak_this)
       return;

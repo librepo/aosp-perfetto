@@ -26,6 +26,7 @@
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/thread_checker.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
+#include "perfetto/ext/tracing/core/shared_memory_arbiter.h"
 #include "perfetto/ext/tracing/core/trace_writer.h"
 #include "perfetto/protozero/message_handle.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
@@ -83,11 +84,15 @@ class PERFETTO_EXPORT StartupTraceWriter
   // thread. The passed writer may still be unbound or already be bound. If
   // unbound, the registry will ensure that it is bound before destroying it,
   // keeping it alive until the registry is bound if necessary. This way, its
-  // buffered data is retained.
+  // buffered data is retained. Any binding tasks will be wrapped by the
+  // provided TaskAdaptor (see
+  // SharedMemoryArbiterImpl::BindStartupTraceWriterRegistry for more context).
   //
   // All packets written to the passed writer should have been completed and it
   // should no longer be used to write data after calling this method.
-  static void ReturnToRegistry(std::unique_ptr<StartupTraceWriter> writer);
+  static void ReturnToRegistry(std::unique_ptr<StartupTraceWriter> writer,
+                               SharedMemoryArbiter::TaskAdaptor =
+                                   SharedMemoryArbiter::IdentityTaskAdaptor);
 
   // TraceWriter implementation. These methods should only be called on the
   // writer thread.
@@ -144,16 +149,20 @@ class PERFETTO_EXPORT StartupTraceWriter
   // |true| if successfully bound and should then not be called again.
   bool BindToArbiter(SharedMemoryArbiterImpl*,
                      BufferID target_buffer,
-                     size_t chunks_per_batch) PERFETTO_WARN_UNUSED_RESULT;
+                     size_t chunks_per_batch,
+                     SharedMemoryArbiter::TaskAdaptor task_adaptor)
+      PERFETTO_WARN_UNUSED_RESULT;
 
   // protozero::MessageHandleBase::FinalizationListener implementation.
   void OnMessageFinalized(protozero::Message* message) override;
 
   void OnTracePacketCompleted();
-  ChunkID CommitLocalBufferChunks(SharedMemoryArbiterImpl*,
-                                  WriterID,
-                                  BufferID,
-                                  size_t chunks_per_batch);
+  ChunkID CommitLocalBufferChunks(
+      SharedMemoryArbiterImpl*,
+      WriterID,
+      BufferID,
+      size_t chunks_per_batch,
+      SharedMemoryArbiter::TaskAdaptor task_adaptor);
 
   PERFETTO_THREAD_CHECKER(writer_thread_checker_)
 
