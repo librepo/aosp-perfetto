@@ -267,6 +267,8 @@ class PERFETTO_EXPORT TracingService {
   // large or other sizes were configured in a tracing session's config).
   // |in_process| enables the ProducerEndpoint to manage its own shared memory
   // and enables use of |ProducerEndpoint::CreateTraceWriter|.
+  // |BufferExhaustedPolicy| specifies the exhaustion policy for the in-process
+  // shared memory; it only has an effect if |in_process| is true.
   // Can return null in the unlikely event that service has too many producers
   // connected.
   virtual std::unique_ptr<ProducerEndpoint> ConnectProducer(
@@ -277,7 +279,9 @@ class PERFETTO_EXPORT TracingService {
       bool in_process = false,
       ProducerSMBScrapingMode smb_scraping_mode =
           ProducerSMBScrapingMode::kDefault,
-      size_t shared_memory_page_size_hint_bytes = 0) = 0;
+      size_t shared_memory_page_size_hint_bytes = 0,
+      SharedMemory::BufferExhaustedPolicy =
+          SharedMemory::BufferExhaustedPolicy::kStall) = 0;
 
   // Connects a Consumer instance and obtains a ConsumerEndpoint, which is
   // essentially a 1:1 channel between one Consumer and the Service.

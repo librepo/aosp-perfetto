@@ -46,6 +46,7 @@ class TraceWriterImpl : public TraceWriter,
   }
 
   void ResetChunkForTesting() { cur_chunk_ = SharedMemoryABI::Chunk(); }
+  bool drop_packets_for_testing() const { return drop_packets_; }
 
  private:
   TraceWriterImpl(const TraceWriterImpl&) = delete;
@@ -94,6 +95,15 @@ class TraceWriterImpl : public TraceWriter,
   // a chunk can contain. When this is |true|, the next packet requires starting
   // a new chunk.
   bool reached_max_packets_per_chunk_ = false;
+
+  // If we fail to acquire a new chunk when the arbiter operates in
+  // SharedMemory::BufferExhaustedPolicy::kDrop mode, the trace writer enters a
+  // mode in which data is written to a local garbage chunk and dropped.
+  bool drop_packets_ = false;
+
+  // Whether the trace writer should try to acquire a new chunk from the SMB
+  // because it filled the garbage chunk at least once since the last attempt.
+  bool retry_stop_dropping_packets_ = false;
 
   // When a packet is fragmented across different chunks, the |size_field| of
   // the outstanding nested protobuf messages is redirected onto Patch entries

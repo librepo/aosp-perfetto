@@ -41,10 +41,11 @@ std::unique_ptr<SharedMemoryArbiter> SharedMemoryArbiter::CreateInstance(
     SharedMemory* shared_memory,
     size_t page_size,
     TracingService::ProducerEndpoint* producer_endpoint,
-    base::TaskRunner* task_runner) {
-  return std::unique_ptr<SharedMemoryArbiterImpl>(
-      new SharedMemoryArbiterImpl(shared_memory->start(), shared_memory->size(),
-                                  page_size, producer_endpoint, task_runner));
+    base::TaskRunner* task_runner,
+    SharedMemory::BufferExhaustedPolicy buffer_exhausted_policy) {
+  return std::unique_ptr<SharedMemoryArbiterImpl>(new SharedMemoryArbiterImpl(
+      shared_memory->start(), shared_memory->size(), page_size,
+      producer_endpoint, task_runner, buffer_exhausted_policy));
 }
 
 SharedMemoryArbiterImpl::SharedMemoryArbiterImpl(
@@ -52,9 +53,11 @@ SharedMemoryArbiterImpl::SharedMemoryArbiterImpl(
     size_t size,
     size_t page_size,
     TracingService::ProducerEndpoint* producer_endpoint,
-    base::TaskRunner* task_runner)
+    base::TaskRunner* task_runner,
+    SharedMemory::BufferExhaustedPolicy buffer_exhausted_policy)
     : task_runner_(task_runner),
       producer_endpoint_(producer_endpoint),
+      buffer_exhausted_policy_(buffer_exhausted_policy),
       shmem_abi_(reinterpret_cast<uint8_t*>(start), size, page_size),
       active_writer_ids_(kMaxWriterID),
       weak_ptr_factory_(this) {}
@@ -113,9 +116,14 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
       }
     }  // std::lock_guard<std::mutex>
 
+    if (buffer_exhausted_policy_ ==
+        SharedMemory::BufferExhaustedPolicy::kDrop) {
+      PERFETTO_DLOG("Shared memory buffer exhaused, returning invalid Chunk!");
+      return Chunk();
+    }
+
     // All chunks are taken (either kBeingWritten by us or kBeingRead by the
-    // Service). TODO: at this point we should return a bankrupcy chunk, not
-    // crash the process.
+    // Service).
     if (stall_count++ == kLogAfterNStalls) {
       PERFETTO_ELOG("Shared memory buffer overrun! Stalling");
     }

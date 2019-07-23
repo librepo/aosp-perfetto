@@ -744,12 +744,25 @@ TraceBuffer::ReadAheadResult TraceBuffer::ReadAhead(TracePacket* packet) {
 
     // If we miss the next chunk, stop looking in the current sequence and
     // try another sequence. This chunk might come in the near future.
-    // The second condition is the edge case of a buggy/malicious
-    // producer. The ChunkID is contiguous but its flags don't make sense.
-    if (it.chunk_id() != next_chunk_id ||
-        PERFETTO_UNLIKELY(
-            !((*it).flags & kFirstPacketContinuesFromPrevChunk))) {
+    if (it.chunk_id() != next_chunk_id) {
       return ReadAheadResult::kFailedMoveToNextSequence;
+    }
+
+    // The ChunkID is contiguous but the subsequent chunk's first fragment is
+    // not a continuation of the fragmented packet. This is either a buggy
+    // producer or the producer had to discard data because the SMB was full.
+    // Either way, skip the current packet and attempt to read from this chunk.
+    if (PERFETTO_UNLIKELY(
+            !((*it).flags & kFirstPacketContinuesFromPrevChunk))) {
+      // Advance to the chunk.
+      for (; read_iter_.cur != it.cur; read_iter_.MoveNext()) {
+        PERFETTO_DCHECK(read_iter_.is_valid());
+        TRACE_BUFFER_DLOG("    discard chunk %u", read_iter_.chunk_id());
+        if (PERFETTO_LIKELY((*read_iter_).num_fragments > 0))
+          ReadNextPacketInChunk(&*read_iter_, nullptr);
+      }
+      PERFETTO_DCHECK(read_iter_.cur == it.cur);
+      return ReadAheadResult::kFailedStayOnSameSequence;
     }
 
     // If the chunk is contiguous but has not been patched yet move to the next
