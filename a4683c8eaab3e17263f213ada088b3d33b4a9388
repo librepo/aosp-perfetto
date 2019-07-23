@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58cdbd65_4f7f1197",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-07-23T19:15:41Z",
+      "side": 1,
+      "message": "Hmm okay, I changed the description and will think about other ways to get useful data.",
+      "parentUuid": "fb65e180_504df6f0",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "a4683c8eaab3e17263f213ada088b3d33b4a9388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ee45324_3e6b16ed",
         "filename": "src/tracing/core/startup_trace_writer_registry.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2b1588ae_db5d845c",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-07-23T19:15:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ee45324_3e6b16ed",
+      "range": {
+        "startLine": 89,
+        "startChar": 21,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "a4683c8eaab3e17263f213ada088b3d33b4a9388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d664fe3a_01abb8d9",
         "filename": "src/tracing/core/startup_trace_writer_registry.cc",
         "patchSetId": 1
@@ -62,6 +110,24 @@
       "revId": "a4683c8eaab3e17263f213ada088b3d33b4a9388",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11596e51_4f821e44",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-07-23T19:15:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d664fe3a_01abb8d9",
+      "revId": "a4683c8eaab3e17263f213ada088b3d33b4a9388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
