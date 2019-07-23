@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a121dcb0_317f341f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-23T12:21:26Z",
+      "side": 1,
+      "message": "This is a little confusing, you\u0027re not adding macros\nand not really adding any logic. Maybe something like\nthis: \n\nAdd Perfetto protos for Chrome log messages\n\nThis will allow Chrome logs to be collected in traces\nsimilar to how Android logcat can currently be collected.\nThere will be a Chrome side change to make use of the proto.\n\nThe SourceLocation proto has been extracted into its own\t\nfile so that both task_execution.proto and log_message.proto\ncan depend on it.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "837cbdfa4bf4ecb8d749c461b2e597d5d23e283a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "416a45a8_a279251f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-23T12:21:26Z",
+      "side": 1,
+      "message": "sp: functions",
+      "range": {
+        "startLine": 14,
+        "startChar": 32,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "837cbdfa4bf4ecb8d749c461b2e597d5d23e283a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

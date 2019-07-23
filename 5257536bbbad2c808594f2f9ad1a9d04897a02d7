@@ -213,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "ec6537bf_b75070a4",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-23T12:21:26Z",
+      "side": 1,
+      "message": "Ah, sorry. Now I understand, I forgot we changed pbzero to work like that.",
+      "parentUuid": "ae57b9f5_31a48f97",
+      "revId": "5257536bbbad2c808594f2f9ad1a9d04897a02d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f8c3aa7_ccecdac0",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 4
