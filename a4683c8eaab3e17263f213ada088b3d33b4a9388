@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb65e180_504df6f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T09:29:42Z",
+      "side": 1,
+      "message": "Hm, this change makes it more likely that the data is committed in the order of trace writer creation. However, trace writer binding can fail (in case of a concurrent write to it), which means we\u0027d skip that one writer and post a task to retry that one later. If you want to be a little safer, you could add a \"break\" after a failed bind attempt (see comment below).\n\nBut even that won\u0027t guarantee the order fully, since we now commit the chunks to the SMB lazily in batches to avoid SMB exhaustion. That means, we can theoretically reorder different writer sequences later.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "a4683c8eaab3e17263f213ada088b3d33b4a9388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ee45324_3e6b16ed",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T09:29:42Z",
+      "side": 1,
+      "message": "!\u003d",
+      "range": {
+        "startLine": 89,
+        "startChar": 21,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "a4683c8eaab3e17263f213ada088b3d33b4a9388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d664fe3a_01abb8d9",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T09:29:42Z",
+      "side": 1,
+      "message": "you could add a break here if you want",
+      "revId": "a4683c8eaab3e17263f213ada088b3d33b4a9388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
