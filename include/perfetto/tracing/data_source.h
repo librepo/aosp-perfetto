@@ -88,6 +88,18 @@ class DataSource : public DataSourceBase {
       return trace_writer_->NewTracePacket();
     }
 
+    // Forces a commit of the thread-local tracing data written so far to the
+    // service. This is almost never required (tracing data is periofically
+    // committed as trace pages are filled up) and has a non-negligible
+    // performance hit (requires an IPC + refresh of the current thread-local
+    // chunk). The only case when this should be used is when handling OnStop()
+    // asynchronously, to ensure sure that the data is committed before the
+    // Stop timeout expires.
+    // The TracePacketHandle obtained by the last NewTracePacket() call must be
+    // finalized before calling Flush() (either implicitly by going out of scope
+    // or by explicitly calling Finalize()).
+    void Flush() { trace_writer_->Flush(); }
+
     // Returns a RAII handle to access the data source instance, guaranteeing
     // that it won't be deleted on another thread (because of trace stopping)
     // while accessing it from within the Trace() lambda.
