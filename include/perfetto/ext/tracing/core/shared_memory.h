@@ -40,6 +40,22 @@ class PERFETTO_EXPORT SharedMemory {
     virtual std::unique_ptr<SharedMemory> CreateSharedMemory(size_t) = 0;
   };
 
+  // Determines how the arbiter behaves when no free chunks are available.
+  enum class BufferExhaustedPolicy {
+    // SharedMemoryArbiterImpl::GetNewChunk() will stall if no free SMB chunk is
+    // available and wait for the tracing service to free one. Note that this
+    // requires that messages the arbiter sends to the tracing service (from any
+    // TraceWriter thread) will be received by it, even if all TraceWriter
+    // threads are stalled.
+    kStall,
+
+    // SharedMemoryArbiterImpl::GetNewChunk() will return an invalid chunk if no
+    // free SMB chunk is available. In this case, the TraceWriter will fall back
+    // to a garbage chunk and drop written data until acquiring a future chunk
+    // succeeds again.
+    kDrop
+  };
+
   // The transport layer is expected to tear down the resource associated to
   // this object region when destroyed.
   virtual ~SharedMemory();

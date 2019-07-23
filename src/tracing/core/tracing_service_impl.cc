@@ -143,13 +143,15 @@ TracingServiceImpl::~TracingServiceImpl() {
 }
 
 std::unique_ptr<TracingService::ProducerEndpoint>
-TracingServiceImpl::ConnectProducer(Producer* producer,
-                                    uid_t uid,
-                                    const std::string& producer_name,
-                                    size_t shared_memory_size_hint_bytes,
-                                    bool in_process,
-                                    ProducerSMBScrapingMode smb_scraping_mode,
-                                    size_t shared_memory_page_size_hint_bytes) {
+TracingServiceImpl::ConnectProducer(
+    Producer* producer,
+    uid_t uid,
+    const std::string& producer_name,
+    size_t shared_memory_size_hint_bytes,
+    bool in_process,
+    ProducerSMBScrapingMode smb_scraping_mode,
+    size_t shared_memory_page_size_hint_bytes,
+    SharedMemory::BufferExhaustedPolicy buffer_exhausted_policy) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
   if (lockdown_mode_ && uid != geteuid()) {
@@ -179,7 +181,7 @@ TracingServiceImpl::ConnectProducer(Producer* producer,
 
   std::unique_ptr<ProducerEndpointImpl> endpoint(new ProducerEndpointImpl(
       id, uid, this, task_runner_, producer, producer_name, in_process,
-      smb_scraping_enabled));
+      smb_scraping_enabled, buffer_exhausted_policy));
   auto it_and_inserted = producers_.emplace(id, endpoint.get());
   PERFETTO_DCHECK(it_and_inserted.second);
   endpoint->shmem_size_hint_bytes_ = shared_memory_size_hint_bytes;
@@ -2552,7 +2554,8 @@ TracingServiceImpl::ProducerEndpointImpl::ProducerEndpointImpl(
     Producer* producer,
     const std::string& producer_name,
     bool in_process,
-    bool smb_scraping_enabled)
+    bool smb_scraping_enabled,
+    SharedMemory::BufferExhaustedPolicy buffer_exhausted_policy)
     : id_(id),
       uid_(uid),
       service_(service),
@@ -2561,6 +2564,7 @@ TracingServiceImpl::ProducerEndpointImpl::ProducerEndpointImpl(
       name_(producer_name),
       in_process_(in_process),
       smb_scraping_enabled_(smb_scraping_enabled),
+      buffer_exhausted_policy_(buffer_exhausted_policy),
       weak_ptr_factory_(this) {}
 
 TracingServiceImpl::ProducerEndpointImpl::~ProducerEndpointImpl() {
@@ -2669,7 +2673,8 @@ void TracingServiceImpl::ProducerEndpointImpl::SetSharedMemory(
   if (in_process_) {
     inproc_shmem_arbiter_.reset(new SharedMemoryArbiterImpl(
         shared_memory_->start(), shared_memory_->size(),
-        shared_buffer_page_size_kb_ * 1024, this, task_runner_));
+        shared_buffer_page_size_kb_ * 1024, this, task_runner_,
+        buffer_exhausted_policy_));
   }
 }
 

@@ -23,6 +23,7 @@
 #include <utility>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/thread_annotations.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "src/tracing/core/shared_memory_arbiter_impl.h"
 
@@ -36,6 +37,7 @@ namespace perfetto {
 
 namespace {
 constexpr size_t kPacketHeaderSize = SharedMemoryABI::kPacketHeaderSize;
+uint8_t g_garbage_chunk[1024];
 }  // namespace
 
 TraceWriterImpl::TraceWriterImpl(SharedMemoryArbiterImpl* shmem_arbiter,
@@ -90,12 +92,15 @@ TraceWriterImpl::TracePacketHandle TraceWriterImpl::NewTracePacket() {
   static_assert(kPacketHeaderSize == kMessageLengthFieldSize,
                 "The packet header must match the Message header size");
 
+  bool was_garbage_mode = garbage_mode_;
+
   // It doesn't make sense to begin a packet that is going to fragment
   // immediately after (8 is just an arbitrary estimation on the minimum size of
   // a realistic packet).
   bool chunk_too_full =
       protobuf_stream_writer_.bytes_available() < kPacketHeaderSize + 8;
-  if (chunk_too_full || reached_max_packets_per_chunk_) {
+  if (chunk_too_full || reached_max_packets_per_chunk_ ||
+      garbage_mode_should_retry_) {
     protobuf_stream_writer_.Reset(GetNewBuffer());
   }
 
@@ -111,12 +116,24 @@ TraceWriterImpl::TracePacketHandle TraceWriterImpl::NewTracePacket() {
   uint8_t* header = protobuf_stream_writer_.ReserveBytes(kPacketHeaderSize);
   memset(header, 0, kPacketHeaderSize);
   cur_packet_->set_size_field(header);
-  uint16_t new_packet_count = cur_chunk_.IncrementPacketCount();
-  reached_max_packets_per_chunk_ =
-      new_packet_count == ChunkHeader::Packets::kMaxCount;
+
   TracePacketHandle handle(cur_packet_.get());
   cur_fragment_start_ = protobuf_stream_writer_.write_ptr();
   fragmenting_packet_ = true;
+
+  if (PERFETTO_LIKELY(!garbage_mode_)) {
+    uint16_t new_packet_count = cur_chunk_.IncrementPacketCount();
+    reached_max_packets_per_chunk_ =
+        new_packet_count == ChunkHeader::Packets::kMaxCount;
+
+    if (PERFETTO_UNLIKELY(was_garbage_mode)) {
+      // We've succeeded to get a new chunk from the SMB after we entered
+      // garbage chunk mode. Record a marker into the new packet to indicate the
+      // data loss.
+      cur_packet_->set_previous_packet_dropped(true);
+    }
+  }
+
   return handle;
 }
 
@@ -130,6 +147,17 @@ TraceWriterImpl::TracePacketHandle TraceWriterImpl::NewTracePacket() {
 // without creating any fragments.
 protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
   if (fragmenting_packet_) {
+    if (garbage_mode_) {
+      // We can't write the remaining data of the fragmenting packet to a new
+      // chunk, because we have already lost some of its data in the garbage
+      // chunk. Thus, we will wrap around in the garbage chunk, wait until the
+      // current packet was completed, and then attempt to get a new chunk from
+      // the SMB again.
+      garbage_mode_should_retry_ = true;
+      return protozero::ContiguousMemoryRange{
+          &g_garbage_chunk[0], &g_garbage_chunk[0] + sizeof(g_garbage_chunk)};
+    }
+
     uint8_t* const wptr = protobuf_stream_writer_.write_ptr();
     PERFETTO_DCHECK(wptr >= cur_fragment_start_);
     uint32_t partial_size = static_cast<uint32_t>(wptr - cur_fragment_start_);
@@ -188,6 +216,9 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
   }
 
   // Start a new chunk.
+  garbage_mode_ = false;
+  reached_max_packets_per_chunk_ = false;
+  garbage_mode_should_retry_ = false;
 
   ChunkHeader::Packets packets = {};
   if (fragmenting_packet_) {
@@ -200,11 +231,24 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
   // into the shared buffer with the proper barriers.
   ChunkHeader header = {};
   header.writer_id.store(id_, std::memory_order_relaxed);
-  header.chunk_id.store(next_chunk_id_++, std::memory_order_relaxed);
+  header.chunk_id.store(next_chunk_id_, std::memory_order_relaxed);
   header.packets.store(packets, std::memory_order_relaxed);
 
   cur_chunk_ = shmem_arbiter_->GetNewChunk(header);
-  reached_max_packets_per_chunk_ = false;
+  if (!cur_chunk_.is_valid()) {
+    // Shared memory buffer exhausted, switch into garbage chunk mode. We'll
+    // drop data until the garbage chunk was filled once and then retry.
+    garbage_mode_ = true;
+
+    PERFETTO_ANNOTATE_BENIGN_RACE_SIZED(&g_garbage_chunk,
+                                        sizeof(g_garbage_chunk),
+                                        "nobody reads the garbage chunk")
+    return protozero::ContiguousMemoryRange{
+        &g_garbage_chunk[0], &g_garbage_chunk[0] + sizeof(g_garbage_chunk)};
+  }
+
+  next_chunk_id_++;
+
   uint8_t* payload_begin = cur_chunk_.payload_begin();
   if (fragmenting_packet_) {
     cur_packet_->set_size_field(payload_begin);
