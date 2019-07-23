@@ -26,6 +26,7 @@
 #include "perfetto/base/export.h"
 #include "perfetto/ext/base/weak_ptr.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
+#include "perfetto/ext/tracing/core/shared_memory_arbiter.h"
 
 namespace perfetto {
 
@@ -50,7 +51,8 @@ class StartupTraceWriterRegistryHandle {
   void OnRegistryDestroyed();
 
   // Called by StartupTraceWriter::ReturnToRegistry.
-  void ReturnWriterToRegistry(std::unique_ptr<StartupTraceWriter> writer);
+  void ReturnWriterToRegistry(std::unique_ptr<StartupTraceWriter> writer,
+                              SharedMemoryArbiter::TaskAdaptor);
 
  private:
   StartupTraceWriterRegistryHandle(const StartupTraceWriterRegistryHandle&) =
@@ -82,7 +84,8 @@ class PERFETTO_EXPORT StartupTraceWriterRegistry {
   //
   // Note that the writers may not be bound synchronously if they are
   // concurrently being written to. The registry will retry on the passed
-  // TaskRunner until all writers were bound successfully.
+  // TaskRunner until all writers were bound successfully, wrapping retry tasks
+  // with the passed TaskAdaptor.
   //
   // Calls |on_bound_callback| asynchronously on the passed TaskRunner once all
   // writers were bound.
@@ -94,6 +97,7 @@ class PERFETTO_EXPORT StartupTraceWriterRegistry {
       SharedMemoryArbiterImpl*,
       BufferID target_buffer,
       base::TaskRunner*,
+      SharedMemoryArbiter::TaskAdaptor,
       std::function<void(StartupTraceWriterRegistry*)> on_bound_callback);
 
  private:
@@ -106,14 +110,15 @@ class PERFETTO_EXPORT StartupTraceWriterRegistry {
 
   // Try to bind the remaining unbound writers and post a continuation to
   // |task_runner_| if any writers could not be bound.
-  void TryBindWriters();
+  void TryBindWriters(SharedMemoryArbiter::TaskAdaptor);
 
   // Notifies the arbiter when we have bound all writers. May delete |this|.
-  void OnUnboundWritersRemovedLocked();
+  void OnUnboundWritersRemovedLocked(std::unique_lock<std::mutex>);
 
   // Return a StartupTraceWriter back to the registry, see
   // StartupTraceWriter::ReturnToRegistry.
-  void ReturnTraceWriter(std::unique_ptr<StartupTraceWriter>);
+  void ReturnTraceWriter(std::unique_ptr<StartupTraceWriter>,
+                         SharedMemoryArbiter::TaskAdaptor);
 
   std::shared_ptr<StartupTraceWriterRegistryHandle> handle_;
 

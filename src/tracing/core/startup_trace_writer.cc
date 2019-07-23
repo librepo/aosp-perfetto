@@ -154,7 +154,8 @@ class LocalBufferCommitter {
   }
 
   static void CommitRemainingDataInBatches(
-      std::unique_ptr<LocalBufferCommitter> committer) {
+      std::unique_ptr<LocalBufferCommitter> committer,
+      SharedMemoryArbiter::TaskAdaptor task_adaptor) {
     // Give up and destroy the committer if the arbiter went away.
     if (!committer->arbiter_)
       return;
@@ -167,11 +168,14 @@ class LocalBufferCommitter {
           new std::unique_ptr<LocalBufferCommitter>(std::move(committer)));
 
       (*committer_shared)
-          ->arbiter_->FlushPendingCommitDataRequests([committer_shared]() {
-            std::unique_ptr<LocalBufferCommitter> owned_committer(
-                committer_shared->release());
-            CommitRemainingDataInBatches(std::move(owned_committer));
-          });
+          ->arbiter_->FlushPendingCommitDataRequests(
+              std::bind(task_adaptor, [committer_shared, task_adaptor]() {
+                std::unique_ptr<LocalBufferCommitter> owned_committer(
+                    committer_shared->release());
+
+                CommitRemainingDataInBatches(std::move(owned_committer),
+                                             task_adaptor);
+              }));
       return;
     }
 
@@ -318,6 +322,7 @@ class LocalBufferCommitter {
   const WriterID writer_id_;
   const BufferID target_buffer_;
   const size_t chunks_per_batch_;
+  SharedMemoryArbiter::TaskAdaptor task_adaptor_;
   ChunkID next_chunk_id_ = kFirstChunkId;
   size_t packet_idx_ = 0;
   uint32_t remaining_packet_size_ = 0;
@@ -348,17 +353,20 @@ StartupTraceWriter::~StartupTraceWriter() {
 
 // static
 void StartupTraceWriter::ReturnToRegistry(
-    std::unique_ptr<StartupTraceWriter> writer) {
+    std::unique_ptr<StartupTraceWriter> writer,
+    SharedMemoryArbiter::TaskAdaptor task_adaptor) {
   auto registry_handle = std::move(writer->registry_handle_);
   if (registry_handle) {
     // May destroy |writer|.
-    registry_handle->ReturnWriterToRegistry(std::move(writer));
+    registry_handle->ReturnWriterToRegistry(std::move(writer), task_adaptor);
   }
 }
 
-bool StartupTraceWriter::BindToArbiter(SharedMemoryArbiterImpl* arbiter,
-                                       BufferID target_buffer,
-                                       size_t chunks_per_batch) {
+bool StartupTraceWriter::BindToArbiter(
+    SharedMemoryArbiterImpl* arbiter,
+    BufferID target_buffer,
+    size_t chunks_per_batch,
+    SharedMemoryArbiter::TaskAdaptor task_adaptor) {
   // LocalBufferCommitter requires a WeakPtr to the arbiter, and thus needs to
   // execute on the arbiter's task runner.
   PERFETTO_DCHECK(arbiter->task_runner()->RunsTasksOnCurrentThread());
@@ -387,8 +395,9 @@ bool StartupTraceWriter::BindToArbiter(SharedMemoryArbiterImpl* arbiter,
     }
 
     trace_writer_ = std::move(trace_writer);
-    ChunkID next_chunk_id = CommitLocalBufferChunks(
-        arbiter, trace_writer_->writer_id(), target_buffer, chunks_per_batch);
+    ChunkID next_chunk_id =
+        CommitLocalBufferChunks(arbiter, trace_writer_->writer_id(),
+                                target_buffer, chunks_per_batch, task_adaptor);
 
     // The real TraceWriter should start writing at the subsequent chunk ID.
     bool success = trace_writer_->SetFirstChunkId(next_chunk_id);
@@ -519,7 +528,8 @@ ChunkID StartupTraceWriter::CommitLocalBufferChunks(
     SharedMemoryArbiterImpl* arbiter,
     WriterID writer_id,
     BufferID target_buffer,
-    size_t chunks_per_batch) {
+    size_t chunks_per_batch,
+    SharedMemoryArbiter::TaskAdaptor task_adaptor) {
   if (packet_sizes_->empty() || !writer_id) {
     memory_buffer_.reset();
     packet_sizes_.reset();
@@ -550,7 +560,8 @@ ChunkID StartupTraceWriter::CommitLocalBufferChunks(
   // continue writing the chunks asynchronously. We need to ensure that we write
   // at least one chunk now, otherwise the service might receive and erroneously
   // start reading from a future chunk committed by the underlying trace writer.
-  LocalBufferCommitter::CommitRemainingDataInBatches(std::move(committer));
+  LocalBufferCommitter::CommitRemainingDataInBatches(std::move(committer),
+                                                     task_adaptor);
 
   return next_chunk_id;
 }

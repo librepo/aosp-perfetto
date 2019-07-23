@@ -320,16 +320,17 @@ std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriter(
 
 void SharedMemoryArbiterImpl::BindStartupTraceWriterRegistry(
     std::unique_ptr<StartupTraceWriterRegistry> registry,
-    BufferID target_buffer) {
+    BufferID target_buffer,
+    TaskAdaptor task_adaptor) {
   if (!task_runner_->RunsTasksOnCurrentThread()) {
     auto weak_this = weak_ptr_factory_.GetWeakPtr();
     auto* raw_reg = registry.release();
-    task_runner_->PostTask([weak_this, raw_reg, target_buffer]() {
+    task_runner_->PostTask([weak_this, raw_reg, target_buffer, task_adaptor]() {
       std::unique_ptr<StartupTraceWriterRegistry> owned_reg(raw_reg);
       if (!weak_this)
         return;
       weak_this->BindStartupTraceWriterRegistry(std::move(owned_reg),
-                                                target_buffer);
+                                                target_buffer, task_adaptor);
     });
     return;
   }
@@ -357,7 +358,8 @@ void SharedMemoryArbiterImpl::BindStartupTraceWriterRegistry(
     PERFETTO_DCHECK(registry_to_delete);
     registry_to_delete.reset();
   };
-  registry->BindToArbiter(this, target_buffer, task_runner_, on_bound_callback);
+  registry->BindToArbiter(this, target_buffer, task_runner_, task_adaptor,
+                          on_bound_callback);
   std::lock_guard<std::mutex> scoped_lock(lock_);
   startup_trace_writer_registries_.push_back(std::move(registry));
 }
