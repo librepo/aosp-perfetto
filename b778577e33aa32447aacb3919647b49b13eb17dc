@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "0bc39d3e_f7dc5ba7",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T11:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ec05cbf_535108de",
+      "range": {
+        "startLine": 126,
+        "startChar": 17,
+        "endLine": 127,
+        "endChar": 24
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "814c5936_df45b130",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 11
@@ -105,6 +129,30 @@
       "writtenOn": "2019-07-22T23:28:24Z",
       "side": 1,
       "message": "[EDIT after reading some more code, it might make the rest of the comments below in this file less relevant]\n\nCould we avoid introducing this extra layer of complexity here?\nIf we get into this state it means that the |size| field of the last packet being fragmented is 0000 and is pending a patch (kChunkNeedsPatching).\nYou can\u0027t get around the need of patching because at the moment when the first fragment (the one in the last valid chunk) is written you don\u0027t know yet that the next GetNewChunk call will fail)\n\nIn this case, I think we could solve this by patching the fragment to make it 0 sized (Q: does the trace buffer deal with it?) and continue the new chunk with a 0 sized continuation (so we stitch a 0 last fragment with a 0 first fragment). Maybe the continuation might be non-0 and carry the \"lost data\" flag.\n\nIf you do what you are doing here, aren\u0027t you still in the situation where the chunk is still marked as kChunkNeedsPatching? Who (and how) patches the first valid fragment of a packet that then continues in the garbage memory?\n\nI might need to sleep a bit on this,  but I feel I\u0027d like more the option of handling this completely within TraceWriterImpl vs adding more things to worry about in TraceBuffer (and overall having this logic handled in 2 places). TraceBugger Feels already too complicated and hard to reason about.",
+      "range": {
+        "startLine": 755,
+        "startChar": 0,
+        "endLine": 756,
+        "endChar": 67
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cebdf022_59f766f5",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T11:14:11Z",
+      "side": 1,
+      "message": "Yup, I remember that we discussed maybe handling this on the TraceWriter side. Sadly, this doesn\u0027t work, because the continued packet may have been started even earlier (multi-chunk spanning packet started in an even older chunk), and we can\u0027t patch the fragment sizes specified in those earlier chunks. Handling it on TraceWriter side only thus isn\u0027t really an option. See my message here: https://android-review.googlesource.com/c/platform/external/perfetto/+/1009101/11#message-17860de63b923810b9e1b474f5f6682f638d2349\n\nRegarding \"chunk is still marked as kChunkNeedsPatching\": Correct. That\u0027s why TraceWriter still sends the patches for these chunks. The packet that continues in garbage memory already has pointers into the older chunks set (patch_list_ in TraceWriterImpl). The packet is finished as usual, and these patches applied and forwarded to the service, so that the chunks eventually move out of kChunkNeedsPatching.",
+      "parentUuid": "814c5936_df45b130",
       "range": {
         "startLine": 755,
         "startChar": 0,
@@ -140,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "5f2f7dbe_a8fec170",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T11:14:11Z",
+      "side": 1,
+      "message": "OK, removed.",
+      "parentUuid": "263776e7_6db20d16",
+      "range": {
+        "startLine": 757,
+        "startChar": 0,
+        "endLine": 757,
+        "endChar": 61
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33a770fc_43464ad6",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 11
@@ -160,6 +232,30 @@
       "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8db5ff1a_8322531f",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T11:14:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "33a770fc_43464ad6",
+      "range": {
+        "startLine": 762,
+        "startChar": 8,
+        "endLine": 762,
+        "endChar": 73
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +282,30 @@
     },
     {
       "key": {
+        "uuid": "c03e44d6_3509acf6",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T11:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c866a3dd_69f1ff59",
+      "range": {
+        "startLine": 766,
+        "startChar": 46,
+        "endLine": 766,
+        "endChar": 52
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e653c74d_3e73fe78",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 11
@@ -209,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "97fcbc22_8781ff95",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T11:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e653c74d_3e73fe78",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 41
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f50453f1_252b4cc1",
         "filename": "src/tracing/core/trace_writer_impl.h",
         "patchSetId": 11
@@ -229,6 +373,30 @@
       "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed4ebc5_b720f5b3",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-23T11:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f50453f1_252b4cc1",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 20
+      },
+      "revId": "b778577e33aa32447aacb3919647b49b13eb17dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
