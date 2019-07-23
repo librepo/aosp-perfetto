@@ -68,6 +68,30 @@
       "revId": "9d92f4d981282137df0f128742929a803b1c9dcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51be6007_ab94bd31",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-23T12:18:55Z",
+      "side": 1,
+      "message": "Afaiu, the ConsumerEndpointImpl::ReadBuffers is the primary fix, we never even run this method since it short-circuits the \"no tracing sessions\" case. Your proposed version would also never run the OnTraceData as the first \"if\" would fire.",
+      "parentUuid": "39dc8448_1443bc6f",
+      "range": {
+        "startLine": 1390,
+        "startChar": 0,
+        "endLine": 1390,
+        "endChar": 67
+      },
+      "revId": "9d92f4d981282137df0f128742929a803b1c9dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
