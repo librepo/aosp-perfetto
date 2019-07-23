@@ -2603,7 +2603,7 @@ message MmVmscanKswapdSleepFtraceEvent {
 // emitted proactively in advance of referring to them in later packets.
 //
 // Next reserved id: 8 (up to 15).
-// Next id: 20.
+// Next id: 22.
 message InternedData {
   // Each field's message type needs to specify an |iid| field, which is the ID
   // of the entry in the field's interning index. Each field constructs its own
@@ -2625,6 +2625,11 @@ message InternedData {
   repeated InternedString mapping_paths = 17;
   // Names of functions used in frames below.
   repeated InternedString function_names = 5;
+
+  // Type names used in managed heap graphs.
+  repeated InternedString type_names = 20;
+  // Field names for references in managed heap graphs.
+  repeated InternedString field_names = 21;
 
   // Executable files mapped into processes.
   repeated Mapping mappings = 19;
