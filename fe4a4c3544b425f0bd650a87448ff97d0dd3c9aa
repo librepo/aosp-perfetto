@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "3326d17d_8f9988e1",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-23T16:57:30Z",
+      "side": 1,
+      "message": "What I am saying is that: someone destroyed the HeapprofdProducer, and as it is destroyed, it should not longer have control to kill the process.\n\nThat is not exclusive with it having control to kill the process while it is alive. This is particularly true for tests.\n\nApart from that: I do not think cleaning up the TerminateProcess stuff should be part of this CL.",
+      "parentUuid": "9c3f914d_87200fe6",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 17
+      },
+      "revId": "fe4a4c3544b425f0bd650a87448ff97d0dd3c9aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aae17bc_93c971bc",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 17

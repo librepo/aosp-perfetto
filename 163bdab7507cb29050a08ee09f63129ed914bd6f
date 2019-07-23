@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b2e1a1eb_f3db8e19",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-23T16:57:30Z",
+      "side": 1,
+      "message": "Good point, we don\u0027t need the PostTask there. My mistake.",
+      "parentUuid": "480e7fe0_fa073c75",
+      "range": {
+        "startLine": 484,
+        "startChar": 20,
+        "endLine": 484,
+        "endChar": 28
+      },
+      "revId": "163bdab7507cb29050a08ee09f63129ed914bd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17fb50ee_3e4673e1",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 18
@@ -45,6 +69,30 @@
       "revId": "163bdab7507cb29050a08ee09f63129ed914bd6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8eb262f_37cd55c1",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-23T16:57:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "17fb50ee_3e4673e1",
+      "range": {
+        "startLine": 595,
+        "startChar": 31,
+        "endLine": 595,
+        "endChar": 73
+      },
+      "revId": "163bdab7507cb29050a08ee09f63129ed914bd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "570bc32c_d27e53ec",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-23T16:57:30Z",
+      "side": 1,
+      "message": "Good catch, sorry I had missed that. Moved t he rejected pids logic to StopDataSource, so it gets called once at the end (which makes more sense anyway).\n\nWhat will change is that now we\u0027ll have more ProfilePackets, but as we now have global InternedData, that is not a huge deal. Before, that would significantly inflate the size of the profile.",
+      "parentUuid": "0ab9b160_035f6466",
+      "range": {
+        "startLine": 970,
+        "startChar": 2,
+        "endLine": 970,
+        "endChar": 19
+      },
+      "revId": "163bdab7507cb29050a08ee09f63129ed914bd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d9be5e1_ed2c91ea",
         "filename": "src/profiling/memory/heapprofd_producer.h",
         "patchSetId": 18
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1a814ed3_5814edb8",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-23T16:57:30Z",
+      "side": 1,
+      "message": "Changed so we only need two of those.",
+      "parentUuid": "7d9be5e1_ed2c91ea",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 0
+      },
+      "revId": "163bdab7507cb29050a08ee09f63129ed914bd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87f9d838_0a09387f",
         "filename": "src/profiling/memory/unwinding.cc",
         "patchSetId": 18
@@ -114,6 +210,30 @@
       "revId": "163bdab7507cb29050a08ee09f63129ed914bd6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb19b7c_2ec00d05",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-23T16:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f9d838_0a09387f",
+      "range": {
+        "startLine": 392,
+        "startChar": 14,
+        "endLine": 392,
+        "endChar": 16
+      },
+      "revId": "163bdab7507cb29050a08ee09f63129ed914bd6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
