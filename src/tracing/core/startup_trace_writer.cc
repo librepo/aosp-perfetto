@@ -55,7 +55,9 @@ SharedMemoryABI::Chunk NewChunk(SharedMemoryArbiterImpl* arbiter,
   header.chunk_id.store(chunk_id, std::memory_order_relaxed);
   header.packets.store(packets, std::memory_order_relaxed);
 
-  return arbiter->GetNewChunk(header);
+  // TODO(eseckler): Plumb the BufferExhaustedPolicy through StartupTraceWriter.
+  return arbiter->GetNewChunk(
+      header, SharedMemoryArbiter::BufferExhaustedPolicy::kStall);
 }
 
 class LocalBufferReader {
