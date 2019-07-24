@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53d54f7c_27f6ffd7",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "can you add a TODO: switch to kDrop by default and change the Android code to explicitly request kStall instead.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 56
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd1a782_340e7fa6",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "can we avoid having a default value here (it\u0027s too easy to forget about having to change both places and change only one). After all it seems this is only called from 3 places in total (the two TraceWriters and the test)",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b679b886_dfd36b21",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "ditto, can we have the default only in one place?\nIf that\u0027s not possible can we at least define BufferExhaustedPolicy::kDefaultPolicy ?",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 59
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec380cbb_732f9eaa",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "maybe also return one of the chunks above and check that you can acquire a valid one after",
+      "range": {
+        "startLine": 190,
+        "startChar": 41,
+        "endLine": 192,
+        "endChar": 0
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53cb607d_ed970dc6",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "I\u0027d add here:\n\"Instead, if drop_packets\u003dtrue and fragmenting_packet_\u003dfalse we try to acquire a valid chunk because the SMB exhaustion might be resolved.",
+      "range": {
+        "startLine": 160,
+        "startChar": 20,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54cca7df_623d148f",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "+ \"before starting fragments\"",
+      "range": {
+        "startLine": 167,
+        "startChar": 54,
+        "endLine": 167,
+        "endChar": 55
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb61a49_73c2d8df",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "s/was/has been/?",
+      "range": {
+        "startLine": 186,
+        "startChar": 41,
+        "endLine": 186,
+        "endChar": 44
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf02216e_410384f8",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "I\u0027d make this comment a bit stronger. I?d say something like:\n\nThe previous fragment might be pointing to a valid cur_chunk_ and have non-finalized nested messages that are holding onto that which will continue on next garbage chunk. As we are about to return the completed chunk we need to invalidate the size fields of those nested messages. Normally we move them in the patch_list (See below) but in this case doesn\u0027t make sense to send patches for a fragment that will be discarded for sure.",
+      "range": {
+        "startLine": 196,
+        "startChar": 77,
+        "endLine": 198,
+        "endChar": 64
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bb1193c_43fe527a",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "I\u0027mho is a bit more readable is this is adjacent to WriteRedundantVarInt(kPacketSizeDropPacket, cur_packet_-\u003esize_field());, I\u0027d move this up and just do:\n\nWriteRedundantVarInt(kPacketSizeDropPacket, cur_packet_-\u003esize_field());\ncur_packet_-\u003eset_size_field(nullptr);  // Prevent further updates.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 43
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db5f2f1d_b7f39ca8",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "// Reset to an invalid chunk.",
+      "range": {
+        "startLine": 223,
+        "startChar": 41,
+        "endLine": 223,
+        "endChar": 42
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf4ffbb0_0c537f20",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "}  // if (!new_chunk.is_valid())",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 3
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa814c7_97a0c474",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "just for documentation purposes / ease of code read, can you add a \nPERFETTO_DCHECK(cur_chunk.is_valid()); \nhere? So it\u0027s clear that from this point onwards the new chunk is valid",
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c3ba256_2f260724",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T10:19:29Z",
+      "side": 1,
+      "message": "can we have this constant in shared_memory_abi.h right below the kPacketHeaderSize definition? So it becomes evident that\u0027s part of the ABI if anybody tries to change it.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
