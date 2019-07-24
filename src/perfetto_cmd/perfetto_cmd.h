@@ -80,6 +80,10 @@ class PerfettoCmd : public Consumer {
   void SaveOutputToDropboxOrCrash();
   void SaveOutputToIncidentTraceOrCrash();
 
+  void ArmOnTraceDataTimeout();
+  void ResetOnTraceDataTimeout();
+  void OnTraceDataTimeout(uint32_t generation);
+
   PlatformTaskRunner task_runner_;
   std::unique_ptr<perfetto::TracingService::ConsumerEndpoint>
       consumer_endpoint_;
@@ -99,6 +103,10 @@ class PerfettoCmd : public Consumer {
   bool redetach_once_attached_ = false;
   bool query_service_ = false;
   bool query_service_output_raw_ = false;
+
+  // How long we expect to trace for or 0 if the trace is indefinite.
+  uint32_t expected_duration_ms_ = 0;
+  uint32_t trace_data_timeout_generation_ = 0;
 };
 
 }  // namespace perfetto
