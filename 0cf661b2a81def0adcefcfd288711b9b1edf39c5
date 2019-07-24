@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "605f9774_37dabc65",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-24T14:21:34Z",
+      "side": 0,
+      "message": "Don\u0027t we still need this? Otherwise TracingSession::StartBlocking() might return too soon before DS::OnStart() has been called. It\u0027s possible the current tests don\u0027t catch this if there\u0027s some lock somewhere in the sequence that hides this race as a side effect.",
+      "range": {
+        "startLine": 594,
+        "startChar": 21,
+        "endLine": 594,
+        "endChar": 45
+      },
+      "revId": "0cf661b2a81def0adcefcfd288711b9b1edf39c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9c7a8a8_053581d9",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-24T14:21:34Z",
+      "side": 1,
+      "message": "typo: trace",
+      "range": {
+        "startLine": 49,
+        "startChar": 46,
+        "endLine": 49,
+        "endChar": 52
+      },
+      "revId": "267b332e48f9937cd3d01b02398664225360ec9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86703539_2f176312",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-24T14:21:34Z",
+      "side": 1,
+      "message": "Slightly offtopic, but IIRC I tried to log a trace event in OnStart and it wasn\u0027t recorded. Is this actually a hard guarantee?",
+      "range": {
+        "startLine": 54,
+        "startChar": 43,
+        "endLine": 54,
+        "endChar": 50
+      },
+      "revId": "267b332e48f9937cd3d01b02398664225360ec9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d48611f5_630a173a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-24T14:21:34Z",
+      "side": 1,
+      "message": "typo: client",
+      "range": {
+        "startLine": 552,
+        "startChar": 7,
+        "endLine": 552,
+        "endChar": 12
+      },
+      "revId": "267b332e48f9937cd3d01b02398664225360ec9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
