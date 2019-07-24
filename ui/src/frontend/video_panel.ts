@@ -17,6 +17,7 @@ import * as m from 'mithril';
 import {globals} from './globals';
 import {Actions} from '../common/actions';
 import {randomColor} from './colorizer';
+import {QueryResponse} from '../common/queries';
 
 export class VideoPanel implements m.ClassComponent {
   view() {
@@ -66,7 +67,28 @@ export class VideoPanel implements m.ClassComponent {
       (m('h1', { class: 'video-panel-setting' },
         globals.state.scrubbingEnabled ?
         tSetting.concat("Enabled") : tSetting.concat("Disabled"))),
-      (m('hr', { color: '#fff' })));
+      (m('hr', { color: '#fff' })),
+      (m('input[type=number]', {
+        onchange: (e: Event) => {
+          const elem = e.target as HTMLInputElement;
+          globals.dispatch(Actions.executeQuery({
+            engineId: '0', queryId: 'command',
+            query: "select ts from process left join sched where \
+                    name = 'screenrecord' limit 1"}));
+          const resp = globals.queryResults.get('command') as QueryResponse;
+          const traceTs = parseInt(resp.rows[0]['ts'].toString());
+          globals.queryResults.delete('command');
+          globals.rafScheduler.scheduleFullRedraw();
+          globals.dispatch(Actions.deleteQuery({queryId: 'command'}));
+          globals.dispatch(Actions.setTraceTs({ts: traceTs}));
+          const vidTs = parseInt(elem.value);
+          const ts = (globals.state.traceTs - vidTs) / 1e9;
+          // globals.dispatch(Actions.setOffset({ts}));
+          console.log(ts);
+          // console.log(vidTs);
+          // console.log(parseInt(resp.rows[0]['ts'].toString()));
+        }
+      })));
     vidSections.push(vidMessages);
     return m('.video-panel', vidSections);
   }

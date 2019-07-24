@@ -164,6 +164,7 @@ export interface State {
   flagPauseEnabled: boolean;
   videoNoteIds: Array<string>;
   videoMessage: string;
+  traceTs: number;
   offset: number;
 }
 
@@ -314,6 +315,7 @@ export function createEmptyState(): State {
     flagPauseEnabled: false,
     videoNoteIds: [],
     videoMessage: '',
-    offset: 0.0955,
+    traceTs: 0,
+    offset: 0,
   };
 }

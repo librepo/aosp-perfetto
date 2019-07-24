@@ -83,6 +83,14 @@ export const StateActions = {
     state.videoEnabled = true;
   },
 
+  setTraceTs(state: StateDraft, args: {ts: number}): void {
+    state.traceTs = args.ts;
+  },
+
+  setOffset(state: StateDraft, args: {ts: number}): void {
+    state.offset = args.ts;
+  },
+
   convertTraceToJson(_: StateDraft, args: {file: File, truncate: boolean}):
       void {
         ConvertTrace(args.file, args.truncate);
