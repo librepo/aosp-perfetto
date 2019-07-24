@@ -190,6 +190,7 @@ class AmalgamatedProject(object):
         self.desc = desc
         self.source_deps = source_deps
         self.header = []
+        self.header_defines = []
         self.source = []
         # Note that we don't support multi-arg flags.
         self.cflags = set(default_cflags)
@@ -408,6 +409,13 @@ class AmalgamatedProject(object):
 
         Call save() to persist the result.
         """
+        self.header_defines.append('// %s: predefined macros' % tool_name)
+        def add_define(name):
+            self.header_defines.append('#if !defined(%s)' % name)
+            self.header_defines.append('#define %s' % name)
+            self.header_defines.append('#endif')
+        for name in self.defines:
+            add_define(name)
 
         source_files = []
         for node in self._dependency_tree.iterate_depth_first():
@@ -433,7 +441,8 @@ class AmalgamatedProject(object):
         header_file = self._get_nice_path(output_prefix, '%s.h')
         source_file = self._get_nice_path(output_prefix, '%s.cc')
         with open(header_file, 'w') as f:
-            f.write('\n'.join([preamble] + self.header + ['\n']))
+            f.write('\n'.join([preamble] + self.header_defines +
+                              self.header + ['\n']))
         with open(source_file, 'w') as f:
             include_stmt = '#include "%s"' % os.path.basename(header_file)
             f.write('\n'.join([preamble, include_stmt] + self.source + ['\n']))
@@ -445,13 +454,12 @@ Build settings:
  - cflags:    %s
  - ldflags:   %s
  - libs:      %s
- - defines:   %s
 
 Example build command:
 
 %s
 """ % (header_file, source_file, ' '.join(self.cflags), ' '.join(self.ldflags),
-       ' '.join(self.libs), ' '.join(self.defines), ' '.join(build_cmd))
+       ' '.join(self.libs), ' '.join(build_cmd))
 
     def get_build_command(self, output_prefix):
         """Returns an example command line for building the output source."""
@@ -461,8 +469,6 @@ Example build command:
             sorted(self.cflags) + sorted(self.ldflags)
         for lib in sorted(self.libs):
             build_cmd.append('-l%s' % lib)
-        for define in sorted(self.defines):
-            build_cmd.append('-D%s' % define)
         return build_cmd
 
 
