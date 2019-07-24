@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff499be6_60be8982",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T16:16:28Z",
+      "side": 1,
+      "message": "Alternatively: We use this to fork new processes before starting any additional threads in the parent process (otherwise you would risk deadlocks), but pause the forked processes until remaining setup (incl. any necessary threads) in the parent process is complete.",
+      "range": {
+        "startLine": 76,
+        "startChar": 22,
+        "endLine": 77,
+        "endChar": 77
+      },
+      "revId": "9885b71f7559475828f379ae51114290702ddbac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "387261aa_94748c43",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T16:16:28Z",
+      "side": 1,
+      "message": "typo: when",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "9885b71f7559475828f379ae51114290702ddbac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d438b583_8e4170e1",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T16:16:28Z",
+      "side": 1,
+      "message": "period?",
+      "range": {
+        "startLine": 82,
+        "startChar": 62,
+        "endLine": 82,
+        "endChar": 1
+      },
+      "revId": "9885b71f7559475828f379ae51114290702ddbac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f16ecd_22d6c1ee",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T16:16:28Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 89,
+        "startChar": 11,
+        "endLine": 89,
+        "endChar": 15
+      },
+      "revId": "9885b71f7559475828f379ae51114290702ddbac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e841b5_538fce6b",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T16:16:28Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 90,
+        "startChar": 62,
+        "endLine": 90,
+        "endChar": 63
+      },
+      "revId": "9885b71f7559475828f379ae51114290702ddbac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff85fe6c_13491692",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T16:16:28Z",
+      "side": 1,
+      "message": "forked process?",
+      "range": {
+        "startLine": 96,
+        "startChar": 16,
+        "endLine": 96,
+        "endChar": 61
+      },
+      "revId": "9885b71f7559475828f379ae51114290702ddbac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c48b966_04218931",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T16:16:28Z",
+      "side": 1,
+      "message": "can we set a variable here and DCHECK in Exec::Create() that it hasn\u0027t yet been set? Just to have one more layer of protection :)",
+      "range": {
+        "startLine": 299,
+        "startChar": 7,
+        "endLine": 299,
+        "endChar": 48
+      },
+      "revId": "9885b71f7559475828f379ae51114290702ddbac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa73ff36_d620871b",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T16:16:28Z",
+      "side": 1,
+      "message": "nit: period (same for comments below)",
+      "range": {
+        "startLine": 816,
+        "startChar": 44,
+        "endLine": 816,
+        "endChar": 45
+      },
+      "revId": "9885b71f7559475828f379ae51114290702ddbac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
