@@ -56,7 +56,11 @@ class PERFETTO_EXPORT SharedMemoryArbiter {
     // free SMB chunk is available. In this case, the TraceWriter will fall back
     // to a garbage chunk and drop written data until acquiring a future chunk
     // succeeds again.
-    kDrop
+    kDrop,
+
+    // TODO(eseckler): Switch to kDrop by default and change the Android code to
+    // explicitly request kStall instead.
+    kDefault = kStall
   };
 
   virtual ~SharedMemoryArbiter();
@@ -65,12 +69,10 @@ class PERFETTO_EXPORT SharedMemoryArbiter {
   // written in each chunk header owned by a given TraceWriter and is used by
   // the Service to reconstruct TracePackets written by the same TraceWriter.
   // Returns null impl of TraceWriter if all WriterID slots are exhausted.
-  // TODO(eseckler): Switch to kDrop by default and change the Android code to
-  // explicitly request kStall instead.
   virtual std::unique_ptr<TraceWriter> CreateTraceWriter(
       BufferID target_buffer,
       BufferExhaustedPolicy buffer_exhausted_policy =
-          BufferExhaustedPolicy::kStall) = 0;
+          BufferExhaustedPolicy::kDefault) = 0;
 
   // Binds the provided unbound StartupTraceWriterRegistry to the arbiter's SMB.
   // Normally this happens when the perfetto service has been initialized and we
