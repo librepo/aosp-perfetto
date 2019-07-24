@@ -237,5 +237,25 @@ TEST(ProtoDecoderTest, FindField) {
   EXPECT_FALSE(field2);
 }
 
+TEST(ProtoDecoderTest, MoveTypedDecoder) {
+  HeapBuffered<Message> message;
+  message->AppendString(1, "test");
+  std::vector<uint8_t> proto = message.SerializeAsArray();
+
+  // Construct a decoder that uses on-stack storage (i.e., the fields are stored
+  // within the object itself).
+  using Decoder = TypedProtoDecoder<32, false>;
+  Decoder decoder(proto.data(), proto.size());
+  auto field_ptr = &decoder.at<0>();
+
+  // Move the decoder into another object.
+  Decoder decoder2(std::move(decoder));
+  auto field_ptr2 = &decoder2.at<0>();
+
+  // The fields should no longer be stored at the same address, since the
+  // original object is no longer valid.
+  EXPECT_NE(field_ptr, field_ptr2);
+}
+
 }  // namespace
 }  // namespace protozero
