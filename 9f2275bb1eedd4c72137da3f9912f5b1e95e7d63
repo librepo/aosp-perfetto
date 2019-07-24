@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4bbd5677_337a0fac",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T22:48:32Z",
+      "side": 1,
+      "message": "ahhhh fair enough",
+      "parentUuid": "4c7c82b9_04cab615",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 30
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f1ac6ab_48faad6c",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I like the idea of dup()\u0027ing this so the user can keep a reference to the file. That\u0027s what the test needs to do too. Done.\n\nAFAICT the fd will get closed regardless of the backend since we std::move() it into the tracing service -- but maybe I missed something?",
       "parentUuid": "2f1ac6ab_48faad6c",
+      "range": {
+        "startLine": 280,
+        "startChar": 57,
+        "endLine": 280,
+        "endChar": 77
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfd4e343_5229b057",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T22:48:32Z",
+      "side": 1,
+      "message": "\u003e AFAICT the fd will get closed regardless of the backend since we std::move() it into the tracing service -- but maybe I missed something?\n\nWell the thing is that if you std::move a ScopedFile but that stays within the same process (in-process service case) the FD number is still valid, so the FD is effectively open.\nstd::move(ScopedFile) doesn\u0027t close the FD as long as something keeps holding onto the ScopedFile (which the service would do, for the all duration of the trace)\nSo in the in-process mode you can still refer to that FD number and everything. Instead in the out-of-process case the FD will be closed and removed from the FD list of the consumer process as soon as the sendmsg is reached (which happens way earlier when starting the trace).",
+      "parentUuid": "42e6da67_67cd7691",
       "range": {
         "startLine": 280,
         "startChar": 57,

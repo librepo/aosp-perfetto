@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37365f2f_2fbcd19d",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T22:48:32Z",
+      "side": 1,
+      "message": "since you are here, if you make any other edit to this CL, mind removing this todo (if this is the only comment ignore, not worth another trehuggeer run)? It\u0027s effectively done (non-ext \u003d\u003d public) I forgot to remove it in the last pass",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 60
+      },
+      "revId": "eb901fe242bd22582ce8fb5effbeeb34ae61c449",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
