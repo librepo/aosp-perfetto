@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09d16062_21eb23d4",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T13:06:12Z",
+      "side": 1,
+      "message": "nit: move within the else branch, as it\u0027s used only there",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 44
+      },
+      "revId": "fe9f360a7a074ada29ccb124aa06ac63ca27ff96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c3ea6c8_f03e0abf",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T13:06:12Z",
+      "side": 1,
+      "message": "? What I\u0027d do here is:\n\nbool all_done \u003d ReadAllCpuBuffers( kMaxPagesPerCpuPerReadTick);\nif (!all_done) {\n  PostTask(Flush, flush_id);\n  return;\n}\n\nfor(...) OnFtraceFlushComplete",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 61
+      },
+      "revId": "fe9f360a7a074ada29ccb124aa06ac63ca27ff96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be20963_f4613ddc",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T13:06:12Z",
+      "side": 1,
+      "message": "ReadAllCpuBuffers takes a max in pages, you are passing KB here\nI think for now you want kMaxPagesPerCpuPerReadTick here?",
+      "range": {
+        "startLine": 279,
+        "startChar": 20,
+        "endLine": 279,
+        "endChar": 43
+      },
+      "revId": "fe9f360a7a074ada29ccb124aa06ac63ca27ff96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
