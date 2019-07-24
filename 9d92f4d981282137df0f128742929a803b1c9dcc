@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0f5c3a1f_1c4e5e78",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-24T16:48:43Z",
+      "side": 1,
+      "message": "thanks, good catch!",
+      "parentUuid": "fa59b9a9_cb870dc9",
+      "range": {
+        "startLine": 637,
+        "startChar": 40,
+        "endLine": 637,
+        "endChar": 61
+      },
+      "revId": "9d92f4d981282137df0f128742929a803b1c9dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fadd168a_39c802c0",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "9d92f4d981282137df0f128742929a803b1c9dcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c771d4d_33db2f2b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-24T16:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fadd168a_39c802c0",
+      "range": {
+        "startLine": 670,
+        "startChar": 68,
+        "endLine": 670,
+        "endChar": 71
+      },
+      "revId": "9d92f4d981282137df0f128742929a803b1c9dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -92,6 +140,30 @@
       "revId": "9d92f4d981282137df0f128742929a803b1c9dcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa69947f_9b562b4a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-24T16:48:43Z",
+      "side": 1,
+      "message": "Moved consumer-\u003econsumer_-\u003eOnTraceData({}, /* has_more \u003d */ false); into ConsumerEndpointImpl::ReadBuffers. As Ryan mentions we need the call in the if (!tracing_session_id_) { } branch.",
+      "parentUuid": "51be6007_ab94bd31",
+      "range": {
+        "startLine": 1390,
+        "startChar": 0,
+        "endLine": 1390,
+        "endChar": 67
+      },
+      "revId": "9d92f4d981282137df0f128742929a803b1c9dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
