@@ -134,6 +134,24 @@
       "revId": "6ab7a8ff7787e5c4a4e3cb8cff697605467a3fde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b98d69e7_10c442a8",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-24T13:28:27Z",
+      "side": 1,
+      "message": "This was fixed in aosp/1089671 so it should work properly now!",
+      "parentUuid": "1c62c641_0b707afc",
+      "revId": "6ab7a8ff7787e5c4a4e3cb8cff697605467a3fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
