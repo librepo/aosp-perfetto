@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "bbf9d385_2f9242a5",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-24T14:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09d16062_21eb23d4",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 44
+      },
+      "revId": "fe9f360a7a074ada29ccb124aa06ac63ca27ff96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596073a9_e2399779",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-24T14:05:37Z",
+      "side": 1,
+      "message": "Just pondering, is it a bug or a feature that we\u0027ll now try to keep up with ftrace up to the point when we\u0027re using all of the core (the drain_period is now just the default polling period if we\u0027re keeping up, otherwise we keep reposting these read tasks). On one hand it\u0027s nice that we can absorb bursts of data, on the other we might amplify the problem if the system is doing way too much work (otoh I don\u0027t have an idea for how much ftrace bandwidth would be necessary for this to be a real problem). It\u0027s also a bit questionable that at least one cpu not being done reposts the work for all cpus...\n\nI didn\u0027t want to introduce more complexity while writing this (e.g. per-cpu read tasks \u0026 accounting, or limits for the max number of pages read per drain_period), but I do wonder whether we should have some form of rate limiting after all? WDYT?",
+      "range": {
+        "startLine": 219,
+        "startChar": 19,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "revId": "fe9f360a7a074ada29ccb124aa06ac63ca27ff96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c3ea6c8_f03e0abf",
         "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
         "patchSetId": 13
@@ -48,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "c7615ab0_9e6e3c29",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-24T14:05:37Z",
+      "side": 1,
+      "message": "I don\u0027t want to split up Flushes, it\u0027s easier to reason about if it\u0027s a single task that does the necessary work and acks the flush. \n\nTrying to split into continuation tasks would probably also require tracking how much work we\u0027ve done, since we do not want to continuously keep reading (for the Flush) if there\u0027s a high bandwidth of events. Reading no more than the per-cpu kernel buffer size seemed sensible.\n\nStarving the task runner is a valid consideration, but I\u0027d rather see it become a problem in practice first (maybe? idk if I\u0027d recognise it though). And even then, I\u0027d prefer to tune other parts before making the Flush multi-task.",
+      "parentUuid": "7c3ea6c8_f03e0abf",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 61
+      },
+      "revId": "fe9f360a7a074ada29ccb124aa06ac63ca27ff96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1be20963_f4613ddc",
         "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
         "patchSetId": 13
@@ -59,6 +130,30 @@
       "writtenOn": "2019-07-24T13:06:12Z",
       "side": 1,
       "message": "ReadAllCpuBuffers takes a max in pages, you are passing KB here\nI think for now you want kMaxPagesPerCpuPerReadTick here?",
+      "range": {
+        "startLine": 279,
+        "startChar": 20,
+        "endLine": 279,
+        "endChar": 43
+      },
+      "revId": "fe9f360a7a074ada29ccb124aa06ac63ca27ff96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be0c0d78_562854f0",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-24T14:05:37Z",
+      "side": 1,
+      "message": "Thanks for catching. I did intend to use this constant, but forgot to convert it to pages. See above comment for rationale.",
+      "parentUuid": "1be20963_f4613ddc",
       "range": {
         "startLine": 279,
         "startChar": 20,
