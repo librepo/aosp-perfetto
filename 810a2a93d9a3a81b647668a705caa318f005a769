@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe793208_1c4f58b9",
+        "filename": "src/android_internal/lazy_library_loader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-24T12:42:58Z",
+      "side": 1,
+      "message": "nit: \"dlsym(%s) failed\", name",
+      "range": {
+        "startLine": 61,
+        "startChar": 25,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "revId": "810a2a93d9a3a81b647668a705caa318f005a769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384483e6_9a293714",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-24T12:42:58Z",
+      "side": 1,
+      "message": "Since you\u0027re touching this, maybe this should be:\n\nif (!start_incident_report_fn)\n  return false;\n\nas we CHECK on the result of calling StartIncidentReport",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 43
+      },
+      "revId": "810a2a93d9a3a81b647668a705caa318f005a769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56693856_695e9fb2",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-24T12:42:58Z",
+      "side": 1,
+      "message": "nit: comment",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "810a2a93d9a3a81b647668a705caa318f005a769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
