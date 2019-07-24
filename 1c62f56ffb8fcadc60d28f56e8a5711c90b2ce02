@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caa9c847_b7b94c37",
+        "filename": "src/ipc/buffered_frame_deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T13:44:09Z",
+      "side": 1,
+      "message": "maybe +IPC \"IPC Frame\" so gives more context",
+      "revId": "1c62f56ffb8fcadc60d28f56e8a5711c90b2ce02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
