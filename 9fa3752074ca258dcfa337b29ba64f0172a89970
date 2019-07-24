@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "738bff81_c3605639",
+        "filename": "include/perfetto/ext/tracing/core/startup_trace_writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T13:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd471758_0f508150",
+      "range": {
+        "startLine": 173,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 56
+      },
+      "revId": "9fa3752074ca258dcfa337b29ba64f0172a89970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e362fd4_a5c5aa8c",
         "filename": "include/perfetto/ext/tracing/core/startup_trace_writer_registry.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a14d217e_4c05ec97",
+        "filename": "include/perfetto/ext/tracing/core/startup_trace_writer_registry.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T13:42:20Z",
+      "side": 1,
+      "message": "ok, added a kDefault.",
+      "parentUuid": "8e362fd4_a5c5aa8c",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "9fa3752074ca258dcfa337b29ba64f0172a89970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96c048ad_e983a4f2",
         "filename": "src/tracing/core/startup_trace_writer.cc",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "9fa3752074ca258dcfa337b29ba64f0172a89970",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac794921_8213f78f",
+        "filename": "src/tracing/core/startup_trace_writer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T13:42:20Z",
+      "side": 1,
+      "message": "We always receive the first chunk in the constructor, thus the next chunk will be first id + 1. Added a comment.",
+      "parentUuid": "96c048ad_e983a4f2",
+      "range": {
+        "startLine": 345,
+        "startChar": 41,
+        "endLine": 345,
+        "endChar": 44
+      },
+      "revId": "9fa3752074ca258dcfa337b29ba64f0172a89970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
