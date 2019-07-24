@@ -152,6 +152,24 @@
       "revId": "6ab7a8ff7787e5c4a4e3cb8cff697605467a3fde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1216ed4_5a3bb1b0",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-07-24T14:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b98d69e7_10c442a8",
+      "revId": "6ab7a8ff7787e5c4a4e3cb8cff697605467a3fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
