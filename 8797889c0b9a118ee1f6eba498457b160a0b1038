@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c0fa0ce_7ecb1de3",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-24T13:22:36Z",
+      "side": 1,
+      "message": "(rambling comment, sorry, please pick out a sensible line out of this :--) )\nTBH I don\u0027t like this change, it looks like a maintenance/reasoning pain. In particular the part where it\u0027s enabled on linux builds (where this should never be called to begin with).\n\nI do agree that making ndk builds have everything except for android_internal.so would be nice... so I could see things being relaxed to PERFETTO_OS_ANDROID, but it\u0027d have to be consistent for this class (note that most dropbox-related code, including the immediately preceding function, is #ifdefd to android platform builds, so I\u0027m not sure the incident path would even be reached with this change).\n\nI also think we should #ifdef on the scope of whole functions as much as possible (like its current state), it\u0027s hard to reason about this interleaved ifdef.",
+      "range": {
+        "startLine": 794,
+        "startChar": 0,
+        "endLine": 796,
+        "endChar": 43
+      },
+      "revId": "8797889c0b9a118ee1f6eba498457b160a0b1038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

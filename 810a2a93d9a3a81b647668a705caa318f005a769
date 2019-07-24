@@ -49,6 +49,29 @@
     },
     {
       "key": {
+        "uuid": "b2014b69_26b07ad4",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-24T13:22:36Z",
+      "side": 1,
+      "message": "I think the boilerplate-reducing macro is a bit too uninformative, for example look at this line, it\u0027s not immediately apparent what the 1st arg (StartIncidentReport) is. In particular it (confusingly) looks as if it\u0027s relating to the function in this scope.\n\nMaybe make the argument have to be a fully qualified type? So this would look like:\nPERFETTO_LAZY_LOAD(::perfetto::android_internal::StartIncidentReport, start_incident_report_fn);",
+      "range": {
+        "startLine": 147,
+        "startChar": 21,
+        "endLine": 147,
+        "endChar": 40
+      },
+      "revId": "810a2a93d9a3a81b647668a705caa318f005a769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "384483e6_9a293714",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 6
