@@ -90,6 +90,10 @@ class PERFETTO_EXPORT TracingSession {
   // TODO(primiano): add an error callback.
   virtual void Setup(const TraceConfig&) = 0;
 
+  // Configure a tracing session that is automatically written to a file. The
+  // service takes ownership of |fd| and closes it when tracing is stopped.
+  virtual void SetupWithFile(const TraceConfig&, int fd) = 0;
+
   // Enable tracing asynchronously.
   virtual void Start() = 0;
 
