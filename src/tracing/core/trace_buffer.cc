@@ -24,10 +24,8 @@
 #include "perfetto/ext/tracing/core/trace_packet.h"
 #include "perfetto/protozero/proto_utils.h"
 
-#define TRACE_BUFFER_VERBOSE_LOGGING() 0  // Set to 1 when debugging unittests.
-#if TRACE_BUFFER_VERBOSE_LOGGING()
-#define TRACE_BUFFER_DLOG PERFETTO_DLOG
 namespace {
+
 std::string HexDump(const uint8_t* src, size_t size) {
   std::string buf;
   buf.reserve(4096 * 4);
@@ -43,9 +41,15 @@ std::string HexDump(const uint8_t* src, size_t size) {
   }
   return buf;
 }
+
 }  // namespace
+#define TRACE_BUFFER_VERBOSE_LOGGING() 0  // Set to 1 when debugging unittests.
+#if TRACE_BUFFER_VERBOSE_LOGGING()
+#define TRACE_BUFFER_DLOG PERFETTO_DLOG
 #else
-#define TRACE_BUFFER_DLOG(...) void()
+#define TRACE_BUFFER_DLOG(...) \
+  do {                         \
+  } while (false && ::perfetto::base::CheckArgs(__VA_ARGS__))
 #endif
 
 namespace perfetto {
@@ -123,7 +127,7 @@ void TraceBuffer::CopyChunkUntrusted(ProducerID producer_id_trusted,
     return;
   }
 
-  TRACE_BUFFER_DLOG("CopyChunk @ %lu, size=%zu", wptr_ - begin(), record_size);
+  TRACE_BUFFER_DLOG("CopyChunk @ %td, size=%zu", wptr_ - begin(), record_size);
 
 #if PERFETTO_DCHECK_IS_ON()
   changed_since_last_read_ = true;
@@ -207,7 +211,7 @@ void TraceBuffer::CopyChunkUntrusted(ProducerID producer_id_trusted,
     }
 
     uint8_t* wptr = reinterpret_cast<uint8_t*>(prev);
-    TRACE_BUFFER_DLOG("  overriding chunk @ %lu, size=%zu", wptr - begin(),
+    TRACE_BUFFER_DLOG("  overriding chunk @ %td, size=%zu", wptr - begin(),
                       record_size);
 
     // Update chunk meta data stored in the index, as it may have changed.
@@ -216,8 +220,8 @@ void TraceBuffer::CopyChunkUntrusted(ProducerID producer_id_trusted,
     record_meta->set_complete(chunk_complete);
 
     // Override the ChunkRecord contents at the original |wptr|.
-    TRACE_BUFFER_DLOG("  copying @ [%lu - %lu] %zu", wptr - begin(),
-                      uintptr_t(wptr - begin()) + record_size, record_size);
+    TRACE_BUFFER_DLOG("  copying @ [%td - %" PRIu64 "] %zu", wptr - begin(),
+                      uint64_t(wptr - begin()) + record_size, record_size);
     WriteChunkRecord(wptr, record, src, size);
     TRACE_BUFFER_DLOG("Chunk raw: %s", HexDump(wptr, record_size).c_str());
     stats_.set_chunks_rewritten(stats_.chunks_rewritten() + 1);
@@ -273,8 +277,8 @@ void TraceBuffer::CopyChunkUntrusted(ProducerID producer_id_trusted,
       key, ChunkMeta(GetChunkRecordAt(wptr_), num_fragments, chunk_complete,
                      chunk_flags, producer_uid_trusted));
   PERFETTO_DCHECK(it_and_inserted.second);
-  TRACE_BUFFER_DLOG("  copying @ [%lu - %lu] %zu", wptr_ - begin(),
-                    uintptr_t(wptr_ - begin()) + record_size, record_size);
+  TRACE_BUFFER_DLOG("  copying @ [%td - %" PRIu64 "] %zu", wptr_ - begin(),
+                    uint64_t(wptr_ - begin()) + record_size, record_size);
   WriteChunkRecord(wptr_, record, src, size);
   TRACE_BUFFER_DLOG("Chunk raw: %s", HexDump(wptr_, record_size).c_str());
   wptr_ += record_size;
@@ -362,11 +366,12 @@ ssize_t TraceBuffer::DeleteNextChunksFor(size_t bytes_to_clear) {
         index_delete.push_back(it);
         will_remove = true;
       }
-      TRACE_BUFFER_DLOG("  del index {%" PRIu32 ",%" PRIu32
-                        ",%u} @ [%lu - %lu] %d",
-                        key.producer_id, key.writer_id, key.chunk_id,
-                        next_chunk_ptr - begin(),
-                        next_chunk_ptr - begin() + next_chunk.size, removed);
+      TRACE_BUFFER_DLOG(
+          "  del index {%" PRIu32 ",%" PRIu32 ",%u} @ [%td - %" PRIu64 "] %d",
+          key.producer_id, key.writer_id, key.chunk_id,
+          next_chunk_ptr - begin(),
+          static_cast<uint64_t>(next_chunk_ptr - begin()) + next_chunk.size,
+          will_remove);
       PERFETTO_DCHECK(will_remove);
     } else {
       padding_bytes_cleared += next_chunk.size;
@@ -397,8 +402,9 @@ void TraceBuffer::AddPaddingRecord(size_t size) {
   PERFETTO_DCHECK(size >= sizeof(ChunkRecord) && size <= ChunkRecord::kMaxSize);
   ChunkRecord record(size);
   record.is_padding = 1;
-  TRACE_BUFFER_DLOG("AddPaddingRecord @ [%lu - %lu] %zu", wptr_ - begin(),
-                    uintptr_t(wptr_ - begin()) + size, size);
+  TRACE_BUFFER_DLOG("AddPaddingRecord @ [%td - %" PRIu64 "] %zu",
+                    wptr_ - begin(),
+                    static_cast<uint64_t>(wptr_ - begin()) + size, size);
   WriteChunkRecord(wptr_, record, nullptr, size - sizeof(ChunkRecord));
   stats_.set_padding_bytes_written(stats_.padding_bytes_written() + size);
   // |wptr_| is deliberately not advanced when writing a padding record.
