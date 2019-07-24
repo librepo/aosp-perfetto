@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc8948e3_e34126e9",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53d54f7c_27f6ffd7",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 56
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfd1a782_340e7fa6",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a99a2c8_b3e33e02",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Done. Startup writers just supply kStall for now, correct plumbing for them is added in aosp/1089673.",
+      "parentUuid": "dfd1a782_340e7fa6",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0b4e81f3_2d13e720",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Removed. Most folks shouldn\u0027t use the Impl interface to call this method anyway.",
+      "parentUuid": "b679b886_dfd36b21",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 59
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec380cbb_732f9eaa",
         "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
         "patchSetId": 16
@@ -91,6 +163,30 @@
       "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6736303a_f8c3e8da",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec380cbb_732f9eaa",
+      "range": {
+        "startLine": 190,
+        "startChar": 41,
+        "endLine": 192,
+        "endChar": 0
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ffc96e94_941ebda0",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53cb607d_ed970dc6",
+      "range": {
+        "startLine": 160,
+        "startChar": 20,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54cca7df_623d148f",
         "filename": "src/tracing/core/trace_writer_impl.cc",
         "patchSetId": 16
@@ -137,6 +257,30 @@
       "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d17a49_8dc0a996",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54cca7df_623d148f",
+      "range": {
+        "startLine": 167,
+        "startChar": 54,
+        "endLine": 167,
+        "endChar": 55
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "6894288c_18129c52",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cb61a49_73c2d8df",
+      "range": {
+        "startLine": 186,
+        "startChar": 41,
+        "endLine": 186,
+        "endChar": 44
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf02216e_410384f8",
         "filename": "src/tracing/core/trace_writer_impl.cc",
         "patchSetId": 16
@@ -183,6 +351,30 @@
       "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78c8afa0_a2b1a78e",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf02216e_410384f8",
+      "range": {
+        "startLine": 196,
+        "startChar": 77,
+        "endLine": 198,
+        "endChar": 64
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "7fe4106b_d57bb034",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb1193c_43fe527a",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 43
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db5f2f1d_b7f39ca8",
         "filename": "src/tracing/core/trace_writer_impl.cc",
         "patchSetId": 16
@@ -229,6 +445,30 @@
       "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa6939cb_b3a102e7",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db5f2f1d_b7f39ca8",
+      "range": {
+        "startLine": 223,
+        "startChar": 41,
+        "endLine": 223,
+        "endChar": 42
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "b3624b35_bfa9ec61",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf4ffbb0_0c537f20",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 3
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fa814c7_97a0c474",
         "filename": "src/tracing/core/trace_writer_impl.cc",
         "patchSetId": 16
@@ -269,6 +533,24 @@
       "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad08d7fe_7a6d2d76",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fa814c7_97a0c474",
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -292,6 +574,30 @@
       "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76b6d136_6b1ce6cf",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-24T12:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c3ba256_2f260724",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "99fac05e7c64d31aa21167faa5c59138e2b78f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
