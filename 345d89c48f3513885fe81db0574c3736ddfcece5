@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe520b04_b3061327",
+        "filename": "tools/gen_amalgamated",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T07:48:59Z",
+      "side": 1,
+      "message": "I\u0027d either assert(\u0027\u003d\u0027 not in name) or \u0027 \u0027.join(name.split(\u0027\u003d\u0027))\n\notherwise the above won\u0027t work because you\u0027ll end up with\n#define FOO\u003d1\ninstead of\n#define FOO 1\nif you ever have a valued define",
+      "range": {
+        "startLine": 418,
+        "startChar": 12,
+        "endLine": 418,
+        "endChar": 28
+      },
+      "revId": "345d89c48f3513885fe81db0574c3736ddfcece5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
