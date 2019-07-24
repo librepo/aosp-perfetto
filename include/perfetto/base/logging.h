@@ -74,6 +74,13 @@ constexpr const char* Basename(const char* str) {
   return BasenameRecursive(StrEnd(str), str, StrEnd(str));
 }
 
+constexpr bool CheckArgs(const char*, ...)
+    __attribute__((format(printf, 1, 2)));
+
+constexpr bool CheckArgs(const char*, ...) {
+  return false;
+}
+
 #define PERFETTO_LOG_LINE__(x) #x
 #define PERFETTO_LOG_LINE_(x) PERFETTO_LOG_LINE__(x)
 #define PERFETTO_LOG_LINE PERFETTO_LOG_LINE_(__LINE__)
@@ -148,8 +155,12 @@ constexpr const char* kLogFmt[] = {"\x1b[2m", "\x1b[39m", "\x1b[32m\x1b[1m",
 
 #else
 
-#define PERFETTO_DLOG(...) ::perfetto::base::ignore_result(__VA_ARGS__)
-#define PERFETTO_DPLOG(...) ::perfetto::base::ignore_result(__VA_ARGS__)
+#define PERFETTO_DLOG(...) \
+  do {                     \
+  } while (false && ::perfetto::base::CheckArgs(__VA_ARGS__))
+#define PERFETTO_DPLOG(...) \
+  do {                      \
+  } while (false && ::perfetto::base::CheckArgs(__VA_ARGS__))
 
 #endif  // PERFETTO_DLOG_IS_ON()
 
@@ -177,7 +188,9 @@ constexpr const char* kLogFmt[] = {"\x1b[2m", "\x1b[39m", "\x1b[32m\x1b[1m",
   do {                     \
   } while (false && (x))
 
-#define PERFETTO_DFATAL(...) ::perfetto::base::ignore_result(__VA_ARGS__)
+#define PERFETTO_DFATAL(...) \
+  do {                       \
+  } while (false && ::perfetto::base::CheckArgs(__VA_ARGS__))
 #define PERFETTO_DFATAL_OR_ELOG(...) PERFETTO_ELOG(__VA_ARGS__)
 
 #endif  // PERFETTO_DCHECK_IS_ON()
