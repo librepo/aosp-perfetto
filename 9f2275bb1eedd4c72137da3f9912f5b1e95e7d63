@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4c7c82b9_04cab615",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-24T15:28:56Z",
+      "side": 1,
+      "message": "Yep, base::TempFile would work, but I didn\u0027t use it here because:\n\n// Deliberately not pulling any non-public perfetto header to spot accidental\n// header public -\u003e non-public dependency while building this file.\n\nI think that\u0027s an important invariant to maintain.\n\nI thought about adding a separate api_integrationtest_support.cc that would be allowed to pull in non-public pieces, but I don\u0027t think it\u0027s worth the hassle at this point since it\u0027d need to wrap everything with pimpl pointers to avoid leaking the headers out :P",
+      "parentUuid": "1f79bb00_cfd34dc4",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 30
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f1ac6ab_48faad6c",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42e6da67_67cd7691",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-24T15:28:56Z",
+      "side": 1,
+      "message": "I like the idea of dup()\u0027ing this so the user can keep a reference to the file. That\u0027s what the test needs to do too. Done.\n\nAFAICT the fd will get closed regardless of the backend since we std::move() it into the tracing service -- but maybe I missed something?",
+      "parentUuid": "2f1ac6ab_48faad6c",
+      "range": {
+        "startLine": 280,
+        "startChar": 57,
+        "endLine": 280,
+        "endChar": 77
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cc7ca266_3c13135d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-24T15:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b42229d7_abe30ff1",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 55
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53b484df_cc47e71d",
         "filename": "src/tracing/internal/tracing_muxer_impl.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-07-24T08:04:59Z",
       "side": 1,
       "message": "don\u0027t have a strong opinion but... shouldn\u0027t this be an overload of the above with int fd \u003d -1 ?\n\nAlso maybe add a comment that says something like \"If you don\u0027t pass a FD, then you need to ReadTrace, otherwise it will be directly saved into the fd and you won\u0027t be able to redback manually\" sort of",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 60
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1807140d_87c8c2a7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-24T15:28:56Z",
+      "side": 1,
+      "message": "I think I like the default arg version better too. Done.",
+      "parentUuid": "53b484df_cc47e71d",
       "range": {
         "startLine": 242,
         "startChar": 0,
