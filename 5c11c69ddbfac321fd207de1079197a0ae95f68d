@@ -322,6 +322,24 @@
       "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51df461e_eaf177ee",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-24T15:51:58Z",
+      "side": 1,
+      "message": "I see your point, and think that you\u0027re right. I opt for a no-op function for now, that will be then fixed in a following CL (:",
+      "parentUuid": "db5fe4fe_f633845f",
+      "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
