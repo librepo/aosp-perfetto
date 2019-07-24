@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0912552_c479f3a5",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-24T12:44:18Z",
+      "side": 1,
+      "message": "not sure you can have a set here, the state has to serialize cleanly to json  for the permalink",
+      "range": {
+        "startLine": 280,
+        "startChar": 19,
+        "endLine": 280,
+        "endChar": 29
+      },
+      "revId": "a93dfe35cc8a59f27051b774b9dd5c255ce34071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3171c137_5834be52",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-24T12:44:18Z",
+      "side": 1,
+      "message": "I think you might want deepEquals here otherwise you\u0027ll hit this every frame.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 56
+      },
+      "revId": "a93dfe35cc8a59f27051b774b9dd5c255ce34071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b361573c_d73f0f18",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-24T12:44:18Z",
+      "side": 1,
+      "message": "naming nit: maybe markVisible or markVisibleThisFrame?\n\nsetVisible sounds persistent and like there should be get visible",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 12
+      },
+      "revId": "a93dfe35cc8a59f27051b774b9dd5c255ce34071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d02720_512ca2d6",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-24T12:44:18Z",
+      "side": 1,
+      "message": "having to always call two methods on a class together seems like an anti-pattern, it might be better to either pull the setVisible stuff out of Track:\n\n  if (this.summaryTrack) {\n    globals.frontendLocalState.addVisibleTrack(this.summaryTrack.id);\n    this.summaryTrack.renderCanvas(ctx);\n  }\n\nor make a single method on Track which does both:\n\n  if (this.summaryTrack) {\n    this.summaryTrack.render(ctx);\n  }\n\n  class Track {\n    // ...\n \n    render() {\n       globals.frontendLocalState.addVisibleTrack(this.id);\n       this.renderCanvas();\n    }\n  }",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 42
+      },
+      "revId": "a93dfe35cc8a59f27051b774b9dd5c255ce34071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
