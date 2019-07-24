@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5346d88_96d62434",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-24T21:24:41Z",
+      "side": 1,
+      "message": "I don\u0027t get this repost with current generation. Is this an indirect way of making repeated OnTraceData calls bump the timeout? It really looked like a copypaste error at first, might need a comment or two (or some naming changes). E.g. \"ResetOnTraceDataTimeout\" could probably be then called \"Extend...\", and avoid the ambiguity of whether it\u0027s resetting as in \"make it stop\", or extending it.\n\nOrthogonally: As long as we have a top-level watchdog for the overall invocation duration, I don\u0027t think we necessarily need this. But I can also see how it gives better errors, and might be useful in indefinite tracing, so feel free to keep.",
+      "range": {
+        "startLine": 725,
+        "startChar": 0,
+        "endLine": 727,
+        "endChar": 54
+      },
+      "revId": "ed042ab6a090bbf40151b7637dcb1caccd6114b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
