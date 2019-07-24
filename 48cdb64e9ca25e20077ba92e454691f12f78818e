@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "126d7114_0d70a940",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T13:29:23Z",
+      "side": 1,
+      "message": "I think the pattern is to put them in the proto where they are used and mvoe them here only if they are needed by 2+ different packets.  See https://android.googlesource.com/platform/external/perfetto/+/master/protos/perfetto/trace/track_event/track_event.proto#160",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 43
+      },
+      "revId": "48cdb64e9ca25e20077ba92e454691f12f78818e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ee45596_5eb11a59",
+        "filename": "protos/perfetto/trace/profiling/heap_graph.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T13:29:23Z",
+      "side": 1,
+      "message": "add a comment saying this for now is used to represent Android RunTime (Java) heap graphs. So people that open this file can see where it\u0027s used.\nWhen I open a source file I always want to be able the question \"okay cool, but where is this used for real?\"",
+      "revId": "48cdb64e9ca25e20077ba92e454691f12f78818e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eef865a_64867790",
+        "filename": "protos/perfetto/trace/profiling/heap_graph.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T13:29:23Z",
+      "side": 1,
+      "message": "add \\n I cannot tell if the comments refer to the previous or next line. (okay I can but I need to spend some time thinking)",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "48cdb64e9ca25e20077ba92e454691f12f78818e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd2ad1f7_70ab59e4",
+        "filename": "protos/perfetto/trace/profiling/heap_graph.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T13:29:23Z",
+      "side": 1,
+      "message": "This will cost you 5 bytes per Object just for encoding the nested type.\nHow about flattening and making this:\n\nrepeated uint64 reference_field_id \u003d 4;\nrepeated uint64 reference_object_id \u003d 5;\n\n? Does it make writing more complicated (It shouldn\u0027t as you can you append interleaved)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "48cdb64e9ca25e20077ba92e454691f12f78818e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66a68c0e_19981e9e",
+        "filename": "protos/perfetto/trace/profiling/heap_graph.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T13:29:23Z",
+      "side": 1,
+      "message": "I think we used int32 everywhere else",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "48cdb64e9ca25e20077ba92e454691f12f78818e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
