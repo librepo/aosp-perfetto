@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b645120b_e711106b",
+        "filename": "src/android_internal/lazy_library_loader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T13:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe793208_1c4f58b9",
+      "range": {
+        "startLine": 61,
+        "startChar": 25,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "revId": "810a2a93d9a3a81b647668a705caa318f005a769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "384483e6_9a293714",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d74b456e_c34df15f",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T13:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "384483e6_9a293714",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 43
+      },
+      "revId": "810a2a93d9a3a81b647668a705caa318f005a769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56693856_695e9fb2",
         "filename": "src/traced/probes/power/android_power_data_source.cc",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "810a2a93d9a3a81b647668a705caa318f005a769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c791db_5ad1ff57",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T13:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56693856_695e9fb2",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "810a2a93d9a3a81b647668a705caa318f005a769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
