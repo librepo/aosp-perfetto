@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f79bb00_cfd34dc4",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T08:04:59Z",
+      "side": 1,
+      "message": "can you use base::TempFile? it\u0027s supposed to deal with this, I think.\nIt\u0027s just to avoid spreading the /data/local/tmp stuff all over the place.\nIf for any reason we can\u0027t use TempFile, can we at least factor the #ifdef + path into temp_file.h?",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 30
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f1ac6ab_48faad6c",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T08:04:59Z",
+      "side": 1,
+      "message": "I think that either we dup() the fd here or we have to add a comment in the API that says that the passed FD will be closed.\nOtherwise if I look at the API i feel I can do:\n\nfd \u003d open(..., O_RDWR)\nSetupWithFile(..., fd)\n... wait for trace to finish\nlseek(fd, 0, SEEK_SET)\nread(fd, ...)\n\nwhich is not true because by passing this as a ScopedFile we\u0027ll close the FD as soon as we pass it to the service. It\u0027s even more subtle because, I think, the fact that the FD gets closed or not depends on kInProcess vs kSystem (I think it gets closed only in this case).",
+      "range": {
+        "startLine": 280,
+        "startChar": 57,
+        "endLine": 280,
+        "endChar": 77
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42229d7_abe30ff1",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T08:04:59Z",
+      "side": 1,
+      "message": "I\u0027d probably do this in TracingSessionImpl::SetupWithFile, because that\u0027s the point where we create a copy of the TraceConfig (and is the closest to the client call).\n\nHere instead I\u0027d add a PERFETTO_CHECK(!trace_fd || trace_config.write_into_file())",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 55
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53b484df_cc47e71d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-24T08:04:59Z",
+      "side": 1,
+      "message": "don\u0027t have a strong opinion but... shouldn\u0027t this be an overload of the above with int fd \u003d -1 ?\n\nAlso maybe add a comment that says something like \"If you don\u0027t pass a FD, then you need to ReadTrace, otherwise it will be directly saved into the fd and you won\u0027t be able to redback manually\" sort of",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 60
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
