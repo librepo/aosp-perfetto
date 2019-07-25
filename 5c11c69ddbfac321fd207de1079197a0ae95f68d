@@ -358,6 +358,24 @@
       "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a054cd1_b7fed8f7",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-25T15:27:36Z",
+      "side": 1,
+      "message": "In the latest patch I fixed the problem: now it is working as intended",
+      "parentUuid": "a74e0bdc_292d4cba",
+      "revId": "5c11c69ddbfac321fd207de1079197a0ae95f68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
