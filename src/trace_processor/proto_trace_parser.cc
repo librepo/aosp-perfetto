@@ -462,6 +462,14 @@ void ProtoTraceParser::ParseTracePacket(
     ParseAndroidPackagesList(packet.packages_list());
   }
 
+  if (packet.has_graphics_frame_event()) {
+    if (!graphics_frame_event_parser_) {
+      graphics_frame_event_parser_ = std::unique_ptr<GraphicsFrameEventParser>(
+          new GraphicsFrameEventParser(context_));
+    }
+    graphics_frame_event_parser_->ParseEvent(ts, packet.graphics_frame_event());
+  }
+
   // TODO(lalitm): maybe move this to the flush method in the trace processor
   // once we have it. This may reduce performance in the ArgsTracker though so
   // needs to be handled carefully.
