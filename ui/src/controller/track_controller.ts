@@ -13,11 +13,10 @@
 // limitations under the License.
 
 import {assertExists} from '../base/logging';
-import {Actions} from '../common/actions';
 import {Engine} from '../common/engine';
 import {Registry} from '../common/registry';
-import {TrackState} from '../common/state';
-import {TrackData} from '../common/track_data';
+import {TraceTime, TrackState} from '../common/state';
+import {LIMIT, TrackData} from '../common/track_data';
 
 import {Controller} from './controller';
 import {ControllerFactory} from './controller';
@@ -31,6 +30,9 @@ export abstract class TrackController<Config = {},
     extends Controller<'main'> {
   readonly trackId: string;
   readonly engine: Engine;
+  private data?: TrackData;
+  private pending = false;
+  private queuedRequest?: DataRequest;
 
   constructor(args: TrackControllerArgs) {
     super('main');
@@ -52,7 +54,36 @@ export abstract class TrackController<Config = {},
   }
 
   publish(data: Data): void {
+    this.data = data;
     globals.publish('TrackData', {id: this.trackId, data});
+    if (this.queuedRequest === undefined) {
+      this.pending = false;
+    } else {
+      const request = {
+        visibleTime: {
+          startSec: this.queuedRequest.visibleTime.startSec,
+          endSec: this.queuedRequest.visibleTime.endSec
+        },
+        resolution: this.queuedRequest.resolution
+      };
+      if (globals.state.visibleTracks.includes(this.trackId) &&
+          this.shouldRequestData(request.visibleTime)) {
+        const dur = request.visibleTime.endSec - request.visibleTime.startSec;
+        this.onBoundsChange(
+            request.visibleTime.startSec - dur,
+            request.visibleTime.endSec + dur,
+            request.resolution);
+        if (this.queuedRequest.resolution === request.resolution &&
+            this.queuedRequest.visibleTime.startSec ===
+                request.visibleTime.startSec &&
+            this.queuedRequest.visibleTime.endSec ===
+                request.visibleTime.endSec) {
+          this.queuedRequest = undefined;
+        }
+      } else {
+        this.pending = false;
+      }
+    }
   }
 
   /**
@@ -72,12 +103,53 @@ export abstract class TrackController<Config = {},
     return resolution >= 0.0008;
   }
 
-  run() {
-    const dataReq = this.trackState.dataReq;
-    if (dataReq === undefined) return;
-    globals.dispatch(Actions.clearTrackDataReq({trackId: this.trackId}));
-    this.onBoundsChange(dataReq.start, dataReq.end, dataReq.resolution);
+  shouldRequestData(traceTime: TraceTime): boolean {
+    if (this.data === undefined) return true;
+
+    // If at the limit only request more data if the view has moved.
+    const atLimit = this.data.length === LIMIT;
+    if (atLimit) {
+      // We request more data than the window, so add window duration to find
+      // the previous window.
+      const prevWindowStart =
+          this.data.start + (traceTime.startSec - traceTime.endSec);
+      return traceTime.startSec !== prevWindowStart;
+    }
+
+    // Otherwise request more data only when out of range of current data or
+    // resolution has changed.
+    const inRange = traceTime.startSec >= this.data.start &&
+        traceTime.endSec <= this.data.end;
+    return !inRange ||
+        this.data.resolution !== globals.state.frontendLocalState.curResolution;
   }
+
+  run() {
+    const visibleTime = globals.state.frontendLocalState.visibleTraceTime;
+    if (visibleTime === undefined) return;
+    const dur = visibleTime.endSec - visibleTime.startSec;
+    if (globals.state.visibleTracks.includes(this.trackId) &&
+        this.shouldRequestData(visibleTime)) {
+      if (this.pending) {
+        this.queuedRequest = {
+          visibleTime:
+              {startSec: visibleTime.startSec, endSec: visibleTime.endSec},
+          resolution: globals.state.frontendLocalState.curResolution
+        };
+      } else {
+        this.pending = true;
+        this.onBoundsChange(
+            visibleTime.startSec - dur,
+            visibleTime.endSec + dur,
+            globals.state.frontendLocalState.curResolution);
+      }
+    }
+  }
+}
+
+export interface DataRequest {
+  visibleTime: TraceTime;
+  resolution: number;
 }
 
 export interface TrackControllerArgs {
