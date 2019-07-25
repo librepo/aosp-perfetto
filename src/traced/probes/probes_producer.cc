@@ -353,29 +353,41 @@ void ProbesProducer::StopDataSource(DataSourceInstanceID id) {
 void ProbesProducer::OnTracingSetup() {}
 
 void ProbesProducer::Flush(FlushRequestID flush_request_id,
-                           const DataSourceInstanceID* data_source_ids,
+                           const DataSourceInstanceID* data_source_ids_arr,
                            size_t num_data_sources) {
   PERFETTO_DCHECK(flush_request_id);
+
+  // Filter down to a list of active data sources, putting metatrace(s) at the
+  // end as we want it to record the flushes of other data sources.
+  using ds_iterator = decltype(data_sources_)::iterator;
+  std::vector<ds_iterator> data_sources_to_flush;
+  for (size_t i = 0; i < num_data_sources; i++) {
+    auto it = data_sources_.find(data_source_ids_arr[i]);
+    if (it != data_sources_.end() && it->second->started)
+      data_sources_to_flush.push_back(it);
+  }
+  std::stable_partition(data_sources_to_flush.begin(),
+                        data_sources_to_flush.end(), [](ds_iterator ds_it) {
+                          // true before false
+                          return ds_it->second->type_id !=
+                                 MetatraceDataSource::kTypeId;
+                        });
+
   auto weak_this = weak_factory_.GetWeakPtr();
 
-  // Issue a Flush() to all started data sources.
-  bool flush_queued = false;
-  for (size_t i = 0; i < num_data_sources; i++) {
-    DataSourceInstanceID ds_id = data_source_ids[i];
-    auto it = data_sources_.find(ds_id);
-    if (it == data_sources_.end() || !it->second->started)
-      continue;
+  // Enqueue the data source flushes.
+  for (auto ds_it : data_sources_to_flush) {
+    DataSourceInstanceID ds_id = ds_it->first;
     pending_flushes_.emplace(flush_request_id, ds_id);
-    flush_queued = true;
     auto flush_callback = [weak_this, flush_request_id, ds_id] {
       if (weak_this)
         weak_this->OnDataSourceFlushComplete(flush_request_id, ds_id);
     };
-    it->second->Flush(flush_request_id, flush_callback);
+    ds_it->second->Flush(flush_request_id, flush_callback);
   }
 
   // If there is nothing to flush, ack immediately.
-  if (!flush_queued) {
+  if (!data_sources_to_flush.empty()) {
     endpoint_->NotifyFlushComplete(flush_request_id);
     return;
   }
