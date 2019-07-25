@@ -28,7 +28,6 @@ import {
 
 class CpuFreqTrackController extends TrackController<Config, Data> {
   static readonly kind = CPU_FREQ_TRACK_KIND;
-  private busy = false;
   private setup = false;
   private maximumValueSeen = 0;
 
@@ -38,13 +37,9 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
 
   private async update(start: number, end: number, resolution: number):
       Promise<void> {
-    // TODO: we should really call TraceProcessor.Interrupt() at this point.
-    if (this.busy) return;
-
     const startNs = Math.round(start * 1e9);
     const endNs = Math.round(end * 1e9);
 
-    this.busy = true;
     if (!this.setup) {
       const result = await this.query(`
       select max(value) from
@@ -148,6 +143,7 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
     }
 
     const freqResult = await this.query(query);
+    this.busy = false;
 
     const numRows = +freqResult.numRecords;
     const data: Data = {
@@ -173,7 +169,6 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
     }
 
     this.publish(data);
-    this.busy = false;
   }
 
   private maximumValue() {
