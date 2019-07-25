@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a47e927a_6fde04c2",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-25T15:42:06Z",
+      "side": 1,
+      "message": "I think it\u0027s a bit more complicated. Given that no flush happens after stopping you need to flush manually or you might not see the data. Also you have to exit only after the flush has been acked.",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 13
+      },
+      "revId": "6e45e9a52afce244e5d5b713f60d2bc34a23ee44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b7428bb_3f8b0782",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-25T15:42:06Z",
+      "side": 1,
+      "message": "ditto here about flush()",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 515,
+        "endChar": 8
+      },
+      "revId": "6e45e9a52afce244e5d5b713f60d2bc34a23ee44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "409e4f1d_b181f8e2",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-25T15:42:06Z",
+      "side": 1,
+      "message": "assign a default value?",
+      "range": {
+        "startLine": 202,
+        "startChar": 28,
+        "endLine": 202,
+        "endChar": 29
+      },
+      "revId": "6e45e9a52afce244e5d5b713f60d2bc34a23ee44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
