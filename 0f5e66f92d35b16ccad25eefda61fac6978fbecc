@@ -93,6 +93,30 @@
       "revId": "0f5e66f92d35b16ccad25eefda61fac6978fbecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddce2fbe_bba8bb7d",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-25T10:18:43Z",
+      "side": 1,
+      "message": "This also reminds me that we should handle unfinished slices in general. I\u0027ll send another patch for that.",
+      "parentUuid": "9a31047b_5b3c15e5",
+      "range": {
+        "startLine": 285,
+        "startChar": 75,
+        "endLine": 286,
+        "endChar": 38
+      },
+      "revId": "0f5e66f92d35b16ccad25eefda61fac6978fbecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
