@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "669a56ac_f614e55d",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-25T12:19:43Z",
+      "side": 1,
+      "message": "nit: could be pushed down, as it\u0027s not used until the PostDelayedTask.",
+      "range": {
+        "startLine": 475,
+        "startChar": 2,
+        "endLine": 475,
+        "endChar": 48
+      },
+      "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4308ea42_40960752",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-25T12:19:43Z",
+      "side": 1,
+      "message": "Should there be a return here? Both because we\u0027re supposedly done, as well as the fact that, afaict, MaybeFinishDS erases the element that the data_source reference is pointed at (if successful)?",
+      "range": {
+        "startLine": 494,
+        "startChar": 4,
+        "endLine": 494,
+        "endChar": 36
+      },
+      "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7644bf7_c93b1706",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-25T12:19:43Z",
+      "side": 1,
+      "message": "Haven\u0027t thought this through completely, but is there a possibility of a process connecting (and being handed off to the unwinding workers) before this fires, abandoning it with the unwinding worker?\n\n(i.e. maybe we need to start rejecting connections based on shutting_down?)\n\nNote: I didn\u0027t think too hard about all possible interleavings, this is just one instance that came to mind.",
+      "range": {
+        "startLine": 501,
+        "startChar": 16,
+        "endLine": 501,
+        "endChar": 31
+      },
+      "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7bcde39_a174f5b5",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-25T12:19:43Z",
+      "side": 1,
+      "message": "optional: pass pointer by value? Looks a bit surprising (had to cross-check with the type, as it seemed as if it\u0027s the class itself).",
+      "range": {
+        "startLine": 545,
+        "startChar": 62,
+        "endLine": 545,
+        "endChar": 75
+      },
+      "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d74cd1_ad0c6c84",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-25T12:19:43Z",
+      "side": 1,
+      "message": "nit: would look nicer with an early return, i.e.\n\nif (!...)\n return false;\nlogic();\nreturn true;",
+      "range": {
+        "startLine": 930,
+        "startChar": 2,
+        "endLine": 930,
+        "endChar": 4
+      },
+      "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450365e8_32c04166",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-25T12:19:43Z",
+      "side": 1,
+      "message": "This is in a separate task for tests? Could use a short comment if so.",
+      "range": {
+        "startLine": 945,
+        "startChar": 10,
+        "endLine": 945,
+        "endChar": 41
+      },
+      "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
