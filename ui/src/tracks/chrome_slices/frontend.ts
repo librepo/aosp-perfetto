@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {search} from '../../base/binary_search';
 import {cropText} from '../../common/canvas_utils';
 import {TrackState} from '../../common/state';
 import {checkerboardExcept} from '../../frontend/checkerboard';
@@ -126,6 +127,25 @@ class ChromeSliceTrack extends Track<Config, Data> {
     this.hoveredTitleId = -1;
   }
 
+  onMouseClick({x}: {x: number}) {
+    const data = this.data();
+    if (data === undefined) return false;
+    const {timeScale} = globals.frontendLocalState;
+    const time = timeScale.pxToTime(x);
+    // TODO(nicomazz): Should be taken into account also the Y position of the
+    // click, otherwise only the active slice in this ts will be selected
+    const index = search(data.starts, time);
+    const id = index === -1 ? undefined : data.slice_ids[index];
+    if (id) {
+      // TODO(nicomazz): The following 2 commented lines will be useful when the
+      // index will be selected correctly, taking into account also the Y
+      // position of the click
+      // globals.dispatch(Actions.selectChromeSlice({slice_id: id}));
+      // return true;
+      return false;
+    }
+    return false;
+  }
   getHeight() {
     return SLICE_HEIGHT * (this.config.maxDepth + 1) + 2 * TRACK_PADDING;
   }
