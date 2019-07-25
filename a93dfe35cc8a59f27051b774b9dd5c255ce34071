@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eeba7e4f_e1fa47d0",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-25T13:49:43Z",
+      "side": 1,
+      "message": "Good point, I always forget that.",
+      "parentUuid": "d0912552_c479f3a5",
+      "range": {
+        "startLine": 280,
+        "startChar": 19,
+        "endLine": 280,
+        "endChar": 29
+      },
+      "revId": "a93dfe35cc8a59f27051b774b9dd5c255ce34071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3171c137_5834be52",
         "filename": "ui/src/frontend/frontend_local_state.ts",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "a93dfe35cc8a59f27051b774b9dd5c255ce34071",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb7906a3_1200a206",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-25T13:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3171c137_5834be52",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 56
+      },
+      "revId": "a93dfe35cc8a59f27051b774b9dd5c255ce34071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6f89fa3e_e38e968b",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-25T13:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b361573c_d73f0f18",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 12
+      },
+      "revId": "a93dfe35cc8a59f27051b774b9dd5c255ce34071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8d02720_512ca2d6",
         "filename": "ui/src/frontend/track_group_panel.ts",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "a93dfe35cc8a59f27051b774b9dd5c255ce34071",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7c194d6_102fba08",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-25T13:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8d02720_512ca2d6",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 42
+      },
+      "revId": "a93dfe35cc8a59f27051b774b9dd5c255ce34071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
