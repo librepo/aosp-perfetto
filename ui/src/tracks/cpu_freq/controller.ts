@@ -148,6 +148,7 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
     }
 
     const freqResult = await this.query(query);
+    this.busy = false;
 
     const numRows = +freqResult.numRecords;
     const data: Data = {
@@ -173,7 +174,6 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
     }
 
     this.publish(data);
-    this.busy = false;
   }
 
   private maximumValue() {

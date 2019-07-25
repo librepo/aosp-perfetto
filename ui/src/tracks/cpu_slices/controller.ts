@@ -70,6 +70,7 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
       quantum=${isQuantized ? bucketSizeNs : 0}
       where rowid = 0;`);
 
+    this.busy = false;
     if (isQuantized) {
       this.publish(await this.computeSummary(
           fromNs(windowStartNs), end, resolution, bucketSizeNs));
@@ -77,7 +78,6 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
       this.publish(
           await this.computeSlices(fromNs(windowStartNs), end, resolution));
     }
-    this.busy = false;
   }
 
   private async computeSummary(
