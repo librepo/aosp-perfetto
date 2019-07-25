@@ -412,7 +412,7 @@ message GraphicsFrameEvent {
     optional string layer_name = 3;
     // If no duration is set, the event is an instant event.
     optional uint64 duration_ns = 4;
-    // Unique buffer identifier. Same as id in BufferDescription.
+    // Unique buffer identifier.
     optional uint32 buffer_id = 5;
   }
 
