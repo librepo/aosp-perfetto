@@ -24,14 +24,14 @@
 
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/field.h"
+#include "perfetto/trace/track_event/track_event.pbzero.h"
 #include "src/trace_processor/ftrace_descriptors.h"
+#include "src/trace_processor/graphics_frame_event_parser.h"
 #include "src/trace_processor/proto_incremental_state.h"
 #include "src/trace_processor/slice_tracker.h"
 #include "src/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/trace_parser.h"
 #include "src/trace_processor/trace_storage.h"
-
-#include "perfetto/trace/track_event/track_event.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -135,6 +135,8 @@ class ProtoTraceParser : public TraceParser {
 
  private:
   TraceProcessorContext* context_;
+  GraphicsFrameEventParser graphics_frame_event_parser_;
+
   const StringId utid_name_id_;
   const StringId sched_wakeup_name_id_;
   const StringId sched_waking_name_id_;
