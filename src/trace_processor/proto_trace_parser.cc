@@ -22,30 +22,18 @@
 #include <string>
 
 #include "perfetto/base/logging.h"
-#include "perfetto/ext/base/metatrace_events.h"
-#include "perfetto/ext/base/optional.h"
-#include "perfetto/ext/base/string_view.h"
-#include "perfetto/ext/base/utils.h"
-#include "perfetto/ext/traced/sys_stats_counters.h"
-#include "perfetto/protozero/proto_decoder.h"
-#include "src/trace_processor/args_tracker.h"
-#include "src/trace_processor/clock_tracker.h"
-#include "src/trace_processor/event_tracker.h"
-#include "src/trace_processor/ftrace_descriptors.h"
-#include "src/trace_processor/heap_profile_tracker.h"
-#include "src/trace_processor/metadata.h"
-#include "src/trace_processor/process_tracker.h"
-#include "src/trace_processor/syscall_tracker.h"
-#include "src/trace_processor/systrace_parser.h"
-#include "src/trace_processor/trace_processor_context.h"
-#include "src/trace_processor/variadic.h"
-#include "src/trace_processor/virtual_track_tracker.h"
-
 #include "perfetto/common/android_log_constants.pbzero.h"
 #include "perfetto/common/gpu_counter_descriptor.pbzero.h"
 #include "perfetto/common/trace_stats.pbzero.h"
+#include "perfetto/ext/base/metatrace_events.h"
+#include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/string_writer.h"
+#include "perfetto/ext/base/utils.h"
+#include "perfetto/ext/traced/sys_stats_counters.h"
+#include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/trace/android/android_log.pbzero.h"
+#include "perfetto/trace/android/frame_event.pbzero.h"
 #include "perfetto/trace/android/packages_list.pbzero.h"
 #include "perfetto/trace/chrome/chrome_benchmark_metadata.pbzero.h"
 #include "perfetto/trace/clock_snapshot.pbzero.h"
@@ -80,6 +68,18 @@
 #include "perfetto/trace/track_event/debug_annotation.pbzero.h"
 #include "perfetto/trace/track_event/source_location.pbzero.h"
 #include "perfetto/trace/track_event/task_execution.pbzero.h"
+#include "src/trace_processor/args_tracker.h"
+#include "src/trace_processor/clock_tracker.h"
+#include "src/trace_processor/event_tracker.h"
+#include "src/trace_processor/ftrace_descriptors.h"
+#include "src/trace_processor/heap_profile_tracker.h"
+#include "src/trace_processor/metadata.h"
+#include "src/trace_processor/process_tracker.h"
+#include "src/trace_processor/syscall_tracker.h"
+#include "src/trace_processor/systrace_parser.h"
+#include "src/trace_processor/trace_processor_context.h"
+#include "src/trace_processor/variadic.h"
+#include "src/trace_processor/virtual_track_tracker.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -211,6 +211,7 @@ constexpr int64_t kPendingThreadInstructionDelta = -1;
 
 ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
     : context_(context),
+      frame_event_parser_(context),
       utid_name_id_(context->storage->InternString("utid")),
       sched_wakeup_name_id_(context->storage->InternString("sched_wakeup")),
       sched_waking_name_id_(context->storage->InternString("sched_waking")),
@@ -444,6 +445,10 @@ void ProtoTraceParser::ParseTracePacket(
 
   if (packet.has_packages_list()) {
     ParseAndroidPackagesList(packet.packages_list());
+  }
+
+  if (packet.has_frame_event()) {
+    frame_event_parser_.ParseFrameEvent(ts, packet.frame_event());
   }
 
   // TODO(lalitm): maybe move this to the flush method in the trace processor

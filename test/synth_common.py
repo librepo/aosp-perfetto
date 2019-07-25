@@ -227,6 +227,16 @@ class Trace(object):
     pinfo.uid = uid
     pinfo.version_code = version_code
 
+  def add_buffer_event_packet(self, ts, buffer_id, layer_name, frame_number, event_type, duration):
+    packet = self.add_packet()
+    packet.timestamp = ts
+    buffer_event = packet.frame_event.buffer_event
+    buffer_event.buffer_id = buffer_id
+    buffer_event.layer_name = layer_name
+    buffer_event.frame_number = frame_number
+    buffer_event.type = event_type
+    buffer_event.duration = duration
+
 
 def create_trace():
   parser = argparse.ArgumentParser()

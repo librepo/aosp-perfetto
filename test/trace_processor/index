@@ -112,3 +112,7 @@ print_systrace_unsigned.py print_systrace.sql print_systrace_unsigned.out
 # GPU trace tests
 ../data/gpu_counters.pb gpu_counters.sql gpu_counters.out
 ../data/gpu_trace.pb gpu_render_stages.sql gpu_render_stages.out
+
+
+# Frame event trace tests
+frame_events.py frame_events.sql frame_events.out
