@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "80ec4838_48ebf2e0",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-25T13:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "669a56ac_f614e55d",
+      "range": {
+        "startLine": 475,
+        "startChar": 2,
+        "endLine": 475,
+        "endChar": 48
+      },
+      "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4308ea42_40960752",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 24
@@ -45,6 +69,30 @@
       "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a48b2c07_6b441320",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-25T13:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4308ea42_40960752",
+      "range": {
+        "startLine": 494,
+        "startChar": 4,
+        "endLine": 494,
+        "endChar": 36
+      },
+      "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "355602b8_d2579a32",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-25T13:18:38Z",
+      "side": 1,
+      "message": "Rejecting *handshakes* for shutting_down data sources sounds like a great idea. Otherwise we still have the race between HandleClientConnection and the OnDataAvailable.",
+      "parentUuid": "b7644bf7_c93b1706",
+      "range": {
+        "startLine": 501,
+        "startChar": 16,
+        "endLine": 501,
+        "endChar": 31
+      },
+      "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7bcde39_a174f5b5",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 24
@@ -91,6 +163,30 @@
       "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd77ef6c_e3bb478d",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-25T13:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7bcde39_a174f5b5",
+      "range": {
+        "startLine": 545,
+        "startChar": 62,
+        "endLine": 545,
+        "endChar": 75
+      },
+      "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "677fb4a4_c5760c5b",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-25T13:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d74cd1_ad0c6c84",
+      "range": {
+        "startLine": 930,
+        "startChar": 2,
+        "endLine": 930,
+        "endChar": 4
+      },
+      "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "450365e8_32c04166",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 24
@@ -137,6 +257,30 @@
       "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f61cff_aec32597",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-25T13:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "450365e8_32c04166",
+      "range": {
+        "startLine": 945,
+        "startChar": 10,
+        "endLine": 945,
+        "endChar": 41
+      },
+      "revId": "7a3a6bb9542c1aa8e72bccfae612f187026e3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
