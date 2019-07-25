@@ -513,9 +513,10 @@ function AdvancedSettings(cssClass: string) {
           set: (cfg, val) => cfg.ftraceExtraEvents = val,
           get: (cfg) => cfg.ftraceExtraEvents
         } as TextareaAttrs)),
+      globals.state.videoEnabled ?
       m(Probe,
         {
-          title: 'Screen Recording',
+          title: 'Screen recording',
           img: '',
           descr: `Records the screen along with running a trace. Max
                   time of recording is 3 minutes (180 seconds).`,
@@ -530,7 +531,7 @@ function AdvancedSettings(cssClass: string) {
           unit: 'm:s',
           set: (cfg, val) => cfg.durationMs = val,
           get: (cfg) => cfg.durationMs,
-        } as SliderAttrs),));
+        } as SliderAttrs),) : null);
 }
 
 function Instructions(cssClass: string) {
@@ -548,12 +549,10 @@ function Instructions(cssClass: string) {
 
   const pbtx = data ? data.pbtxt : '';
   let cmd = '';
-
   if (cfg.screenRecord) {
     cmd += `adb shell screenrecord --time-limit ${time}`;
     cmd += ' "/sdcard/tracescr.mp4" &\\\n';
   }
-
   cmd += 'adb shell perfetto \\\n';
   cmd += '  -c - --txt \\\n';
   cmd += '  -o /data/misc/perfetto-traces/trace \\\n';
@@ -651,59 +650,56 @@ export const RecordPage = createPage({
         '.record-page',
         m('.record-container',
           m('.record-menu',
+            {onclick: () => globals.rafScheduler.scheduleFullRedraw()},
             m('header', 'Trace config'),
-            m(
-                'ul',
-                m('a[href="#!/record?p=buffers"]',
-                  m(`li${routePage === 'buffers' ? '.active' : ''}`,
-                    m('i.material-icons', 'tune'),
-                    m('.title', 'Recording settings'),
-                    m('.sub', 'Buffer mode, size and duration'))),
-                m('a[href="#!/record?p=instructions"]',
-                  m(`li${routePage === 'instructions' ? '.active' : ''}`,
-                    m('i.material-icons.rec', 'fiber_manual_record'),
-                    m('.title', 'Start recording'),
-                    m('.sub', 'Generate config and instructions'))),
-                ),
+            m('ul',
+              m('a[href="#!/record?p=buffers"]',
+                m(`li${routePage === 'buffers' ? '.active' : ''}`,
+                  m('i.material-icons', 'tune'),
+                  m('.title', 'Recording settings'),
+                  m('.sub', 'Buffer mode, size and duration'))),
+              m('a[href="#!/record?p=instructions"]',
+                m(`li${routePage === 'instructions' ? '.active' : ''}`,
+                  m('i.material-icons.rec', 'fiber_manual_record'),
+                  m('.title', 'Start recording'),
+                  m('.sub', 'Generate config and instructions'))), ),
             m('header', 'Probes'),
-            m(
-                'ul',
-                m('a[href="#!/record?p=cpu"]',
-                  m(`li${routePage === 'cpu' ? '.active' : ''}`,
-                    m('i.material-icons', 'subtitles'),
-                    m('.title', 'CPU'),
-                    m('.sub', 'CPU usage, scheduling, wakeups'))),
-                m('a[href="#!/record?p=gpu"]',
-                  m(`li${routePage === 'gpu' ? '.active' : ''}`,
-                    m('i.material-icons', 'subtitles'),
-                    m('.title', 'GPU'),
-                    m('.sub', 'GPU frequency'))),
-                m('a[href="#!/record?p=power"]',
-                  m(`li${routePage === 'power' ? '.active' : ''}`,
-                    m('i.material-icons', 'battery_charging_full'),
-                    m('.title', 'Power'),
-                    m('.sub', 'Battery and other energy counters'))),
-                m('a[href="#!/record?p=memory"]',
-                  m(`li${routePage === 'memory' ? '.active' : ''}`,
-                    m('i.material-icons', 'memory'),
-                    m('.title', 'Memory'),
-                    m('.sub', 'Physical mem, VM, LMK'))),
-                m('a[href="#!/record?p=android"]',
-                  m(`li${routePage === 'android' ? '.active' : ''}`,
-                    m('i.material-icons', 'android'),
-                    m('.title', 'Android apps & svcs'),
-                    m('.sub', 'atrace and logcat'))),
-                m('a[href="#!/record?p=chrome"]',
-                  m(`li${routePage === 'chrome' ? '.active' : ''}`,
-                    m('i.material-icons', 'laptop_chromebook'),
-                    m('.title', 'Chrome'),
-                    m('.sub', 'Chrome traces'))),
-                m('a[href="#!/record?p=advanced"]',
-                  m(`li${routePage === 'advanced' ? '.active' : ''}`,
-                    m('i.material-icons', 'settings'),
-                    m('.title', 'Advanced settings'),
-                    m('.sub', 'Complicated stuff for wizards'))),
-                )),
+            m('ul',
+              m('a[href="#!/record?p=cpu"]',
+                m(`li${routePage === 'cpu' ? '.active' : ''}`,
+                  m('i.material-icons', 'subtitles'),
+                  m('.title', 'CPU'),
+                  m('.sub', 'CPU usage, scheduling, wakeups'))),
+              m('a[href="#!/record?p=gpu"]',
+                m(`li${routePage === 'gpu' ? '.active' : ''}`,
+                  m('i.material-icons', 'subtitles'),
+                  m('.title', 'GPU'),
+                  m('.sub', 'GPU frequency'))),
+              m('a[href="#!/record?p=power"]',
+                m(`li${routePage === 'power' ? '.active' : ''}`,
+                  m('i.material-icons', 'battery_charging_full'),
+                  m('.title', 'Power'),
+                  m('.sub', 'Battery and other energy counters'))),
+              m('a[href="#!/record?p=memory"]',
+                m(`li${routePage === 'memory' ? '.active' : ''}`,
+                  m('i.material-icons', 'memory'),
+                  m('.title', 'Memory'),
+                  m('.sub', 'Physical mem, VM, LMK'))),
+              m('a[href="#!/record?p=android"]',
+                m(`li${routePage === 'android' ? '.active' : ''}`,
+                  m('i.material-icons', 'android'),
+                  m('.title', 'Android apps & svcs'),
+                  m('.sub', 'atrace and logcat'))),
+              m('a[href="#!/record?p=chrome"]',
+                m(`li${routePage === 'chrome' ? '.active' : ''}`,
+                  m('i.material-icons', 'laptop_chromebook'),
+                  m('.title', 'Chrome'),
+                  m('.sub', 'Chrome traces'))),
+              m('a[href="#!/record?p=advanced"]',
+                m(`li${routePage === 'advanced' ? '.active' : ''}`,
+                  m('i.material-icons', 'settings'),
+                  m('.title', 'Advanced settings'),
+                  m('.sub', 'Complicated stuff for wizards'))), )),
           pages));
   }
 });

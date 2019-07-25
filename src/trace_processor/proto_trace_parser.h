@@ -100,11 +100,13 @@ class ProtoTraceParser : public TraceParser {
   void ParseSystemInfo(ConstBytes);
   void ParseTrackEvent(int64_t ts,
                        int64_t tts,
+                       int64_t ticount,
                        ProtoIncrementalState::PacketSequenceState*,
                        ConstBytes);
   void ParseLegacyEventAsRawEvent(
       int64_t ts,
       int64_t tts,
+      int64_t ticount,
       UniqueTid utid,
       StringId category_id,
       StringId name_id,
@@ -128,6 +130,7 @@ class ProtoTraceParser : public TraceParser {
   void ParseChromeBenchmarkMetadata(ConstBytes);
   void ParseMetatraceEvent(int64_t ts, ConstBytes);
   void ParseGpuCounterEvent(int64_t ts, ConstBytes);
+  void ParseGpuRenderStageEvent(int64_t ts, ConstBytes);
   void ParseAndroidPackagesList(ConstBytes);
 
  private:
@@ -171,6 +174,8 @@ class ProtoTraceParser : public TraceParser {
   const StringId legacy_event_duration_ns_key_id_;
   const StringId legacy_event_thread_timestamp_ns_key_id_;
   const StringId legacy_event_thread_duration_ns_key_id_;
+  const StringId legacy_event_thread_instruction_count_key_id_;
+  const StringId legacy_event_thread_instruction_delta_key_id_;
   const StringId legacy_event_use_async_tts_key_id_;
   const StringId legacy_event_global_id_key_id_;
   const StringId legacy_event_local_id_key_id_;
@@ -186,6 +191,8 @@ class ProtoTraceParser : public TraceParser {
   std::vector<StringId> rss_members_;
   std::vector<StringId> power_rails_strs_id_;
   std::unordered_map<uint32_t, const StringId> gpu_counter_ids_;
+  std::vector<StringId> gpu_hw_queue_ids_;
+  std::vector<StringId> gpu_render_stage_ids_;
 
   struct FtraceMessageStrings {
     // The string id of name of the event field (e.g. sched_switch's id).
