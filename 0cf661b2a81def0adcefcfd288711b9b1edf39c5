@@ -22,6 +22,30 @@
       "revId": "0cf661b2a81def0adcefcfd288711b9b1edf39c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080a4331_f5ad3e1a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-25T00:05:20Z",
+      "side": 0,
+      "message": "Oooh fair enough. I removed it mainly for consistency in the spirit of \"if it\u0027s really needed we can add in as an opt-in\". But you are right makes tests trickier. readded.\nAt this point for consistency I\u0027d always set both will_notify_on_start and stop. That also makes the deferred stop easier to use and removes extra complexity in here.",
+      "parentUuid": "605f9774_37dabc65",
+      "range": {
+        "startLine": 594,
+        "startChar": 21,
+        "endLine": 594,
+        "endChar": 45
+      },
+      "revId": "0cf661b2a81def0adcefcfd288711b9b1edf39c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
