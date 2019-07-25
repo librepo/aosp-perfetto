@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bba3d442_2027911c",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-25T08:50:48Z",
+      "side": 1,
+      "message": "Split off the thread_ts_ns into its own line for readability.",
+      "range": {
+        "startLine": 277,
+        "startChar": 29,
+        "endLine": 280,
+        "endChar": 17
+      },
+      "revId": "0f5e66f92d35b16ccad25eefda61fac6978fbecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61d70ad6_ae30489a",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-25T08:50:48Z",
+      "side": 1,
+      "message": "Should we ever have this !\u003d 0 when the thread_ts is set?",
+      "range": {
+        "startLine": 285,
+        "startChar": 75,
+        "endLine": 286,
+        "endChar": 38
+      },
+      "revId": "0f5e66f92d35b16ccad25eefda61fac6978fbecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
