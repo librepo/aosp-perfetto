@@ -284,6 +284,10 @@ function onInputElementFileSelectionChanged(e: Event) {
 
   if (e.target.dataset['video'] === '1') {
     globals.dispatch(Actions.openVideoFromFile({file}));
+    globals.dispatch(Actions.executeQuery({
+      engineId: '0', queryId: 'command',
+      query: "select ts from process left join sched where \
+              name = 'screenrecord' limit 1"}));
     e.target.files = null;
     return;
   }

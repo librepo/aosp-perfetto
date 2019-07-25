@@ -322,8 +322,12 @@ export const StateActions = {
 
   toggleVideo(state: StateDraft): void {
     state.videoEnabled = !state.videoEnabled;
-    state.videoMessage = "You have enabled Perfetto's video components. Press \
-    'View hotkeys' in order to see the commands for the settings below.";
+    state.videoMessage = `You have enabled Perfetto's video components. In ` +
+    `order to ensure that the video and trace are in sync, in the input box ` +
+    `below, enter the timestamp from the top left corner of the ` +
+    `video that corresponds to the first frame (f = 1) and then press ` +
+    `'Enter'. For additional information on enabling the settings below, ` +
+    `press 'View hotkeys' on the sidebar.`;
     if (!state.videoEnabled) {
       state.video = null;
       state.flagPauseEnabled = false;
@@ -340,13 +344,13 @@ export const StateActions = {
     } else {
       state.flagPauseEnabled = !state.flagPauseEnabled;
       if (state.flagPauseEnabled) {
-        state.videoMessage = "You have enabled pause/flag synchronization. Now \
-        when you pause the video, a video flag will be drawn at the \
-        corresponding point in the trace timeline. Additionally, flagging a \
-        point on the trace timeline will add a video flag and change the \
-        video's position to that point.";
+        state.videoMessage = `You have enabled pause/flag synchronization. ` +
+        `Now when you pause the video, a video flag will be drawn at the ` +
+        `corresponding point in the trace timeline. Additionally, flagging a ` +
+        `point on the trace timeline will add a video flag and change the ` +
+        `video's position to that point.`;
       } else {
-        state.videoMessage = "You have disabled pause/flag synchronization.";
+        state.videoMessage = `You have disabled pause/flag synchronization.`;
       }
     }
   },
@@ -357,11 +361,11 @@ export const StateActions = {
     } else {
       state.scrubbingEnabled = !state.scrubbingEnabled;
       if (state.scrubbingEnabled) {
-        state.videoMessage = "You have enabled timeline scrubbing. Now when \
-        you play the video, it will remain paused and allow you to mouse over \
-        the trace timeline in order to change its position.";
+        state.videoMessage = `You have enabled timeline scrubbing. Now when ` +
+        `you play the video, it will remain paused and allow you to mouse ` +
+        `over the trace timeline in order to change its position.`;
       } else {
-        state.videoMessage = "You have disabled timeline scrubbing.";
+        state.videoMessage = `You have disabled timeline scrubbing.`;
       }
     }
   },

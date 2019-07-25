@@ -549,8 +549,9 @@ function Instructions(cssClass: string) {
   let cmd = '';
 
   if (cfg.screenRecord) {
-    cmd += `adb shell screenrecord --time-limit ${time}`;
-    cmd += ' "/sdcard/tracescr.mp4" &\\\n';
+    cmd += `adb shell screenrecord --time-limit ${time} \\\n`;
+    cmd += `  --show-frame-time --monotonic-time \\\n`;
+    cmd += '  "/sdcard/tracescr.mp4" &\\\n';
   }
 
   cmd += 'adb shell perfetto \\\n';

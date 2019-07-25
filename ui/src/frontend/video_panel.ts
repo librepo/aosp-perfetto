@@ -52,6 +52,14 @@ export class VideoPanel implements m.ClassComponent {
                                globals.state.traceTime.startSec;
           }
         },
+        onloadedmetadata: () => {
+          const resp = globals.queryResults.get('command') as QueryResponse;
+          const traceTs = parseInt(resp.rows[0]['ts'].toString());
+          globals.queryResults.delete('command');
+          globals.rafScheduler.scheduleFullRedraw();
+          globals.dispatch(Actions.deleteQuery({queryId: 'command'}));
+          globals.dispatch(Actions.setTraceTs({ts: traceTs}));
+        }
       },
       m('source', { src: globals.state.video, type: 'video/mp4' })));
     const vidMessages = [];
@@ -59,36 +67,26 @@ export class VideoPanel implements m.ClassComponent {
     const tSetting = "Timeline scrubbing: ";
     vidMessages.push(
       (m('h1', { class: 'video-panel-message' }, globals.state.videoMessage)),
-      (m('h1', { class: 'video-panel-setting' }, "\n Current settings: \n")),
       (m('hr', { color: '#fff' })),
+      (m('h1', { class: 'video-panel-setting' }, "\n Timestamp: \n")),
+      (m('input[type=number][placeholder=Enter timestamp of first frame]', {
+        class: 'video-panel-input',
+        onchange: (e: Event) => {
+          const elem = e.target as HTMLInputElement;
+          const vidTs = parseInt(elem.value);
+          const ts = (globals.state.traceTs - vidTs) / 1e9;
+          globals.dispatch(Actions.setOffset({ts}));
+        },
+      })),
+      (m('hr', { color: '#fff' })),
+      (m('h1', { class: 'video-panel-setting' }, "\n Settings: \n")),
       (m('h1', { class: 'video-panel-setting' },
         globals.state.flagPauseEnabled ?
         pSetting.concat("Enabled") : pSetting.concat("Disabled"))),
       (m('h1', { class: 'video-panel-setting' },
         globals.state.scrubbingEnabled ?
         tSetting.concat("Enabled") : tSetting.concat("Disabled"))),
-      (m('hr', { color: '#fff' })),
-      (m('input[type=number]', {
-        onchange: (e: Event) => {
-          const elem = e.target as HTMLInputElement;
-          globals.dispatch(Actions.executeQuery({
-            engineId: '0', queryId: 'command',
-            query: "select ts from process left join sched where \
-                    name = 'screenrecord' limit 1"}));
-          const resp = globals.queryResults.get('command') as QueryResponse;
-          const traceTs = parseInt(resp.rows[0]['ts'].toString());
-          globals.queryResults.delete('command');
-          globals.rafScheduler.scheduleFullRedraw();
-          globals.dispatch(Actions.deleteQuery({queryId: 'command'}));
-          globals.dispatch(Actions.setTraceTs({ts: traceTs}));
-          const vidTs = parseInt(elem.value);
-          const ts = (globals.state.traceTs - vidTs) / 1e9;
-          // globals.dispatch(Actions.setOffset({ts}));
-          console.log(ts);
-          // console.log(vidTs);
-          // console.log(parseInt(resp.rows[0]['ts'].toString()));
-        }
-      })));
+      (m('hr', { color: '#fff' })));
     vidSections.push(vidMessages);
     return m('.video-panel', vidSections);
   }

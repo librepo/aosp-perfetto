@@ -148,11 +148,10 @@ button.close {
 .video-panel-message {
   position: sticky;
   word-wrap: break-word;
-  font-size: 20;
   font-weight: 400;
   font-family: "Raleway";
   line-height: 1.5;
-  padding: 10px 10px 10px 5px;
+  padding: 10px 10px 0px 5px;
   color: #fff;
   width: 320px;
 }
@@ -160,13 +159,25 @@ button.close {
 .video-panel-setting {
   position: sticky;
   word-wrap: break-word;
-  font-size: 20;
   font-weight: 400;
   font-family: "Raleway";
   line-height: 1.5;
   padding: 0px 0px 0px 5px;
   color: #fff;
   width: 320px;
+}
+
+.video-panel-input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 17.5px;
+  font-weight: 400;
+  font-family: "Raleway";
+  line-height: 1.5;
+  padding: 0px 0px 0px 5px;
+  width: 320px;
+  outline: none;
 }
 
 .alerts {
