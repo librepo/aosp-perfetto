@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eea41a6_1d0670c6",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-25T22:36:14Z",
+      "side": 1,
+      "message": "1. IMHO std::stable_partition is overkill. I didn\u0027t even knew it existed.\n2. Polling that at the end is not enough, you really want to poll it after all the other data sources have acked. Other data sources might flush asynchronously.\nI would leave this loop as is and then re-flush only the meta-trace one after all of them have acked.\nIf you flush the metatrace one *after* all other haave flushed you risk to never flush it if one of them times out.\nSO I think you really want it to flush it twice: together with the others and as a final step afterwards.",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 0
+      },
+      "revId": "57c4306c8a7510ffe40284395985e86233d551d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
