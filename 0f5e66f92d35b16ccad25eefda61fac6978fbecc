@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "74404677_7644f82b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-25T10:10:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bba3d442_2027911c",
+      "range": {
+        "startLine": 277,
+        "startChar": 29,
+        "endLine": 280,
+        "endChar": 17
+      },
+      "revId": "0f5e66f92d35b16ccad25eefda61fac6978fbecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61d70ad6_ae30489a",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "0f5e66f92d35b16ccad25eefda61fac6978fbecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a31047b_5b3c15e5",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-25T10:10:16Z",
+      "side": 1,
+      "message": "could be negative if the slice was never completed (placeholder value is -1). added a comment",
+      "parentUuid": "61d70ad6_ae30489a",
+      "range": {
+        "startLine": 285,
+        "startChar": 75,
+        "endLine": 286,
+        "endChar": 38
+      },
+      "revId": "0f5e66f92d35b16ccad25eefda61fac6978fbecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
