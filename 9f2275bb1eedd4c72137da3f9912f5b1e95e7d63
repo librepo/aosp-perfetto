@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "ef133c84_2fe608c1",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-26T18:10:39Z",
+      "side": 1,
+      "message": "Ah, I see -- I think I conflated \"takes ownership\" \u003d\u003d \"will be closed\". The main thing is that we\u0027re not leaking fds in either setup -- it\u0027s just that the point in time at which the fd is closed is different like you pointed out. Anyway, the dup() approach is a bit more convenient so let\u0027s stick with that.",
+      "parentUuid": "dfd4e343_5229b057",
+      "range": {
+        "startLine": 280,
+        "startChar": 57,
+        "endLine": 280,
+        "endChar": 77
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b42229d7_abe30ff1",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
