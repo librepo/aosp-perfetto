@@ -36,6 +36,8 @@ from oauth2client.client import GoogleCredentials
 from config import DB, SANDBOX_IMG
 from common_utils import init_logging, req, ConcurrentModificationError, SCOPES
 
+CUR_DIR = os.path.dirname(__file__)
+
 SCOPES.append('https://www.googleapis.com/auth/firebase.database')
 SCOPES.append('https://www.googleapis.com/auth/userinfo.email')
 
@@ -69,6 +71,19 @@ def log_thread(job_id, queue):
     req('PATCH', uri, body=batch)
   logging.debug('Uploader thread terminated')
 
+
+def upload_and_remove_perf_test_metrics(artifacts_dir, job_id):
+  perf_metrics_dir = os.path.join(artifacts_dir, 'perf-test-metrics')
+  if os.path.exists(perf_metrics_dir):
+    if os.getenv('PERFETTO_TEST_GIT_REF') == 'ref/heads/master':
+      common_cmd = [
+        os.path.join(CUR_DIR, 'test_metrics_uploader.py'), '--job-id', job_id
+      ]
+      subprocess.call(common_cmd +
+                      ['--test-type', 'queries', 'tp-perf-queries.json'])
+      subprocess.call(common_cmd +
+                      ['--test-type', 'metrics', 'tp-perf-metrics.json'])
+    shutil.rmtree(perf_metrics_dir)
 
 
 def main(argv):
@@ -171,6 +186,7 @@ def main(argv):
   log_thd.join()
 
   if artifacts_dir:
+    upload_and_remove_test_perf_metrics(artifacts_dir, job_id)
     os.rename(artifacts_tmp, artifacts_dir)
 
   return res
