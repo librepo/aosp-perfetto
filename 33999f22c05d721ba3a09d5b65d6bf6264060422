@@ -16,6 +16,41 @@
       "revId": "33999f22c05d721ba3a09d5b65d6bf6264060422",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27b2d0b_a0d357b4",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-26T16:02:10Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "17e532d0_69d07d99",
+      "revId": "33999f22c05d721ba3a09d5b65d6bf6264060422",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29848e95_3334cdc3",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-26T16:02:10Z",
+      "side": 1,
+      "message": "nit: probably just make this all one string and prefer single quotes or backticks\nhttp://go/js-style#features-string-literals",
+      "revId": "33999f22c05d721ba3a09d5b65d6bf6264060422",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
