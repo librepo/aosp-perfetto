@@ -17,6 +17,7 @@ import * as m from 'mithril';
 import {globals} from './globals';
 import {Actions} from '../common/actions';
 import {randomColor} from './colorizer';
+import {QueryResponse} from '../common/queries';
 
 export class VideoPanel implements m.ClassComponent {
   view() {
@@ -27,15 +28,32 @@ export class VideoPanel implements m.ClassComponent {
         controls: true,
         width: 320,
         currentTime: globals.frontendLocalState.vidTimestamp -
+<<<<<<< HEAD   (7556aa UI: Added timeline scrubbing and hid all video components)
                      globals.state.traceTime.startSec,
+=======
+                     globals.state.traceTime.startSec +
+                     globals.state.offset,
+>>>>>>> BRANCH (fee01c Merge branch 'master' of https://android.googlesource.com/pl)
         onpause: (e: Event) => {
           const elem = e.target as HTMLVideoElement;
           if (globals.state.flagPauseEnabled && !(elem.ended)) {
+<<<<<<< HEAD   (7556aa UI: Added timeline scrubbing and hid all video components)
             const timestamp = elem.currentTime + globals.state.traceTime.startSec;
+=======
+            const timestamp = elem.currentTime +
+                              globals.state.traceTime.startSec -
+                              globals.state.offset;
+>>>>>>> BRANCH (fee01c Merge branch 'master' of https://android.googlesource.com/pl)
             const color = randomColor();
             const isMovie = true;
             globals.dispatch(Actions.addNote({timestamp, color, isMovie}));
+<<<<<<< HEAD   (7556aa UI: Added timeline scrubbing and hid all video components)
             elem.currentTime = timestamp - globals.state.traceTime.startSec;
+=======
+            elem.currentTime = timestamp -
+                               globals.state.traceTime.startSec +
+                               globals.state.offset;
+>>>>>>> BRANCH (fee01c Merge branch 'master' of https://android.googlesource.com/pl)
             globals.frontendLocalState.setVidTimestamp(timestamp);
           }
         },
@@ -45,10 +63,22 @@ export class VideoPanel implements m.ClassComponent {
             elem.currentTime = globals.frontendLocalState.vidTimestamp -
                                globals.state.traceTime.startSec;
           }
+<<<<<<< HEAD   (7556aa UI: Added timeline scrubbing and hid all video components)
+=======
+        },
+        onloadedmetadata: () => {
+          const resp = globals.queryResults.get('command') as QueryResponse;
+          const traceTs = parseInt(resp.rows[0]['ts'].toString());
+          globals.queryResults.delete('command');
+          globals.rafScheduler.scheduleFullRedraw();
+          globals.dispatch(Actions.deleteQuery({queryId: 'command'}));
+          globals.dispatch(Actions.setTraceTs({ts: traceTs}));
+>>>>>>> BRANCH (fee01c Merge branch 'master' of https://android.googlesource.com/pl)
         }
       },
       m('source', { src: globals.state.video, type: 'video/mp4' })));
     const vidMessages = [];
+<<<<<<< HEAD   (7556aa UI: Added timeline scrubbing and hid all video components)
     const defaultMsg = m('h1', {
       class: 'video-panel-message'
     },
@@ -98,6 +128,32 @@ export class VideoPanel implements m.ClassComponent {
     if (globals.state.scrubbingEnabled) {
       vidMessages[0] = tMsg;
     }
+=======
+    const pSetting = "Pause/flag synchronization: ";
+    const tSetting = "Timeline scrubbing: ";
+    vidMessages.push(
+      (m('h1', { class: 'video-panel-message' }, globals.state.videoMessage)),
+      (m('hr', { color: '#fff' })),
+      (m('h1', { class: 'video-panel-setting' }, "\n Timestamp: \n")),
+      (m('input[type=number][placeholder=Enter timestamp of first frame]', {
+        class: 'video-panel-input',
+        onchange: (e: Event) => {
+          const elem = e.target as HTMLInputElement;
+          const vidTs = parseInt(elem.value);
+          const ts = (globals.state.traceTs - vidTs) / 1e9;
+          globals.dispatch(Actions.setOffset({ts}));
+        },
+      })),
+      (m('hr', { color: '#fff' })),
+      (m('h1', { class: 'video-panel-setting' }, "\n Settings: \n")),
+      (m('h1', { class: 'video-panel-setting' },
+        globals.state.flagPauseEnabled ?
+        pSetting.concat("Enabled") : pSetting.concat("Disabled"))),
+      (m('h1', { class: 'video-panel-setting' },
+        globals.state.scrubbingEnabled ?
+        tSetting.concat("Enabled") : tSetting.concat("Disabled"))),
+      (m('hr', { color: '#fff' })));
+>>>>>>> BRANCH (fee01c Merge branch 'master' of https://android.googlesource.com/pl)
     vidSections.push(vidMessages);
     return m('.video-panel', vidSections);
   }

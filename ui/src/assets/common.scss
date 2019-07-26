@@ -93,7 +93,7 @@ body {
       "sidebar alerts"
       "sidebar page";
     grid-template-rows: var(--topbar-height) auto 1fr;
-    grid-template-columns: var(--sidebar-width) auto;
+    grid-template-columns: auto 1fr;
     color: #121212;
 }
 
@@ -148,6 +148,7 @@ button.close {
 .video-panel-message {
   position: sticky;
   word-wrap: break-word;
+<<<<<<< HEAD   (7556aa UI: Added timeline scrubbing and hid all video components)
   font-size: 20;
   font-weight: 400;
   font-family: "Raleway";
@@ -167,6 +168,38 @@ button.close {
   padding: 0px 0px 0px 5px;
   color: #fff;
   width: 320px;
+=======
+  font-weight: 400;
+  font-family: "Raleway";
+  line-height: 1.5;
+  padding: 10px 10px 0px 5px;
+  color: #fff;
+  width: 320px;
+}
+
+.video-panel-setting {
+  position: sticky;
+  word-wrap: break-word;
+  font-weight: 400;
+  font-family: "Raleway";
+  line-height: 1.5;
+  padding: 0px 0px 0px 5px;
+  color: #fff;
+  width: 320px;
+}
+
+.video-panel-input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 17.5px;
+  font-weight: 400;
+  font-family: "Raleway";
+  line-height: 1.5;
+  padding: 0px 0px 0px 5px;
+  width: 320px;
+  outline: none;
+>>>>>>> BRANCH (fee01c Merge branch 'master' of https://android.googlesource.com/pl)
 }
 
 .alerts {
@@ -307,9 +340,10 @@ button.close {
             grid-area: title;
             margin: 0;
             font-size: 14px;
+            overflow: hidden;
             text-overflow: ellipsis;
             text-align: left;
-            direction: rtl;
+            white-space: nowrap;
             font-family: 'Google Sans';
             color: hsl(213, 22%, 30%);
         }
@@ -633,10 +667,11 @@ button.query-ctrl {
     h1 {
       grid-area: title;
       font-size: 14px;
+      overflow: hidden;
       text-overflow: ellipsis;
       font-family: 'Google Sans';
+      white-space: nowrap;
       text-align: left;
-      direction: rtl;
     }
     .fold-button {
       grid-area: fold-button;

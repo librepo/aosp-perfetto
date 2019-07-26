@@ -83,9 +83,18 @@ export const StateActions = {
     state.videoEnabled = true;
   },
 
-  convertTraceToJson(_: StateDraft, args: {file: File}): void {
-    ConvertTrace(args.file);
+  setTraceTs(state: StateDraft, args: {ts: number}): void {
+    state.traceTs = args.ts;
   },
+
+  setOffset(state: StateDraft, args: {ts: number}): void {
+    state.offset = args.ts;
+  },
+
+  convertTraceToJson(_: StateDraft, args: {file: File, truncate: boolean}):
+      void {
+        ConvertTrace(args.file, args.truncate);
+      },
 
   openTraceFromUrl(state: StateDraft, args: {url: string}): void {
     clearTraceState(state);
@@ -113,7 +122,8 @@ export const StateActions = {
 
   addTrack(state: StateDraft, args: {
     id?: string; engineId: string; kind: string; name: string;
-    trackGroup?: string; config: {};
+    trackGroup?: string;
+    config: {};
   }): void {
     const id = args.id !== undefined ? args.id : `${state.nextId++}`;
     state.tracks[id] = {
@@ -312,6 +322,15 @@ export const StateActions = {
 
   toggleVideo(state: StateDraft): void {
     state.videoEnabled = !state.videoEnabled;
+<<<<<<< HEAD   (7556aa UI: Added timeline scrubbing and hid all video components)
+=======
+    state.videoMessage = `You have enabled Perfetto's video components. In ` +
+    `order to ensure that the video and trace are in sync, in the input box ` +
+    `below, enter the timestamp from the top left corner of the ` +
+    `video that corresponds to the first frame (f = 1) and then press ` +
+    `'Enter'. For additional information on enabling the settings below, ` +
+    `press 'View hotkeys' on the sidebar.`;
+>>>>>>> BRANCH (fee01c Merge branch 'master' of https://android.googlesource.com/pl)
     if (!state.videoEnabled) {
       state.video = null;
       state.flagPauseEnabled = false;
@@ -327,6 +346,30 @@ export const StateActions = {
       state.flagPauseEnabled = false;
     } else {
       state.flagPauseEnabled = !state.flagPauseEnabled;
+      if (state.flagPauseEnabled) {
+        state.videoMessage = `You have enabled pause/flag synchronization. ` +
+        `Now when you pause the video, a video flag will be drawn at the ` +
+        `corresponding point in the trace timeline. Additionally, flagging a ` +
+        `point on the trace timeline will add a video flag and change the ` +
+        `video's position to that point.`;
+      } else {
+        state.videoMessage = `You have disabled pause/flag synchronization.`;
+      }
+    }
+  },
+
+  toggleScrubbing(state: StateDraft): void {
+    if (state.video === null) {
+      state.scrubbingEnabled = false;
+    } else {
+      state.scrubbingEnabled = !state.scrubbingEnabled;
+      if (state.scrubbingEnabled) {
+        state.videoMessage = `You have enabled timeline scrubbing. Now when ` +
+        `you play the video, it will remain paused and allow you to mouse ` +
+        `over the trace timeline in order to change its position.`;
+      } else {
+        state.videoMessage = `You have disabled timeline scrubbing.`;
+      }
     }
   },
 
@@ -371,6 +414,10 @@ export const StateActions = {
       utid: args.utid,
       id: args.id,
     };
+  },
+
+  selectChromeSlice(state: StateDraft, args: {slice_id: number}): void {
+    state.currentSelection = {kind: 'CHROME_SLICE', id: args.slice_id};
   },
 
   selectTimeSpan(

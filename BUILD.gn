@@ -63,6 +63,7 @@ group("all") {
       "protos/perfetto/trace:merged_trace",  # For syntax-checking the proto.
       "src/ipc/protoc_plugin:ipc_plugin($host_toolchain)",
       "src/tracing:client_api",
+      "test:client_api_example",
       "tools:protoc_helper",
     ]
     if (perfetto_build_standalone) {
@@ -73,6 +74,7 @@ group("all") {
         "test/configs",
         "tools/ftrace_proto_gen:ftrace_proto_gen",
         "tools/proto_to_cpp",
+        "tools/protoprofile",
         "tools/trace_to_text",
         "tools/trace_to_text:trace_to_text_lite_host($host_toolchain)",
 

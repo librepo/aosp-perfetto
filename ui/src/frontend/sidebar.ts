@@ -102,11 +102,6 @@ const SECTIONS = [
     expanded: true,
     items: [
       {t: 'Open trace file', a: popupFileSelectionDialog, i: 'folder_open'},
-      {
-        t: 'Open with legacy UI',
-        a: popupFileSelectionDialogOldUI,
-        i: 'folder_open'
-      },
       {t: 'Record new trace', a: navigateRecord, i: 'fiber_smart_record'},
       {t: 'Show timeline', a: navigateViewer, i: 'line_style'},
       {
@@ -120,6 +115,23 @@ const SECTIONS = [
         a: downloadTrace,
         i: 'file_download',
         disableInLocalOnlyMode: true,
+      },
+    ],
+  },
+  {
+    title: 'Legacy UI',
+    expanded: true,
+    summary: 'Open trace with legacy UI',
+    items: [
+      {
+        t: 'Open with legacy UI',
+        a: popupFileSelectionDialogOldUI,
+        i: 'folder_open'
+      },
+      {
+        t: 'Truncate and open',
+        a: popupFileSelectionDialogOldUITruncate,
+        i: 'flip'
       },
     ],
   },
@@ -207,7 +219,13 @@ const vidSection = {
 
 function showHotkeys() {
   let hks = '';
+<<<<<<< HEAD   (7556aa UI: Added timeline scrubbing and hid all video components)
   hks += "'v': Shows/hides video components \n";
+=======
+  hks += "'v': Shows/hides video components \n \n";
+  hks += "A video must be open in order for the commands below to function: \
+          \n \n";
+>>>>>>> BRANCH (fee01c Merge branch 'master' of https://android.googlesource.com/pl)
   hks += "'p': Enables/disables pause/flag synchronization \n";
   hks += "'t': Enables/disables timeline scrubbing \n";
   alert(hks);
@@ -222,13 +240,23 @@ function popupFileSelectionDialog(e: Event) {
   e.preventDefault();
   delete getFileElement().dataset['useCatapultLegacyUi'];
   delete getFileElement().dataset['video'];
+  delete getFileElement().dataset['truncate'];
   getFileElement().click();
 }
 
 function popupFileSelectionDialogOldUI(e: Event) {
   e.preventDefault();
   delete getFileElement().dataset['video'];
+  delete getFileElement().dataset['truncate'];
   getFileElement().dataset['useCatapultLegacyUi'] = '1';
+  getFileElement().click();
+}
+
+function popupFileSelectionDialogOldUITruncate(e: Event) {
+  e.preventDefault();
+  delete getFileElement().dataset['video'];
+  getFileElement().dataset['useCatapultLegacyUi'] = '1';
+  getFileElement().dataset['truncate'] = '1';
   getFileElement().click();
 }
 
@@ -253,21 +281,43 @@ function onInputElementFileSelectionChanged(e: Event) {
   }
   if (!e.target.files) return;
   const file = e.target.files[0];
+  // Reset the value so onchange will be fired with the same file.
+  e.target.value = '';
 
   globals.frontendLocalState.localOnlyMode = false;
 
   if (e.target.dataset['video'] === '1') {
     globals.dispatch(Actions.openVideoFromFile({file}));
+<<<<<<< HEAD   (7556aa UI: Added timeline scrubbing and hid all video components)
+=======
+    globals.dispatch(Actions.executeQuery({
+      engineId: '0', queryId: 'command',
+      query: "select ts from process left join sched where \
+              name = 'screenrecord' limit 1"}));
+>>>>>>> BRANCH (fee01c Merge branch 'master' of https://android.googlesource.com/pl)
     e.target.files = null;
     return;
   }
 
   if (e.target.dataset['useCatapultLegacyUi'] === '1') {
-    // Switch back the old catapult UI.
+    // Switch back to the old catapult UI.
     if (isLegacyTrace(file.name)) {
       openFileWithLegacyTraceViewer(file);
     } else {
-      globals.dispatch(Actions.convertTraceToJson({file}));
+      if (e.target.dataset['truncate'] === '1') {
+        globals.dispatch(Actions.convertTraceToJson({file, truncate: true}));
+        return;
+      } else if (file.size > 1024 * 1024 * 50) {
+        const size = Math.round(file.size / (1024 * 1024));
+        const result = confirm(
+            `This trace is ${size}mb, opening it in ` +
+            `the legacy UI may fail.\nPress 'OK' to attempt to open this ` +
+            `trace or press 'Cancel' and use the 'Truncate' button ` +
+            `to load just the first 50mb.\nMore options can be found at ` +
+            `go/opening-large-traces.`);
+        if (!result) return;
+      }
+      globals.dispatch(Actions.convertTraceToJson({file, truncate: false}));
     }
     return;
   }
@@ -327,7 +377,14 @@ function downloadTrace(e: Event) {
   }
 }
 
+
 export class Sidebar implements m.ClassComponent {
+  private displaySidebar = 'show-sidebar';
+
+  private showing(): boolean {
+    return this.displaySidebar === 'show-sidebar';
+  }
+
   view() {
     const vdomSections = [];
     for (const section of SECTIONS) {
@@ -389,8 +446,26 @@ export class Sidebar implements m.ClassComponent {
           m('.section-content', m('ul', videoVdomItems))));
     }
     return m(
-        'nav.sidebar',
-        m('header', 'Perfetto'),
+        `nav.sidebar.${this.displaySidebar}`,
+        m('header',
+          'Perfetto',
+          m('.sidebar-button',
+            {
+              style: {
+                left: (this.showing()) ? '46px' : '96px',
+              }
+            },
+            m('button',
+              m('i.material-icons',
+                {
+                  title: (this.showing()) ? 'Hide menu' : 'Show menu',
+                  onclick: () => {
+                    this.displaySidebar =
+                        (this.showing()) ? 'hide-sidebar' : 'show-sidebar';
+                    globals.rafScheduler.scheduleFullRedraw();
+                  },
+                },
+                'menu')), )),
         m('input[type=file]', {onchange: onInputElementFileSelectionChanged}),
         ...vdomSections);
   }
