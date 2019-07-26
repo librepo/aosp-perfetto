@@ -102,7 +102,11 @@ def worker_loop():
   }
   req('PATCH', '%s.json' % DB, body=patch_obj)
 
-  cmd = [os.path.join(CUR_DIR, 'run_job.py'), job_id]
+  # Figure out if this job is a presubmit or post-submit based on whether it
+  # has the 'time_committed' parameter.
+  is_postsubmit = job.get('time_committed') is not None
+  job_run_type = 'postsubmit' if is_postsubmit else 'presubmit'
+  cmd = [os.path.join(CUR_DIR, 'run_job.py'), job_id, job_run_type]
 
   # Propagate the worker's PERFETTO_  vars and merge with the job-specific vars.
   env = dict(os.environ, **{k: str(v) for (k, v) in job['env'].iteritems()})

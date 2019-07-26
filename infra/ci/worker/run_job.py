@@ -73,11 +73,12 @@ def log_thread(job_id, queue):
 
 def main(argv):
   init_logging()
-  if len(argv) != 2:
-    print 'Usage: %s job_id' % argv[0]
+  if len(argv) != 3:
+    print 'Usage: %s job_id job_run_type' % argv[0]
     return 1
 
   job_id = argv[1]
+  job_run_type = argv[2]
   res = 42
 
   # The container name will be worker-N-sandbox.
@@ -104,7 +105,8 @@ def main(argv):
   # SYS_PTRACE is required for gtest death tests and LSan.
   cmd = ['sudo', 'docker', 'run', '--name', container, '--hostname', container,
          '--cap-add', 'SYS_PTRACE', '--rm', '--tmpfs', '/ci/ramdisk:exec',
-         '--tmpfs', '/tmp:exec', '--env', 'PERFETTO_TEST_JOB=%s' % job_id]
+         '--tmpfs', '/tmp:exec', '--env', 'PERFETTO_TEST_JOB=%s' % job_id,
+         '--env', 'PERFETTO_TEST_JOB_RUN_TYPE=%s' % job_run_type]
 
   # Propagate environment variables coming from the job config.
   for kv in [kv for kv in os.environ.items() if kv[0].startswith('PERFETTO_')]:
