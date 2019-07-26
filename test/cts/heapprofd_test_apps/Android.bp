@@ -14,12 +14,6 @@
 
 android_test_helper_app {
     name: "CtsPerfettoDebuggableApp",
-    // tag this module as a cts test artifact
-    test_suites: [
-        "cts",
-        "vts",
-        "general-tests",
-    ],
 
     manifest: "AndroidManifest_debuggable.xml",
 
@@ -34,12 +28,6 @@ android_test_helper_app {
 
 android_test_helper_app {
     name: "CtsPerfettoReleaseApp",
-    // tag this module as a cts test artifact
-    test_suites: [
-        "cts",
-        "vts",
-        "general-tests",
-    ],
 
     manifest: "AndroidManifest_release.xml",
 

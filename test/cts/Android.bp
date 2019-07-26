@@ -36,4 +36,9 @@ cc_test {
   cflags: [
     "-DPERFETTO_BUILD_WITH_ANDROID",
   ],
+  data: [
+    ":CtsPerfettoProducerApp",
+    ":CtsPerfettoDebuggableApp",
+    ":CtsPerfettoReleaseApp",
+  ],
 }
