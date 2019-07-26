@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fd64726c_7eac8e98",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-26T22:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78f4b7d2_ae09901e",
+      "range": {
+        "startLine": 248,
+        "startChar": 47,
+        "endLine": 248,
+        "endChar": 48
+      },
+      "revId": "219580223c958232f736ecac761c78b8b01f2f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd4d15fc_06328fe7",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c86fc379_1fa12be5",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-26T22:44:32Z",
+      "side": 1,
+      "message": "D\u0027oh, thanks again for spotting this :)",
+      "parentUuid": "dd4d15fc_06328fe7",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 34
+      },
+      "revId": "219580223c958232f736ecac761c78b8b01f2f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfd756a5_3855c8a8",
         "filename": "src/protozero/proto_decoder_unittest.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "219580223c958232f736ecac761c78b8b01f2f50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c05128_dd7827d7",
+        "filename": "src/protozero/proto_decoder_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-26T22:44:32Z",
+      "side": 1,
+      "message": "Yep, replaced this with a real test now.",
+      "parentUuid": "bfd756a5_3855c8a8",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 35
+      },
+      "revId": "219580223c958232f736ecac761c78b8b01f2f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
