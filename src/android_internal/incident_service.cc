@@ -54,9 +54,9 @@ bool StartIncidentReport(const char* dest_pkg,
           android::defaultServiceManager()->getService(
               android::String16("incident")));
 
-  if (!service) {
+  if (!service)
     return false;
-  }
+
   android::binder::Status s = service->reportIncident(incidentReport);
   return s.isOk();
 }
