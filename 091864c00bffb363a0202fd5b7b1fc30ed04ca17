@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "838c0a24_7bfa149c",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-07-26T15:56:22Z",
+      "side": 0,
+      "message": "Did removing this fix the problem of the video panel sitting on top of the timeline?",
+      "revId": "091864c00bffb363a0202fd5b7b1fc30ed04ca17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

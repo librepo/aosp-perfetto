@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17e532d0_69d07d99",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-07-26T15:56:22Z",
+      "side": 1,
+      "message": "It doesn\u0027t really matter, but I\u0027d consider doing this as:\n\nif (state.video !\u003d null) {\n  state.scrubbingEnabled \u003d !state.scrubbingEnabled;\n}\n\nThat way, if there\u0027s no video, then this function does nothing at all. On the other hand, the way you have it now makes sure we always exit this function in a known state. I\u0027d say either way is fine.",
+      "revId": "33999f22c05d721ba3a09d5b65d6bf6264060422",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
