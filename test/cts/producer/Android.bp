@@ -14,13 +14,6 @@
 
 android_test_helper_app {
     name: "CtsPerfettoProducerApp",
-    // tag this module as a cts test artifact
-    test_suites: [
-        "cts",
-        "vts",
-        "general-tests",
-    ],
-
     compile_multilib: "both",
     srcs: ["src/**/*.java"],
     sdk_version: "current",

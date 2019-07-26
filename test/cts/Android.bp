@@ -23,7 +23,8 @@ cc_test {
     "vts",
     "general-tests",
   ],
-  compile_multilib: "both",
+  // TODO(b/138595358): Restore to `both` after the bug is fixed.
+  compile_multilib: "64",
   multilib: {
     lib32: {
         suffix: "32",
@@ -35,5 +36,10 @@ cc_test {
   stl: "libc++_static",
   cflags: [
     "-DPERFETTO_BUILD_WITH_ANDROID",
+  ],
+  data: [
+    ":CtsPerfettoProducerApp",
+    ":CtsPerfettoDebuggableApp",
+    ":CtsPerfettoReleaseApp",
   ],
 }

@@ -14,16 +14,12 @@
 
 android_test_helper_app {
     name: "CtsPerfettoDebuggableApp",
-    // tag this module as a cts test artifact
-    test_suites: [
-        "cts",
-        "vts",
-        "general-tests",
-    ],
 
     manifest: "AndroidManifest_debuggable.xml",
 
-    compile_multilib: "both",
+    // TODO(b/138595358): Restore to `both` and add suffix for lib32/64
+    // after the bug is fixed.
+    compile_multilib: "64",
     srcs: ["src/**/*.java"],
     sdk_version: "current",
     jni_libs: [
@@ -34,16 +30,12 @@ android_test_helper_app {
 
 android_test_helper_app {
     name: "CtsPerfettoReleaseApp",
-    // tag this module as a cts test artifact
-    test_suites: [
-        "cts",
-        "vts",
-        "general-tests",
-    ],
 
     manifest: "AndroidManifest_release.xml",
 
-    compile_multilib: "both",
+    // TODO(b/138595358): Restore to `both` and add suffix for lib32/64
+    // after the bug is fixed.
+    compile_multilib: "64",
     srcs: ["src/**/*.java"],
     sdk_version: "current",
     jni_libs: [
