@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78f4b7d2_ae09901e",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-26T21:40:44Z",
+      "side": 1,
+      "message": "+noexcept? IIRC std::vector specifically is picky about that (or maybe matters only if you have both a copy ctor and a move ctor? Can\u0027t remember)",
+      "range": {
+        "startLine": 248,
+        "startChar": 47,
+        "endLine": 248,
+        "endChar": 48
+      },
+      "revId": "219580223c958232f736ecac761c78b8b01f2f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd4d15fc_06328fe7",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-26T21:40:44Z",
+      "side": 1,
+      "message": "I think you have to also memcpy the on_stack_storage_.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 34
+      },
+      "revId": "219580223c958232f736ecac761c78b8b01f2f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd756a5_3855c8a8",
+        "filename": "src/protozero/proto_decoder_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-26T21:40:44Z",
+      "side": 1,
+      "message": "I think that if you try to read fron field_ptr2 you\u0027ll get the wrong result here because the on stack storage is uninitialized",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 35
+      },
+      "revId": "219580223c958232f736ecac761c78b8b01f2f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
