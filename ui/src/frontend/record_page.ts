@@ -547,13 +547,11 @@ function Instructions(cssClass: string) {
 
   const pbtx = data ? data.pbtxt : '';
   let cmd = '';
-
   if (cfg.screenRecord) {
     cmd += `adb shell screenrecord --time-limit ${time} \\\n`;
     cmd += `  --show-frame-time --monotonic-time \\\n`;
     cmd += '  "/sdcard/tracescr.mp4" &\\\n';
   }
-
   cmd += 'adb shell perfetto \\\n';
   cmd += '  -c - --txt \\\n';
   cmd += '  -o /data/misc/perfetto-traces/trace \\\n';
@@ -673,7 +671,7 @@ export const RecordPage = createPage({
                   m('.sub', 'CPU usage, scheduling, wakeups'))),
               m('a[href="#!/record?p=gpu"]',
                 m(`li${routePage === 'gpu' ? '.active' : ''}`,
-                  m('i.material-icons', 'subtitles'),
+                  m('i.material-icons', 'aspect_ratio'),
                   m('.title', 'GPU'),
                   m('.sub', 'GPU frequency'))),
               m('a[href="#!/record?p=power"]',
