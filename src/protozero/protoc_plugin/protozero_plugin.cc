@@ -462,6 +462,10 @@ class GeneratorJob {
                      "void $action$_$name$($cpp_type$ value, size_t size) {\n"
                      "  AppendBytes($id$, value, size);\n"
                      "}\n");
+      stub_h_->Print(setter,
+                     "void $action$_$name$(const std::string& value) {\n"
+                     "  AppendBytes($id$, value.c_str(), value.length());\n"
+                     "}\n");
     }
   }
 
@@ -591,6 +595,9 @@ class GeneratorJob {
             "$cpp_type$ $name$() const { return at<$id$>().$getter$(); }\n",
             "name", field->name(), "id", std::to_string(field->number()),
             "cpp_type", cpp_type, "getter", getter);
+        stub_h_->Print(
+            "::protozero::Field $name$_field() const { return at<$id$>(); }\n",
+            "name", field->name(), "id", std::to_string(field->number()));
       }
     }
     stub_h_->Outdent();

@@ -37,6 +37,9 @@ struct ConstChars {
   // on perfetto/base or viceversa.
   static constexpr bool kConvertibleToStringView = true;
   std::string ToStdString() const { return std::string(data, size); }
+  ConstBytes ToBytes() const {
+    return ConstBytes{reinterpret_cast<const uint8_t*>(data), size};
+  }
 
   const char* data;
   size_t size;

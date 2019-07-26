@@ -65,6 +65,11 @@ std::vector<uint8_t> ScatteredHeapBuffer::StitchSlices() {
   return buffer;
 }
 
+std::string ScatteredHeapBuffer::SerializeAsString() {
+  std::vector<uint8_t> buffer = StitchSlices();
+  return std::string(reinterpret_cast<char*>(buffer.data()), buffer.size());
+}
+
 void ScatteredHeapBuffer::AdjustUsedSizeOfCurrentSlice() {
   if (!slices_.empty())
     slices_.back().set_unused_bytes(writer_->bytes_available());
