@@ -36,7 +36,14 @@ ${OUT_PATH}/perfetto_integrationtests
 BENCHMARK_FUNCTIONAL_TEST_ONLY=true ${OUT_PATH}/perfetto_benchmarks
 
 tools/diff_test_trace_processor.py \
-  --test-type=queries ${OUT_PATH}/trace_processor_shell
-
+  --test-type=queries \
+  --perf-file=/tmp/tp-perf-queries.json \
+  ${OUT_PATH}/trace_processor_shell
 tools/diff_test_trace_processor.py \
-  --test-type=metrics ${OUT_PATH}/trace_processor_shell
+  --test-type=metrics \
+  --perf-file=/tmp/tp-perf-metrics.json \
+  ${OUT_PATH}/trace_processor_shell
+
+mkdir -p /ci/artifacts/perf-test-metrics/
+cp /tmp/tp-perf-queries.json /ci/artifacts/perf-test-metrics/
+cp /tmp/tp-perf-metrics.json /ci/artifacts/perf-test-metrics/
