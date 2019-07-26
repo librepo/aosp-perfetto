@@ -16,10 +16,16 @@
 
 #include "perfetto/tracing.h"
 
+#include <functional>
+#include <string>
 #include <thread>
 
+#include "perfetto/ext/base/time.h"
+#include "perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "perfetto/trace/test_event.pbzero.h"
 #include "perfetto/trace/trace_packet.pbzero.h"
+#include "perfetto/trace/track_event/thread_descriptor.pbzero.h"
+#include "perfetto/trace/track_event/track_event.pbzero.h"
 
 // Deliberately not pulling any non-public perfetto header to spot accidental
 // header public -> non-public dependency while building this file.
@@ -36,30 +42,28 @@ class MyDataSource : public perfetto::DataSource<MyDataSource> {
 
   void OnStart(const StartArgs&) override { PERFETTO_ILOG("OnStart called"); }
 
-  void OnStop(const StopArgs& args) override {
-    PERFETTO_ILOG("OnStop called");
-
-    // Demonstrates the ability to defer stop and handle it asynchronously,
-    // writing data at the very end of the trace.
-    auto stop_closure = args.HandleStopAsynchronously();
-    std::thread another_thread([stop_closure] {
-      sleep(2);
-      MyDataSource::Trace([](MyDataSource::TraceContext ctx) {
-        PERFETTO_LOG("Tracing lambda called while stopping");
-        auto packet = ctx.NewTracePacket();
-        packet->set_for_testing()->set_str("event recorded while stopping");
-        packet->Finalize();  //  Required because of the Flush below.
-
-        // This explicit Flush() is required because the service doesn't issue
-        // any other flush requests after the Stop() signal.
-        ctx.Flush();
-      });
-      stop_closure();
-    });
-    another_thread.detach();
-  }
+  void OnStop(const StopArgs&) override { PERFETTO_ILOG("OnStop called"); }
 };
 
+void AddEvent(const std::string& name, bool begin) {
+  MyDataSource::Trace([&name, begin](MyDataSource::TraceContext ctx) {
+    uint64_t name_id = std::hash<std::string>{}(name);
+    auto packet = ctx.NewTracePacket();
+    auto* te = packet->set_track_event();
+    te->set_timestamp_absolute_us(perfetto::base::GetWallTimeNs().count() /
+                                  1000);
+    auto* le = te->set_legacy_event();
+    le->set_phase(begin ? 'B' : 'E');
+    if (begin) {
+      le->set_name_iid(name_id);
+
+      auto* id = packet->set_interned_data();
+      auto* ename = id->add_legacy_event_names();
+      ename->set_iid(name_id);
+      ename->set_name(name.c_str());
+    }
+  });
+}
 }  // namespace
 
 PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(MyDataSource);
@@ -74,13 +78,34 @@ int main() {
   dsd.set_name("com.example.mytrace");
   MyDataSource::Register(dsd);
 
-  for (;;) {
-    MyDataSource::Trace([](MyDataSource::TraceContext ctx) {
-      PERFETTO_LOG("Tracing lambda called");
-      auto packet = ctx.NewTracePacket();
-      packet->set_timestamp(42);
-      packet->set_for_testing()->set_str("event 1");
-    });
+  sleep(1);
+
+  MyDataSource::Trace([](MyDataSource::TraceContext ctx) {
+    PERFETTO_LOG("Creating thread descriptor");
+    auto packet = ctx.NewTracePacket();
+    packet->set_incremental_state_cleared(1);
+    packet->set_timestamp(
+        static_cast<uint64_t>(perfetto::base::GetWallTimeNs().count()));
+    auto* td = packet->set_thread_descriptor();
+    td->set_pid(100);
+    td->set_tid(100);
+    td->set_thread_name("thread name");
+  });
+
+  for (int p = 0;; p++) {
     sleep(1);
+    AddEvent("Root " + std::to_string(p), true);
+    usleep(10000);
+
+    AddEvent("nested1", true);
+    usleep(10000);
+      AddEvent("nested2", true);
+      usleep(1000);
+      AddEvent("nested2", false);
+    usleep(10000);
+    AddEvent("nested1", false);
+    usleep(20000);
+
+    AddEvent("root", false);
   }
 }

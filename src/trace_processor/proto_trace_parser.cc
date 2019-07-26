@@ -1225,8 +1225,8 @@ void ProtoTraceParser::ParseClockSnapshot(ConstBytes blob) {
   }
 
   // Usually these snapshots come all together.
-  PERFETTO_DCHECK(clock_boottime > 0 && clock_monotonic > 0 &&
-                  clock_realtime > 0);
+  // PERFETTO_DCHECK(clock_boottime > 0 && clock_monotonic > 0 &&
+                  // clock_realtime > 0);
 
   if (clock_boottime <= 0) {
     PERFETTO_ELOG("ClockSnapshot has an invalid BOOTTIME (%" PRId64 ")",

@@ -148,6 +148,7 @@ class ProtoIncrementalState {
     bool IsIncrementalStateValid() const { return !packet_loss_; }
 
     bool IsTrackEventStateValid() const {
+      PERFETTO_ILOG("%d %d", IsIncrementalStateValid(), thread_descriptor_seen_);
       return IsIncrementalStateValid() && thread_descriptor_seen_;
     }
 

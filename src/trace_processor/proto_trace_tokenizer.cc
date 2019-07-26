@@ -362,6 +362,7 @@ void ProtoTraceTokenizer::ParseThreadDescriptorPacket(
     return;
   }
 
+
   auto* state = GetIncrementalStateForPacketSequence(
       packet_decoder.trusted_packet_sequence_id());
 
@@ -375,6 +376,8 @@ void ProtoTraceTokenizer::ParseThreadDescriptorPacket(
         stats::track_event_tokenizer_skipped_packets);
     return;
   }
+
+
 
   auto thread_descriptor_field = packet_decoder.thread_descriptor();
   protos::pbzero::ThreadDescriptor::Decoder thread_descriptor_decoder(
