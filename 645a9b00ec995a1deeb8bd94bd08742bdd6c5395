@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cfe828f_3789fb8c",
+        "filename": "infra/ci/worker/run_job.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-26T10:07:57Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this, see other comment",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 64
+      },
+      "revId": "645a9b00ec995a1deeb8bd94bd08742bdd6c5395",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a9ba70e_1cb9d491",
+        "filename": "infra/ci/worker/worker.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-26T10:07:57Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this at all, see other comment",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 55
+      },
+      "revId": "645a9b00ec995a1deeb8bd94bd08742bdd6c5395",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d68aeaa0_96cf0534",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-26T10:07:57Z",
+      "side": 1,
+      "message": "You can infer this from PERFETTO_TEST_GIT_REF being \"refs/heads/master\"",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 60
+      },
+      "revId": "645a9b00ec995a1deeb8bd94bd08742bdd6c5395",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dd7cfb3_619591b5",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-26T10:07:57Z",
+      "side": 1,
+      "message": "we can\u0027t call this from the sandbox, the sandbox vm is not allowed to write into the db.\nthe way it should work is that this writes aa JSON  (or whatever) file into artifacts/ and the worker at the end of the run does this  (similar to upload_artifacts)",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "645a9b00ec995a1deeb8bd94bd08742bdd6c5395",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
