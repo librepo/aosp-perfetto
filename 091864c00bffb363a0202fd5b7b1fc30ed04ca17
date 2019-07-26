@@ -16,6 +16,24 @@
       "revId": "091864c00bffb363a0202fd5b7b1fc30ed04ca17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7b7e57_305d166e",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-07-26T16:17:07Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "838c0a24_7bfa149c",
+      "revId": "091864c00bffb363a0202fd5b7b1fc30ed04ca17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
