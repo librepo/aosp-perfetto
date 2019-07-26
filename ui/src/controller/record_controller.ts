@@ -12,17 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {RPCImpl} from 'protobufjs';
+
 import {
   AndroidLogConfig,
   AndroidLogId,
   AndroidPowerConfig,
   BufferConfig,
   ChromeConfig,
+  ConsumerPort,
   DataSourceConfig,
   FtraceConfig,
   ProcessStatsConfig,
   SysStatsConfig,
-  TraceConfig
+  TraceConfig,
 } from '../common/protos';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
 import {MAX_TIME, RecordConfig} from '../common/state';
@@ -35,6 +38,11 @@ export function uint8ArrayToBase64(buffer: Uint8Array): string {
 }
 
 export function genConfigProto(uiCfg: RecordConfig): Uint8Array {
+  const protoCfg = genConfig(uiCfg);
+  return TraceConfig.encode(protoCfg).finish();
+}
+
+export function genConfig(uiCfg: RecordConfig): TraceConfig {
   const protoCfg = new TraceConfig();
   protoCfg.durationMs = uiCfg.durationMs;
 
@@ -326,8 +334,7 @@ export function genConfigProto(uiCfg: RecordConfig): Uint8Array {
     protoCfg.dataSources.push(ds);
   }
 
-  const buffer = TraceConfig.encode(protoCfg).finish();
-  return buffer;
+  return protoCfg;
 }
 
 export function toPbtxt(configBuffer: Uint8Array): string {
@@ -373,15 +380,29 @@ export function toPbtxt(configBuffer: Uint8Array): string {
 export class RecordController extends Controller<'main'> {
   private app: App;
   private config: RecordConfig|null = null;
+  private extensionPort: MessagePort;
+  private recordingInProgress: boolean|null = null;
+  private consumerPort: ConsumerPort;
 
-  constructor(args: {app: App}) {
+  constructor(args: {app: App, extensionPort: MessagePort}) {
     super('main');
     this.app = args.app;
+    this.consumerPort = ConsumerPort.create(this.rpcImpl);
+    this.extensionPort = args.extensionPort;
+    this.extensionPort.onmessage = ({data}) => {
+      console.log('message received from the extension:');
+      console.log(data);
+    };
   }
 
   run() {
-    if (this.app.state.recordConfig === this.config) return;
+    if (this.app.state.recordConfig === this.config &&
+        this.app.state.recordingInProgress === this.recordingInProgress) {
+      return;
+    }
     this.config = this.app.state.recordConfig;
+
+    const config = genConfig(this.config);
     const configProto = genConfigProto(this.config);
     const configProtoText = toPbtxt(configProto);
     const commandline = `
@@ -393,10 +414,38 @@ export class RecordController extends Controller<'main'> {
     // TODO(hjd): This should not be TrackData after we unify the stores.
     this.app.publish('TrackData', {
       id: 'config',
-      data: {
-        commandline,
-        pbtxt: configProtoText,
-      }
+      data: {commandline, pbtxt: configProtoText, traceConfig: config}
     });
+
+    // If the recordingInProgress boolean state is different, it means that we
+    // have to start or stop recording a trace.
+    if (this.app.state.recordingInProgress === this.recordingInProgress) return;
+    this.recordingInProgress = this.app.state.recordingInProgress;
+
+    if (this.recordingInProgress) {
+      this.startRecordTrace(config);
+    } else {
+      this.stopRecordTrace();
+    }
+  }
+
+  startRecordTrace(traceConfig: TraceConfig) {
+    this.consumerPort.enableTracing({traceConfig});
+    this.consumerPort.startTracing({}, (_error, response) => {
+      console.log(response);
+    });
+  }
+
+  stopRecordTrace() {
+    console.log('Calling stopRecordTrace');
+  }
+
+  // This forward the messages that have to be sent to the extension to the
+  // frontend. This is necessary because this controller is running in a
+  // separate worker, that can't directly send messages to the extension.
+  private rpcImpl: RPCImpl = (method, requestData, _callback) => {
+    if (method !== null && method.name != null) {
+      this.extensionPort.postMessage({method: method.name, requestData});
+    }
   }
 }
