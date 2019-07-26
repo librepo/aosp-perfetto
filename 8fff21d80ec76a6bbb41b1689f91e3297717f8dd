@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d985c50b_996b86af",
+        "filename": "infra/ci/worker/run_job.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-26T21:26:32Z",
+      "side": 1,
+      "message": "Can we handle this entirely in artifacts_uploader.py\n\nI\u0027d be more simplistic and do the following, in artifacts_uploader.py:\n- Look for the presence of a artifacts/perf/ folder\n- If it exists, for each *.json file in that folder run test_metrics_uploader.py:\n  1. Parse the JSON and append it to FIREBASE/ci/perf/$job_id/$json_file_name/\n  2. Stackdriver it\n\nSo you don\u0027t block the worker on the uploader",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 62
+      },
+      "revId": "8fff21d80ec76a6bbb41b1689f91e3297717f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17312df3_126c2856",
+        "filename": "infra/ci/worker/test_metrics_uploader.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-26T21:26:32Z",
+      "side": 1,
+      "message": "can we avoid hardcoding these?\nIn my mind this script should read the json and figure infer the metric directly from the json.\nI\u0027d like this to be as little mainteinance and easy to expand as possible.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 1
+      },
+      "revId": "8fff21d80ec76a6bbb41b1689f91e3297717f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa2d5767_867635a7",
+        "filename": "infra/ci/worker/test_metrics_uploader.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-26T21:26:32Z",
+      "side": 1,
+      "message": "why are you not reusing the common_utils.py and copy-pasting it?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 30
+      },
+      "revId": "8fff21d80ec76a6bbb41b1689f91e3297717f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f18a3763_5b09b930",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-26T21:26:32Z",
+      "side": 1,
+      "message": "I\u0027d make this more atomic and do:\n\nmkdir -p /ci/artifacts/perf-test-metrics.tmp\n\ndiff_test .... --perf-file\u003d/ci/artifacts/perf-test-metrics.tmp/tp-perf-queries.json\n...\n\nmv -f /ci/artifacts/perf-test-metrics{.tmp,}",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "8fff21d80ec76a6bbb41b1689f91e3297717f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
