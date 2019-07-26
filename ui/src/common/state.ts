@@ -99,6 +99,11 @@ export interface SliceSelection {
   id: number;
 }
 
+export interface ChromeSliceSelection {
+  kind: 'CHROME_SLICE';
+  id: number;
+}
+
 export interface TimeSpanSelection {
   kind: 'TIMESPAN';
   startTs: number;
@@ -113,8 +118,8 @@ export interface ThreadStateSelection {
   state: string;
 }
 
-type Selection =
-    NoteSelection|SliceSelection|TimeSpanSelection|ThreadStateSelection;
+type Selection = NoteSelection|SliceSelection|ChromeSliceSelection|
+    TimeSpanSelection|ThreadStateSelection;
 
 export interface LogsPagination {
   offset: number;
@@ -162,10 +167,14 @@ export interface State {
   videoEnabled: boolean;
   scrubbingEnabled: boolean;
   flagPauseEnabled: boolean;
+<<<<<<< HEAD   (60a13c .)
   videoNoteIds: Array<string>;
   videoMessage: string;
   traceTs: number;
   offset: number;
+=======
+  videoNoteIds: string[];
+>>>>>>> BRANCH (bff985 Merge "Fix presubmits")
 }
 
 export const defaultTraceTime = {
@@ -314,8 +323,11 @@ export function createEmptyState(): State {
     scrubbingEnabled: false,
     flagPauseEnabled: false,
     videoNoteIds: [],
+<<<<<<< HEAD   (60a13c .)
     videoMessage: '',
     traceTs: 0,
     offset: 0,
+=======
+>>>>>>> BRANCH (bff985 Merge "Fix presubmits")
   };
 }

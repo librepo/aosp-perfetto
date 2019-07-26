@@ -322,6 +322,7 @@ export const StateActions = {
 
   toggleVideo(state: StateDraft): void {
     state.videoEnabled = !state.videoEnabled;
+<<<<<<< HEAD   (60a13c .)
     state.videoMessage = `You have enabled Perfetto's video components. In ` +
     `order to ensure that the video and trace are in sync, in the input box ` +
     `below, enter the timestamp from the top left corner of the ` +
@@ -334,6 +335,13 @@ export const StateActions = {
       state.scrubbingEnabled = false;
       state.videoNoteIds.forEach(id => {
         this.removeNote(state, {id: id});
+=======
+    if (!state.videoEnabled) {
+      state.video = null;
+      state.flagPauseEnabled = false;
+      state.videoNoteIds.forEach(id => {
+        this.removeNote(state, {id});
+>>>>>>> BRANCH (bff985 Merge "Fix presubmits")
       });
     }
   },
@@ -385,8 +393,13 @@ export const StateActions = {
 
   removeNote(state: StateDraft, args: {id: string}): void {
     if (state.notes[args.id].isMovie) {
+<<<<<<< HEAD   (60a13c .)
       state.videoNoteIds = state.videoNoteIds.filter(function(id) {
         return id != args.id;
+=======
+      state.videoNoteIds = state.videoNoteIds.filter(id => {
+        return id !== args.id;
+>>>>>>> BRANCH (bff985 Merge "Fix presubmits")
       });
     }
     delete state.notes[args.id];
@@ -403,6 +416,10 @@ export const StateActions = {
       utid: args.utid,
       id: args.id,
     };
+  },
+
+  selectChromeSlice(state: StateDraft, args: {slice_id: number}): void {
+    state.currentSelection = {kind: 'CHROME_SLICE', id: args.slice_id};
   },
 
   selectTimeSpan(

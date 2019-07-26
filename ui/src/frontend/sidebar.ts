@@ -129,7 +129,7 @@ const SECTIONS = [
         i: 'folder_open'
       },
       {
-        t: 'Truncate and open with legacy UI',
+        t: 'Truncate and open',
         a: popupFileSelectionDialogOldUITruncate,
         i: 'flip'
       },
@@ -219,11 +219,16 @@ const vidSection = {
 
 function showHotkeys() {
   let hks = '';
+<<<<<<< HEAD   (60a13c .)
   hks += "'v': Shows/hides video components \n \n";
   hks += "A video must be open in order for the commands below to function: \
           \n \n";
   hks += "'p': Enables/disables pause/flag synchronization \n";
   hks += "'t': Enables/disables timeline scrubbing \n";
+=======
+  hks += '\'v\': Shows/hides video components \n';
+  hks += '\'p\': Enables/disables pausing and flagging synchronization \n';
+>>>>>>> BRANCH (bff985 Merge "Fix presubmits")
   alert(hks);
   return false;
 }
@@ -370,7 +375,14 @@ function downloadTrace(e: Event) {
   }
 }
 
+
 export class Sidebar implements m.ClassComponent {
+  private displaySidebar = 'show-sidebar';
+
+  private showing(): boolean {
+    return this.displaySidebar === 'show-sidebar';
+  }
+
   view() {
     const vdomSections = [];
     for (const section of SECTIONS) {
@@ -432,8 +444,26 @@ export class Sidebar implements m.ClassComponent {
           m('.section-content', m('ul', videoVdomItems))));
     }
     return m(
-        'nav.sidebar',
-        m('header', 'Perfetto'),
+        `nav.sidebar.${this.displaySidebar}`,
+        m('header',
+          'Perfetto',
+          m('.sidebar-button',
+            {
+              style: {
+                left: (this.showing()) ? '46px' : '96px',
+              }
+            },
+            m('button',
+              m('i.material-icons',
+                {
+                  title: (this.showing()) ? 'Hide menu' : 'Show menu',
+                  onclick: () => {
+                    this.displaySidebar =
+                        (this.showing()) ? 'hide-sidebar' : 'show-sidebar';
+                    globals.rafScheduler.scheduleFullRedraw();
+                  },
+                },
+                'menu')), )),
         m('input[type=file]', {onchange: onInputElementFileSelectionChanged}),
         ...vdomSections);
   }
