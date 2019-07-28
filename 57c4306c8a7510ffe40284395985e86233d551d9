@@ -22,6 +22,30 @@
       "revId": "57c4306c8a7510ffe40284395985e86233d551d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7da9a15b_e586d1a9",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-28T21:50:18Z",
+      "side": 1,
+      "message": "How about this (notify on stop) as an alternative (short and does the right thing afaik)?\n\nre: offline: even though all flushes are synchronous atm (and we could simplify), I\u0027d prefer to keep the code as is so it\u0027s less of a refactoring for the next time we do need a continuation task.",
+      "parentUuid": "1eea41a6_1d0670c6",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 0
+      },
+      "revId": "57c4306c8a7510ffe40284395985e86233d551d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
