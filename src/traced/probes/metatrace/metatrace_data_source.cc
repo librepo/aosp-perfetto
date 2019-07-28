@@ -49,6 +49,8 @@ void MetatraceDataSource::Start() {
                             metatrace::TAG_ANY);
 }
 
+// If adding a use for FlushRequestID, note that the producer flushes this data
+// source on stop (with a dummy id).
 void MetatraceDataSource::Flush(FlushRequestID,
                                 std::function<void()> callback) {
   metatrace_writer_->WriteAllAndFlushTraceWriter(std::move(callback));
