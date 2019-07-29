@@ -114,8 +114,7 @@ export const StateActions = {
 
   addTrack(state: StateDraft, args: {
     id?: string; engineId: string; kind: string; name: string;
-    trackGroup?: string;
-    config: {};
+    trackGroup?: string; config: {};
   }): void {
     const id = args.id !== undefined ? args.id : `${state.nextId++}`;
     state.tracks[id] = {
@@ -318,7 +317,7 @@ export const StateActions = {
       state.video = null;
       state.flagPauseEnabled = false;
       state.videoNoteIds.forEach(id => {
-        this.removeNote(state, {id: id});
+        this.removeNote(state, {id});
       });
     }
   },
@@ -346,8 +345,8 @@ export const StateActions = {
 
   removeNote(state: StateDraft, args: {id: string}): void {
     if (state.notes[args.id].isMovie) {
-      state.videoNoteIds = state.videoNoteIds.filter(function(id) {
-        return id != args.id;
+      state.videoNoteIds = state.videoNoteIds.filter((id) => {
+        return id !== args.id;
       });
     }
     delete state.notes[args.id];
@@ -394,6 +393,18 @@ export const StateActions = {
   updateLogsPagination(state: StateDraft, args: LogsPagination): void {
     state.logsPagination = args;
   },
+
+  startRecording(state: StateDraft): void {
+    state.recordingInProgress = true;
+  },
+
+  stopRecording(state: StateDraft): void {
+    state.recordingInProgress = false;
+  },
+
+  setExtensionAvailable(state: StateDraft, args: {available: boolean}): void {
+    state.extensionInstalled = args.available;
+  }
 
 };
 

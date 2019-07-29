@@ -161,7 +161,13 @@ export interface State {
   video: string | null;
   videoEnabled: boolean;
   flagPauseEnabled: boolean;
-  videoNoteIds: Array<string>;
+  videoNoteIds: string[];
+
+  /**
+   * Trace recording
+   */
+  recordingInProgress: boolean;
+  extensionInstalled: boolean;
 }
 
 export const defaultTraceTime = {
@@ -308,6 +314,8 @@ export function createEmptyState(): State {
     video: null,
     videoEnabled: false,
     flagPauseEnabled: false,
+    recordingInProgress: false,
+    extensionInstalled: false,
     videoNoteIds: [],
   };
 }
