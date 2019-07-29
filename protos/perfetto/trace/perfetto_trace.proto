@@ -2605,7 +2605,7 @@ message MmVmscanKswapdSleepFtraceEvent {
 // emitted proactively in advance of referring to them in later packets.
 //
 // Next reserved id: 8 (up to 15).
-// Next id: 21.
+// Next id: 23.
 message InternedData {
   // Each field's message type needs to specify an |iid| field, which is the ID
   // of the entry in the field's interning index. Each field constructs its own
@@ -2628,6 +2628,11 @@ message InternedData {
   repeated InternedString mapping_paths = 17;
   // Names of functions used in frames below.
   repeated InternedString function_names = 5;
+
+  // Type names used in managed heap graphs.
+  repeated InternedString type_names = 21;
+  // Field names for references in managed heap graphs.
+  repeated InternedString field_names = 22;
 
   // Executable files mapped into processes.
   repeated Mapping mappings = 19;
@@ -2716,6 +2721,39 @@ message PowerRails {
 }
 
 // End of protos/perfetto/trace/power/power_rails.proto
+
+// Begin of protos/perfetto/trace/profiling/heap_graph.proto
+
+message Reference {
+  // Index for InternedData.field_names for the name of the field referring
+  // to the object.
+  optional uint64 field_id = 1;
+
+  // Id of the Object that is referred to.
+  optional uint64 other_id = 2;
+}
+
+message Object {
+  optional uint64 id = 1;
+
+  // Index for InternedData.type_names for the name of the type of this object.
+  optional uint64 type_id = 2;
+
+  // Bytes occupied by this objects.
+  optional uint64 self_size = 3;
+
+  // Other objects retained by this object.
+  repeated Reference references = 4;
+}
+
+message HeapGraph {
+  optional uint64 pid = 1;
+
+  // Live objects at the time this dump was taken.
+  repeated Object objects = 2;
+}
+
+// End of protos/perfetto/trace/profiling/heap_graph.proto
 
 // Begin of protos/perfetto/trace/profiling/profile_common.proto
 
@@ -3077,7 +3115,7 @@ message Trace {
 // TracePacket(s).
 //
 // Next reserved id: 13 (up to 15).
-// Next id: 56.
+// Next id: 57.
 message TracePacket {
   // TODO(primiano): in future we should add a timestamp_clock_domain field to
   // allow mixing timestamps from different clock domains.
@@ -3112,6 +3150,7 @@ message TracePacket {
     GpuCounterEvent gpu_counter_event = 52;
     GpuRenderStageEvent gpu_render_stage_event = 53;
     StreamingProfilePacket streaming_profile_packet = 54;
+    HeapGraph heap_graph = 56;
 
     // Only used in profile packets.
     ProfiledFrameSymbols profiled_frame_symbols = 55;
