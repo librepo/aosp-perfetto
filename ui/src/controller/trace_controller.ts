@@ -39,6 +39,7 @@ import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state/common';
 
 import {Child, Children, Controller} from './controller';
+import {ControllerLocalState} from './controller_local_state';
 import {globals} from './globals';
 import {LogsController} from './logs_controller';
 import {QueryController, QueryControllerArgs} from './query_controller';
@@ -109,7 +110,11 @@ export class TraceController extends Controller<States> {
           if (trackCfg.engineId !== this.engineId) continue;
           if (!trackControllerRegistry.has(trackCfg.kind)) continue;
           const trackCtlFactory = trackControllerRegistry.get(trackCfg.kind);
-          const trackArgs: TrackControllerArgs = {trackId, engine};
+          const trackArgs: TrackControllerArgs = {
+            trackId,
+            engine,
+            controllerState: ControllerLocalState.Instance
+          };
           childControllers.push(Child(trackId, trackCtlFactory, trackArgs));
         }
 

@@ -53,7 +53,8 @@ export abstract class Engine {
    */
   query(sqlQuery: string): Promise<RawQueryResult> {
     const timeQueuedNs = Math.floor(performance.now() * 1e6);
-    return this.rpc.rawQuery({sqlQuery, timeQueuedNs});
+    const result = this.rpc.rawQuery({sqlQuery, timeQueuedNs});
+    return result;
   }
 
   async queryOneRow(query: string): Promise<number[]> {
