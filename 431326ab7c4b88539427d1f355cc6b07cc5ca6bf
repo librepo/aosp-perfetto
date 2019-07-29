@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31c3234e_65765b6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T23:00:38Z",
+      "side": 1,
+      "message": "can you expand this a bit more for posterity. My gut feeling is that we\u0027ll come back on this CL a bunch of times in the future.",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "431326ab7c4b88539427d1f355cc6b07cc5ca6bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd4b2d1e_6de363af",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T23:00:38Z",
+      "side": 1,
+      "message": "can we haz this in the for loop so we don\u0027t acquire the mutex twice?. Repeating this code over and over in stall mode shouldn\u0027t be a huge deal anyways",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "431326ab7c4b88539427d1f355cc6b07cc5ca6bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
