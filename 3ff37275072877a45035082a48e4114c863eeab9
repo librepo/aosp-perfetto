@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "59f2ad33_e2e9ebc0",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "Can we use chrome.app.getDetails().version here? (Not quite sure if this will work from a background page, it\u0027s not documented very well.)",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a83a65bc_975a16b7",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "// TODO(nicomazz): Handle Tracing domain events.",
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c948d8b4_3c630e00",
         "filename": "ui/src/chrome_extension/index.ts",
         "patchSetId": 1
@@ -143,6 +183,46 @@
     },
     {
       "key": {
+        "uuid": "93b7acfa_1bc752d7",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "nit: /*requiredVersion\u003d*/\u00271.3\u0027",
+      "range": {
+        "startLine": 88,
+        "startChar": 30,
+        "endLine": 88,
+        "endChar": 35
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b519f1_7c15b717",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "// TODO(nicomazz): Handle chrome.debugger.onDetach events.\n\n(These are sent when the target tab closes while you\u0027re attached to it.)",
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c971812_17db8428",
         "filename": "ui/src/chrome_extension/index.ts",
         "patchSetId": 1
@@ -187,6 +267,23 @@
       "revId": "3ff37275072877a45035082a48e4114c863eeab9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cd496d_ec2a0826",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "// TODO(nicomazz): Also enable on ui.perfetto.dev once we\u0027re ready.",
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
@@ -257,6 +354,52 @@
       "revId": "3ff37275072877a45035082a48e4114c863eeab9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef6b2757_36a57e00",
+        "filename": "ui/src/chrome_extension/manifest.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "bikeshed: how about simply \"Perfetto UI\"?",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 34
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ac7cda_3bb6defc",
+        "filename": "ui/src/chrome_extension/manifest.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "I\u0027d replace this with something along the lines of \"Enables the Perfetto trace viewer (https://ui.perfetto.dev) to record Chrome browser traces.\"",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 45
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
@@ -401,6 +544,92 @@
     },
     {
       "key": {
+        "uuid": "f9f30924_04839520",
+        "filename": "ui/src/controller/app_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "nit: period",
+      "range": {
+        "startLine": 27,
+        "startChar": 35,
+        "endLine": 27,
+        "endChar": 36
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9415412b_c72ad348",
+        "filename": "ui/src/controller/app_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "nit: \"This is\"",
+      "range": {
+        "startLine": 27,
+        "startChar": 37,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b600a3a_5587f0ab",
+        "filename": "ui/src/controller/app_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "nit: period before )",
+      "range": {
+        "startLine": 28,
+        "startChar": 74,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dfdd5f5_48630f8c",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "// TODO(nicomazz): Handle messages from the extension.",
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c40e7504_d19a92f2",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 1
@@ -448,6 +677,63 @@
     },
     {
       "key": {
+        "uuid": "66367e19_231519c4",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "// TODO(nicomazz): Expose tracing status to frontend.",
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fffab555_3df824dd",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "// TODO(nicomazz): Implement stopping trace \u0026 retrieving trace data.",
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5594eafd_36b0d228",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "nit: forwards",
+      "range": {
+        "startLine": 443,
+        "startChar": 10,
+        "endLine": 443,
+        "endChar": 17
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56aa6d21_701836ad",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 1
@@ -480,6 +766,29 @@
       "revId": "3ff37275072877a45035082a48e4114c863eeab9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "786b8e5c_7ee5d9f9",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "nit: period",
+      "range": {
+        "startLine": 132,
+        "startChar": 39,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
@@ -527,6 +836,23 @@
       "revId": "3ff37275072877a45035082a48e4114c863eeab9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eef5f23c_9f50c2fe",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T11:16:25Z",
+      "side": 1,
+      "message": "Let\u0027s add another comment above this: \"We proxy messages between the extension and the controller because the controller\u0027s worker can\u0027t access chrome.runtime.\"",
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
