@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18525237_0ae9ac01",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T07:46:08Z",
+      "side": 1,
+      "message": "If you do this  you need a matching trace processor change to split them into counters, otherwise this event will be useless..\nI would have personally stayed simple and just emitted three events, like\n\n\nif (metatrace::IsEnabled(metatrace::TAG_TRACE_SERVICE)) {\n PERFETTO_METATRACE_COUNTER(TAG_TRACE_SERVICE, TRACE_SERVICE_COMMIT_CHUNKS, chunks_size);\n PERFETTO_METATRACE_COUNTER(TAG_TRACE_SERVICE, TRACE_SERVICE_COMMIT_PATCHES, patches_size);\n\n}",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 35
+      },
+      "revId": "9b4abf9627dfe825753748631282d1c726e74288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71918b3c_94194c4f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2634,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T07:46:08Z",
+      "side": 1,
+      "message": "I\u0027d honestly add also a PERFETTO_METATRACE_SCOPED to see how long this takes",
+      "revId": "9b4abf9627dfe825753748631282d1c726e74288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
