@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81388f9e_37246ed6",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T13:11:22Z",
+      "side": 1,
+      "message": "version?",
+      "range": {
+        "startLine": 18,
+        "startChar": 20,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "a2a8c42a2e72f9fa5bd4e28a58b76363be5087fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11ae491_914071e0",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T13:11:22Z",
+      "side": 1,
+      "message": "// TODO(nicomazz): Send proper responses for Enable/Start/StopTracing.",
+      "revId": "a2a8c42a2e72f9fa5bd4e28a58b76363be5087fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8502553c_ce99f0ad",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T13:11:22Z",
+      "side": 1,
+      "message": "should this be \u0027StopTracing\u0027?",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "a2a8c42a2e72f9fa5bd4e28a58b76363be5087fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "522b0af5_7e396067",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T13:11:22Z",
+      "side": 1,
+      "message": "error?",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "a2a8c42a2e72f9fa5bd4e28a58b76363be5087fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f4041e_95e6a81d",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-29T13:11:22Z",
+      "side": 1,
+      "message": "nit: I\u0027d move this into findAndAttachTarget, closer to the attach() :)",
+      "revId": "a2a8c42a2e72f9fa5bd4e28a58b76363be5087fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
