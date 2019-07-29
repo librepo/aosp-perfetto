@@ -148,7 +148,8 @@ Usage: %s
 light configuration flags: (only when NOT using -c/--config)
   --time           -t      : Trace duration N[s,m,h] (default: 10s)
   --buffer         -b      : Ring buffer size N[mb,gb] (default: 32mb)
-  --size           -s      : Max file size N[mb,gb] (default: in-memory ring-buffer only)
+  --size           -s      : Max file size N[mb,gb]
+                             (default: unlimited; in-memory ring-buffer only)
   ATRACE_CAT               : Record ATRACE_CAT (e.g. wm)
   FTRACE_GROUP/FTRACE_NAME : Record ftrace event (e.g. sched/sched_switch)
   FTRACE_GROUP/*           : Record all events in group (e.g. sched/*)
