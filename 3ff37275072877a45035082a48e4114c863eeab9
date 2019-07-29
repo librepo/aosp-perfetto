@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c948d8b4_3c630e00",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "can it be undefined? Ideally we would enforce make it so it was only ever Debuggee|null that reduces the number of cases users of the variable have to deal with.",
+      "range": {
+        "startLine": 51,
+        "startChar": 51,
+        "endLine": 51,
+        "endChar": 60
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64c59c4a_69713ad0",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "nit: no () needed here",
+      "range": {
+        "startLine": 54,
+        "startChar": 22,
+        "endLine": 54,
+        "endChar": 23
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79fbf37b_aea0c638",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "nit: () not needed here",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c971812_17db8428",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "nit: no brackets needed here",
+      "range": {
+        "startLine": 100,
+        "startChar": 49,
+        "endLine": 100,
+        "endChar": 50
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b75d1e9c_f038881d",
+        "filename": "ui/src/chrome_extension/logo-128.png",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "Could this live under ui/src/assets with the other images? Thanks!",
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a0a53d4_c8caffd8",
+        "filename": "ui/src/chrome_extension/logo.png",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "Is this the same logo as ui/src/assets?\nIf so could we use that one rather than checking in a copy.",
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99be8006_312a202a",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "nit: void",
+      "range": {
+        "startLine": 405,
+        "startChar": 70,
+        "endLine": 405,
+        "endChar": 71
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f2dd4b_c7a4a728",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "nit: could this stay with the other video bits above",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 25
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f247bd6c_6a3e20e0",
+        "filename": "ui/src/controller/app_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "nit: for",
+      "range": {
+        "startLine": 26,
+        "startChar": 29,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40e7504_d19a92f2",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "nit: this might be better as a single line:\nconsole.log(\u0027message received from the extension:\u0027, data);",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 24
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56aa6d21_701836ad",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "nit: I think the style is either\n\nconst EXTENSION_ID \u003d \u0027...\u0027;\n\nat the top of the file. Or as you have it within the file:\n\nfunction checkExtensionAvailability() {\n  const extensionId \u003d \u0027...\u0027;\n}",
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a1e099_45d8461c",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "nit: when there is only one argument like this you don\u0027t need the ()",
+      "range": {
+        "startLine": 139,
+        "startChar": 49,
+        "endLine": 139,
+        "endChar": 50
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e977ef_2695c158",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-29T09:48:09Z",
+      "side": 1,
+      "message": "if you have if (!foo) { baz() } else { bar() } or foo ? baz() : bar()\nI normally think it\u0027s better to write it:\n\nif (foo) { bar() } else { baz() } or foo ? bar() : baz()\n\nso people don\u0027t have to flip the conditionals in their head.",
+      "range": {
+        "startLine": 622,
+        "startChar": 0,
+        "endLine": 629,
+        "endChar": 9
+      },
+      "revId": "3ff37275072877a45035082a48e4114c863eeab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
