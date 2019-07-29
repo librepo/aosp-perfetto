@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "518b951a_3a1578bc",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T08:21:49Z",
+      "side": 1,
+      "message": "I think this should be on StartDataSource, not setup.\nPratically there is no difference % the case when we use the \"prepare ahead and start later\". And in  that case starting these too much upfront seems wrong. Maybe let\u0027s double-check with Florian who wrote the initial code to check if that was intentional or accidental (I think the latter)",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 37
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b41aa07d_60480ee6",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T08:21:49Z",
+      "side": 1,
+      "message": "I just realized that MetatraceWriter::WriteAllAndFlushTraceWriter is missing a \nif (!started_) return\ncheck and will try to dereference a null trace_writer_ if you use it \u003e once",
+      "range": {
+        "startLine": 99,
+        "startChar": 20,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bd852da_19ef2a87",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T08:21:49Z",
+      "side": 1,
+      "message": "I think you can just\n\nif (lazy_heapprofd_.instance_ids.erase(lazy_it))\n\nerase will return 1 if the item was found.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 48
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecc30544_016b58f5",
+        "filename": "src/traced/service/builtin_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T08:21:49Z",
+      "side": 1,
+      "message": "if you remove \"flush_id\" (which is superfluous given its type) this fits in one line \\o/\n\n  void Flush(FlushRequestID, const DataSourceInstanceID*, size_t) override;",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09aa0a10_ed9f36ff",
+        "filename": "src/traced/service/builtin_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T08:21:49Z",
+      "side": 1,
+      "message": "imho these are irrelevant, especially for a non-implemented method. You can save another line.\nJACKPOT!",
+      "range": {
+        "startLine": 53,
+        "startChar": 57,
+        "endLine": 53,
+        "endChar": 77
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b2bf3ac_dbb4791b",
+        "filename": "src/traced/service/builtin_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T08:21:49Z",
+      "side": 1,
+      "message": "+ \"more\" / \"\u003e1\" ?",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eadbbf1_ffa8ddf3",
+        "filename": "src/traced/service/builtin_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T08:21:49Z",
+      "side": 1,
+      "message": "+const (as in TR* const task_runner_) so it\u0027s clear that you didn\u0027t forget to initialize it and will instead be inited by the ctor.",
+      "range": {
+        "startLine": 78,
+        "startChar": 19,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ace711e_5e773d64",
+        "filename": "src/tracing/core/metatrace_writer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T08:21:49Z",
+      "side": 1,
+      "message": "remember to add the if check in the .cc file for this function or it will crash",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
