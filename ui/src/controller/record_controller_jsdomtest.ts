@@ -100,7 +100,9 @@ producers: {
 test('RecordController', () => {
   const app = dingus<App>('globals');
   (app.state.recordConfig as RecordConfig) = createEmptyRecordConfig();
-  const controller = new RecordController({app});
+  const extensionChannel = new MessageChannel();
+  const controller =
+      new RecordController({app, extensionPort: extensionChannel.port1});
   controller.run();
   controller.run();
   controller.run();
