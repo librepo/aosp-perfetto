@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b6bf4dc_ae5d053b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T07:55:13Z",
+      "side": 1,
+      "message": "can you format this at\n\n[At most 72 chars one liner]\n\\n\nOther lines, still  wrapped at 72\n\nLonger lines create weird looking git logs",
+      "revId": "15dd8676d8190b5e0cc0ffaee7a60a1cca34c0df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f7b799_5f0d472f",
+        "filename": "src/traced/probes/metatrace/metatrace_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T07:55:13Z",
+      "side": 1,
+      "message": "not 100% sure I can decode this. What I\u0027d say here is:\n\n// This method is also called OnStop with a FlushRequestID \u003d 0, to ensure metatrace commits the very last events queued by other data sources during the final flush.",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "15dd8676d8190b5e0cc0ffaee7a60a1cca34c0df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75849a8f_a438621a",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T07:55:13Z",
+      "side": 1,
+      "message": "imho this is superfluous. I don\u0027t see how any data source can make any use of the Flush id, as, from their viewpoint, that\u0027s a random number",
+      "range": {
+        "startLine": 344,
+        "startChar": 37,
+        "endLine": 345,
+        "endChar": 43
+      },
+      "revId": "15dd8676d8190b5e0cc0ffaee7a60a1cca34c0df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24236f86_019b7e18",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-29T07:55:13Z",
+      "side": 1,
+      "message": "Flush(FlushRequestID(0), []{}) makes it slightly more readable",
+      "range": {
+        "startLine": 347,
+        "startChar": 22,
+        "endLine": 347,
+        "endChar": 24
+      },
+      "revId": "15dd8676d8190b5e0cc0ffaee7a60a1cca34c0df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
