@@ -64,6 +64,30 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
     BufferExhaustedPolicy buffer_exhausted_policy,
     size_t size_hint) {
   PERFETTO_DCHECK(size_hint == 0);  // Not implemented yet.
+
+  bool should_commit_synchronously = false;
+  {
+    std::lock_guard<std::mutex> scoped_lock(lock_);
+
+    // If more than half of the SMB.size() is filled with completed chunks for
+    // which we haven't notified the service yet (i.e. they are still enqueued
+    // in |commit_data_req_|), force a synchronous CommitDataRequest(), to
+    // reduce the likeliness of stalling the writer.
+    //
+    // We can only do this if we're writing on the same thread that we access
+    // the producer endpoint on, since we cannot notify the producer endpoint
+    // to commit synchronously on a different thread. Attempting to flush
+    // synchronously on another thread will lead to subtle bugs caused by
+    // out-of-order commit requests (crbug.com/919187#c28).
+    should_commit_synchronously =
+        commit_data_req_ && task_runner_->RunsTasksOnCurrentThread() &&
+        bytes_pending_commit_ >= shmem_abi_.size() / 2 &&
+        buffer_exhausted_policy == BufferExhaustedPolicy::kStall;
+  }  // scoped_lock(lock_)
+
+  if (should_commit_synchronously)
+    FlushPendingCommitDataRequests();
+
   int stall_count = 0;
   unsigned stall_interval_us = 0;
   static const unsigned kMaxStallIntervalUs = 100000;
@@ -181,7 +205,6 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(Chunk chunk,
                                                       PatchList* patch_list) {
   // Note: chunk will be invalid if the call came from SendPatches().
   bool should_post_callback = false;
-  bool should_commit_synchronously = false;
   base::WeakPtr<SharedMemoryArbiterImpl> weak_this;
   {
     std::lock_guard<std::mutex> scoped_lock(lock_);
@@ -206,22 +229,6 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(Chunk chunk,
       ctm->set_page(static_cast<uint32_t>(page_idx));
       ctm->set_chunk(chunk_idx);
       ctm->set_target_buffer(target_buffer);
-
-      // If more than half of the SMB.size() is filled with completed chunks for
-      // which we haven't notified the service yet (i.e. they are still enqueued
-      // in |commit_data_req_|), force a synchronous CommitDataRequest(), to
-      // reduce the likeliness of stalling the writer.
-      //
-      // We can only do this if we're writing on the same thread that we access
-      // the producer endpoint on, since we cannot notify the producer endpoint
-      // to commit synchronously on a different thread. Attempting to flush
-      // synchronously on another thread will lead to subtle bugs caused by
-      // out-of-order commit requests (crbug.com/919187#c28).
-      if (task_runner_->RunsTasksOnCurrentThread() &&
-          bytes_pending_commit_ >= shmem_abi_.size() / 2) {
-        should_commit_synchronously = true;
-        should_post_callback = false;
-      }
     }
 
     // Get the completed patches for previous chunks from the |patch_list|
@@ -259,9 +266,6 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(Chunk chunk,
         weak_this->FlushPendingCommitDataRequests();
     });
   }
-
-  if (should_commit_synchronously)
-    FlushPendingCommitDataRequests();
 }
 
 // This function is quite subtle. When making changes keep in mind these two
