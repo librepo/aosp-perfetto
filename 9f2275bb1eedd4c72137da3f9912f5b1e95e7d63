@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "38c09e1a_72fa87a1",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-29T09:31:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bbd5677_337a0fac",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 30
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f1ac6ab_48faad6c",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -259,6 +283,30 @@
       "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fb88432_02d2c231",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-07-29T09:31:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1807140d_87c8c2a7",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 60
+      },
+      "revId": "9f2275bb1eedd4c72137da3f9912f5b1e95e7d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
