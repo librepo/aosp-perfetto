@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4b65f1e_1f6f32df",
+        "filename": "tools/tmux",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-29T13:02:11Z",
+      "side": 1,
+      "message": "There are a variety of layouts that you can pass to tmux (see \"man tmux\"), I\u0027m making this freely configurable precisely because I\u0027ve found different layouts to be best while iterating (depending on the screen setup, and what I\u0027m focusing on).",
+      "parentUuid": "6315780f_e264c456",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 5
+      },
+      "revId": "091d208487d8d7c76e194455b7488cbd6311c545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7a3057f_e6fad60f",
         "filename": "tools/tmux",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "00f9a05c_4fa7eca2",
+        "filename": "tools/tmux",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-29T13:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7a3057f_e6fad60f",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 5
+      },
+      "revId": "091d208487d8d7c76e194455b7488cbd6311c545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be094913_27c34688",
         "filename": "tools/tmux",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "091d208487d8d7c76e194455b7488cbd6311c545",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eba1b198_a54af515",
+        "filename": "tools/tmux",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-29T13:02:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be094913_27c34688",
+      "range": {
+        "startLine": 217,
+        "startChar": 22,
+        "endLine": 217,
+        "endChar": 35
+      },
+      "revId": "091d208487d8d7c76e194455b7488cbd6311c545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
