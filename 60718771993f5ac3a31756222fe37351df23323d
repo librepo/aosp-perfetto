@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "72f3b0d4_67d160ac",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-29T14:17:11Z",
+      "side": 1,
+      "message": "I think starting heapprofd is part of \"prepare ahead and start later\", so that heapprofd itself can run the \"prepare ahead and start later\" logic. So this was intentional.",
+      "parentUuid": "518b951a_3a1578bc",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 37
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b41aa07d_60480ee6",
         "filename": "src/traced/service/builtin_producer.cc",
         "patchSetId": 5
