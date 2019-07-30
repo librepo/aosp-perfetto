@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c9f950d8_f0738063",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-30T21:24:02Z",
+      "side": 1,
+      "message": "I agree with Florian for the lazy source, we\u0027re starting the actual producer, so we should do it as soon as there\u0027s something for it to do (such as process the SetupDataSource).\n\nFor metatrace, I was enabling it early thinking about recording early trace events (e.g. starting of other data sources). But thinking about it a bit more, you\u0027re right, if there are enough metatrace events, we\u0027ll flush them via the trace writer, so it\u0027ll be weird for events to be written before the DS is started.\n\nMoved to StartDS, it should be enabled quite early as it\u0027s in-process, and we don\u0027t yet care about observing very early metatrace events.",
+      "parentUuid": "72f3b0d4_67d160ac",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 37
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b41aa07d_60480ee6",
         "filename": "src/traced/service/builtin_producer.cc",
         "patchSetId": 5
@@ -69,6 +93,30 @@
       "revId": "60718771993f5ac3a31756222fe37351df23323d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1e034a3_60c7604b",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-30T21:24:02Z",
+      "side": 1,
+      "message": "good catch, this change was fine (we mint new instances), but I\u0027ve added the missing return to the writer.",
+      "parentUuid": "b41aa07d_60480ee6",
+      "range": {
+        "startLine": 99,
+        "startChar": 20,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "194f79f4_52fb28ee",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-30T21:24:02Z",
+      "side": 1,
+      "message": "Can\u0027t do that for std::set, quoting cppreference:\n\"The iterator pos must be valid and dereferenceable. Thus the end() iterator (which is valid, but is not dereferenceable) cannot be used as a value for pos.\"\n\nI could use the erase(ds_id) form (which is fine with absent keys), but since there\u0027s a somewhat have-to-go-look-it-up kind of distinction between the two forms, I\u0027d prefer to stick to this pattern that should work for all STL containers.",
+      "parentUuid": "3bd852da_19ef2a87",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 48
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecc30544_016b58f5",
         "filename": "src/traced/service/builtin_producer.h",
         "patchSetId": 5
@@ -115,6 +187,30 @@
       "revId": "60718771993f5ac3a31756222fe37351df23323d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "851f7be6_4f8e5de7",
+        "filename": "src/traced/service/builtin_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-30T21:24:02Z",
+      "side": 1,
+      "message": "Done. I didn\u0027t even notice that I kept an arg name, thanks for being vigilant about vertical whitespace :p",
+      "parentUuid": "ecc30544_016b58f5",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "94148509_416c0287",
+        "filename": "src/traced/service/builtin_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-30T21:24:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09aa0a10_ed9f36ff",
+      "range": {
+        "startLine": 53,
+        "startChar": 57,
+        "endLine": 53,
+        "endChar": 77
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b2bf3ac_dbb4791b",
         "filename": "src/traced/service/builtin_producer.h",
         "patchSetId": 5
@@ -161,6 +281,30 @@
       "revId": "60718771993f5ac3a31756222fe37351df23323d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d9ffb5a_311b2088",
+        "filename": "src/traced/service/builtin_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-30T21:24:02Z",
+      "side": 1,
+      "message": "Implied by the plural \"sources\", but more explicit now.",
+      "parentUuid": "3b2bf3ac_dbb4791b",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "086afebe_79105ca3",
+        "filename": "src/traced/service/builtin_producer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-30T21:24:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eadbbf1_ffa8ddf3",
+      "range": {
+        "startLine": 78,
+        "startChar": 19,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ace711e_5e773d64",
         "filename": "src/tracing/core/metatrace_writer.h",
         "patchSetId": 5
@@ -207,6 +375,30 @@
       "revId": "60718771993f5ac3a31756222fe37351df23323d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad1647f5_80496340",
+        "filename": "src/tracing/core/metatrace_writer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-30T21:24:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ace711e_5e773d64",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "60718771993f5ac3a31756222fe37351df23323d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
