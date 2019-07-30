@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {PendingUpdater} from '../controller/pending_updater';
+
 import {RawQueryResult, TraceProcessor} from './protos';
 import {TimeSpan} from './time';
 
@@ -30,6 +32,11 @@ export abstract class Engine {
   abstract readonly id: string;
   private _numCpus?: number;
   private _numGpus?: number;
+  private pendingUpdater: PendingUpdater;
+
+  constructor() {
+    this.pendingUpdater = PendingUpdater.Instance;
+  }
 
   /**
    * Push trace data into the engine. The engine is supposed to automatically
@@ -51,9 +58,12 @@ export abstract class Engine {
    * Shorthand for sending a SQL query to the engine.
    * Exactly the same as engine.rpc.rawQuery({rawQuery});
    */
-  query(sqlQuery: string): Promise<RawQueryResult> {
+  async query(sqlQuery: string): Promise<RawQueryResult> {
     const timeQueuedNs = Math.floor(performance.now() * 1e6);
-    return this.rpc.rawQuery({sqlQuery, timeQueuedNs});
+    this.pendingUpdater.setPending(1);
+    return this.rpc.rawQuery({sqlQuery, timeQueuedNs}).finally(() => {
+      this.pendingUpdater.setPending(-1);
+    });
   }
 
   async queryOneRow(query: string): Promise<number[]> {
