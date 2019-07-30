@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7d54be67_f68b79c8",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T15:06:55Z",
+      "side": 1,
+      "message": "I think you can pass a mock, for example:\n\nimport {dingus} from \u0027dingusjs\u0027;\n\nconst m: MessageChannel \u003d dingus\u003cMessageChannel\u003e(\"extensionPort\");\nconst recordController \u003d new RecordController(m);",
+      "parentUuid": "2726d4c5_044f520b",
+      "range": {
+        "startLine": 383,
+        "startChar": 37,
+        "endLine": 383,
+        "endChar": 41
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78959695_a5e35206",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 7
@@ -189,6 +213,30 @@
       "side": 1,
       "message": "I agree, but if we use the second style you listed we also have to write all the types of the arguments (correct me if I\u0027m wrong), and in this case would be something like:\n\n`(method: (Method|rpc.ServiceMethod\u003cMessage\u003c{}\u003e, Message\u003c{}\u003e\u003e), requestData: Uint8Array, callback: RPCImplCallback) \u003d\u003e void;`\n\nShould I use the second style anyways?",
       "parentUuid": "82509258_74d82d04",
+      "range": {
+        "startLine": 450,
+        "startChar": 17,
+        "endLine": 450,
+        "endChar": 64
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5304bdd5_038a3661",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T15:06:55Z",
+      "side": 1,
+      "message": "Ah I understand. I think unfortunately we should probably write out the type. You could alias Method|rpc.ServiceMethod\u003cMessage\u003c{}\u003e, Message\u003c{}\u003e\u003e\nto make it less awful:\n  \n  type RPCImplMethod \u003d Method|rpc.ServiceMethod\u003cMessage\u003c{}\u003e, Message\u003c{}\u003e\u003e;\n\n  class ... {\n    rpcImpl(method: RPCImplMethod, ...) \n  }\n\nor pass the lambda inline:\n\n  this.consumerPort \u003d ConsumerPort.create((method, requestData, _callback) \u003d\u003e {\n    // ... \n  });",
+      "parentUuid": "a57b7056_275c83cf",
       "range": {
         "startLine": 450,
         "startChar": 17,
