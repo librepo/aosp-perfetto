@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "355406b4_ec37e4bc",
+        "filename": "src/trace_processor/column.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-30T09:22:06Z",
+      "side": 1,
+      "message": "nit: no need for perfetto:: namespace?",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 12
+      },
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "991821f0_0ce11b01",
+        "filename": "src/trace_processor/column.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-30T09:22:06Z",
+      "side": 1,
+      "message": "maybe add a class comment about the purpose of this (same for Table) :)",
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d073398_2fb26333",
+        "filename": "src/trace_processor/column.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-30T09:22:06Z",
+      "side": 1,
+      "message": "nit: GetSize or size",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23593955_7682f062",
+        "filename": "src/trace_processor/slice_tracker_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-30T09:22:06Z",
+      "side": 1,
+      "message": "nit: probably no need to reflow this comment",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 25
+      },
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e523865c_3c92b91e",
+        "filename": "src/trace_processor/slice_tracker_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-30T09:22:06Z",
+      "side": 1,
+      "message": "nit: revert :)",
+      "range": {
+        "startLine": 201,
+        "startChar": 35,
+        "endLine": 201,
+        "endChar": 43
+      },
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "009d7828_6e061aeb",
+        "filename": "src/trace_processor/table_macros.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-30T09:22:06Z",
+      "side": 1,
+      "message": "do you have a plan for the other functions we\u0027ve got inside these table classes right now? (e.g. FindRowForSlice/TableId, UpdateThreadDeltasForSliceId, but also AddCounterDefinition/ArgSet which calculate some hashes in addition while adding)",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9f222d9_661b2458",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-30T09:22:06Z",
+      "side": 1,
+      "message": "NESTABLE_SLICES? or will we rename NestableSlices to Slices eventually?",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
