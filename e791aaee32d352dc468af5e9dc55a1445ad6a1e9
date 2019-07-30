@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e45fdf2c_56834042",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-30T14:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "096ab38d_2e63a356",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cf486b4_445e1c9f",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 7
@@ -59,6 +83,30 @@
       "writtenOn": "2019-07-30T12:29:53Z",
       "side": 1,
       "message": "Can this ever be non-null (except tests)? If not maybe we could remove the |null here.",
+      "range": {
+        "startLine": 383,
+        "startChar": 37,
+        "endLine": 383,
+        "endChar": 41
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2726d4c5_044f520b",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-30T14:54:41Z",
+      "side": 1,
+      "message": "It can be null only during testing, because a MessageChannel cannot be created from record_controller_jsdomtest.ts  \n\nNow very descriptive, but:\nhttps://github.com/jsdom/jsdom/issues/2448",
+      "parentUuid": "5cf486b4_445e1c9f",
       "range": {
         "startLine": 383,
         "startChar": 37,
@@ -88,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "57af7e88_6c4f19d1",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-30T14:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78959695_a5e35206",
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82509258_74d82d04",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 7
@@ -99,6 +165,30 @@
       "writtenOn": "2019-07-30T12:29:53Z",
       "side": 1,
       "message": "I think methods should be \n\nrpcImpl(foo: Foo, bar: Bar): Baz {\n}\n\nnot:\n\nrpcImpl: Baz \u003d (foo bar) \u003d\u003e {\n}\n\nstyle",
+      "range": {
+        "startLine": 450,
+        "startChar": 17,
+        "endLine": 450,
+        "endChar": 64
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57b7056_275c83cf",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-30T14:54:41Z",
+      "side": 1,
+      "message": "I agree, but if we use the second style you listed we also have to write all the types of the arguments (correct me if I\u0027m wrong), and in this case would be something like:\n\n`(method: (Method|rpc.ServiceMethod\u003cMessage\u003c{}\u003e, Message\u003c{}\u003e\u003e), requestData: Uint8Array, callback: RPCImplCallback) \u003d\u003e void;`\n\nShould I use the second style anyways?",
+      "parentUuid": "82509258_74d82d04",
       "range": {
         "startLine": 450,
         "startChar": 17,
@@ -157,6 +247,54 @@
     },
     {
       "key": {
+        "uuid": "182d0608_c9c7ffb0",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-30T14:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c15519bf_31bac4dc",
+      "range": {
+        "startLine": 451,
+        "startChar": 39,
+        "endLine": 451,
+        "endChar": 41
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53e5a0d6_6502fe25",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-30T14:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be9f435b_59f30f2b",
+      "range": {
+        "startLine": 451,
+        "startChar": 68,
+        "endLine": 451,
+        "endChar": 71
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd7ede7d_82449204",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -177,6 +315,30 @@
       "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c34a64a_6fd84ef8",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-30T14:54:41Z",
+      "side": 1,
+      "message": "Not anymore",
+      "parentUuid": "bd7ede7d_82449204",
+      "range": {
+        "startLine": 539,
+        "startChar": 47,
+        "endLine": 539,
+        "endChar": 72
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
