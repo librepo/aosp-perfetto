@@ -69,10 +69,6 @@ TraceStorage::TraceStorage() {
 
 TraceStorage::~TraceStorage() {}
 
-void TraceStorage::ResetStorage() {
-  *this = TraceStorage();
-}
-
 uint32_t TraceStorage::SqlStats::RecordQueryBegin(const std::string& query,
                                                   int64_t time_queued,
                                                   int64_t time_started) {
@@ -122,8 +118,8 @@ std::pair<int64_t, int64_t> TraceStorage::GetTraceTimestampBoundsNs() const {
                     counter_values_.timestamps().end(), &start_ns, &end_ns);
   MaybeUpdateMinMax(instants_.timestamps().begin(),
                     instants_.timestamps().end(), &start_ns, &end_ns);
-  MaybeUpdateMinMax(nestable_slices_.start_ns().begin(),
-                    nestable_slices_.start_ns().end(), &start_ns, &end_ns);
+  MaybeUpdateMinMax(nestable_slices_.ts().begin(), nestable_slices_.ts().end(),
+                    &start_ns, &end_ns);
   MaybeUpdateMinMax(android_log_.timestamps().begin(),
                     android_log_.timestamps().end(), &start_ns, &end_ns);
   MaybeUpdateMinMax(raw_events_.timestamps().begin(),
