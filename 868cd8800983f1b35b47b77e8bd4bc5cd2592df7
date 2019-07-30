@@ -22,6 +22,30 @@
       "revId": "868cd8800983f1b35b47b77e8bd4bc5cd2592df7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d00dab54_2814aabd",
+        "filename": "protos/perfetto/trace/profiling/heap_graph.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-30T10:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20986e0c_08ae093c",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "868cd8800983f1b35b47b77e8bd4bc5cd2592df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
