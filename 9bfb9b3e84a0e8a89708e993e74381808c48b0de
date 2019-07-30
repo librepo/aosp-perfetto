@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "924f6fea_f6888940",
+        "filename": "src/trace_processor/column.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-30T11:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "355406b4_ec37e4bc",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 12
+      },
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "991821f0_0ce11b01",
         "filename": "src/trace_processor/column.h",
         "patchSetId": 13
@@ -39,6 +63,24 @@
       "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da63c153_becdf903",
+        "filename": "src/trace_processor/column.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-30T11:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "991821f0_0ce11b01",
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "cddd7ea8_901df2cd",
+        "filename": "src/trace_processor/column.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-30T11:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d073398_2fb26333",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23593955_7682f062",
         "filename": "src/trace_processor/slice_tracker_unittest.cc",
         "patchSetId": 13
@@ -85,6 +151,30 @@
       "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40f5321b_5b4f17cd",
+        "filename": "src/trace_processor/slice_tracker_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-30T11:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23593955_7682f062",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 25
+      },
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "b1fb49d7_48bbaad5",
+        "filename": "src/trace_processor/slice_tracker_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-30T11:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e523865c_3c92b91e",
+      "range": {
+        "startLine": 201,
+        "startChar": 35,
+        "endLine": 201,
+        "endChar": 43
+      },
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "009d7828_6e061aeb",
         "filename": "src/trace_processor/table_macros.h",
         "patchSetId": 13
@@ -122,6 +236,30 @@
       "writtenOn": "2019-07-30T09:22:06Z",
       "side": 1,
       "message": "do you have a plan for the other functions we\u0027ve got inside these table classes right now? (e.g. FindRowForSlice/TableId, UpdateThreadDeltasForSliceId, but also AddCounterDefinition/ArgSet which calculate some hashes in addition while adding)",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "9bfb9b3e84a0e8a89708e993e74381808c48b0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13a1d04a_93ee6eff",
+        "filename": "src/trace_processor/table_macros.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-30T11:21:43Z",
+      "side": 1,
+      "message": "I\u0027ve thought about how to handle each of them:\n* FindRowForSlice/TableId: this will be moved to the Column class of slice_id.\n* If we add the setters, I think this could be an auxilary method somewhere else (possibly on the top level TraceStorage).\n* AddCounterDefinition: I think this will disappear once we handle tracks properly.\n* AddArgSet: this will may end up being a special case because it\u0027s such a strange class but I\"m not 100% on this yet.",
+      "parentUuid": "009d7828_6e061aeb",
       "range": {
         "startLine": 64,
         "startChar": 11,
