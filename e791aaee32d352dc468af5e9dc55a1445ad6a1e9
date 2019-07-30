@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "78959695_a5e35206",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:33:25Z",
+      "side": 1,
+      "message": "It\u0027s a little confusing to have both config and this.config which are different. Could we move genConfig below?",
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82509258_74d82d04",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 7
