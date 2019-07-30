@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b264951_65153ec0",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:56:15Z",
+      "side": 1,
+      "message": "I think async is not needed here?",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 7
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66f0c2ee_0e8d25a8",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:56:15Z",
+      "side": 1,
+      "message": "maybe: Loading or IsLoading may be better",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8f5dd84_f2f7707b",
+        "filename": "ui/src/controller/pending_updater.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:56:15Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be9d7b09_ca71798c",
+        "filename": "ui/src/controller/pending_updater.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:56:15Z",
+      "side": 1,
+      "message": "Rather than tying this to pending queries specifically it might be better to make it about loading. Many parts of the system (engine, tracks, trace_controller, trace_converter) have long running tasks which we would to tell the user about. Then we could call this LoadingManager or something.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9404e14b_73d0965a",
+        "filename": "ui/src/controller/pending_updater.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:56:15Z",
+      "side": 1,
+      "message": "I think the style for static variables is lowerCamelCase\nAlso I might go for PendingUpdater.get() or PendingUpdater.getInstance()\nrather than PendingUpdater.Instance to PendingUpdater.instance but up to you.",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a372b0af_1ec32b9f",
+        "filename": "ui/src/controller/pending_updater.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:56:15Z",
+      "side": 1,
+      "message": "rather than setPending, it might be better to have two methods:\n\nbeingLoading()\nendLoading()\n\nor something. That means users can\u0027t accidentallty pass +3 or \ndo \n\nblah.setPending(1);\nfoo();\nblah.setPending(1);\n\nby accident.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 12
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42e23f25_5ff23489",
+        "filename": "ui/src/controller/pending_updater.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:56:15Z",
+      "side": 1,
+      "message": "this publishes sometimes when it is unnecessary. We only need to publish when going between 0 and non-zero and vice versa.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f1c24c0_02320a63",
+        "filename": "ui/src/controller/pending_updater.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:56:15Z",
+      "side": 1,
+      "message": "if this is only used in one place and private it could probably be inlined.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
