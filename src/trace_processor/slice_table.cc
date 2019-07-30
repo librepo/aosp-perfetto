@@ -32,22 +32,21 @@ StorageSchema SliceTable::CreateStorageSchema() {
   const auto& slices = storage_->nestable_slices();
   return StorageSchema::Builder()
       .AddGenericNumericColumn("slice_id", RowAccessor())
-      .AddOrderedNumericColumn("ts", &slices.start_ns())
-      .AddNumericColumn("dur", &slices.durations())
-      .AddNumericColumn("ref", &slices.refs())
-      .AddStringColumn("ref_type", &slices.types(), &GetRefTypeStringMap())
-      .AddStringColumn("category", &slices.categories(),
-                       &storage_->string_pool())
-      .AddStringColumn("name", &slices.names(), &storage_->string_pool())
-      .AddNumericColumn("depth", &slices.depths())
-      .AddNumericColumn("stack_id", &slices.stack_ids())
-      .AddNumericColumn("parent_stack_id", &slices.parent_stack_ids())
-      .AddNumericColumn("arg_set_id", &slices.arg_set_ids())
+      .AddOrderedNumericColumn("ts", &slices.ts())
+      .AddNumericColumn("dur", &slices.dur())
+      .AddNumericColumn("ref", &slices.ref())
+      .AddStringColumn("ref_type", &slices.ref_type(), &GetRefTypeStringMap())
+      .AddStringColumn("category", &slices.category(), &storage_->string_pool())
+      .AddStringColumn("name", &slices.name(), &storage_->string_pool())
+      .AddNumericColumn("depth", &slices.depth())
+      .AddNumericColumn("stack_id", &slices.stack_id())
+      .AddNumericColumn("parent_stack_id", &slices.parent_stack_id())
+      .AddNumericColumn("arg_set_id", &slices.arg_set_id())
       .Build({"slice_id"});
 }
 
 uint32_t SliceTable::RowCount() {
-  return static_cast<uint32_t>(storage_->nestable_slices().slice_count());
+  return storage_->nestable_slices().size();
 }
 
 int SliceTable::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
