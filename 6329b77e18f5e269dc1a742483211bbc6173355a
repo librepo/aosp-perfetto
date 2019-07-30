@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16b7a3ba_c54fd2d8",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-30T16:38:25Z",
+      "side": 1,
+      "message": "Can we match the colors here with the sidebar? The text color should be a light grey too. Look in sidebar.scss for the exact values.",
+      "revId": "6329b77e18f5e269dc1a742483211bbc6173355a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e0afa09_01a9a01b",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-30T16:38:25Z",
+      "side": 1,
+      "message": "I think it would make more sense to separate these messages by setting. I have also attempted to make them a little less wordy, but you\u0027re welcome to make changes.\ne.g:\n\nPause/Flag Synchronization: Enabled\nWhen you pause the video, a video flag will be drawn at this position.\nAlso, adding a video flag by clicking below the time axis will move the video to this position.\n\nTimeline Scrubbing: Enabled\nHover over the notes panel (below the time axis) and the video will skip to the hovered timestamp.",
+      "revId": "6329b77e18f5e269dc1a742483211bbc6173355a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33427483_694c39a8",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-30T16:38:25Z",
+      "side": 1,
+      "message": "Another thought, can we just display the hotkeys here instead? Since you already need to know the \u0027v\u0027 hotkey to open the menu it doesn\u0027t make much sense to display them somewhere separately.\nPerhaps:\nTimeline Scrubbing: Disabled (press \u0027t\u0027 to enable)",
+      "revId": "6329b77e18f5e269dc1a742483211bbc6173355a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
