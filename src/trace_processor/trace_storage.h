@@ -35,6 +35,7 @@
 #include "src/trace_processor/metadata.h"
 #include "src/trace_processor/stats.h"
 #include "src/trace_processor/string_pool.h"
+#include "src/trace_processor/table_macros.h"
 #include "src/trace_processor/variadic.h"
 
 namespace perfetto {
@@ -81,24 +82,28 @@ enum class VirtualTrackScope : uint8_t {
   kProcess = 1
 };
 
-enum RefType {
-  kRefNoRef = 0,
-  kRefUtid = 1,
-  kRefCpuId = 2,
-  kRefIrq = 3,
-  kRefSoftIrq = 4,
-  kRefUpid = 5,
-  kRefGpuId = 6,
-  kRefTrack = 7,
-  kRefMax
-};
-
 const std::vector<const char*>& GetRefTypeStringMap();
+
+// clang-format off
+#define PERFETTO_TP_SLICES_SCHEMA(C)               \
+  C(ts,              int64_t,  false /* setter */) \
+  C(dur,             int64_t,  true  /* setter */) \
+  C(ref,             int64_t,  false /* setter */) \
+  C(ref_type,        RefType,  false /* setter */) \
+  C(category,        StringId, false /* setter */) \
+  C(name,            StringId, false /* setter */) \
+  C(depth,           uint32_t, false /* setter */) \
+  C(stack_id,        int64_t,  true  /* setter */) \
+  C(parent_stack_id, int64_t,  false /* setter */) \
+  C(arg_set_id,      ArgSetId, true  /* setter */)
+// clang-format on
 
 // Stores a data inside a trace file in a columnar form. This makes it efficient
 // to read or search across a single field of the trace (e.g. all the thread
 // names for a given CPU).
 class TraceStorage {
+  PERFETTO_TP_TABLE(NestableSlices, nestable_slices, PERFETTO_TP_SLICES_SCHEMA)
+
  public:
   TraceStorage();
 
@@ -325,72 +330,6 @@ class TraceStorage {
 
     // One row per utid.
     std::deque<std::vector<uint32_t>> rows_for_utids_;
-  };
-
-  class NestableSlices {
-   public:
-    inline uint32_t AddSlice(int64_t start_ns,
-                             int64_t duration_ns,
-                             int64_t ref,
-                             RefType type,
-                             StringId category,
-                             StringId name,
-                             uint8_t depth,
-                             int64_t stack_id,
-                             int64_t parent_stack_id) {
-      start_ns_.emplace_back(start_ns);
-      durations_.emplace_back(duration_ns);
-      refs_.emplace_back(ref);
-      types_.emplace_back(type);
-      categories_.emplace_back(category);
-      names_.emplace_back(name);
-      depths_.emplace_back(depth);
-      stack_ids_.emplace_back(stack_id);
-      parent_stack_ids_.emplace_back(parent_stack_id);
-      arg_set_ids_.emplace_back(kInvalidArgSetId);
-      return slice_count() - 1;
-    }
-
-    void set_duration(uint32_t index, int64_t duration_ns) {
-      durations_[index] = duration_ns;
-    }
-
-    void set_stack_id(uint32_t index, int64_t stack_id) {
-      stack_ids_[index] = stack_id;
-    }
-
-    void set_arg_set_id(uint32_t index, ArgSetId id) {
-      arg_set_ids_[index] = id;
-    }
-
-    uint32_t slice_count() const {
-      return static_cast<uint32_t>(start_ns_.size());
-    }
-
-    const std::deque<int64_t>& start_ns() const { return start_ns_; }
-    const std::deque<int64_t>& durations() const { return durations_; }
-    const std::deque<int64_t>& refs() const { return refs_; }
-    const std::deque<RefType>& types() const { return types_; }
-    const std::deque<StringId>& categories() const { return categories_; }
-    const std::deque<StringId>& names() const { return names_; }
-    const std::deque<uint8_t>& depths() const { return depths_; }
-    const std::deque<int64_t>& stack_ids() const { return stack_ids_; }
-    const std::deque<int64_t>& parent_stack_ids() const {
-      return parent_stack_ids_;
-    }
-    const std::deque<ArgSetId>& arg_set_ids() const { return arg_set_ids_; }
-
-   private:
-    std::deque<int64_t> start_ns_;
-    std::deque<int64_t> durations_;
-    std::deque<int64_t> refs_;
-    std::deque<RefType> types_;
-    std::deque<StringId> categories_;
-    std::deque<StringId> names_;
-    std::deque<uint8_t> depths_;
-    std::deque<int64_t> stack_ids_;
-    std::deque<int64_t> parent_stack_ids_;
-    std::deque<ArgSetId> arg_set_ids_;
   };
 
   class ThreadSlices {
@@ -964,8 +903,6 @@ class TraceStorage {
     std::deque<int64_t> sizes_;
   };
 
-  void ResetStorage();
-
   UniqueTid AddEmptyThread(uint32_t tid) {
     unique_threads_.emplace_back(tid);
     return static_cast<UniqueTid>(unique_threads_.size() - 1);
@@ -1115,9 +1052,6 @@ class TraceStorage {
   const Slices& slices() const { return slices_; }
   Slices* mutable_slices() { return &slices_; }
 
-  const NestableSlices& nestable_slices() const { return nestable_slices_; }
-  NestableSlices* mutable_nestable_slices() { return &nestable_slices_; }
-
   const ThreadSlices& thread_slices() const { return thread_slices_; }
   ThreadSlices* mutable_thread_slices() { return &thread_slices_; }
 
@@ -1244,9 +1178,6 @@ class TraceStorage {
 
   // One entry for each UniqueTid, with UniqueTid as the index.
   std::deque<Thread> unique_threads_;
-
-  // Slices coming from userspace events (e.g. Chromium TRACE_EVENT macros).
-  NestableSlices nestable_slices_;
 
   // Additional attributes for threads slices (sub-type of NestableSlices).
   ThreadSlices thread_slices_;
