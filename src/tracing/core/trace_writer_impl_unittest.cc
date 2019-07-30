@@ -161,7 +161,7 @@ TEST_P(TraceWriterImplTest, FragmentingPacketWhileBufferExhaused) {
   auto packet = writer->NewTracePacket();
   EXPECT_FALSE(reinterpret_cast<TraceWriterImpl*>(writer.get())
                    ->drop_packets_for_testing());
-  EXPECT_EQ(packet->Finalize(), 0);
+  EXPECT_EQ(packet->Finalize(), 0u);
 
   // Grab all the remaining chunks in the SMB in new writers.
   std::array<std::unique_ptr<TraceWriter>, kNumPages * 4 - 1> other_writers;
@@ -225,7 +225,7 @@ TEST_P(TraceWriterImplTest, FragmentingPacketWhileBufferExhaused) {
 
   // The first packet in the chunk should have the previous_packet_dropped flag
   // set, so shouldn't be empty.
-  EXPECT_GT(packet4->Finalize(), 0);
+  EXPECT_GT(packet4->Finalize(), 0u);
 
   // Flushing the writer causes the chunk to be released again.
   writer->Flush();
