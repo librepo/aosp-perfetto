@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f5e122f_4012eb5f",
+        "filename": "include/perfetto/ext/base/uuid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-30T18:24:14Z",
+      "side": 1,
+      "message": "just return by value?",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "206b771b5c46692a80714b7d55114432e17869a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
