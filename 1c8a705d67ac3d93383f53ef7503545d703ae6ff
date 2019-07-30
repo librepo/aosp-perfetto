@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a4c3e4e_4e3c842f",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-30T13:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b264951_65153ec0",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 7
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66f0c2ee_0e8d25a8",
         "filename": "ui/src/controller/globals.ts",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74033771_e1cbac0a",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-30T13:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66f0c2ee_0e8d25a8",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4186207d_c82525bb",
+        "filename": "ui/src/controller/pending_updater.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-30T13:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8f5dd84_f2f7707b",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be9d7b09_ca71798c",
         "filename": "ui/src/controller/pending_updater.ts",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72ad30f3_e61641b6",
+        "filename": "ui/src/controller/pending_updater.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-30T13:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be9d7b09_ca71798c",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e47293eb_06ab2963",
+        "filename": "ui/src/controller/pending_updater.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-30T13:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9404e14b_73d0965a",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a372b0af_1ec32b9f",
         "filename": "ui/src/controller/pending_updater.ts",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b46bf36_d6cac5dd",
+        "filename": "ui/src/controller/pending_updater.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-30T13:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a372b0af_1ec32b9f",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 12
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "28bb1ea4_a7e11d65",
+        "filename": "ui/src/controller/pending_updater.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-30T13:27:42Z",
+      "side": 1,
+      "message": "Good catch, I forget to change it back from when I was just using a boolean here.",
+      "parentUuid": "42e23f25_5ff23489",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f1c24c0_02320a63",
         "filename": "ui/src/controller/pending_updater.ts",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d94a1175_8e4b0986",
+        "filename": "ui/src/controller/pending_updater.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-30T13:27:42Z",
+      "side": 1,
+      "message": "Used multiple places now.",
+      "parentUuid": "5f1c24c0_02320a63",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "1c8a705d67ac3d93383f53ef7503545d703ae6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
