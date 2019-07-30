@@ -254,19 +254,19 @@ ResultCode ExportSlices(const TraceStorage* storage,
   const StringPool& string_pool = storage->string_pool();
   ArgsBuilder args_builder(storage);
   const auto& slices = storage->nestable_slices();
-  for (uint32_t i = 0; i < slices.slice_count(); ++i) {
+  for (uint32_t i = 0; i < slices.size(); ++i) {
     Json::Value event;
-    event["ts"] = Json::Int64(slices.start_ns()[i] / 1000);
-    event["cat"] = string_pool.Get(slices.categories()[i]).c_str();
-    event["name"] = string_pool.Get(slices.names()[i]).c_str();
+    event["ts"] = Json::Int64(slices.ts()[i] / 1000);
+    event["cat"] = string_pool.Get(slices.category()[i]).c_str();
+    event["name"] = string_pool.Get(slices.name()[i]).c_str();
     event["pid"] = 0;
-    Json::Value args = args_builder.GetArgs(slices.arg_set_ids()[i]);
+    Json::Value args = args_builder.GetArgs(slices.arg_set_id()[i]);
     if (!args.empty()) {
       event["args"] = args;
     }
 
-    if (slices.types()[i] == RefType::kRefTrack) {  // Async event.
-      TrackId track_id = static_cast<TrackId>(slices.refs()[i]);
+    if (slices.ref_type()[i] == RefType::kRefTrack) {  // Async event.
+      TrackId track_id = static_cast<TrackId>(slices.ref()[i]);
       base::Optional<uint32_t> opt_row =
           storage->virtual_tracks().FindRowForTrackId(track_id);
       PERFETTO_DCHECK(opt_row.has_value());
@@ -298,7 +298,7 @@ ResultCode ExportSlices(const TraceStorage* storage,
         event["use_async_tts"] = Json::Int(1);
       }
 
-      int64_t duration_ns = slices.durations()[i];
+      int64_t duration_ns = slices.dur()[i];
       if (duration_ns == 0) {  // Instant async event.
         event["ph"] = "n";
         writer->WriteCommonEvent(event);
@@ -309,8 +309,7 @@ ResultCode ExportSlices(const TraceStorage* storage,
         // write the end event in this case.
         if (duration_ns > 0) {
           event["ph"] = "e";
-          event["ts"] =
-              Json::Int64((slices.start_ns()[i] + duration_ns) / 1000);
+          event["ts"] = Json::Int64((slices.ts()[i] + duration_ns) / 1000);
           if (thread_ts_ns > 0) {
             event["tts"] =
                 Json::Int64((thread_ts_ns + thread_duration_ns) / 1000);
@@ -330,11 +329,11 @@ ResultCode ExportSlices(const TraceStorage* storage,
         thread_duration_ns =
             thread_slices.thread_duration_ns()[*thread_slice_row];
       }
-      int64_t duration_ns = slices.durations()[i];
+      int64_t duration_ns = slices.dur()[i];
       if (duration_ns == 0) {  // Instant event.
         event["ph"] = "i";
-        if (slices.types()[i] == RefType::kRefUtid) {
-          UniqueTid utid = static_cast<UniqueTid>(slices.refs()[i]);
+        if (slices.ref_type()[i] == RefType::kRefUtid) {
+          UniqueTid utid = static_cast<UniqueTid>(slices.ref()[i]);
           auto thread = storage->GetThread(utid);
           if (thread.upid) {
             event["pid"] = storage->GetProcess(*thread.upid).pid;
@@ -344,18 +343,18 @@ ResultCode ExportSlices(const TraceStorage* storage,
           }
           event["tid"] = thread.tid;
           event["s"] = "t";
-        } else if (slices.types()[i] == RefType::kRefUpid) {
-          UniquePid upid = static_cast<UniquePid>(slices.refs()[i]);
+        } else if (slices.ref_type()[i] == RefType::kRefUpid) {
+          UniquePid upid = static_cast<UniquePid>(slices.ref()[i]);
           event["pid"] = storage->GetProcess(upid).pid;
           event["s"] = "p";
-        } else if (slices.types()[i] == RefType::kRefNoRef) {
+        } else if (slices.ref_type()[i] == RefType::kRefNoRef) {
           event["s"] = "g";
         } else {
           return kResultWrongRefType;
         }
         writer->WriteCommonEvent(event);
       } else {  // Complete event.
-        if (slices.types()[i] != RefType::kRefUtid) {
+        if (slices.ref_type()[i] != RefType::kRefUtid) {
           return kResultWrongRefType;
         }
         if (duration_ns > 0) {
@@ -366,7 +365,7 @@ ResultCode ExportSlices(const TraceStorage* storage,
           // write a begin event without end event in this case.
           event["ph"] = "B";
         }
-        UniqueTid utid = static_cast<UniqueTid>(slices.refs()[i]);
+        UniqueTid utid = static_cast<UniqueTid>(slices.ref()[i]);
         auto thread = storage->GetThread(utid);
         event["tid"] = thread.tid;
         if (thread.upid) {
