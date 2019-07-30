@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1f897d35_a8f504fe",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-30T15:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6bcda11_e4b32a23",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 30
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "096ab38d_2e63a356",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 7
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "27bad032_1bfd4228",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-30T15:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d54be67_f68b79c8",
+      "range": {
+        "startLine": 383,
+        "startChar": 37,
+        "endLine": 383,
+        "endChar": 41
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78959695_a5e35206",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 7
@@ -246,6 +294,30 @@
       "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b079ed4_037fd3a1",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-07-30T15:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5304bdd5_038a3661",
+      "range": {
+        "startLine": 450,
+        "startChar": 17,
+        "endLine": 450,
+        "endChar": 64
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
