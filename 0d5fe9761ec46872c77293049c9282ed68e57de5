@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2e19740_c5bbf17d",
+        "filename": "test/cts/producer/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2019-07-30T07:44:39Z",
+      "side": 1,
+      "message": "it\u0027s odd that somehow this module doesn\u0027t have to be changed to 64 bit only. \nThe only difference is that the other Android.bp file has 2 apks.\n\nI did a test with heapprofd_test_apps/Android.bp by removing CtsPerfettoReleaseApp, and restore compile_multilib back to both. Somehow building CtsPerfettoTestCases for 64 bit still works.",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "0d5fe9761ec46872c77293049c9282ed68e57de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
