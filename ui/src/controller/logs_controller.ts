@@ -207,7 +207,6 @@ export class LogsController extends Controller<'main'> {
     // We should avoid enqueuing a request when one is in progress.
     if (needSpanUpdate || needPaginationUpdate) {
       this.pagination = requestedPagination.grow(100);
-
       updateLogEntries(this.engine, newSpan, this.pagination).then(data => {
         if (!this.pagination.contains(requestedPagination)) return;
         this.app.publish('TrackData', {
