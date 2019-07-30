@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6bcda11_e4b32a23",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:29:53Z",
+      "side": 1,
+      "message": "nit: please put these below videoNoteIds",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 30
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "096ab38d_2e63a356",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:29:53Z",
+      "side": 1,
+      "message": "this could be inlined",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cf486b4_445e1c9f",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:29:53Z",
+      "side": 1,
+      "message": "Can this ever be non-null (except tests)? If not maybe we could remove the |null here.",
+      "range": {
+        "startLine": 383,
+        "startChar": 37,
+        "endLine": 383,
+        "endChar": 41
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82509258_74d82d04",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:29:53Z",
+      "side": 1,
+      "message": "I think methods should be \n\nrpcImpl(foo: Foo, bar: Bar): Baz {\n}\n\nnot:\n\nrpcImpl: Baz \u003d (foo bar) \u003d\u003e {\n}\n\nstyle",
+      "range": {
+        "startLine": 450,
+        "startChar": 17,
+        "endLine": 450,
+        "endChar": 64
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c15519bf_31bac4dc",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:29:53Z",
+      "side": 1,
+      "message": "!\u003d\u003d",
+      "range": {
+        "startLine": 451,
+        "startChar": 39,
+        "endLine": 451,
+        "endChar": 41
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be9f435b_59f30f2b",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:29:53Z",
+      "side": 1,
+      "message": "!\u003d\u003d",
+      "range": {
+        "startLine": 451,
+        "startChar": 68,
+        "endLine": 451,
+        "endChar": 71
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd7ede7d_82449204",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-30T12:29:53Z",
+      "side": 1,
+      "message": "Is this used?",
+      "range": {
+        "startLine": 539,
+        "startChar": 47,
+        "endLine": 539,
+        "endChar": 72
+      },
+      "revId": "e791aaee32d352dc468af5e9dc55a1445ad6a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
