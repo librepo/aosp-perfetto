@@ -1682,12 +1682,11 @@ void ProtoTraceParser::ParseTrackEvent(
           ts, utid, RefType::kRefUtid, category_id, name_id, args_callback);
       if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
-        PERFETTO_DCHECK(!thread_slices->slice_count() ||
-                        thread_slices->slice_ids().back() <
+        PERFETTO_DCHECK(!thread_slices->size() ||
+                        thread_slices->slice_id().back() <
                             opt_slice_id.value());
-        thread_slices->AddThreadSlice(opt_slice_id.value(), tts,
-                                      kPendingThreadDuration, ticount,
-                                      kPendingThreadInstructionDelta);
+        thread_slices->Add(opt_slice_id.value(), tts, kPendingThreadDuration,
+                           ticount, kPendingThreadInstructionDelta);
       }
       break;
     }
@@ -1695,9 +1694,13 @@ void ProtoTraceParser::ParseTrackEvent(
       auto opt_slice_id = slice_tracker->End(
           ts, utid, RefType::kRefUtid, category_id, name_id, args_callback);
       if (opt_slice_id.has_value()) {
-        auto* thread_slices = storage->mutable_thread_slices();
-        thread_slices->UpdateThreadDeltasForSliceId(opt_slice_id.value(), tts,
-                                                    ticount);
+        auto* tslices = storage->mutable_thread_slices();
+        const auto& slice_id_col = tslices->slice_id_column().AsUint32();
+        uint32_t row = *slice_id_col.BinaryIndexOf(opt_slice_id.value());
+        tslices->set_thread_duration_ns(
+            row, tts - tslices->thread_timestamp_ns()[row]);
+        tslices->set_thread_instruction_delta(
+            row, ticount - tslices->thread_instruction_count()[row]);
       }
       break;
     }
@@ -1710,13 +1713,12 @@ void ProtoTraceParser::ParseTrackEvent(
                                 name_id, duration_ns, args_callback);
       if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
-        PERFETTO_DCHECK(!thread_slices->slice_count() ||
-                        thread_slices->slice_ids().back() <
+        PERFETTO_DCHECK(!thread_slices->size() ||
+                        thread_slices->slice_id().back() <
                             opt_slice_id.value());
         auto thread_duration_ns = legacy_event.thread_duration_us() * 1000;
-        thread_slices->AddThreadSlice(opt_slice_id.value(), tts,
-                                      thread_duration_ns, ticount,
-                                      legacy_event.thread_instruction_delta());
+        thread_slices->Add(opt_slice_id.value(), tts, thread_duration_ns,
+                           ticount, legacy_event.thread_instruction_delta());
       }
       break;
     }
@@ -1735,11 +1737,11 @@ void ProtoTraceParser::ParseTrackEvent(
                                     name_id, duration_ns, args_callback);
           if (opt_slice_id.has_value()) {
             auto* thread_slices = storage->mutable_thread_slices();
-            PERFETTO_DCHECK(!thread_slices->slice_count() ||
-                            thread_slices->slice_ids().back() <
+            PERFETTO_DCHECK(!thread_slices->size() ||
+                            thread_slices->slice_id().back() <
                                 opt_slice_id.value());
-            thread_slices->AddThreadSlice(opt_slice_id.value(), tts,
-                                          duration_ns, ticount, tidelta);
+            thread_slices->Add(opt_slice_id.value(), tts, duration_ns, ticount,
+                               tidelta);
           }
           break;
         }

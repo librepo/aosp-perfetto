@@ -40,5 +40,10 @@ Column::Column(const char* name, Table* table, ColumnType type)
   base::ignore_result(table_);
 }
 
+const NumericColumn<uint32_t>& Column::AsUint32() const {
+  PERFETTO_CHECK(type_ == ColumnType::kUint32);
+  return *static_cast<const NumericColumn<uint32_t>*>(this);
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto

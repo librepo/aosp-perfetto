@@ -72,8 +72,8 @@ TEST(ExportJsonTest, StorageWithOneSlice) {
   storage.mutable_nestable_slices()->Add(kTimestamp, kDuration, utid,
                                          RefType::kRefUtid, cat_id, name_id, 0,
                                          0, 0, kInvalidArgSetId);
-  storage.mutable_thread_slices()->AddThreadSlice(0, kThreadTimestamp,
-                                                  kThreadDuration, 0, 0);
+  storage.mutable_thread_slices()->Add(0, kThreadTimestamp, kThreadDuration, 0,
+                                       0);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -113,8 +113,8 @@ TEST(ExportJsonTest, StorageWithOneUnfinishedSlice) {
   storage.mutable_nestable_slices()->Add(kTimestamp, kDuration, utid,
                                          RefType::kRefUtid, cat_id, name_id, 0,
                                          0, 0, kInvalidArgSetId);
-  storage.mutable_thread_slices()->AddThreadSlice(0, kThreadTimestamp,
-                                                  kThreadDuration, 0, 0);
+  storage.mutable_thread_slices()->Add(0, kThreadTimestamp, kThreadDuration, 0,
+                                       0);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
