@@ -363,12 +363,6 @@ function downloadTrace(e: Event) {
 
 
 export class Sidebar implements m.ClassComponent {
-  private displaySidebar = 'show-sidebar';
-
-  private showing(): boolean {
-    return this.displaySidebar === 'show-sidebar';
-  }
-
   view() {
     const vdomSections = [];
     for (const section of SECTIONS) {
@@ -430,27 +424,32 @@ export class Sidebar implements m.ClassComponent {
           m('.section-content', m('ul', videoVdomItems))));
     }
     return m(
-        `nav.sidebar.${this.displaySidebar}`,
+        `nav.sidebar.${
+                       globals.frontendLocalState.sidebarVisible ?
+                           'show-sidebar' :
+                           'hide-sidebar'
+                     }`,
         m('header',
           'Perfetto',
           m('.sidebar-button',
             {
               style: {
-                left: (this.showing()) ? '46px' : '96px',
+                left: globals.frontendLocalState.sidebarVisible ? '46px' :
+                                                                  '96px',
               }
             },
             m('button',
               m('i.material-icons',
                 {
-                  title: (this.showing()) ? 'Hide menu' : 'Show menu',
+                  title: globals.frontendLocalState.sidebarVisible ?
+                      'Hide menu' :
+                      'Show menu',
                   onclick: () => {
-                    this.displaySidebar =
-                        (this.showing()) ? 'hide-sidebar' : 'show-sidebar';
-                    globals.rafScheduler.scheduleFullRedraw();
+                    globals.frontendLocalState.toggleSidebar();
                   },
                 },
                 'menu')), )),
         m('input[type=file]', {onchange: onInputElementFileSelectionChanged}),
-        ...vdomSections);
+        m('.sidebar-content', ...vdomSections));
   }
 }
