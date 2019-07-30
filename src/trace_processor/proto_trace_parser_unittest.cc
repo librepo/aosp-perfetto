@@ -719,11 +719,11 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutInternedData) {
 
   context_.sorter->ExtractEventsForced();
 
-  EXPECT_EQ(storage_->thread_slices().slice_count(), 2u);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[0], 0u);
+  EXPECT_EQ(storage_->thread_slices().size(), 2u);
+  EXPECT_EQ(storage_->thread_slices().slice_id()[0], 0u);
   EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[0], 2003000);
   EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[0], 12000);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[1], 1u);
+  EXPECT_EQ(storage_->thread_slices().slice_id()[1], 1u);
   EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[1], 2005000);
   EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[1], 5000);
 }
@@ -879,22 +879,22 @@ TEST_F(ProtoTraceParserTest, TrackEventWithInternedData) {
 
   context_.sorter->ExtractEventsForced();
 
-  EXPECT_EQ(storage_->thread_slices().slice_count(), 3u);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[0], 0u);
+  EXPECT_EQ(storage_->thread_slices().size(), 3u);
+  EXPECT_EQ(storage_->thread_slices().slice_id()[0], 0u);
   EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[0], 2003000);
   EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[0], 12000);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_counts()[0], 3010);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_deltas()[0], 50);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[1], 1u);
+  EXPECT_EQ(storage_->thread_slices().thread_instruction_count()[0], 3010);
+  EXPECT_EQ(storage_->thread_slices().thread_instruction_delta()[0], 50);
+  EXPECT_EQ(storage_->thread_slices().slice_id()[1], 1u);
   EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[1], 2005000);
   EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[1], 5000);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_counts()[1], 3020);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_deltas()[1], 20);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[2], 2u);
+  EXPECT_EQ(storage_->thread_slices().thread_instruction_count()[1], 3020);
+  EXPECT_EQ(storage_->thread_slices().thread_instruction_delta()[1], 20);
+  EXPECT_EQ(storage_->thread_slices().slice_id()[2], 2u);
   EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[2], 2030000);
   EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[2], 0);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_counts()[2], 3100);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_deltas()[2], 0);
+  EXPECT_EQ(storage_->thread_slices().thread_instruction_count()[2], 3100);
+  EXPECT_EQ(storage_->thread_slices().thread_instruction_delta()[2], 0);
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventAsyncEvents) {

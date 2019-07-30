@@ -319,15 +319,14 @@ ResultCode ExportSlices(const TraceStorage* storage,
         }
       }
     } else {  // Sync event.
-      const auto& thread_slices = storage->thread_slices();
+      const auto& tslices = storage->thread_slices();
       int64_t thread_ts_ns = 0;
       int64_t thread_duration_ns = 0;
       base::Optional<uint32_t> thread_slice_row =
-          thread_slices.FindRowForSliceId(i);
+          tslices.slice_id_column().AsUint32().BinaryIndexOf(i);
       if (thread_slice_row) {
-        thread_ts_ns = thread_slices.thread_timestamp_ns()[*thread_slice_row];
-        thread_duration_ns =
-            thread_slices.thread_duration_ns()[*thread_slice_row];
+        thread_ts_ns = tslices.thread_timestamp_ns()[*thread_slice_row];
+        thread_duration_ns = tslices.thread_duration_ns()[*thread_slice_row];
       }
       int64_t duration_ns = slices.dur()[i];
       if (duration_ns == 0) {  // Instant event.

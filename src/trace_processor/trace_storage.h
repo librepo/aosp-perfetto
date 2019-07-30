@@ -98,6 +98,15 @@ const std::vector<const char*>& GetRefTypeStringMap();
   C(arg_set_id,      ArgSetId, true  /* setter */)
 // clang-format on
 
+// clang-format off
+#define PERFETTO_TP_THREAD_SLICES_SCHEMA(C)                 \
+  C(slice_id,                 uint32_t, false /* setter */) \
+  C(thread_timestamp_ns,      int64_t,  false /* setter */) \
+  C(thread_duration_ns,       int64_t,  true  /* setter */) \
+  C(thread_instruction_count, int64_t,  false /* setter */) \
+  C(thread_instruction_delta, int64_t,  true  /* setter */)
+// clang-format on
+
 // Stores a data inside a trace file in a columnar form. This makes it efficient
 // to read or search across a single field of the trace (e.g. all the thread
 // names for a given CPU).
@@ -106,6 +115,11 @@ class TraceStorage {
   PERFETTO_TP_TABLE(NestableSlices,
                     nestable_slices,
                     PERFETTO_TP_NESTABLE_SLICES_SCHEMA)
+
+  // Additional attributes for threads slices (sub-type of NestableSlices).
+  PERFETTO_TP_TABLE(ThreadSlices,
+                    thread_slices,
+                    PERFETTO_TP_THREAD_SLICES_SCHEMA)
 
  public:
   TraceStorage();
@@ -333,67 +347,6 @@ class TraceStorage {
 
     // One row per utid.
     std::deque<std::vector<uint32_t>> rows_for_utids_;
-  };
-
-  class ThreadSlices {
-   public:
-    inline uint32_t AddThreadSlice(uint32_t slice_id,
-                                   int64_t thread_timestamp_ns,
-                                   int64_t thread_duration_ns,
-                                   int64_t thread_instruction_count,
-                                   int64_t thread_instruction_delta) {
-      slice_ids_.emplace_back(slice_id);
-      thread_timestamp_ns_.emplace_back(thread_timestamp_ns);
-      thread_duration_ns_.emplace_back(thread_duration_ns);
-      thread_instruction_counts_.emplace_back(thread_instruction_count);
-      thread_instruction_deltas_.emplace_back(thread_instruction_delta);
-      return slice_count() - 1;
-    }
-
-    uint32_t slice_count() const {
-      return static_cast<uint32_t>(slice_ids_.size());
-    }
-
-    const std::deque<uint32_t>& slice_ids() const { return slice_ids_; }
-    const std::deque<int64_t>& thread_timestamp_ns() const {
-      return thread_timestamp_ns_;
-    }
-    const std::deque<int64_t>& thread_duration_ns() const {
-      return thread_duration_ns_;
-    }
-    const std::deque<int64_t>& thread_instruction_counts() const {
-      return thread_instruction_counts_;
-    }
-    const std::deque<int64_t>& thread_instruction_deltas() const {
-      return thread_instruction_deltas_;
-    }
-
-    base::Optional<uint32_t> FindRowForSliceId(uint32_t slice_id) const {
-      auto it =
-          std::lower_bound(slice_ids().begin(), slice_ids().end(), slice_id);
-      if (it != slice_ids().end() && *it == slice_id) {
-        return static_cast<uint32_t>(std::distance(slice_ids().begin(), it));
-      }
-      return base::nullopt;
-    }
-
-    void UpdateThreadDeltasForSliceId(uint32_t slice_id,
-                                      int64_t end_thread_timestamp_ns,
-                                      int64_t end_thread_instruction_count) {
-      uint32_t row = *FindRowForSliceId(slice_id);
-      int64_t begin_ns = thread_timestamp_ns_[row];
-      thread_duration_ns_[row] = end_thread_timestamp_ns - begin_ns;
-      int64_t begin_ticount = thread_instruction_counts_[row];
-      thread_instruction_deltas_[row] =
-          end_thread_instruction_count - begin_ticount;
-    }
-
-   private:
-    std::deque<uint32_t> slice_ids_;
-    std::deque<int64_t> thread_timestamp_ns_;
-    std::deque<int64_t> thread_duration_ns_;
-    std::deque<int64_t> thread_instruction_counts_;
-    std::deque<int64_t> thread_instruction_deltas_;
   };
 
   class VirtualTrackSlices {
@@ -1055,9 +1008,6 @@ class TraceStorage {
   const Slices& slices() const { return slices_; }
   Slices* mutable_slices() { return &slices_; }
 
-  const ThreadSlices& thread_slices() const { return thread_slices_; }
-  ThreadSlices* mutable_thread_slices() { return &thread_slices_; }
-
   const VirtualTrackSlices& virtual_track_slices() const {
     return virtual_track_slices_;
   }
@@ -1181,9 +1131,6 @@ class TraceStorage {
 
   // One entry for each UniqueTid, with UniqueTid as the index.
   std::deque<Thread> unique_threads_;
-
-  // Additional attributes for threads slices (sub-type of NestableSlices).
-  ThreadSlices thread_slices_;
 
   // Additional attributes for virtual track slices (sub-type of
   // NestableSlices).

@@ -22,6 +22,7 @@
 #include <deque>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/optional.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -49,6 +50,9 @@ enum RefType {
 };
 
 class Table;
+
+template <typename T>
+class NumericColumn;
 
 // A read-only, named, strongly-typed vector of data in a table.
 // Columns are used for a few purposes:
@@ -79,18 +83,46 @@ class Column {
     PERFETTO_FATAL("Invalid type");
   }
 
+  const NumericColumn<uint32_t>& AsUint32() const;
+
  protected:
   const std::deque<uint32_t>* uint32_storage_ = nullptr;
   const std::deque<int64_t>* int64_storage_ = nullptr;
 
   const std::deque<RefType>* ref_type_storage_ = nullptr;
 
- private:
-  Column(const char* name, Table* table, ColumnType type);
-
   const char* name_ = nullptr;
   Table* table_ = nullptr;
   ColumnType type_;
+
+ private:
+  Column(const char* name, Table* table, ColumnType type);
+};
+
+template <typename T>
+class NumericColumn : public Column {
+ public:
+  base::Optional<uint32_t> BinaryIndexOf(T value) const {
+    auto it = std::lower_bound(storage().begin(), storage().end(), value);
+    if (it != storage().end() && *it == value) {
+      return static_cast<uint32_t>(std::distance(storage().begin(), it));
+    }
+    return base::nullopt;
+  }
+
+ private:
+  template <typename A, typename B>
+  using is_same = typename std::enable_if<std::is_same<A, B>::value>::type;
+
+  template <typename U = T, typename = is_same<U, uint32_t>>
+  const std::deque<uint32_t>& storage() const {
+    return *uint32_storage_;
+  }
+
+  template <typename U = T, typename = is_same<U, int64_t>>
+  const std::deque<int64_t>& storage() const {
+    return *int64_storage_;
+  }
 };
 
 }  // namespace trace_processor
