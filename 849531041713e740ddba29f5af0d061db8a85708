@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "252c5669_918d4b75",
+        "filename": "src/trace_processor/column.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-30T18:32:21Z",
+      "side": 1,
+      "message": "Feels a bit magic to cast this into a subclass even though we never created it as an instance of this subclass. This would either require some extensive comment as to why that\u0027s safe somewhere (and restrictions as to what you can add to NumericColumn) or we should create it as a NumericColumn from the table macro. Wdyt?",
+      "revId": "849531041713e740ddba29f5af0d061db8a85708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
