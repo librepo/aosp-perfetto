@@ -80,6 +80,14 @@ class PerfettoCmd : public Consumer {
   void SaveOutputToDropboxOrCrash();
   void SaveOutputToIncidentTraceOrCrash();
 
+  // Once we call ReadBuffers we expect one or more calls to OnTraceData
+  // with the last call having |has_more| set to false. However we should
+  // gracefully handle the service failing to ever call OnTraceData or
+  // setting |has_more| incorrectly. To do this we maintain a timeout
+  // which finalizes and exits the client if we don't receive OnTraceData
+  // within OnTraceDataTimeoutMs of when we expected to.
+  void CheckTraceDataTimeout();
+
   PlatformTaskRunner task_runner_;
   std::unique_ptr<perfetto::TracingService::ConsumerEndpoint>
       consumer_endpoint_;
@@ -99,6 +107,10 @@ class PerfettoCmd : public Consumer {
   bool redetach_once_attached_ = false;
   bool query_service_ = false;
   bool query_service_output_raw_ = false;
+
+  // How long we expect to trace for or 0 if the trace is indefinite.
+  uint32_t expected_duration_ms_ = 0;
+  bool trace_data_timeout_armed_ = false;
 };
 
 }  // namespace perfetto
