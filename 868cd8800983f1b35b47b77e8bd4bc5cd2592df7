@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20986e0c_08ae093c",
+        "filename": "protos/perfetto/trace/profiling/heap_graph.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-07-30T10:24:26Z",
+      "side": 1,
+      "message": "maybe nest within HeapGraph so you don\u0027t end up with perfetto::protos::Object which is a bit generic. Or at least call it HeapGraphObject / HeapGraphNode",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "868cd8800983f1b35b47b77e8bd4bc5cd2592df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
