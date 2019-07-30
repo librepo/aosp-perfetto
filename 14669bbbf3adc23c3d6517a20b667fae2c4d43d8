@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "145e8032_c78dceae",
+        "filename": "test/configs/bad_config.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-30T14:55:11Z",
+      "side": 1,
+      "message": "Add comment on what this is good for.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "14669bbbf3adc23c3d6517a20b667fae2c4d43d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39cda193_cbcef38c",
+        "filename": "test/configs/bad_config.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-30T14:55:11Z",
+      "side": 1,
+      "message": "is the broken indentation part of the intended badness? if not, please fix.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "14669bbbf3adc23c3d6517a20b667fae2c4d43d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
