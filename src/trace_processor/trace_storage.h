@@ -81,7 +81,7 @@ enum class VirtualTrackScope : uint8_t {
   kProcess = 1
 };
 
-enum RefType {
+enum RefType : uint32_t {
   kRefNoRef = 0,
   kRefUtid = 1,
   kRefCpuId = 2,
