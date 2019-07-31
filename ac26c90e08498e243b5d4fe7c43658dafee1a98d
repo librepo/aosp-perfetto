@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea4838be_5f89c64a",
+        "filename": "tools/trace_to_text/symbolizer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-31T16:58:32Z",
+      "side": 1,
+      "message": "Note: this is the new layer that was introduced.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 2
+      },
+      "revId": "ac26c90e08498e243b5d4fe7c43658dafee1a98d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
