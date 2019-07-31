@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33de13f2_6e84eb03",
+        "filename": "tools/trace_to_text/symbolizer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-07-31T18:15:18Z",
+      "side": 1,
+      "message": "Can all the local* stuff be in their own local_symbolizer.h / .cc?\n\nAlso, most of these helpers don\u0027t need to even be in .h altogether and just live in the anon namespace of the compilation unit (that said, I\u0027m not familiar with the convention here so you can ignore this)?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "b68a5e532b73adb4a4b1037d343e7cfaeb1f621f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
