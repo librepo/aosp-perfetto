@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01b0b2b3_7e03830b",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-07-31T09:39:26Z",
+      "side": 0,
+      "message": "The 6px is not needed now?",
+      "range": {
+        "startLine": 142,
+        "startChar": 29,
+        "endLine": 142,
+        "endChar": 53
+      },
+      "revId": "d7462ebd111e199fe5ce1ea066050a60428dca75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
