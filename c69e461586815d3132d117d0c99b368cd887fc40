@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbe9fcfa_a77649ec",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-31T13:08:29Z",
+      "side": 1,
+      "message": "optional: I\u0027d even consider being overly verbose, to make it harder to overlook the unlock the next time we touch this:\n\nif (should_commit_synchronously) {\n  scoped_lock.unlock();\n  FlushPendingCommitDataRequests();\n  return chunk;\n} else {\n  return chunk;\n}\n\nup to you",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 23
+      },
+      "revId": "c69e461586815d3132d117d0c99b368cd887fc40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10fd1ff2_1cb4a3bf",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-31T13:08:29Z",
+      "side": 1,
+      "message": "nit: outdated comment if moving to unique_lock",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 137,
+        "endChar": 37
+      },
+      "revId": "c69e461586815d3132d117d0c99b368cd887fc40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
