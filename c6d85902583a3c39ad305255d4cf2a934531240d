@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b99517d3_a26cf5c8",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-07-31T15:00:58Z",
+      "side": 1,
+      "message": "Below the thread_ts_ns and thread_instruction_count are separate but here they are combined? Is it possible for the thread_ts_ns to be invalid while thread_instruction_count is valid or vice versa?",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 0
+      },
+      "revId": "c6d85902583a3c39ad305255d4cf2a934531240d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
