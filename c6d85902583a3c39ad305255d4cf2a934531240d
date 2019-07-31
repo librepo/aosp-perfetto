@@ -22,6 +22,30 @@
       "revId": "c6d85902583a3c39ad305255d4cf2a934531240d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0df730a2_188da8ee",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-07-31T16:05:23Z",
+      "side": 1,
+      "message": "I guess so. Let me split this up again :)\n\nuse_async_tts is used to affect the validity of both of tts and ticount (if provided), but it should be fine to provide only a single one of the values, you\u0027re right.",
+      "parentUuid": "b99517d3_a26cf5c8",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 0
+      },
+      "revId": "c6d85902583a3c39ad305255d4cf2a934531240d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
