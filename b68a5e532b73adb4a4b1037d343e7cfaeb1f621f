@@ -22,6 +22,30 @@
       "revId": "b68a5e532b73adb4a4b1037d343e7cfaeb1f621f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c1e1af8_8e2a21b4",
+        "filename": "tools/trace_to_text/symbolizer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-31T19:19:06Z",
+      "side": 1,
+      "message": "Moved to local_symbolizers.\n\nThese helpers are needed as class members, so they need to be in .h.",
+      "parentUuid": "33de13f2_6e84eb03",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "b68a5e532b73adb4a4b1037d343e7cfaeb1f621f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
