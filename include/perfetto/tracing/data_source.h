@@ -65,6 +65,7 @@ class PERFETTO_EXPORT DataSourceBase {
     // be retained.
     const DataSourceConfig* config = nullptr;
   };
+  virtual bool ShouldSetup(const SetupArgs&) { return true; }
   virtual void OnSetup(const SetupArgs&);
 
   class StartArgs {};

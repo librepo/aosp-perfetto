@@ -473,6 +473,12 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
       if (static_state.TryGet(i))
         continue;
 
+      DataSourceBase::SetupArgs setup_args;
+      setup_args.config = &cfg;
+      std::unique_ptr<DataSourceBase> ds = rds.factory();
+      if (!ds->ShouldSetup(setup_args))
+        continue;
+
       auto* internal_state =
           reinterpret_cast<DataSourceState*>(&static_state.instances[i]);
       std::lock_guard<std::mutex> guard(internal_state->lock);
@@ -484,14 +490,12 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
       internal_state->data_source_instance_id = instance_id;
       internal_state->buffer_id =
           static_cast<internal::BufferId>(cfg.target_buffer());
-      internal_state->data_source = rds.factory();
+      internal_state->data_source = std::move(ds);
 
       // This must be made at the end. See matching acquire-load in
       // DataSource::Trace().
       static_state.valid_instances.fetch_or(1 << i, std::memory_order_acq_rel);
 
-      DataSourceBase::SetupArgs setup_args;
-      setup_args.config = &cfg;
       internal_state->data_source->OnSetup(setup_args);
       break;
     }
