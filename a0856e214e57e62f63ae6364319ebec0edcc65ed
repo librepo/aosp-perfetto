@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b9c717e_5b9e2c8c",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-31T10:34:47Z",
+      "side": 1,
+      "message": "nit: Change this 5 to be a 10 for a little extra padding on the left",
+      "revId": "a0856e214e57e62f63ae6364319ebec0edcc65ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5717604f_6d471c0e",
+        "filename": "ui/src/frontend/video_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-31T10:34:47Z",
+      "side": 1,
+      "message": "nit: Can we make the description text smaller than the setting heading?",
+      "revId": "a0856e214e57e62f63ae6364319ebec0edcc65ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec5e453_be155cf7",
+        "filename": "ui/src/frontend/video_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-07-31T10:34:47Z",
+      "side": 1,
+      "message": "nit: It\u0027s probably better to just put a border on the section in the css file rather than using hr elements. It could also be a little thinner to match the sidebar border lines",
+      "revId": "a0856e214e57e62f63ae6364319ebec0edcc65ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
