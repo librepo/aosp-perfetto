@@ -22,6 +22,30 @@
       "revId": "bff98571c079f9bd2b744969fdf1e53a3ec36fe4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ba7710d_b36fd265",
+        "filename": "test/cts/producer/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2019-07-31T16:55:02Z",
+      "side": 0,
+      "message": "We are trying to make sure all apks required by the test are located next to the test module. So instead of using test_suites to output CtsPerfettoProducerApp to testcases/CtsPerfettoProducerApp, we are using \u0027data\u0027 attribute in module CtsPerfettoTestCases\u0027s Android.bp. That way, CtsPerfettoProducerApp.apk will be output under CtsPerfettoTestCases\u0027s directory.\n\nThis allows us to do partial download (only part of the 3GB zip file) of all files needed for running test CtsPerfettoTestCases, comparing to download the whole 3GB zip and unzip it.",
+      "parentUuid": "0c5b2c9b_828fa82b",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 6
+      },
+      "revId": "bff98571c079f9bd2b744969fdf1e53a3ec36fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
