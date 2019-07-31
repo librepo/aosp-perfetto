@@ -51,6 +51,8 @@ void ForEachPacketInTrace(
     std::istream* input,
     const std::function<void(const protos::TracePacket&)>&);
 
+std::vector<std::string> GetPerfettoBinaryPath();
+
 }  // namespace trace_to_text
 }  // namespace perfetto
 
