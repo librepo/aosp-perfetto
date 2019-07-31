@@ -22,6 +22,30 @@
       "revId": "06264b4e82192b00ec504c35985dc7890169fc9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b77c2ea_5ef0364d",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 2752,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-31T09:47:22Z",
+      "side": 1,
+      "message": "We have to split profiles into multiple packets. The continued flag indicates that the next packet still belongs to the same heap dump. The index flag is just to make sure we always realise when we drop data.",
+      "parentUuid": "00b01c2b_d0664efd",
+      "range": {
+        "startLine": 2751,
+        "startChar": 0,
+        "endLine": 2752,
+        "endChar": 28
+      },
+      "revId": "06264b4e82192b00ec504c35985dc7890169fc9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
