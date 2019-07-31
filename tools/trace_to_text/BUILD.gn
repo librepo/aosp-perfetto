@@ -30,6 +30,18 @@ source_set("utils") {
   ]
 }
 
+source_set("symbolizer") {
+  public_deps = [
+    "../../gn:default_deps",
+    "../../include/perfetto/base",
+    "../../include/perfetto/ext/base",
+  ]
+  sources = [
+    "symbolizer.cc",
+    "symbolizer.h",
+  ]
+}
+
 source_set("pprofbuilder") {
   deps = [
     ":utils",
@@ -58,6 +70,7 @@ if (perfetto_build_standalone) {
 source_set("common") {
   deps = [
     ":pprofbuilder",
+    ":symbolizer",
     ":utils",
   ]
   public_deps = [
