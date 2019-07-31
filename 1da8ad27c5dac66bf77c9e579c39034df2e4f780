@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96d55718_1b0d227c",
+        "filename": "src/base/uuid.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-07-31T10:59:03Z",
+      "side": 1,
+      "message": "nitty nit: typo in \"reserved\"",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "1da8ad27c5dac66bf77c9e579c39034df2e4f780",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
