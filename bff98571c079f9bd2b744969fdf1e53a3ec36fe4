@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c5b2c9b_828fa82b",
+        "filename": "test/cts/producer/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-07-31T10:34:37Z",
+      "side": 0,
+      "message": "Why are these getting removed?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 6
+      },
+      "revId": "bff98571c079f9bd2b744969fdf1e53a3ec36fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
