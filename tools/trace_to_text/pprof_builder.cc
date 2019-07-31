@@ -25,6 +25,7 @@
 #include <utility>
 #include <vector>
 
+#include "tools/trace_to_text/symbolizer.h"
 #include "tools/trace_to_text/utils.h"
 
 #include "perfetto/base/logging.h"
@@ -88,7 +89,7 @@ enum Strings : int64_t {
 
 class GProfileWriter {
  public:
-  GProfileWriter() {
+  GProfileWriter(Symbolizer* symbolizer) : symbolizer_(symbolizer) {
     GValueType* value_type = profile_.add_sample_type();
     value_type->set_type(kMaxSpace);
     value_type->set_unit(kBytes);
@@ -128,7 +129,6 @@ class GProfileWriter {
   }
 
   bool AddMapping(const Mapping& mapping) {
-    mapping_base_.emplace(mapping.iid(), mapping.start() - mapping.load_bias());
     GMapping* gmapping = profile_.add_mapping();
     gmapping->set_id(mapping.iid());
     gmapping->set_memory_start(mapping.start());
@@ -159,17 +159,22 @@ class GProfileWriter {
           string_table_.emplace(ToHex(build_id), string_table_.size());
       gmapping->set_build_id(static_cast<int64_t>(it->second));
     }
+
+    mappings_.emplace(mapping.iid(),
+                      ResolvedMapping{filename, mapping.build_id(),
+                                      mapping.start() - mapping.load_bias()});
     return true;
   }
 
   bool AddFrame(const Frame& frame) {
-    auto it = mapping_base_.find(frame.mapping_id());
-    if (it == mapping_base_.end()) {
+    auto it = mappings_.find(frame.mapping_id());
+    if (it == mappings_.end()) {
       PERFETTO_ELOG("Frame referring to invalid mapping ID %" PRIu64,
                     static_cast<uint64_t>(frame.mapping_id()));
       return false;
     }
-    uint64_t mapping_base = it->second;
+    const ResolvedMapping& resolved_mapping = it->second;
+    uint64_t mapping_base = resolved_mapping.mapping_base;
 
     GLocation* glocation = profile_.add_location();
     glocation->set_id(frame.iid());
@@ -177,28 +182,80 @@ class GProfileWriter {
     glocation->set_address(frame.rel_pc() + mapping_base);
     GLine* gline = glocation->add_line();
     gline->set_function_id(frame.function_name_id());
-    functions_to_dump_.emplace(frame.function_name_id());
+    functions_to_dump_.emplace_back(FunctionToDump{
+        frame.function_name_id(), frame.mapping_id(), frame.rel_pc()});
     return true;
   }
 
   bool Finalize() {
-    for (uint64_t function_name_id : functions_to_dump_) {
-      auto str_it = string_lookup_.find(function_name_id);
+    std::map<uint64_t, std::string> symbolized_function;
+    std::map<uint64_t, std::vector<FunctionToDump>> to_symbolize;
+
+    for (const FunctionToDump& fn : functions_to_dump_) {
+      auto str_it = string_lookup_.find(fn.name_id);
       if (str_it == string_lookup_.end()) {
         PERFETTO_ELOG("Function referring to invalid string id %" PRIu64,
-                      function_name_id);
+                      fn.name_id);
         return false;
       }
-      decltype(string_table_)::iterator it;
+
       std::string function_name = str_it->second;
+      if (function_name.empty() && symbolizer_)
+        to_symbolize[fn.mapping_id].emplace_back(fn);
+      symbolized_function.emplace(fn.name_id, std::move(function_name));
+    }
+
+    if (symbolizer_) {
+      for (const auto& p : to_symbolize) {
+        uint64_t mapping_id = p.first;
+
+        auto it = mappings_.find(mapping_id);
+        if (it == mappings_.end()) {
+          PERFETTO_ELOG("Frame referring to invalid mapping ID %" PRIu64,
+                        static_cast<uint64_t>(mapping_id));
+          return false;
+        }
+        const ResolvedMapping& resolved_mapping = it->second;
+        auto str_it = string_lookup_.find(resolved_mapping.build_id_id);
+        if (str_it == string_lookup_.end()) {
+          PERFETTO_ELOG("Function referring to invalid string id %" PRIu64,
+                        resolved_mapping.build_id_id);
+          return false;
+        }
+        const std::string& build_id = str_it->second;
+
+        const std::vector<FunctionToDump>& fns = p.second;
+        std::vector<uint64_t> addresses;
+        for (const FunctionToDump& fn : fns)
+          addresses.emplace_back(fn.address);
+        auto result = symbolizer_->Symbolize(resolved_mapping.mapping_name,
+                                             build_id, addresses);
+        if (!result.empty()) {
+          for (size_t i = 0; i < result.size(); ++i) {
+            if (result[i].empty())
+              continue;
+            // TODO(fmayer): Properly handle inlines.
+            // We need to change the 1:1 mapping from locations to functions
+            // to do this.
+            const std::vector<SymbolizedFrame>& frames = result[i];
+            symbolized_function[fns[i].name_id] =
+                std::move(frames[0].function_name);
+          }
+        }
+      }
+    }
+
+    for (const FunctionToDump& fn : functions_to_dump_) {
+      std::string& function_name = symbolized_function[fn.name_id];
       // This assumes both the device that captured the trace and the host
       // machine use the same mangling scheme. This is a reasonable
       // assumption as the Itanium ABI is the de-facto standard for mangling.
       MaybeDemangle(&function_name);
+      decltype(string_table_)::iterator it;
       std::tie(it, std::ignore) =
           string_table_.emplace(std::move(function_name), string_table_.size());
       GFunction* gfunction = profile_.add_function();
-      gfunction->set_id(function_name_id);
+      gfunction->set_id(fn.name_id);
       gfunction->set_name(static_cast<int64_t>(it->second));
     }
 
@@ -262,10 +319,24 @@ class GProfileWriter {
   }
 
  private:
+  struct ResolvedMapping {
+    std::string mapping_name;
+    uint64_t build_id_id;
+    uint64_t mapping_base;
+  };
+
+  struct FunctionToDump {
+    uint64_t name_id;
+    uint64_t mapping_id;
+    uint64_t address;
+  };
+
   GProfile profile_;
 
-  std::map<uint64_t, uint64_t> mapping_base_;
-  std::set<uint64_t> functions_to_dump_;
+  Symbolizer* symbolizer_;
+
+  std::map<uint64_t, ResolvedMapping> mappings_;
+  std::vector<FunctionToDump> functions_to_dump_;
   std::map<uint64_t, const std::vector<uint64_t>> callstack_lookup_;
   std::map<uint64_t, std::string> string_lookup_;
   std::map<std::string, uint64_t> string_table_{
@@ -335,8 +406,9 @@ bool MakeWriter(const std::vector<ProfilePacket>& packet_fragments,
 
 bool DumpProfilePacket(const std::vector<ProfilePacket>& packet_fragments,
                        const std::vector<InternedData>& interned_data,
+                       Symbolizer* symbolizer,
                        std::vector<SerializedProfile>* output) {
-  GProfileWriter writer;
+  GProfileWriter writer(symbolizer);
   if (!MakeWriter(packet_fragments, interned_data, &writer))
     return false;
 
@@ -360,12 +432,18 @@ bool DumpProfilePacket(const std::vector<ProfilePacket>& packet_fragments,
 }  // namespace
 
 bool TraceToPprof(std::istream* input, std::vector<SerializedProfile>* output) {
+  return TraceToPprof(input, nullptr, output);
+}
+
+bool TraceToPprof(std::istream* input,
+                  Symbolizer* symbolizer,
+                  std::vector<SerializedProfile>* output) {
   std::map<uint32_t, std::vector<ProfilePacket>> rolling_profile_packets_by_seq;
   std::map<uint32_t, std::vector<InternedData>> rolling_interned_data_by_seq;
   bool success = true;
   ForEachPacketInTrace(input, [&rolling_profile_packets_by_seq,
-                               &rolling_interned_data_by_seq, &output,
-                               &success](const protos::TracePacket& packet) {
+                               &rolling_interned_data_by_seq, &output, &success,
+                               symbolizer](const protos::TracePacket& packet) {
     uint32_t seq_id = packet.trusted_packet_sequence_id();
     if (packet.has_interned_data())
       rolling_interned_data_by_seq[seq_id].emplace_back(packet.interned_data());
@@ -391,7 +469,7 @@ bool TraceToPprof(std::istream* input, std::vector<SerializedProfile>* output) {
         }
       }
       if (!DumpProfilePacket(rolling_profile_packets, rolling_interned_data,
-                             output)) {
+                             symbolizer, output)) {
         success = false;
       }
       // We do not clear rolling_interned_data, as it is globally scoped.
