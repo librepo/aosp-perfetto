@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "45c006a5_91d6ec7b",
+        "filename": "ui/src/frontend/video_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-07-31T18:47:47Z",
+      "side": 1,
+      "message": "I also made the setting text white to make it look more like a header; is that good or should I change it back?",
+      "parentUuid": "6b301450_195ebce7",
+      "revId": "a0856e214e57e62f63ae6364319ebec0edcc65ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ec5e453_be155cf7",
         "filename": "ui/src/frontend/video_panel.ts",
         "patchSetId": 10
