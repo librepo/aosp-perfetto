@@ -34,10 +34,10 @@ struct SymbolizedFrame {
 
 class Symbolizer {
  public:
-  virtual std::vector<SymbolizedFrame> Symbolize(
+  virtual std::vector<std::vector<SymbolizedFrame>> Symbolize(
       const std::string& mapping_name,
       const std::string& build_id,
-      uint64_t address) = 0;
+      std::vector<uint64_t> address) = 0;
   virtual ~Symbolizer();
 };
 
