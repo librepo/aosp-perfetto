@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74bcebf9_38a2d101",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T16:46:36Z",
+      "side": 1,
+      "message": "nit: opens",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "808f0271_22babbe9",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T16:46:36Z",
+      "side": 1,
+      "message": "btw, not necessary to do this right now, but we could use https://www.npmjs.com/package/noice-json-rpc to invoke/receive devtools protocol methods/events. It\u0027s designed for a WebSocket connection, but we could implement a custom socket that fits the \"LikeSocket\" interface they require here: https://github.com/nojvek/noice-json-rpc/blob/master/src/noice-json-rpc.ts\n\nUsing this library would remove the need for manual casting of params/result values ;)",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d6ff884_91c0122f",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T16:46:36Z",
+      "side": 1,
+      "message": "would prefer if we can avoid this, e.g. by casting explicitly inside the callback methods or something like that?",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec46d09a_b24a6231",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T16:46:36Z",
+      "side": 1,
+      "message": "can we cast params to Protocol.Tracing.TracingCompleteEvent in this case?",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 32
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e70ffb92_52cfc903",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T16:46:36Z",
+      "side": 1,
+      "message": "shouldn\u0027t we send the response to startTracing after Tracing.start returned, and have a separate way to tell the frontend about tracing ended (e.g. a trace completed event)? (maybe add a todo for now)",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1604923a_1370f32b",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T16:46:36Z",
+      "side": 1,
+      "message": "nit: remove duplicate empty line",
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49a7b35a_58ac7847",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T16:46:36Z",
+      "side": 1,
+      "message": "If we want to mimic the ConsumerPort API here, each ReadBuffers call should return a chunk [1], and the consumer (i.e. the RecordController in the UI) should do the buffering and stitching of chunks together.\n\n[1] https://cs.chromium.org/chromium/src/third_party/perfetto/protos/perfetto/ipc/consumer_port.proto?q\u003dReadBuffersResponse\u0026ss\u003dchromium\u0026l\u003d153",
+      "range": {
+        "startLine": 142,
+        "startChar": 15,
+        "endLine": 142,
+        "endChar": 25
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b630b14_2312c3c8",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T16:46:36Z",
+      "side": 1,
+      "message": "can we make the types of these callbacks more specific? e.g. \"(res: Protocol.IO.ReadResponse) \u003d\u003e void\" in this case, but also elsewhere in your code :)",
+      "range": {
+        "startLine": 151,
+        "startChar": 51,
+        "endLine": 151,
+        "endChar": 59
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7296fa2b_7f0c4d78",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T16:46:36Z",
+      "side": 1,
+      "message": "nit: can you just pass \"then\" here?",
+      "range": {
+        "startLine": 156,
+        "startChar": 54,
+        "endLine": 158,
+        "endChar": 9
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "192f3ba5_b5435ddc",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T16:46:36Z",
+      "side": 1,
+      "message": "I wonder if we should have separate data types for each of these messages, so that this becomes:\n\ndata: TraceCompleteEvent | ReadBufferResponse\n\n(probably fine to just leave the read progress out for now)",
+      "range": {
+        "startLine": 418,
+        "startChar": 10,
+        "endLine": 418,
+        "endChar": 75
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
