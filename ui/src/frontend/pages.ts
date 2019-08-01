@@ -15,6 +15,7 @@
 import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
+
 import {globals} from './globals';
 import {Sidebar} from './sidebar';
 import {Topbar} from './topbar';
@@ -72,13 +73,7 @@ const PerfStats: m.Component = {
 export function createPage(component: m.Component): m.Component {
   const pageComponent = {
     view() {
-      return [
-        m(Sidebar),
-        m(Topbar),
-        m(Alerts),
-        m(component),
-        m(PerfStats),
-      ];
+      return [m(Sidebar), m(Topbar), m(Alerts), m(component), m(PerfStats)];
     },
   };
 
