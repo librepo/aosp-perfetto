@@ -190,6 +190,9 @@ class TracingMuxerImpl : public TracingMuxer {
     void OnTraceStats(bool success, const TraceStats&) override;
     void OnObservableEvents(const ObservableEvents&) override;
 
+    void NotifyStartComplete();
+    void NotifyStopComplete();
+
     TracingMuxerImpl* const muxer_;
     TracingBackendId const backend_id_;
     TracingSessionGlobalID const session_id_;
