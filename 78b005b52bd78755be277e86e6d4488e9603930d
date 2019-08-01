@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8ed9988_cad35526",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-01T17:42:24Z",
+      "side": 1,
+      "message": "Do you still need this after what we discussed?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "78b005b52bd78755be277e86e6d4488e9603930d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c597a387_b62ef55e",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-01T17:42:24Z",
+      "side": 1,
+      "message": "nit: stringToArrayBuffer",
+      "range": {
+        "startLine": 442,
+        "startChar": 2,
+        "endLine": 442,
+        "endChar": 8
+      },
+      "revId": "78b005b52bd78755be277e86e6d4488e9603930d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
