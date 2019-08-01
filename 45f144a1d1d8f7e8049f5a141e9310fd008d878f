@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "78a7db52_8aa0eaa1",
+        "filename": "tools/trace_to_text/symbolizer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-01T11:01:35Z",
+      "side": 1,
+      "message": "Done in http://r.android.com/1095031.",
+      "parentUuid": "76f2fbd2_453b768f",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "45f144a1d1d8f7e8049f5a141e9310fd008d878f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d75eedf2_9affc0ff",
         "filename": "tools/trace_to_text/symbolizer.h",
         "patchSetId": 9
@@ -68,6 +92,30 @@
       "revId": "45f144a1d1d8f7e8049f5a141e9310fd008d878f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d33ab56_bb2ec879",
+        "filename": "tools/trace_to_text/symbolizer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-01T11:01:35Z",
+      "side": 1,
+      "message": "Done in http://r.android.com/1095031.",
+      "parentUuid": "d75eedf2_9affc0ff",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "45f144a1d1d8f7e8049f5a141e9310fd008d878f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
