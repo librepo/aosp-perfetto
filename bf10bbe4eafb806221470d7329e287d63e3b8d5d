@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61ad7caa_84ff91a4",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-01T17:08:30Z",
+      "side": 1,
+      "message": "N.B. The bug doesn\u0027t actually always result in multiple trace calls to be invoked -- this is more insurance against future changes.",
+      "range": {
+        "startLine": 418,
+        "startChar": 4,
+        "endLine": 418,
+        "endChar": 22
+      },
+      "revId": "bf10bbe4eafb806221470d7329e287d63e3b8d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
