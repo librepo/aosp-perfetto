@@ -70,7 +70,6 @@ def log_thread(job_id, queue):
   logging.debug('Uploader thread terminated')
 
 
-
 def main(argv):
   init_logging()
   if len(argv) != 2:

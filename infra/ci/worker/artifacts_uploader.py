@@ -72,6 +72,15 @@ def list_files(path):
         yield fpath
 
 
+def scan_and_upload_perf_folder(dirpath):
+  perf_folder = os.path.join(dirpath, "perf")
+  if not os.path.exists(perf_folder) or not os.path.isdir(perf_folder):
+    return
+
+  for path in list_files(perf_folder):
+    pass
+
+
 def scan_and_uplod_artifacts(pool, remove_after_upload=False):
   root = os.getenv('ARTIFACTS_DIR')
   for job_id in (x for x in os.listdir(root) if not x.endswith('.tmp')):
@@ -88,6 +97,8 @@ def scan_and_uplod_artifacts(pool, remove_after_upload=False):
       total_size += max(upl_size, 0)
     logging.info('Uploaded artifacts for %s: %d files, %s failures, %d KB',
                  job_id, uploads, failures, total_size / 1e3)
+
+    scan_and_upload_perf_folder(dirpath)
     if remove_after_upload:
       subprocess.call(['sudo', 'rm', '-rf', dirpath])
 
