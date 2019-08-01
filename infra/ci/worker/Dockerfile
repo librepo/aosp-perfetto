@@ -24,6 +24,7 @@ COPY tmp/config.py /home/perfetto/config.py
 COPY tmp/common_utils.py /home/perfetto/common_utils.py
 COPY artifacts_uploader.py /home/perfetto/
 COPY run_job.py /home/perfetto/
+COPY test_metrics_uploader.py /home/perfetto/
 COPY worker.py /home/perfetto/
 
 # Allow the worker to spawn new docker containers (for the jobs' sandboxes).
