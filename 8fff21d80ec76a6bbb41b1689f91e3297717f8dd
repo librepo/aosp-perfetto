@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d966f71f_ddc0855a",
+        "filename": "infra/ci/worker/run_job.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-01T15:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d985c50b_996b86af",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 62
+      },
+      "revId": "8fff21d80ec76a6bbb41b1689f91e3297717f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17312df3_126c2856",
         "filename": "infra/ci/worker/test_metrics_uploader.py",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6e5a0aed_148cedf0",
+        "filename": "infra/ci/worker/test_metrics_uploader.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-01T15:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17312df3_126c2856",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 1
+      },
+      "revId": "8fff21d80ec76a6bbb41b1689f91e3297717f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa2d5767_867635a7",
         "filename": "infra/ci/worker/test_metrics_uploader.py",
         "patchSetId": 12
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-26T21:26:32Z",
       "side": 1,
       "message": "why are you not reusing the common_utils.py and copy-pasting it?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 30
+      },
+      "revId": "8fff21d80ec76a6bbb41b1689f91e3297717f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90eb8cd5_bb142156",
+        "filename": "infra/ci/worker/test_metrics_uploader.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-01T15:15:22Z",
+      "side": 1,
+      "message": "Originally this was in a different place where I couldn\u0027t use common_utils.\n\nRemoved.",
+      "parentUuid": "fa2d5767_867635a7",
       "range": {
         "startLine": 78,
         "startChar": 0,
@@ -91,6 +163,30 @@
       "revId": "8fff21d80ec76a6bbb41b1689f91e3297717f8dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57de5239_9c2133b6",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-01T15:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f18a3763_5b09b930",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "8fff21d80ec76a6bbb41b1689f91e3297717f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
