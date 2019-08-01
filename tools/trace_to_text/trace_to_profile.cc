@@ -19,7 +19,10 @@
 #include <string>
 #include <vector>
 
+#include "tools/trace_to_text/local_symbolizer.h"
 #include "tools/trace_to_text/pprof_builder.h"
+#include "tools/trace_to_text/symbolizer.h"
+#include "tools/trace_to_text/utils.h"
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/file_utils.h"
@@ -44,7 +47,13 @@ namespace trace_to_text {
 
 int TraceToProfile(std::istream* input, std::ostream* output) {
   std::vector<SerializedProfile> profiles;
-  TraceToPprof(input, &profiles);
+  std::vector<std::string> roots = GetPerfettoBinaryPath();
+  if (!roots.empty()) {
+    LocalSymbolizer symbolizer(GetPerfettoBinaryPath());
+    TraceToPprof(input, &symbolizer, &profiles);
+  } else {
+    TraceToPprof(input, nullptr, &profiles);
+  }
   if (profiles.empty()) {
     return 0;
   }
