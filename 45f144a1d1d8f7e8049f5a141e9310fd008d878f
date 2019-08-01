@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76f93895_ffa386bf",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-01T10:20:54Z",
+      "side": 1,
+      "message": "Given that we already have a method that can take a trace and emit its symbolized form, why do we need to change this converter?\nIt\u0027s much simpler to compose (less code). Also the pipeline will need the symbolized version of the trace (as it\u0027ll query it via trace processor as well for clustering purposes)",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 68
+      },
+      "revId": "45f144a1d1d8f7e8049f5a141e9310fd008d878f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76f2fbd2_453b768f",
+        "filename": "tools/trace_to_text/symbolizer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-01T10:20:54Z",
+      "side": 1,
+      "message": "I think at this point it would be nice to have a comment describing the interface. Potentially even nicer to change the SymbolizedFrame itself to reflect that a single addr can have different resolutions",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "45f144a1d1d8f7e8049f5a141e9310fd008d878f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d75eedf2_9affc0ff",
+        "filename": "tools/trace_to_text/symbolizer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-01T10:20:54Z",
+      "side": 1,
+      "message": "We\u0027ll probably end up moving this anyway, but why not const vector\u003c\u003e\u0026",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "45f144a1d1d8f7e8049f5a141e9310fd008d878f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
