@@ -157,6 +157,30 @@
     },
     {
       "key": {
+        "uuid": "209c1567_81eeeb72",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T17:07:07Z",
+      "side": 1,
+      "message": "* should return multiple responses (as a stream)",
+      "parentUuid": "49a7b35a_58ac7847",
+      "range": {
+        "startLine": 142,
+        "startChar": 15,
+        "endLine": 142,
+        "endChar": 25
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b630b14_2312c3c8",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 3
@@ -203,6 +227,29 @@
     },
     {
       "key": {
+        "uuid": "563dc92e_991c660c",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T17:07:07Z",
+      "side": 1,
+      "message": "should this be here?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "192f3ba5_b5435ddc",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 3
@@ -214,6 +261,30 @@
       "writtenOn": "2019-08-01T16:46:36Z",
       "side": 1,
       "message": "I wonder if we should have separate data types for each of these messages, so that this becomes:\n\ndata: TraceCompleteEvent | ReadBufferResponse\n\n(probably fine to just leave the read progress out for now)",
+      "range": {
+        "startLine": 418,
+        "startChar": 10,
+        "endLine": 418,
+        "endChar": 75
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c3704f6_e251ea66",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-01T17:07:07Z",
+      "side": 1,
+      "message": "can traceData be an ArrayBuffer already?",
+      "parentUuid": "192f3ba5_b5435ddc",
       "range": {
         "startLine": 418,
         "startChar": 10,
