@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "81f674ad_8f767046",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-08-02T17:52:03Z",
+      "side": 1,
+      "message": "Since the scrubbing is based on the timeupdate event, there needed to be some change in the video\u0027s position for it to start working, so I changed the position to either the start or end of the video in order to trigger the event every time you press t. Is there a better way to do this though?",
+      "parentUuid": "579092aa_ab8efbde",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "ad9a28b734dd6f7845a3914ea398890d5a2ab0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47b89bc9_c5488071",
         "filename": "ui/src/frontend/video_panel.ts",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b18915ba_05012fbd",
+        "filename": "ui/src/frontend/video_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-08-02T17:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b89bc9_c5488071",
+      "range": {
+        "startLine": 62,
+        "startChar": 30,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "ad9a28b734dd6f7845a3914ea398890d5a2ab0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7a58828_980b4f04",
         "filename": "ui/src/frontend/video_panel.ts",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "ad9a28b734dd6f7845a3914ea398890d5a2ab0c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca0e9f67_1813649a",
+        "filename": "ui/src/frontend/video_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-08-02T17:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7a58828_980b4f04",
+      "range": {
+        "startLine": 66,
+        "startChar": 30,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "ad9a28b734dd6f7845a3914ea398890d5a2ab0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
