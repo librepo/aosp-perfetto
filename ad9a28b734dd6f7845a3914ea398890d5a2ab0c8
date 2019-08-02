@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "579092aa_ab8efbde",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T17:41:00Z",
+      "side": 1,
+      "message": "How come this is needed? it seems like it would toggle the timestamp between -9007199254740991 and 9007199254740991 every time you press t",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "ad9a28b734dd6f7845a3914ea398890d5a2ab0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b89bc9_c5488071",
+        "filename": "ui/src/frontend/video_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T17:41:00Z",
+      "side": 1,
+      "message": "here you can use string interpolation: \n\n  `video-panel-${kind}`",
+      "range": {
+        "startLine": 62,
+        "startChar": 30,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "ad9a28b734dd6f7845a3914ea398890d5a2ab0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7a58828_980b4f04",
+        "filename": "ui/src/frontend/video_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T17:41:00Z",
+      "side": 1,
+      "message": "these could be normal quotes \u0027\u0027 rather than ``",
+      "range": {
+        "startLine": 66,
+        "startChar": 30,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "ad9a28b734dd6f7845a3914ea398890d5a2ab0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
