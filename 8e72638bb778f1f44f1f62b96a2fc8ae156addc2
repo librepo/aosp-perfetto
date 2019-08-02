@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "42b053d1_a6fc057e",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-02T13:00:23Z",
+      "side": 1,
+      "message": "std::max is a bit annoying about types (the protocol buffer types are not the same as the C++ ones), but sure.",
+      "parentUuid": "d502610e_61895cb4",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "8e72638bb778f1f44f1f62b96a2fc8ae156addc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8fae272_e6296da7",
         "filename": "tools/trace_to_text/symbolize_profile.cc",
         "patchSetId": 10
@@ -92,6 +116,30 @@
       "revId": "8e72638bb778f1f44f1f62b96a2fc8ae156addc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e5137d7_2d6ab8ef",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-02T13:00:23Z",
+      "side": 1,
+      "message": "added inline comment that the uint64_t is a frame_id. Renamed field to more useful name.",
+      "parentUuid": "f8fae272_e6296da7",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 59
+      },
+      "revId": "8e72638bb778f1f44f1f62b96a2fc8ae156addc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
