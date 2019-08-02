@@ -89,16 +89,10 @@ bool TraceSymbolTable::AddMapping(const Mapping& mapping) {
 }
 
 bool TraceSymbolTable::AddFrame(const Frame& frame) {
-  auto it = mappings_.find(frame.mapping_id());
-  if (it == mappings_.end()) {
-    PERFETTO_ELOG("Invalid mapping.");
-    return false;
+  if (symbols_for_frame_.find(frame.iid()) == symbols_for_frame_.end()) {
+    to_symbolize_[frame.mapping_id()].emplace_back(frame.iid());
+    rel_pc_for_frame_[frame.iid()] = frame.rel_pc();
   }
-  const ResolvedMapping& mapping = it->second;
-  auto result = symbolizer_->Symbolize(mapping.mapping_name, mapping.build_id,
-                                       {frame.rel_pc()});
-  if (!result.empty())
-    symbols_for_frame_[frame.iid()] = std::move(result[0]);
   return true;
 }
 
@@ -108,6 +102,7 @@ void TraceSymbolTable::WriteResult(std::ostream* output, uint32_t seq_id) {
   intern_packet.set_trusted_packet_sequence_id(seq_id);
   protos::InternedData* interned_data = intern_packet.mutable_interned_data();
   for (const auto& p : symbols_for_frame_) {
+    uint64_t frame_iid = p.first;
     const std::vector<SymbolizedFrame>& frames = p.second;
     for (const SymbolizedFrame& frame : frames) {
       uint64_t& function_name_id = new_interned_strings[frame.function_name];
@@ -129,29 +124,69 @@ void TraceSymbolTable::WriteResult(std::ostream* output, uint32_t seq_id) {
                      frame.file_name.size());
       }
     }
+
+    protos::ProfiledFrameSymbols* sym =
+        interned_data->add_profiled_frame_symbols();
+    sym->set_frame_iid(frame_iid);
+    for (const SymbolizedFrame& frame : frames) {
+      sym->add_function_name_id(new_interned_strings[frame.function_name]);
+      sym->add_line_number(frame.line);
+      sym->add_file_name_id(new_interned_strings[frame.file_name]);
+    }
   }
 
   WriteTracePacket(intern_packet.SerializeAsString(), output);
+}
 
-  for (const auto& p : symbols_for_frame_) {
-    uint64_t frame_iid = p.first;
-    const std::vector<SymbolizedFrame>& frames = p.second;
-    protos::TracePacket packet;
-    packet.set_trusted_packet_sequence_id(seq_id);
-    protos::ProfiledFrameSymbols* sym = packet.mutable_profiled_frame_symbols();
-    sym->set_frame_iid(static_cast<int64_t>(frame_iid));
-    for (const SymbolizedFrame& frame : frames) {
-      // TODO(fmayer): Sort out types here. Make the function_name_id and
-      // file_name_id uint64, this requires a Chrome change as well.
-      sym->add_function_name_id(
-          static_cast<int64_t>(new_interned_strings[frame.function_name]));
-      sym->add_line_number(static_cast<int32_t>(frame.line));
-      sym->add_file_name_id(
-          static_cast<int64_t>(new_interned_strings[frame.file_name]));
-    }
+bool TraceSymbolTable::AddProfiledFrameSymbols(
+    const protos::ProfiledFrameSymbols& symbol) {
+  std::vector<SymbolizedFrame> frames;
+  const auto& name_ids = symbol.function_name_id();
+  const auto& file_ids = symbol.file_name_id();
+  const auto& lines = symbol.line_number();
 
-    WriteTracePacket(packet.SerializeAsString(), output);
+  if (name_ids.size() != file_ids.size() || file_ids.size() != lines.size()) {
+    PERFETTO_DFATAL_OR_ELOG("Invalid ProfiledFrameSymbols");
+    return false;
   }
+
+  for (int i = 0; i < name_ids.size(); ++i) {
+    SymbolizedFrame frame{ResolveString(name_ids.Get(i)),
+                          ResolveString(file_ids.Get(i)), lines.Get(i)};
+    frames.emplace_back(std::move(frame));
+  }
+
+  symbols_for_frame_[symbol.frame_iid()] = std::move(frames);
+  return true;
+}
+
+bool TraceSymbolTable::Finalize() {
+  if (symbolizer_ == nullptr)
+    return true;
+
+  for (const auto& p : to_symbolize_) {
+    auto it = mappings_.find(p.first);
+    if (it == mappings_.end()) {
+      PERFETTO_ELOG("Invalid mapping.");
+      return false;
+    }
+    const ResolvedMapping& mapping = it->second;
+    const std::vector<uint64_t>& frame_iids = p.second;
+    std::vector<uint64_t> rel_pcs;
+    for (uint64_t frame_iid : frame_iids)
+      rel_pcs.emplace_back(rel_pc_for_frame_[frame_iid]);
+    auto result =
+        symbolizer_->Symbolize(mapping.mapping_name, mapping.build_id, rel_pcs);
+    if (result.empty())
+      continue;
+    if (result.size() != frame_iids.size()) {
+      PERFETTO_DFATAL("Invalid response from symbolizer.");
+      return false;
+    }
+    for (size_t i = 0; i < frame_iids.size(); ++i)
+      symbols_for_frame_[frame_iids[i]] = std::move(result[i]);
+  }
+  return true;
 }
 
 std::string TraceSymbolTable::ResolveString(uint64_t iid) {
@@ -183,6 +218,7 @@ int SymbolizeProfile(std::istream* input, std::ostream* output) {
         TraceSymbolTable symbolizer(&local_symbolizer);
         if (!symbolizer.Visit(packet_fragments, interned_data))
           return false;
+        symbolizer.Finalize();
         symbolizer.WriteResult(output, seq_id);
         return true;
       });
