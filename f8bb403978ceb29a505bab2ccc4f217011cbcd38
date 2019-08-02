@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77321f3d_a05bb380",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-02T13:00:59Z",
+      "side": 1,
+      "message": "nit: no need for ()",
+      "range": {
+        "startLine": 96,
+        "startChar": 23,
+        "endLine": 96,
+        "endChar": 24
+      },
+      "revId": "f8bb403978ceb29a505bab2ccc4f217011cbcd38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "305a9697_cd9c26e1",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-02T13:00:59Z",
+      "side": 1,
+      "message": "nit: // TODO(nicomazz): Convert data into an ArrayBuffer before sending to consumer.",
+      "revId": "f8bb403978ceb29a505bab2ccc4f217011cbcd38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15511768_88e219ac",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-02T13:00:59Z",
+      "side": 1,
+      "message": "let\u0027s remove readProgress for now, since chrome can\u0027t support it (we don\u0027t know the size of the stream). We can add this later if and when we see a need for it.",
+      "range": {
+        "startLine": 419,
+        "startChar": 52,
+        "endLine": 419,
+        "endChar": 74
+      },
+      "revId": "f8bb403978ceb29a505bab2ccc4f217011cbcd38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

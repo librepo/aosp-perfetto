@@ -390,6 +390,30 @@
     },
     {
       "key": {
+        "uuid": "79042a6f_2d1d1b7b",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-02T13:00:59Z",
+      "side": 1,
+      "message": "Sounds good, yeah, you\u0027ll have to cast in sendCommand then as you\u0027re doing now :)",
+      "parentUuid": "4849572a_395e35c3",
+      "range": {
+        "startLine": 151,
+        "startChar": 51,
+        "endLine": 151,
+        "endChar": 59
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7296fa2b_7f0c4d78",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 3
