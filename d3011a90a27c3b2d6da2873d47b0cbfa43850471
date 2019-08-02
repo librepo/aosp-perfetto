@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd159a35_653d6dc7",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-02T12:54:12Z",
+      "side": 1,
+      "message": "It might be good to mention somehow that this relies on the *client* proactively communicating about packet loss. If a packet is lost for any other reason (e.g., cosmic rays), this field might not reflect that.",
+      "revId": "d3011a90a27c3b2d6da2873d47b0cbfa43850471",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
