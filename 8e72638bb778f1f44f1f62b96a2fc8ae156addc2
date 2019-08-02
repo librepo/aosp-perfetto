@@ -163,6 +163,30 @@
       "revId": "8e72638bb778f1f44f1f62b96a2fc8ae156addc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f4ee81c_b5cbbaf7",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-02T13:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f5e862_4bfafc94",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 65
+      },
+      "revId": "8e72638bb778f1f44f1f62b96a2fc8ae156addc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
