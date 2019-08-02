@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "422db1e2_6f2b4eb8",
+        "filename": "ui/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T13:48:39Z",
+      "side": 1,
+      "message": "Should this be aria-hidden\u003d\"true\"?",
+      "range": {
+        "startLine": 16,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "955d5156075531f4ac0ae6486f599c3e4d034b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c935d9f_47d7cba5",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T13:48:39Z",
+      "side": 1,
+      "message": "Could we do this outside so we only have to find the element once and not every redraw.",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 55
+      },
+      "revId": "955d5156075531f4ac0ae6486f599c3e4d034b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "232fe62a_ddd388a6",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T13:48:39Z",
+      "side": 1,
+      "message": "Rather than being a class could this be exposed to callers as a single method?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "955d5156075531f4ac0ae6486f599c3e4d034b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aa6c2e1_2f5d177a",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T13:48:39Z",
+      "side": 1,
+      "message": "Think this can be written\n\nm(\u0027.model-overlay[data-micromodal-close\u003dtrue]\u0027)\n\nif it fits.",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "955d5156075531f4ac0ae6486f599c3e4d034b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7c812a5_f5891788",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T13:48:39Z",
+      "side": 1,
+      "message": "if the class is always the same it can go in the first argument:\n\nm(\u0027header.model-header\u0027)",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "955d5156075531f4ac0ae6486f599c3e4d034b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "638e07ab_df53cf3d",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T13:48:39Z",
+      "side": 1,
+      "message": "nit: not needed if only one argument",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 24
+      },
+      "revId": "955d5156075531f4ac0ae6486f599c3e4d034b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "232c72d5_861ef6ec",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T13:48:39Z",
+      "side": 1,
+      "message": "Do you need to use this outside?",
+      "range": {
+        "startLine": 65,
+        "startChar": 18,
+        "endLine": 65,
+        "endChar": 32
+      },
+      "revId": "955d5156075531f4ac0ae6486f599c3e4d034b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a404b9e3_f52ee5af",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T13:48:39Z",
+      "side": 1,
+      "message": "could this be private?",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "955d5156075531f4ac0ae6486f599c3e4d034b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cfd88fb_c83126d2",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T13:48:39Z",
+      "side": 1,
+      "message": "Do you need to / 1024*1024 here?",
+      "range": {
+        "startLine": 276,
+        "startChar": 26,
+        "endLine": 276,
+        "endChar": 30
+      },
+      "revId": "955d5156075531f4ac0ae6486f599c3e4d034b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "392463b6_e403444f",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T13:48:39Z",
+      "side": 1,
+      "message": "rather than handling which button was click like this, could you\nput the onclick handler on the button itself?",
+      "range": {
+        "startLine": 288,
+        "startChar": 12,
+        "endLine": 288,
+        "endChar": 36
+      },
+      "revId": "955d5156075531f4ac0ae6486f599c3e4d034b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
