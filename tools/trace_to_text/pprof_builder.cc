@@ -184,6 +184,10 @@ class GProfileWriter : public ProfileVisitor {
     return true;
   }
 
+  bool AddProfiledFrameSymbols(const protos::ProfiledFrameSymbols&) override {
+    return true;
+  }
+
   bool Finalize() {
     for (uint64_t function_name_id : functions_to_dump_) {
       auto str_it = string_lookup_.find(function_name_id);

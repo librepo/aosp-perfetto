@@ -32,7 +32,11 @@ class TraceSymbolTable : public ProfileVisitor {
   bool AddInternedString(const protos::InternedString& string) override;
   bool AddFrame(const protos::Frame& frame) override;
   bool AddMapping(const protos::Mapping& mapping) override;
+  bool AddProfiledFrameSymbols(
+      const protos::ProfiledFrameSymbols& symbol) override;
+
   void WriteResult(std::ostream* output, uint32_t seq_id);
+  bool Finalize();
 
  private:
   struct ResolvedMapping {
@@ -50,6 +54,11 @@ class TraceSymbolTable : public ProfileVisitor {
 
   std::map<std::string, uint64_t> intern_table_;
   uint64_t max_string_intern_id_ = 0;
+
+  std::map<uint64_t /* frame id */, uint64_t /* rel_pc */> rel_pc_for_frame_;
+
+  std::map<uint64_t /* mapping_id */, std::vector<uint64_t> /* frame id */>
+      to_symbolize_;
 
   std::map<uint64_t /* frame_id */, std::vector<SymbolizedFrame>>
       symbols_for_frame_;
