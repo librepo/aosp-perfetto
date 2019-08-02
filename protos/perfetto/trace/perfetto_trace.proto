@@ -3118,14 +3118,33 @@ message Trace {
 // The root object emitted by Perfetto. A perfetto trace is just a stream of
 // TracePacket(s).
 //
-// Next reserved id: 13 (up to 15).
-// Next id: 57.
+// Next reserved id: 14 (up to 15).
+// Next id: 59.
 message TracePacket {
-  // TODO(primiano): in future we should add a timestamp_clock_domain field to
-  // allow mixing timestamps from different clock domains.
-  optional uint64 timestamp = 8;  // Timestamp [ns].
+  // The timestamp of the TracePacket in the clock domain indicated by
+  // |timestamp_clock_type|.
+  //
+  // The timestamp can either be provided as an absolute value in nanoseconds,
+  // or as a delta from the previous TracePacket on the same packet sequence.
+  // Deltas are specified in microseconds to ensure small varint encoding - if
+  // nanosecond granularity is required, the writer should provide absolute
+  // timestamps instead.
+  oneof timestamp {
+    optional uint64 timestamp = 8;            // nanoseconds
+    optional uint64 timestamp_delta_us = 13;  // microseconds
+  }
+
+  // Defaults to BOOTTIME. A different default can be set by emitting a
+  // SequenceDefaults message.
+  // removed field with id 57
 
   oneof data {
+    // Default values for fields of later TracePackets emitted on the same
+    // packet sequence (TracePackets with the same
+    // |trusted_packet_sequence_id|). Should be periodically reemitted when
+    // incremental state is cleared (see |incremental_state_cleared|).
+    // removed field with id 58
+
     FtraceEventBundle ftrace_events = 1;
     ProcessTree process_tree = 2;
     ProcessStats process_stats = 9;
@@ -3441,6 +3460,7 @@ message ThreadDescriptor {
 // Next id: 22.
 message TrackEvent {
   // Timestamp in microseconds (usually CLOCK_MONOTONIC).
+  // DEPRECATED. Use TracePacket's timestamp / timestamp_delta fields instead.
   oneof timestamp {
     // Delta timestamp value since the last TrackEvent or ThreadDescriptor. To
     // calculate the absolute timestamp value, sum up all delta values of the
