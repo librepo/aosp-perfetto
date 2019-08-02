@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f8858ae5_1b9f6060",
+        "filename": "test/configs/bad_config.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T11:03:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "145e8032_c78dceae",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "14669bbbf3adc23c3d6517a20b667fae2c4d43d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39cda193_cbcef38c",
         "filename": "test/configs/bad_config.cfg",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "14669bbbf3adc23c3d6517a20b667fae2c4d43d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66c59693_e40373fa",
+        "filename": "test/configs/bad_config.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-02T11:03:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39cda193_cbcef38c",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "14669bbbf3adc23c3d6517a20b667fae2c4d43d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
