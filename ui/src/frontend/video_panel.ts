@@ -55,6 +55,7 @@ export class VideoPanel implements m.ClassComponent {
     `to this position.`;
     const pDisabled = `Press 'p' to enable.`;
     const tSetting = `Timeline Scrubbing: `;
+<<<<<<< HEAD   (29b9da UI: Fixed timeline scrubbing)
     const tEnabled = `When you hover over the notes panel, the video will ` +
     `skip to the hovered timestamp.`;
     const tDisabled = `Press 't' to enable.`;
@@ -71,6 +72,28 @@ export class VideoPanel implements m.ClassComponent {
       header(globals.state.scrubbingEnabled, tSetting.concat(`Enabled`),
            tSetting.concat(`Disabled`)),
       msg(globals.state.scrubbingEnabled, tEnabled, tDisabled))
+=======
+    const tEnabled = `When you press play and hover over the notes panel, ` +
+    `the video will skip to the hovered timestamp.`;
+    const tDisabled = `Press 't' to enable.`;
+    function msg(setting: boolean, e: string, d: string) {
+      return m('h1', {class: 'video-panel-message'}, setting ? e : d);
+    }
+    function header(setting: boolean, e: string, d: string) {
+      return m('h1', {class: 'video-panel-setting'}, setting ? e : d);
+    }
+    vidMessages.push(
+        header(
+            globals.state.flagPauseEnabled,
+            pSetting.concat(`Enabled`),
+            pSetting.concat(`Disabled`)),
+        msg(globals.state.flagPauseEnabled, pEnabled, pDisabled),
+        header(
+            globals.state.scrubbingEnabled,
+            tSetting.concat(`Enabled`),
+            tSetting.concat(`Disabled`)),
+        msg(globals.state.scrubbingEnabled, tEnabled, tDisabled));
+>>>>>>> BRANCH (25257b Merge "no-stall mode: Track stats about packet loss")
     vidSections.push(vidMessages);
     return m('.video-panel', vidSections);
   }
