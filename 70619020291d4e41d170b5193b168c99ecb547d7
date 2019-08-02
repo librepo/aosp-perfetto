@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a49ed4d0_4bbb3ad1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-02T10:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74bcebf9_38a2d101",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "808f0271_22babbe9",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-01T16:46:36Z",
       "side": 1,
       "message": "btw, not necessary to do this right now, but we could use https://www.npmjs.com/package/noice-json-rpc to invoke/receive devtools protocol methods/events. It\u0027s designed for a WebSocket connection, but we could implement a custom socket that fits the \"LikeSocket\" interface they require here: https://github.com/nojvek/noice-json-rpc/blob/master/src/noice-json-rpc.ts\n\nUsing this library would remove the need for manual casting of params/result values ;)",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eab75239_2b91bc7b",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-02T10:39:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "808f0271_22babbe9",
       "range": {
         "startLine": 1,
         "startChar": 7,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "de2a8045_4fe6abbd",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-02T10:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d6ff884_91c0122f",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec46d09a_b24a6231",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a37f5934_0a76f8dc",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-02T10:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec46d09a_b24a6231",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 32
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f996c09c_6664e939",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-02T10:39:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e70ffb92_52cfc903",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1604923a_1370f32b",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 3
@@ -131,6 +251,24 @@
       "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3621d1e9_cae63940",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-02T10:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1604923a_1370f32b",
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -181,6 +319,30 @@
     },
     {
       "key": {
+        "uuid": "479e6ac5_709144ec",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-02T10:39:50Z",
+      "side": 1,
+      "message": "todo added",
+      "parentUuid": "209c1567_81eeeb72",
+      "range": {
+        "startLine": 142,
+        "startChar": 15,
+        "endLine": 142,
+        "endChar": 25
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b630b14_2312c3c8",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 3
@@ -201,6 +363,30 @@
       "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4849572a_395e35c3",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-02T10:39:50Z",
+      "side": 1,
+      "message": "If I specify this, then when I pass it as argument of sendCommand the linter complains about the types, because sendCommand has \"(res? : Object) \u003d\u003e void\" signature for the last argument",
+      "parentUuid": "1b630b14_2312c3c8",
+      "range": {
+        "startLine": 151,
+        "startChar": 51,
+        "endLine": 151,
+        "endChar": 59
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -227,6 +413,30 @@
     },
     {
       "key": {
+        "uuid": "4c7bb479_50860b73",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-02T10:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7296fa2b_7f0c4d78",
+      "range": {
+        "startLine": 156,
+        "startChar": 54,
+        "endLine": 158,
+        "endChar": 9
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "563dc92e_991c660c",
         "filename": "ui/src/chrome_extension/index.ts",
         "patchSetId": 3
@@ -247,6 +457,30 @@
       "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef583b0e_b41f40fc",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-02T10:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "563dc92e_991c660c",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -294,6 +528,30 @@
       "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1c978d9_82c5eada",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-02T10:39:50Z",
+      "side": 1,
+      "message": "I agree, would be definetly better. After the creation of the Port in the next cl I\u0027ll do that! Todo added.",
+      "parentUuid": "1c3704f6_e251ea66",
+      "range": {
+        "startLine": 418,
+        "startChar": 10,
+        "endLine": 418,
+        "endChar": 75
+      },
+      "revId": "70619020291d4e41d170b5193b168c99ecb547d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
