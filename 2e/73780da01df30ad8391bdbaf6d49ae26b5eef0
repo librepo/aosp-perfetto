@@ -1,0 +1,8 @@
+Autosubmit+1: Isabelle Taylor <taylori@google.com>
+Presubmit-Ready+1: Isabelle Taylor <taylori@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Submitted-by: Isabelle Taylor <taylori@google.com>
+Submitted-at: Fri, 02 Aug 2019 14:59:18 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1096000
+Project: platform/external/perfetto
+Branch: refs/heads/master
