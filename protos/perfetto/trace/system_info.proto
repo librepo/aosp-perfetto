@@ -28,4 +28,5 @@ message Utsname {
 
 message SystemInfo {
   optional Utsname utsname = 1;
+  repeated bytes recent_trace_uuids = 2;
 }
