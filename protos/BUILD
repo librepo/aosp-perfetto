@@ -384,6 +384,7 @@ java_proto_library(
 proto_library(
     name = "trace",
     srcs = [
+        "perfetto/trace/sequence_defaults.proto",
         "perfetto/trace/test_event.proto",
         "perfetto/trace/trace.proto",
         "perfetto/trace/trace_packet.proto",
@@ -1332,6 +1333,7 @@ proto_library(
     name = "trace_zero",
     srcs = [
         "perfetto/trace/clock_snapshot.proto",
+        "perfetto/trace/sequence_defaults.proto",
         "perfetto/trace/system_info.proto",
         "perfetto/trace/test_event.proto",
         "perfetto/trace/trace.proto",
