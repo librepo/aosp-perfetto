@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "763b158c_8e1e1686",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-02T12:47:00Z",
+      "side": 1,
+      "message": "Is 10 always enough?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "8e72638bb778f1f44f1f62b96a2fc8ae156addc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d502610e_61895cb4",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-02T12:47:00Z",
+      "side": 1,
+      "message": "random nit: max_string_intern_id_ \u003d std::max(max_string_intern_id_, string.iid());",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "8e72638bb778f1f44f1f62b96a2fc8ae156addc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8fae272_e6296da7",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-02T12:47:00Z",
+      "side": 1,
+      "message": "Please add a comment (frame id -\u003e potential symbolized versions)",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 59
+      },
+      "revId": "8e72638bb778f1f44f1f62b96a2fc8ae156addc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f5e862_4bfafc94",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-02T12:47:00Z",
+      "side": 1,
+      "message": "Add a comment? This currently consumes the entire input and emits the interning and mapping packets (i.e. it does not really symbolize - or rewrite the trace?). Perhaps rename the Rewriter class as well",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 65
+      },
+      "revId": "8e72638bb778f1f44f1f62b96a2fc8ae156addc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
