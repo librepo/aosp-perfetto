@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25fd574d_1bbbd119",
+        "filename": "src/trace_processor/metrics/android/heap_profile_frame_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2019-08-02T16:55:11Z",
+      "side": 1,
+      "message": "This view and the view below only differ with this WHERE.\nSo totals is going to be a subset of deltas. Is this correct?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "1ec393042917b8da0c9e3e1cb1fd2d9855611809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
