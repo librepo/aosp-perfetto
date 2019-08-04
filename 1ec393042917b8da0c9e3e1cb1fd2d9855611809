@@ -22,6 +22,30 @@
       "revId": "1ec393042917b8da0c9e3e1cb1fd2d9855611809",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4487bd76_e59f2ccd",
+        "filename": "src/trace_processor/metrics/android/heap_profile_frame_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-04T12:29:39Z",
+      "side": 1,
+      "message": "Yes. Frees are modeled as negative values in this table. See the tests added",
+      "parentUuid": "25fd574d_1bbbd119",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "1ec393042917b8da0c9e3e1cb1fd2d9855611809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
