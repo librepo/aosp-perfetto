@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "42b3eef9_17529100",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1506595
+      },
+      "writtenOn": "2019-08-05T16:23:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81f674ad_8f767046",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "ad9a28b734dd6f7845a3914ea398890d5a2ab0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47b89bc9_c5488071",
         "filename": "ui/src/frontend/video_panel.ts",
         "patchSetId": 4
