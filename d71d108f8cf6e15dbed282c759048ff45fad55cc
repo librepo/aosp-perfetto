@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3193a9b3_d3b6b37f",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-05T10:09:47Z",
+      "side": 1,
+      "message": "nit: should this go outside the loop?",
+      "revId": "d71d108f8cf6e15dbed282c759048ff45fad55cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
