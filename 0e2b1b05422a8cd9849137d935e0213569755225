@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e731cbc_4144fd15",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-05T10:36:37Z",
+      "side": 1,
+      "message": "Should this be moved to the symbolizer as it is more general and generally useful?",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 36
+      },
+      "revId": "0e2b1b05422a8cd9849137d935e0213569755225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4658a51_5fc92b95",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-05T10:36:37Z",
+      "side": 1,
+      "message": "If symbolizer is empty perhaps we can skip this whole thing (in other words, make symbolizer mandatory for TraceSymbolTable, and make the consumers of the symbol table accept it optionally).\nI think this might make intent clearer (and will save a pass)",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 17
+      },
+      "revId": "0e2b1b05422a8cd9849137d935e0213569755225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "332aec60_de9df9d5",
+        "filename": "tools/trace_to_text/trace_symbol_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-05T10:36:37Z",
+      "side": 1,
+      "message": "Can we give this a more descriptive name?",
+      "range": {
+        "startLine": 166,
+        "startChar": 19,
+        "endLine": 166,
+        "endChar": 20
+      },
+      "revId": "0e2b1b05422a8cd9849137d935e0213569755225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c55e34_d57bb565",
+        "filename": "tools/trace_to_text/trace_symbol_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-05T10:36:37Z",
+      "side": 1,
+      "message": "I think this can only happen in the case of a bug (not input-dependent) - should we fatal out here?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 40
+      },
+      "revId": "0e2b1b05422a8cd9849137d935e0213569755225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5acc3820_f6aa9422",
+        "filename": "tools/trace_to_text/trace_symbol_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-05T10:36:37Z",
+      "side": 1,
+      "message": "Should this logic live here? Why not in the actual symbolizer",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 40
+      },
+      "revId": "0e2b1b05422a8cd9849137d935e0213569755225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6ad500_16522c8a",
+        "filename": "tools/trace_to_text/trace_symbol_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-05T10:36:37Z",
+      "side": 1,
+      "message": "Given it\u0027s const and only expected to be read, why not a reference (that said, not sure what the coding style says)?",
+      "range": {
+        "startLine": 200,
+        "startChar": 34,
+        "endLine": 200,
+        "endChar": 35
+      },
+      "revId": "0e2b1b05422a8cd9849137d935e0213569755225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4c130c7_a4d24570",
+        "filename": "tools/trace_to_text/trace_symbol_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-05T10:36:37Z",
+      "side": 1,
+      "message": "Given interned_strings_ is a map whose elements are not removed (iterator won\u0027t be invalidated) you can return const\u0026?",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 59
+      },
+      "revId": "0e2b1b05422a8cd9849137d935e0213569755225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01f9d969_1b24436c",
+        "filename": "tools/trace_to_text/trace_symbol_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-05T10:36:37Z",
+      "side": 1,
+      "message": "Are these const methods?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "0e2b1b05422a8cd9849137d935e0213569755225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3898fe94_3b711c77",
+        "filename": "tools/trace_to_text/trace_symbol_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-05T10:36:37Z",
+      "side": 1,
+      "message": "Add some comments around expected use? (i.e. call finalize before Get / Write)",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "0e2b1b05422a8cd9849137d935e0213569755225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1f434e9_114cd1cc",
+        "filename": "tools/trace_to_text/trace_symbol_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-05T10:36:37Z",
+      "side": 1,
+      "message": "comment it might be null",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 26
+      },
+      "revId": "0e2b1b05422a8cd9849137d935e0213569755225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
