@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d05e0d84_bc6d724f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-08-05T20:59:54Z",
+      "side": 1,
+      "message": "A couple things here. First, I\u0027d consider formatting this as\n\n  setEnabled: (cfg, val) \u003d\u003e {\n    cfg.screenRecord \u003d cfg.atrace \u003d val;\n    cfg.atraceCats \u003d [\u0027gfx\u0027];\n  },\n\nSecondly, it looks like this will overwrite the existing atrace categories if the user has already chosen some. Is that the case? I think instead you want to add \u0027gfx\u0027 to the list of categories if it is not already present.",
+      "revId": "88d0481e31fc5325547f051e99102889c5bd765b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "866bf6c0_eb940468",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-08-05T20:59:54Z",
+      "side": 1,
+      "message": "Should this still just be `cfg.screenRecord`? It looks like calling isEnabled will assign whatever atrace is set to to the screenRecord setting. I think we want to leave the settings unchanged here, unless I\u0027m misunderstanding.",
+      "revId": "88d0481e31fc5325547f051e99102889c5bd765b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e2903f_723c868c",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-08-05T20:59:54Z",
+      "side": 1,
+      "message": "It wouldn\u0027t hurt to add a comment here that the sleep is to make it more likely that perfetto starts tracing before screenrecord starts recording.",
+      "revId": "88d0481e31fc5325547f051e99102889c5bd765b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5566df02_2c72f8b8",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-08-05T20:59:54Z",
+      "side": 1,
+      "message": "Why does this set e.target.files to null?",
+      "revId": "88d0481e31fc5325547f051e99102889c5bd765b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01b2ac14_943881d1",
+        "filename": "ui/src/frontend/video_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-08-05T20:59:54Z",
+      "side": 1,
+      "message": "It\u0027d be worth adding a comment here about where this query comes from, and what the two entries mean.",
+      "revId": "88d0481e31fc5325547f051e99102889c5bd765b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
