@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "075d0c62_809fd03e",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-05T12:05:02Z",
+      "side": 1,
+      "message": "Yeah I should have phrased it differently - I meant moved upstream (not necessarily in the symbolizer - even though it is symbol related). But my point was it is generally applicable and not gprof related.\nPerhaps it should be done in a different CL anyway",
+      "parentUuid": "cd2a0714_fcf1370d",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 36
+      },
+      "revId": "0e2b1b05422a8cd9849137d935e0213569755225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4658a51_5fc92b95",
         "filename": "tools/trace_to_text/pprof_builder.cc",
         "patchSetId": 7

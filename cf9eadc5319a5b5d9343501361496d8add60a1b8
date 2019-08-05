@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd42912f_acc4cf46",
+        "filename": "tools/trace_to_text/trace_symbol_table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-05T12:05:02Z",
+      "side": 1,
+      "message": "nit (feel free to ignore for now): I\u0027m wondering if it would make sense to split this to TraceSymbolTable (literally being the symbol table - with a Get and WriteResult method) and the TraceSymbolResolver (which would be the rest of the functionality and upon finalize would give you the actual table.\n\nAt that point you\u0027ll be able to test symbolication by testing two parts (resolution itself, and how the rest of the code uses the symbol table)",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "cf9eadc5319a5b5d9343501361496d8add60a1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
