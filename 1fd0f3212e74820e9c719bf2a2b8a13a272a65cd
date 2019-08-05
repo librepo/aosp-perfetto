@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "874f61f4_9893b44e",
+        "filename": "include/perfetto/ext/base/uuid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-08-05T13:30:34Z",
+      "side": 1,
+      "message": "const ref arguments?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "1fd0f3212e74820e9c719bf2a2b8a13a272a65cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "263b50d0_e8b7462c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-08-05T13:30:34Z",
+      "side": 1,
+      "message": "possibly worth documenting somewhere (though not sure where) that when invoking through perfetto_cmd, the latter overwrites the uuid. This is a bit surprising going by the proto comments alone.",
+      "range": {
+        "startLine": 455,
+        "startChar": 6,
+        "endLine": 455,
+        "endChar": 42
+      },
+      "revId": "1fd0f3212e74820e9c719bf2a2b8a13a272a65cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d25407f_3216c1a2",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-08-05T13:30:34Z",
+      "side": 1,
+      "message": "nit: wording is off",
+      "range": {
+        "startLine": 854,
+        "startChar": 39,
+        "endLine": 854,
+        "endChar": 21
+      },
+      "revId": "1fd0f3212e74820e9c719bf2a2b8a13a272a65cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3ddfc3c_4fcb1386",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-08-05T13:30:34Z",
+      "side": 1,
+      "message": "Should this be emitted only for traces with a uuid in the config? I\u0027d imagine this is just noise for typical traces.",
+      "range": {
+        "startLine": 2310,
+        "startChar": 0,
+        "endLine": 2312,
+        "endChar": 3
+      },
+      "revId": "1fd0f3212e74820e9c719bf2a2b8a13a272a65cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81734725_b4390558",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-08-05T13:30:34Z",
+      "side": 1,
+      "message": "Noting that STOP_TRACING takes a different path (doesn\u0027t have a dedicated callback, reuses the typical duration_ms timeout), and is a more interesting case to test.\n\nI tried the code with some printfs, and  the current patch appends the uuids when a STOP_TRACING trigger session expires. It goes through FlushAndDisableTracing() -\u003e DisableTracing(false), and the below code fragment reassigns |disable_immediately| only for CONFIGURED traces (while in STOP_TRACING, the session is already active).\n\n    case TracingSession::CONFIGURED:\n      // If the session didn\u0027t even start there is no need to orchestrate a\n      // graceful stop of data sources.\n      disable_immediately \u003d true;\n      break;\n\n    // This is the nominal case, continues below.\n    case TracingSession::STARTED:\n      break;",
+      "range": {
+        "startLine": 324,
+        "startChar": 63,
+        "endLine": 324,
+        "endChar": 76
+      },
+      "revId": "1fd0f3212e74820e9c719bf2a2b8a13a272a65cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
