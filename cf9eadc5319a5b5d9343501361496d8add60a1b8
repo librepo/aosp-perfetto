@@ -22,6 +22,30 @@
       "revId": "cf9eadc5319a5b5d9343501361496d8add60a1b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63b7e506_e1463274",
+        "filename": "tools/trace_to_text/trace_symbol_table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-05T12:27:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cd42912f_acc4cf46",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "cf9eadc5319a5b5d9343501361496d8add60a1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
