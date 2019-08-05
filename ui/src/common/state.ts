@@ -163,12 +163,16 @@ export interface State {
   scrubbingEnabled: boolean;
   flagPauseEnabled: boolean;
   videoNoteIds: string[];
+<<<<<<< HEAD   (5d75c8 UI: Synchronized trace and video)
 
   /**
    * Trace recording
    */
   recordingInProgress: boolean;
   extensionInstalled: boolean;
+=======
+  offset: number;
+>>>>>>> BRANCH (7b168f UI: Synced video up with trace timeline)
 }
 
 export const defaultTraceTime = {
@@ -319,8 +323,12 @@ export function createEmptyState(): State {
     scrubbingEnabled: false,
     flagPauseEnabled: false,
     videoNoteIds: [],
+<<<<<<< HEAD   (5d75c8 UI: Synchronized trace and video)
 
     recordingInProgress: false,
     extensionInstalled: false,
+=======
+    offset: 0,
+>>>>>>> BRANCH (7b168f UI: Synced video up with trace timeline)
   };
 }
