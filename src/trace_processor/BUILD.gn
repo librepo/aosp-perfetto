@@ -75,6 +75,8 @@ source_set("lib") {
     "fuchsia_trace_tokenizer.h",
     "fuchsia_trace_utils.cc",
     "fuchsia_trace_utils.h",
+    "generic_trace_parser.cc",
+    "generic_trace_parser.h",
     "gzip_trace_parser.cc",
     "gzip_trace_parser.h",
     "heap_profile_allocation_table.cc",
@@ -239,6 +241,7 @@ source_set("unittests") {
     "filtered_row_index_unittest.cc",
     "ftrace_utils_unittest.cc",
     "fuchsia_trace_utils_unittest.cc",
+    "generic_trace_parser_unittest.cc",
     "heap_profile_tracker_unittest.cc",
     "metadata_table_unittest.cc",
     "null_term_string_view_unittest.cc",
@@ -254,7 +257,6 @@ source_set("unittests") {
     "syscall_tracker_unittest.cc",
     "systrace_parser_unittest.cc",
     "thread_table_unittest.cc",
-    "trace_processor_impl_unittest.cc",
     "trace_sorter_unittest.cc",
   ]
   deps = [
