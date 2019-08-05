@@ -1,112 +1,41 @@
-import {assertExists} from '../base/logging';
-import {TraceConfig} from '../common/protos';
+// Copyright (C) 2019 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
-console.log(TraceConfig);
+// import {TraceConfig} from '../common/protos';
+import {ChromeTraceController} from './chrome_tracing_controller';
+
+let chromeTraceController: ChromeTraceController|undefined = undefined;
 
 chrome.runtime.onInstalled.addListener(() => {
   enableOnlyOnPerfettoHost();
-  chrome.runtime.onMessageExternal.addListener(onMessage);
-  chrome.debugger.onEvent.addListener(onEvent);
+  // Listen for messages from the perfetto ui.
+  chrome.runtime.onConnectExternal.addListener(port => {
+    chromeTraceController = new ChromeTraceController(port);
+    port.onMessage.addListener(onUIMessage);
+  });
 });
 
-function onMessage(
-    request: {method: string, traceConfig: TraceConfig},
-    _sender: chrome.runtime.MessageSender,
-    sendResponse: Function) {
-  console.log('OnMessage: ');
-  console.log(request);
-  switch (request.method) {
-    case 'ExtensionVersion':
-      sendResponse({version: chrome.runtime.getManifest().version});
-      break;
-    case 'EnableTracing':
-      // TODO(nicomazz): Send proper responses for Enable/Start/StopTracing.
-      sendResponse({answer: 'starting tracing!'});
-      handleStartTracing(request.traceConfig);
-      break;
-    case 'StartTracing':
-      sendResponse({
-        answer: 'no-op, start tracing happens when enable tracing is called'
-      });
-      break;
-    case 'StopTracing':
-      sendResponse({answer: 'stopping tracing!'});
-      handleStopTracing();
-      break;
-    default:
-      sendResponse({error: 'Action not recognised'});
-      console.log('Received not recognized message');
-      break;
-  }
-}
-
-function onEvent(
-    _source: chrome.debugger.Debuggee,
-    method: string,
-    params: object|undefined) {
-  // TODO(nicomazz): Handle Tracing domain events.
-  console.log('event received: ' + method);
-  console.log('params: ', params);
-}
-
-
-let recordingTarget: chrome.debugger.Debuggee|null = null;
-
-function handleStartTracing(traceConfig: TraceConfig) {
-  findAndAttachTarget(t => {
-    chrome.debugger.sendCommand(
-        t,
-        'Tracing.start',
-        {traceConfig, streamFormat: 'proto', transferMode: 'ReturnAsStream'},
-        results => {
-          console.log('tracing started with config:');
-          console.log(traceConfig);
-          console.log(results);
-
-          // only for initial testing
-          setTimeout(() => {
-            handleStopTracing();
-          }, 3000);
-        });
-  });
-}
-
-function findTarget(then: (target: chrome.debugger.Debuggee) => void) {
-  chrome.debugger.getTargets((targets) => {
-    const perfettoTab =
-        targets.find((target) => target.title.indexOf('Perfetto') !== -1);
-    if (perfettoTab === undefined) {
-      console.log('No perfetto tab found');
-      return;
-    }
-    const t: chrome.debugger.Debuggee = {targetId: perfettoTab.id};
-    recordingTarget = t;
-    then(t);
-  });
-}
-
-// TODO(nicomazz): Handle chrome.debugger.onDetach events.
-function findAndAttachTarget(then: (target: chrome.debugger.Debuggee) => void) {
-  findTarget((t) => {
-    chrome.debugger.attach(t, /*requiredVersion=*/ '1.3', () => {
-      then(t);
-    });
-  });
-}
-
-function handleStopTracing() {
-  if (recordingTarget === null || recordingTarget === undefined) {
-    console.log('No recordings in progress');
+function onUIMessage(
+    message: {method: string, traceConfig: Uint8Array},
+    port: chrome.runtime.Port) {
+  if (message.method === 'ExtensionVersion') {
+    port.postMessage({version: chrome.runtime.getManifest().version});
     return;
   }
-  chrome.debugger.sendCommand(
-      recordingTarget, 'Tracing.end', undefined, results => {
-        console.log('tracing stopped:');
-        console.log(assertExists(results).toString());
-        recordingTarget = null;
-      });
+  // In the future, more targets will be supported.
+  if (chromeTraceController) chromeTraceController.onMessage(message);
 }
-
 
 function enableOnlyOnPerfettoHost() {
   chrome.declarativeContent.onPageChanged.removeRules(undefined, () => {
