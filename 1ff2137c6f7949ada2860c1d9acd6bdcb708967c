@@ -1,0 +1,425 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbae44a5_2dc12ddf",
+        "filename": "ui/rollup.config.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Why the changes in this file? :)",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c7992b_25558f47",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Can we rename this to DisableTracing (like ConsumerPort API)",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e09b1b45_f4b5a63b",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "nit: camelCase for method names (same for methods below)",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 15
+      },
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf4af5f_13599f00",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Do we need this?",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3e66c78_53d026c6",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "In these early-outs, we should probably also send a response back to the client",
+      "range": {
+        "startLine": 83,
+        "startChar": 68,
+        "endLine": 83,
+        "endChar": 74
+      },
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cba5e8df_ea74216f",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "I wonder if responses should also have a \"method\" param like requests (here, maybe \"ReadBuffersResponse\"). It\u0027s not quite the right mapping from the ConsumerPort API, though. For correct mapping, we\u0027d need to add some IDs to the requests/responses to map each response to the right request. Not sure if that\u0027s worth the effort right now though.",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a416f5_6513339d",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "We should leave this to the client to do via FreeBuffers I think",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17751746_69661a2c",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Let\u0027s send back a DisableTracingResponse too (after devtools acked Tracing.end())",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f54bb3eb_de10411a",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "nit: resetState",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 12
+      },
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41fe9648_1052eaa5",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Can we make this {method: \"EnableTracingResponse\", ...}, similar to what the Consumer API does: https://cs.chromium.org/chromium/src/third_party/perfetto/protos/perfetto/ipc/consumer_port.proto?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d36",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2042af38_de4951b6",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Do we need this?",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "286576c6_b0587c5d",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Same, do we need this?\n\nThe UI should later be able to query status using GetTraceStats - https://cs.chromium.org/chromium/src/third_party/perfetto/protos/perfetto/ipc/consumer_port.proto?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d96",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cca6a1e_ad0d1343",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Can/should we move the attach into DevToolsSocket.setTarget? (Similar for detach)",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa7c87f6_4f99a3c3",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Can we just call resetState() here instead?",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47dae71a_44ed6752",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "nit: maybe just DevToolsSocket?",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "041c4089_9fb9c209",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "nit: strike (you\u0027re already checking this 2 lines above :))",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8de96e4_c9200884",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Can we use jsonRpc2.Request instead?",
+      "range": {
+        "startLine": 35,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 62
+      },
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fbc53ad_2c24b3ce",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Should we handle \"open\" too?",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ea9c922_2ce0a012",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Nit: ReadBuffersResponse",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17fcf908_656ea7ac",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "If we add a \"method\" to responses, we could avoid these :)",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7026bcb_cd679e90",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "nit: EnableTracingResponse",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bba74b7_89b355e8",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Let\u0027s add a Todo to stream the trace into the trace processor in chunks from here in the future.",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27585c98_59ba118d",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-05T16:58:29Z",
+      "side": 1,
+      "message": "Do we still need this if connect() will already fail if the extension isn\u0027t installed?",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
