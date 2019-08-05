@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "c895735f_b7afd743",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-05T15:53:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "305a9697_cd9c26e1",
+      "revId": "f8bb403978ceb29a505bab2ccc4f217011cbcd38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15511768_88e219ac",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 6
