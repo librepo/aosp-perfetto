@@ -391,12 +391,30 @@ export function toPbtxt(configBuffer: Uint8Array): string {
   return [...message(json, 0)].join('');
 }
 
+interface ReadBufferResponse {
+  chunk: string;
+  eof: boolean;
+}
+
+function isReadBufferResponse(obj: object): obj is ReadBufferResponse {
+  return 'chunk' in obj;
+}
+
+interface TraceCompleteEvent {
+  traceCompleted: boolean;
+}
+
+function isTraceCompleteEvent(obj: object): obj is TraceCompleteEvent {
+  return 'traceCompleted' in obj;
+}
+
 export class RecordController extends Controller<'main'> {
   private app: App;
   private config: RecordConfig|null = null;
   private extensionPort: MessagePort;
   private recordingInProgress: boolean|null = null;
   private consumerPort: ConsumerPort;
+  private traceBuffer = '';
 
   constructor(args: {app: App, extensionPort: MessagePort}) {
     super('main');
@@ -409,36 +427,27 @@ export class RecordController extends Controller<'main'> {
   requestRecording() {
     console.log('Requesting recording');
     if (this.extensionPort) {
-      this.extensionPort.postMessage({method: 'ReadBuffers'});
+      this.consumerPort.readBuffers({});
     }
   }
 
-  // TODO(nicomazz): Create different data types for each extension response,
-  // like "TraceCompleteEvent", "ReadBufferResponse"
-  onExtensionMessage(message: {
-    data: {recordingReady: number, traceData: string, readProgress: number}
-  }) {
+  onExtensionMessage(message: {data: TraceCompleteEvent|ReadBufferResponse}) {
     const data = message.data;
     console.log('message received from the extension:', data);
     if (data === undefined) return;
 
-    if (data.recordingReady === 1) {
+    if (isReadBufferResponse(data)) {
+      this.traceBuffer += data.chunk;
+      if (data.eof) this.openTraceInUI();
+    } else if (isTraceCompleteEvent(data)) {
       this.requestRecording();
-      return;
     }
-    if (data.traceData !== undefined) {
-      // The trace is gzipped.
-      const compressedTraceProto = this.stringToArrayBuffer(data.traceData);
-      const uncompressedTrace = ungzip(compressedTraceProto);
+  }
 
-      // Open trace in UI.
-      globals.dispatch(
-          Actions.openTraceFromBuffer({buffer: uncompressedTrace.buffer}));
-      return;
-    }
-    if (data.readProgress) {
-      // TODO(nicomazz): update loading state
-    }
+  openTraceInUI() {
+    const trace = ungzip(this.stringToArrayBuffer(this.traceBuffer));
+    globals.dispatch(Actions.openTraceFromBuffer({buffer: trace.buffer}));
+    this.traceBuffer = '';
   }
 
   stringToArrayBuffer(str: string): Uint8Array {

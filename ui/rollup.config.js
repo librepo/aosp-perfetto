@@ -6,8 +6,9 @@ export default {
   plugins:
       [
         nodeResolve({
-          mainFields: ['browser'],
+          module: false,
           browser: true,
+          preferBuiltins: false,
         }),
 
         // emscripten conditionally executes require('fs') (likewise for
@@ -21,5 +22,5 @@ export default {
             'crypto',
           ]
         }),
-      ]
+      ],
 }
