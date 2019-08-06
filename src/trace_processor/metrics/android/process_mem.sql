@@ -18,17 +18,20 @@
 -- Anon RSS
 SELECT RUN_METRIC('android/upid_span_view.sql',
   'table_name', 'anon_rss',
-  'counter_name', 'mem.rss.anon');
+  'counter_name', 'mem.rss.anon',
+  'value_expr', 'value');
 
 -- File RSS
 SELECT RUN_METRIC('android/upid_span_view.sql',
   'table_name', 'file_rss',
-  'counter_name', 'mem.rss.file');
+  'counter_name', 'mem.rss.file',
+  'value_expr', 'value');
 
 -- Swap
 SELECT RUN_METRIC('android/upid_span_view.sql',
   'table_name', 'swap',
-  'counter_name', 'mem.swap');
+  'counter_name', 'mem.swap',
+  'value_expr', 'value');
 
 -- Anon RSS + Swap
 DROP TABLE IF EXISTS anon_and_swap_join;
@@ -43,6 +46,12 @@ SELECT
   ts, dur, upid,
   IFNULL(anon_rss_val, 0) + IFNULL(swap_val, 0) AS anon_and_swap_val
 FROM anon_and_swap_join;
+
+-- If we have dalvik events enabled (for ART trace points) we can construct the java heap timeline.
+SELECT RUN_METRIC('android/upid_span_view.sql',
+  'table_name', 'java_heap',
+  'counter_name', 'Heap size (KB)',
+  'value_expr', 'value * 1024');
 
 -- Create a track for process OOM scores.
 DROP VIEW IF EXISTS oom_score_span;
@@ -76,3 +85,8 @@ DROP TABLE IF EXISTS anon_and_swap_by_oom_span;
 
 CREATE VIRTUAL TABLE anon_and_swap_by_oom_span
 USING SPAN_JOIN(anon_and_swap_span PARTITIONED upid, oom_score_span PARTITIONED upid);
+
+DROP TABLE IF EXISTS java_heap_by_oom_span;
+
+CREATE VIRTUAL TABLE java_heap_by_oom_span
+USING SPAN_JOIN(java_heap_span PARTITIONED upid, oom_score_span PARTITIONED upid);

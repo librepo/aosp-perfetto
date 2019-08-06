@@ -27,6 +27,6 @@ SELECT
     FROM process WHERE upid = ref) + 1
   ) OVER(PARTITION BY counter_id ORDER BY ts) - ts AS dur,
   ref AS upid,
-  value AS {{table_name}}_val
+  {{value_expr}} AS {{table_name}}_val
 FROM counters
 WHERE name = '{{counter_name}}' AND ref IS NOT NULL AND ref_type = 'upid';
