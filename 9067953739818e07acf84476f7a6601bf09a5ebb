@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7012e011_e6f623f3",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-06T18:29:21Z",
+      "side": 1,
+      "message": "I think you can just do a select distinct here right rather than grouping by the columns. Makes the query more obvious.",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "9067953739818e07acf84476f7a6601bf09a5ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba72cab3_7f26129d",
+        "filename": "src/trace_processor/metrics/android/android_mem.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-06T18:29:21Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 56,
+        "startChar": 41,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "9067953739818e07acf84476f7a6601bf09a5ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfe2fc32_adc4cd60",
+        "filename": "src/trace_processor/metrics/android/process_mem.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-06T18:29:21Z",
+      "side": 1,
+      "message": "This feels like a bit of a hack if I\u0027m honest. Would prefer a thin wrapper view around a java_heap_inner table instead of this.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "9067953739818e07acf84476f7a6601bf09a5ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
