@@ -1,0 +1,4 @@
+This directory contains the generated version.h file for jsoncpp. It's hard to
+generate this during build-deps installation time, and it doesn't seem worth
+going through all that trouble for a single file. Instead, we just check-in the
+generated file here.

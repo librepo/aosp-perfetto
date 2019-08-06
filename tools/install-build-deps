@@ -162,9 +162,10 @@ BUILD_DEPS_HOST = [
 
   # JsonCpp for legacy json import. Used only by the trace processor in
   # standalone builds.
+  # NOTE: When updating, also update buildtools/jsoncpp_generated/version.h!
   ('buildtools/jsoncpp.zip',
-   'https://github.com/open-source-parsers/jsoncpp/archive/1.0.0.zip',
-   '3219e26f2e249bb46b7d688478208c7ec138fea4',
+   'https://github.com/open-source-parsers/jsoncpp/archive/1.9.1.zip',
+   'a121b062df8b0a0ae6ad6e2a8728845e8e6b2289',
    'all'
   ),
 
