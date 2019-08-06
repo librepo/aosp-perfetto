@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0da0ec1c_69eff0b6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-08-06T14:17:50Z",
+      "side": 1,
+      "message": "Should this be \"true\" and then we remove the NotifyDataSourceStopped call below?",
+      "range": {
+        "startLine": 1791,
+        "startChar": 0,
+        "endLine": 1791,
+        "endChar": 70
+      },
+      "revId": "e1a2c8bee80c26a081b3a75d326a666c437db2ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
