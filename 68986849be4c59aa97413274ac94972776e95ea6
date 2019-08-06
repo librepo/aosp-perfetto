@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f5da854c_99e70db8",
+        "filename": "ui/src/assets/modal.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-06T13:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14a38705_46d85afa",
+      "revId": "68986849be4c59aa97413274ac94972776e95ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdd30d43_14486d31",
         "filename": "ui/src/frontend/modal.ts",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "68986849be4c59aa97413274ac94972776e95ea6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98f4618_704f1d07",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-06T13:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd30d43_14486d31",
+      "range": {
+        "startLine": 35,
+        "startChar": 54,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "68986849be4c59aa97413274ac94972776e95ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d62ddbc6_8e4b7a1d",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-06T13:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ee7fbee_6740cbc3",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 46
+      },
+      "revId": "68986849be4c59aa97413274ac94972776e95ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a421210_1005e2ce",
         "filename": "ui/src/frontend/modal.ts",
         "patchSetId": 4
@@ -85,6 +151,30 @@
       "revId": "68986849be4c59aa97413274ac94972776e95ea6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca44e46_68b23928",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-06T13:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a421210_1005e2ce",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "revId": "68986849be4c59aa97413274ac94972776e95ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "cb28081d_dd2d6c91",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-06T13:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de19d735_430b2bd2",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 74
+      },
+      "revId": "68986849be4c59aa97413274ac94972776e95ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bea24452_5efa81f2",
         "filename": "ui/src/frontend/modal.ts",
         "patchSetId": 4
@@ -131,6 +245,30 @@
       "revId": "68986849be4c59aa97413274ac94972776e95ea6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9146b20_c42d98e8",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-06T13:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bea24452_5efa81f2",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "68986849be4c59aa97413274ac94972776e95ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
