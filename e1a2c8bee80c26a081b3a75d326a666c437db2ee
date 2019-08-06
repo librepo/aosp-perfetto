@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "56966e6d_ae2d19fb",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-08-06T14:38:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85bdd356_3bf6ebdb",
+      "revId": "e1a2c8bee80c26a081b3a75d326a666c437db2ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0da0ec1c_69eff0b6",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -54,6 +72,30 @@
       "side": 1,
       "message": "We can still end up here with DS state in STOPPING before UnregisterDataSource - for that, we would still need to call NotifyDataSourceStopped. So either way, we need the condition below.\n\nKeeping this at |false| also ensures that we call DisableTracingNotifyConsumerAndFlushFile() if necessary. So I\u0027d leave it as-is.",
       "parentUuid": "0da0ec1c_69eff0b6",
+      "range": {
+        "startLine": 1791,
+        "startChar": 0,
+        "endLine": 1791,
+        "endChar": 70
+      },
+      "revId": "e1a2c8bee80c26a081b3a75d326a666c437db2ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd49aeb7_b3edf66c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-08-06T14:38:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef3f3c88_fdfabe53",
       "range": {
         "startLine": 1791,
         "startChar": 0,
