@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14a38705_46d85afa",
+        "filename": "ui/src/assets/modal.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-06T10:32:05Z",
+      "side": 1,
+      "message": "Could you add this to ui/BUILD.gn otherwise we won\u0027t rebuild correctly if just this file is touched.",
+      "revId": "68986849be4c59aa97413274ac94972776e95ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdd30d43_14486d31",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-06T10:32:05Z",
+      "side": 1,
+      "message": "nit: : Promise\u003cvoid\u003e",
+      "range": {
+        "startLine": 35,
+        "startChar": 54,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "68986849be4c59aa97413274ac94972776e95ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee7fbee_6740cbc3",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-06T10:32:05Z",
+      "side": 1,
+      "message": "nit: might be better to select #main-modal, that way we\u0027re even less likely to get the wrong element by accident.",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 46
+      },
+      "revId": "68986849be4c59aa97413274ac94972776e95ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a421210_1005e2ce",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-06T10:32:05Z",
+      "side": 1,
+      "message": "if it will fit you can write this as:\n\n.modal-container[aria-labelledby\u003dmain-modal-title][aria-model][role\u003ddialog]",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "revId": "68986849be4c59aa97413274ac94972776e95ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de19d735_430b2bd2",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-06T10:32:05Z",
+      "side": 1,
+      "message": "if it will fit you can write this as:\n\nbutton.modal-close[aria-label\u003dClose Modal][data-micromodal-close]",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 74
+      },
+      "revId": "68986849be4c59aa97413274ac94972776e95ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bea24452_5efa81f2",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-06T10:32:05Z",
+      "side": 1,
+      "message": "nit: this can be button[data-micromodal-close].modal-btn\nThen below you can have:\n\nclass: button.primary ? \u0027modal-btn\u0027 : \u0027\u0027,\n\nI think",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "68986849be4c59aa97413274ac94972776e95ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
