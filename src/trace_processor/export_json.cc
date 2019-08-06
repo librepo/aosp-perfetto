@@ -30,18 +30,19 @@ namespace {
 
 class TraceFormatWriter {
  public:
-  TraceFormatWriter(FILE* output) : output_(output), first_event_(true) {
+  TraceFormatWriter(std::ostream* output)
+      : output_(output), first_event_(true) {
+    Json::StreamWriterBuilder writer_builder;
+    writer_.reset(writer_builder.newStreamWriter());
     WriteHeader();
   }
 
   ~TraceFormatWriter() { WriteFooter(); }
 
   void WriteCommonEvent(const Json::Value& event) {
-    if (!first_event_) {
-      fputs(",", output_);
-    }
-    Json::FastWriter writer;
-    fputs(writer.write(event).c_str(), output_);
+    if (!first_event_)
+      *output_ << ",";
+    writer_->write(event, output_);
     first_event_ = false;
   }
 
@@ -49,10 +50,8 @@ class TraceFormatWriter {
                           const char* metadata_value,
                           uint32_t tid,
                           uint32_t pid) {
-    if (!first_event_) {
-      fputs(",", output_);
-    }
-    Json::FastWriter writer;
+    if (!first_event_)
+      *output_ << ",";
     Json::Value value;
     value["ph"] = "M";
     value["cat"] = "__metadata";
@@ -65,7 +64,7 @@ class TraceFormatWriter {
     args["name"] = metadata_value;
     value["args"] = args;
 
-    fputs(writer.write(value).c_str(), output_);
+    writer_->write(value, output_);
     first_event_ = false;
   }
 
@@ -86,21 +85,21 @@ class TraceFormatWriter {
   }
 
  private:
-  void WriteHeader() { fputs("{\"traceEvents\":[\n", output_); }
+  void WriteHeader() { *output_ << "{\"traceEvents\":[\n"; }
 
   void WriteFooter() {
     if (metadata_.empty()) {
-      fputs("]}", output_);
+      *output_ << "]}";
     } else {
-      fputs("],\n\"metadata\":", output_);
-      Json::FastWriter writer;
-      fputs(writer.write(metadata_).c_str(), output_);
-      fputs("\n}", output_);
+      *output_ << "],\n\"metadata\":";
+      writer_->write(metadata_, output_);
+      *output_ << "\n}";
     }
-    fflush(output_);
+    output_->flush();
   }
 
-  FILE* output_;
+  std::ostream* output_;
+  std::unique_ptr<Json::StreamWriter> writer_;
   bool first_event_;
   Json::Value metadata_;
 };
@@ -462,7 +461,8 @@ ResultCode ExportRawEvents(const TraceStorage* storage,
     // Raw legacy events store all other params in the arg set. Make a copy of
     // the converted args here and remove these params.
     Json::Value args = args_builder.GetArgs(events.arg_set_ids()[i]);
-    Json::Value legacy_args = args.removeMember(kLegacyEventArgsKey);
+    Json::Value legacy_args = args[kLegacyEventArgsKey];
+    args.removeMember(kLegacyEventArgsKey);
 
     PERFETTO_DCHECK(legacy_args.isMember(kLegacyEventCategoryKey));
     event["cat"] = legacy_args[kLegacyEventCategoryKey];
@@ -611,7 +611,7 @@ ResultCode ExportMetadata(const TraceStorage* storage,
 
 }  // anonymous namespace
 
-ResultCode ExportJson(const TraceStorage* storage, FILE* output) {
+ResultCode ExportJson(const TraceStorage* storage, std::ostream* output) {
   TraceFormatWriter writer(output);
   ArgsBuilder args_builder(storage);
 

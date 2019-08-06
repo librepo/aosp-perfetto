@@ -24,6 +24,7 @@
 #include "src/trace_processor/trace_storage.h"
 
 namespace Json {
+class CharReader;
 class Value;
 }
 
@@ -38,6 +39,7 @@ enum ReadDictRes { kFoundDict, kNeedsMoreData, kEndOfTrace, kFatalError };
 // Visible for testing.
 ReadDictRes ReadOneJsonDict(const char* start,
                             const char* end,
+                            Json::CharReader* reader,
                             Json::Value* value,
                             const char** next);
 
@@ -53,6 +55,7 @@ class JsonTraceTokenizer : public ChunkedTraceReader {
  private:
   TraceProcessorContext* const context_;
 
+  std::unique_ptr<Json::CharReader> reader_;
   uint64_t offset_ = 0;
   // Used to glue together JSON objects that span across two (or more)
   // Parse boundaries.

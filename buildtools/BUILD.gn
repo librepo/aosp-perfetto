@@ -850,6 +850,8 @@ config("jsoncpp_config") {
     # our own code.
     "-isystem",
     rebase_path("jsoncpp/include", root_build_dir),
+    "-isystem",
+    rebase_path("jsoncpp_generated", root_build_dir),
   ]
 }
 

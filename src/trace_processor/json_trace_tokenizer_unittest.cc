@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/json_trace_tokenizer.h"
 
+#include <json/reader.h>
 #include <json/value.h>
 
 #include <gmock/gmock.h>
@@ -29,8 +30,11 @@ TEST(JsonTraceTokenizerTest, Success) {
   const char* start = R"({ "foo": "bar" })";
   const char* end = start + strlen(start);
   const char* next = nullptr;
+
+  Json::CharReaderBuilder reader_builder;
+  std::unique_ptr<Json::CharReader> reader(reader_builder.newCharReader());
   Json::Value value;
-  ReadDictRes result = ReadOneJsonDict(start, end, &value, &next);
+  ReadDictRes result = ReadOneJsonDict(start, end, reader.get(), &value, &next);
 
   ASSERT_EQ(result, kFoundDict);
   ASSERT_EQ(next, end);
@@ -41,8 +45,11 @@ TEST(JsonTraceTokenizerTest, QuotedBraces) {
   const char* start = R"({ "foo": "}\"bar{\\" })";
   const char* end = start + strlen(start);
   const char* next = nullptr;
+
+  Json::CharReaderBuilder reader_builder;
+  std::unique_ptr<Json::CharReader> reader(reader_builder.newCharReader());
   Json::Value value;
-  ReadDictRes result = ReadOneJsonDict(start, end, &value, &next);
+  ReadDictRes result = ReadOneJsonDict(start, end, reader.get(), &value, &next);
 
   ASSERT_EQ(result, kFoundDict);
   ASSERT_EQ(next, end);
@@ -54,13 +61,18 @@ TEST(JsonTraceTokenizerTest, TwoDicts) {
   const char* middle = start + strlen(R"({"foo": 1})");
   const char* end = start + strlen(start);
   const char* next = nullptr;
+
+  Json::CharReaderBuilder reader_builder;
+  std::unique_ptr<Json::CharReader> reader(reader_builder.newCharReader());
   Json::Value value;
 
-  ASSERT_EQ(ReadOneJsonDict(start, end, &value, &next), kFoundDict);
+  ASSERT_EQ(ReadOneJsonDict(start, end, reader.get(), &value, &next),
+            kFoundDict);
   ASSERT_EQ(next, middle);
   ASSERT_EQ(value["foo"].asInt(), 1);
 
-  ASSERT_EQ(ReadOneJsonDict(next, end, &value, &next), kFoundDict);
+  ASSERT_EQ(ReadOneJsonDict(next, end, reader.get(), &value, &next),
+            kFoundDict);
   ASSERT_EQ(next, end);
   ASSERT_EQ(value["bar"].asInt(), 2);
 }
@@ -69,9 +81,13 @@ TEST(JsonTraceTokenizerTest, NeedMoreData) {
   const char* start = R"({"foo": 1)";
   const char* end = start + strlen(start);
   const char* next = nullptr;
+
+  Json::CharReaderBuilder reader_builder;
+  std::unique_ptr<Json::CharReader> reader(reader_builder.newCharReader());
   Json::Value value;
 
-  ASSERT_EQ(ReadOneJsonDict(start, end, &value, &next), kNeedsMoreData);
+  ASSERT_EQ(ReadOneJsonDict(start, end, reader.get(), &value, &next),
+            kNeedsMoreData);
   ASSERT_EQ(next, nullptr);
 }
 
@@ -79,9 +95,13 @@ TEST(JsonTraceTokenizerTest, FatalError) {
   const char* start = R"({helloworld})";
   const char* end = start + strlen(start);
   const char* next = nullptr;
+
+  Json::CharReaderBuilder reader_builder;
+  std::unique_ptr<Json::CharReader> reader(reader_builder.newCharReader());
   Json::Value value;
 
-  ASSERT_EQ(ReadOneJsonDict(start, end, &value, &next), kFatalError);
+  ASSERT_EQ(ReadOneJsonDict(start, end, reader.get(), &value, &next),
+            kFatalError);
   ASSERT_EQ(next, nullptr);
 }
 
