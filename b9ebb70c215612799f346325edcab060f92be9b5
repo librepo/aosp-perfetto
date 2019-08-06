@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec93d63a_3b05890a",
+        "filename": "src/trace_processor/generic_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-06T09:22:37Z",
+      "side": 1,
+      "message": "I would add DLOGs for each of the other types while you\u0027re here for symmetry.",
+      "range": {
+        "startLine": 70,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 52
+      },
+      "revId": "b9ebb70c215612799f346325edcab060f92be9b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c5b29e_fded7d80",
+        "filename": "src/trace_processor/generic_trace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-06T09:22:37Z",
+      "side": 1,
+      "message": "GenericTraceParser doesn\u0027t feel right as a name. Maybe ForwardingTraceParser or similar?",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "b9ebb70c215612799f346325edcab060f92be9b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3a0ce6_7b11a998",
+        "filename": "src/trace_processor/trace_processor_context.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-06T09:22:37Z",
+      "side": 1,
+      "message": "Seems unused?",
+      "range": {
+        "startLine": 22,
+        "startChar": 46,
+        "endLine": 23,
+        "endChar": 53
+      },
+      "revId": "b9ebb70c215612799f346325edcab060f92be9b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
