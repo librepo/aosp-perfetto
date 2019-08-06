@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ead6dbe2_efc53924",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-06T13:30:14Z",
+      "side": 1,
+      "message": "If I\u0027m reading this correctly, I think this will do a memory allocation for each arg in the trace? Feels like we should cache this :)",
+      "range": {
+        "startLine": 160,
+        "startChar": 46,
+        "endLine": 161,
+        "endChar": 80
+      },
+      "revId": "a679f8683d040faa2052b60d2215f69c61d0b578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf0bb623_d4b12e23",
+        "filename": "src/trace_processor/export_json.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-06T13:30:14Z",
+      "side": 1,
+      "message": "Can we forward declare this with a comment saying that for binary size concerns, we want to keep the streams code limited to export_json.cc",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "a679f8683d040faa2052b60d2215f69c61d0b578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
