@@ -62,12 +62,19 @@ export class VideoPanel implements m.ClassComponent {
       return m('h1', { class: `video-panel-${msgType}` }, setting ? e : d);
     }
     vidMessages.push(
-      makeMsg(globals.state.flagPauseEnabled, 'setting',
-              pSetting.concat('Enabled'), pSetting.concat('Disabled')),
-      makeMsg(globals.state.flagPauseEnabled, 'message', pEnabled, pDisabled),
-      makeMsg(globals.state.scrubbingEnabled, 'setting',
-              tSetting.concat('Enabled'), tSetting.concat('Disabled')),
-      makeMsg(globals.state.scrubbingEnabled, 'message', tEnabled, tDisabled))
+        makeMsg(
+            globals.state.flagPauseEnabled,
+            'setting',
+            pSetting.concat('Enabled'),
+            pSetting.concat('Disabled')),
+        makeMsg(globals.state.flagPauseEnabled, 'message', pEnabled, pDisabled),
+        makeMsg(
+            globals.state.scrubbingEnabled,
+            'setting',
+            tSetting.concat('Enabled'),
+            tSetting.concat('Disabled')),
+        makeMsg(
+            globals.state.scrubbingEnabled, 'message', tEnabled, tDisabled));
     vidSections.push(vidMessages);
     return m('.video-panel', vidSections);
   }
