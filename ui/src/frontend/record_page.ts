@@ -623,11 +623,21 @@ function Instructions(cssClass: string) {
       globals.state.extensionInstalled ?
           [
             m('button',
-              {onclick: () => globals.dispatch(Actions.startRecording({}))},
+              {
+                onclick: () => globals.dispatch(Actions.startRecording({})),
+                disabled: globals.state.recordingInProgress
+              },
               'Start Recording'),
             m('button',
-              {onclick: () => globals.dispatch(Actions.stopRecording({}))},
-              'Stop Recording')
+              {
+                onclick: () => globals.dispatch(Actions.stopRecording({})),
+                disabled: !globals.state.recordingInProgress
+              },
+              'Stop Recording'),
+            m('label',
+              globals.state.recordingInProgress ?
+                  'Buffer usage:' + String(globals.state.bufferUsage * 100) :
+                  '')
           ] :
           []);
 }
