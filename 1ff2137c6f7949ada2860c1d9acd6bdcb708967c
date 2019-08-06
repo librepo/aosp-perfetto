@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0359ae55_756eb542",
+        "filename": "ui/rollup.config.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-06T10:16:30Z",
+      "side": 1,
+      "message": "The \"preferBuiltins: false\" bit is needed (as Nicolò and I discovered), noice-json-rpc uses a node stdlib (\"event\") which in the browser needs to be shimmed with a library that implements the same API with browser primitives, then at bundling time we have to pick this new library, instead of the builtin library.\n\nThe other changes are from a conflict that should have been resolved the other way I think. Could you put back the \"mainFields: [\u0027browser\u0027]\" instread of  \"module: false,  browser: true,\". Thanks!",
+      "parentUuid": "cbae44a5_2dc12ddf",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5c7992b_25558f47",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 4
