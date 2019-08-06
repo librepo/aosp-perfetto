@@ -34,6 +34,7 @@ namespace trace_processor {
 //       output: [   only this is parsed    ] ^return value points here.
 ReadDictRes ReadOneJsonDict(const char* start,
                             const char* end,
+                            Json::CharReader* reader,
                             Json::Value* value,
                             const char** next) {
   int braces = 0;
@@ -67,10 +68,9 @@ ReadDictRes ReadOneJsonDict(const char* start,
         return kEndOfTrace;
       if (--braces > 0)
         continue;
-      Json::Reader reader;
-      if (!reader.parse(dict_begin, s + 1, *value, /*collectComments=*/false)) {
-        PERFETTO_ELOG("JSON error: %s",
-                      reader.getFormattedErrorMessages().c_str());
+      Json::String errs;
+      if (!reader->parse(dict_begin, s + 1, value, &errs)) {
+        PERFETTO_ELOG("JSON error: %s", errs.c_str());
         return kFatalError;
       }
       *next = s + 1;
@@ -95,7 +95,10 @@ ReadDictRes ReadOneJsonDict(const char* start,
 }
 
 JsonTraceTokenizer::JsonTraceTokenizer(TraceProcessorContext* ctx)
-    : context_(ctx) {}
+    : context_(ctx) {
+  Json::CharReaderBuilder reader_builder;
+  reader_.reset(reader_builder.newCharReader());
+}
 JsonTraceTokenizer::~JsonTraceTokenizer() = default;
 
 util::Status JsonTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
@@ -123,7 +126,8 @@ util::Status JsonTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
 
   while (next < end) {
     std::unique_ptr<Json::Value> value(new Json::Value());
-    const auto res = ReadOneJsonDict(next, end, value.get(), &next);
+    const auto res =
+        ReadOneJsonDict(next, end, reader_.get(), value.get(), &next);
     if (res == kFatalError)
       return util::ErrStatus("Encountered fatal error while parsing JSON");
     if (res == kEndOfTrace || res == kNeedsMoreData)

@@ -19,7 +19,7 @@
 
 #include "src/trace_processor/trace_storage.h"
 
-#include <stdio.h>
+#include <ostream>
 
 namespace perfetto {
 namespace trace_processor {
@@ -31,7 +31,7 @@ enum ResultCode {
 };
 
 // Export trace to a stream in json format.
-ResultCode ExportJson(const TraceStorage* storage, FILE* output);
+ResultCode ExportJson(const TraceStorage* storage, std::ostream* output);
 
 }  // namespace json
 }  // namespace trace_processor

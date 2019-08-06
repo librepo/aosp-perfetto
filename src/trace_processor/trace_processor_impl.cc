@@ -207,13 +207,13 @@ void ExportJson(sqlite3_context* ctx, int /*argc*/, sqlite3_value** argv) {
   TraceStorage* storage = static_cast<TraceStorage*>(sqlite3_user_data(ctx));
   const char* filename =
       reinterpret_cast<const char*>(sqlite3_value_text(argv[0]));
-  FILE* output = fopen(filename, "w");
-  if (!output) {
+  std::ofstream output(filename);
+  if (!output.is_open()) {
     sqlite3_result_error(ctx, "Couldn't open output file", -1);
     return;
   }
 
-  json::ResultCode result = json::ExportJson(storage, output);
+  json::ResultCode result = json::ExportJson(storage, &output);
   switch (result) {
     case json::kResultOk:
       return;

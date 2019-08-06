@@ -33,32 +33,36 @@ namespace trace_processor {
 namespace json {
 namespace {
 
-std::string ReadFile(FILE* input) {
-  fseek(input, 0, SEEK_SET);
-  const int kBufSize = 1000;
-  char buffer[kBufSize];
-  size_t ret = fread(buffer, sizeof(char), kBufSize, input);
-  EXPECT_GT(ret, 0u);
-  return std::string(buffer, ret);
-}
+class ExportJsonTest : public testing::Test {
+ protected:
+  bool ExportAndParse(TraceStorage* storage, Json::Value* result) {
+    std::stringstream stream;
+    int code = ExportJson(storage, &stream);
+    EXPECT_EQ(code, kResultOk);
+    if (code != kResultOk)
+      return false;
 
-TEST(ExportJsonTest, EmptyStorage) {
+    Json::String errs;
+    bool success =
+        Json::parseFromStream(reader_builder_, stream, result, &errs);
+    EXPECT_TRUE(success) << "parsing errors:" << errs;
+    return success;
+  }
+
+ private:
+  Json::CharReaderBuilder reader_builder_;
+};
+
+TEST_F(ExportJsonTest, EmptyStorage) {
   TraceStorage storage;
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
 
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
   EXPECT_EQ(result["traceEvents"].size(), 0u);
 }
 
-TEST(ExportJsonTest, StorageWithOneSlice) {
+TEST_F(ExportJsonTest, StorageWithOneSlice) {
   const int64_t kTimestamp = 10000000;
   const int64_t kDuration = 10000;
   const int64_t kThreadTimestamp = 20000000;
@@ -79,15 +83,9 @@ TEST(ExportJsonTest, StorageWithOneSlice) {
       0, kThreadTimestamp, kThreadDuration, kThreadInstructionCount,
       kThreadInstructionDelta);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
@@ -103,7 +101,8 @@ TEST(ExportJsonTest, StorageWithOneSlice) {
   EXPECT_EQ(event["name"].asString(), kName);
   EXPECT_FALSE(event.isMember("args"));
 }
-TEST(ExportJsonTest, StorageWithOneUnfinishedSlice) {
+
+TEST_F(ExportJsonTest, StorageWithOneUnfinishedSlice) {
   const int64_t kTimestamp = 10000000;
   const int64_t kDuration = -1;
   const int64_t kThreadTimestamp = 20000000;
@@ -124,15 +123,9 @@ TEST(ExportJsonTest, StorageWithOneUnfinishedSlice) {
       0, kThreadTimestamp, kThreadDuration, kThreadInstructionCount,
       kThreadInstructionDelta);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
@@ -149,7 +142,7 @@ TEST(ExportJsonTest, StorageWithOneUnfinishedSlice) {
   EXPECT_FALSE(event.isMember("args"));
 }
 
-TEST(ExportJsonTest, StorageWithThreadName) {
+TEST_F(ExportJsonTest, StorageWithThreadName) {
   const int64_t kThreadID = 100;
   const char* kName = "thread";
 
@@ -158,15 +151,9 @@ TEST(ExportJsonTest, StorageWithThreadName) {
   StringId name_id = storage.InternString(base::StringView(kName));
   storage.GetMutableThread(utid)->name_id = name_id;
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
@@ -176,21 +163,20 @@ TEST(ExportJsonTest, StorageWithThreadName) {
   EXPECT_EQ(event["args"]["name"].asString(), kName);
 }
 
-TEST(ExportJsonTest, WrongRefType) {
+TEST_F(ExportJsonTest, WrongRefType) {
   TraceStorage storage;
   StringId cat_id = storage.InternString("cat");
   StringId name_id = storage.InternString("name");
   storage.mutable_nestable_slices()->AddSlice(0, 0, 0, RefType::kRefCpuId,
                                               cat_id, name_id, 0, 0, 0);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
+  std::stringstream stream;
+  int code = ExportJson(&storage, &stream);
 
   EXPECT_EQ(code, kResultWrongRefType);
 }
 
-TEST(ExportJsonTest, StorageWithMetadata) {
+TEST_F(ExportJsonTest, StorageWithMetadata) {
   const char* kDescription = "description";
   const char* kBenchmarkName = "benchmark name";
   const char* kStoryName = "story name";
@@ -231,16 +217,9 @@ TEST(ExportJsonTest, StorageWithMetadata) {
   Variadic had_failures = Variadic::Integer(kHadFailures);
   storage.SetMetadata(metadata::benchmark_had_failures, had_failures);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
 
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
   EXPECT_TRUE(result.isMember("metadata"));
   EXPECT_TRUE(result["metadata"].isMember("telemetry"));
   Json::Value telemetry_metadata = result["metadata"]["telemetry"];
@@ -268,7 +247,7 @@ TEST(ExportJsonTest, StorageWithMetadata) {
   EXPECT_EQ(telemetry_metadata["hadFailures"][0].asBool(), kHadFailures);
 }
 
-TEST(ExportJsonTest, StorageWithArgs) {
+TEST_F(ExportJsonTest, StorageWithArgs) {
   const char* kCategory = "cat";
   const char* kName = "name";
   const char* kSrc = "source_file.cc";
@@ -290,15 +269,9 @@ TEST(ExportJsonTest, StorageWithArgs) {
   storage.mutable_args()->AddArgSet({arg}, 0, 1);
   storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
@@ -307,7 +280,7 @@ TEST(ExportJsonTest, StorageWithArgs) {
   EXPECT_EQ(event["args"]["src"].asString(), kSrc);
 }
 
-TEST(ExportJsonTest, StorageWithListArgs) {
+TEST_F(ExportJsonTest, StorageWithListArgs) {
   const char* kCategory = "cat";
   const char* kName = "name";
   double kValues[] = {1.234, 2.345};
@@ -336,15 +309,9 @@ TEST(ExportJsonTest, StorageWithListArgs) {
   storage.mutable_args()->AddArgSet({arg0, arg1}, 0, 2);
   storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
@@ -355,7 +322,7 @@ TEST(ExportJsonTest, StorageWithListArgs) {
   EXPECT_EQ(event["args"]["draw_duration_ms"][1].asDouble(), kValues[1]);
 }
 
-TEST(ExportJsonTest, StorageWithMultiplePointerArgs) {
+TEST_F(ExportJsonTest, StorageWithMultiplePointerArgs) {
   const char* kCategory = "cat";
   const char* kName = "name";
   uint64_t kValue0 = 1;
@@ -381,15 +348,9 @@ TEST(ExportJsonTest, StorageWithMultiplePointerArgs) {
   storage.mutable_args()->AddArgSet({arg0, arg1}, 0, 2);
   storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
@@ -399,7 +360,7 @@ TEST(ExportJsonTest, StorageWithMultiplePointerArgs) {
   EXPECT_EQ(event["args"]["arg1"].asString(), "0xffffffffffffffff");
 }
 
-TEST(ExportJsonTest, StorageWithObjectListArgs) {
+TEST_F(ExportJsonTest, StorageWithObjectListArgs) {
   const char* kCategory = "cat";
   const char* kName = "name";
   int kValues[] = {123, 234};
@@ -425,15 +386,9 @@ TEST(ExportJsonTest, StorageWithObjectListArgs) {
   storage.mutable_args()->AddArgSet({arg0, arg1}, 0, 2);
   storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
@@ -444,7 +399,7 @@ TEST(ExportJsonTest, StorageWithObjectListArgs) {
   EXPECT_EQ(event["args"]["a"][1]["b"].asInt(), kValues[1]);
 }
 
-TEST(ExportJsonTest, StorageWithNestedListArgs) {
+TEST_F(ExportJsonTest, StorageWithNestedListArgs) {
   const char* kCategory = "cat";
   const char* kName = "name";
   int kValues[] = {123, 234};
@@ -470,15 +425,9 @@ TEST(ExportJsonTest, StorageWithNestedListArgs) {
   storage.mutable_args()->AddArgSet({arg0, arg1}, 0, 2);
   storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
@@ -490,7 +439,7 @@ TEST(ExportJsonTest, StorageWithNestedListArgs) {
   EXPECT_EQ(event["args"]["a"][0][1].asInt(), kValues[1]);
 }
 
-TEST(ExportJsonTest, StorageWithLegacyJsonArgs) {
+TEST_F(ExportJsonTest, StorageWithLegacyJsonArgs) {
   const char* kCategory = "cat";
   const char* kName = "name";
 
@@ -510,15 +459,9 @@ TEST(ExportJsonTest, StorageWithLegacyJsonArgs) {
   storage.mutable_args()->AddArgSet({arg}, 0, 1);
   storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
@@ -527,7 +470,7 @@ TEST(ExportJsonTest, StorageWithLegacyJsonArgs) {
   EXPECT_EQ(event["args"]["a"]["b"].asInt(), 123);
 }
 
-TEST(ExportJsonTest, InstantEvent) {
+TEST_F(ExportJsonTest, InstantEvent) {
   const int64_t kTimestamp = 10000000;
   const char* kCategory = "cat";
   const char* kName = "name";
@@ -538,15 +481,9 @@ TEST(ExportJsonTest, InstantEvent) {
   storage.mutable_nestable_slices()->AddSlice(
       kTimestamp, 0, 0, RefType::kRefNoRef, cat_id, name_id, 0, 0, 0);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
@@ -557,7 +494,7 @@ TEST(ExportJsonTest, InstantEvent) {
   EXPECT_EQ(event["name"].asString(), kName);
 }
 
-TEST(ExportJsonTest, AsyncEvent) {
+TEST_F(ExportJsonTest, AsyncEvent) {
   const int64_t kTimestamp = 10000000;
   const int64_t kDuration = 100000;
   const int64_t kProcessID = 100;
@@ -584,15 +521,9 @@ TEST(ExportJsonTest, AsyncEvent) {
   storage.mutable_args()->AddArgSet({arg}, 0, 1);
   storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 2u);
 
   Json::Value begin_event = result["traceEvents"][0];
@@ -618,7 +549,7 @@ TEST(ExportJsonTest, AsyncEvent) {
   EXPECT_FALSE(end_event.isMember("use_async_tts"));
 }
 
-TEST(ExportJsonTest, AsyncEventWithThreadTimestamp) {
+TEST_F(ExportJsonTest, AsyncEventWithThreadTimestamp) {
   const int64_t kTimestamp = 10000000;
   const int64_t kDuration = 100000;
   const int64_t kThreadTimestamp = 10000001;
@@ -640,15 +571,9 @@ TEST(ExportJsonTest, AsyncEventWithThreadTimestamp) {
   storage.mutable_virtual_track_slices()->AddVirtualTrackSlice(
       slice_id, kThreadTimestamp, kThreadDuration, 0, 0);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 2u);
 
   Json::Value begin_event = result["traceEvents"][0];
@@ -673,7 +598,7 @@ TEST(ExportJsonTest, AsyncEventWithThreadTimestamp) {
   EXPECT_EQ(end_event["name"].asString(), kName);
 }
 
-TEST(ExportJsonTest, UnfinishedAsyncEvent) {
+TEST_F(ExportJsonTest, UnfinishedAsyncEvent) {
   const int64_t kTimestamp = 10000000;
   const int64_t kDuration = -1;
   const int64_t kThreadTimestamp = 10000001;
@@ -695,15 +620,9 @@ TEST(ExportJsonTest, UnfinishedAsyncEvent) {
   storage.mutable_virtual_track_slices()->AddVirtualTrackSlice(
       slice_id, kThreadTimestamp, kThreadDuration, 0, 0);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value begin_event = result["traceEvents"][0];
@@ -717,7 +636,7 @@ TEST(ExportJsonTest, UnfinishedAsyncEvent) {
   EXPECT_EQ(begin_event["name"].asString(), kName);
 }
 
-TEST(ExportJsonTest, AsyncInstantEvent) {
+TEST_F(ExportJsonTest, AsyncInstantEvent) {
   const int64_t kTimestamp = 10000000;
   const int64_t kProcessID = 100;
   const char* kCategory = "cat";
@@ -742,15 +661,9 @@ TEST(ExportJsonTest, AsyncInstantEvent) {
   storage.mutable_args()->AddArgSet({arg}, 0, 1);
   storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(&storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(&storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
@@ -763,7 +676,7 @@ TEST(ExportJsonTest, AsyncInstantEvent) {
   EXPECT_EQ(event["args"][kArgName].asInt(), kArgValue);
 }
 
-TEST(ExportJsonTest, RawEvent) {
+TEST_F(ExportJsonTest, RawEvent) {
   const int64_t kTimestamp = 10000000;
   const int64_t kDuration = 10000;
   const int64_t kThreadTimestamp = 20000000;
@@ -829,15 +742,9 @@ TEST(ExportJsonTest, RawEvent) {
 
   args.Flush();
 
-  base::TempFile temp_file = base::TempFile::Create();
-  FILE* output = fopen(temp_file.path().c_str(), "w+");
-  int code = ExportJson(storage, output);
-
-  EXPECT_EQ(code, kResultOk);
-
-  Json::Reader reader;
   Json::Value result;
-  EXPECT_TRUE(reader.parse(ReadFile(output), result));
+  ASSERT_TRUE(ExportAndParse(storage, &result));
+
   EXPECT_EQ(result["traceEvents"].size(), 1u);
 
   Json::Value event = result["traceEvents"][0];
