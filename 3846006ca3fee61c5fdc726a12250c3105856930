@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b1cc860_bc3f2378",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:30:28Z",
+      "side": 1,
+      "message": "setVideoOffset, with the timeline and such there are a lot of things that could be offset XD",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 328,
+        "endChar": 11
+      },
+      "revId": "3846006ca3fee61c5fdc726a12250c3105856930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe2edf76_9279f395",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:30:28Z",
+      "side": 1,
+      "message": "could this go above with the other video items and have a prefix e.g. videoOffset",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 17
+      },
+      "revId": "3846006ca3fee61c5fdc726a12250c3105856930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0f7e888_95315996",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:30:28Z",
+      "side": 1,
+      "message": "I think this code is best added in record_controller:\n\ne.g. here \nhttp://cs/android/external/perfetto/ui/src/controller/record_controller.ts?l\u003d234\u0026rcl\u003d93c8c672533ff4dbabf4160d2f05f884dd984bf1\nyou could add some code along the lines of:\n\nif (cfg.screenRecord) {\n  atraceCats.add(\u0027gfx\u0027);\n}\n\nIf you add it here it\u0027s a bit confusing for the user, toggling this button magically toggles buttons and selected items on other tabs of the config page.",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 39
+      },
+      "revId": "3846006ca3fee61c5fdc726a12250c3105856930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "822b6a82_7c4d6b99",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:30:28Z",
+      "side": 1,
+      "message": "We shouldn\u0027t use executeQuery here but I can update that later. Could you leave a TODO for me?\n\nTODO(hjd): Update this to use a controller and publish.\n\nThanks!",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 43
+      },
+      "revId": "3846006ca3fee61c5fdc726a12250c3105856930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "906a0693_78d9e906",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:30:28Z",
+      "side": 1,
+      "message": "nit:\n\n// Foo\n// bar\n\nstyle comments in this case please, thanks!",
+      "range": {
+        "startLine": 303,
+        "startChar": 7,
+        "endLine": 303,
+        "endChar": 11
+      },
+      "revId": "3846006ca3fee61c5fdc726a12250c3105856930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
