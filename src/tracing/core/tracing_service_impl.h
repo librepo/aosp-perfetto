@@ -27,6 +27,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/time.h"
+#include "perfetto/ext/base/uuid.h"
 #include "perfetto/ext/base/weak_ptr.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
 #include "perfetto/ext/tracing/core/commit_data_request.h"
@@ -351,6 +352,11 @@ class TracingServiceImpl : public TracingService {
 
     size_t num_buffers() const { return buffers_index.size(); }
 
+    bool is_waiting_for_trigger() {
+      return !config.trigger_config().triggers().empty() &&
+             received_triggers.empty();
+    }
+
     uint32_t delay_to_next_write_period_ms() const {
       PERFETTO_DCHECK(write_period_ms > 0);
       return write_period_ms -
@@ -567,6 +573,8 @@ class TracingServiceImpl : public TracingService {
   // Stats.
   uint64_t chunks_discarded_ = 0;
   uint64_t patches_discarded_ = 0;
+
+  std::vector<std::string> recent_trace_uuids_;
 
   PERFETTO_THREAD_CHECKER(thread_checker_)
 

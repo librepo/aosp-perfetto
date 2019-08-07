@@ -89,6 +89,19 @@ MATCHER_P(HasTriggerMode, mode, "") {
   return HasTriggerModeInternal(arg, mode);
 }
 
+std::vector<std::string> ExtractRecentTraceUuids(
+    const std::vector<protos::TracePacket>& packets) {
+  std::vector<std::string> uuids;
+  for (const protos::TracePacket& packet : packets) {
+    if (packet.has_system_info()) {
+      const auto& repeated = packet.system_info().recent_trace_uuids();
+      std::copy(repeated.begin(), repeated.end(), std::back_inserter(uuids));
+      break;
+    }
+  }
+  return uuids;
+}
+
 }  // namespace
 
 class TracingServiceImplTest : public testing::Test {
@@ -221,6 +234,150 @@ TEST_F(TracingServiceImplTest, AtMostOneConfig) {
   consumer_a->WaitForTracingDisabled();
 
   EXPECT_THAT(consumer_b->ReadBuffers(), IsEmpty());
+}
+
+TEST_F(TracingServiceImplTest, TraceUuids) {
+  std::unique_ptr<MockConsumer> consumer_a = CreateMockConsumer();
+  std::unique_ptr<MockConsumer> consumer_b = CreateMockConsumer();
+  std::unique_ptr<MockConsumer> consumer_c = CreateMockConsumer();
+
+  consumer_a->Connect(svc.get());
+  consumer_b->Connect(svc.get());
+  consumer_c->Connect(svc.get());
+
+  TraceConfig trace_config_a;
+  trace_config_a.add_buffers()->set_size_kb(128);
+  trace_config_a.set_duration_ms(0);
+  trace_config_a.set_trace_uuid("foo");
+
+  TraceConfig trace_config_b;
+  trace_config_b.add_buffers()->set_size_kb(128);
+  trace_config_b.set_duration_ms(0);
+  trace_config_b.set_trace_uuid("bar");
+
+  TraceConfig trace_config_c;
+  trace_config_c.add_buffers()->set_size_kb(128);
+  trace_config_c.set_duration_ms(0);
+  trace_config_c.set_trace_uuid("baz");
+
+  consumer_a->EnableTracing(trace_config_a);
+  consumer_b->EnableTracing(trace_config_b);
+  consumer_c->EnableTracing(trace_config_c);
+
+  consumer_a->DisableTracing();
+  consumer_a->WaitForTracingDisabled();
+
+  EXPECT_THAT(ExtractRecentTraceUuids(consumer_a->ReadBuffers()),
+              ElementsAreArray({
+                  "foo",
+              }));
+
+  consumer_b->DisableTracing();
+  consumer_b->WaitForTracingDisabled();
+
+  EXPECT_THAT(ExtractRecentTraceUuids(consumer_b->ReadBuffers()),
+              ElementsAreArray({
+                  "foo",
+                  "bar",
+              }));
+
+  consumer_c->DisableTracing();
+  consumer_c->WaitForTracingDisabled();
+
+  EXPECT_THAT(ExtractRecentTraceUuids(consumer_c->ReadBuffers()),
+              ElementsAreArray({
+                  "foo",
+                  "bar",
+                  "baz",
+              }));
+}
+
+TEST_F(TracingServiceImplTest, TraceUuidsDontGrowUnbounded) {
+  for (size_t i = 0; i < 15; ++i) {
+    std::unique_ptr<MockConsumer> consumer = CreateMockConsumer();
+
+    consumer->Connect(svc.get());
+
+    TraceConfig trace_config;
+    trace_config.add_buffers()->set_size_kb(128);
+    trace_config.set_duration_ms(0);
+    trace_config.set_trace_uuid("uuid" + std::to_string(i));
+
+    consumer->EnableTracing(trace_config);
+    consumer->DisableTracing();
+    consumer->WaitForTracingDisabled();
+    ASSERT_LE(ExtractRecentTraceUuids(consumer->ReadBuffers()).size(), 10);
+  }
+}
+
+TEST_F(TracingServiceImplTest, DontCollectUuidsOfUntriggeredStartTraces) {
+  std::unique_ptr<MockConsumer> consumer_a = CreateMockConsumer();
+  consumer_a->Connect(svc.get());
+
+  std::unique_ptr<MockConsumer> consumer_b = CreateMockConsumer();
+  consumer_b->Connect(svc.get());
+
+  TraceConfig trace_config_a;
+  trace_config_a.add_buffers()->set_size_kb(128);
+  trace_config_a.set_trace_uuid("foo");
+  auto* trigger_config = trace_config_a.mutable_trigger_config();
+  trigger_config->set_trigger_mode(TraceConfig::TriggerConfig::START_TRACING);
+  auto* trigger = trigger_config->add_triggers();
+  trigger->set_name("trigger_name");
+  trigger->set_stop_delay_ms(8.64e+7);
+  trigger_config->set_trigger_timeout_ms(1);
+
+  consumer_a->EnableTracing(trace_config_a);
+  consumer_a->WaitForTracingDisabled();
+  EXPECT_THAT(consumer_a->ReadBuffers(), IsEmpty());
+
+  TraceConfig trace_config_b;
+  trace_config_b.add_buffers()->set_size_kb(128);
+  trace_config_b.set_duration_ms(0);
+  trace_config_b.set_trace_uuid("bar");
+
+  consumer_b->EnableTracing(trace_config_b);
+  consumer_b->DisableTracing();
+  consumer_b->WaitForTracingDisabled();
+  EXPECT_THAT(ExtractRecentTraceUuids(consumer_b->ReadBuffers()),
+              ElementsAreArray({
+                  "bar",
+              }));
+}
+
+TEST_F(TracingServiceImplTest, DontCollectUuidsOfUntriggeredStopTraces) {
+  std::unique_ptr<MockConsumer> consumer_a = CreateMockConsumer();
+  consumer_a->Connect(svc.get());
+
+  std::unique_ptr<MockConsumer> consumer_b = CreateMockConsumer();
+  consumer_b->Connect(svc.get());
+
+  TraceConfig trace_config_a;
+  trace_config_a.add_buffers()->set_size_kb(128);
+  trace_config_a.set_trace_uuid("foo");
+  auto* trigger_config = trace_config_a.mutable_trigger_config();
+  trigger_config->set_trigger_mode(TraceConfig::TriggerConfig::STOP_TRACING);
+  auto* trigger = trigger_config->add_triggers();
+  trigger->set_name("trigger_name");
+  trigger->set_stop_delay_ms(8.64e+7);
+  trigger_config->set_trigger_timeout_ms(1);
+
+  consumer_a->EnableTracing(trace_config_a);
+  consumer_a->WaitForTracingDisabled();
+  EXPECT_THAT(consumer_a->ReadBuffers(), IsEmpty());
+
+  TraceConfig trace_config_b;
+  trace_config_b.add_buffers()->set_size_kb(128);
+  trace_config_b.set_duration_ms(0);
+  trace_config_b.set_trace_uuid("bar");
+
+  consumer_b->EnableTracing(trace_config_b);
+  consumer_b->DisableTracing();
+  consumer_b->WaitForTracingDisabled();
+  EXPECT_THAT(ExtractRecentTraceUuids(consumer_b->ReadBuffers()),
+              ElementsAreArray({
+                  "bar",
+              }));
 }
 
 TEST_F(TracingServiceImplTest, RegisterAndUnregister) {
