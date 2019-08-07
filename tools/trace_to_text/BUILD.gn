@@ -131,7 +131,7 @@ source_set("common") {
     "trace_to_text.h",
   ]
   defines = []
-  if (is_linux || is_android) {
+  if (false) {
     deps += [ ":local_symbolizer" ]
   } else {
     defines += [ "PERFETTO_NOLOCALSYMBOLIZE" ]

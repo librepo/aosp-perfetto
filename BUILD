@@ -949,8 +949,6 @@ cc_binary(
         "src/trace_processor/virtual_track_tracker.h",
         "src/trace_processor/window_operator_table.cc",
         "src/trace_processor/window_operator_table.h",
-        "tools/trace_to_text/local_symbolizer.cc",
-        "tools/trace_to_text/local_symbolizer.h",
         "tools/trace_to_text/main.cc",
         "tools/trace_to_text/pprof_builder.cc",
         "tools/trace_to_text/pprof_builder.h",
