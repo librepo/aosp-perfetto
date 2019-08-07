@@ -17,7 +17,7 @@ import * as trace_to_text from '../gen/trace_to_text';
 
 import {globals} from './globals';
 
-export function ConvertTrace(trace: Blob, truncate: boolean) {
+export function ConvertTrace(trace: Blob, truncate?: 'start'|'end') {
   const mod = trace_to_text({
     noInitialRun: true,
     locateFile: (s: string) => s,
@@ -26,9 +26,9 @@ export function ConvertTrace(trace: Blob, truncate: boolean) {
     onRuntimeInitialized: () => {
       updateStatus('Converting trace');
       const outPath = '/trace.json';
-      if (truncate) {
+      if (truncate !== undefined) {
         mod.callMain(
-            ['json', '--truncate', 'start', '/fs/trace.proto', outPath]);
+            ['json', '--truncate', truncate, '/fs/trace.proto', outPath]);
       } else {
         mod.callMain(['json', '/fs/trace.proto', outPath]);
       }
