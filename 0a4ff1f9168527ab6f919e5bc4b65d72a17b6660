@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b14cb8e_a86b5f93",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:17:52Z",
+      "side": 1,
+      "message": "Rather than making these undefined|Function could we do something like:\n\n  messageCallback \u003d () \u003d\u003e {}\n\nand unconditionally call? That way we can avoid a lot of\n\n  if (x) x();\n\ncode",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "0a4ff1f9168527ab6f919e5bc4b65d72a17b6660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "075fa3cf_bf792047",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:17:52Z",
+      "side": 1,
+      "message": "Do we need the closeCallback here?\nIf not maybe a comment about why not.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 5
+      },
+      "revId": "0a4ff1f9168527ab6f919e5bc4b65d72a17b6660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f139f07_70c40b09",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:17:52Z",
+      "side": 1,
+      "message": "nit: left over?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 48
+      },
+      "revId": "0a4ff1f9168527ab6f919e5bc4b65d72a17b6660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da3ea38b_9431b355",
+        "filename": "ui/src/chrome_extension/manifest.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:17:52Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 3,
+        "startChar": 112,
+        "endLine": 3,
+        "endChar": 113
+      },
+      "revId": "0a4ff1f9168527ab6f919e5bc4b65d72a17b6660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c56d9d_fc60326e",
+        "filename": "ui/src/controller/consumer_port_types.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:17:52Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "0a4ff1f9168527ab6f919e5bc4b65d72a17b6660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6133f609_cd14082f",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:17:52Z",
+      "side": 1,
+      "message": "nit: extra whitespace",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 0
+      },
+      "revId": "0a4ff1f9168527ab6f919e5bc4b65d72a17b6660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b20dad3a_84a903c9",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:17:52Z",
+      "side": 1,
+      "message": "is it possible to use the browser version of this?",
+      "range": {
+        "startLine": 411,
+        "startChar": 32,
+        "endLine": 411,
+        "endChar": 44
+      },
+      "revId": "0a4ff1f9168527ab6f919e5bc4b65d72a17b6660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c79d4a28_1a94366d",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:17:52Z",
+      "side": 1,
+      "message": "This should not be an action but instead a piece of published information, if you grab me I can show you the relevant code.",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 66
+      },
+      "revId": "0a4ff1f9168527ab6f919e5bc4b65d72a17b6660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8ba210_a16ce361",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:17:52Z",
+      "side": 1,
+      "message": "The situation is a little more complicated than this lets on, for example there can be multiple buffers. Lets me you and Eric chat before we solve this.",
+      "range": {
+        "startLine": 514,
+        "startChar": 1,
+        "endLine": 521,
+        "endChar": 3
+      },
+      "revId": "0a4ff1f9168527ab6f919e5bc4b65d72a17b6660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fbf95cd_28a6061f",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T14:17:52Z",
+      "side": 1,
+      "message": "Does this need to return the value?",
+      "range": {
+        "startLine": 132,
+        "startChar": 55,
+        "endLine": 132,
+        "endChar": 62
+      },
+      "revId": "0a4ff1f9168527ab6f919e5bc4b65d72a17b6660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
