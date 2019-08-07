@@ -22,6 +22,30 @@
       "revId": "8188a2d060ccf30441c7e3ecd53db340c9bdd1f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1620be9_2259d4df",
+        "filename": "src/trace_processor/metrics/android/process_mem.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-07T09:34:19Z",
+      "side": 1,
+      "message": "It\u0027s a widely used pattern in all these metrics, because you can invoke them multiple times in the context of the same trace processor (and sqlite does not have any CREATE OR REPLACE semantics).",
+      "parentUuid": "91bd552f_3f6f4477",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 29
+      },
+      "revId": "8188a2d060ccf30441c7e3ecd53db340c9bdd1f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
