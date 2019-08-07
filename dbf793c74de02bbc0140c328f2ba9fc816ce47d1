@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d55ac29_4f203af2",
+        "filename": "tools/trace_to_text/trace_to_systrace.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T13:42:54Z",
+      "side": 1,
+      "message": "Random thought: rather than this maybe when we\u0027re in kEnd mode we could\ndo the query with \"order by ts desc\" and write the lines into a std::vector then when we have X bytes we could output the vector lines in reserve order. wdyt?",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 22
+      },
+      "revId": "dbf793c74de02bbc0140c328f2ba9fc816ce47d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c06a20fc_e45cb5c7",
+        "filename": "tools/trace_to_text/trace_to_systrace.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T13:42:54Z",
+      "side": 1,
+      "message": "naming nit: could this be kKeep{Start, End, All} or something.\nIt\u0027s not necessarily clear if Truncate kStart means the start should be truncated or kept.",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "dbf793c74de02bbc0140c328f2ba9fc816ce47d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
