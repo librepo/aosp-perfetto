@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "dce3df03_7f7f7705",
+        "filename": "ui/rollup.config.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0359ae55_756eb542",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5c7992b_25558f47",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 4
@@ -51,6 +69,24 @@
       "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7dfe7e4_862ca4f1",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5c7992b_25558f47",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -77,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "e0ad8717_b146c17f",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e09b1b45_f4b5a63b",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 15
+      },
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaf4af5f_13599f00",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 4
@@ -91,6 +151,24 @@
       "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fc76319_5dc73438",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Not for other than debug. Removed",
+      "parentUuid": "aaf4af5f_13599f00",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -114,6 +192,30 @@
       "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "410fff0c_634445e4",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Sure, but most of them are only to satisfy the undefined checker of typescript",
+      "parentUuid": "a3e66c78_53d026c6",
+      "range": {
+        "startLine": 83,
+        "startChar": 68,
+        "endLine": 83,
+        "endChar": 74
+      },
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "10a19646_e13ecafa",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64a416f5_6513339d",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17751746_69661a2c",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 4
@@ -165,6 +285,24 @@
       "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4b3f69a_02ae5f90",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17751746_69661a2c",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -188,6 +326,30 @@
       "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af0c3519_5a4312fe",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f54bb3eb_de10411a",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 12
+      },
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -225,6 +387,24 @@
     },
     {
       "key": {
+        "uuid": "d18e411a_5af99939",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2042af38_de4951b6",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "286576c6_b0587c5d",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 4
@@ -242,6 +422,24 @@
     },
     {
       "key": {
+        "uuid": "0eb5138a_c8a661a2",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "286576c6_b0587c5d",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cca6a1e_ad0d1343",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 4
@@ -256,6 +454,24 @@
       "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61d64935_66ff3202",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "I moved all the logic to find and attach a target in devtools_socket",
+      "parentUuid": "7cca6a1e_ad0d1343",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -293,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "714db440_23d9acfc",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47dae71a_44ed6752",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "041c4089_9fb9c209",
         "filename": "ui/src/chrome_extension/devtools_socket.ts",
         "patchSetId": 4
@@ -313,6 +547,30 @@
       "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81ca183c_fda5c22b",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "041c4089_9fb9c209",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -339,6 +597,30 @@
     },
     {
       "key": {
+        "uuid": "5886e0b2_f6cffaa8",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8de96e4_c9200884",
+      "range": {
+        "startLine": 35,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 62
+      },
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fbc53ad_2c24b3ce",
         "filename": "ui/src/chrome_extension/devtools_socket.ts",
         "patchSetId": 4
@@ -353,6 +635,24 @@
       "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870c50a7_f8c9f77d",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fbc53ad_2c24b3ce",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -373,6 +673,24 @@
     },
     {
       "key": {
+        "uuid": "0303dd3f_2e49fce7",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ea9c922_2ce0a012",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17fcf908_656ea7ac",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 4
@@ -387,6 +705,24 @@
       "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa8bed7_b840e44c",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17fcf908_656ea7ac",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -407,6 +743,24 @@
     },
     {
       "key": {
+        "uuid": "e0709143_8e7ba4d0",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7026bcb_cd679e90",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bba74b7_89b355e8",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 4
@@ -424,6 +778,24 @@
     },
     {
       "key": {
+        "uuid": "ad55d2bd_9871e8b8",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bba74b7_89b355e8",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27585c98_59ba118d",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 4
@@ -438,6 +810,24 @@
       "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f32269_133345dd",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T06:37:31Z",
+      "side": 1,
+      "message": "Was to update the global state. I renamed it and made it better!",
+      "parentUuid": "27585c98_59ba118d",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
