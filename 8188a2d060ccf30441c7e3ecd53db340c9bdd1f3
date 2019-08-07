@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91bd552f_3f6f4477",
+        "filename": "src/trace_processor/metrics/android/process_mem.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-07T09:31:57Z",
+      "side": 1,
+      "message": "maybe add a comment why we need to drop?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 29
+      },
+      "revId": "8188a2d060ccf30441c7e3ecd53db340c9bdd1f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
