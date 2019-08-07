@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9cd9b1f5_58ef4705",
+        "filename": "include/perfetto/ext/base/uuid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T10:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "874f61f4_9893b44e",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "1fd0f3212e74820e9c719bf2a2b8a13a272a65cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "263b50d0_e8b7462c",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "18b35c0b_bdbd4ea1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T10:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d25407f_3216c1a2",
+      "range": {
+        "startLine": 854,
+        "startChar": 39,
+        "endLine": 854,
+        "endChar": 21
+      },
+      "revId": "1fd0f3212e74820e9c719bf2a2b8a13a272a65cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3ddfc3c_4fcb1386",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "7a64b46d_1d899598",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T10:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3ddfc3c_4fcb1386",
+      "range": {
+        "startLine": 2310,
+        "startChar": 0,
+        "endLine": 2312,
+        "endChar": 3
+      },
+      "revId": "1fd0f3212e74820e9c719bf2a2b8a13a272a65cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81734725_b4390558",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 2
@@ -114,6 +186,30 @@
       "revId": "1fd0f3212e74820e9c719bf2a2b8a13a272a65cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8215fbb1_deed729f",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-07T10:40:48Z",
+      "side": 1,
+      "message": "\u003e Noting that STOP_TRACING takes a different path (doesn\u0027t have a dedicated callback, reuses the typical duration_ms timeout), and is a more interesting case to test.\n\u003e \n\u003e I tried the code with some printfs, and  the current patch appends the uuids when a STOP_TRACING trigger session expires. It goes through FlushAndDisableTracing() -\u003e DisableTracing(false), and the below code fragment reassigns |disable_immediately| only for CONFIGURED traces (while in STOP_TRACING, the session is already active).\n\u003e \n\u003e     case TracingSession::CONFIGURED:\n\u003e       // If the session didn\u0027t even start there is no need to orchestrate a\n\u003e       // graceful stop of data sources.\n\u003e       disable_immediately \u003d true;\n\u003e       break;\n\u003e \n\u003e     // This is the nominal case, continues below.\n\u003e     case TracingSession::STARTED:\n\u003e       break;\n\nAmazing catch! Thanks, that would have been an awful bug. Added a test for the STOP_TRACING case and fixed up the code.",
+      "parentUuid": "81734725_b4390558",
+      "range": {
+        "startLine": 324,
+        "startChar": 63,
+        "endLine": 324,
+        "endChar": 76
+      },
+      "revId": "1fd0f3212e74820e9c719bf2a2b8a13a272a65cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
