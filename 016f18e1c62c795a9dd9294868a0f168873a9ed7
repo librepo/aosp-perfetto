@@ -1,0 +1,314 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83fc94b6_68225cf7",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "nit: ChromeTracingController or rename the file to chrome_trace_controller.ts",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab31c3e8_b3f835e3",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "let\u0027s make this {type: \"ErrorResponse\", result: {error}} or something like that, so we don\u0027t have to guess that this is an error message in the UI :)",
+      "range": {
+        "startLine": 45,
+        "startChar": 28,
+        "endLine": 45,
+        "endChar": 35
+      },
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca9f471_d52b41d4",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "nit: I\u0027d move this TODO into the frontend\u0027s message handler :)",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 63
+      },
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5821657_76c5f5a4",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "nit: \u0027No tracing session to read from\u0027?",
+      "range": {
+        "startLine": 102,
+        "startChar": 29,
+        "endLine": 102,
+        "endChar": 51
+      },
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becf5446_929b3bd7",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "nit: remove comment :)",
+      "range": {
+        "startLine": 126,
+        "startChar": 44,
+        "endLine": 126,
+        "endChar": 69
+      },
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca2fa7e_64f38708",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "The alternative would be to return an empty stats object in this case, might make handling the response in the UI easier.",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 63
+      },
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5bc25e6_154a17e0",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "both of these are supposed to be integers in BufferStats, rather than floating point values. maybe we can instead multiply percentFull \u0026 round it, e.g.:\n{bufferSize: 1000, bytesWritten: Math.round(percentFull * 1000)}",
+      "range": {
+        "startLine": 136,
+        "startChar": 9,
+        "endLine": 136,
+        "endChar": 39
+      },
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19878dbf_e0f095ee",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "hmm.. Can we introduce generic Request + Response message types for the messages we are exchanging and nest the typed messages underneath? e.g.\n\nRequest \u003d {method: string, params: Object}\nResponse \u003d {type (or method): string, result: Object}\n\nWe could then put the params/result into the second field, e.g. \"response.result as GetTraceStatsResponse\". That way, we also won\u0027t have a field name clash in the future if we wanted to add a \"method\" or \"type\" field into the typed params/result.\n\nThe alternative is to make Request/Response superclasses and inherit the \"type\"/\"method\" fields from them (similar to what you\u0027re doing in the UI). Dunno, whatever you think is easier. The composition would probably match the proto API more, but not sure :)",
+      "range": {
+        "startLine": 139,
+        "startChar": 20,
+        "endLine": 140,
+        "endChar": 22
+      },
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "810bd8a0_264851d4",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "\u003d undefined?",
+      "range": {
+        "startLine": 20,
+        "startChar": 44,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bcabd91_09b84c0c",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "In this case, I think we should let the ChromeTracingController know, too, so it can reset its state. Maybe the controller can add a listener for a \"close\" event to the socket, and we can notify that listener here?\n\nI\u0027m thinking of something like:\ndevtoolsSocket.on(\"close\", { controller.resetState(); });",
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1567976_bcbe4508",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "nit: should we match the extension\u0027s 200ms interval here?",
+      "range": {
+        "startLine": 469,
+        "startChar": 7,
+        "endLine": 469,
+        "endChar": 10
+      },
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0556beb_0e4810ae",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "nit: readBuffers? or requestTraceData? (requestRecording can be mistaken, it sounds a bit like you\u0027re requesting to start recording :))",
+      "range": {
+        "startLine": 472,
+        "startChar": 2,
+        "endLine": 472,
+        "endChar": 18
+      },
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf2e1149_fa26485a",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "nit: bufferStats",
+      "range": {
+        "startLine": 513,
+        "startChar": 10,
+        "endLine": 513,
+        "endChar": 20
+      },
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "067f8e56_48a9cb3e",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T12:03:15Z",
+      "side": 1,
+      "message": "nit: empty line before",
+      "revId": "016f18e1c62c795a9dd9294868a0f168873a9ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
