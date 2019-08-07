@@ -203,6 +203,30 @@
     },
     {
       "key": {
+        "uuid": "04b9a6b7_cde13e92",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T15:28:15Z",
+      "side": 1,
+      "message": "FWIW, Nicolo is manually setting a single buffer stats in the extension, because DevTools doesn\u0027t provide TraceStats themselves. Maybe we can make this a TODO if handling multiple buffers makes this more complicated?",
+      "parentUuid": "4c8ba210_a16ce361",
+      "range": {
+        "startLine": 514,
+        "startChar": 1,
+        "endLine": 521,
+        "endChar": 3
+      },
+      "revId": "0a4ff1f9168527ab6f919e5bc4b65d72a17b6660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fbf95cd_28a6061f",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 6
