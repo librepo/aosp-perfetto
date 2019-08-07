@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe64f650_694cf6df",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-07T12:48:41Z",
+      "side": 1,
+      "message": "I\u0027d prefix them all with tp_ or trace_processor_ to distinguish them from non-tp perf tests in future?",
+      "range": {
+        "startLine": 250,
+        "startChar": 22,
+        "endLine": 250,
+        "endChar": 32
+      },
+      "revId": "bd4f2e7745c12b5532e1ad88d1fb50f37372b175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0762625d_461b6770",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-07T12:48:41Z",
+      "side": 1,
+      "message": "%s|%s (out of curiosity why \u0027|\u0027 and not \u0027-\u0027)?",
+      "range": {
+        "startLine": 254,
+        "startChar": 27,
+        "endLine": 254,
+        "endChar": 34
+      },
+      "revId": "bd4f2e7745c12b5532e1ad88d1fb50f37372b175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
