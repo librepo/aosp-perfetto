@@ -370,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "644ff3cb_a0d5d908",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T16:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41fe9648_1052eaa5",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2042af38_de4951b6",
         "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
         "patchSetId": 4
@@ -489,6 +507,24 @@
       "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "483ea9f8_fb3c02c4",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-07T16:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa7c87f6_4f99a3c3",
+      "revId": "1ff2137c6f7949ada2860c1d9acd6bdcb708967c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
