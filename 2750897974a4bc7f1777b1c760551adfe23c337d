@@ -39,6 +39,23 @@
       "revId": "2750897974a4bc7f1777b1c760551adfe23c337d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cbcd11b_63cfd675",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T15:35:12Z",
+      "side": 1,
+      "message": "Btw, we should probably also import these into the raw table and export them in export_json.cc\n\nWe can add support for that in a separate patch though :)",
+      "revId": "2750897974a4bc7f1777b1c760551adfe23c337d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
