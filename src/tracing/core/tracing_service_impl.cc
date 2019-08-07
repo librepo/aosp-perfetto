@@ -79,6 +79,10 @@ constexpr uint32_t kMaxTracingDurationMillis = 7 * 24 * kMillisPerHour;
 constexpr uint32_t kGuardrailsMaxTracingBufferSizeKb = 32 * 1024;
 constexpr uint32_t kGuardrailsMaxTracingDurationMillis = 24 * kMillisPerHour;
 
+// TracingServiceImpl keeps track of the last |kRecentTraceUuidsCount| trace
+// UUIDs.
+constexpr size_t kRecentTraceUuidsCount = 10;
+
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 struct iovec {
   void* iov_base;  // Address
@@ -845,6 +849,17 @@ void TracingServiceImpl::DisableTracing(TracingSessionID tsid,
           *producer, instance);
     }
     producer->StopDataSource(ds_inst_id);
+  }
+
+  // The trace has successfully ended: if the config had a UUID add it to
+  // the recent successful traces.
+  const TraceConfig& cfg = tracing_session->config;
+  if (!disable_immediately && !cfg.trace_uuid().empty()) {
+    if (recent_trace_uuids_.size() == kRecentTraceUuidsCount) {
+      recent_trace_uuids_.erase(recent_trace_uuids_.begin(),
+                                recent_trace_uuids_.begin() + 1);
+    }
+    recent_trace_uuids_.push_back(cfg.trace_uuid());
   }
 
   // Either this request is flagged with |disable_immediately| or there are no
@@ -2292,6 +2307,11 @@ void TracingServiceImpl::MaybeEmitSystemInfo(
     utsname_info->set_release(uname_info.release);
   }
 #endif
+  if (!tracing_session->config.trace_uuid().empty()) {
+    for (size_t i = 0; i < recent_trace_uuids_.size(); ++i) {
+      info->add_recent_trace_uuids(recent_trace_uuids_[i]);
+    }
+  }
   packet.set_trusted_uid(static_cast<int32_t>(uid_));
   packet.set_trusted_packet_sequence_id(kServicePacketSequenceID);
   Slice slice = Slice::Allocate(static_cast<size_t>(packet.ByteSize()));
